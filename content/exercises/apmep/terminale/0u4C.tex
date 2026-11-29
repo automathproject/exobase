@@ -1,0 +1,318 @@
+\uuid{0u4C}
+\titre{Bac S – Antilles-Guyane, 10 septembre 2019 – Exercice 4 (spécialité)}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{baccalauréat S, annales APMEP, spécialité}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Une ville possède deux ports maritimes:
+
+\setlength\parindent{10mm}
+\begin{itemize}
+\item[$\bullet~~$] un port de plaisance A ;
+\item[$\bullet~~$] un port de commerce B.
+\end{itemize}
+\setlength\parindent{0mm}
+
+Le port de plaisance A n'a pas d'accès direct à l'océan mais est relié au port de
+commerce B qui, lui, est ouvert sur l'océan. Un passant, installé en terrasse sur le
+port de plaisance A, jette une bouteille dans l'eau.
+
+À l'instant $0$, la bouteille se trouve dans le port A.
+
+Soit $n$ un entier naturel.
+
+On admet que :
+
+\setlength\parindent{10mm}
+\begin{itemize}
+\item[$\bullet~~$] quand la bouteille est dans le port A au bout de $n$ heures, la probabilité qu'elle y soit encore l'heure suivante est $\dfrac{3}{5}$ ;
+\item[$\bullet~~$] quand la bouteille est dans le port B au bout de $n$ heures, la probabilité qu'elle soit dans le port A l'heure suivante est $\dfrac{1}{10}$ et la probabilité qu'elle se trouve toujours dans le port B l'heure suivante est $\dfrac{1}{15}$ ;
+\item[$\bullet~~$] le port A n'ayant pas d'accès direct à l'océan, lorsque la bouteille est dans le port A, elle ne peut pas se trouver dans l'océan l'heure suivante;
+\item[$\bullet~~$] une fois dans l'océan, la bouteille ne revient jamais dans les ports.
+\end{itemize}
+\setlength\parindent{0mm}
+
+Soient les évènements :
+
+\setlength\parindent{10mm}
+\begin{itemize}
+\item[$\bullet~~$] $A_n$ : «~la bouteille se trouve dans le port A au bout de n heures~» ;
+\item[$\bullet~~$] $B_n$ : «~la bouteille se trouve dans le port B au bout de n heures~» ;
+\item[$\bullet~~$] $C_n$ : «~la bouteille se trouve dans l'océan au bout de n heures~».
+\end{itemize}
+\setlength\parindent{0mm}
+
+On note $a_n$,\; $b_n$ et $c_n$ les probabilités respectives de ces évènements.
+
+Ainsi on a $a_0 = 1$,\; $b_0 = 0$ et $c_0 = 0$.}
+\begin{enumerate}
+  \item \question{\begin{enumerate}
+		\item Compléter l'arbre fourni en \textbf{ANNEXE} à rendre avec la copie.
+		\item Démontrer que pour tout entier naturel $n$,
+		
+		\[\left\{\begin{array}{l c l}
+		a_{n+1}&=&\dfrac{3}{5}a_n + \dfrac{1}{10}b_n\\
+		b_{n+1}&=&\dfrac{2}{5}a_n + \dfrac{1}{15}b_n
+		\end{array}\right.\]
+
+Soient les matrices suivantes :
+
+\[M = \dfrac{1}{30} \begin{pmatrix}18&3\\12& 2 \end{pmatrix}\quad \text{et}\quad U_n = \begin{pmatrix}a_n\\b_n\end{pmatrix}.\]
+
+		\item Démontrer que, pour tout entier strictement positif $n$,\; $U_n = M^nU_0$.
+	\end{enumerate}}
+  \reponse{\begin{enumerate}
+		\item On complète l'arbre pondéré:
+	
+\begin{center}
+
+	\begin{tikzpicture}[every node/.style={inner sep=0pt,outer sep=2pt},lab/.style={midway,fill=white,text=blue,inner sep=1pt,outer sep=0pt}]
+\node (R) at (0,0) {};
+\node (A) at (3.9,3.92) {$A_n$};
+\node (B) at (3.9,-0.45) {$B_n$};
+\node (C) at (3.9,-3.97) {$C_n$};
+\node (A1) at (7.9,4.67) {$A_{n+1}$};
+\node (A2) at (7.9,3.03) {$B_{n+1}$};
+\node (B1) at (7.9,1.28) {$A_{n+1}$};
+\node (B2) at (7.9,-0.45) {$B_{n+1}$};
+\node (B3) at (7.9,-2.17) {$C_{n+1}$};
+\node (C1) at (7.9,-3.97) {$C_{n+1}$};
+\draw (R) -- node[lab]{$a_n$} (A);
+\draw (R) -- node[lab]{$b_n$} (B);
+\draw (R) -- node[lab]{$c_n$} (C);
+\draw (A) -- node[lab]{$\frac{3}{5}$} (A1);
+\draw (A) -- node[lab]{$1-\frac{3}{5}=\frac{2}{5}$} (A2);
+\draw (B) -- node[lab]{$\frac{1}{10}$} (B1);
+\draw (B) -- node[lab]{$\frac{1}{15}$} (B2);
+\draw (B) -- node[lab]{$1-\frac{1}{10}-\frac{1}{15}=\frac{5}{6}$} (B3);
+\draw (C) -- node[lab]{$1$} (C1);
+\end{tikzpicture}
+\bigskip
+	\end{center}	
+		
+		\item 
+
+D'après la formule des probabilités totales:
+
+$a_{n+1}=P(A_{n+1}) = P(A_n \cap A_{n+1}) + P(B_n \cap A_{n+1})
+= P(A_n) \times P_{A_n}(A_{n+1}) + P(B_n) \times P_{B_n}(A_{n+1}) \\
+\phantom{a_{n+1}}
+= a_n \times \dfrac{3}{5} + b_n \times \dfrac{1}{10}$
+
+De même:
+
+$b_{n+1}=P(B_{n+1}) = P(A_n \cap B_{n+1}) + P(B_n \cap B_{n+1})
+= P(A_n) \times P_{A_n}(B_{n+1}) + P(B_n) \times P_{B_n}(B_{n+1}) \\
+\phantom{b_{n+1}}
+= a_n \times \dfrac{2}{5} + b_n \times \dfrac{1}{15}$
+  
+On a donc:  
+		$\left\{\begin{array}{l  l}
+		a_{n+1} & \dfrac{3}{5}a_n + \dfrac{1}{10\rule[-5pt]{0pt}{0pt}}b_n\\
+		b_{n+1} & \dfrac{2}{5}a_n + \dfrac{1}{15}b_n
+		\end{array}\right.$
+\end{enumerate}
+		
+Soient les matrices suivantes :
+$M = \dfrac{1}{30} \begin{pmatrix}18&3\\12& 2 \end{pmatrix}$ et $U_n = \begin{pmatrix}a_n\\b_n\end{pmatrix}$.
+
+\begin{enumerate}
+\setcounter{enumii}{2}
+		\item 
+Le système 
+$\left\{\begin{array}{l  l}
+		a_{n+1} & \dfrac{3}{5}a_n + \dfrac{1}{10\rule[-5pt]{0pt}{0pt}}b_n\\
+		b_{n+1} & \dfrac{2}{5}a_n + \dfrac{1}{15}b_n
+		\end{array}\right.$
+s'écrit sous forme matricielle:
+
+$\begin{pmatrix} a_{n+1} \\ b_{n+1}\end{pmatrix}		
+=
+\begin{pmatrix} \frac{3}{5} & \frac{1}{10\rule[-5pt]{0pt}{0pt}} \\  \frac{2}{5} & \frac{1}{15}\end{pmatrix}				
+\times
+\begin{pmatrix} a_{n} \\ b_{n}\end{pmatrix}	$
+ou encore	
+$\begin{pmatrix} a_{n+1} \\ b_{n+1}\end{pmatrix}		
+=
+\begin{pmatrix} \frac{18}{30} & \frac{3}{30\rule[-5pt]{0pt}{0pt}} \\  \frac{12}{30} & \frac{2}{30}\end{pmatrix}				
+\times
+\begin{pmatrix} a_{n} \\ b_{n}\end{pmatrix}	$
+c'est-à-dire
+$U_{n+1} = M U_n$.
+
+\smallskip
+
+On va démontrer par récurrence que, pour tout entier naturel $n$, $U_n=M^nU_0$.
+
+Soit $\mathcal{P}_n$ la propriété $U_n=M^nU_0$.
+
+\begin{itemize}
+\item \textbf{Initialisation}
+
+Pour $n=0$, $M^0=I_2$ la matrice unité d'ordre 2 et on a $I_2 U_0=U_0$.
+
+Donc la propriété est vraie au rang 0.
+\item \textbf{Hérédité}
+
+On suppose la propriété vraie pour un $n$ entier naturel quelconque; on va démontrer qu'elle est vraie au rang $n+1$.
+
+$\mathcal{P}_n$ est vraie, ce qui signifie que $U_n=M^nU_0$.
+
+$U_{n+1}= MU_n = M\times M^nU_0 = M^{n+1}U_0$.
+
+La propriété est donc vraie au rang $n+1$.
+
+\item \textbf{Conclusion}
+
+La propriété est vraie au rang 0 et elle est héréditaire pour tout $n\geqslant 0$; donc, d'après le principe de récurrence, la propriété est vraie pour tout $n$ entier naturel. 
+\end{itemize}
+
+On a donc démontré que, pour tout entier naturel $n$, on a $U_n=M^n U_0$.
+
+	\end{enumerate}}
+  \item
+  \begin{enumerate}
+    \item \question{Donner $U_0$.}
+    \reponse{D'après le texte,  $a_0 = 1$ et $b_0 = 0$, donc 
+		$U_0 = \begin{pmatrix} a_0\\b_0	\end{pmatrix} = \begin{pmatrix} 1\\0	\end{pmatrix}$.}
+    \item \question{Calculer $M^2$ en détaillant les calculs de l'un des coefficients et en déduire qu'il existe un réel $k$ tel que $M^2 = kM$.}
+    \reponse{$M^2 = 
+\dfrac{1}{30} \begin{pmatrix}18&3\\12& 2 \end{pmatrix} \times
+\dfrac{1}{30} \begin{pmatrix}18&3\\12& 2 \end{pmatrix}
+=
+\dfrac{1}{900} \begin{pmatrix}18\times 18 + 3\times 12 &18\times 3 + 3\times 2\\
+                                                      12\times 18 + 2 \times 12& 12 \times 3 + 2\times 2 \end{pmatrix}
+= \dfrac{1}{900} \begin{pmatrix}360 & 60\\ 240 & 40 \end{pmatrix}\\
+\phantom{M^2}
+= \dfrac{1}{45} \begin{pmatrix}18 & 3\\ 12 & 2 \end{pmatrix}
+= \dfrac{2}{3} \times \dfrac{1}{30}\begin{pmatrix}18 & 3\\ 12 & 2 \end{pmatrix}
+= \dfrac{2}{3} M$}
+    \item \question{Démontrer par récurrence que, pour tout entier $n$ strictement positif,
+
+\[M^n = \left(\dfrac{2}{3}\right)^{n-1} M.\]}
+    \reponse{On démontre par récurrence que, pour tout entier $n$ strictement positif,
+$M^n = \left(\dfrac{2}{3}\right)^{n-1} M$.
+
+\begin{itemize}
+\item \textbf{Initialisation}
+
+Pour $n=1$, $\left(\dfrac{2}{3}\right)^{n-1} M = M^1$ donc la propriété est vraie. 
+
+\item \textbf{Hérédité}
+
+On suppose la propriété vraie pour $n$ entier quelconque non nul, c'est-à-dire $M^n = \left(\dfrac{2}{3}\right)^{n-1} M$.
+
+$M^{n+1} = M^n \times M = \left(\dfrac{2}{3}\right)^{n-1} M \times M 
+= \left(\dfrac{2}{3}\right)^{n-1} M^2
+= \left(\dfrac{2}{3}\right)^{n-1} \times \dfrac{2}{3} M
+= \left(\dfrac{2}{3}\right)^{n} M$
+
+Donc la propriété est vraie au rang $n+1$.
+
+\item \textbf{Conclusion}
+
+La propriété est vraie au rang 1 et elle est héréditaire pour tout $n\geqslant 1$; d'après le principe de récurrence, elle est donc vraie pour tout entier $n\geqslant 1$.
+\end{itemize}
+		
+On a donc démontré que, pour tout entier naturel non nul, $M^n = 	\left(\dfrac{2}{3}\right)^{n-1} M$.}
+    \item \question{En déduire que, pour tout entier $n$ strictement positif,
+
+\[U_n = \begin{pmatrix}\dfrac{3}{5}\times\left(\dfrac{2}{3}\right)^{n-1}\\
+\dfrac{2}{5}\times\left(\dfrac{2}{3}\right)^{n-1}\end{pmatrix}.\]}
+    \reponse{Pour tout entier $n$ strictement positif,
+		
+	$U_n=M^n U_0 = \left(\dfrac{2}{3}\right)^{n-1} M U_0 
+	=  \left(\dfrac{2}{3}\right)^{n-1} \times \dfrac{1}{30} \begin{pmatrix}18&3\\12& 2 \end{pmatrix} \times  \begin{pmatrix}1\\0 \end{pmatrix}
+	= \left(\dfrac{2}{3}\right)^{n-1} \times \dfrac{1}{30} \begin{pmatrix}18\\12 \end{pmatrix}
+	= \left(\dfrac{2}{3}\right)^{n-1} \times \begin{pmatrix}\frac{3}{5\rule[-3pt]{0pt}{0pt}}\\\frac{2}{5} \end{pmatrix}\\
+	\phantom{U_n}
+    =\begin{pmatrix}\dfrac{3}{5}\times\left(\dfrac{2}{3}\right)^{n-1}\\
+\dfrac{2}{5}\times\left(\dfrac{2}{3}\right)^{n-1}\end{pmatrix}$.
+On en déduit que
+$\left \lbrace
+\begin{array}{l  l}
+a_n & \dfrac{3}{5\rule[-8pt]{0pt}{0pt}}\times\left(\dfrac{2}{3}\right)^{n-1}\\
+b_n & \dfrac{2}{5}\times\left(\dfrac{2}{3}\right)^{n-1}
+\end{array}
+\right .$.}
+  \end{enumerate}
+  \item \question{Soit $n$ un entier strictement positif.}
+  \begin{enumerate}
+    \item \question{Démontrer que la probabilité que la bouteille soit dans l'océan au bout de $n$
+ heures est égale à $1 - \left(\dfrac{2}{3}\right)^{n-1}$.}
+    \reponse{La probabilité que la bouteille soit dans l'océan au bout de $n$  heures est égale à 
+		
+$c_n = 1-a_n-b_n = 1- \dfrac{3}{5}\times\left(\dfrac{2}{3}\right)^{n-1} - \dfrac{2}{5}\times\left(\dfrac{2}{3}\right)^{n-1} 
+= 1- \left (\dfrac{3}{5}+\dfrac{2}{5}\right )\left(\dfrac{2}{3}\right)^{n-1}
+= 1 - \left(\dfrac{2}{3}\right)^{n-1}$.}
+    \item \question{On considère l'algorithme ci-dessous :
+		
+\begin{center}
+\begin{tabularx}{0.4\linewidth}{|X|}\hline
+$n\gets 1$\\
+Tant que $1 - \left(\dfrac{2}{3}\right)^{n-1} < 0,9$\\
+\hspace{0.8cm}$n \gets n+1$\\
+Fin  Tant que\\\hline
+\end{tabularx}
+\end{center}
+
+Indiquer sans justification le nombre contenu dans la variable $n$ de cet
+algorithme à la fin de son exécution.
+
+Interpréter ce nombre dans le contexte de l'exercice.}
+    \reponse{On considère l'algorithme ci-dessous :
+		
+\begin{center}
+\fbox{
+\begin{tabularx}{0.4\linewidth}{X}
+$n\gets 1$\\
+Tant que $1 - \left(\dfrac{2}{3}\right)^{n-1} < 0,9$\\
+\hspace{0.8cm}$n \gets n+1$\\
+Fin  Tant que\\%\hline
+\end{tabularx}}
+\end{center}
+
+Pour $n=6$, on a $1 - \left(\dfrac{2}{3}\right)^{n-1} \approx 0,87< 0,9$
+et pour $n=7$, on a $1 - \left(\dfrac{2}{3}\right)^{n-1} \approx 0,91> 0,9$
+donc le nombre contenu dans la variable $n$ de cet algorithme à la fin de son exécution est 7.
+
+Donc au bout de 7 heures, la probabilité que la bouteille se trouve dans l'océan est strictement supérieure à $0,9$.}
+  \end{enumerate}
+\end{enumerate}
+\texte{\begin{center}
+\textbf{À RENDRE AVEC LA COPIE}
+
+\medskip
+
+\textbf{ANNEXE de l'exercice 4}
+
+\medskip
+
+\vspace{2cm}
+
+\begin{tikzpicture}[every node/.style={inner sep=0pt,outer sep=2pt}]
+\node (R) at (0,0) {};
+\node (A) at (3.9,5) {$A_n$};
+\node (B) at (3.9,-0.62) {$B_n$};
+\node (C) at (3.9,-5.08) {$C_n$};
+\node (A1) at (7.9,6.13) {$A_{n+1}$};
+\node (A2) at (7.9,3.87) {$B_{n+1}$};
+\node (B1) at (7.9,1.63) {$A_{n+1}$};
+\node (B2) at (7.9,-0.62) {$B_{n+1}$};
+\node (B3) at (7.9,-2.83) {$C_{n+1}$};
+\node (C1) at (7.9,-5.08) {$C_{n+1}$};
+\draw (R) -- (A); \draw (R) -- (B); \draw (R) -- (C);
+\draw (A) -- (A1); \draw (A) -- (A2);
+\draw (B) -- (B1); \draw (B) -- (B2); \draw (B) -- (B3);
+\draw (C) -- node[above,inner sep=2pt,outer sep=0pt]{$1$} (C1);
+\end{tikzpicture}
+
+\end{center}}
+}

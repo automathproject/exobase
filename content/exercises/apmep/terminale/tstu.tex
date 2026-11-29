@@ -1,0 +1,158 @@
+\uuid{tstu}
+\titre{Bac S – Métropole – La Réunion, 21 juin 2019 – Exercice 4 (spécialité)}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Pgcd, ppcm, algorithme d'Euclide}
+\theme{baccalauréat S, annales APMEP, spécialité, matrices, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{On note $\Z$ l'ensemble des entiers relatifs.
+
+Dans cet exercice, on étudie l'ensemble $S$ des matrices qui s'écrivent sous la forme $A=\left( 
+\begin{array}{rr}
+a&b\\c&d
+\end{array}
+\right) $, où $a$, $b$, $c$ et $d$ appartiennent à l'ensemble $\Z$ et vérifient : $ad - bc=1$.
+
+On note $I$ la matrice identité $I=\left( 
+\begin{array}{rr}
+1&0\\0&1
+\end{array}
+\right) $
+
+\medskip
+
+{\large\bf Partie A}}
+\begin{enumerate}
+  \item \question{Vérifier que la matrice $A=\left( 
+	\begin{array}{rr}
+	6&5\\-5&-4
+	\end{array}
+	\right) $ appartient à l'ensemble $S$.}
+  \reponse{Soit $A = 	\begin{pmatrix}6&5\\-5&-4\end{pmatrix}$.
+
+Or $6\times (-4)-(-5)\times 5=-24+25=1$ donc $A\in S$.}
+  \item \question{Montrer qu'il existe exactement quatre matrices de la forme $A=\left( 
+	\begin{array}{rr}
+	a&2\\3&d
+	\end{array}
+	\right) $ appartenant à l'ensemble $S$; les expliciter.}
+  \reponse{Soit $A=\begin{pmatrix}a&2\\3&d\end{pmatrix}$ une matrice. $A\in S\iff ad-6=1\iff ad=7$.
+
+Le nombre 7 se décompose ainsi: $7=7\times 1 = 1\times 7 = (-7)\times (-1) = (-1)\times (-7)$. 
+
+Les quatre matrices sont donc
+$\begin{pmatrix}7&2\\3&1\end{pmatrix}$, $\begin{pmatrix}-7&2\\3&-1\end{pmatrix}$, $\begin{pmatrix}1&2\\3&7\end{pmatrix}$ et $\begin{pmatrix}-1&2\\3&-7\end{pmatrix}$.}
+  \item
+  \begin{enumerate}
+    \item \question{Résoudre dans $Z$ l'équation $(E)$ : $5x-2y=1$. On pourra remarquer que le couple $(1~;~2)$ est une solution particulière de cette équation.}
+    \reponse{On résout dans $\mathbb{Z}$ l'équation $(E)$ : $5x-2y=1$. 
+		
+		Puisque le couple $(1~;~2)$ est une solution de cette équation, on a:\\
+		$\begin{array}{lcccccl}
+		& 5x & - & 2y & = & 1\\
+		& 5\times 1 & - & 2\times 2 & = & 1\\
+		   
+		\text{par soustraction} &  5(x-1) & - & 2(y-2) & = & 0 & \text{et donc } 5(x-1)=2(y-2)  
+		\end{array}$ .
+		
+5 divise $2(y-2)$ et est premier avec 2 donc, d'après le théorème de Gauss, 5 divise $y-2$ : $y-2=5k$, $k\in\mathbb{Z}$ d'où $y=2+5k$.
+		
+On remplace $y$ par $2+5k$ dans l'équation ; on obtient :$5(x-1)=2\times 5k$ d'où $x-1=2k$ qui donne $x=1+2k$.
+
+Réciproquement, les couples $(1+2k~;\, 2+5k)$ sont solutions car 
+$5(1+2k)-2(2+5k)=5+10k-4-10k=1$.
+	
+L'ensemble des solutions est donc : 
+\fbox{$\mathcal{S} =\left \lbrace \left (1+2k~;~2+5k\right )_{k\in\Z}\rule[-5pt]{0pt}{20pt}\right \rbrace$}}
+    \item \question{En déduire qu'il existe une infinité de matrices de la forme $A=\left( 
+		\begin{array}{rr}
+		a&b\\2&5
+		\end{array}
+		\right) $ qui appartiennent à l'ensemble $S$. Décrire ces matrices.}
+    \reponse{Une matrice de la forme $A=\begin{pmatrix}a&b\\2&5\end{pmatrix}$ appartient à $S$ si, et seulement si, $5a-2b=1$, donc si, et seulement si, $a=1+2k$ et $b=2+5k$, $k\in\mathbb{Z}$.
+
+Ces matrices sont de la forme $\begin{pmatrix}1+2k&2+5k\\2&5\end{pmatrix}$,~$k\in\mathbb{Z}$.}
+  \end{enumerate}
+\end{enumerate}
+\texte{{\large\bf Partie B}
+
+\medskip
+
+Dans cette partie, on note $A=\left( 
+\begin{array}{rr}
+a&b\\c&d
+\end{array}
+\right) $ une matrice appartenant à l'ensemble $S$. On rappelle que $a$, $b$, $c$ et $d$ sont des entiers relatifs tels que $ad - bc = 1$.}
+\begin{enumerate}
+  \item \question{Montrer que les entiers $a$ et $b$ sont premiers entre eux.}
+  \reponse{Puisque $A\in S$, $ad-bc=1\iff ad+b\times (-c) = 1$ ; alors, d'après le théorème de Bézout, $a$ et $b$ sont premiers entre eux.}
+  \item \question{Soit $B$ la matrice : $B=\left( 
+\begin{array}{rr}
+d&-b\\-c&a
+\end{array}
+\right) $}
+  \reponse{Soit $B$ la matrice : 
+$B= \begin{pmatrix}
+d&-b\\-c&a
+\end{pmatrix}$}
+  \begin{enumerate}
+    \item \question{Calculer le produit $AB$. On admet que $AB=BA$.}
+    \reponse{$AB=\begin{pmatrix}a&b\\c&d\end{pmatrix}\times \begin{pmatrix}d&-b\\-c&a\end{pmatrix}=\begin{pmatrix}ad-bc&0\\0&ad-bc\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}=I$ donc $\boxed{AB=I}$.\\
+		On admet que $BA=AB$ donc $\boxed{BA=I}$.}
+    \item \question{En déduire que la matrice $A$ est inversible et donner sa matrice inverse $A^{-1}$.}
+    \reponse{$AB=BA = I$ donc $A$ est inversible et $\boxed{A^{-1}=B}$.}
+    \item \question{Montrer que $A^{-1}$ appartient à l'ensemble $S$.}
+    \reponse{$A^{-1}=B=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$ : $da-(-c)\times (-b)=ad-bc=1$ donc $\boxed{A^{-1}\in S}$.}
+  \end{enumerate}
+  \item \question{Soient $x$ et $y$ deux entiers relatifs. On note $x'$ et $y'$ les entiers relatifs tels que $\left(\substack {x'\\ y'}\right)=A\left(\substack {x\\ y}\right)$}
+  \reponse{Soient $x$ et $y$ deux entiers relatifs. On note $x'$ et $y'$ les entiers relatifs tels que $\begin{pmatrix}x'\\y'\end{pmatrix}=A\begin{pmatrix}x\\y\end{pmatrix}$.}
+  \begin{enumerate}
+    \item \question{Montrer que $x=dx'-by'$ On admet de même que $y=ay'-cx'$}
+    \reponse{$\begin{pmatrix}x'\\y'\end{pmatrix}=A\begin{pmatrix}x\\y\end{pmatrix}$.
+
+On en déduit, en multipliant à gauche par $B$ : 
+$B\begin{pmatrix}x'\\y'\end{pmatrix}=BA\begin{pmatrix}x\\y\end{pmatrix}
+= \begin{pmatrix}x\\y\end{pmatrix}$ puisque $BA=I$.
+
+Alors : $\begin{pmatrix}x\\y\end{pmatrix}=B\begin{pmatrix}x'\\y'\end{pmatrix}=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\begin{pmatrix}x'\\y'\end{pmatrix}$.
+
+On en déduit $\boxed{\begin{cases}x=dx'-by'\\y=-cx'+ay'\end{cases}}$.}
+    \item \question{On note $D$ le PGCD de $x$ et $y$ et on note $D'$ le PGCD de $x'$ et $y'$. Montrer que $D=D'$.}
+    \reponse{On note $D$ le PGCD de $x$ et $y$ et on note $D'$ le PGCD de $x'$ et $y'$. 
+		
+$D'$ divise donc $x'$ et $y'$ donc divise $x=dx'-by'$ et $y=-cx'+ay'$ ; $D'$ divise donc $D$.
+
+De même : $\begin{cases}x'=ax+by\\y'=cx+dy\end{cases}$ donc $D$ qui divise $x$ et $y$ divise aussi $x'$ et $y'$ et divise alors aussi leur PGCD $D'$.
+		
+$D$ divise $D'$ et $D'$ divise $D$ donc $\boxed{D=D'}$.}
+  \end{enumerate}
+  \item \question{On considère les suites d'entiers naturels $\left(x_n\right)$ et $(y_n)$ définies par : $x_0=2019$, $y_0=673$ et pour tout entier naturel $n$ : $\left\{\begin{array}{l}
+	x_{n+1}=2x_n+3y_n\\
+	y_{n+1}=x_n+2y_n
+	\end{array}\right.$
+	
+	En utilisant la question précédente, déterminer, pour tout entier naturel $n$, le PGCD des entiers $x_n$ et $y_n$.}
+  \reponse{On considère les suites d'entiers naturels $\left(x_n\right)$ et $(y_n)$ définies par : $x_0=2019$, $y_0=673$ et pour tout entier naturel $n$ : $\left\{\begin{array}{l}
+	x_{n+1}=2x_n+3y_n\\
+	y_{n+1}=x_n+2y_n
+	\end{array}\right.$
+
+On a $\begin{pmatrix}x_{n+1}\\y_{n+1}\end{pmatrix}=A\begin{pmatrix}x_n\\y_n\end{pmatrix}$ avec $A=\begin{pmatrix}2&3\\1&2\end{pmatrix}\in S$ car $2\times 2-1\times 3=1$.
+
+Nous sommes donc dans la situation précédente.
+
+On en déduit que $\text{PGCD}\left(x_{n+1}~;~y_{n+1}\right)=\text{PGCD}\left(x_n~;~y_n\right)$.
+
+En cascade, on en déduit que ce PGCD est celui de $x_0=2019$ et de $y_0=673$. 
+
+Or $2019=3\times 673$ donc leur PGCD est 673.
+
+On en déduirait (par récurrence) que, pour tout $n$, $\boxed{\text{PGCD}\left(x_n~;~y_n\right)=673}$}
+\end{enumerate}
+}

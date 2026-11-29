@@ -1,0 +1,167 @@
+\uuid{tB8t}
+\titre{Bac S – Nouvelle-Calédonie, février 2020 – Exercice 3}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Trigonométrie}
+\theme{baccalauréat S, annales APMEP}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{\textbf{Les PARTIES A et B peuvent être traitées de manière indépendante.} 
+
+\bigskip
+
+\textbf{PARTIE A}
+
+\medskip 
+
+On considère l'équation suivante: 
+
+\[(E) :\quad  z^3 + 2\left(\sqrt{2} - 1\right)z^2 + 4\left(1 - \sqrt{2}\right)z - 8 = 0,\] 
+
+ayant pour inconnue le nombre complexe $z$.}
+\begin{enumerate}
+  \item \question{Démontrer que, pour tout nombre complexe $z$, 
+
+\[(z - 2)\left(z^2 + 2\sqrt{2}z + 4\right) = z^3 + 2\left(\sqrt{2} - 1\right)z^2 + 4\left(1 - \sqrt{2}\right)z - 8.\]}
+  \reponse{$(z - 2)\left(z^2 + 2\sqrt{2}z + 4\right) 
+=z^3 + 2\sqrt{2}z^2 + 4z -2z^2 -4\sqrt{2}z - 8\\
+\phantom{(z - 2)\left(z^2 + 2\sqrt{2}z + 4\right)}
+= z^3 + \left (2\sqrt{2}-2\right ) z^2 + \left (4 - 4\sqrt{2}\right )z - 8\\
+\phantom{(z - 2)\left(z^2 + 2\sqrt{2}z + 4\right)}
+= z^3 + 2\left(\sqrt{2} - 1\right)z^2 + 4\left(1 - \sqrt{2}\right)z - 8$}
+  \item \question{Résoudre dans $\C$ l'équation $(E)$ en donnant ses solutions sous forme algébrique.}
+  \reponse{On résout dans $\C$ l'équation $(E)$.
+
+$(E) \iff (z - 2)\left(z^2 + 2\sqrt{2}z + 4\right) =0
+\iff z - 2=0\text{ ou } z^2 + 2\sqrt{2}z + 4 = 0$
+
+\begin{itemize}
+\item L'équation $z-2=0$ a pour solution $z_1=2$.
+\item On résout l'équation $(E')$: $z^2 + 2\sqrt{2}z + 4 = 0$.
+
+$\Delta = \left (2\sqrt{2}\right )^2 - 4\times 1 \times 4 = 8-16 = -8 = -\left (2\sqrt{2}\right )^2$
+
+Donc l'équation $(E')$ admet deux solutions complexes conjuguées\\
+$z_2=\dfrac{-b+\mathrm{i}\sqrt{-\Delta}}{2a}= \dfrac{-2\sqrt{2} +\mathrm{i} \times 2\sqrt{2}}{2} = -\sqrt{2}+\mathrm{i}\sqrt{2}$
+et $z_3=\overline{z_2} = -\sqrt{2}-\mathrm{i}\sqrt{2}$.
+\end{itemize}
+
+L'ensemble des solutions de  $(E)$ est donc:
+$\left \lbrace z_1=2~;~z_2=-\sqrt{2}+\mathrm{i}\sqrt{2}~;~z_3=-\sqrt{2}-\mathrm{i}\sqrt{2}\rule{0pt}{12pt}\right \rbrace$.}
+  \item \question{Écrire toutes les solutions de l'équation $(E)$
+ sous forme exponentielle.}
+  \reponse{\begin{itemize}
+\item $z_1=2=2\mathrm{e}^{0}$
+\item $z_2=-\sqrt{2}+\mathrm{i}\sqrt{2}$
+\begin{itemize}
+\item $\left |z_2\right |= \displaystyle\sqrt{\left (-\sqrt{2}\right )^2+ \left (\sqrt{2}\right )^2}=\sqrt{4}=2$
+\item $z_2= 2\left ( -\dfrac{\sqrt{2}}{2} + \mathrm{i} \dfrac{\sqrt{2}}{2}\right )
+= 2 \left (\cos \dfrac{3\pi}{4} + \mathrm{i} \sin \dfrac{3\pi}{4}\right )$
+\end{itemize}
+Donc $z_2 = 2\mathrm{e}^{\mathrm{i}\frac{3\pi}{4}}$
+\item $z_3 = \overline{z_2} = 2\mathrm{e}^{-\mathrm{i}\frac{3\pi}{4}}$
+\end{itemize}
+
+\bigskip
+
+\textbf{PARTIE B}
+
+\medskip 
+
+Dans cette partie, on cherche à déterminer les valeurs exactes de 
+$\cos \left(\dfrac{3\pi}{8}\right)$ et $\sin \left(\dfrac{3\pi}{8}\right)$. 
+
+On munit le plan complexe d'un repère orthonormé direct $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$. 
+
+On considère les points A et B du plan complexe d'affixes respectives $z_{\text{A}} = 2$ et $z_{\text{B}} = 2\mathrm{e}^{\text{i}\frac{3\pi}{4}}$
+et I le milieu du segment [AB] d'affixe $z_{\text{I}}$. 
+
+\begin{center}
+
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[lightgray] (-3,-1) grid[step=1] (3,3);
+\draw (-3,0)--(3,0) (0,-1)--(0,3);
+\foreach \i in {-3,...,3} \draw (\i,-0.0703)--(\i,0.0703);
+\foreach \i in {-1,...,3} \draw (-0.0703,\i)--(0.0703,\i);
+\node[below left] at (0,0) {O};
+\draw[->,>={Stealth[length=4pt,width=4pt]},line width=1.8pt] (0,0)--(1,0);
+\draw[->,>={Stealth[length=4pt,width=4pt]},line width=1.8pt] (0,0)--(0,1);
+\node[below right] at (1,0) {$\overrightarrow{u}$};
+\node[left] at (0,1) {$\overrightarrow{v}$};
+\begin{scope}[blue]
+\draw[dashed] (-20:2) arc (-20:150:2);
+\draw (0,0)--(2,0)--(135:2)--cycle;
+\draw (0,0)--(0.293,0.707);
+\fill (2,0) circle (2pt) (135:2) circle (2pt) (0.293,0.707) circle (2pt);
+\node[below right] at (2,0) {A};
+\node[above left] at (135:2) {B};
+\node[above right] at (0.293,0.707) {I};
+\end{scope}
+\end{tikzpicture}
+\end{center}}
+\end{enumerate}
+\texte{\textbf{PARTIE B}
+
+\medskip 
+
+Dans cette partie, on cherche à déterminer les valeurs exactes de 
+$\cos \left(\dfrac{3\pi}{8}\right)$ et $\sin \left(\dfrac{3\pi}{8}\right)$. 
+
+On munit le plan complexe d'un repère orthonormé direct $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$. 
+
+On considère les points A et B du plan complexe d'affixes respectives $z_{\text{A}} = 2$ et $z_{\text{B}} = 2\mathrm{e}^{\text{i}\frac{3\pi}{4}}$
+et I le milieu du segment [AB] d'affixe $z_{\text{I}}$.}
+\begin{enumerate}
+  \item \question{Démontrer que le triangle OAB est un triangle isocèle.}
+  \reponse{$\text{OA}=\left | z_{\text A}\right | = 2$
+et
+$\text{OB}=\left | z_{\text B}\right | = \left | 2 \mathrm{e}^{\mathrm{i}\frac{3\pi}{4}}\right | =  2$
+
+Donc $\text{OA} = \text{OB}$ et donc le triangle OAB est isocèle de sommet principal O.}
+  \item \question{Démontrer qu'une mesure de l'angle $\left(\overrightarrow{u}~;~\overrightarrow{\text{OI}}\right)$ est $\dfrac{3\pi}{8}$.}
+  \reponse{\begin{itemize}
+\item Le point I est le milieu de [AB] donc (OI) est une médiane du triangle OAB. Comme ce triangle est isocèle en O, cette médiane est aussi bissectrice.
+
+Donc, à $2\pi$ près, 
+$\left ( \overrightarrow{\text{OA}}~,~ \overrightarrow{\text{OI}}\right ) = \dfrac{1}{2}\left ( \overrightarrow{\text{OA}}~,~ \overrightarrow{\text{OB}}\right )$. 
+
+Mais $z_{\text A} = 2$ donc $\overrightarrow{\text{OA}} = 2\overrightarrow{u}$.
+
+On peut donc dire que  $\left ( \overrightarrow{u}~,~ \overrightarrow{\text{OI}}\right ) = \dfrac{1}{2}\left ( \overrightarrow{u}~,~ \overrightarrow{\text{OB}}\right )$.
+
+\item $z_{\text B} = 2 \mathrm{e}^{\mathrm{i}\frac{3\pi}{4}}$ donc $\dfrac{3\pi}{4}$ est un argument de $z_{\text B}$, donc à $2\pi$ près, $\left ( \overrightarrow{u}~,~ \overrightarrow{\text{OB}}\right ) = \dfrac{3\pi}{4}$.
+\end{itemize}
+
+On en déduit donc qu'une mesure de l'angle $\left ( \overrightarrow{u}~,~ \overrightarrow{\text{OI}}\right )$ est $\dfrac{1}{2}\times \dfrac{3\pi}{4}$ soit $\dfrac{3\pi}{8}$.}
+  \item \question{Déterminer la forme algébrique de l'affixe $z_{\text{I}}$ puis le module de $z_{\text{I}}$.}
+  \reponse{D'après la partie A, on sait que $-\sqrt{2} + \mathrm{i} \sqrt{2}=2\mathrm{e}^{\mathrm{i}\frac{3\pi}{4}}$ donc $z_{\text B}=-\sqrt{2} + \mathrm{i} \sqrt{2}$.
+
+Le point I est le milieu de [AB], donc
+$z_{\text I} = \dfrac{z_{\text A} + z_{\text B}}{2} = \dfrac{2-\sqrt{2}+\mathrm{i}\sqrt{2}}{2} = \dfrac{2-\sqrt{2}}{2} +\mathrm{i}\dfrac{\sqrt{2}}{2}$.
+
+\smallskip
+
+$\left |z_{\text I} \right | 
+= \displaystyle\sqrt{ \left (\dfrac{2-\sqrt{2}}{2}\right )^2 +\left (\dfrac{\sqrt{2}}{2}\right )^2}
+= \displaystyle\sqrt{\dfrac{4-4\sqrt{2}+2}{4} + \dfrac{2}{4}}
+= \displaystyle\sqrt{\dfrac{8-4\sqrt{2}}{4}}
+= \displaystyle\sqrt{2-\sqrt{2}}$}
+  \item \question{En déduire les valeurs exactes de $\cos \left(\dfrac{3\pi}{8}\right)$ et $\sin \left(\dfrac{3\pi}{8}\right)$.}
+  \reponse{D'après les questions précédentes, le nombre $z_{\text I}$ a pour argument $\dfrac{3\pi}{8}$ et pour module $\displaystyle\sqrt{2-\sqrt{2}}$ donc
+$z_{\text I} = \displaystyle\sqrt{2-\sqrt{2}} \left (\cos \dfrac{3\pi}{8} + \mathrm{i} \sin \dfrac{3\pi}{8}  \right )$.
+
+En utilisant les formes algébrique et trigonométrique de $z_{\text I}$, on a donc:
+
+$\displaystyle\sqrt{2-\sqrt{2}} \left (\cos \dfrac{3\pi}{8} + \mathrm{i} \sin \dfrac{3\pi}{8}  \right ) =\dfrac{2-\sqrt{2}}{2} +\mathrm{i}\dfrac{\sqrt{2}}{2}$. 
+
+On en déduit que 
+$\cos \dfrac{3\pi}{8} = \dfrac{2-\sqrt{2}}{2\displaystyle\sqrt{2-\sqrt{2}}} = \dfrac{\displaystyle\sqrt{2-\sqrt{2}}}{2}$
+et que
+$\sin \dfrac{3\pi}{8} = \dfrac{\sqrt{2}}{2\displaystyle\sqrt{2-\sqrt{2}}}$}
+\end{enumerate}
+}

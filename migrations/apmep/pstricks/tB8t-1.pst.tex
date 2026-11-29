@@ -1,0 +1,17 @@
+\def\xmin {-3}   \def\xmax {3}
+\def\ymin {-1}   \def\ymax {3}
+\psset{unit=1cm,radius=2pt,nodesep=0pt}
+\begin{pspicture}(\xmin,\ymin)(\xmax,\ymax)
+
+\psgrid[subgriddiv=1,  gridlabels=0, gridcolor=lightgray] 
+\psaxes[arrowsize=3pt 3, ticksize=-2pt 2pt, labels=none](0,0)(\xmin,\ymin)(\xmax,\ymax)
+\uput[dl](0,0){O}
+\psaxes[linewidth=1.8pt]{->}(0,0)(1,1)[$\overrightarrow{u\,}$,d][$\overrightarrow{v\,}$,180]
+\psset{linecolor=blue} \blue
+\psarc[linestyle=dashed](0,0){2}{-20}{150}
+\Cnode*(2,0){A} \uput[dr](A){A}
+\Cnode*(2;135){B} \uput[ul](B){B}
+\psline(0,0)(A)(B)(0,0)
+\Cnode*(0.293,0.707){I} \uput[ur](I){I}
+\psline(0,0)(I)
+\end{pspicture}

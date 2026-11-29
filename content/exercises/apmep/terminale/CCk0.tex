@@ -1,0 +1,159 @@
+\uuid{CCk0}
+\titre{Bac S – Polynésie, septembre 2020 – Exercice 4 (enseignement obligatoire)}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Géométrie}
+\theme{baccalauréat S, annales APMEP, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Le plan complexe est muni d'un repère orthonormé direct $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$.
+
+\smallskip
+
+On considère la suite de nombres complexes $\left(z_n\right)$ définie par :
+
+\[z_0 = 0 \:\:\text{et pour tout entier naturel}\: n,\: z_{n+1} = (1 + \text{i})z_n - \text{i}.\]
+
+Pour tout entier naturel $n$, on note $A_n$ le point d'affixe $z_n$.
+
+On note B le point d'affixe $1$.}
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item \question{Montrer que $z_1 = -\text{i}$ et que $z_2 = 1 - 2\text{i}$.}
+    \reponse{$z_1 =\left (1+\mathrm{i}\right )z_0-\mathrm{i} = \left (1+\mathrm{i}\right )\times 0 -\mathrm{i} = - \mathrm{i}$
+
+$z_2 =\left (1+\mathrm{i}\right )z_1-\mathrm{i} = \left (1+\mathrm{i}\right )\times (-\mathrm{i}) -\mathrm{i} 
+= -\mathrm{i} +1-\mathrm{i}= 1- 2\mathrm{i}$}
+    \item \question{Calculer $z_3$.}
+    \reponse{$z_3 =\left (1+\mathrm{i}\right )z_2-\mathrm{i} = \left (1+\mathrm{i}\right )\left (1-2\mathrm{i}\right ) -\mathrm{i} 
+= 1 +\mathrm{i} -2\mathrm{i} +2-\mathrm{i} = 3-2\mathrm{i}$}
+    \item \question{Sur la copie, placer les points B, $A_1$,  $A_2$ et $A_3$ dans le repère orthonormé direct $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$.}
+    \reponse{On place les points B, A$_1$,  A$_2$ et A$_3$ dans le repère orthonormé direct $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$:
+
+\begin{center}
+
+\begin{tikzpicture}[x=1cm,y=1cm]
+\clip (-2,-3) rectangle (4,2);
+\draw[lightgray] (-2,-3) grid[step=1] (4,2);
+\draw[->,>={Stealth[length=4pt,width=4pt]}] (-2,0)--(4,0);
+\draw[->,>={Stealth[length=4pt,width=4pt]}] (0,-3)--(0,2);
+\foreach \i in {-2,...,4} \draw (\i,-0.0703)--(\i,0.0703);
+\foreach \i in {-3,...,2} \draw (-0.0703,\i)--(0.0703,\i);
+\node[below left] at (0,0) {O};
+\draw[->,>={Stealth[length=4pt,width=4pt]},line width=1.8pt] (0,0)--(1,0);
+\draw[->,>={Stealth[length=4pt,width=4pt]},line width=1.8pt] (0,0)--(0,1);
+\node[above] at (0.5,0) {$\overrightarrow{u}$};
+\node[left] at (0,0.5) {$\overrightarrow{v}$};
+\draw[blue] (1,0)--(0,-1)--(1,-2)--cycle;
+\fill[blue] (0,-1) circle (2pt) (1,-2) circle (2pt) (3,-2) circle (2pt) (1,0) circle (2pt);
+\node[blue,below left] at (0,-1) {A$_1$};
+\node[blue,below left] at (1,-2) {A$_2$};
+\node[blue,below right] at (3,-2) {A$_3$};
+\node[blue,above right] at (1,0) {B};
+\end{tikzpicture}
+\end{center}}
+    \item \question{Démontrer que le triangle B$A_1A_2$ est isocèle rectangle.}
+    \reponse{On démontre que le triangle BA$_1$A$_2$ est isocèle rectangle.
+
+\begin{itemize}
+\item $\text{BA}_1 = \left |z_1-1\right | = \left |-\mathrm{i} -1\right | = \sqrt{2}$
+
+$\text{A}_1\text{A}_2 = \left |z_2- z_1\right | = \left |1-2\mathrm{i} +\mathrm{i} \right | = \left |1-\mathrm{i}\right |= \sqrt{2}$
+
+Donc le triangle BA$_1$A$_2$ est isocèle.
+
+\item BA$_2 = \left | 1-2\mathrm{i} - 1\right | = \left |-2\mathrm{i}\right |=2$
+
+$\text{BA}_1^2 + \text{A}_1\text{A}_2^2 = \left (\sqrt{2}\right )^2 + \left (\sqrt{2}\right )^2 = 2+2=4= \text{BA}_2^2$ donc, d'après la réciproque du théorème de Pythagore, le triangle BA$_1$A$_2$ est rectangle en A$_1$. 
+\end{itemize}
+
+On a donc démontré que le triangle  BA$_1$A$_2$ était isocèle rectangle en A$_1$.}
+  \end{enumerate}
+  \item \question{Pour tout entier naturel $n$, on pose $u_n = \left|z_n - 1\right|$.}
+  \begin{enumerate}
+    \item \question{Démontrer que pour tout entier naturel $n$, on a $u_{n+1} = \sqrt{2}u_n$.}
+    \reponse{$u_{n+1} = \left|z_{n+1} - 1\right|
+= \left | \left (1+\mathrm{i}\right ) z_n -\mathrm{i} -1\right |
+= \left | \left (1+\mathrm{i}\right ) z_n - \left (1+\mathrm{i}\right )\right |
+= \left | \left (1+\mathrm{i}\right ) \left (z_n-1\right ) \right |
+= \left |1+\mathrm{i} \right |\times \left |z_n-1\right |\\
+\phantom{u_{n+1}}
+= \sqrt{2}\,u_n$	 pour tout entier naturel $n$.}
+    \item \question{Déterminer à partir de quel entier naturel $n$, la distance B$A_n$ est strictement supérieure à 1000. On détaillera la démarche choisie.}
+    \reponse{La distance BA$_n$ est égale à $\left | z_n - 1 \right |$ soit $u_n$.
+		
+$u_0 = \left | z_0-1\right | =  \left | 0-1\right | = \left | -1\right | =1$
+		
+Pour tout $n$, $u_{n+1} = \sqrt{2}\,u_n$ donc la suite $(u_n)$ est géométrique de premier terme $u_0=1$ et de raison $q=\sqrt{2}$ donc, pour tout $n$, $u_n=u_0\times q^n = 1 \times \left (\sqrt{2}\right )^n = \left (\sqrt{2}\right )^n$.
+
+On cherche $n$ tel que $u_n>1000$ donc on résout l'inéquation $\left (\sqrt{2}\right )^n > 1000$:
+
+$\left (\sqrt{2}\right )^n > 1000
+\iff
+\ln\left ( \left (\sqrt{2}\right )^n\right ) > \ln \left ( 1000\right )
+\iff
+n\times \ln\left ( \sqrt{2}\right ) > \ln \left ( 1000\right )
+\iff
+n > \dfrac{\ln \left ( 1000\right )}{\ln\left ( \sqrt{2}\right )}
+$
+		
+$ \dfrac{\ln \left ( 1000\right )}{\ln\left ( \sqrt{2}\right )} \approx 19,9$ donc la distance BA$_n$ est supérieure à 1000 à partir de $n=20$.}
+  \end{enumerate}
+  \item
+  \begin{enumerate}
+    \item \question{Déterminer la forme exponentielle du nombre complexe $1 + \text{i}$.}
+    \reponse{$1 + \mathrm{i} = \sqrt{2} \left ( \frac{\sqrt{2}}{2} + \mathrm{i} \frac{\sqrt{2}}{2}\right )
+		= \sqrt{2} \left (\cos \frac{\pi}{4} + \mathrm{i} \sin \frac{\pi}{4}\right )
+		= \sqrt{2} \mathrm{e}^{\mathrm{i} \frac{\pi}{4}}$}
+    \item \question{Démontrer par récurrence que pour tout entier naturel $n$, $z_n = 1 - \left(\sqrt{2}\right)^n \text{e}^{\text{i}\frac{n\pi}{4}}$.}
+    \reponse{Soit $\mathcal{P}_n$ la propriété $z_n = 1 - \left(\sqrt{2}\right)^n \mathrm{e}^{\mathrm{i}\frac{n\pi}{4}}$. 
+		
+\begin{itemize}
+\item \textbf{Initialisation}
+
+Pour $n=0$, $z_n = z_0 = 0$ et 
+$1 - \left(\sqrt{2}\right)^n \mathrm{e}^{\mathrm{i}\frac{n\pi}{4}}
+= 1 - \left(\sqrt{2}\right)^0 \mathrm{e}^{\mathrm{i}\frac{0\times\pi}{4}}
+= 1-1=0$
+
+Donc la propriété est vraie au rang 0.
+
+\item \textbf{Hérédité}
+
+On suppose la propriété vraie au rang $n\geqslant 0$, c'est-à-dire $z_n = 1 - \left(\sqrt{2}\right)^n \mathrm{e}^{\mathrm{i}\frac{n\pi}{4}}$. 
+
+$z_{n+1} = \left (1+\mathrm{i}\right )z_n-\mathrm{i}
+= \sqrt{2}\mathrm{e}^{\mathrm{i}\frac{\pi}{4}} \times \left ( 1 - \left(\sqrt{2}\right)^n \mathrm{e}^{\mathrm{i}\frac{n\pi}{4}}\right )-\mathrm{i}
+= \sqrt{2}\mathrm{e}^{\mathrm{i}\frac{\pi}{4}} - \left (\sqrt{2}\right )^{n+1} \mathrm{e}^{\mathrm{i}\frac{(n+1)\pi}{4}} - \mathrm{i}\\
+\phantom{z_{n+1}}
+= 1+\mathrm{i} - \left (\sqrt{2}\right )^{n+1} \mathrm{e}^{\mathrm{i}\frac{(n+1)\pi}{4}} - \mathrm{i}
+= 1 - \left (\sqrt{2}\right )^{n+1} \mathrm{e}^{\mathrm{i}\frac{(n+1)\pi}{4}}
+$ 
+
+donc la propriété est vraie au rang $n+1$.
+
+\item \textbf{Conclusion}
+
+La propriété est vraie au rang 0, et elle est héréditaire pour tout $n\geqslant 0$; d'après le principe de récurrence, elle est vraie pour tout entier naturel $n$.
+\end{itemize}		
+		
+Donc, pour tout $n$ de $\N$, $z_n = 1 - \left(\sqrt{2}\right)^n \mathrm{e}^{\mathrm{i}\frac{n\pi}{4}}$.}
+    \item \question{Le point $A_{2020}$ appartient-il à l'axe des abscisses ? Justifier.}
+    \reponse{Le point A$_{2020}$ a pour affixe $z_{2020} = 1 - \left(\sqrt{2}\right)^{2020} \mathrm{e}^{\mathrm{i}\frac{2020 \pi}{4}}$.
+		
+$\dfrac{2020\pi}{4} = 505\pi = 252\times 2\pi + \pi$
+donc $\mathrm{e}^{\mathrm{i}\frac{2020 \pi}{4}} = \mathrm{e}^{\mathrm{i} ( 252\times 2\pi + \pi)}
+=\left ( \mathrm{e}^{\mathrm{i} 2\pi}\right )^{252} \times \mathrm{e}^{\mathrm{i}\pi}
+=1^{252}\times \mathrm{e}^{\mathrm{i}\pi} = -1$
+		
+$z_{2020 }= 1- \left(\sqrt{2}\right)^{2020}\times (-1)
+=1+	\left(\sqrt{2}\right)^{2020}$ est un réel donc le point A$_{2020}$ appartient à l'axe des abscisses.}
+  \end{enumerate}
+\end{enumerate}
+}

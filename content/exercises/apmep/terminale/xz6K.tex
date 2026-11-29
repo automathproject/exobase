@@ -1,0 +1,67 @@
+\uuid{xz6K}
+\titre{Bac S – Antilles-Guyane 7 septembre 2017 – Exercice 2}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Géométrie}
+\theme{baccalauréat S, annales APMEP, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Soit la suite de nombres complexes $\left(z_n\right)$ définie par
+
+\[\left\{\begin{array}{l c l}
+z_0& =& 100\\
+z_{n+1}& =&\dfrac{\text{i}}{3}z_n\quad \text{ pour tout entier naturel }\:n.
+\end{array}\right.\]
+
+Le plan est muni d'un repère orthonormé direct $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$.
+
+Pour tout entier naturel $n$, on note $M_n$ le point d'affixe $z_n$.}
+\begin{enumerate}
+  \item \question{Démontrer que, pour tout entier naturel $n$, les points O, $M_n$ et $M_{n+2}$ sont alignés.}
+  \reponse{Les points $M_n$ et $M_{n+2}$ ont pour affixes  $z_n$ et $z_{n+2}$.
+
+$z_{n+2} = \dfrac{\mathrm{i}}{3} z_{n+1} = \dfrac{\mathrm{i}}{3} \left ( \dfrac{\mathrm{i}}{3} z_n\right ) = \dfrac{\mathrm{i}^2}{9} z_n = -\dfrac{1}{9} z_n$
+
+Le vecteur $\overrightarrow{\text{O}M_{n+2}}$ a pour affixe $z_{n+2}$ et le vecteur $\overrightarrow{\text{O}M_{n}}$ a pour affixe $z_n$; or $z_{n+2} = -\dfrac{1}{9} z_n$ donc $\overrightarrow{\text{O}M_{n+2}} = -\dfrac{1}{9} \overrightarrow{\text{O}M_{n}}$. Les vecteurs $\overrightarrow{\text{O}M_{n+2}}$ et $\overrightarrow{\text{O}M_{n}}$ sont colinéaires donc les points O, $M_n$ et $M_{n+2}$ sont alignés quel que soit $n$.}
+  \item \question{On rappelle qu'un disque de centre A et de rayon $r$, où $r$ est un nombre réel positif, est l'ensemble des points $M$ du plan tels que $\text{A}M \leqslant r$.
+
+Démontrer que, à partir d'un certain rang, tous les points $M_n$ appartiennent au disque
+de centre O et de rayon 1.}
+  \reponse{Le point $M_n$ appartient au disque de centre O et de rayon 1 si $\text{O}M_n \leqslant 1$.
+On sait que $\text{O}M_n = |z_n|$.
+
+Soit $(d_n)$ la suite définie pour tout $n$ par $d_n=|z_n|$.
+
+On sait que $z_{n+1} = \dfrac{\mathrm{i}}{3} z_n$ donc $\left |  z_{n+1} \right | = \left |  \dfrac{\mathrm{i}}{3} z_n\right | = \left | \dfrac{\mathrm{i}}{3} \right | \times \left |z_n\right | = \dfrac{1}{3} \left |z_n\right |$; donc, pour tout $n$, $d_{n+1}=\dfrac{1}{3} d_n$.
+
+De plus, $d_0=\left |z_0\right | = 100$.
+
+La suite $(d_n)$ est définie par $d_0=100$ et $d_{n+1} = \dfrac{1}{3} d_n$, pour tout $n$. \\
+Donc la suite $(d_n)$ est  une suite géométrique de premier terme $d_0=100$ et de raison $q=\dfrac{1}{3}$.
+
+\begin{itemize}
+
+\item $-1 < q < 1$ donc la suite $(d_n)$ est convergente et a pour limite 0. \\
+D'après la définition de la limite d'une suite, on peut déduire que l'intervalle $\texttt{[} 0~;~1\texttt{[}$ contient tous les termes de la suite à partir d'un certain rang, ce qui répond à la question.
+
+\item On peut également déterminer le rang $n$ à partir duquel tous les points sont situés dans le disque (\emph{mais ce n'était pas explicitement demandé dans l'exercice}).
+
+On cherche $n$ tel que $d_n<1$. La suite $(d_n)$ est géométrique de premier terme $d_0=100$ et de raison $q=\dfrac{1}{3}$ donc, pour tout $n$, $d_n=d_0\times q^n$ donc $d_n=100 \left ( \dfrac{1}{3}\right )^n$.
+
+On résout l'inéquation:
+
+$d_n<1 \iff 100 \left ( \dfrac{1}{3}\right )^n < 1 \iff \left ( \dfrac{1}{3}\right )^n < 0,01
+\iff \ln\left (\left ( \dfrac{1}{3}\right )^n \right )< \ln(0,01)
+\iff n\times \ln\left ( \dfrac{1}{3}\right )< \ln(0,01)\\
+\phantom{d_n<1}
+\iff n > \dfrac{\ln(0,01)}{\ln\left ( \frac{1}{3}\right )}$
+
+Or $\dfrac{\ln(0,01)}{\ln\left ( \frac{1}{3}\right )} \approx 4,2$ donc les points $M_n$ appartiennent au disque de centre O et de rayon 1 à partir de $n=5$.
+\end{itemize}}
+\end{enumerate}
+}

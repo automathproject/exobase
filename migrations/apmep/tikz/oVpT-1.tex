@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \n in {0,60,...,300}{
+ \begin{scope}[rotate=\n]
+ \draw (0,0)--(2,0)--(60:2)--cycle;
+ \draw (1,-.1)--(1,.1);
+ \end{scope}
+}
+\foreach \n in {30,90,...,330} \node at (\n:1.732) {$\times$};
+\node[below] at (0,0) {O};
+\node[right] at (2,0) {A$_6$};
+\node[above right] at (60:2) {B$_6$};
+\node[above left] at (120:2) {C$_6$};
+\node[left] at (180:2) {D$_6$};
+\node[below left] at (240:2) {E$_6$};
+\node[below right] at (300:2) {F$_6$};
+\draw (0.5,0) arc (0:60:0.5);
+\end{tikzpicture}

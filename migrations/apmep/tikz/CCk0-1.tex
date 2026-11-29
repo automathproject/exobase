@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\clip (-2,-3) rectangle (4,2);
+\draw[lightgray] (-2,-3) grid[step=1] (4,2);
+\draw[->,>={Stealth[length=4pt,width=4pt]}] (-2,0)--(4,0);
+\draw[->,>={Stealth[length=4pt,width=4pt]}] (0,-3)--(0,2);
+\foreach \i in {-2,...,4} \draw (\i,-0.0703)--(\i,0.0703);
+\foreach \i in {-3,...,2} \draw (-0.0703,\i)--(0.0703,\i);
+\node[below left] at (0,0) {O};
+\draw[->,>={Stealth[length=4pt,width=4pt]},line width=1.8pt] (0,0)--(1,0);
+\draw[->,>={Stealth[length=4pt,width=4pt]},line width=1.8pt] (0,0)--(0,1);
+\node[above] at (0.5,0) {$\overrightarrow{u}$};
+\node[left] at (0,0.5) {$\overrightarrow{v}$};
+\draw[blue] (1,0)--(0,-1)--(1,-2)--cycle;
+\fill[blue] (0,-1) circle (2pt) (1,-2) circle (2pt) (3,-2) circle (2pt) (1,0) circle (2pt);
+\node[blue,below left] at (0,-1) {A$_1$};
+\node[blue,below left] at (1,-2) {A$_2$};
+\node[blue,below right] at (3,-2) {A$_3$};
+\node[blue,above right] at (1,0) {B};
+\end{tikzpicture}

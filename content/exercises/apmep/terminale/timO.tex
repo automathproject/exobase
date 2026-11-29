@@ -1,0 +1,112 @@
+\uuid{timO}
+\titre{Bac S – Métropole 12 septembre 2017 – Exercice 2}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Géométrie}
+\theme{baccalauréat S, annales APMEP}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Le plan complexe est rapporté à un repère orthonormé $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$. À tout point $M$ d'affixe $z$, on associe le point $M'$ d'affixe 
+
+\[z' = - z^2 + 2z.\]
+
+Le point $M'$ est appelé image du point $M$.}
+\begin{enumerate}
+  \item \question{Résoudre dans l'ensemble $\C$ des nombres complexes l'équation :
+
+\[- z^2 + 2z - 2 = 0.\] 
+
+En déduire les affixes des points dont l'image est le point d'affixe 2.}
+  \reponse{On résout dans l'ensemble $\C$, $- z^2 + 2z - 2 = 0 \iff z^2 - 2z + 2 = 0 \iff $
+
+$(z - 1)^2 - 1 + 2 = 0 \iff (z - 1)^2 + 1 = 0 \iff (z - 1)^2 = \text{i}^2 \iff \left\{\begin{array}{l c l}
+z - 1&=&\text{i}\\
+\text{ou}&&\\
+z - 1&=&- \text{i} \end{array}\right.\iff \left\{\begin{array}{l c l}
+z &=&1 + \text{i}\\
+\text{ou}&&\\
+z &=&1 - \text{i} \end{array}\right.$
+
+L'ensemble des solutions complexes est donc $\left\{1 + \mathrm{i}~;~1 -  \mathrm{i} \rule{0pt}{10pt}\right\}$.
+
+Les points dont les images ont pour affixe $2$, vérifient :
+
+$z' = 2 \iff - z^2 + 2z = 2 \iff  - z^2 + 2z - 2 = 0$ : ce sont donc les points dont les affixes sont les solutions de l'équation ci-dessus.
+
+Les points d'affixe $1 + \text{i}$ et $1 - \text{i}$ ont pour image le point d'affixe réelle 2.}
+  \item \question{Soit $M$ un point d'affixe $z$ et $M'$ son image d'affixe $z'$. 
+
+On note $N$ le point d'affixe $z_N = z^2$.
+
+Montrer que $M$ est le milieu du segment $[NM']$.}
+  \reponse{On a donc $M(z)$,\, $M'\left(z' = - z^2 + 2z\right)$ et $N\left(z^2\right)$.
+
+Or $\dfrac{z_N + z_{M'}}{2} = \dfrac{- z^2 + 2z + z^2}{2} = \dfrac{2z}{2} = z$, ce qui montre que $M$ est le milieu du segment $\texttt{[} NM'\texttt{]}$.}
+  \item \question{Dans cette question, on suppose que le point $M$ ayant pour affixe $z$, appartient au cercle $\mathcal{C}$ de centre O et de rayon 1. On note $\theta$ un argument de $z$.}
+  \begin{enumerate}
+    \item \question{Déterminer le module de chacun des nombres complexes $z$ et $z_N$, ainsi qu'un argument de $z_N$ en fonction de $\theta$.}
+    \reponse{Puisque $\text{O}M  = 1$ et que l'un de ses arguments est $\theta$, on sait que $z = \mathrm{e}^{\text{i}  \theta}$. Donc $|z| = 1$.
+		
+Donc $\left|z_N \right| = \left|z^2\right| = |z|^2 = 1^2 = 1$.
+
+D'autre part on a arg$\left(z_N\right) = \arg\left(z^2 \right) = 2\text{arg}(z) = 2\theta$.}
+    \item \question{Sur la figure donnée en annexe ci-dessous, on a représenté un point $M$ sur le cercle $\mathcal{C}$.
+
+Construire sur cette figure les points $N$ et $M'$ en utilisant une règle et un compas (on laissera les traits de construction apparents).}
+    \reponse{$N$ appartient au cercle $\mathcal{C}$ ; on le construit avec le compas de telle sorte que $\overset{\frown}{M\text{A}} = \overset{\frown}{MN}$, A étant le point d'affixe 1.
+
+Il suffit ensuite de construire le symétrique de $N$ par rapport à $M$.}
+    \item \question{Soit A le point d'affixe 1. Quelle est la nature du triangle A$MM'$ ?
+
+\textbf{La dernière page contenant l'annexe est à rendre avec la copie}}
+    \reponse{On a vu que $MN = M\text{A} = MM'$.
+
+En particulier $M\text{A} = MM'$ montre que le triangle A$MM'$ est isocèle en $M$.
+
+Voir figure page 9.
+
+	
+
+\vspace{0.5cm}
+\begin{tikzpicture}[x=4cm,y=4cm]
+\draw[line width=1.25pt] (-1.1,0)--(1.1,0);
+\draw[line width=1.25pt] (0,-1.1)--(0,1.1);
+\foreach \i in {-1,1}{\draw[line width=1.25pt] (\i,-0.02)--(\i,0.02); \node[anchor=north,inner sep=2pt] at (\i,0) {\footnotesize $\i$}; \draw[line width=1.25pt] (-0.02,\i)--(0.02,\i); \node[anchor=east,inner sep=2pt] at (0,\i) {\footnotesize $\i$};}
+\node[anchor=north,inner sep=2pt] at (0,0) {\footnotesize $0$};
+\node[anchor=east,inner sep=2pt] at (0,0) {\footnotesize $0$};
+\draw (0,0) circle (1);
+\node[anchor=north west,inner sep=2pt] at (1,0) {A};
+\node[anchor=south east,inner sep=2pt] at (-0.8,0.6) {$\mathcal{C}$};
+\fill (25:1) circle (1.8pt);
+\node[anchor=south west,inner sep=2pt] at (25:1) {$M$};
+\draw (0,0)--(25:1); \draw (0,0)--(50:1);
+\draw[blue,line width=0.4pt] (25:1) circle (0.43);
+\draw[blue,line width=0.4pt] (50:1)--(25:1)--(1.15,0.053);
+\node[blue,anchor=south,inner sep=2pt] at (50:1) {$N$};
+\node[blue,anchor=north west,inner sep=2pt] at (1.15,0.053) {$M'$};
+\draw (0.1,0) arc (0:25:0.1);
+\node at (0.2,0.05) {$\theta$};
+\draw (0.3,0) arc (0:50:0.3);
+\node at (0.3,0.2) {$2\theta$};
+\end{tikzpicture}}
+  \end{enumerate}
+\end{enumerate}
+\texte{\begin{tikzpicture}[x=4cm,y=4cm]
+\draw[line width=1.25pt] (-1.1,0)--(1.1,0);
+\draw[line width=1.25pt] (0,-1.1)--(0,1.1);
+\foreach \i in {-1,1}{\draw[line width=1.25pt] (\i,-0.02)--(\i,0.02); \node[anchor=north,inner sep=2pt] at (\i,0) {\footnotesize $\i$}; \draw[line width=1.25pt] (-0.02,\i)--(0.02,\i); \node[anchor=east,inner sep=2pt] at (0,\i) {\footnotesize $\i$};}
+\node[anchor=north,inner sep=2pt] at (0,0) {\footnotesize $0$};
+\node[anchor=east,inner sep=2pt] at (0,0) {\footnotesize $0$};
+\draw (0,0) circle (1);
+\node[anchor=north west,inner sep=2pt] at (1,0) {A};
+\node[anchor=south east,inner sep=2pt] at (-0.8,0.6) {$\mathcal{C}$};
+\fill (25:1) circle (1.8pt);
+\node[anchor=south west,inner sep=2pt] at (25:1) {$M$};
+\node[anchor=north west,inner sep=2pt] at (0,0) {O};
+\end{tikzpicture}}
+}

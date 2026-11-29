@@ -1,0 +1,126 @@
+\uuid{g0BE}
+\titre{Bac S – Amérique du Nord, 28 mai 2019 – Exercice 4 (spécialité)}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Divisibilité, division euclidienne}
+\theme{baccalauréat S, annales APMEP, spécialité, matrices}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Deux matrices colonnes $\begin{pmatrix} x\\y \end{pmatrix}$ et $\begin{pmatrix} x'\\y' \end{pmatrix}$ à coefficients entiers sont dites congrues modulo 5 si et seulement si $\left\{\begin{array}{l} x \equiv x'~[5]\\ y\equiv y'~[5]  \end{array} \right.$.
+
+Deux matrices carrées d'ordre 2 $\begin{pmatrix} a&c\\b&d \end{pmatrix}$ et $\begin{pmatrix} a'&c'\\b'&d' \end{pmatrix}$ à coefficients entiers sont dites congrues modulo 5 si et seulement si $\left\{\begin{array}{l} a \equiv a'~[5]\\ b\equiv b'~[5] \\c \equiv c'~[5]\\ d\equiv d'~[5] \end{array} \right.$.
+
+\bigskip
+
+Alice et Bob veulent s'échanger des messages en utilisant la procédure décrite ci-dessous.
+
+\parbox{0.53\linewidth}{
+\begin{itemize}
+\item Ils choisissent une matrice M carrée d'ordre 2, à coefficients entiers.
+\item Leur message initial est écrit en lettres majuscules sans accent.
+\item Chaque lettre de ce message est remplacée par une matrice colonne $\begin{pmatrix} x\\y \end{pmatrix}$ déduite du tableau ci-contre : $x$ est le chiffre situé en haut de la colonne et $y$ est le chiffre situé à la gauche de la ligne; par exemple, la lettre \textsf{T} d'un message initial correspond à la matrice colonne $\begin{pmatrix} 4\\3 \end{pmatrix}$.
+\item On calcule une nouvelle matrice $\begin{pmatrix} x'\\y' \end{pmatrix}$ en multipliant $\begin{pmatrix} x\\y \end{pmatrix}$ à gauche par la matrice M : 
+	
+$\begin{pmatrix} x'\\y' \end{pmatrix} = \text{M} \begin{pmatrix} x\\y \end{pmatrix}$.	
+	\item On calcule $r'$ et $t'$ les restes respectifs des divisions euclidiennes de $x'$ et $y'$ par 5. 
+
+\end{itemize}} \hfill
+\begin{tabular}{|*{6}{>{\centering \arraybackslash \rule[-2.5ex]{0pt}{6.5ex}}m{6mm}|}} \hline 
+	&0&1&2&3&4 \\ \hline
+0	&\textsf{A}&\textsf{B}&\textsf{C}&\textsf{D}&\textsf{E} \\ \hline
+1	&\textsf{F}&\textsf{G}&\textsf{H}&\textsf{I}&\textsf{J} \\ \hline
+2	&\textsf{K}&\textsf{L}&\textsf{M}&\textsf{N}&\textsf{O} \\ \hline
+3	&\textsf{P}&\textsf{Q}&\textsf{R}&\textsf{S}&\textsf{T}\\ \hline
+4	&\textsf{U}&\textsf{V}&\textsf{X}&\textsf{Y}&\textsf{Z} \\ \hline 
+\multicolumn{6}{l}{~}\\
+		
+\multicolumn{6}{p{55mm}}{Remarque : la lettre \textsf{W} est remplacée par les deux lettres accolées \textsf{V}.}
+	\end{tabular}
+\begin{itemize}
+		\item On utilise le tableau ci-contre pour obtenir la nouvelle lettre correspondant à la matrice colonne $\begin{pmatrix} r'\\t' \end{pmatrix}$.
+\end{itemize}}
+\begin{enumerate}
+  \item \question{Bob et Alice choisissent la matrice $\text{M} = \begin{pmatrix} 1&2\\3&4 \end{pmatrix}$.}
+  \begin{enumerate}
+    \item \question{Montrer que la lettre «~\textsf{T}~» du message initial est codée par la lettre «~\textsf{U}~» puis coder le message «~\textsf{TE}~».}
+    \reponse{la lettre «~\textsf{T}~» est remplacée par $\begin{pmatrix} 4\\3 \end{pmatrix}$.
+		
+		$ M\begin{pmatrix} 4\\3 \end{pmatrix}=\begin{pmatrix} 1&2\\3&4 \end{pmatrix} \times \begin{pmatrix} 4\\3 \end{pmatrix}=\begin{pmatrix} 10\\24 \end{pmatrix}\equiv \begin{pmatrix} 0\\4 \end{pmatrix}~[5]$.
+		
+		On en déduit donc que la lettre «~\textsf{T}~» du message initial est codée par la lettre «~\textsf{U}~».
+		
+		\vspace{0.4cm}
+		la lettre «~\textsf{E}~» est remplacée par $\begin{pmatrix} 4\\0 \end{pmatrix}$.
+				
+		$ M\begin{pmatrix} 4\\0 \end{pmatrix}=\begin{pmatrix} 1&2\\3&4 \end{pmatrix} \times \begin{pmatrix} 4\\0 \end{pmatrix}=\begin{pmatrix} 4\\12 \end{pmatrix} \equiv \begin{pmatrix} 4\\2 \end{pmatrix}~[5]$.
+		
+		On en déduit donc que la lettre «~\textsf{E}~» du message initial est codée par la lettre «~\textsf{O}~».
+				
+		\vspace{0.4cm}
+		Finalement, le message «~\textsf{TE}~» est codé par «~\textsf{UO}~».}
+    \item \question{On pose $\text{P} = \begin{pmatrix} 3&1\\4&2 \end{pmatrix}$. Montrer que les matrices PM et $\text{I} = \begin{pmatrix} 1&0\\0&1 \end{pmatrix}$ sont congrues modulo 5.}
+    \reponse{$PM=\begin{pmatrix} 3&1\\4&2 \end{pmatrix} \times\begin{pmatrix} 1&2\\3&4 \end{pmatrix} =\begin{pmatrix} 6&10\\10&16 \end{pmatrix} \equiv \begin{pmatrix} 1&0\\0&1 \end{pmatrix}~[5]$. 		
+		On a donc bien $PM\equiv I~[5]$.}
+    \item \question{On considère A, A$'$ deux matrices d'ordre 2 à coefficients entiers congrues modulo 5 et 
+		
+$\text{Z} =\begin{pmatrix} x\\y \end{pmatrix}$, $\text{Z}' =\begin{pmatrix} x'\\y' \end{pmatrix}$ deux matrices colonnes à coefficients entiers congrues modulo 5. Montrer alors que les matrices AZ et A$'$Z$'$ sont congrues modulo 5.}
+    \reponse{Posons $\text{A} =\begin{pmatrix} a&c\\b&d \end{pmatrix}$ et $\text{A'} =\begin{pmatrix} a'&c'\\b'&d' \end{pmatrix}$
+
+$\text{AZ}=\begin{pmatrix} a&c\\b&d \end{pmatrix}\times \begin{pmatrix} x\\y \end{pmatrix}=\begin{pmatrix}
+ax+cy\\bx+dy
+\end{pmatrix}$ et, de même $\text{A'Z'}=\begin{pmatrix}
+a'x'+c'y'\\b'x'+d'y'
+\end{pmatrix}$
+
+On sait que $\left\{\begin{array}{l} a \equiv a'~[5]\\ b\equiv b'~[5] \\c \equiv c'~[5]\\ d\equiv d'~[5] \end{array} \right.$ et $\left\{\begin{array}{l} x \equiv x'~[5]\\ y\equiv y'~[5]  \end{array} \right.$
+
+Les congruences étant compatibles avec la multiplication et l'addition, on en déduit que: $\left\{\begin{array}{l} ax+cy \equiv a'x'+c'y'~[5]\\ bx+dy \equiv b'x'+d'y'~[5]  \end{array} \right.$
+
+Finalement, on a bien AZ~$\equiv$ A'Z'~[5].}
+  \end{enumerate}
+\end{enumerate}
+\texte{Dans ce qui suit on admet que si A, A$'$ sont deux matrices carrées d'ordre 2 à coefficients entiers congrues modulo 5 et si B, B$'$ sont deux matrices carrées d'ordre 2 à coefficients entiers congrues modulo 5 alors les matrices produit AB et A'B' sont congrues modulo 5.}
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item \question{On note $\text{X}= \begin{pmatrix} x_1\\times_2 \end{pmatrix}$ et $\text{Y} = \begin{pmatrix} y_1\\y_2 \end{pmatrix}$ deux matrices colonnes à coefficients entiers. Déduire des questions précédentes que si MX et Y sont congrues modulo 5 alors les matrices X et PY sont congrues modulo 5; ce qui permet de «~décoder~» une lettre chiffrée par la procédure utilisée par Alice et Bob avec la matrice M choisie.}
+    \reponse{$\text{MX} \equiv \text{Y}~[5]~\Longrightarrow~\text{PMX} \equiv \text{PY}~[5]$
+		
+		Or on a vu dans la question \textbf{1.c.} que $\text{PM}\equiv \text{I}~[5]$ avec I la matrice identité d'ordre 2. On en déduit que $\text{PMX} \equiv \text{IX}~[5] \equiv \text{X}~[5]$.
+		
+		Finalement on a bien $\text{MX} \equiv \text{Y}~[5]~\Longrightarrow~\text{X} \equiv \text{PY}~[5]$.}
+    \item \question{Décoder alors la lettre «~\textsf{D}~».}
+    \reponse{La lettre «~\textsf{D}~» est remplacée par $\begin{pmatrix} 3\\0 \end{pmatrix}$.
+				
+		$ P\begin{pmatrix} 3\\0 \end{pmatrix}=\begin{pmatrix} 3&1\\4&2 \end{pmatrix} \times \begin{pmatrix} 3\\0 \end{pmatrix}=\begin{pmatrix} 9\\12 \end{pmatrix}\equiv \begin{pmatrix} 4\\2 \end{pmatrix}~[5]$.
+				
+		On en déduit donc que la lettre «~\textsf{D}~» du message codé est décodée par la lettre «~\textsf{O}~».}
+  \end{enumerate}
+  \item \question{On souhaite déterminer si la matrice $\text{R}=\begin{pmatrix} 1&2\\4&3	\end{pmatrix}$ peut être utilisée pour coder un message.}
+  \begin{enumerate}
+    \item \question{On pose $\text{S} = \begin{pmatrix} 2&2\\4&4	\end{pmatrix}$. Vérifier que la matrice RS et la matrice $\begin{pmatrix} 0&0\\0&0	\end{pmatrix}$ sont congrues modulo 5.}
+    \reponse{$RS=\begin{pmatrix} 1&2\\4&3 \end{pmatrix} \times\begin{pmatrix} 2&2\\4&4 \end{pmatrix} =\begin{pmatrix} 10&10\\20&20 \end{pmatrix} \equiv \begin{pmatrix} 0&0\\0&0 \end{pmatrix}~[5]$.}
+    \item \question{On admet qu'un message codé par la matrice R peut être décodé s'il existe une matrice T telle que les matrices TR et I soient congrues modulo 5.
+		Montrer que si c'est le cas alors les matrices TRS et S sont congrues modulo 5 (par la procédure expliquée en question \textbf{1. d.} pour le codage avec la matrice M).}
+    \reponse{$\text{S}\equiv \text{S}~[5]$, on en déduit alors que $\text{TR}\equiv \text{I}~[5]$ entraîne $\text{TRS}\equiv \text{IS}~[5]\equiv \text{S}~[5]$ d'après le résultat admis avant la question \textbf{2. d.}}
+    \item \question{En déduire qu'un message codé par la matrice R ne peut être décodé.}
+    \reponse{Supposons qu'il existe une matrice T telle que les matrices TR et I soient congrues modulo 5.
+		
+$\begin{cases}
+\text{RS}\equiv \begin{pmatrix} 0&0\\0&0 \end{pmatrix}~[5]\\\text{T}\equiv \text{T}~[5]
+		
+\end{cases}~\Longrightarrow~\text{TRS}\equiv T\times\begin{pmatrix} 0&0\\0&0 \end{pmatrix}~[5]\equiv \begin{pmatrix} 0&0\\0&0 \end{pmatrix}~[5]$.
+		
+		Or on a prouvé dans la question précédente que $\text{TRS}\equiv  \text{S}~[5]$.
+		
+		Finalement s'il existe une matrice T telle que les matrices TR et I soient congrues modulo 5 alors $\text{S}\equiv \begin{pmatrix} 0&0\\0&0 \end{pmatrix}~[5]$ ce qui est évidemment absurde.
+		
+		On en déduit qu'il n'existe pas de matrice carrée d'ordre 2 à coefficients entiers telle que TR et I soient congrues modulo 5. Cela signifie que le codage à l'aide de la matrice R ne pourra pas être décodé.}
+  \end{enumerate}
+\end{enumerate}
+}

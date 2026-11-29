@@ -1,0 +1,101 @@
+\uuid{mOvs}
+\titre{Bac S – Nouvelle-Calédonie 27 novembre 2018 – Exercice 4, partie A}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Pgcd, ppcm, algorithme d'Euclide}
+\theme{baccalauréat S, annales APMEP, spécialité, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{On appelle suite de Fibonacci la suite $\left(u_n\right)$ définie par $u_0=0$, $u_1=1$ et, pour tout entier naturel $n$,
+
+\[u_{n+2} = u_{n+1} + u_{n}.\]
+
+On admet que, pour tout entier naturel $n$, $u_n$ est un entier naturel.
+
+\smallskip
+
+\emph{Les parties \emph{A} et \emph{B} peuvent être traitées de façon indépendante.}
+
+\bigskip
+
+\textbf{Partie A}}
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item \question{Calculer les termes de la suite de Fibonacci jusqu'à $u_{10}$.}
+    \reponse{\begin{center}
+{\footnotesize
+\begin{tabular}{|c|*{9}{>{\centering\arraybackslash}m{0.6cm}|}*{2}{>{\centering\arraybackslash}m{0.75cm}|}}
+\hline
+$n$ &0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+\hline
+$u_n$ & 0 & 1 & {$0+1\newline = 1$} & {$1+1\newline = 2$} & {$1+2\newline = 3$} & {$2+3\newline = 5$} & {$3+5\newline = 8$}  & {$5+8\newline = 13$} & {$8+13\newline = 21$} & {$13+21\newline = 34$} & {$21+34\newline = 55$} \\
+\hline
+\end{tabular}
+}
+\end{center}}
+    \item \question{Que peut-on conjecturer sur le PGCD de $u_{n}$ et $u_{n+1}$ pour tout entier naturel $n$?}
+    \reponse{$\text{PGCD}(u_0,u_1) = \text{PGCD}(0,1) = 1$
+\hfill
+$\text{PGCD}(u_1,u_2) = \text{PGCD}(1,1) = 1$
+
+$\text{PGCD}(u_2,u_3) = \text{PGCD}(1,2) = 1$
+\hfill
+$\text{PGCD}(u_3,u_4) = \text{PGCD}(2,3) = 1$
+
+$\text{PGCD}(u_4,u_5) = \text{PGCD}(3,5) = 1$
+\hfill
+$\text{PGCD}(u_5,u_6) = \text{PGCD}(5,8) = 1$
+
+$\text{PGCD}(u_6,u_7) = \text{PGCD}(8,13) = 1$ car 13 est un nombre premier.
+
+$\text{PGCD}(u_7,u_8) = \text{PGCD}(13,21) = 1$ car 13 est un nombre premier.
+
+$\text{PGCD}(u_8,u_9) = \text{PGCD}(21,34) = 1$ car $21=3\times 7$ et $34=2\times 17$.
+
+$\text{PGCD}(u_9,u_{10}) = \text{PGCD}(34,55) = 1$  $34=2\times 17$ et $55=5\times 11$.
+
+On peut conjecturer que le PGCD de $u_{n}$ et $u_{n+1}$ est 1.}
+  \end{enumerate}
+  \item \question{On définit la suite $\left(v_n\right)$ par $v_n = u_n^2 - u_{n+1}\times u_{n-1}$ pour tout entier naturel $n$ non nul.}
+  \reponse{On définit la suite $(v_n)$ par $v_n=u_n^2 - u_{n+1}\times u_{n-1}$ pour tout entier naturel $n$ non nul.}
+  \begin{enumerate}
+    \item \question{Démontrer que, pour tout entier naturel $n$ non nul, $v_{n+1} = -v_n$.}
+    \reponse{On utilise dans ce calcul les égalités:
+$u_{n+2} = u_{n+1} + u_n$ et
+$u_{n+1} = u_{n} + u_{n-1}$ de laquelle on déduit $u_{n+1} - u_n = u_{n-1}$.
+
+Pour tout entier naturel $n$ non nul:
+
+$v_{n+1}= u_{n+1}^2 - u_{n+2}\times u_{n} 
+= u_{n+1}^2 - \left (u_{n+1} + u_{n}\right )\times u_{n} 
+= u_{n+1}^2 - u_{n+1}\times u_{n} - u_{n}^2\\[3pt]
+\phantom{v_{n+1}}
+= u_{n+1} \left ( u_{n+1} - u_n\right )  - u_n^2
+= u_{n+1}\times u_{n-1} - u_n^2
+= - \left (  u_n^2 - u_{n+1}\times u_{n-1}\right )
+= - v_n$}
+    \item \question{En déduire que, pour tout entier naturel $n$ non nul,
+
+\[u_n^2 - u_{n+1}\times u_{n-1} = \left (-1\right )^{n-1}.\]}
+    \reponse{On déduit de la question précédente que la suite $(v_n)$ est géométrique de raison $q=-1$ et de premier terme $v_1=u_1^2 - u_2\times u_0=1^2-1\times 0 = 1$.
+
+Donc pour tout entier naturel $n$ non nul, $v_n=v_1\times q^{n-1}= \left (-1\right )^{n-1}$.
+
+Et donc pour tout entier naturel $n$ non nul, $u_n^2 - u_{n+1}\times u_{n-1} = \left (-1\right )^{n-1}.$}
+    \item \question{Démontrer alors la conjecture émise à la question \textbf{1. b.}}
+    \reponse{Pour tout entier naturel $n$ non nul, on appelle $d$ le PGCD de $u_{n}$ et $u_{n+1}$.
+
+Alors $d$ divise toute combinaison linéaire de $u_{n}$ et $u_{n+1}$ donc $d$ divise $u_n\times u_n - u_{n+1}\times u_{n-1} $; on en déduit que $d$ divise $(-1)^{n-1}$ et comme le PGCD est un nombre positif, on peut déduire que $d=1$.
+
+Pour $n=0$, on a vu que le PGCD de $u_0$ et $u_1$ était 1.
+
+On peut donc dire que, pour tout entier naturel $n$, le PGCD de $u_n$ et $u_{n+1}$ est 1.}
+  \end{enumerate}
+\end{enumerate}
+}

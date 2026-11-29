@@ -1,0 +1,71 @@
+\uuid{NXeN}
+\titre{Bac S – Asie, 20 juin 2019 – Exercice 4 (spécialité)}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Pgcd, ppcm, algorithme d'Euclide}
+\theme{baccalauréat S, annales APMEP, spécialité, matrices, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{On note $r$ l'ensemble des matrices colonnes à 2 lignes, à coefficients entiers. 
+
+Soit $U = \begin{pmatrix}u_1\\u_2\end{pmatrix}$ et $V = \begin{pmatrix}v_1\\v_2\end{pmatrix}$ deux éléments de $r$. À $U$ et $V$, on associe la matrice $A = \begin{pmatrix}u_1&v_1\\u_2&v_2\end{pmatrix}$ et le nombre $d(A) = u_1 v_2 - u_2v_1$. 
+
+On dit que $(U,~V)$ est une base de $r$ si et seulement si, pour tout élément $X$ de $r$, il existe un unique couple d'entiers relatifs $(a~;~b)$ tel que $X = aU + bV$.}
+\begin{enumerate}
+  \item \question{Dans cette question, on pose $U = \begin{pmatrix}2\\1\end{pmatrix}$, \:$V = \begin{pmatrix}1\\2\end{pmatrix}$ et $X = \begin{pmatrix}10\\10\end{pmatrix}$}
+  \begin{enumerate}
+    \item \question{Montrer que $X$ ne peut pas s'écrire $X = a U + b V$, avec $a$ et $b$ entiers relatifs.}
+    \reponse{$X=aU+bV\iff \begin{cases}2a+b=10\\a+2b=10\end{cases}\iff \begin{cases}2a+b=10\\2a+4b=20\end{cases}\iff \begin{cases}2a+b=10\\3b=10\end{cases}$ donc $b$ n'est pas entier ; $X$ ne peut pas s'écrire comme $aU+bV$ avec $a$ et $b$ entiers relatifs.}
+    \item \question{Le couple $(U,~V)$ est-il une base de $r$ ?}
+    \reponse{Le couple $(U~;~V)$ n'est donc pas une base de $r$ puisque $X=\begin{pmatrix}10\\10\end{pmatrix}$ ne peut pas s'écrire sous la forme $aU+bV$.}
+  \end{enumerate}
+\end{enumerate}
+\texte{\emph{Dans la suite de l'exercice, on souhaite illustrer sur un exemple la propriété : «~si $d(A) = 1$, alors $(U,~V)$ est une base de $r$~».}}
+\begin{enumerate}
+  \item \question{En posant $U = \begin{pmatrix}6\\- 11\end{pmatrix}$ le but de cette question est de déterminer $V \begin{pmatrix}v_1\\v_2\end{pmatrix}$ tel que $d(A) = 1$. On rappelle dans ce cas que la matrice $A$ associée au couple $(U,~V)$ s'écrit : $A = \begin{pmatrix}6&v_1\\- 11&v_2\end{pmatrix}$.}
+  \begin{enumerate}
+    \item \question{Exprimer la condition $d(A) = 1$ par une égalité reliant $v_1$ et $v_2$.}
+    \reponse{$d(A)=1\iff 6v_2+11v_1=1\iff \boxed{11v_1+6v_2=1}$.}
+    \item \question{On considère l'équation $(E) :\: 11 x + 6 y = 1$, où $x$ et $y$ sont des entiers relatifs. 
+
+Donner une solution particulière de l'équation $(E)$.}
+    \reponse{On considère l'équation $(E) :\: 11 x + 6 y = 1$, où $x$ et $y$ sont des entiers relatifs. 
+
+$11\times (-1)+6\times 2=1$ donc le couple $(-1~;~2)$ est une solution particulière de cette équation.}
+    \item \question{Résoudre l'équation $(E)$ dans l'ensemble des entiers relatifs.}
+    \reponse{$(E)\iff 11 x + 6 y = 1\iff 11 x + 6 y = 11\times (-1)+6\times 2\iff 11(x+1)=6(2-y)$.\\
+		11 divise $11(x+1)$ donc 11 divise 6(2-y) ; 11 et 6 sont premiers entre eux. D'après le \textbf{théorème de Gauss}, 11 divise $2-y$ donc $2-y=11k,~k\in\mathbb{Z}$ d'où $y=2-11k,~k\in\mathbb{Z}$.\\
+		On remplace dans l'équation : $11(x+1)=6\times 11k$ d'où, en divisant par 11 non nul, $x+1=6k$ qui donne $x=-1+6k$.\\
+		L'ensemble des solutions de (E) est $\boxed{\mathcal{S}=\left\{(-1+6k~;~2-11k),~k\in\mathbb{Z}\right\}}$}
+    \item \question{Déterminer alors une matrice $V \begin{pmatrix}v_1\\v_2\end{pmatrix}$ de $r$ vérifiant d'une part l'égalité $d(A) = 1$ et, d'autre part, la condition $0 \leqslant v_1 \leqslant 10$.}
+    \reponse{Pour $k=1$, on trouve $x=5$ donc $0\leqslant x\leqslant 10$ et $y=-9$.\\
+		La matrice $V=\begin{pmatrix}v_1\\v_2\end{pmatrix}=\begin{pmatrix}5\\-9\end{pmatrix}$ vérifie $d(A)=1$ et $0\leqslant v_1\leqslant 10$.}
+  \end{enumerate}
+  \item \question{Dans cette question, on pose $U = \begin{pmatrix}6\\- 11\end{pmatrix}$ et $V = \begin{pmatrix}5\\- 9\end{pmatrix}$. Ainsi $A = \begin{pmatrix}6&5\\- 11&-9\end{pmatrix}$.}
+  \begin{enumerate}
+    \item \question{Montrer que la matrice $A$ est inversible et donner sa matrice inverse $A^{-1}$.}
+    \reponse{On pose $B=\begin{pmatrix}-9&-5\\11&6\end{pmatrix}$.\\
+		$A\times B= \begin{pmatrix}6&5\\- 11&-9\end{pmatrix}\times \begin{pmatrix}-9&-5\\11&6\end{pmatrix}=\begin{pmatrix}6\times (-9)+5\times 11&6\times (-5)+5\times 6\\-11\times (-9)+(-9)\times 11&-11\times (-5)+(-9)\times 6\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}=\text{Id}$ en notant Id la matrice identité .\\
+		De même : $B\times A=\begin{pmatrix}-9&-5\\11&6\end{pmatrix}\times \begin{pmatrix}6&5\\- 11&-9\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}=\text{Id}$.
+		$AB=BA=Id$ donc $A$ est inversible et $A^{-1}=B=\begin{pmatrix}-9&-5\\11&6\end{pmatrix}$.}
+    \item \question{Soit $X$ un élément de $r$. 
+
+Montrer que l'égalité $X = aU + b V$ s'écrit matriciellement $X = A\begin{pmatrix}a\\b\end{pmatrix}$.}
+    \reponse{Soit $X$ un élément de $r$. 
+
+$X=aU+bV\iff \begin{pmatrix}x\\y\end{pmatrix}=a\begin{pmatrix}6\\-11\end{pmatrix}+b\begin{pmatrix}5\\-9\end{pmatrix}\iff \begin{cases}x=6a+5b\\y=-11a-9b\end{cases}\iff \boxed{X=A\begin{pmatrix}a\\b\end{pmatrix}}$.}
+    \item \question{Déduire des questions précédentes qu'il existe un unique couple d'entiers relatifs $(a~;~b)$ tel que $X = aU +bV$, c'est-à-dire tel que $(U,~ V)$ est une base de $r$.}
+    \reponse{$X=A\begin{pmatrix}a\\b\end{pmatrix}\iff A^{-1}X=\begin{pmatrix}a\\b\end{pmatrix}$.\\
+Ainsi, pour une matrice $X$ de $r$ donnée, existe-t-il une unique matrice $\begin{pmatrix}a\\b\end{pmatrix}$ telle que \\
+$X=A\begin{pmatrix}a\\b\end{pmatrix}$.}
+    \item \question{Déterminer ce couple $(a~;~b)$ lorsque $X = \begin{pmatrix}2\\3\end{pmatrix}$.}
+    \reponse{Si $X=\begin{pmatrix}2\\3\end{pmatrix}$, $\begin{pmatrix}a\\b\end{pmatrix}=A^{-1}\begin{pmatrix}2\\3\end{pmatrix}=\begin{pmatrix}-9&-5\\11&6\end{pmatrix}\times \begin{pmatrix}2\\3\end{pmatrix}=\begin{pmatrix}-33\\40\end{pmatrix}$.\\
+On en déduit $\boxed{a=-33}$ et $\boxed{b=40}$}
+  \end{enumerate}
+\end{enumerate}
+}

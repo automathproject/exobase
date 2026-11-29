@@ -1,0 +1,181 @@
+\uuid{oY9x}
+\titre{Bac S – Métropole 21 juin 2017 – Exercice 3}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Forme cartésienne, forme polaire}
+\theme{baccalauréat S, annales APMEP, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Dans une vaste plaine, un réseau de capteurs permet de détecter la foudre et de produire une image des phénomènes orageux. Ces données servent en particulier aux services météorologiques pour améliorer leurs prévisions et pour permettre des interventions plus rapides sur les lieux, notamment en cas d'incendie.
+
+\medskip
+
+Le but de l'exercice est d'étudier les impacts de foudre détectés par un capteur.
+
+L'écran radar, sur lequel les points d'impact de foudre sont observés, a l'allure suivante :
+
+\begin{center}
+
+\begin{tikzpicture}[x=0.035cm,y=0.035cm,line width=0.8pt]
+\foreach \i/\n in {20/1,40/2,60/3,80/4,100/5}{
+  \draw (0,0) circle (\i);
+  \node[anchor=north east,inner sep=0,font=\scriptsize] at ($(\i,0)+(-5pt,-5pt)$) {\i};
+  \node[anchor=south,inner sep=0,font=\scriptsize] at ($(-135:\i)+(0,5pt)$) {\n};
+}
+\draw (-100,0)--(100,0) (0,-100)--(0,100);
+\draw (45:100)--(225:100) (-45:100)--(-225:100);
+\fill (60:50) circle (2.2pt);
+\node[anchor=-20,inner sep=0,font=\small] at ($(60:50)+(160:3pt)+(160:5pt)$) {\textbf{P}};
+\begin{scope}[font=\small]
+\node[anchor=west,inner sep=0] at ($(100,0)+(5pt,0)$) {Est};
+\node[anchor=south,inner sep=0] at ($(0,100)+(0,5pt)$) {Nord};
+\node[anchor=east,inner sep=0] at ($(-100,0)+(-5pt,0)$) {Ouest};
+\node[anchor=north,inner sep=0] at ($(0,-100)+(0,-5pt)$) {Sud};
+\foreach \a/\l in {22.5/A,67.5/B,112.5/C,157.5/D,-22.5/H,-67.5/G,-112.5/F,-157.5/E}{
+  \node[anchor=\a+180,inner sep=0] at ($(\a:102)+(\a:5pt)$) {\l};
+}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+Le capteur de foudre étant représenté par le centre de l'écran, cinq cercles concentriques correspondant aux rayons respectifs 20, 40, 60, 80 et 100~kilomètres délimitent dans l'ordre cinq zones, numérotées de 1 à 5, définies par leur distance au capteur. De plus, huit segments partant du capteur délimitent huit portions, de même ouverture angulaire, nommées dans le sens trigonométrique de A à H.
+
+\medskip
+
+L'écran est ainsi partagé en quarante secteurs dénommés par une lettre et un nombre entre 1 et 5. Par exemple, le point P positionné sur la figure est situé dans le secteur B3. 
+
+\medskip
+
+On assimile l'écran radar à une partie du plan complexe en définissant un repère orthonormé $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$ de la manière suivante :}
+\begin{enumerate}
+  \item \question{l'origine O marque la position du capteur ;}
+  \reponse{Dans une vaste plaine, un réseau de capteurs permet de détecter la foudre et de produire une image des phénomènes orageux. Ces données servent en particulier aux services météorologiques pour améliorer leurs prévisions et pour permettre des interventions plus rapides sur les lieux, notamment en cas d'incendie.
+
+\medskip
+
+Le but de l'exercice est d'étudier les impacts de foudre détectés par un capteur.
+
+L'écran radar, sur lequel les points d'impact de foudre sont observés, a l'allure suivante :
+
+\begin{center}
+\begin{tikzpicture}[x=0.03cm,y=0.03cm,line width=0.8pt]
+\foreach \r in {20,40,60,80,100}{\draw (0,0) circle (\r);}
+\foreach \x/\y/\t in {11.76/-2.12/20,30.32/-2.94/40,50.95/-3.77/60,71.16/-5.83/80,88.89/-6.66/100,108.69/-4.59/Est,-8.45/112.54/Nord,-1.02/-106.05/Sud,
+ -73.2/-52.85/5,-57.11/-38.0/4,-42.27/-23.98/3,-27.83/-12.43/2,-12.57/1.18/1,
+ 99.61/38.3/A,47.65/98.93/B,-39.79/103.47/C,-104.96/47.79/D,-98.36/-41.71/E,-38.97/-95.33/F,58.78/-85.84/G,99.2/-41.3/H}{
+  \node[anchor=north west,inner sep=0] at (\x,\y) {\t};
+}
+\node[anchor=east,inner sep=0] at (-95,0) {Ouest};
+\draw (0,-110)--(0,110) (-100,0)--(100,0);
+\fill[blue] (0,0) circle (2.5pt);
+\node[anchor=north east,inner sep=0,font=\scriptsize,blue] at ($(10,0)+(-5pt,-5pt)$) {$O$};
+\draw (-70.71,-70.71)--(70.71,70.71) (70.71,-70.71)--(-70.71,70.71);
+\draw (22.9,45.31) ++(-2.5pt,-2.5pt) -- ++(5pt,5pt) ++(-5pt,0) -- ++(5pt,-5pt);
+\node[anchor=west,inner sep=0,font=\scriptsize] at ($(22.9,45.31)+(5pt,0)$) {P};
+\end{tikzpicture}
+\end{center} 
+
+Le capteur de foudre étant représenté par le centre de l'écran, cinq cercles concentrique correspondant aux rayons respectifs 20, 40, 60, 80 et 100 kilomètres délimitent dans l'ordre cinq zones, numérotées de 1 à 5, définies par leur distance au capteur. De plus, huit segments partant du capteur délimitent huit portions, de même ouverture angulaire, nommées dans le sens trigonométrique de A à H. 
+
+\medskip
+
+L'écran est ainsi partagé en quarante secteurs dénommés par une lettre et un nombre entre 1 et 5. Par exemple, le point P positionné sur la figure est situé dans le secteur B3. 
+
+\medskip
+
+On assimile l'écran radar à une partie du plan complexe en définissant un repère orthonormé $\left(O~;~\overrightarrow{u}~;~\overrightarrow{v}\right)$ de la manière suivante : 
+
+ l'origine O marque la position du capteur ;}
+  \item \question{l'axe des abscisses est orienté d'Ouest en Est ;}
+  \item \question{l'axe des ordonnées est orienté du Sud au Nord ;}
+  \item \question{l'unité choisie est le kilomètre.}
+\end{enumerate}
+\texte{Dans la suite, un point de l'écran radar est associé à un point d'affixe $z$. 
+
+\vspace*{-0.5cm}
+\begin{center}
+\textbf{PARTIE A}
+\end{center}}
+\begin{enumerate}
+  \item \question{On note $z_P$ l'affixe du point P situé dans le secteur B3 sur le graphique précédent. On appelle $r$ le module de $z_P$ et $\theta$ son argument dans l'intervalle $]-\pi~;~\pi]$.  
+
+Parmi les quatre propositions suivantes, déterminer la seule qui propose un encadrement correct pour $r$ et pour $\theta$ (aucune justification n'est demandée) :
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|*{4}{>{\centering \arraybackslash}X|}}\hline
+\textbf{Proposition A }&\textbf{Proposition B }&\textbf{Proposition C }&\textbf{Proposition D }\\
+\hline
+ & & & \\
+$40 < r < 60$ &$20 < r < 40$ &$40 < r < 60$ &$0< r < 60$ \\
+et&et&et&et\\
+$0<\theta<\dfrac{\pi}{4}$&$\dfrac{\pi}{2}<\theta<\dfrac{3\pi}{4}$&$\dfrac{\pi}{4}<\theta<\dfrac{\pi}{2}$&$-\dfrac{\pi}{2}<\theta<-\dfrac{\pi}{4}$\\
+ & & & \\
+\hline
+\end{tabularx}
+\end{center}}
+  \reponse{On note $z_P$ l'affixe du point P situé dans le secteur B3 sur le graphique précédent. On appelle $r$ le module de $z_P$ et $\theta$ son argument dans l'intervalle $]-\pi~;~\pi]$. 
+
+$r=\left|z_P\right|$ ; d'après le dessin, $40<r<60$.
+
+$\theta=\arg\left(z_P\right)$ ; P est dans le secteur B, donc $\dfrac{\pi}{4}<\theta<\dfrac{\pi}{2}$.
+
+\fbox{La réponse est la proposition C}.}
+  \item \question{Un impact de foudre est matérialisé sur l'écran en un point d'affixe $z$. Dans chacun des deux cas suivants, déterminer le secteur auquel ce point appartient :}
+  \begin{enumerate}
+    \item \question{$z =70\mathrm{e}^{-\mathrm{i}\frac\pi3} $ ;}
+    \reponse{Si $z =70\mathrm{e}^{-\mathrm{i}\frac\pi3}$, son module est $r=70$ et un argument est $\theta=-\dfrac{\pi}{3}$, compris entre $-\dfrac{\pi}{2}$ et $-\dfrac{\pi}{4}$.
+
+\fbox{\textbf{L'impact de foudre appartient donc au secteur G4}}.}
+    \item \question{$z = -45\sqrt{3}+45\mathrm{i}$.}
+    \reponse{$z = -45\sqrt{3}+45\mathrm{i}=90\left(-\dfrac{\sqrt{3}}{2}+\dfrac{1}{2}\mathrm{i}\right)=90\mathrm{e}^{\mathrm{i}\frac{5\pi}6}$. 
+
+$\left\vert z \right\vert=90$ et $\theta=\arg(z)=\dfrac{5\pi}{6}\in\left]\dfrac{3\pi}{4}~;~\pi\right]$.
+
+\fbox{\textbf{L'impact de foudre est dans le secteur  D5}}}
+  \end{enumerate}
+\end{enumerate}
+\texte{\begin{center}
+\textbf{Partie B }
+\end{center}
+
+On suppose dans cette partie que le capteur affiche un impact au point P d'affixe~$50\mathrm{e}^{\mathrm{i}\frac\pi3}$.
+
+\smallskip
+
+En raison d'imprécisions de mesures, le point d'impact affiché ne donne qu'une indication approximative du point d'impact réel de la foudre.
+
+\smallskip
+
+Ainsi, lorsque le capteur affiche le point d'impact P d'affixe $50\mathrm{e}^{\mathrm{i}\frac\pi3}$, l'affixe $z$ du point d'impact réel de la foudre admet :}
+\texte{\begin{itemize}
+\item un module qui peut être modélisé par une variable aléatoire $M$ suivant une loi normale d'espérance $\mu = 50$ et d'écart type $\sigma = 5$ ;
+\item un argument qui peut être modélisé par une variable aléatoire $T$ suivant une loi normale d'espérance $\dfrac{\pi}{3}$ et d'écart type $\dfrac{\pi}{12}$.
+\end{itemize}}
+\texte{On suppose que les variables aléatoires $M$ et $T$ sont indépendantes, c'est-à-dire que, quels que soient les intervalles $I$ et $J$, les évènements $(M \in I)$ et $(T\in J)$ sont indépendants.
+
+\smallskip
+
+\emph{Dans la suite les probabilités seront arrondies à $10^{-3}$ près.}}
+\begin{enumerate}
+  \item \question{Calculer la probabilité $P(M < 0)$ et interpréter le résultat obtenu.}
+  \reponse{$P(M<0)=P(M<50)-P(0\leqslant M\leqslant 50)=0,5-P(0\leqslant M\leqslant 50)\approx 0$ (calculé à la calculatrice). $\boxed{P(M<0)\approx 0}$
+
+On retrouve  le fait qu’il est impossible que le module du nombre complexe $z$ soit strictement négatif.}
+  \item \question{Calculer la probabilité $P(M\in ]40~;~60[)$.}
+  \reponse{$P(40\leqslant M\leqslant 60)=P(\mu-2\sigma\leqslant M\leqslant \mu+2\sigma)\approx 0,954$ ; $\boxed{P(40\leqslant M\leqslant 60)\approx 0,954}$}
+  \item \question{On admet que $P\left(T\in\left]\dfrac{\pi}{4}~;~\dfrac{\pi}{2}\right[\right) = 0,819$.
+
+En déduire la probabilité que la foudre ait effectivement frappé le secteur B3 selon cette modélisation.}
+  \reponse{On admet que $P\left(T\in\left]\dfrac{\pi}{4}~;~\dfrac{\pi}{2}\right[\right)=0,819$.
+
+La probabilité que la foudre ait frappé le secteur B3 est $P\left((40\leqslant M\leqslant 60)\cap\left(T\in\left]\dfrac{\pi}{4}~;~\dfrac{\pi}{2}\right[\right)\right)=$
+
+$P(40 \leqslant M\leqslant 60)\times P\left(T\in\left]\dfrac{\pi}{4}~;~\dfrac{\pi}{2}\right[\right)$ (car les évènements sont indépendants d'après l'énoncé)\\
+$= 0,954\times 0,819= 0{,}781326\approx 0,781$ : $\boxed{P(P\in \text{B3})\approx 0,781}$}
+\end{enumerate}
+}

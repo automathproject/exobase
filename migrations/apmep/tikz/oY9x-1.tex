@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=0.035cm,y=0.035cm,line width=0.8pt]
+\foreach \i/\n in {20/1,40/2,60/3,80/4,100/5}{
+  \draw (0,0) circle (\i);
+  \node[anchor=north east,inner sep=0,font=\scriptsize] at ($(\i,0)+(-5pt,-5pt)$) {\i};
+  \node[anchor=south,inner sep=0,font=\scriptsize] at ($(-135:\i)+(0,5pt)$) {\n};
+}
+\draw (-100,0)--(100,0) (0,-100)--(0,100);
+\draw (45:100)--(225:100) (-45:100)--(-225:100);
+\fill (60:50) circle (2.2pt);
+\node[anchor=-20,inner sep=0,font=\small] at ($(60:50)+(160:3pt)+(160:5pt)$) {\textbf{P}};
+\begin{scope}[font=\small]
+\node[anchor=west,inner sep=0] at ($(100,0)+(5pt,0)$) {Est};
+\node[anchor=south,inner sep=0] at ($(0,100)+(0,5pt)$) {Nord};
+\node[anchor=east,inner sep=0] at ($(-100,0)+(-5pt,0)$) {Ouest};
+\node[anchor=north,inner sep=0] at ($(0,-100)+(0,-5pt)$) {Sud};
+\foreach \a/\l in {22.5/A,67.5/B,112.5/C,157.5/D,-22.5/H,-67.5/G,-112.5/F,-157.5/E}{
+  \node[anchor=\a+180,inner sep=0] at ($(\a:102)+(\a:5pt)$) {\l};
+}
+\end{scope}
+\end{tikzpicture}

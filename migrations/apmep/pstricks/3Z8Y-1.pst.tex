@@ -1,0 +1,16 @@
+\def\xmin {-1}   \def\xmax {3}
+\def\ymin {-1}   \def\ymax {3}
+\psset{unit=0.8cm}
+\begin{pspicture}(\xmin,\ymin)(\xmax,\ymax)
+\psgrid[subgriddiv=1, gridlabels=0, gridcolor=lightgray] 
+\psaxes[ticksize=-2pt 2pt, labels=none](0,0)(\xmin,\ymin)(\xmax,\ymax)
+\psaxes[labels=none,arrowsize=2pt 2,linewidth=1.4pt]{->}(0,0)(1,1)[$\vect u$,-90][$\vect v$,180] 
+\uput[dl](0,0){O}
+\pstGeonode[PointName=none,PointSymbol=none](2,0){A}(0,2){B}(0,0){O}
+\pstProjection[PointName=none,CodeFig=true,CodeFigColor=red,
+RightAngleSize=0.2,PointSymbol=none]{A}{B}{O}[H]
+\uput[ur](H){\red H}
+\psplot[plotpoints=1000,linecolor=blue]{-0.5}{2.5}{x neg 2 add}
+\uput[ur](1.5,0.5){\blue $\mathcal{D}$}
+\uput[-100](2,0){\blue A} \uput[190](0,2){\blue B}
+\end{pspicture}

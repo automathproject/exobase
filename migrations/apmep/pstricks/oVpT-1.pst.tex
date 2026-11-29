@@ -1,0 +1,11 @@
+\psset{unit=1cm}
+\begin{pspicture}(-2.5,-2.2)(2.2,2.2)
+\def\tri{\pspolygon(0;0)(2;0)(2;60)}
+\def\barre{\psline(1,-.1)(1,.1)}
+\multido{\n=0+60}{6}{\rput{\n}(0,0){\tri \barre}}
+\multido{\n=30+60}{6}{\rput(1.732;\n){$\times$}}
+\uput[d](0,0){O} \uput[r](2,0){A$_6$}
+\uput[ur](2;60){B$_6$}\uput[ul](2;120){C$_6$}\uput[l](2;180){D$_6$}
+\uput[dl](2;240){E$_6$}\uput[dr](2;300){F$_6$}
+\psarc(0,0){0.5}{0}{60}
+\end{pspicture}

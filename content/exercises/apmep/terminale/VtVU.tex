@@ -1,0 +1,198 @@
+\uuid{VtVU}
+\titre{Bac S – Centres étrangers 11 juin 2018 – Exercice 4}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Divisibilité, division euclidienne}
+\theme{baccalauréat S, annales APMEP, spécialité, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Le but de cet exercice est d'envisager une méthode de cryptage à clé publique d'une information
+numérique, appelée système RSA, en l'honneur des mathématiciens Ronald Rivest, Adi Shamir et
+Leonard Adleman, qui ont inventé cette méthode de cryptage en 1977 et l'ont publiée en 1978.
+
+\smallskip
+
+Les questions 1 et 2 sont des questions préparatoires, la question 3 aborde le cryptage, la question 4
+le décryptage.}
+\begin{enumerate}
+  \item \question{Cette question envisage de calculer le reste dans la division euclidienne par $55$ de certaines
+puissances de l'entier $8$.}
+  \begin{enumerate}
+    \item \question{Vérifier que $8^7 \equiv 2 \mod 55$.
+		
+En déduire le reste dans la division euclidienne par $55$ du nombre $8^{21}$.}
+    \reponse{\begin{itemize}
+\item $8^3 = 512 = 9\times 55 +17$ donc $8^3 \equiv 17 \mod 55$
+
+\item $8^6 = \left (8^3\right )^2 \equiv 17^2 \mod 55$;
+$17^2 = 289 = 5\times 55 + 14 \equiv 14 \mod 55$
+
+Donc $8^6 \equiv 14 \mod 55$
+
+\item $8^7 = 8^6 \times 8 \equiv 14\times 8 \mod 55$
+
+$14\times 8 = 112 = 2\times 55 +2 \equiv 2 \mod 55$
+\end{itemize} 
+
+On peut donc dire que $8^7 \equiv 2 \mod 55$.		
+
+$8^{21} = \left (8^7\right )^{3} \equiv 2^3 \mod 55$ donc $8^{21} \equiv 8 \mod 55$}
+    \item \question{Vérifier que $8^2 \equiv 9 \mod 55$, puis déduire de la question \textbf{a.} le reste dans la division
+euclidienne par $55$ de $8^{23}$.}
+    \reponse{$8^2 = 64 = 1\times 55+9 \equiv 9 \mod 55$
+
+$8^{23} = 8^{21} \times 8^2 \equiv 8\times 9 \mod 55$;
+$8\times 9 = 72 = 1\times 55+17 \equiv 17\mod 55$.
+Donc $8^{23} \equiv 17 \mod 55$.
+
+Or $0\leqslant 17 < 55$ donc 17 est le reste de la division de $8^{23}$ par 55.}
+  \end{enumerate}
+  \item \question{Dans cette question, on considère l'équation $(E)$\: $23 x - 40 y = 1$, dont les solutions sont des
+couples $(x~;~y)$ d'entiers relatifs.}
+  \begin{enumerate}
+    \item \question{Justifier le fait que l'équation $(E)$ admet au moins un couple solution.}
+    \reponse{23 est un nombre premier et 40 n'est pas un multiple de 23 donc les nombres 23 et 40 sont premiers entre eux donc, d'après le théorème de Bézout, 	l'équation $23x-40y=1$ admet au moins un couple solution.}
+    \item \question{Donner un couple, solution particulière de l'équation $(E)$.}
+    \reponse{On détermine un couple solution particulière de l'équation $(E)$ par divisions euclidiennes successives.
+		
+$\begin{array}{l l}
+40=1\times 23 + 17  & 23\times (-1) + 40 \times 1 = 17\\
+23 = 1\times 17 + 6  & 23\times 1 +17 \times (-1) = 6\\
+                                    & 23\times 1 + \left (23\times (-1) + 40 \times 1\mathstrut\right )\times (-1) = 6\\
+                                    & 23 \times 2 + 40 \times (-1) = 6\\
+17 = 2\times 6 + 5   & 17\times 1 + 6 \times (-2) = 5\\
+                                   & \left (23\times (-1) + 40 \times 1 \mathstrut\right )\times 1 + \left ( 23 \times 2 + 40 \times (-1) \mathstrut\right ) \times (-2) = 5\\
+                                  & 23\times (-5) + 40 \times 3 = 5\\
+6 = 5\times 1 + 1    & 6\times 1 + 5\times (-1) = 1\\
+                                 & \left ( 23 \times 2 + 40 \times (-1) \mathstrut\right ) \times 1 + \left (23\times (-5) + 40 \times 3\mathstrut \right ) \times (-1) = 1\\
+                                 & 23\times 7 + 40\times (-4) = 1\\
+\end{array}$
+
+On arrive à $23\times 7 + 40\times (-4) = 1$ donc $23\times 7 - 40\times 4 = 1$; on peut donc dire que le couple $(7,4)$ est solution de l'équation $(E)$.}
+    \item \question{Déterminer tous les couples d'entiers relatifs solutions de l'équation $(E)$.}
+    \reponse{\begin{itemize}
+\item \begin{tabular}[t]{@{} l l !{$-$} l !{$=$} l}
+Si le couple $(x,y)$ est solution de $(E)$, on a & $23\times x$ & $40\times y$ & $1$\\
+Le couple $(7,4)$ est solution de $(E)$, donc & $23\times 7$ & $40\times 4$ & $1$\\  
+
+Par soustraction membre à membre: & $23\left (x-7\right )$ & $40\left (y-4\right )$ & $0$
+\end{tabular}
+		
+On déduit donc que $23\left (x-7\right ) = 40\left (y-4\right )$, donc que 23 divise	$40\left (y-4\right )$. \\
+Or 23  et 40 sont premiers entre eux donc, d'après le théorème de Gauss, 23 divise $y-4$. \\
+On a donc $y-4=23k$ avec $k\in\Z$ c'est-à-dire $y=4+23k$.
+
+ $23\left (x-7\right ) = 40\left (y-4\right )$ et $y-4=23k$, donc $23\left (x-7\right ) = 40\times 23k$ et donc $x-7 = 40k$, c'est-à-dire $x=7+40k$.
+ 
+\item Réciproquement, si $x=7+40k$ et $y=4+23k$ avec $k\in\Z$, \\
+$23x-40y = 23\left (7+40k\right ) - 40\left (4+23k\right ) 
+= 161 + 23\times 40\times k - 160 - 40\times 23\times k = 1$.
+
+Donc le couple $(7+40k\;,\,4+23k)_{k\in\Z}$ est solution de $(E)$.
+
+\end{itemize}
+ 
+ L'ensemble des solutions de l'équation $(E)$ est donc
+ $\left \lbrace \left ( 7+40k\;,\;4+23k\right) \right \rbrace_{k\in \Z}$.}
+    \item \question{En déduire qu'il existe un unique entier $d$ vérifiant les conditions $0 \leqslant d < 40$ et $23 d \equiv  1 \mod 40$.}
+    \reponse{$23 d \equiv  1 \mod 40 \iff 23 d = 1 +40y \text{ avec } y\in\Z\iff 23d -40y = 1\text{ avec } y\in\Z$ ce qui équivaut à «~le couple $(d,y)$ est solution de $(E)$~» .
+Donc $d$ s'écrit $7+40k$ avec $k\in\Z$. 
+
+Pour satisfaire à la condition $0\leqslant d < 40$, il faut $0\leqslant 7+40k < 40$, ce qui n'est possible que si $k=0$, ce qui donne $d=7$.
+
+Il existe donc un unique entier $d=7$ vérifiant les conditions $0 \leqslant d < 40$ et $23 d \equiv  1 \mod 40$.}
+  \end{enumerate}
+  \item \question{Cryptage dans le système RSA
+	
+Une personne A choisit deux nombres premiers $p$ et $q$, puis calcule les produits $N = p q$ et
+$n = (p - 1)(q - 1)$. Elle choisit également un entier naturel $c$ premier avec $n$.
+	
+La personne A publie le couple $(N~;~c)$, qui est une clé publique permettant à quiconque de lui
+envoyer un nombre crypté.
+	
+Les messages sont numérisés et transformés en une suite d'entiers compris entre $0$ et $N -1$.
+	
+Pour crypter un entier $a$ de cette suite, on procède ainsi : on calcule le reste $b$ dans la division
+euclidienne par $N$ du nombre $a^c$, et le nombre crypté est l'entier $b$.
+
+\smallskip
+
+Dans la pratique, cette méthode est sûre si la personne A choisit des nombres premiers $p$ et $q$
+très grands, s'écrivant avec plusieurs dizaines de chiffres.
+
+On va l'envisager ici avec des nombres plus simples : $p = 5$ et $q = 11$.
+
+La personne A choisit également $c = 23$.}
+  \reponse{Cryptage dans le système RSA -- 
+Une personne A choisit deux nombres premiers $p$ et $q$, puis calcule les produits $N = p q$ et $n = (p - 1)(q - 1)$. Elle choisit également un entier naturel $c$ premier avec $n$.
+	
+La personne A publie le couple $(N~;~c)$, qui est une clé publique permettant à quiconque de lui envoyer un nombre crypté.
+	
+Les messages sont numérisés et transformés en une suite d'entiers compris entre $0$ et $N -1$.
+	
+Pour crypter un entier $a$ de cette suite, on procède ainsi : on calcule le reste $b$ dans la division euclidienne par $N$ du nombre $a^c$, et le nombre crypté est l'entier $b$.
+
+\smallskip
+
+On va l'envisager ici avec des nombres simples : $p = 5$ et $q = 11$.
+La personne A choisit  $c = 23$.}
+  \begin{enumerate}
+    \item \question{Calculer les nombres $N$ et $n$, puis justifier que la valeur de $c$ vérifie la condition voulue.}
+    \reponse{$N=pq=5\times 11 = 55$ et $n=\left (p-1\right )\left (q-1\right )=4\times 10=40$
+		
+On a déjà vu que 23 et 40 étaient premiers entre eux, donc l'entier naturel $c=23$ vérifie la condition voulue.}
+    \item \question{Un émetteur souhaite envoyer à la personne A le nombre $a = 8$.
+		
+Déterminer la valeur du nombre crypté $b$.}
+    \reponse{Un émetteur souhaite envoyer à la personne A le nombre $a = 8$.
+		
+Le nombre crypté $b$ est le reste dans la division par $N$ du nombre $a^{c}$, donc le reste dans la division par $55$ du nombre $8^{23}$.
+
+D'après la question \textbf{1.b.}, le nombre crypté $b$ vaut 17.}
+  \end{enumerate}
+  \item \question{Décryptage dans le système RSA
+
+La personne A calcule dans un premier temps l'unique entier naturel $d$ vérifiant les conditions
+$0 \leqslant d < n$ et $cd \equiv 1 \mod n$.
+
+Elle garde secret ce nombre $d$ qui lui permet, et à elle seule, de
+décrypter les nombres qui lui ont été envoyés cryptés avec sa clé publique.
+
+Pour décrypter un nombre crypté $b$, la personne A calcule le reste $a$ dans la division euclidienne
+par $N$ du nombre $b^d$, et le nombre en clair -- c'est-à-dire le nombre avant cryptage -- est le
+nombre $a$.
+
+On admet l'existence et l'unicité de l'entier $d$, et le fait que le décryptage fonctionne.
+
+Les nombres choisis par A sont encore $p = 5$, $q = 11$ et $c = 23$.}
+  \begin{enumerate}
+    \item \question{Quelle est la valeur de $d$ ?}
+    \reponse{Le nombre $d$ est l'unique entier tel que $0 \leqslant d < n$ et $cd \equiv 1 \mod n$, c'est-à-dire  $0 \leqslant d < 40$ et $23d \equiv 1 \mod 40$; d'après la question \textbf{2.d.} on peut dire que $d=7$.}
+    \item \question{En appliquant la règle de décryptage, retrouver le nombre en clair lorsque le nombre crypté
+est $b = 17$.}
+    \reponse{Le nombre crypté étant $b = 17$,  le nombre en clair est le nombre $a$, reste de la division de $b^{d}$ par $N$, c'est-à-dire le reste de la division de $17^{7}$ par 55.
+
+\begin{itemize}
+\item $17^3=4913 = 89\times 55 + 18$ donc $17^{3} \equiv 18 \mod 55$
+
+\item $17^6 = \left (17^3\right )^2 \equiv 18^2 \mod 55$; 
+$18^2 = 324 = 5\times 55 + 49$ donc $18^2 \equiv 49 \mod 55$
+
+On en déduit que $17^6 \equiv 49 \mod 55$.
+
+\item $17^7 = 17^6 \times 17 \equiv 49\times 17 \mod 55$;
+$49\times 17 = 833 = 15\times 55 +8$ donc $49\times 17 \equiv 8 \mod 55$
+
+On en déduit que $17^{7} \equiv 8 \mod 55$ et comme $0\leqslant 8 < 55$, on peut dire que 8 est le reste de la division de $17^7$ par $55$.
+
+\end{itemize}
+
+Le nombre qui se crypte en 17 est donc 8.}
+  \end{enumerate}
+\end{enumerate}
+}

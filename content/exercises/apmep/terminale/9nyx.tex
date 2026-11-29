@@ -1,0 +1,112 @@
+\uuid{9nyx}
+\titre{Bac S – Antilles-Guyane 6 septembre 2018 – Exercice 4}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Divisibilité, division euclidienne}
+\theme{baccalauréat S, annales APMEP, spécialité, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Soit la suite $\left(u_n\right)$ définie par $u_0 = 0$ et, pour tout entier naturel $n$,\: $u_{n+1} = 3u_n + 1$.
+
+\medskip
+
+On admet que, pour tout entier naturel $n$,\: $u_n$ est entier.}
+\begin{enumerate}
+  \item \question{Démontrer que, pour tout entier naturel $n$ non nul, $u_n$ et $u_{n+1}$ sont premiers entre eux.}
+  \reponse{Pour tout entier naturel $n$ non nul, $u_{n+1} = 3u_n + 1 \iff 1u_{n+1} - 3u_n = 1$ : cette égalité montre que les entiers $u_n$ et $u_{n+1}$ sont premiers entre eux.}
+  \item \question{Démontrer que les termes de la suite $\left(u_n\right)$ sont alternativement pairs et impairs.}
+  \reponse{$\bullet~~$ si $u_n$ est pair, $3u_n$ l'est aussi et $3u_n + 1$ est impair donc $u_{n+1}$ est impair ;
+
+$\bullet~~$ si $u_n$ est impair, $3u_n$ l'est aussi et $3u_n + 1$ est pair donc $u_{n+1}$ est pair.
+
+Donc $u_0$ est pair, $u_1$ est impair, $u_2$ est pair, \ldots}
+  \item \question{L'affirmation suivante est-elle vraie ? Justifier.
+
+Affirmation: «~Si $p$ est un nombre premier impair, alors $u_p$ est premier.~»}
+  \reponse{$u_0 = 0$, \: $u_1 = 1$, \: $u_2 = 4$, \: $u_3 = 13$, \: $u_4 = 40$, \: $u_5 = 121$ : 5 est premier et $u_5 = 11^2$ n'est pas premier : l'affirmation est fausse.}
+  \item
+  \begin{enumerate}
+    \item \question{Démontrer par récurrence que, pour tout entier naturel $n$,\: $2u_n = 3^n - 1$.}
+    \reponse{\emph{Initialisation} : $3^0 - 1 = 1 - 1 = 0 = 2u_0$ : la relation est vraie au rang $0$.
+		
+\emph{Hérédité} : supposons que pour $n \in \N$, on ait $2u_n = 3^n - 1$, alors 
+		
+$u_{n+1} = 3u_n + 1$, donc $2u_{n+1} = 2\left(3u_n + 1 \right) = 2 \times 3u_n  + 2 = 3\times 2u_n   + 2 = 3 \times \left(3^{n} - 1\right) + 2 = 3^{n+1} - 3 + 2 = 3^{n+1} - 1$ : la relation est vraie au rang $n + 1$.
+
+On a montré que la relation est vraie au rang $0$ et que si elle est vraie au rang $n$ elle l'est aussi au rang suivant $n + 1$ : d'après le principe de récurrence on a donc montré que pour tout entier naturel $n$,\: $2u_n = 3^n - 1$.}
+    \item \question{Déterminer le plus petit entier naturel non nul $n$ tel que $3^n$ est congru à 1 modulo 7.}
+    \reponse{~
+\begin{center}
+\begin{tabularx}{0.5\linewidth}{|*{2}{>{\centering \arraybackslash}X|}c|}\hline
+$n$&$3^n$&$3^n \equiv \ldots [7]$\\ \hline
+1&3&3\\ \hline
+2&9&2\\ \hline
+3&27&6\\ \hline
+4&81&4\\ \hline
+5&243&5\\ \hline
+6&729&1\\ \hline
+\end{tabularx}
+\end{center}
+
+Le plus petit naturel non nul tel que $3^n \equiv 1 [7]$ est donc $6$.}
+    \item \question{En déduire que $u_{2022}$ est divisible par $7$.}
+    \reponse{$2022 = 6 \times 337$.
+
+On a donc d'après la relation démontrée par récurrence :
+
+$2u_{2022} = 3^{2022} - 1 = 3^{6 \times 337} - 1 = \left(3^6 \right)^{337} - 1$.
+
+D'après la question précédente $3^6 \equiv 1 [7]$, donc 
+
+$2u_{2022} \equiv 1^{337} - 1 [7]$ ou $2u_{2022} \equiv 1 - 1 [7]$, d'où
+
+$2u_{2022} \equiv 0 [7]$, donc $2u_{2022}$ est un multiple de 7 et comme 2 est premier avec 7, $u_{2022}$ est un multiple de $7$.}
+  \end{enumerate}
+  \item
+  \begin{enumerate}
+    \item \question{Calculer le reste de la division euclidienne par 5 de chacun des cinq premiers
+termes de la suite $\left(u_n\right)$.}
+    \reponse{$u_0 = 0 \equiv 0 \:[5]$
+		
+$u_1 = 1 \equiv 1 \:[5]$
+
+$u_2 = 4 \equiv 4 \:[5]$
+
+$u_3 = 13 \equiv 3 \:[5]$
+
+$u_4 = 40 \equiv 0 \:[5]$}
+    \item \question{Sans justification, recopier et compléter le tableau suivant :
+		
+\begin{center}
+\begin{tabularx}{\linewidth}{|l|*{5}{>{\centering\arraybackslash}X|}}\hline	
+Reste de la division euclidienne de $m$ par 5 	&0 	&1 	&2 	&3 	&4\\ \hline
+Reste de la division euclidienne de $3m + 1$ par 5&	&	&	&	&\\ \hline
+\end{tabularx}
+\end{center}}
+    \reponse{\begin{center}
+\begin{tabularx}{\linewidth}{|l|*{5}{>{\centering\arraybackslash}X|}}\hline	
+Reste de la division euclidienne de $m$ par 5 		&0 	&1 	&2 	&3 	&4\\ \hline
+Reste de la division euclidienne de $3m + 1$ par 5	&1	&4	&2	&0	&3\\ \hline
+\end{tabularx}
+\end{center}}
+    \item \question{En déduire que, pour tout entier naturel $n$, si $u_n$ est congru à 4 modulo 5, alors
+$u_{n+4}$ est congru à 4 modulo 5.}
+    \reponse{Si, pour un entier naturel $n$, $u_n$ est congru à 4 modulo 5, $3u_n$ est aussi congru à 2 modulo 5 et $3u_n + 1 = u_{n+1}$ est congru à 3 modulo 5.
+
+De même d'après le tableau de la question précédente :
+
+$u_{n+2}$ est congru à $0$ modulo 5 ;
+
+$u_{n+3}$ est congru à $1$ modulo 5 ; 
+
+$u_{n+4}$ est congru à $4$ modulo 5 et ainsi de suite.}
+    \item \question{Existe-t-il un entier naturel $n$ tel que le reste de la division euclidienne de $u_n$ par 5 soit égal à 2 ?}
+    \reponse{D'après la question précédente les restes des divisions euclidiennes de $u_n$ par 5 sont de façon cyclique : 4, 3, 0, 1 : on ne peut donc avoir comme reste 2.}
+  \end{enumerate}
+\end{enumerate}
+}

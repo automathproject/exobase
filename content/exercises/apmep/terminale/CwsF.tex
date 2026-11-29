@@ -1,0 +1,197 @@
+\uuid{CwsF}
+\titre{Bac S – Métropole – La Réunion, 13 septembre 2019 – Exercice 4 (spécialité), partie A}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{baccalauréat S, annales APMEP, spécialité}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{\textbf{Partie A}
+
+\medskip
+
+Un laboratoire étudie l'évolution d'une population d'insectes parasites de plantes.
+
+Cette évolution comporte deux stades : un stade larvaire et un stade adulte qui est le seul au
+cours duquel les insectes peuvent se reproduire.
+
+L'observation de l'évolution de cette population conduit à proposer le modèle suivant.
+
+Chaque semaine :
+
+\smallskip
+
+\begin{itemize}
+\item Chaque adulte donne naissance à 2 larves puis 75\,\% des adultes meurent.
+\item 25\,\% des larves meurent et 50\,\% des larves deviennent adultes.
+\end{itemize}
+
+\smallskip
+
+Pour tout entier naturel $n$, on note $\ell_n$ le nombre de larves et $a_n$ le nombre d'adultes au bout
+de $n$ semaines.
+
+Pour tout entier naturel $n$, on note $X_n$ la matrice colonne définie par : $X_n = \begin{pmatrix} \ell_n\\a_n\end{pmatrix}$}
+\begin{enumerate}
+  \item \question{Montrer que, pour tout entier naturel $n$,\; $X_{n+1} = AX_n$ où $A$ est la matrice:
+
+\[A =  \begin{pmatrix}0,25 &2\\0,5& 0,25\end{pmatrix}.\]}
+  \reponse{\begin{itemize}
+\item chaque adulte donne naissance à 2 larves, donc la part de larves la semaine $n+1$ provenant des adultes de la semaine $n$ est $2\times a_n$;
+
+\item 25\,\% des larves meurent et 50\,\% des larves deviennent adultes, donc il reste 25\,\% de larves quand on passe de la semaine $n$ à la semaine $n+1$. La part de larves la semaine $n+1$ provenant des larves de la semaine $n$ est $0,25 \ell_n$.
+\end{itemize}
+
+On a donc $\ell_{n+1} = 0,25 \ell_n + 2 a_n$.
+
+\begin{itemize}
+\item 75\,\% des adultes meurent donc il en reste 25\,\%:  la part des adultes la semaine $n+1$ provenant des adultes de la semaine $n$ est $0,25 a_n$;
+\item  50\,\% des larves deviennent adultes donc la part des adultes la semaine $n+1$ provenant des larves de la semaine $n$ est $0,5 \ell_n$.
+\end{itemize}
+
+On a donc $a_{n+1} = 0,5\ell_n + 0,25 a_n$.
+
+\smallskip
+
+Le système
+$\left \lbrace
+\begin{array}{l  l  l}
+\ell_{n+1} & 0,25 \ell_n & \phantom{0,2}2 a_n\\
+a_{n+1}    & 0,5\ell_n & 0,25 a_n
+\end{array}
+\right .$
+s'écrit sous forme matricielle\\
+$\begin{pmatrix}
+\ell_{n+1} \\ a_{n+1}
+\end{pmatrix}
+=
+\begin{pmatrix}
+0,25 & 2 \\ 0,5 & 0,25 
+\end{pmatrix}
+\times 
+\begin{pmatrix}
+\ell_{n} \\ a_{n}
+\end{pmatrix}$
+ou encore
+$X_{n+1} = AX_n$
+où
+$A =  \begin{pmatrix}0,25 &2\\0,5& 0,25\end{pmatrix}$.}
+  \item \question{On note $U$ et $V$ les matrices colonnes : $U = \begin{pmatrix}2\\1\end{pmatrix}$ et $V = \begin{pmatrix}a\\1\end{pmatrix}$, où $a$ est un nombre réel.}
+  \begin{enumerate}
+    \item \question{Montrer que $AU = 1,25U$.}
+    \reponse{$AU = 
+		 \begin{pmatrix}0,25 &2\\0,5& 0,25\end{pmatrix}
+		 \times  \begin{pmatrix}2\\1\end{pmatrix}
+		 = \begin{pmatrix}
+		 0,25\times 2 + 2 \times 1 \\ 0,5\times 2 + 0,25 \times 1
+		 \end{pmatrix}
+		 = \begin{pmatrix} 2,5 \\ 1,25 \end{pmatrix}		
+		 = 1,25\times \begin{pmatrix} 2 \\ 1 \end{pmatrix}			  
+		 = 1,25U$.}
+    \item \question{Déterminer le réel $a$ tel que $AV = - 0,75V$.}
+    \reponse{$AV = - 0,75V
+\iff \begin{pmatrix}0,25 &2\\0,5& 0,25\end{pmatrix} \times  \begin{pmatrix}a\\1\end{pmatrix}
+=-0,75  \begin{pmatrix}a\\1\end{pmatrix}
+\iff \begin{pmatrix}0,25a + 2\\0,5a +  0,25\end{pmatrix} 
+= \begin{pmatrix} -0,75a \\ -0,75\end{pmatrix} \\
+\phantom{AV = - 0,75V}
+\iff
+\left \lbrace
+\begin{array}{l  l}
+0,25a +2 & -0,75a\\
+0,5a+0,25 & -0,75
+\end{array}
+\right .
+\iff a=-2$}
+  \end{enumerate}
+\end{enumerate}
+\texte{Dans les questions 3 et 4, le réel $a$ est fixé de sorte qu'il est  la solution de  $AV = -0,75V$.}
+\begin{enumerate}
+  \item \question{On admet qu'il existe deux nombres réels $\alpha$ et $\beta$ tels que: $X_0 = \alpha U + \beta V$ et $\alpha > 0$.}
+  \begin{enumerate}
+    \item \question{Montrer que, pour tout entier naturel $n$,\; $X_n = \alpha(1,25)^nU + \beta(- 0,75)^nV$.}
+    \reponse{Soit $\mathcal{P}_n$ l'égalité $X_n = \alpha(1,25)^nU + \beta(- 0,75)^nV$.
+		
+		On va démontrer par récurrence sur $n$ que $\mathcal{P}_n$ est vraie pour tout $n$.
+		
+\begin{itemize}
+\item \textbf{Initialisation}
+
+On sait que $X_0 = \alpha U + \beta V$ donc $X_0 = \alpha(1,25)^0 U + \beta(-0,75)^0 V$ donc la propriété est vraie pour $n=0$.
+
+\item \textbf{Hérédité} 
+
+On suppose la propriété vraie pour un $n$ quelconque, et on va démontrer qu'elle est vraie au rang $n+1$.
+
+ $X_n = \alpha(1,25)^nU + \beta(- 0,75)^nV$
+ donc \\
+  $X_{n+1} = AX_n
+ = A\left (\alpha(1,25)^nU + \beta(- 0,75)^nV \right )
+=\alpha(1,25)^n AU + \beta(- 0,75)^n AV$
+
+Or $AU=1,25U$ et $AV = -0,75 V$ donc \\
+$X_{n+1}
+=\alpha(1,25)^n (1,25)U + \beta(- 0,75)^n (-0,75)V
+=  \alpha(1,25)^{n+1} U + \beta(- 0,75)^{n+1} V$
+
+La propriété est donc vraie au rang $n+1$.
+
+\item\textbf{Conclusion} 
+
+La propriété est vraie au rang 0, et elle est héréditaire pour tout $n$, donc elle est vraie pour tout $n$.
+\end{itemize}
+
+Pour tout $n$, on a  $X_n = \alpha(1,25)^nU + \beta(- 0,75)^nV$.}
+    \item \question{En déduire que pour tout entier naturel $n$ :\; $\left\{\begin{array}{l c l}
+		\ell_n &=& 2(1,25)^n\left(\alpha - \beta(- 0,6)^n\right)\\
+		a_n &=&\phantom{2} (1,25)^n\left(\alpha + \beta(- 0,6)^n\right).
+		\end{array}\right.$}
+    \reponse{$X_n = \alpha(1,25)^nU + \beta(- 0,75)^nV$ donc
+$\begin{pmatrix} \ell_n \\ a_n \end{pmatrix}
+=
+\alpha(1,25)^n
+\begin{pmatrix} 2 \\ 1 \end{pmatrix}
+ + \beta(- 0,75)^n
+\begin{pmatrix} -2 \\ 1 \end{pmatrix}$
+ce qui équivaut à
+$\left\{\begin{array}{l  l}
+		\ell_n & 2\alpha (1,25)^n - 2\beta(- 0,75)^n\\
+		a_n    &  \alpha (1,25)^n + \beta(- 0,75)^n
+		\end{array}\right.$
+ou encore
+$\left\{\begin{array}{l  r}
+		\ell_n & \rule[-13pt]{0pt}{0pt}2(1,25)^n \left (\alpha - \beta\left (\dfrac{-0,75}{1,25}\right )^n\right )\\
+		a_n    &  (1,25)^n\left ( \alpha + \beta \left (\dfrac{-0,75}{1,25}\right )^n\right )
+		\end{array}\right.$		
+		
+c'est-à-dire		
+$\left\{\begin{array}{l  r}
+		\ell_n & 2(1,25)^n\left(\alpha - \beta(- 0,6)^n\right)\\
+		a_n    &  (1,25)^n\left(\alpha + \beta(- 0,6)^n\right)
+		\end{array}\right.$}
+  \end{enumerate}
+  \item \question{Montrer que $\displaystyle\lim_{n \to + \infty} \dfrac{\ell_n}{a_n} = 2$. Interpréter ce résultat dans le contexte de l'exercice.}
+  \reponse{$ \dfrac{\ell_n}{a_n} = \dfrac{2(1,25)^n\left(\alpha - \beta(- 0,6)^n\right)}{(1,25)^n\left(\alpha + \beta(- 0,6)^n\right)}
+=\dfrac{2\left(\alpha - \beta(- 0,6)^n\right)}{\left(\alpha + \beta(- 0,6)^n\right)}
+$
+
+Or $-1<-0,6<1$ donc $\displaystyle\lim_{n \to +\infty} (-0,6)^n =0$ ; 
+
+il s'ensuit que
+$\displaystyle\lim_{n \to +\infty}  2\left (\alpha - \beta(- 0,6)^n\right)= 2 \alpha$
+et
+$\displaystyle\lim_{n \to +\infty} \left (\alpha + \beta(- 0,6)^n\right)=\alpha$.
+
+Donc $\displaystyle\lim_{n \to + \infty} \dfrac{\ell_n}{a_n}
+= \displaystyle\lim_{n \to + \infty} \dfrac{2\alpha}{\alpha} = 2$.
+
+\smallskip
+
+On en déduit, qu'à long terme, le nombre de larves sera le double du nombre d'adultes.}
+\end{enumerate}
+}

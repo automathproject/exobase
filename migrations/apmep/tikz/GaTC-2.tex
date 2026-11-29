@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=2cm,y=2cm]
+\clip (-1.8,-1.1) rectangle (2.1,2.3);
+\draw (-1.8,-1.1) rectangle (2.1,2.3);
+\draw[line width=1pt] (-1.8,0)--(2.1,0);
+\draw[line width=1pt] (0,-1.1)--(0,2.3);
+\foreach \i in {-1,1,2}{\draw[line width=1pt] (\i,-0.04)--(\i,0.04); \node[anchor=north,inner sep=3pt] at (\i,0) {$\i$};}
+\foreach \i in {-1,1,2}{\draw[line width=1pt] (-0.04,\i)--(0.04,\i); \node[anchor=east,inner sep=3pt] at (0,\i) {$\i$};}
+\node[anchor=north,inner sep=3pt] at (0,0) {$0$};
+\node[anchor=east,inner sep=3pt] at (0,0) {$0$};
+\draw[line width=1.5pt,-{Stealth[length=5pt,width=5pt]}] (0,0)--(1,0);
+\draw[line width=1.5pt,-{Stealth[length=5pt,width=5pt]}] (0,0)--(0,1);
+\draw[blue] (45:2)--(135:2)--(0,0)--cycle;
+\draw (0,0) circle (0) ; \draw[rotate=45] (0,0) rectangle (0.2,0.2);
+\draw (0,1.414) circle (1.414);
+\fill (45:2) circle (1.8pt) (135:2) circle (1.8pt) (0,1.414) circle (1.8pt);
+\node[anchor=south west,inner sep=2pt] at (45:2) {A};
+\node[anchor=south east,inner sep=2pt] at (135:2) {B};
+\node[anchor=south west,inner sep=2pt] at (0,1.414) {C};
+\node[anchor=north] at (0.5,0) {$\overrightarrow{u}$};
+\node[anchor=south east,inner sep=2pt] at (0,1.414) {$\sqrt{2}$};
+\node[anchor=east,inner sep=3pt] at (0,0.707) {\footnotesize $\frac{\sqrt{2}}{2}$};
+\node[anchor=east,inner sep=3pt] at (0,-0.707) {\footnotesize $-\frac{\sqrt{2}}{2}$};
+\node[anchor=north west,inner sep=3pt] at (1.22474,0) {\footnotesize $\frac{\sqrt{6}}{2}$};
+\node[anchor=east] at (0,0.4) {$\overrightarrow{v}$};
+\node[anchor=north east,inner sep=2pt] at (0,0) {O};
+\draw (0,0.707)--(1.22474,0.707)--(1.22474,0);
+\draw (0,-0.707)--(1.22474,-0.707)--(1.22474,0);
+\node[anchor=west,inner sep=4pt] at (1.22474,0.707) {$M_2$};
+\node[anchor=west,inner sep=4pt] at (1.22474,-0.707) {$M_1$};
+\end{tikzpicture}

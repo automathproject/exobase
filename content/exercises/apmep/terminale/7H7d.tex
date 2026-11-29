@@ -1,0 +1,107 @@
+\uuid{7H7d}
+\titre{Bac S – Liban 29 mai 2018 – Exercice 2}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Trigonométrie}
+\theme{baccalauréat S, annales APMEP}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\begin{enumerate}
+  \item \question{Donner les formes exponentielle et trigonométrique des nombres complexes $1 + \text{i}$ et $1 - \text{i}$.}
+  \reponse{$1+\mathrm{i}=\sqrt{2}\left(\dfrac{\sqrt{2}}{2}+\mathrm{i}\dfrac{\sqrt{2}}{2}  \right)=\sqrt{2} \exp{\mathrm{i} \frac{\pi}{4}}	$\quad  et \quad  $1-\mathrm{i}=\overline{(1+\mathrm{i})}=\sqrt{2} \exp{-\mathrm{i} \frac{\pi}{4}}	$}
+  \item \question{Pour tout entier naturel $n$, on pose 
+\[S_n = (1 + \text{i})^n + (1 - \text{i})^n.\]}
+  \begin{enumerate}
+    \item \question{Déterminer la forme trigonométrique de $S_n$.}
+    \reponse{Posons $Z=(1+\mathrm{i})^n$ alors $\overline{Z}=\overline{(1+\mathrm{i})^n}=\left(\overline{1+\mathrm{i}} \right)^n=\left(1-\mathrm{i} \right)^n  $
+			
+			donc  $\forall n \in \N~,~S_n=Z+\overline{Z}=2Re(Z)$
+			
+			
+		$\forall n \in \N~,~Z=\left(\sqrt{2} \exp{\mathrm{i} \frac{\pi}{4}} \right) ^n=\left( \sqrt{2}\right) ^n\left(\exp{\mathrm{i} \frac{n\pi}{4}}\right) = \sqrt{2^n} \left(\cos\left(\dfrac{n\pi}{4}\right)   +\mathrm{i} \sin\left(\dfrac{n\pi}{4} \right)  \right) $
+		
+		donc $\forall n \in \N~,~S_n=2\sqrt{2^n} \cos\left(\dfrac{n\pi}{4}\right)$
+
+Il faut donc étudier le signe de $\cos \left(n \frac{\pi}{4}\right)$ :
+
+\medskip
+
+\setlength\parindent{8mm}
+\begin{itemize}
+\item[$\bullet~~$]Si $n = 8k,\: k \in \N$,
+
+$\cos \left(n \frac{\pi}{4}\right) = \cos \left(8k \frac{\pi}{4}\right) = \cos 2k\pi = 1$.
+
+On a donc $S_{8k} =  2\left(\sqrt{2} \right)^{8k} \cos \left(8k \frac{\pi}{4}\right) = 2 \times 2^{4k} = 2^{4k+1} $= \fbox{$2^{4k+1}(\cos 0 + \text{i}\sin 0)$}.
+\item[$\bullet~~$]Si $n = 8k + 1,\: k \in \N$,
+
+$\cos \left(n \frac{\pi}{4}\right) = \cos \left((8k + 1) \frac{\pi}{4}\right) = \cos \left(2k\pi + \frac{\pi}{4}\right) = \cos \left(\frac{\pi}{4} \right) = \dfrac{\sqrt{2}}{2}$.
+
+On a donc $S_{8k+1} = 2\left(\sqrt{2} \right)^{8k+1} \cos \left((8k + 1) \frac{\pi}{4}\right) = 2 \times 2^{4k}\times \sqrt{2}\times \dfrac{\sqrt{2}}{2}  = 2^{4k + 1}$ = \fbox{$2^{4k+1}(\cos 0 + \text{i}\sin 0)$}. 
+
+\item[$\bullet~~$]Si $n = 8k + 2,\: k \in \N$,
+
+$\cos \left(n \frac{\pi}{4}\right) = \cos \left((8k+2) \frac{\pi}{4}\right) = \cos \left(2k\pi + \frac{\pi}{2}\right) = \cos \left(\frac{\pi}{2}\right) = 0$.
+
+$S_{8k + 2} = 0$ : il n'a pas d'écriture trigonométrique.
+
+\item[$\bullet~~$]Si $n = 8k + 3,\: k \in \N$,
+
+$\cos \left(n \frac{\pi}{4}\right) = \cos \left((8k+3) \frac{\pi}{4}\right) = \cos \left(2k\pi + \frac{3\pi}{4}\right) = \cos \left(\frac{3\pi}{4} \right) = - \frac{\sqrt{2}}{2}$.
+
+$S_{8k+3} =  2\left(\sqrt{2} \right)^{8k+3} \cos \left((8k+3) \frac{\pi}{4}\right) = 2 \times 2^{4k+1} \times \sqrt{2} \times \left(- \frac{\sqrt{2}}{2}\right) = -2^{4k+2}$.
+
+$S_{8k+3}$ = \fbox{$2^{4k+2}(\cos \pi + \text{i}\sin \pi)$}.
+
+\item[$\bullet~~$]Si $n = 8k + 4,\: k \in \N$,
+
+$\cos \left(n \frac{\pi}{4}\right) = \cos \left((8k+4) \frac{\pi}{4}\right) = \cos \left(2k\pi + \pi\right) = \cos (\pi) = \cos \pi = - 1$.
+
+$S_{8k+4} = 2\left(\sqrt{2} \right)^{8k+4} \cos \left((8k+4) \frac{\pi}{4}\right) = 2^{4k+3} \times - 1$.
+
+$S_{8k+4}$ = \fbox{$2^{4k+3}(\cos \pi + \text{i}\sin \pi)$}.
+
+\item[$\bullet~~$]Si $n = 8k + 5,\: k \in \N$,
+
+$\cos \left(n \frac{\pi}{4}\right) = \cos \left((8k+5) \frac{\pi}{4}\right) = \cos \left(2k\pi + \frac{5\pi}{4}\right) = \cos \left( \frac{5\pi}{4}\right) = - \frac{\sqrt{2}}{2}$.
+
+$S_{8k+5} = 2\left(\sqrt{2} \right)^{8k+5} \cos \left((8k+5) \frac{\pi}{4}\right) = 2 \times 2^{4k+2}\times \sqrt{2} \times \left(- \frac{\sqrt{2}}{2} \right) = - 2^{4k+3}$.
+
+$S_{8k+5} = \fbox{$2^{4k+3}(\cos \pi + \text{i}\sin \pi)$}$.
+
+\item[$\bullet~~$]Si $n = 8k + 6,\: k \in \N$,
+
+$\cos \left(n \frac{\pi}{4}\right) = \cos \left((8k+6) \frac{\pi}{4}\right) = \cos \left(2k\pi + \frac{6\pi}{4}\right) = \cos \left( \frac{6\pi}{4}\right) = \cos \left( \frac{3\pi}{2}\right) = 0$.
+
+$S_{8k+6} = 0$ : il n'a pas d'écriture trigonométrique.
+
+\item[$\bullet~~$]Si $n = 8k + 7,\: k \in \N$,
+
+$\cos \left(n \frac{\pi}{4}\right) = \cos \left((8k+7) \frac{\pi}{4}\right) = \cos \left(2k\pi + \frac{7\pi}{4}\right) = \cos \left( \frac{7\pi}{4}\right) =  \frac{\sqrt{2}}{2}$.
+
+$S_{8k+7} =  2\left(\sqrt{2} \right)^{8k+7} \cos \left((8k+7) \frac{\pi}{4}\right) = 2 \times 2^{4k+3}\times \sqrt{2} \times \left(\frac{\sqrt{2}}{2} \right) =  2^{4k+4}$.
+
+$S_{8k+7}$ = \fbox{$2^{4k+4}(\cos 0 + \text{i}\sin 0)$}.
+
+\end{itemize}}
+    \item \question{\emph{Pour chacune des deux affirmations suivantes, dire si elle est vraie ou fausse en justifiant la réponse. Une réponse non justifiée ne sera pas prise en compte et l'absence de réponse n'est
+pas pénalisée.}
+		
+\smallskip
+		
+\textbf{Affirmation A }: Pour tout entier naturel $n$, le nombre complexe $S_n$ est un nombre réel.
+		
+\textbf{Affirmation B }: Il existe une infinité d'entiers naturels $n$ tels que $S_n = 0$.}
+    \reponse{\textbf{Affirmation A}: Vraie car $\forall n \in \N~,~S_n=2\text{Re}(Z) \in \R$	
+		
+		\textbf{Affirmation B}: Vraie car pour tout entier naturel $k$, 
+		
+		$n=4k+2 \Longrightarrow \cos\left(\dfrac{n\pi}{4}\right)=\cos\left(k\pi+\dfrac{\pi}{2}\right)=0$}
+  \end{enumerate}
+\end{enumerate}
+}

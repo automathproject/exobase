@@ -1,0 +1,135 @@
+\uuid{2aHf}
+\titre{Bac S – Métropole 22 juin 2018 – Exercice 4}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Divisibilité, division euclidienne}
+\theme{baccalauréat S, annales APMEP, spécialité, matrices, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{\textbf{Partie A}
+
+\medskip
+
+On considère l'équation suivante dont les inconnues $x$ et $y$ sont des entiers naturels :
+
+\[x^2 - 8y^2 = 1 . \quad(E)\]}
+\begin{enumerate}
+  \item \question{Déterminer un couple solution $(x~;~y)$ où $x$ et $y$ sont deux entiers naturels.}
+  \reponse{Le couple (1~;~0) est solution ; avec $y = 1$, on trouve aussitôt $x = 3$.
+
+Le couple (3~;~1) est aussi solution.}
+  \item \question{On considère la matrice $A = \begin{pmatrix}3&8\\1&3\end{pmatrix}$.
+
+On définit les suites d'entiers naturels $\left(x_n\right)$ et $\left(y_n\right)$ par :
+
+\[x_0 = 1,\: y_0 = 0,\: \text{et pour tout entier naturel }\:n,\: \begin{pmatrix}x_{n+1}\\y_{n+1}\end{pmatrix} = A\begin{pmatrix}x_{n}\\y_{n}\end{pmatrix}.\]}
+  \reponse{\[x_0 = 1,\: y_0 = 0,\: \text{et pour tout entier naturel }\:n,\: \begin{pmatrix}x_{n+1}\\y_{n+1}\end{pmatrix} = A\begin{pmatrix}x_{n}\\y_{n}\end{pmatrix}.\]}
+  \begin{enumerate}
+    \item \question{Démontrer par récurrence que pour tout entier naturel $n$, le couple 
+		$\left(x_n~;~y_n\right)$ est solution de l'équation $(E)$.}
+    \reponse{\emph{Initialisation}
+
+On a vu  que le couple $\left(x_0 = 1~;~y_0 = 0 \right)$ est un couple solution. Donc la proposition est vraie au rang $0$.
+
+\emph{Hérédité}
+
+Soit $n \in \N$ et supposons que le couple $\left(x_n~;~y_n\right)$ est solution de l'équation $(E)$, c'est-à-dire que $x_n^2 - 8y_n^2 = 1$.
+
+Alors $\begin{pmatrix}x_{n+1}\\y_{n+1}\end{pmatrix} = A\begin{pmatrix}x_{n}\\y_{n}\end{pmatrix} =  \begin{pmatrix}3&8\\1&3\end{pmatrix}\begin{pmatrix}x_{n}\\y_{n}\end{pmatrix} = \begin{pmatrix}3x_{n} + 8y_n\\times_n + 3y_{n}\end{pmatrix}$
+
+Donc $x_{n+1} = 3x_n + 8y_n$ et $y_{n+1} = x_n + 3y_n$.
+
+Calculons la différence :
+
+$x_{n+1}^2 - 8y_{n+1}^2 = \left(3x_n + 8y_n\right)^2 -  8\left(x_n + 3y_n \right)^2 = 9x_n^2 + 64y_n^2 + 48x_ny_n - 8\left(x_n^2 + 9y_n^2 + 6x_ny_n \right) = 9x_n^2 +  64y_n^2 + 48x_ny_n - 8x_n^2 - 72y_n^2 - 48x_ny_n = x_n^2 - 8y_n^2 = 1$, d'après l'hypothèse de récurrence.
+
+Le couple $\left(x_{n+1}~;~y_{n+1} \right)$ est aussi un couple solution.
+
+On a montré que la proposition est vraie au rang $0$ et que si elle est vraie à un rang $n \in \N$ elle l'est aussi au rang $n + 1$ : d'après le principe de récurrence on a montré que pour tout naturel $n$, \: le couple $\left(x_n~;~y_n \right)$ est une solution de $(E)$.}
+    \item \question{En admettant que la suite $\left(x_n\right)$ est à valeurs strictement positives, démontrer que pour tout entier naturel $n$, on a : $x_{n+1} > x_n$.}
+    \reponse{On calcule la différence :
+
+$x_{n+1} - x_n = 3x_n + 8y_n - x_n = 2x_n + 8y_n$ ; cette somme est positive car on suppose que $x_n > 0$ et  $y_n \in \N,\: y_n \geqslant 0$.
+
+On a donc $x_{n+1} - x_n > 0 \iff x_{n+1} > x_n$ : la suite $\left(x_n\right)$ est donc strictement croissante.}
+  \end{enumerate}
+  \item \question{En déduire que l'équation $(E)$ admet une infinité de couples solutions.}
+  \reponse{On a vu qu'il existe au moins un couple $\left(x_0~;~y_0\right)$ solution de $(E)$ et on a démontré que pour chaque couple solution $\left(x_n~;~y_n\right)$ le couple $\left(x_{n+1}~;~y_{n+1}\right)$ est aussi solution ; comme on a montré que $x_{n+1} > x_n$ le couple  $\left(x_{n+1}~;~y_{n+1}\right)$ est une solution différente.
+
+Conclusion : l'équation $(E)$ a une infinité de solutions, les premiers termes étant de plus en plus grands. Les premiers couples sont (1~;0), \: (3~;~1), \: (17~;~6), \ldots
+
+\bigskip
+
+\textbf{Partie B}
+
+\medskip
+
+Un entier naturel $n$ est appelé un nombre puissant lorsque, pour tout diviseur premier $p$ de $n$,\: $p^2$ divise $n$. En d'autres termes, un entier naturel $n$ est puissant s'il est divisible par $p^2$, \textbf{ pour tout } diviseur premier $p$ de $n$.}
+\end{enumerate}
+\texte{\textbf{Partie B}
+
+\medskip
+
+Un entier naturel $n$ est appelé un nombre puissant lorsque, pour tout diviseur premier $p$ de $n$,\: $p^2$ divise $n$.}
+\begin{enumerate}
+  \item \question{Vérifier qu'il existe deux nombres entiers consécutifs inférieurs à $10$ qui sont puissants.}
+  \reponse{~
+$\bullet~~$ On a $8 = 2^3$ ; l'unique diviseur premier de 8 est 2, 8 est divisible par $2^2$, 8 est donc puissant ;
+
+$\bullet~~$ On a $9 = 3^2$ ; l'unique diviseur premier de 9 est 3, 9 est divisible par $3^2$, 9 est donc puissant ;
+
+8 et 9 sont deux naturels consécutifs inférieurs à 10 qui sont puissants.\\
+\textbf{Remarque}: 12, qui est divisible par 2 et $2^2$, n'est pas puissant. En effet 3 est un diviseur premier de 12 et $3^2=9$ ne divise pas 12.}
+\end{enumerate}
+\texte{L'objectif de cette partie est de démontrer, à l'aide des résultats de la partie A, qu'il existe une infinité de couples de nombres entiers naturels consécutifs puissants et d'en trouver quelques exemples.}
+\begin{enumerate}
+  \item \question{Soient $a$ et $b$ deux entiers naturels.
+
+Montrer que l'entier naturel $n = a^2 b^3$ est un nombre puissant.}
+  \reponse{On suppose que $ab\neq 0$, que $a \neq b$ et $a > 1$.
+
+Tout diviseur premier de $n$ est un diviseur de $a$ ou de $b$
+
+$\bullet~~$Si $p$ est un diviseur premier de $a$, alors il existe $a' \in \N$ tel que $a = p \times a'$, donc $n$ s'écrit $n = p^2a'^2b^3$, donc $p^2$ divise $n$ ;
+
+$\bullet~~$Si $p$ est un diviseur premier de $b$, alors il existe $b' \in \N$ tel que $b = p \times b'$, donc $n$ s'écrit $n = a^2p^3\left(b'\right)^3 = p^2pa^2\left(b'\right)^3$, donc $p^2$ divise $n$.
+
+Conclusion $n$ est puissant.}
+  \item \question{Montrer que si $(x~;~y)$ est un couple solution de l'équation $(E)$ définie dans la partie A, alors $x^2 - 1$ et $x^2$ sont des entiers consécutifs puissants.}
+  \reponse{$\bullet~~$Il est évident que $x^2 - 1$ précède $x^2$ ; les deux nombres sont consécutifs ;
+
+$\bullet~~$Puisque $(x~;~y)$ est un couple solution de l'équation $(E)$, on a donc $x^2 - 8y^2 = 1 \iff$
+
+$ x^2 - 1 = 8y^2$ qui est un nombre puissant: en effet, il est de la forme $a^2b^3$ avec $a=y$ et $b=2$.
+De même $x^2=x^2 \times 1^3$, $x^2$ est donc également puissant.
+
+Conclusion : si $(x~;~y)$ est un couple solution de l'équation $(E)$, $x^2 - 1$ et $x^2$ sont deux naturels consécutifs puissants.
+
+On a vu que 8 et 9 sont consécutifs et puissants.}
+  \item \question{Conclure quant à l'objectif fixé pour cette partie, en démontrant qu'il existe une infinité de couples de nombres entiers consécutifs puissants.
+
+Déterminer deux nombres entiers consécutifs puissants supérieurs à $2018$.}
+  \reponse{On a vu que l'équation $(E)$ a une infinité de couples solutions.
+
+On a démontré que pour chaque couple $(x~;~y)$ solution de $(E)$, les nombres $x^2 - 1$ et $x^2$ sont consécutifs et puissants et que la suite des premiers termes est strictement croissante.
+
+Il existe donc une infinité de naturels consécutifs et puissants.
+
+La calculatrice donne $\left(x_3~;~y_3\right) = (99~;~35)$.
+
+On a  $99^2 = (100 - 1)^2 = 10\,000 - 200 + 1 = 9801$ et $99^2 - 1 = 9800$.
+
+$9801 = (9 \times 11)^2 = \left(3^2 \times 11\right)^2 = 3^4 \times 11^2$.
+
+$9801$ est effectivement  divisible par 3 et par $3^2$, par 11 et $11^2$ ;
+
+$9801 - 1 = 9800 = 98 \times 100 = 2 \times 49 \times (2 \times 5)^2 = 2^3 \times 5^2 \times 7^2$ est divisible par 2 et par $2^2$, par 5 et $5^2$ par 7 et $7^2$.
+
+9800 et 9801 sont des naturels consécutifs et puissants supérieurs à 2018.}
+\end{enumerate}
+}

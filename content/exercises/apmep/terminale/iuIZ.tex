@@ -1,0 +1,99 @@
+\uuid{iuIZ}
+\titre{Bac S – Antilles-Guyane, septembre 2020 – Exercice 4 de spécialité, partie B}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{baccalauréat S, annales APMEP, spécialité, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{On appelle (E) l’équation $x^2-5y^2=1$ dans $\mathbb N^2$.
+\textbf{Partie B}
+
+\medskip
+
+Soit $A$ la matrice $\begin{pmatrix} 9&20\\4&9\end{pmatrix}$.
+
+On considère les suites $\left(x_n\right)$ et $\left(y_n\right)$ définies par
+
+\[x_0 = 1 \: \text{et }\:y_0 = 0, \:\text{et pour tout entier naturel}\: n, \:\begin{pmatrix}x_{n+1}\\y_{n+1}\end{pmatrix} = A\begin{pmatrix}x_n\\y_n\end{pmatrix}\]}
+\begin{enumerate}
+  \item \question{Pour tout entier naturel $n$, exprimer $x_{n+1}$ et $y_{n+1}$ en fonction de $x_n$ et $y_n$.}
+  \reponse{$\begin{pmatrix}x_{n+1}\\y_{n+1}\end{pmatrix}= A\begin{pmatrix}x_n\\y_n\end{pmatrix}= \begin{pmatrix} 9&20\\4&9\end{pmatrix}\begin{pmatrix}x_n\\y_n\end{pmatrix} \phantom{2}$d'où$\phantom{2} \left\{\begin{array}{l c l}
+x_{n+1}&=&9x_n + 20y_n\\y_{n+1}&=&4x_n+9y_n
+\end{array}\right.$}
+  \item \question{Démontrer par récurrence que, pour tout entier naturel $n$,\: $\left(x_n,~y_n\right)$ est solution de l'équation (E).}
+  \reponse{\begin{itemize}
+\smallskip
+\item \textbf{Initialisation}: $x_0=1$ et $y_0=0$ donc $x_0^{2}-5y_0^{2} = 1$
+
+La propriété est vraie au rang 0.
+\smallskip
+\item \textbf{Hérédité}: Supposons la propriété vraie au rang $n$, c'est-à-dire $x_n^{2}-5y_n^{2}=1 $ et démontrons qu'alors elle est vraie au rang $(n+1)$, c'est-à-dire $x_{n+1}^{2}-5y_{n+1}^{2}=1 $
+
+\smallskip
+$(x_{n+1})^{2}-5(y_{n+1})^{2}=(9x_{n} + 20y_{n})^{2}-5(4x_{n}+9y_{n})^{2}$
+
+\smallskip
+$=81x_{n}^{2} + 360x_{n}y_{n}+400y_{n}^{2}-5(16x_{n}^{2} + 72x_{n}y_{n}+81y_{n}^{2})$
+
+\smallskip
+$=81x_{n}^{2} + 360x_{n}y_n+400y_{n}^{2}-80x_{n}^{2} - 360x_{n}y_{n}-405y_{n}^{2}=x_{n}^{2}-5y_{n}^{2}=1$
+
+\smallskip
+Donc la propriété est vraie au rang $(n+1)$; elle est héréditaire.
+
+\item \textbf{Conclusion}: la propriété est vraie au rang 0 et est héréditaire, donc, par application du principe de récurrence, elle est vraie pour tout entier naturel $n$.
+
+\end{itemize}}
+  \item
+  \begin{enumerate}
+    \item \question{Déterminer $A^2$, puis en déduire $x_2$ et $y_2$.}
+    \reponse{$A^2=\begin{pmatrix} 9&20\\4&9\end{pmatrix}\times\begin{pmatrix} 9&20\\4&9\end{pmatrix}=\begin{pmatrix} 81+80&180+180\\36+36&80+81\end{pmatrix}=\begin{pmatrix} 161&360\\72&161\end{pmatrix}$.
+
+$\begin{pmatrix}x_{2}\\y_{2}\end{pmatrix} = A\begin{pmatrix}x_1\\y_1\end{pmatrix}=A^{2}	\begin{pmatrix}x_0\\y_0\end{pmatrix}
+=\begin{pmatrix} 161&360\\72&161\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix}$
+
+d'où$ \left\{\begin{array}{l c l}
+x_{2}&=&161\\y_{2}&=&72
+\end{array}\right.$}
+    \item \question{Soit $p$ un entier naturel.
+		
+Démontrer que si $y_p$ est un multiple de 9 alors $y_{p+2}$ est aussi un multiple de $9$.}
+    \reponse{Soit $p$ un entier naturel.
+		
+$\begin{pmatrix}x_{p+2}\\y_{p+2}\end{pmatrix} = A\begin{pmatrix}x_{p+1}\\y_{p+1}\end{pmatrix}=A^{2}	\begin{pmatrix}x_p\\y_p\end{pmatrix}
+=\begin{pmatrix} 161&360\\72&161\end{pmatrix}\begin{pmatrix}x_p\\y_p\end{pmatrix}$
+
+d'où $y_{p+2}= 72x_p+161y_p$
+
+Si $y_p$ est multiple de 9, il existe un entier naturel $k$ tel que $y_p=9k$
+
+d'où $y_{p+2}= 72x_p+161\times9k=9(8x_p+161k)$, donc $y_{p+2}$ est bien multiple de 9.}
+    \item \question{En déduire que $y_{2020}$ est un multiple de $9$.}
+    \reponse{Démontrons par récurrence que, pour tout entier naturel $n, y_{2n}$ est un multiple de 9.
+\begin{itemize}
+\smallskip
+\item \textbf{Initialisation}: $y_0=0$  est bien multiple de 9.
+
+La propriété est vraie au rang 0.
+\smallskip
+\item \textbf{Hérédité}: Supposons la propriété vraie au rang $n$, et démontrons qu'alors elle est vraie au rang $(n+1)$.
+
+$y_{2(n+1)}=y_{2n+2}$ ,d'après  la question précédente, puisque $y_{2n}$ est multiple de 9, alors $y_{2n+2}$ est également multiple de 9.
+
+\smallskip
+Donc la propriété est vraie au rang $(n+1)$; elle est héréditaire.
+\smallskip
+\item \textbf{Conclusion}: la propriété est vraie au rang 0 et est héréditaire, donc, par application du principe de récurrence, elle est vraie pour tout entier naturel $n$.
+\end{itemize}	
+\smallskip
+	
+$y_{2020}=y_{(2\times1010)}$ est donc  un multiple de $9$.}
+  \end{enumerate}
+\end{enumerate}
+}

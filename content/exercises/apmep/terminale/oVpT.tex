@@ -1,0 +1,179 @@
+\uuid{oVpT}
+\titre{Bac S – Centres étrangers 13 juin 2017 – Exercice 4}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Géométrie}
+\theme{baccalauréat S, annales APMEP, spécialité, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Le plan est muni d'un repère orthonormé $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$.
+
+Pour tout entier $n \geqslant 4$, on considère $P_n$ un polygone régulier à $n$ côtés, de centre O et dont l'aire est égale à 1. On admet qu'un tel polygone est constitué de $n$ triangles superposables à un  triangle OA$_n$B$_n$ donné, isocèle en O.
+
+On note $r_n = \text{OA}_n$ la distance entre le centre O et le sommet A$_n$ d'un tel polygone. 
+
+\bigskip
+
+\textbf{Partie A : étude du cas particulier  $n = 6$}
+
+\parbox{0.48\linewidth}{On a représenté ci-contre un polygone $P_6$.}\hfill
+\parbox{0.48\linewidth}{
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \n in {0,60,...,300}{
+ \begin{scope}[rotate=\n]
+ \draw (0,0)--(2,0)--(60:2)--cycle;
+ \draw (1,-.1)--(1,.1);
+ \end{scope}
+}
+\foreach \n in {30,90,...,330} \node at (\n:1.732) {$\times$};
+\node[below] at (0,0) {O};
+\node[right] at (2,0) {A$_6$};
+\node[above right] at (60:2) {B$_6$};
+\node[above left] at (120:2) {C$_6$};
+\node[left] at (180:2) {D$_6$};
+\node[below left] at (240:2) {E$_6$};
+\node[below right] at (300:2) {F$_6$};
+\draw (0.5,0) arc (0:60:0.5);
+\end{tikzpicture}
+\end{center}}}
+\begin{enumerate}
+  \item \question{Justifier le fait que le triangle OA$_6$B$_6$ est équilatéral, 
+et que son aire est égale à $\dfrac{1}{6}$.}
+  \reponse{Pour $n=6$, l'angle $\left(\overrightarrow{OA_6}~;~\overrightarrow{OB_6}\right)=\dfrac{2\pi}{6}=\dfrac{\pi}{3}$.
+Le triangle OA$_6$B$_6$ est isocèle et a un angle principal de $\dfrac{\pi}{3}$ : il est \textbf{équilatéral}.
+
+Son aire vaut $\dfrac{1}{6}$ car le polygone est formé de six triangles identiques et son aire vaut 1.}
+  \item \question{Exprimer en fonction de $r_6$ la hauteur du triangle OA$_6$B$_6$ issue du sommet B$_6$.}
+  \reponse{$OA_6=OB_6=r_6$ ; la hauteur $h_6$ du triangle OA$_6$B$_6$ vaut $\boxed{r_6\sin\dfrac{\pi}{3}=r_6\dfrac{\sqrt{3}}{2}}$.}
+  \item \question{En déduire que $r_6 = \sqrt{\dfrac{2}{3\sqrt{3}}}$.}
+  \reponse{L'aire du triangle vaut $\mathscr{A}_6=\dfrac{r_6\times h_6}{2}=\dfrac{1}{6}$ donc $\dfrac{r_6^2\sqrt{3}}{4}=\dfrac{1}{6}$.
+
+On en déduit : $r_6^2=\dfrac{2}{3\sqrt{3}}$ d'où $\boxed{r_6=\sqrt{\dfrac{2}{3\sqrt{3}}}}$
+
+\bigskip
+
+\parbox{0.54\linewidth}{\textbf{Partie B : cas général avec  $n \geqslant 4$ } 
+
+\medskip
+
+Dans cette partie, on considère le polygone $P_n$ avec $n \geqslant 4$, construit de telle sorte que le 
+point A$_n$ soit situé sur l'axe réel, et ait pour affixe $r_n$. 
+
+On note alors $r_n \mathrm{e}^{\text{i}\theta_n}$ l’affixe de B$_n$ où $\theta_n$ est un réel de l'intervalle $\left]0~;~\dfrac{\pi}{2}\right]$.} \hfill
+\parbox{0.54\linewidth}{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[-{Stealth[length=5pt,width=5pt]}] (-0.5,0)--(4,0);
+\draw[-{Stealth[length=5pt,width=5pt]}] (0,-0.5)--(0,2.2);
+\draw (3,0) arc (0:32:3);
+\draw (0.5,0) arc (0:32:0.5);
+\draw (0,0)--(32:3);
+\node[below] at (3,0) {A$_n$};
+\node[above right] at (32:3) {B$_n$};
+\node[right] at (18:0.5) {$\theta_n$};
+\node[below] at (1.5,0) {$r_n$};
+\node[above left] at (32:1.5) {$r_n$};
+\end{tikzpicture}}}
+\end{enumerate}
+\texte{\parbox{0.54\linewidth}{\textbf{Partie B : cas général avec  $n \geqslant 4$ } 
+
+\medskip
+
+Dans cette partie, on considère le polygone $P_n$ avec $n \geqslant 4$, construit de telle sorte que le point A$_n$ soit situé sur l'axe réel, et ait pour affixe $r_n$.
+
+On note alors $r_n \mathrm{e}^{\text{i}\theta_n}$ l’affixe de B$_n$ où $\theta_n$ est un réel de l'intervalle $\left]0~;~\dfrac{\pi}{2}\right]$.} \hfill
+\parbox{0.54\linewidth}{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[-{Stealth[length=5pt,width=5pt]}] (-0.5,0)--(4,0);
+\draw[-{Stealth[length=5pt,width=5pt]}] (0,-0.5)--(0,2.2);
+\draw (3,0) arc (0:32:3);
+\draw (0.5,0) arc (0:32:0.5);
+\draw (0,0)--(32:3);
+\node[below] at (3,0) {A$_n$};
+\node[above right] at (32:3) {B$_n$};
+\node[right] at (24:0.5) {$\theta_n$};
+\node[below] at (1.5,0) {$r_n$};
+\node[above left] at (32:1.5) {$r_n$};
+\end{tikzpicture}}}
+\begin{enumerate}
+  \item \question{Exprimer en fonction de $r_n$ et $\theta_n$ la hauteur issue de B$_n$ dans le triangle OA$_n$B$_n$ puis établir que l'aire de ce triangle est égale à $\dfrac{r_n^2}{2} \sin \left(\theta_n \right)$.}
+  \reponse{La hauteur $h_n$ du triangle OA$_n$B$_n$ est $h_n=OB_n\sin\theta_n=\boxed{r_n\sin\theta_n}$.
+
+L'aire de ce triangle est alors : $\mathscr{A}_n=\dfrac{r_n\times h_n}{2}=\dfrac{r_n^2\sin\theta_n}{2}=\boxed{\dfrac{r_n^2}{2}\sin\theta_n}$.}
+  \item \question{On rappelle que l'aire du polygone $P_n$ est égale à 1.
+
+Donner, en fonction de $n$, une mesure de l'angle $\left(\overrightarrow{\text{OA}_n},~\overrightarrow{\text{OB}_n}\right)$, puis démontrer que :
+
+\[r_n = \sqrt{\dfrac{2}{n \sin \left(\dfrac{2\pi}{n}\right)}}.\]}
+  \reponse{On rappelle que l'aire du polygone $P_n$ est égale à 1. 
+
+Puisque l'on a $n$ triangles identiques superposables, on a $n\theta_n=2\pi$ donc $\boxed{\theta_n=\dfrac{2\pi}{n}}$
+
+L'aire de chaque triangle vaut $\dfrac{1}{n}$ donc $\dfrac{r_n^2}{2}\sin\left(\dfrac{2\pi}{n}\right)=\dfrac{1}{n}$ d'où 
+$r_n^2=\dfrac{2}{n\sin\left(\dfrac{2\pi}{n}\right)}$ et donc $\boxed{r_n=\sqrt{\dfrac{2}{n\sin\left(\dfrac{2\pi}{n}\right)}}}$}
+\end{enumerate}
+\texte{\textbf{Partie C : étude de la suite $\left(r_n\right)$}
+
+\medskip
+
+On considère la fonction $f$ définie pour tout réel $x$ de l'intervalle $]0~;~\pi[$ par 
+
+\[f(x) = \dfrac{x}{\sin x}.\]
+
+Ainsi, le nombre $r_n$, défini dans la partie B pour $n \geqslant 4$, s'exprime à l'aide de la fonction $f$ par : 
+
+\[r_n=\sqrt{\dfrac{1}{\pi}f\left(\dfrac{2\pi}{n}\right)}.\]
+
+On admet que la fonction $f$ est strictement croissante sur l'intervalle $]0~;~\pi[$.}
+\begin{enumerate}
+  \item \question{Montrer que la suite $\left(r_n\right)$ est décroissante. On pourra pour cela commencer par démontrer que pour tout $n \geqslant 4$, on a : $0 < \dfrac{2\pi}{n+1} < \dfrac{2\pi}{n} < \pi$.}
+  \reponse{Pour tout $n\geqslant 4$, $0 < 3 < n < n + 1\Rightarrow 0 < \dfrac{1}{n+1}< \dfrac{1}{n} <\dfrac{1}{3}\Rightarrow 0 < \dfrac{2\pi}{n+1}<\dfrac{2\pi}{n}<\dfrac{2\pi}{3} < \pi$.
+
+Comme la fonction $f$ est croissante sur $]0~;~\pi[$, on en déduit : 
+
+$0 < f\left(\dfrac{2\pi}{n+1}\right) < f\left(\dfrac{2\pi}{n}\right) \Rightarrow 0 <\dfrac{1}{\pi}f\left(\dfrac{2\pi}{n+1}\right) < \dfrac{1}{\pi}f\left(\dfrac{2\pi}{n}\right)$ $\Rightarrow 0 < \sqrt{\dfrac{1}{\pi}f\left(\dfrac{2\pi}{n+1}\right)} < \sqrt{\dfrac{1}{\pi}f\left(\dfrac{2\pi}{n}\right)}\Rightarrow $
+
+$\boxed{0<r_{n+1}<r_n}$.
+La suite $\left(r_n\right)$ est bien \textbf{décroissante} pour $n \geqslant 4$.}
+  \item \question{En déduire que la suite $\left(r_n\right)$ converge. On ne demande pas de déterminer sa limite $L$, et on admet dans la suite de l'exercice que $L = \dfrac{1}{\sqrt{\pi}}$.}
+  \reponse{La suite $\left(r_n\right)$ est décroissante et minorée par 0, donc \textbf{convergente} vers un réel $L\geqslant 0$.}
+  \item \question{On considère l'algorithme suivant.
+
+\begin{center}
+\begin{tabularx}{0.8\linewidth}{|l X|}\hline
+VARIABLES:		& $n$ est un nombre entier\\
+TRAITEMENT :	&$n$ prend la valeur 4 \\
+				&Tant que  $\sqrt{\dfrac{2}{n \sin \left(\dfrac{2\pi}{n}\right)}}> 0,58$ faire\\
+				&\hspace{1cm} $n$ prend la valeur $n + 1$\\
+				& Fin Tant que\\
+SORTIE : 		&Afficher $n$\\ \hline
+\end{tabularx}
+\end{center}
+
+Quelle valeur numérique de $n$ va afficher en sortie cet algorithme ?}
+  \reponse{On considère l'algorithme suivant. 
+
+\begin{center}
+\begin{tabularx}{0.8\linewidth}{|l X|}\hline
+VARIABLES:		& $n$ est un nombre entier\\ 
+TRAITEMENT :&$n$ prend la valeur 4 \\
+							&Tant que  $\sqrt{\dfrac{2}{n \sin \left(\dfrac{2\pi}{n}\right)}}> 0,58$ faire\\
+							&\hspace{1cm} $n$ prend la valeur $n + 1$\\
+							& Fin Tant que\\
+SORTIE : 			&Afficher $n$\\ \hline 
+\end{tabularx}
+\end{center}
+
+À la calculatrice, on obtient :
+\begin{enumerate}[$\bullet$]
+\item $r_{10}\approx 0,5833 > 0,58$
+
+\item $r_{11} \approx 0,5799 < 0,58$
+
+\end{enumerate}
+L'algorithme va donc afficher $\boxed{n = 11}$.}
+\end{enumerate}
+}

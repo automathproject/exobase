@@ -1,0 +1,107 @@
+\uuid{BkoW}
+\titre{Bac S – Nouvelle-Calédonie, 26 novembre 2019 – Exercice 4 (spécialité)}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Divisibilité, division euclidienne}
+\theme{baccalauréat S, annales APMEP, spécialité, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{On considère la suite $\left(a_n\right)$ définie pour tout entier naturel $n$ par 
+
+\[a_n = \dfrac{4^{2n+1}  +1}{5}.\]}
+\begin{enumerate}
+  \item \question{Calculer $a_2$ et $a_3$.}
+  \reponse{$\bullet~~$$a_2 = \dfrac{4^{4+1}  +1}{5} = \dfrac{4^{5}  +1}{5} = \dfrac{1025}{5} = 205$ ;
+
+$\bullet~~$$a_3 = \dfrac{4^{6+1}  +1}{5} = \dfrac{4^{7}  +1}{5} = \dfrac{16\,384+1}{5} = 3277$}
+  \item \question{Démontrer que, pour tout entier naturel $n$,\: $a_{n+1} = 16a_n - 3$.}
+  \reponse{Pour tout entier naturel $n$,\: $a_{n+1} = \dfrac{4^{2(n+1)+1}  +1}{5} = \dfrac{4^{2n+3}  +1}{5} = \dfrac{4^{(2n+1)+2}  +1}{5} = \dfrac{4^{2n+1}\times 4^2   +1}{5} = \dfrac{4^{2n+1}\times 4^2 +16 - 15}{5} = \dfrac{4^{2n+1}\times 4^2 +16 - 15}{5} =  \dfrac{16 \times 4^{2n+1} +16 - 15}{5} = 16\dfrac{4^{2n+1} +1}{5} - \dfrac{15}{5} =$
+
+$ 16a_n - 3$.}
+  \item \question{Démontrer que, pour tout entier naturel $n$,\: $a_n$ est un nombre entier naturel.}
+  \reponse{$\bullet~~$Par récurrence :
+
+-- $a_0 = 1$ : la propriété est vraie au rang zéro ;
+
+-- Supposons que pour $n \in \N$, \: $a_n \in \N$ ; alors $16a_n \in \N$ et d'après le résultat précédent 
+
+$16a_n - 3 = a_{n+1} \in \N$.
+
+La relation est vraie au rang $0$ et si elle est vraie à  un rang $n \in \N$, elle l'est aussi au rang $n + 1$ : d'après le principe de récurrence $a_n \in \N$ pour tout naturel.
+
+$\bullet~~$ Les puissances paires de 4 se terminent par 6 et les puissances impaires par 4, donc quel que soit $n \in \N$, \:$4^{2n+1}$ se termine par 4 et donc $4^{2n+1} + 1$ se termine par 5 et est donc multiple de 5 : $a_n$ est donc un naturel pour tout $n \in \N$.}
+  \item \question{Dans cette question on utilise l'égalité de la question \textbf{2.} afin de démontrer plusieurs propriétés des termes de la suite $\left(a_n\right)$.}
+  \begin{enumerate}
+    \item \question{Pour tout entier naturel $n$, on note $d_n$ le plus grand diviseur commun de $a_n$ et $a_{n+1}$.
+		
+Démontrer que, pour tout entier naturel $n$,\: $d_n$ est égal à 1 ou à 3.}
+    \reponse{Tout diviseur commun à  $a_n$ et à  $a_{n+1}$ est un diviseur commun à  $16a_n$ et à  $a_{n+1}$, donc est un diviseur de la différence $16a_n - a_{n+1} = 3$. Or 3 a deux diviseurs 1 et 3.
+
+Conclusion : tout diviseur commun à  $a_n$ et à  $a_{n+1}$ et en particulier le plus grand est un diviseur de 3, donc est 1 ou 3.}
+    \item \question{Démontrer que, pour tout entier naturel $n$,\: $a_{n+1} \equiv a_n\:\: [3]$.}
+    \reponse{Quel que soit $n \in \N$, on a $16 \equiv 1 \:[3]$ et $- 3 \equiv 0 \:[3]$, donc $16a_n \equiv a_n \: [3]$ donc finalement $16a_n - 3 = a_{n+1} \equiv a_n [3]$.}
+    \item \question{Vérifier que $a_0 \equiv 1\:\:[3]$.
+		
+En déduire que, pour tout entier naturel $n$, le nombre $a_n$ n'est pas divisible par 3.}
+    \reponse{On a $a_0 = 1$ et on a bien $1 \equiv 1\:[3]$.
+
+\emph{Initialisation} : le résultat précédent signifie que $a_0$ n'est pas divisible par 3.
+
+\emph{Hérédité} : supposons que $a_n$ n'est pas divisible par 3 pour $n \in \N$ ; alors $16a_n$ n'est pas divisible par 3 (puisque 16 ne l'est pas) et comme 3 est divisible par 3, $16a_n - 3 = a_{n+1}$ n'est pas divisible par 3.
+
+La propriété est vraie au rang zéro, et si elle est vraie au rang $n \in \N$, elle l'est aussi au rang $n + 1$.
+D'après le principe de récurrence $a_n$ n'est pas un multiple de 3 pour $n \in \N$.}
+    \item \question{Démontrer alors que, pour tout entier naturel $n$,\: $a_n$ et $a_{n+1}$ sont premiers entre eux.}
+    \reponse{On a vu à  la question \textbf{4. a.} que le plus grand commun diviseur $d_n$ à  $a_n$ et à  $a_{n+1}$ était 1 ou 3. Comme on vient de voir que ce n'est pas 3, c'est donc 1 : les naturels $a_n$ et $a_{n+1}$ sont premiers entre eux.}
+  \end{enumerate}
+  \item \question{L'objectif de cette question est de démontrer que, pour tout entier $n$ supérieur ou égal à $2$, le nombre $a_n$ n'est pas premier.
+
+On pose, pour tout entier naturel $n$,
+
+\[b_n = 2^{n+1}\left(2^n - 1\right) +1\quad  \text{et}\quad  c_n = 2^{n+1}\left(2^n + 1\right) +1.\]
+
+On admet que, pour tout entier $n$ supérieur ou égal à $2$,
+
+\[5a_n = b_nc_n.\]}
+  \reponse{\emph{Remarque} : cette égalité n'est pas difficile à  démontrer puisqu'elle relève de l'identité 
+
+$(a + b)(a - b) = a^2 - b^2$.
+
+$b_nc_n = \left(2^{n+1}\left(2^n - 1\right) + 1\right)\left(2^{n+1}\left(2^n + 1\right) +1 \right) = \left(2^{2n+1} - 2^{n+1} + 1 \right)\left(2^{2n+1} + 2^{n+1} + 1  \right) =$
+
+$ \left(2^{2n+1} + 1 - 2^{n+1} \right)\left(2^{2n+1} + 1 + 2^{n+1} \right) = \left(2^{2n+1} + 1 \right)^2 - \left(2^{n+1} \right)^2 = 2^{4n+2} + 2\times 2^{2n+1} + 1 - 2^{2n+2} = \left(2^2\right)^{2n+1} + 2^{2n+2} - 2^{2n+2} + 1 = 4^{2n+1} + 1 = 5a_n.$}
+  \begin{enumerate}
+    \item \question{Démontrer que, pour tout entier $n$ supérieur ou égal à 2, 
+		
+		\[5 \:\text{divise} \:b_n \quad \text{ou} \quad 5 \:\text{divise}\:c_n.\]}
+    \reponse{On a donc pour $n \geqslant 2,\quad 5a_n = b_nc_n$. De deux choses l'une :
+
+$\bullet~~$ou 5 ne divise pas $b_n$ ; comme 5 est premier et donc premier avec $b_n$, \:$5$ divise le produit $b_nc_n$ et est premiers avec $b_n$ : d'après le théorème de Gauss $5$ divise $c_n$ ;
+
+$\bullet~~$ou 5  divise  $b_n$ et alors le résultat est acquis.}
+    \item \question{Soit $n$ un entier supérieur ou égal à 2. Démontrer que $b_n > 5$ et $c_n > 5$.}
+    \reponse{$b_n = 2^{n+1}\left(2^n - 1\right) + 1$, donc $n \geqslant 2 \Rightarrow 2^n \geqslant 2^2 \Rightarrow 2^n - 1 \geqslant 3$ ; d'autre part $n \geqslant 2 \Rightarrow n + 1 \geqslant 3 \Rightarrow 2^{n+1} \geqslant 2^3$, d'où par produit 
+
+$2^{n+1}\left(2^n - 1\right) \geqslant 3 \times 8$ et enfin $b_n \geqslant 25 > 5$.
+
+De même $c_n = 2^{n+1}\left(2^n + 1\right) +1$
+
+$n \geqslant 2 \Rightarrow 2^n \geqslant 2^2 \Rightarrow 2^n + 1 \geqslant 5$ ; d'autre part $n \geqslant 2 \Rightarrow n + 1 \geqslant 3 \Rightarrow 2^{n+1} \geqslant 2^3$, d'où par produit 
+
+$2^{n+1}\left(2^n + 1\right) \geqslant 5 \times 8$ et enfin $c_n \geqslant 41 > 5$.}
+    \item \question{En déduire que $a_n$ n'est pas un nombre premier.}
+    \reponse{On a  $a_n = \dfrac{b_nc_n}{5}$.
+
+Donc $a_n = \dfrac{b_n}{5} \times c_n$ ou $a_n = \dfrac{c_n}{5} \times b_n$.
+
+D'après les questions précédentes $\dfrac{b_n}{5}$ ou $\dfrac{c_n}{5}$ est un naturel au moins égal à  2 puisque   $b_n$ et $c_n$ sont supérieurs à  5 et que l'un au moins est un multiple de 5.
+
+$a_n$ est donc le produit de deux naturels différents de 1 : il n'est donc pas premier.}
+  \end{enumerate}
+\end{enumerate}
+}

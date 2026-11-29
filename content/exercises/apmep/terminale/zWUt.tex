@@ -1,0 +1,161 @@
+\uuid{zWUt}
+\titre{Bac S – Asie 21 juin 2018 – Exercice 4}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Forme cartésienne, forme polaire}
+\theme{baccalauréat S, annales APMEP}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Dans cet exercice, $x$ et $y$ sont des nombres réels supérieurs à 1.
+
+\medskip
+
+Dans le plan complexe muni d'un repère orthonormé direct $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$, on considère les points A, B
+et C d'affixes respectives 
+
+\[z_{\text{A}} = 1 + \text{i}, \:  z_{\text{B}} = x + \text{i}\: \text{ et }\: z_{\text{C}} = y + \text{i}.\]
+
+\begin{center}
+\begin{tikzpicture}[x=4cm,y=4cm,line width=0.8pt]
+\draw[line width=1.5pt,-{Stealth[length=6pt,width=5pt]}] (0,0)--(1,0);
+\draw[line width=1.5pt,-{Stealth[length=6pt,width=5pt]}] (0,0)--(0,1);
+\draw[dashed,dash pattern=on 5pt off 3pt] (0,0) rectangle (3,1);
+\draw[dashed,dash pattern=on 5pt off 3pt] (1,0)--(1,1);
+\draw[dashed,dash pattern=on 5pt off 3pt] (1.6,0)--(1.6,1);
+\node[anchor=north,inner sep=0] at ($(0.5,0)+(0,-5pt)$) {$\overrightarrow{u}$};
+\node[anchor=east,inner sep=0] at ($(0,0.5)+(-5pt,0)$) {$\overrightarrow{v}$};
+\node[anchor=south,inner sep=0] at ($(1,1)+(0,5pt)$) {A$(1 + \mathrm{i})$};
+\node[anchor=south,inner sep=0] at ($(1.6,1)+(0,5pt)$) {B$(x + \mathrm{i})$};
+\node[anchor=south,inner sep=0] at ($(3,1)+(0,5pt)$) {C$(y + \mathrm{i})$};
+\draw (3,1)--(0,0)--(1.6,1) (0,0)--(1,1);
+\node[anchor=north east,inner sep=0] at ($(0,0)+(-3.5pt,-3.5pt)$) {O};
+\end{tikzpicture}
+\end{center}
+
+\medskip
+
+\textbf{Problème :} on cherche les valeurs éventuelles des réels $x$ et $y$, supérieures à 1, pour lesquelles : 
+
+\[ \text{OC} = \text{OA} \times \text{OB} \quad \text{et}\:  \left(\overrightarrow{u},~\overrightarrow{\text{OB}}\right) + \left(\overrightarrow{u},~\overrightarrow{\text{OC}}\right) = \left(\overrightarrow{u},~\overrightarrow{\text{OA}}\right).\]}
+\begin{enumerate}
+  \item \question{Démontrer que si $\text{OC} = \text{OA} \times \text{OB}$, alors $y^2 = 2x^2 + 1$.}
+  \reponse{On calcule $\left|\text{OC}\right|^2 = y^2 + 1$ ; $\left|\text{OA}\right|^2 = 1^2 + 1^2 = 2$ ; $\left|\text{OB}\right|^2 = x^2 + 1$.
+
+Si OC = OA $\times$ OB, alors $\text{OC}^2 = \text{OA}^2 \times \text{OB}^2$, soit :
+
+$y^2 + 1 = 2\left(x^2 + 1 \right) \iff y^2 + 1 = 2x^2 + 2 \iff y^2 = 2x^2 + 1$.}
+  \item \question{Reproduire sur la copie et compléter l'algorithme ci-après pour qu'il affiche tous les couples $(x,~y)$ tels que :
+
+\[\left\{\begin{array}{l}\text{$y^2 = 2x^2 + 1$} \\ \text{$x$ et $y$ sont des nombres entiers} \\ \text{$1  \leqslant x \leqslant 10$ et $1 \leqslant y \leqslant 10$}\end{array}\right.\]
+
+\begin{center}
+\begin{tabularx}{0.5\linewidth}{|X|}\hline
+Pour $x$ allant de 1 à \ldots faire\\
+\hspace{0.5cm}Pour \ldots\\
+\hspace{1cm}Si \ldots\\
+\hspace{1.5cm}Afficher $x$ et $y$\\
+\hspace{1cm}Fin Si\\
+\hspace{0.5cm}Fin Pour\\
+Fin Pour\\ \hline
+\end{tabularx}
+\end{center}
+
+\emph{Lorsque l'on exécute cet algorithme, il affiche la valeur $2$ pour la variable $x$ et la valeur $3$ pour la variable $y$.}}
+  \reponse{~
+\begin{center}
+\begin{tabularx}{0.5\linewidth}{|X|}\hline
+Pour $x$ allant de 1 à 10 faire\\
+\hspace{0.5cm}Pour $y$ allant de 1 à 10 faire\\
+\hspace{1cm}Si $y^2 = 2x^2 + 1$\\
+\hspace{1.5cm}Afficher $x$ et $y$\\
+\hspace{1cm}Fin Si\\
+\hspace{0.5cm}Fin Pour\\
+Fin Pour\\ \hline
+\end{tabularx}
+\end{center}}
+  \item \question{Étude d'un cas particulier : dans cette question seulement, on prend $x = 2$ et $y = 3$.}
+  \reponse{On a $x = 2$ et $y = 3$.}
+  \begin{enumerate}
+    \item \question{Donner le module et un argument de $z_{\text{A}}$.}
+    \reponse{$z_{\text{A}} = 1 + \text{i}$, donc $\left|z_{\text{A}}\right|^2 = 1 + 1 = 2$, d'où $\left|z_{\text{A}}\right| = \sqrt{2}$.
+
+Donc $z_{\text{A}} = \sqrt{2}\left(\frac{\sqrt{2}}{2} + \text{i}\frac{\sqrt{2}}{2} \right) = \sqrt{2}\left(\cos \frac{\pi}{4} + \text{i}\sin \frac{\pi}{4} \right)$. Donc un argument de $z_{\text{A}}$ est $\frac{\pi}{4}$.}
+    \item \question{Montrer que $\text{OC} = \text{OA} \times \text{OB}$.}
+    \reponse{On a OC $= \sqrt{3^2 + 1} = \sqrt{10}$.
+		
+OA $= \sqrt{2}$ et OB $ = \left|x + \text{i} \right| = \sqrt{4 + 1} = \sqrt{5}$.
+
+On a bien OC = OA $\times $ OB.}
+    \item \question{Montrer que $z_{\text{B}}z_{\text{C}} = 5 z_{\text{A}}$ et en déduire que 
+		$\left(\overrightarrow{u},~\overrightarrow{\text{OB}}\right) + \left(\overrightarrow{u},~\overrightarrow{\text{OC}}\right) = \left(\overrightarrow{u},~\overrightarrow{\text{OA}}\right)$.}
+    \reponse{On a $z_{\text{B}}z_{\text{C}} = (x + \text{i})(y + \text{i}) = (2 + \text{i})(3 + \text{i}) = 6 + 5\text{i} - 1 = 5 + 5\text{i}$.
+		
+$5z_{\text{A}} = 5(1 + \text{i}) = 5 + 5\text{i}$.
+
+Donc $z_{\text{B}}z_{\text{C}} = 5z_{\text{A}}$.
+
+On en déduit en prenant les arguments que, à $2\pi$ près, $\arg z_{\text{B}} + \arg z_{\text{C}} = \arg\left(z_{\text{B}}z_{\text{C}}\right) = \arg\left(5z_{\text{A}} \right) = \arg z_{\text{A}}$, soit :
+
+$ \left(\overrightarrow{u},~\overrightarrow{\text{OA}}\right) =  \left(\overrightarrow{u},~\overrightarrow{\text{OB}}\right) + \left(\overrightarrow{u},~\overrightarrow{\text{OC}}\right)$.}
+  \end{enumerate}
+  \item \question{On revient au cas général, et on cherche s'il existe d'autres valeurs des réels $x$ et $y$ telles que les points A, B et C vérifient les deux conditions:
+	
+$\text{OC} = \text{OA} \times \text{OB} \quad \text{et}\:  \left(\overrightarrow{u},~\overrightarrow{\text{OB}}\right) + \left(\overrightarrow{u},~\overrightarrow{\text{OC}}\right) = \left(\overrightarrow{u},~\overrightarrow{\text{OA}}\right)$.
+	
+On rappelle que si $\text{OC} = \text{OA} \times \text{OB}$, alors $y^2 = 2x^2 + 1$ (question 1.).}
+  \begin{enumerate}
+    \item \question{Démontrer que si $\left(\overrightarrow{u},~\overrightarrow{\text{OB}}\right) + \left(\overrightarrow{u},~\overrightarrow{\text{OC}}\right) = \left(\overrightarrow{u},~\overrightarrow{\text{OA}}\right)$, alors arg$\left[\dfrac{(x + \text{i})(y + \text{i})}{1 + \text{i}}\right] = 0 \:\text{mod }\: 2\pi$.
+
+En déduire que sous cette condition : $x + y - xy + 1 = 0$.}
+    \reponse{Si $\left(\overrightarrow{u},~\overrightarrow{\text{OB}}\right) + \left(\overrightarrow{u},~\overrightarrow{\text{OC}}\right) = \left(\overrightarrow{u},~\overrightarrow{\text{OA}}\right)$, alors, à $2\pi$ près :
+\[\arg\left(\dfrac{(x + \text{i})(y + \text{i})}{1 + \text{i}} \right) = \arg(x + \text{i}) + \arg(y + \text{i}) - \arg(1 + \text{i}) = \left(\overrightarrow{u},~\overrightarrow{\text{OB}}\right) + \left(\overrightarrow{u},~\overrightarrow{\text{OC}}\right) - \left(\overrightarrow{u},~\overrightarrow{\text{OA}}\right) = 0.\]
+
+Or $\dfrac{(x + \text{i})(y + \text{i})}{1 + \text{i}} = \dfrac{(xy - 1 + (x + y)\text{i})(1 - \text{i})}{2} = \dfrac{xy + x + y - 1}{2} + \dfrac{x + y - xy + 1}{2}\,\text{i}$.
+
+Un nombre complexe non nul d'argument $0$ à $2\pi$ près est un réel strictement positif : sa partie imaginaire est nulle, donc $x + y - xy + 1 = 0$.}
+    \item \question{Démontrer que si les deux conditions sont vérifiées et que de plus $x \neq 1$, alors:
+		
+\[y= \sqrt{2x^2 + 1}\quad \text{et} \: y = \dfrac{x + 1}{x - 1}.\]}
+    \reponse{On a vu que si OC = OA $\times $ OB, alors $y^2 = 2x^2 + 1$ et donc $y = \sqrt{2x^2 + 1}$ puisque $y$ est positif.
+
+De plus, d'après la question précédente, $x + y - xy + 1 = 0 \iff y(1 - x) = -(x + 1)$, donc, puisque $x \neq 1$, $y = \dfrac{x + 1}{x - 1}$.}
+  \end{enumerate}
+  \item \question{On définit les fonctions $f$ et $g$ sur l'intervalle $]1~;~+ \infty[$ par :
+
+\[f(x) = \sqrt{2x^2 + 1}\quad \text{et} \: g(x) = \dfrac{x + 1}{x - 1}.\]
+
+Déterminer le nombre de solutions du problème initial.
+	
+On pourra utiliser la fonction $h$ définie sur l'intervalle $]1~;~+ \infty[$ par $h(x) = f(x) - g(x)$ et s'appuyer sur la copie d'écran d'un logiciel de calcul formel donnée ci-dessous.
+
+\begin{center}
+\renewcommand\arraystretch{1.9}
+\begin{tabular}{|l|}\hline
+$f(x) := \text{sqrt}(2*x\verb+^+2+1)$	\\ \hline
+\hspace{1.5cm}$x \to  \sqrt{2*x^2+1}$	\\ \hline
+deriver$(f)$							\\ \hline
+\hspace{1.5cm}$x \to \dfrac{2*x}{\sqrt{2*x^2+ 1}}$\rule[-5mm]{0mm}{9mm}\\ \hline
+$g(x) :=(x+1)/(x-1)$					\\ \hline
+\hspace{1.5cm}$x \to \dfrac{x + 1}{x - 1}$\rule[-5mm]{0mm}{9mm}\\ \hline
+deriver$(g)$							\\ \hline
+\hspace{1.5cm}$x \to  - \dfrac{2}{(x - 1)^2}$\rule[-5mm]{0mm}{9mm}\\ \hline
+\end{tabular}
+\end{center}
+\renewcommand\arraystretch{1}}
+  \reponse{D'après la question 3, si $(x~;~y)$ est solution du problème, avec $x > 1$, alors $y = f(x) = g(x)$, c'est-à-dire $h(x) = 0$.
+
+\begin{itemize}
+\item $f$ et $g$ sont dérivables sur $]1~;~+\infty[$ et $h'(x) = \dfrac{2x}{\sqrt{2x^2 + 1}} + \dfrac{2}{(x - 1)^2} > 0$ : $h$ est strictement croissante sur $]1~;~+\infty[$.
+\item $\displaystyle\lim_{x \to 1^+} f(x) = \sqrt{3}$ et $\displaystyle\lim_{x \to 1^+} g(x) = +\infty$, donc $\displaystyle\lim_{x \to 1^+} h(x) = -\infty$
+\item $\displaystyle\lim_{x \to +\infty} f(x) = +\infty$ et $\displaystyle\lim_{x \to +\infty} g(x) = 1$, donc $\displaystyle\lim_{x \to +\infty} h(x) = +\infty$.
+\item $h$ est continue et strictement croissante sur $]1~;~+\infty[$, de limites $-\infty$ et $+\infty$ : d'après le théorème des valeurs intermédiaires, l'équation $h(x) = 0$ a une unique solution sur $]1~;~+\infty[$. Comme $h(2) = \sqrt{9} - 3 = 0$, cette solution est $x = 2$, et alors $y = g(2) = 3$.
+\end{itemize}
+
+Réciproquement, on a vérifié à la question 2 que $x = 2$ et $y = 3$ conviennent. Le problème initial a donc une seule solution : $x = 2$ et $y = 3$.}
+\end{enumerate}
+}

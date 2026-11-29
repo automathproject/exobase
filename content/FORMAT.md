@@ -15,7 +15,7 @@ Chaque fichier commence par une série de commandes de métadonnées avant `\con
 | `\titre{...}` | Titre court de l'exercice | `\titre{Loi normale}` |
 | `\auteur{...}` | Auteur (peut être vide si inconnu) | `\auteur{Maxime Nguyen}` |
 | `\datecreate{...}` | Date de création au format `YYYY-MM-DD` | `\datecreate{2024-12-01}` |
-| `\niveau{...}` | Niveau académique | `\niveau{L2}` |
+| `\niveau{...}` | Niveau académique : `Terminale`, `L1`, `L2`, `L3` ou `M1` | `\niveau{L2}` |
 | `\module{...}` | Discipline | `\module{Probabilité et statistique}` |
 | `\chapitre{...}` | Chapitre dans le module | `\chapitre{Lois usuelles}` |
 | `\sousChapitre{...}` | Sous-section du chapitre | `\sousChapitre{Loi normale}` |

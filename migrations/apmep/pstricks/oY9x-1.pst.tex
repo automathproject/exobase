@@ -1,0 +1,21 @@
+\def\xmin {-120}   \def\xmax {120}
+\def\ymin {-110}  \def\ymax {110}
+\psset{unit=0.035cm}
+\begin{pspicture}(\xmin,\ymin)(\xmax,\ymax)
+
+\multido{\i=20+20,\n=1+1}{5}
+{
+\pscircle(0,0){\i}
+\uput[dl](\i,0){\scriptsize \i}
+\uput[u](\i;-135){\scriptsize \n}
+}
+\psaxes[ticksize=0pt 0pt,  labels=none, comma](0,0)(-100,-100)(100,100)
+\psline(100;45)(100;225)  \psline(100;-45)(100;-225) 
+\psdots(50;60) \uput{3pt}[160](50;60){\small \textbf{P}}
+{\small
+\uput[r](100,0){Est} \uput[u](0,100){Nord} \uput[l](-100,0){Ouest} \uput[d](0,-100){Sud} 
+\def\r{102}
+\uput[22.5](\r;22.5){A} \uput[67.5](\r;67.5){B} \uput[112.5](\r;112.5){C} \uput[157.5](\r;157.5){D}
+\uput[-22.5](\r;-22.5){H} \uput[-67.5](\r;-67.5){G} \uput[-112.5](\r;-112.5){F} \uput[-157.5](\r;-157.5){E}
+}
+\end{pspicture}

@@ -1,0 +1,164 @@
+\uuid{6JDy}
+\titre{Bac S – Amérique du Sud 12 novembre 2018 – Exercice 5}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Nombres premiers, nombres premiers entre eux}
+\theme{baccalauréat S, annales APMEP, spécialité}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Pour tout entier naturel $n$ , on note $F_n$ le $n$-ième nombre de Fermat. Il est défini par
+
+\[F_n = 2^{2^n} + 1.\]
+
+\smallskip
+
+\textbf{Partie A :}
+
+\medskip
+
+Pierre de Fermat, leur inventeur, a conjecturé que :
+\begin{center}
+«~Tous les nombres de Fermat sont premiers~»,\end{center}
+
+L'objectif est de tester cette conjecture.}
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item \question{Calculer $F_0$, $F_1$, $F_2$ et $F_3$.}
+    \reponse{$F_0=2^{2^0}+1 = 2^1+1=3$ est premier.
+
+$F_1=2^{2^1}+1 = 2^2+1=5$ est premier.
+		
+$F_2=2^{2^2}+1 = 2^4+1=17$ est premier.
+		
+$F_3=2^{2^3}+1 = 2^8+1=257$ est premier.}
+    \item \question{Peut-on en déduire que tous les nombres de Fermat sont premiers ?}
+    \reponse{On peut en déduire que les 4 premiers nombres de Fermat sont premiers mais on ne sait rien des suivants.}
+  \end{enumerate}
+  \item \question{On considère l'algorithme ci-dessous:
+
+\parbox{0.48\linewidth}{
+\begin{center}
+\begin{tabularx}{0.8\linewidth}{|X|}\hline	
+$F \gets  2^{2^5} + 1$\rule[-3mm]{0mm}{8mm}\\
+$N \gets 2$\\
+Tant que $F\%N \ne 0$\\
+\hspace{0,5cm}$N \gets N + 1$\\
+Fin Tant que\\
+Afficher $N$\\ \hline
+\end{tabularx}
+\end{center}}\hfill
+\parbox{0.48\linewidth}{
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[dashed,line width=1pt] (0.25,0.25) rectangle (6,1.35);
+\node at (3,1) {$F\%N$ désigne le reste de la division};
+\node at (3,0.5) {euclidienne de $F$ par $N$.};
+\end{tikzpicture}
+
+}
+
+La valeur affichée à la fin de l'exécution est 641.
+
+Que peut-on en déduire ?}
+  \reponse{On considère l'algorithme ci-dessous:
+
+\parbox{0.48\linewidth}{
+\begin{center}
+\begin{tabularx}{0.8\linewidth}{|X|}\hline	
+$F \gets  2^{2^5} + 1$\rule[-3mm]{0mm}{8mm}\\
+$N \gets 2$\\
+Tant que $F\%N \ne 0$\\
+\hspace{0,5cm}$N \gets N + 1$\\
+Fin Tant que\\
+Afficher $N$\\ \hline
+\end{tabularx}
+\end{center}}\hfill
+\parbox{0.48\linewidth}{
+\begin{tabular}{;{2pt/2pt}c;{2pt/2pt}}\hdashline[2pt/2pt]
+$F\%N$ désigne le reste de la division\\
+euclidienne de $F$ par $N$.\\ \hdashline[2pt/2pt]
+\end{tabular}
+}
+
+La valeur affichée à la fin de l'exécution est 641.
+
+On sort de l'algorithme dès que le nombre $N$ est diviseur du nombre $F=F_5$. Donc on peut affirmer que 641 est un diviseur de $F_5$.
+
+$F_5 > F_4$ et $F_4 = 2^{2^4}+1 = 2^{16}+1 = 65\,537 > 641$; donc on peut dire que $F_5>641$ donc que 641 est un diviseur strict de $F_5$. On en déduit que $F_5$ n'est pas premier.}
+\end{enumerate}
+\texte{\textbf{Partie B :}
+
+\medskip
+
+L'objectif est de prouver que deux nombres de Fermat distincts sont toujours premiers entre eux.}
+\begin{enumerate}
+  \item \question{Démontrer que pour tout entier naturel $n$ non nul on a $F_n = \left(F_{n-1}  - 1\right)^2  + 1$.}
+  \reponse{Pour tout entier naturel $n$ non nul on a 
+
+$\left(F_{n-1}  - 1\right)^2  + 1 = \left (2^{2^{n-1}} +1 - 1 \right )^2 +1
+= \left (2^{2^{n-1}} \right )^2 +1
+= 2^{2\times 2^{n-1}}+1
+= 2^{2^n}+1
+= F_n$.}
+  \item \question{Pour tout entier naturel $n$ on note :
+
+\[\displaystyle\prod_{i=0}^n F_i = F_0 \times F_1 \times F_2 \times \ldots \times F_{n-1} \times F_n.\]
+
+On a donc $\displaystyle\prod_{i=0}^{n} F_i = \left(\prod_{i=0}^{n-1} F_i\right) \times F_n$.
+
+Montrer par récurrence et en utilisant le résultat de la question précédente que pour tout entier naturel $n$ non nul on a :
+
+\[\displaystyle\prod_{i=0}^{n-1} F_i = F_n - 2.\]}
+  \reponse{Pour tout entier naturel $n$ on note :
+$\displaystyle\prod_{i=0}^n F_i = F_0 \times F_1 \times F_2 \times \ldots \times F_{n-1} \times F_n.$
+
+On a donc $\displaystyle\prod_{i=0}^{n} F_i = \left(\prod_{i=0}^{n-1} F_i\right) \times F_n$.
+
+Soit $\mathcal P_n$ la propriété $\displaystyle\prod_{i=0}^{n-1} F_i = F_n - 2.$
+
+On va démontrer par récurrence que cette propriété est vraie pour tout entier  $n$ non nul.
+
+\begin{itemize}
+\item Pour $n=1$, on a: $\displaystyle\prod_{i=0}^{n-1} F_i  = \displaystyle\prod_{i=0}^{0} F_i = F_0 = 3$ et $F_n - 2 = F_1-2 = 5-2=3$.
+
+Donc la propriété $\mathcal P_n$ est vraie au rang $n=1$.
+
+\item Soit $k$ un entier naturel quelconque non nul tel que $\mathcal P_k$ soit vraie.
+On a donc  $\displaystyle\prod_{i=0}^{k-1} F_i = F_k - 2.$
+
+Or $\displaystyle\prod_{i=0}^{k} F_i = \displaystyle\prod_{i=0}^{k-1} F_i \times F_k$.
+
+D'après l'hypothèse de récurrence, $\displaystyle\prod_{i=0}^{k-1} F_i = F_k-2$ donc
+$\displaystyle\prod_{i=0}^{k} F_i  = \left ( F_k - 2\right ) \times F_k$.
+
+D'après la question \textbf{B.1.} en prenant $k+1$ à la place de $n$, on a:\\
+$F_{k+1} = \left (F_k -1\right )^2+1 = \left (F_k\right )^2 -2F_k +1+1 = \left ( F_k-2\right )\times F_k +2$. Donc $F_{k+1}-2 = \left ( F_k-2\right )\times F_k$.
+
+On en déduit que $\displaystyle\prod_{i=0}^{k} F_i  = F_{k+1}-2$ et donc que la propriété est vraie au rang $k+1$; elle est donc héréditaire.
+
+\item La propriété est vraie au rang 1 et elle est héréditaire pour tout $n\geqslant 1$ donc, d'après le principe de récurrence, elle est vraie pour tout $n\geqslant 1$.
+\end{itemize}
+
+On a donc démontré que, pour tout entier naturel $n$ non nul, on a $\displaystyle\prod_{i=0}^{n-1} F_i = F_n - 2$.}
+  \item \question{Justifier que, pour tous entiers naturels $n$ et $m$ tels que $n > m$, il existe un entier naturel $q$ tel que $F_n -qF_m = 2$.}
+  \reponse{Soient $m$ et $n$ deux entiers naturels tels que $n > m$.
+
+$\displaystyle\prod_{i=0}^{n-1} F_i  = F_{n}-2
+\iff \displaystyle\prod_{\substack{i=0 \\ i\neq m}}^{n-1} F_i \times F_m  = F_n-2$
+
+On pose $q=\displaystyle\prod_{\substack{i=0 \\ i\neq m}}^{n-1} F_i  $; le nombre $q$ est le produit d'entiers naturels donc c'est un entier naturel.
+
+On a donc $qF_m=F_n-2$ ce qui équivaut à $F_n-qF_m=2$.
+
+Donc, pour tous $m$ et $n$ tels que $n>m$, il existe un entier naturel $q$ tel que $F_n-qF_m=2$.}
+  \item \question{En déduire que deux nombres de Fermat sont toujours premiers entre eux.}
+  \reponse{De l'égalité $F_n-qF_m=2$ on déduit, d'après le théorème de Bézout, que le nombre 2 est un multiple du PGCD de $F_n$ et de $F_m$.
+
+Mais un nombre de Fermat est une puissance de 2 augmentée de 1, donc est un nombre impair. On en déduit que le PGCD de $F_m$ et $F_n$ est 1 donc que deux nombres de Fermat (distincts) sont toujours premiers entre eux.}
+\end{enumerate}
+}

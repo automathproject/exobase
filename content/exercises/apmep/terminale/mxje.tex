@@ -1,0 +1,269 @@
+\uuid{mxje}
+\titre{Bac S – Pondichéry 4 mai 2018 – Exercice 4}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Divisibilité, division euclidienne}
+\theme{baccalauréat S, annales APMEP, spécialité}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{À toute lettre de l'alphabet on associe un nombre entier $x$ compris entre 0 et 25 comme
+indiqué dans le tableau ci-dessous:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|c|*{13}{>{\centering \arraybackslash}X|}}\hline
+Lettre 	&A &B &C &D &E &F &G &H &I &J &K 	&L 	&M\\ \hline
+$x$ 	&0 &1 &2 &3 &4 &5 &6 &7 &8 &9 &10 	&11 &12\\ \hline\hline
+Lettre 	&N &O &P &Q &R &S &T &U &V &W &X 	&Y 	&Z\\ \hline
+$x$ 	&13&14&15&16&17&18&19&20&21&22&23 	&24 &25\\ \hline
+\end{tabularx}
+\end{center}
+
+\medskip
+
+Le «~chiffre de RABIN~» est un dispositif de cryptage asymétrique inventé en 1979 par
+l'informaticien Michael Rabin.
+
+\smallskip
+
+Alice veut communiquer de manière sécurisée en utilisant ce cryptosystème. Elle choisit deux
+nombres premiers distincts $p$ et $q$. Ce couple de nombres est sa clé privée qu'elle garde
+secrète.
+
+Elle calcule ensuite $n = p \times q$ et elle choisit un nombre entier naturel $B$ tel que $0 \leqslant B \leqslant n -1$.
+
+Si Bob veut envoyer un message secret à Alice, il le code lettre par lettre.
+
+Le codage d'une lettre représentée par le nombre entier $x$ est le nombre $y$ tel que :
+
+\[y \equiv  x(x + B)\:\: [n] \:\text{ avec }\: 0 \leqslant y \leqslant n.\]
+
+Dans tout l'exercice on prend $p = 3,\: q = 11$ donc $n = p \times q = 33$ et $B = 13$.
+
+\bigskip
+
+\textbf{Partie A : Cryptage}
+
+\medskip
+
+Bob veut envoyer le mot «~NO~» à Alice.}
+\begin{enumerate}
+  \item \question{Montrer que Bob code la lettre «~N~» avec le nombre 8.}
+  \reponse{Dans l'alphabet la lettre «~N~» est associée à $x=13$ alors $x(x+B) = 13\times26 = 338 = 33 \times  10 + 8 \equiv 8\: [33]$
+
+Bob code la lettre «~N~» avec le nombre $y = 8$.}
+  \item \question{Déterminer le nombre qui code la lettre «~O~».}
+  \reponse{Dans l'alphabet la lettre «~O~» est associée à $x = 14$ alors $x(x + B) = 14\times27=378 = 33\times11 + 15 \equiv 15 [33]$
+
+Bob code la lettre «~O~» avec le nombre $y=15$.}
+\end{enumerate}
+\texte{\textbf{Partie B : Décryptage}
+
+\medskip
+
+Alice a reçu un message crypté qui commence par le nombre 3.
+
+Pour décoder ce premier nombre, elle doit déterminer le nombre entier $x$ tel que :
+
+\[x(x + 13) \equiv  3 \:\: [33]\:  \text{ avec }\: 0 \leqslant  x < 26.\]}
+\begin{enumerate}
+  \item \question{Montrer que $x(x + 13) \equiv 3\:\: [33]$ équivaut à $(x + 23)^2 \equiv 4\:\: [33]$.}
+  \reponse{Soit $x$ un entier tel que $x(x + 13) \equiv 3\quad [33] \Longleftrightarrow x^2+13x \equiv 3\:\: [33]$.
+
+$\hphantom{x(x + 13) \equiv 3\:\:[33]} \Longleftrightarrow x^2+13x + 33x  \equiv 3\:\: [33]$~~~~ car~~~~ $33x \equiv 0\:\: [33]$
+
+$\hphantom{x(x + 13) \equiv 3\:\: [33]} \Longleftrightarrow x^2+46x+529 \equiv 3+1\:\: [33]$~~~~ car~~~~ $529=16\times33+1 \equiv 1\:\: [33]$
+
+$\hphantom{x(x + 13) \equiv 3\:\: [33]} \Longleftrightarrow \left(x+23 \right)^2  \equiv 4\:\:[33]$.}
+  \item
+  \begin{enumerate}
+    \item \question{Montrer que si $(x + 23)^2 \equiv 4\:\: [33]$ alors le système d'équations $\left\{\begin{array}{l c l}
+(x + 23)^2 &\equiv &4 \:\: [3]\\ 
+(x + 23)^2 &\equiv &4 \:\: [11]
+\end{array}\right.$ est vérifié.}
+    \reponse{Soit $x$ un entier tel que $(x + 23)^2 \equiv 4\:\: [33]$  alors il existe un entier $k$ tel que $(x+23)^2=33k+4$.
+
+Alors $(x+23)^2=33k+4 =3\times11k + 4 \equiv 4 \:\: [3]$
+
+$(x+23)^2=33k+4=11\times3k+4 \equiv 4 \:\: [11]$
+
+finalement si $(x + 23)^2 \equiv 4\:\: [33]$ alors le système d'équations 
+
+$\left\{\begin{array}{l c l}
+(x + 23)^2 &\equiv &4 \:\: [3]\\ 
+(x + 23)^2 &\equiv &4 \:\: [11]
+\end{array}\right.$ est vérifié.}
+    \item \question{Réciproquement, montrer que si  $\left\{\begin{array}{l c l}
+(x + 23)^2 &\equiv &4\:\: [3]\\ 
+(x + 23)^2 &\equiv &4 \:\: [11]
+\end{array}\right.$ alors $(x + 23)^2 \equiv 4\:\: [33]$.}
+    \reponse{si $(x + 23)^2 \equiv 4\:\: [11]$ et $(x + 23)^2\equiv 4 \:\: [3]$, alors il existe un entier $k'$ tel que $(x+23)^2=11k'+4$
+
+Or $(x + 23)^2 \equiv 4\:\: [3]$. 
+On a alors $11k'+ 4 \equiv 4\:\: [3]  $ ou encore $11k' \equiv 0\:\: [3]$
+
+donc 3 divise $11k'$ or 3 et  11 sont premiers entre eux
+donc d'après le théorème de Gauss, 
+on en déduit que 3 divise $k'$.
+
+Il existe donc un entier $r$ tel que $k'=3r$
+
+alors $(x + 23)^2 = 11k' + 4 = 33r + 4\equiv 4\:\: [33]$, d'où $(x + 23)^2 \equiv 4\:\: [33]$
+
+Finalement si  $\left\{\begin{array}{l c l}
+(x + 23)^2 &\equiv &4\:\: [3]\\ 
+(x + 23)^2 &\equiv &4 \:\: [11]
+\end{array}\right.$ alors $(x + 23)^2 \equiv 4\:\: [33]$.}
+    \item \question{En déduire que $x(x + 13) \equiv 3\:\: [33] \iff  \left\{\begin{array}{l c l}
+(x + 23)^2 &\equiv&1 \:\: [3]\\
+(x + 23)^2 &\equiv& 4 \:\: [11]
+\end{array}\right.$}
+    \reponse{$(x + 23)^2 \equiv 4\:\: [3] \Longleftrightarrow (x + 23)^2 \equiv 1\:\: [3] $ car $4 \equiv 1\:\:[3]$.
+
+Dans la question \textbf{a.} on a montré que $x(x + 13) \equiv 3\:\: [33] \Longrightarrow  $
+
+$\left\{\begin{array}{l c l}
+(x + 23)^2 &\equiv&1 \:\: [3]\\
+(x + 23)^2 &\equiv& 4 \:\: [11]
+\end{array}\right.$
+
+Dans la question \textbf{b.} on a montré ainsi que 
+
+$ \left\{\begin{array}{l c l}
+(x + 23)^2 &\equiv&1 \:\: [3]\\
+(x + 23)^2 &\equiv& 4 \:\: [11]
+\end{array}\right.\Longrightarrow$
+
+$ x(x + 13) \equiv 3\:\: [33]  $
+
+On a donc bien $x(x + 13) \equiv 3\:\: [33] \iff  \left\{\begin{array}{l c l}
+(x + 23)^2 &\equiv&1 \:\: [3]\\
+(x + 23)^2 &\equiv& 4 \:\: [11]
+\end{array}\right.$}
+  \end{enumerate}
+  \item
+  \begin{enumerate}
+    \item \question{Déterminer les nombres entiers naturels $a$ tels que $0 \leqslant a < 3$ et $a^2 \equiv 1 \:\:  [3]$.}
+    \reponse{\begin{center}
+		\begin{tabularx}{7cm}{|c|*{3}{>{\centering \arraybackslash}X|}}\hline
+		$a$ 							&0 &1 &2  \\ \hline
+		$a^2$ 							&0 &1 &4  \\ \hline
+		modulo 3, $a^2$ est congru à 	&0 &1 &1  \\ \hline
+		\end{tabularx}
+		\end{center}
+		
+Les entiers naturels $a$ tels que $0 \leqslant a < 3$ et $a^2 \equiv 1 \:\:[3]$ sont 1 et 2.}
+    \item \question{Déterminer les nombres entiers naturels $b$ tels que $0 \leqslant b < 11$ et $b^2 \equiv 4\:\: [11]$.}
+    \reponse{\begin{center}
+\begin{tabularx}{\linewidth}{|c|*{11}{>{\centering \arraybackslash}X|}}\hline
+$b$ 	&0 &1 &2 &3 &4 &5 &6 &7 &8 &9 &10 \\ \hline
+$b^2$ 	&0 &1 &4 &9 &16 &25 &36 &49 &64 &81 &100 \\ \hline
+modulo 11, $b^2$ est congru à 	&0 &1 &4 &9 &5 &3 &3 &5 &9 &4 &1  \\ \hline
+\end{tabularx}
+\end{center}
+
+Les entiers naturels $b$ tels que $0 \leqslant b < 11$ et $b^2 \equiv 4\:\: [11]$ sont 2 et 9.}
+  \end{enumerate}
+  \item
+  \begin{enumerate}
+    \item \question{En déduire que $x(x + 13) \equiv 3 \quad[33]$ équivaut aux quatre systèmes suivants :
+		
+\[\left\{\begin{array}{l c l}
+x &\equiv&2\quad [3]\\
+x&\equiv &8\quad[11]
+\end{array}\right. \: \text{ ou } \left\{\begin{array}{l c l}
+ x &\equiv& 0\quad[3]\\
+ x &\equiv& 1 \quad[11]
+ \end{array}\right.\: \text{ ou } \left\{\begin{array}{l c l}
+x  &\equiv& 2\quad[3]\\
+x &\equiv&1 \quad[11]
+\end{array}\right.\: \text{ ou } \left\{\begin{array}{l c l}
+x &\equiv& 0\quad [3]\\
+x &\equiv& 8 \quad [11]
+\end{array}\right.\]}
+    \reponse{On sait que $x(x + 13) \equiv 3\quad [33] \iff  \left\{\begin{array}{l c l}
+(x + 23)^2 &\equiv&1 \:\: [3]\\
+(x + 23)^2 &\equiv& 4 \:\:[11]
+\end{array}\right.$
+
+D'après ce qui précède on a 
+
+$(x+23)^2\equiv 1\:\:[3] \Longleftrightarrow \begin{cases}
+x+23 \equiv 1\:\:[3]\\\text{ou}\\times+23 \equiv 2\:\:[3]
+\end{cases}\Longleftrightarrow \begin{cases}
+x \equiv -22\:\:[3]\\\text{ou}\\times \equiv -21\:\:[3]
+\end{cases} \Longleftrightarrow $
+
+$\begin{cases}
+x \equiv 2\:\:[3]\\\text{ou}\\times \equiv 0\:\:[3]
+\end{cases}$
+
+$(x+23)^2\equiv 4\quad[11] \Longleftrightarrow \begin{cases}
+x+23 \equiv 2\:\:[11]\\\text{ou}\\times+23 \equiv 9\:\:[11]
+\end{cases}\Longleftrightarrow \begin{cases}
+x \equiv -21\:\:[11]\\\text{ou}\\times \equiv -14\:\:[11]
+\end{cases} \Longleftrightarrow $
+
+$\begin{cases}
+x \equiv 1\quad[11]\\\text{ou}\\times \equiv 8\:\:[11]
+\end{cases}$
+
+$x(x + 13) \equiv 3\quad [33] \iff  \left\{\begin{array}{l c l}
+(x + 23)^2 &\equiv&1 \:\: [3]\\
+(x + 23)^2 &\equiv& 4 \:\: [11]
+\end{array}\right.$ est donc équivalent aux quatre systèmes donnés}
+    \item \question{On admet que chacun de ces systèmes admet une unique solution entière $x$ telle que
+
+$0 \leqslant x < 33$.
+
+Déterminer, sans justification, chacune de ces solutions.}
+    \reponse{Avec $x$ entier et $0 \leqslant x < 33$\: $\left\{\begin{array}{l c l}
+x &\equiv&2\:\: [3]\\
+x&\equiv &8\:\:[11]
+\end{array}\right. \Longleftrightarrow x=8$.
+
+$\left\{\begin{array}{l c l}
+ x &\equiv& 0\:\:[3]\\
+ x &\equiv& 1 \:\:[11]
+ \end{array}\right.\Longleftrightarrow $
+$x=12$
+ 
+$\left\{\begin{array}{l c l}
+x  &\equiv& 2\:\:[3]\\
+x &\equiv&1 \:\:[11]
+\end{array}\right.\Longleftrightarrow x=23$\qquad,\qquad
+$\left\{\begin{array}{l c l}
+x &\equiv& 0\:\: [3]\\
+x &\equiv& 8 \:\: [11]
+\end{array}\right.\Longleftrightarrow x=30$.}
+  \end{enumerate}
+  \item \question{Compléter l'algorithme en \textbf{Annexe} pour qu'il affiche les quatre solutions trouvées dans la
+question précédente.}
+  \reponse{\begin{center}
+\begin{tabularx}{0.7\linewidth}{|X|}\hline
+Pour \textbf{$x$} allant de \textbf{$0$} à \textbf{$32$}\\
+\quad Si le reste de la division de \textbf{$x(x+13)$} par \textbf{$33$} est égal à \textbf{$3$} alors\\
+\qquad Afficher \textbf{$x$}\\
+\quad Fin Si\\
+Fin Pour\\ \hline
+\end{tabularx}
+\end{center}}
+  \item \question{Alice peut-elle connaître la première lettre du message envoyé par Bob ? 
+	
+Le «~chiffre de RABIN~» est-il utilisable pour décoder un message lettre par lettre ?}
+  \reponse{La première lettre du message de Bob a été codée par 3, d'après ce qui précède cela signifie que cette première lettre peut être I, M, X.
+
+Il est donc impossible pour Alice d'utiliser le «~chiffre de RABIN~» pour décoder un message lettre par lettre.}
+\end{enumerate}
+\texte{\begin{tabularx}{0.7\linewidth}{|X|}\hline
+Pour ...... allant de ...... à .......\\
+\quad Si le reste de la division de ....... par ....... est égal à ....... alors\\
+\qquad Afficher .......\\
+\quad Fin Si\\
+Fin Pour\\ \hline
+\end{tabularx}}
+}

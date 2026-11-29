@@ -1,0 +1,83 @@
+\uuid{eyKK}
+\titre{Bac S – Métropole – La Réunion, 13 septembre 2019 – Exercice 4 (spécialité), partie B}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Pgcd, ppcm, algorithme d'Euclide}
+\theme{baccalauréat S, annales APMEP, spécialité}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{\textbf{Partie B}}
+\begin{enumerate}
+  \item \question{On considère l'équation $(E) :\; 19x - 6y = 1$. Déterminer le nombre de couples d'entiers
+$(x~;~y)$ solutions de l'équation $(E)$ et vérifiant $2000  \leqslant x \leqslant 2100$.}
+  \reponse{On considère l'équation $(E) :\; 19x - 6y = 1$.
+
+Les nombres 19 et 6 sont premiers entre eux donc, d'après le théorème de Bézout, l'équation $19x - 6y = 1$ admet une infinité de couples d'entiers relatifs $(a~;~b)$ solutions.
+
+$19\times 1 - 6 \times 3 = 1$ donc le couple $(1~;~3)$ est solution de $(E)$.
+
+\begin{itemize}
+\item Soit $(a~;~b)$ un couple d'entier solutions de $(E)$; on a donc $19\times a - 6 \times b = 1$.
+
+$\left .
+\begin{array}{ l  l}
+19\times 1 - 6 \times 3 & 1\\
+19\times a - 6 \times b & 1
+\end{array}
+\right \rbrace
+\stackrel{\text{par soustraction}}{\implies}
+19\left (1-a\right ) - 6 \left (3-b\right ) = 0
+\text{ donc } 19\left (1-a\right ) = 6 \left (3-b\right )$
+
+$19\left (1-a\right ) = 6 \left (3-b\right )$ donc 19 divise $6 \left (3-b\right )$; or 19 et 6 sont premiers entre eux donc, d'après le théorème de Gauss, 19 divise $3-b$. Donc $3-b$ peut s'écrire $19k$ où $k$ est un entier relatif, ce qui entraîne $b=3-19k$.
+
+$19\left (1-a\right ) = 6 \left (3-b\right )$ et $3-b=19k$ donc $19\left (1-a\right ) = 6 \times 19k$ donc $1-a=6k$, ce qui entraîne $a=1-6k$.
+
+On peut donc dire que si $(a~;~b)$ est une solution de $(E)$, alors $(a~;~b)$ s'écrit sous la forme $(1-6k~;~3-19k)$ où $k\in \Z$.
+
+\item Réciproquement, pour tout $k$ de $\Z$, 
+$19\left ( 1-6k\right )-6\left (3-19k\right ) = 19 - 114k - 18 + 114k=1$
+donc tout couple $(1-6k~;~3-19k)$ où $k\in \Z$  est solution de $(E)$.
+\end{itemize}  
+
+L'ensemble des solutions de $(E)$ est donc
+$\left \lbrace (1-6k~;~3-19k)  \right \rbrace_{k\in\Z}$.
+
+\smallskip
+
+On cherche les couples d'entiers $(x~;~y)$ solutions de l'équation $(E)$ et vérifiant $2000  \leqslant x \leqslant 2100$, ce qui revient à chercher $k$ de $\Z$ tel que 
+$2000  \leqslant 1-6k \leqslant 2100$
+autrement dit
+$1999  \leqslant -6k \leqslant 2099$
+ou encore
+$-\dfrac{2099}{6} \leqslant k \leqslant -\dfrac{1999}{6}$.
+
+$-\dfrac{2099}{6} \approx -349,8$ et $-\dfrac{1999}{6}\approx -333,2$ et comme $k$ est entier, on a $-349 \leqslant k \leqslant -334$ ce qui fait 16 valeurs de $k$ donc 16 couples solutions de $(E)$ vérifiant la condition imposée.}
+  \item \question{Soit $n$ un entier naturel. Montrer que les entiers $(2n + 3)$ et $(n + 3)$ sont premiers entre eux si et seulement si $n$ n'est pas un multiple de 3.}
+  \reponse{Soit $n$ un entier naturel. 
+
+Un nombre $d$ qui divise deux nombres $a$ et $b$ divise toute combinaison linéaire de ces deux nombres.
+
+Soit $d$ un diviseur commun à $(n+3)$ et $(2n+3)$, alors $d$ divise $\left (2\left (n+3\right ) - \left (2n+3\right )\right )$ donc $d$ divise 3.
+Les seuls diviseurs communs possibles de $(n+3)$ et $(2n+3)$ sont donc les diviseurs de 3, c'est-à-dire  1 et 3.
+
+\begin{itemize}
+\item Si $n$ est multiple de 3, alors $2n+3$ et $n+3$ sont aussi multiples de 3 donc les deux nombres $(n+3)$ et $(2n+3)$ ne sont pas premiers entre eux.
+\item Si $n$ n'est pas multiple de 3, alors $n$ s'écrit $3q+r$ avec $r=1$ ou $r=2$.
+
+\begin{itemize}
+\item $2n+3 = 2(3q+r)+3 = 3(2q+1)+2r$ n'est pas multiple de 3.
+\item $n+3= 3q+r+3 = 3(q+1)+r$ n'est pas multiple de 3.
+\end{itemize}
+
+3 n'est pas un diviseur commun à $(n+3)$ et $(2n+3)$ donc le seul autre diviseur commun possible est 1 ce qui prouve que $(n+3)$ et $(2n+3)$ sont premiers entre eux.
+\end{itemize}
+
+On a donc démontré que les entiers $(2n + 3)$ et $(n + 3)$ sont premiers entre eux si et seulement si $n$ n'est pas un multiple de 3.}
+\end{enumerate}
+}

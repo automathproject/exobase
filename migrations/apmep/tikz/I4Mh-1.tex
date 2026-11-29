@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1.5cm,y=1.5cm]
+\clip (-3,-3) rectangle (3,3);
+\draw[line width=1pt] (-3,-3) grid[step=1] (3,3);
+\draw[line width=1pt] (0,-2)--(0,0)--(0.866,0.5)--(0.866,-1.5)--cycle;
+\draw[line width=1pt] (0,-2)--(0,0)--(0.866,-1.5)--cycle;
+\draw[line width=2pt] (0,0) circle (2);
+\draw[line width=2pt,-{Latex[length=3mm,width=2.5mm]}] (-3,0)--(3,0);
+\draw[line width=2pt,-{Latex[length=3mm,width=2.5mm]}] (0,-3)--(0,3);
+\foreach \i in {-3,...,3}{
+ \draw (\i,-0.03)--(\i,0.03);
+ \draw (-0.03,\i)--(0.03,\i);
+ \node[font=\tiny,below,inner sep=2pt] at (\i,0) {$\i$};
+ \node[font=\tiny,left,inner sep=2pt] at (0,\i) {$\i$};
+}
+\draw[line width=2pt,color={rgb,255:red,153;green,51;blue,0}] (0,-2)--(0,0)--(0.866,0.5)--(0.866,-1.5)--(0,-2) (0,0)--(0.866,-1.5);
+\foreach \p/\c in {{0,-2}/blue,{1.732,1}/blue,{1.732,-1}/blue,{0,0}/{blue!70},{0.866,0.5}/darkgray,{0.866,-1.5}/darkgray}
+ \draw[\c,line width=1pt] ($(\p)+(-0.07,-0.07)$)--($(\p)+(0.07,0.07)$) ($(\p)+(-0.07,0.07)$)--($(\p)+(0.07,-0.07)$);
+\node[blue,above right] at (1.732,1) {$B$};
+\node[blue,below left] at (0,-2.05) {$A$};
+\node[blue,right] at (1.732,-1) {$C$};
+\node[blue!70,above left] at (0,0) {$O$};
+\node[darkgray,above right] at (0.866,0.5) {$D$};
+\node[darkgray,above right] at (0.866,-1.5) {$L$};
+\draw[line width=1pt] (-3,-3) grid[step=1] (3,3);
+\end{tikzpicture}

@@ -1,0 +1,108 @@
+\uuid{9ezl}
+\titre{Bac S – Métropole – La Réunion, septembre 2020 – Exercice 4 de spécialité, partie C}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{baccalauréat S, annales APMEP, spécialité}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{On pose $u_0=v_0=1$, $u_{n+1}=3u_n+4v_n$, $v_{n+1}=u_n+3v_n$, $a_n=6\times5^n-2$ et $b_n=3\times5^n+1$.
+\textbf{Partie C}
+
+\medskip
+
+Pour tout entier naturel $n$, on définit la matrice colonne 
+$X_n = \begin{pmatrix}u_n\\v_n\end{pmatrix}$.}
+\begin{enumerate}
+  \item \question{Donner, sans justification, une matrice carrée $A$ d'ordre 2 telle que, pour tout entier naturel $n$ :
+
+\[X_{n+1} = AX_n.\]}
+  \reponse{$\left\{
+\begin{array}{l  l}
+u_{n+1}&3u_n+4v_n\\
+v_{n+1}&\phantom{3}u_n + 3v_n
+\end{array}\right.$
+donc
+$\begin{pmatrix}u_{n+1}\\v_{n+1}\end{pmatrix}
+=
+\begin{pmatrix} 3 & 4 \\ 1 & 3\end{pmatrix}
+\times
+\begin{pmatrix}u_n\\v_n\end{pmatrix}$
+c'est-à-dire
+$X_{n+1} = AX_n$ avec $A=\begin{pmatrix} 3 & 4 \\ 1 & 3\end{pmatrix}$.}
+  \item \question{Montrer par récurrence que, pour tout entier naturel $n$, on a : $X_n = A^nX_0$.}
+  \reponse{Soit $\mathcal{P}_n$ la propriété: $X_n = A^nX_0$.
+\begin{itemize}
+\item \textbf{Initialisation}
+
+$X_0 = \begin{pmatrix}1\\1 \end{pmatrix}$
+et
+$A^0 = \begin{pmatrix}1 & 0 \\ 0 & 1 \end{pmatrix}$
+donc $A^0X_0=X_0$
+
+La propriété est vraie au rang 0.
+
+\item \textbf{Hérédité}
+
+On suppose la propriété vraie pour un rang $n\geqslant 0$, c'est-à-dire $X_n = A^nX_0$.
+
+$X_{n+1} = AX_n = A\left (A^nX_0\right ) = \left (AA^n\right )X_0=A^{n+1}X_0$
+
+Donc la propriété est vraie au rang $n+1$.
+
+\item \textbf{Conclusion}
+
+La propriété est vraie au rang 0 et elle est héréditaire pour tout $n\geqslant 0$, donc, d'après le principe de récurrence, elle est vraie pour tout $n \geqslant 0$.
+\end{itemize}
+
+On a donc démontré que, pour tout entier naturel $n$, $X_n = A^nX_0$.}
+  \item \question{On admet que, pour tout entier naturel $n$, \: $A^n = \dfrac{1}{4}\begin{pmatrix}
+2 \times 5^n + 2&4 \times  5^n - 4\\
+5^n - 1&2 \times  5^n + 2
+\end{pmatrix}$.
+
+Montrer que, pour tout entier naturel $n$,\: $u_n = \dfrac{a_n}{4}$ et $v_n = \dfrac{b_n}{4}$, où $a_n$ et $b_n$ sont les nombres entiers définis ci-dessus.}
+  \reponse{On admet que, pour tout entier naturel $n$, \: $A^n = \dfrac{1}{4}\begin{pmatrix}
+2 \times 5^n + 2&4 \times  5^n - 4\\
+5^n - 1&2 \times  5^n + 2
+\end{pmatrix}$.
+
+$\begin{pmatrix}u_n\\v_n\end{pmatrix}
+= X_n = A^nX_0
+=   \dfrac{1}{4}
+\begin{pmatrix}
+2 \times 5^n + 2&4 \times  5^n - 4\\
+5^n - 1&2 \times  5^n + 2
+\end{pmatrix}
+\times
+\begin{pmatrix} 1 \\ 1\end{pmatrix}
+=
+\dfrac{1}{4}
+\begin{pmatrix}
+2 \times 5^n + 2 + 4 \times  5^n - 4\\
+5^n - 1 + 2 \times  5^n + 2
+\end{pmatrix}
+=
+\dfrac{1}{4}
+\begin{pmatrix}
+6 \times 5^n  -2\\
+3\times 5^n +1
+\end{pmatrix}\\
+\phantom{\begin{pmatrix}u_n\\v_n\end{pmatrix}}
+=
+\dfrac{1}{4}
+\begin{pmatrix}
+a_n\\ b_n
+\end{pmatrix}
+$
+
+Donc $u_n=\dfrac{a_n}{4}$ et $v_n=\dfrac{b_n}{4}$.}
+  \item \question{Justifier que, pour tout entier naturel $n$,\: $u_n$ et $v_n$ sont premiers entre eux.}
+  \reponse{On a $2b_n-a_n=4$, donc le PGCD de $a_n$ et $b_n$ divise 4 ; or $5^n\equiv 1 \;[4]$, donc $a_n=6\times5^n-2$ et $b_n=3\times5^n+1$ sont multiples de 4 : ce PGCD est égal à 4, donc le PGCD de $\dfrac{a_n}{4}$ et $\dfrac{b_n}{4}$ est égal à 1; donc les nombres $u_n$ et $v_n$ sont premiers entre eux.}
+\end{enumerate}
+}

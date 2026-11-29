@@ -1,0 +1,177 @@
+\uuid{Ap4E}
+\titre{Bac S – Métropole 13 septembre 2018 – Exercice 4}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Divisibilité, division euclidienne}
+\theme{baccalauréat S, annales APMEP, spécialité, matrices, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{\begin{center}
+\textbf{Partie A}
+\end{center}
+
+\smallskip
+
+On considère la suite $\left(u_n\right)$ définie par : $u_0 = 1$,\: $u_1 = 6$ et, pour tout entier naturel $n$ :
+
+\[u_{n+2} = 6u_{n+1} - 8u_n.\]}
+\begin{enumerate}
+  \item \question{Calculer $u_2$ et $u_3$ .}
+  \reponse{$\bullet~~$ $u_{2} = 6u_{1} - 8u_0 =  36 - 8 = 28$ ;
+
+$\bullet~~$ $u_{3} = 6u_{2} - 8u_1 =  6\times 28 -8\times 6 = 168 - 48 = 120$.}
+  \item \question{On considère la matrice $A = \begin{pmatrix}0&1\\-8&6\end{pmatrix}$ et la matrice colonne $U_n = \begin{pmatrix}u_n\\u_{n+1}\end{pmatrix}$.
+
+Montrer que, pour tout entier naturel $n$, on a : $U_{n+1} = AU_n$.}
+  \reponse{Pour tout $n \in \N$, \: $AU_n = \begin{pmatrix}0&1\\-8&6\end{pmatrix} \times \begin{pmatrix}u_n\\u_{n+1}\end{pmatrix} = \begin{pmatrix}u_{n+1}\\ - 8u_n  + 6 u_{n+1}\end{pmatrix} = \begin{pmatrix}u_{n+1}\\u_{n+2}\end{pmatrix} = U_{n+1}$.}
+  \item \question{On considère de plus les matrices $B = \begin{pmatrix}2&-0,5\\4&- 1\end{pmatrix}$ et $C = \begin{pmatrix}- 1&0,5\\- 4&2\end{pmatrix}$.}
+  \begin{enumerate}
+    \item \question{Montrer par récurrence que, pour tout entier naturel $n$, on a : $A^n = 2^nB + 4^nC$.}
+    \reponse{\emph{Initialisation} : 
+		Pour $n = 0$,\: $A^0 = I = \begin{pmatrix}1&0\\0&1\end{pmatrix}$ et $2^0B + 4^0C = B + C = \begin{pmatrix}2-1&-0,5 + 0,5\\4 - 4 &- 1 + 2\end{pmatrix} = \begin{pmatrix}1&0\\0&1\end{pmatrix} = I$ : la relation est vraie au rang $0$.
+		
+\emph{Hérédité} : Supposons que pour $n \in \N$, \: $A^n = 2^nB + 4^nC$. On a 
+
+$A^{n+1} = A^n \times A = \left(2^nB + 4^nC \right) \times A = 2^n BA + 4^nCA$. Or 
+
+$BA = \begin{pmatrix}4&-1\\8&-2\end{pmatrix}$ et $CA = \begin{pmatrix}-4&2\\-16&8\end{pmatrix}$, d'où
+
+$A^{n+1}  = 2^{n}\begin{pmatrix}4&-1\\8&-2\end{pmatrix} + 4^n\begin{pmatrix}-4&2\\-16&8\end{pmatrix}$ soit en factorisant 2 dans la première matrice et 4 dans la seconde :
+
+$A^{n+1}  = 2^{n+1}\begin{pmatrix}2&- 0,5\\4&- 1\end{pmatrix} + 4^{n+1}\begin{pmatrix}-1&0,5\\-4&2\end{pmatrix}$ et enfin 
+
+$A^{n+1} = 2^{n+1}B + 4^{n+1}C$ : la relation est vraie au rang $n + 1$.
+
+On a montré que la relation est vraie au rang $0$ et que si elle est vraie au rang $n$ elle l'est aussi au rang $n + 1$ ; on a donc démontré par le principe de récurrence que pour tout entier naturel $n$,\: $A^n = 2^nB + 4^nC$.}
+    \item \question{On admet que, pour tout entier naturel $n$, on a : $U_n = A^nU_0$.
+		
+Montrer que, pour tout entier naturel $n$, on a : $u_n = 2 \times 4^n - 2^n$.}
+    \reponse{On a $U_0 = \begin{pmatrix}u_0\\u_1\end{pmatrix} = \begin{pmatrix}1\\6\end{pmatrix}$, donc 
+
+$U_n = A^nU_0 = \left(2^nB + 4^nC\right)\times \begin{pmatrix}1\\6\end{pmatrix}$  ; 
+
+or $2^nB + 4^nC = \begin{pmatrix}2^{n+1}&- 2^{n-1}\\2^{n+2}&- 2^n\end{pmatrix} + \begin{pmatrix} - 4^n&2\times 4^{n-1}\\- 4^{n+1}&2\times 4^n\end{pmatrix} = \begin{pmatrix}2^{n+1}- 4^n&- 2^{n-1} +2\times 4^{n-1}\\2^{n+2}- 4^{n+1}&- 2^n + 2\times 4^n\end{pmatrix}$. 
+
+Donc : $U_n = A^nU_0 = \begin{pmatrix}2^{n+1}- 4^n&- 2^{n-1} +2\times 4^{n-1}\\2^{n+2}- 4^{n+1}&- 2^n + 2\times 4^n\end{pmatrix} \times \begin{pmatrix}1\\6\end{pmatrix}$.
+
+D'où en prenant le premier terme :
+
+$u_n = 2^{n+1}- 4^n + 6\left(- 2^{n-1} +2\times 4^{n-1}\right) = 2^{n+1}- 4^n - 3 \times 2^n + 3 \times 4^n = 2 \times 2^n - 3 \times 2^n - 4^n + 3 \times 4^n\\
+\phantom{u_n} = 2\times 4^n - 2^n$.}
+  \end{enumerate}
+\end{enumerate}
+\texte{\begin{center}
+\textbf{Partie B}
+\end{center}
+
+\smallskip
+
+On dit qu'un entier naturel $N$ est parfait lorsque la somme de ses diviseurs (positifs) est égale à $2N$.
+
+Par exemple, 6 est un nombre parfait car ses diviseurs sont 1, 2, 3 et 6 et on a : $1 + 2 + 3 + 6 = 12 = 2 \times 6$.
+
+Dans cette partie, on cherche des nombres parfaits parmi les termes de la suite $\left(u_n\right)$ étudiée dans la partie A.}
+\begin{enumerate}
+  \item \question{Vérifier que, pour tout entier naturel $n$, on a : $u_n = 2^np_n$ avec $p_n = 2^{n+1} - 1$.}
+  \reponse{Calculons $2^n \left (2^{n+1} - 1\right) = 2^{2n+1} - 2^n = 2\times 2^{2n} - 2^n = 2\times 4^n - 2^n = u_n$ (d'après la question précédente).}
+  \item \question{On considère l'algorithme suivant où $N$, $S$, $U$, $P$ et $K$ sont des entiers naturels.
+
+\begin{center}
+\begin{tabularx}{0.6\linewidth}{|X|}\hline
+$S \gets 0$\\
+~\\
+Demander à l'utilisateur la valeur de $N$\\
+$P \gets 2^{N+1} - 1$\\
+$U \gets 2^N P$\\
+~\\
+Pour $K$ variant de $1$ à $U$\\
+\hspace{0.6cm}Si $\frac{U}{K}$ est un nombre entier\\
+\hspace{1.1cm}$S \gets S + K$\\
+\hspace{0.6cm}Fin Si\\
+Fin Pour\\
+~\\
+Si $S = 2U$\\
+\hspace{0.6cm}Afficher «~oui~»\\
+Sinon\\
+\hspace{0.6cm}Afficher «~non~»\\
+Fin Si\\ \hline
+\end{tabularx}
+\end{center}}
+  \begin{enumerate}
+    \item \question{À quelle question permet de répondre cet algorithme ?
+		
+Compléter, sans justification, les cases vides du tableau donné en annexe. Il n'est pas demandé au candidat de programmer l'algorithme.}
+    \reponse{L'algorithme permet pour une valeur naturelle de $N$ de dire si le nombre $u_N$ est parfait ou non.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|*{5}{>{\centering \arraybackslash}X|}}\hline
+$N$	&$P$	&$U$		&$S$		&Affichage final\\ \hline
+0 	&1 		&1 			&1 			&non\\ \hline
+1 	&3 		&6 			&12 		&oui\\ \hline
+2 	&7 		&28			& 56			& oui\\ \hline
+3 	&15 	&120		&360		& non\\ \hline
+4 	&31		&496		&992		& oui\\ \hline
+5 	&63 	&2016	&6552	& non\\ \hline
+6 	&127	&8128	&16\,256	& oui \\ \hline
+\end{tabularx}
+\end{center}}
+    \item \question{Faire une conjecture donnant une condition suffisante sur $P$ pour que l'algorithme affiche «~oui~».}
+    \reponse{Il semble que $u_N$ soit parfait lorsque $P$ est un naturel premier; dans ce cas l'algorithme affiche «~oui~».}
+  \end{enumerate}
+  \item \question{Dans cette question, on suppose que $p_n$ est un nombre premier. On note $S_n$ la somme des diviseurs de $u_n$.}
+  \begin{enumerate}
+    \item \question{Montrer que $S_n = \left(1 + p_n\right)p_n$.}
+    \reponse{On sait que $u_n = 2^np_n$ et que  $p_n$ est un nombre premier.
+
+Les diviseurs de $u_n$ sont donc les diviseurs de $2^n$, de $p_n$, ou leurs produits:
+
+ce sont donc $2^0$, $2^1$, \dots , $2^n$, $2^0\times p_n$, $2^1\times p_n$, \dots , $2^n\times p_n$. 
+
+Leur somme est 
+
+$S_n= \left (2^0 + 2^1+ \cdots +2^n \right ) + \left ( 2^0\times p_n + 2^1\times p_n + \cdots +2^n\times p_n\right )\\[5pt]
+\phantom{S_n}
+= \left ( 2^0 + 2^1+ \cdots +2^n\right ) + \left ( 2^0 + 2^1+ \cdots +2^n \right ) p_n
+= \left ( 1+p_n\right )\left ( 2^0 + 2^1+ \cdots +2^n\right )\\[5pt]
+\phantom{S_n}
+= (1+p_n) \times 2^0 \dfrac{1-2^{n+1}}{1-2} 
+= \left (1+p_n\right ) \left ( 2^{n+1}-1\right ) 
+= \left (1+p_n\right )p_n$}
+    \item \question{En déduire que $u_n$ est un nombre parfait.}
+    \reponse{On a $p_n = 2^{n+1} - 1 \iff p_n + 1 = 2^{n+1}$, donc :
+
+$S_n = \left(1 + p_n\right)p_n = 2^{n+1} \times p_n = 2\times 2^{n}p_n = 2u_n$.
+
+Donc $u_n$ est parfait si $p_n$ est un naturel premier.}
+  \end{enumerate}
+\end{enumerate}
+\texte{\begin{center}
+\textbf{\large  Annexe à remettre avec la copie}
+
+\vspace{3cm}
+
+\textbf{Exercice 4}
+
+\vspace{1cm}
+
+\textbf{Affichage de l'algorithme pour les premières valeurs de $N$}
+
+\vspace{1cm}
+
+\begin{tabularx}{\linewidth}{|*{5}{>{\centering \arraybackslash}X|}}\hline
+$N$	&$P$	&$U$		&$S$		&Affichage final\\ \hline
+0 	&1 		&1 			&1 			&non\\ \hline
+1 	&3 		&6 			&12 		&oui\\ \hline
+2 	&7 		&			&			&\\ \hline
+3 	&15 	&			&360		&\\ \hline
+4 	&31		&			&992		& oui\\ \hline
+5 	&63 	&			&6552	& non\\ \hline
+6 	&127	&8128	&16\,256	&\\ \hline
+\end{tabularx}
+\end{center}}
+}

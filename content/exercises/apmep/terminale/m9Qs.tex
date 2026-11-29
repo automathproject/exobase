@@ -1,0 +1,148 @@
+\uuid{m9Qs}
+\titre{Bac S – Polynésie, 19 juin 2019 – Exercice 4 (spécialité)}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Divisibilité, division euclidienne}
+\theme{baccalauréat S, annales APMEP, spécialité, matrices, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{On considère la matrice $M = \begin{pmatrix}2&3\\1&2\end{pmatrix}$  et les suites d'entiers naturels $\left(u_n\right)$ et $\left(v_n\right)$ définies par: 
+
+$u_0 = 1,\: v_0 = 0$, et pour tout entier naturel $n$,\: $\begin{pmatrix}u_{n+1}\\v_{n+1}\end{pmatrix} = M\begin{pmatrix}u_{n}\\v_{n}\end{pmatrix}$. 
+
+\medskip
+
+\textbf{Les deux parties peuvent être traitées de façon indépendante.}
+
+\medskip 
+
+\textbf{Partie A}
+
+\medskip
+
+On a calculé les premiers termes de la suite $\left(v_n\right)$ : 
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|*{11}{>{\centering \arraybackslash \footnotesize}X|}>{\footnotesize}c|>{\footnotesize}c|>{\footnotesize}c|}\hline
+$n$		&0	&1	&2	&3	&4&5	&6&7&8&9&10&11&12\\ \hline 
+$v_n$&0		&1	&4	&15	&56		&209&780&2911&10\,864&40\,545&151\,316&564\,719&2\,107\,560\\ \hline
+\end{tabularx}
+\end{center}}
+\begin{enumerate}
+  \item \question{Conjecturer les valeurs possibles du chiffre des unités des termes de la suite $\left(v_n\right)$.}
+  \reponse{D'après le tableau il semble que les chiffres des unités de $v_n$ soient de façon cyclique : 0,\:1\;4,\:5,\:6,\:9.}
+  \item \question{On admet que pour tout entier naturel $n, \:\begin{pmatrix}u_{n+3}\\v_{n+3}\end{pmatrix} = M^3\begin{pmatrix}u_{n}\\v_{n}\end{pmatrix}$.}
+  \begin{enumerate}
+    \item \question{Justifier que pour tout entier naturel $n,\:\left\{\begin{array}{l c l}
+u_{n+3}&=&26u_n + 45v_n\\
+v_{n+3}&=&15u_n + 26v_n
+\end{array}\right.$.}
+    \reponse{On a $M^2 = \begin{pmatrix}4 + 3&6 + 6\\2 + 2&3 + 4\end{pmatrix} = \begin{pmatrix}7&12\\4 &7\end{pmatrix}$, puis 
+
+$M^3 = M^2 \times M = \begin{pmatrix}14 + 12&21 + 24\\8 + 7&12 + 14 \end{pmatrix} = \begin{pmatrix}26&45\\15&26 \end{pmatrix}$.
+
+L'égalité (admise) $\begin{pmatrix}u_{n+3}\\v_{n+3}\end{pmatrix} = M^3\begin{pmatrix}u_{n}\\v_{n}\end{pmatrix}$ se traduit donc par 
+
+$\left\{\begin{array}{l c l}
+u_{n+3}&=&26u_n + 45v_n\\
+v_{n+3}&=&15u_n + 26v_n
+\end{array}\right.$ quel que soit le naturel $n$.}
+    \item \question{En déduire que pour tout entier naturel $n :\: v_{n+3} \equiv v_n \:[5]$.}
+    \reponse{Du dernier résultat précédent on déduit que $15u_n \equiv 0\:[5]$ et par conséquent que $v_{n+3} \equiv 26v_n \:[5]$ et enfin que $v_{n+3} \equiv v_n\:[5]$.}
+  \end{enumerate}
+  \item \question{Soit $r$ un entier naturel fixé. Démontrer, à l'aide d'un raisonnement par récurrence, que, pour tout entier naturel $q,\: v_{3q+r} \equiv v_r \:[5]$.}
+  \reponse{\emph{Initialisation }: pour $q = 0$, on a $v_r \equiv v_r\:[5]$ = l'équivalence est vraie au rang $0$.
+
+\emph{Hérédité} : supposons que pour $q \in \N$, on ait $v_{3q + r} \equiv v_r \:[5]$.
+
+Alors $v_{3(q + 1) + r} = v_{3q + 3 + r} = v_{3q + r + 3} \equiv v_{3q + r}\: [5]$ d'après la question précédente.
+
+On a donc $v_{3(q + 1) + r}  \equiv v_{3q + r}\:[5]$ : l'équivalence est vraie au rang $q + 1$.
+
+L'équivalence est vraie au rang $0$ et si elle est vraie au rang $q$ quelconque elle est vraie au rang suivant : d'après le principe de récurrence on a donc pour tout naturel $q$ : $v_{3q+r} \equiv v_r \:[5]$.}
+  \item \question{En déduire que pour tout entier naturel $n$ le terme $v_n$ est congru à 0, à 1 ou à 4 modulo 5.}
+  \reponse{$\bullet~~$avec $r = 0$, l'équivalence précédente donne $v_{3q} \equiv v_0\:[5]$, soit $v_{3q} \equiv 0\:[5]$ ;
+
+$\bullet~~$avec $r = 1$, l'équivalence précédente donne $v_{3q + 1} \equiv v_1\:[5]$, soit $v_{3q+1} \equiv 1\:[5]$ ;
+
+$\bullet~~$avec $r = 2$, l'équivalence précédente donne $v_{3q+2} \equiv v_2\:[5]$, soit $v_{3q+2} \equiv 4\:[5]$.}
+  \item \question{Conclure quant à l'ensemble des valeurs prises par le chiffre des unités des termes de la suite $\left(v_n\right)$·}
+  \reponse{On a donc montré que pour tout naturel $n$, $v_n$ est congru à 0 ou 1 ou 4 modulo 5.
+On a donc $v_n = 5p + 0$ ou $v_n = 5p + 1$, ou $v_n = 5p + 4$.
+
+$\bullet~~$si $p$ est pair, $p = 2q$, alors :
+
+$v_n = 10q + 0$, ou $v_n = 10q + 1$, ou $v_n = 10q + 4$, ce qui signifie que $v_n$ est congru à 0, 1 ou 4 modulo 5 ;
+
+$\bullet~~$si $p$ est impair, $p = 2q + 1$, alors :
+
+$v_n = 10q + 5$, ou $v_n = 10q + 6$, ou $v_n = 10q + 9$, ce qui signifie que $v_n$ a pour chiffre des unités 5, 6 ou 9.
+
+Finalement le chiffre des unités de $v_n$ est 0, 1, 4, 5 ,6,  9.
+
+L'ensemble des ces valeurs est donc $\{0~;~1~;~4~;~5~;~6~;~9\}$}
+\end{enumerate}
+\texte{\textbf{Partie B}
+
+\medskip 
+
+L'objectif de cette partie est de démontrer que $\sqrt{3}$ n'est pas un nombre rationnel en utilisant la matrice $M$. 
+
+\medskip
+
+Pour cela, on effectue un raisonnement par l'absurde et on suppose que $\sqrt{3}$ est un nombre rationnel. Dans ce cas, $\sqrt{3}$ peut s'écrire sous la forme d'une fraction irréductible $\dfrac{p}{q}$ où $p$ et $q$ sont des entiers naturels non nuls, avec $q$ le plus petit entier naturel possible.}
+\begin{enumerate}
+  \item \question{Montrer que $q < p < 2q$.}
+  \reponse{On sait que $1 < \sqrt{3} < 2$, donc $1 < \dfrac{p}{q} < 2 \iff q < p < 2q$.}
+  \item \question{On admet que la matrice $M$ est inversible. Donner son inverse $M^{-1}$ (aucune justification n'est attendue). 
+
+Soit le couple $(p'~;~q')$ défini par $\begin{pmatrix}p'\\q'\end{pmatrix} = M^{-1}\begin{pmatrix}p\\q\end{pmatrix}$.}
+  \reponse{Si $M^{-1} = \begin{pmatrix}a&b\\c&d\end{pmatrix}$, on a $MM^{-1} = \begin{pmatrix}1&0\\0&1\end{pmatrix} \iff $
+
+$\left\{\begin{array}{l c l}
+2a + 3c	&=&1\\
+2b + 3d	&=&0\\
+a + 2c	&=&0\\
+b + 2d &=&1
+\end{array}\right.$.
+
+En retranchant deux fois la troisième équation à la première, on obtient $-c = 1$, soit $c = -1$, puis $a = -2c = 2$ ; de même, en retranchant deux fois la quatrième équation à la deuxième, on obtient $-d = -2$, soit $d = 2$, puis $b = 1 - 2d = -3$.
+
+Donc $M^{-1} = \begin{pmatrix}2&-3\\-1&2\end{pmatrix}$}
+  \item
+  \begin{enumerate}
+    \item \question{Vérifier que $p' = 2p - 3q$ et que $q' = -p + 2q.$}
+    \reponse{$\begin{pmatrix}p'\\q'\end{pmatrix} = M^{-1}\begin{pmatrix}p\\q\end{pmatrix}$ entraîne $p' = 2p - 3q$ et $q' = - p + 2q$.}
+    \item \question{Justifier que $(p'~;~q')$  est un couple d'entiers relatifs.}
+    \reponse{Puisque $p$ et $q$ sont des entiers naturels non nuls les relations de la question précédente montrent que $p'$ et $q'$ sont des entiers relatifs.}
+    \item \question{On rappelle que $p = q\sqrt{3}$. Montrer que $p' = q'\sqrt{3}$.}
+    \reponse{Soit $\alpha \in \R$ tel que $p' = \alpha q'$.
+
+$p' = \alpha q' \iff 2p - 3q = \alpha(-p + 2q) \iff (2 + \alpha)p = (3 + 2\alpha)q$.
+
+Mais $\dfrac{p}{q}  = \sqrt{3} \iff p = q\sqrt{3}$, donc
+
+$(2 + \alpha)q\sqrt{3} = (3 + 2\alpha)q \iff \sqrt{3}(2 + \alpha) = 3 + 2\alpha \iff \alpha(2 - \sqrt{3}) = 2\sqrt{3} - 3 \iff $
+
+$\alpha(2 - \sqrt{3})
+= \sqrt{3}(2  - \sqrt{3}) \iff \alpha = \sqrt{3}$.
+
+On a donc $p' = q'\sqrt{3}$.}
+    \item \question{Montrer que $0 < q' < q$.}
+    \reponse{On a vu à la question \textbf{1.} que $q < p < 2q \iff 2q < 2p < 4q \iff - q < 2p - 3q < q \iff - q < p' < q$.
+		
+De plus $q' = -p + 2q = -\sqrt{3}q + 2q = \left(2 - \sqrt{3}\right)q$ : $q'$ est le produit de deux facteurs supérieurs à zéro : donc $q' > 0$.
+
+Enfin $1 < \sqrt{3} < 2$, donc $0 < 2 - \sqrt{3} < 1$ et $q' = \left(2 - \sqrt{3}\right)q < q$. Finalement : $0 < q' < q$.}
+    \item \question{En déduire que $\sqrt{3}$ n'est pas un rationnel.}
+    \reponse{On a supposé que $\dfrac{p}{q} = \sqrt{3}$, la fraction étant irréductible et $q$ le plus petit possible et on a trouvé que dans ce cas $\sqrt{3} = \frac{p'}{q'}$ donc un autre quotient avec $q' < q$ : ceci est contradictoire   : l'hypothèse initiale est fausse.
+
+Conclusion $\sqrt{3}$ n'est pas un rationnel.}
+  \end{enumerate}
+\end{enumerate}
+}

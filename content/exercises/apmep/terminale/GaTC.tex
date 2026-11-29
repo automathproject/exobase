@@ -1,0 +1,161 @@
+\uuid{GaTC}
+\titre{Bac S – Amérique du Sud 21 novembre 2017 – Exercice 4}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Géométrie}
+\theme{baccalauréat S, annales APMEP}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Dans le plan complexe muni d'un repère orthonormé direct $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$,
+on considère les points A et B d'affixes respectives $z_{\text{A}} = 2\text{e\,}^{\text{i}\frac{\pi}{4}}$ et $z_{\text{B}} = 2\text{e\,}^{\text{i}\frac{3\pi}{4}}$
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1.5cm]
+\draw (-1.8,-1.1) rectangle (2.1,2.3);
+\draw[line width=1pt] (-1.8,0)--(2.1,0);
+\draw[line width=1pt] (0,-1.1)--(0,2.3);
+\foreach \i in {-1,1,2}{\draw[line width=1pt] (\i,-0.05)--(\i,0.05); \node[anchor=north,inner sep=3pt] at (\i,0) {$\i$};}
+\foreach \i in {-1,1,2}{\draw[line width=1pt] (-0.05,\i)--(0.05,\i); \node[anchor=east,inner sep=3pt] at (0,\i) {$\i$};}
+\node[anchor=north,inner sep=3pt] at (0,0) {$0$};
+\node[anchor=east,inner sep=3pt] at (0,0) {$0$};
+\draw[line width=1.5pt,-{Stealth[length=5pt,width=5pt]}] (0,0)--(1,0);
+\draw[line width=1.5pt,-{Stealth[length=5pt,width=5pt]}] (0,0)--(0,1);
+\fill (45:2) circle (1.8pt) (135:2) circle (1.8pt);
+\node[anchor=south west,inner sep=2pt] at (45:2) {A};
+\node[anchor=south east,inner sep=2pt] at (135:2) {B};
+\node[anchor=north] at (0.5,0) {$\overrightarrow{u}$};
+\node[anchor=east] at (0,0.5) {$\overrightarrow{v}$};
+\node[anchor=north east,inner sep=2pt] at (0,0) {O};
+\end{tikzpicture}
+\end{center}}
+\begin{enumerate}
+  \item \question{Montrer que OAB est un triangle rectangle isocèle.}
+  \reponse{Dans le plan complexe muni d'un repère orthonormé direct $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$,
+on considère les points A et B d'affixes respectives $z_{\text{A}} = 2\text{e\,}^{\text{i}\frac{\pi}{4}}$ et $z_{\text{B}} = 2\text{e\,}^{\text{i}\frac{3\pi}{4}}$
+\begin{center}
+\begin{tikzpicture}[x=2cm,y=2cm]
+\clip (-1.8,-1.1) rectangle (2.1,2.3);
+\draw (-1.8,-1.1) rectangle (2.1,2.3);
+\draw[line width=1pt] (-1.8,0)--(2.1,0);
+\draw[line width=1pt] (0,-1.1)--(0,2.3);
+\foreach \i in {-1,1,2}{\draw[line width=1pt] (\i,-0.04)--(\i,0.04); \node[anchor=north,inner sep=3pt] at (\i,0) {$\i$};}
+\foreach \i in {-1,1,2}{\draw[line width=1pt] (-0.04,\i)--(0.04,\i); \node[anchor=east,inner sep=3pt] at (0,\i) {$\i$};}
+\node[anchor=north,inner sep=3pt] at (0,0) {$0$};
+\node[anchor=east,inner sep=3pt] at (0,0) {$0$};
+\draw[line width=1.5pt,-{Stealth[length=5pt,width=5pt]}] (0,0)--(1,0);
+\draw[line width=1.5pt,-{Stealth[length=5pt,width=5pt]}] (0,0)--(0,1);
+\draw[blue] (45:2)--(135:2)--(0,0)--cycle;
+\draw (0,0) circle (0) ; \draw[rotate=45] (0,0) rectangle (0.2,0.2);
+\draw (0,1.414) circle (1.414);
+\fill (45:2) circle (1.8pt) (135:2) circle (1.8pt) (0,1.414) circle (1.8pt);
+\node[anchor=south west,inner sep=2pt] at (45:2) {A};
+\node[anchor=south east,inner sep=2pt] at (135:2) {B};
+\node[anchor=south west,inner sep=2pt] at (0,1.414) {C};
+\node[anchor=north] at (0.5,0) {$\overrightarrow{u}$};
+\node[anchor=south east,inner sep=2pt] at (0,1.414) {$\sqrt{2}$};
+\node[anchor=east,inner sep=3pt] at (0,0.707) {\footnotesize $\frac{\sqrt{2}}{2}$};
+\node[anchor=east,inner sep=3pt] at (0,-0.707) {\footnotesize $-\frac{\sqrt{2}}{2}$};
+\node[anchor=north west,inner sep=3pt] at (1.22474,0) {\footnotesize $\frac{\sqrt{6}}{2}$};
+\node[anchor=east] at (0,0.4) {$\overrightarrow{v}$};
+\node[anchor=north east,inner sep=2pt] at (0,0) {O};
+\draw (0,0.707)--(1.22474,0.707)--(1.22474,0);
+\draw (0,-0.707)--(1.22474,-0.707)--(1.22474,0);
+\node[anchor=west,inner sep=4pt] at (1.22474,0.707) {$M_2$};
+\node[anchor=west,inner sep=4pt] at (1.22474,-0.707) {$M_1$};
+\end{tikzpicture}
+\end{center}
+
+ ~
+
+\textbf{Méthode 1}
+
+\begin{itemize}
+\item On a $\text{OA} = \left|z_{\text{A}}\right| = 2$ ; de même 
+
+\item $\text{OB} = \left|z_{\text{B}}\right| = 2$. OA = OB : le triangle est isocèle en O.
+
+\item On a $\widehat{\text{AOB}} = \text{arg}{} z_{\text{B}} - \text{arg}{}z_{\text{A}} = \dfrac{3\pi}{4} - \dfrac{\pi}{4} =  \dfrac{2\pi}{4} =  \dfrac{\pi}{2}$ : le triangle est rectangle en O.
+\end{itemize}
+
+Conclusion : le triangle OAB est rectangle isocèle en O.
+
+\textbf{Méthode 2}
+
+\begin{itemize}
+\item On a $\text{OA} = \left|z_{\text{A}}\right| = 2$ ;
+\item $\text{OB} = \left|z_{\text{B}}\right| = 2$ ; on a donc OA = OB = 2 : le triangle OAB est isocèle en O ;
+\item $\text{AB} = \left|z_{\text{B}} - z_{\text{A}} \right| = \left|2\text{e\,}^{\text{i}\frac{3\pi}{4}} - 2\text{e\,}^{\text{i}\frac{\pi}{4}} \right| = \left|2\left(\text{e\,}^{\text{i}\frac{3\pi}{4}}  - \text{e\,}^{\text{i}\frac{\pi}{4}}\right)  \right| = 2 \left| \text{e\,}^{\text{i}\frac{3\pi}{4}} - \text{e\,}^{\text{i}\frac{\pi}{4}} \right| =$
+
+$ 2\left| \text{e\,}^{\text{i}\frac{\pi}{4}}\left(\text{e\,}^{\text{i}\frac{\pi}{2}} - 1 \right)\right|$.
+
+Or $\text{e\,}^{\text{i}\frac{\pi}{2}} = \text{i}$, donc puisque $\left|\text{e\,}^{\text{i}\frac{\pi}{4}} \right| = 1$ :
+
+$\text{AB} = 2 |\text{i} - 1| = 2\sqrt{1^2 + 1^2} = 2\sqrt{2}$.
+On a donc :
+
+$\text{OA}^2 + \text{OB}^2 = 2^2 + 2^2 = 8$ et 
+
+$\text{AB}^2 = \left( 2\sqrt{2}\right)^2 = 2^2 \times 2 = 8$.
+
+Donc $\text{OA}^2 + \text{OB}^2 = \text{AB}^2 = 8$ : d'après la réciproque du théorème de Pythagore, le triangle OAB est rectangle en O.
+\end{itemize}
+
+\textbf{Méthode 3}
+
+On a $z_{\text{B}}  = 2\text{e\,}^{\text{i}\frac{3\pi}{4}} = 2\text{e\,}^{\text{i}\left(\frac{2\pi}{4}+\frac{3\pi}{4}\right)} = 2\text{e\,}^{\text{i}\left(\frac{\pi}{2}+\frac{3\pi}{4}\right)} = 2\text{e\,}^{\text{i}\frac{\pi}{2}} \times \text{e\,}^{\text{i}\frac{\pi}{4}}$.
+
+Donc $z_{\text{B}}  = \text{i}z_{\text{A}}$ ; en exploitant cette égalité en termes de modules et d'arguments :
+
+\begin{itemize}
+\item $\left|z_{\text{B}}\right|  = \left|\text{i}z_{\text{A}}\right| = |\text{i}| \times \left|z_{\text{A}}\right|$, donc $\left|z_{\text{B}}\right|  = \left|z_{\text{A}}\right|$, soit OB = OA ;
+\item arg{}$z_{\text{B}} = \text{arg} \text{i} + \text{arg}{} z_{\text{A}}$, soit 
+arg{}$z_{\text{B}} = \dfrac{\pi}{2} + \text{arg}{} z_{\text{A}}$, ce qui signifie que 
+
+$\left(\overrightarrow{\text{OA}}~;~ \overrightarrow{\text{OB}}\right)  = \dfrac{\pi}{2}$. Le triangle OAB est rectangle en O.
+\end{itemize}}
+  \item \question{On considère l'équation 
+
+\[(E) \::\: z^2 - \sqrt{6}\,z + 2 = 0.\]
+
+Montrer qu'une des solutions de $(E)$ est l'affixe d'un point situé sur le cercle circonscrit au triangle OAB.}
+  \reponse{D'après la question précédente le triangle AOB est inscrit dans le cercle centré au milieu de [AB], soit en C d'affixe $\dfrac{z_{\text{A}} + z_{\text{B}}}{2} = \dfrac{2\text{e\,}^{\text{i}\frac{\pi}{4}} + 2\text{e\,}^{\text{i}\frac{3\pi}{4}}}{2} = \text{e\,}^{\text{i}\frac{\pi}{4}} + \text{e\,}^{\text{i}\frac{3\pi}{4}}$.
+
+On sait que $\text{e\,}^{\text{i}\frac{\pi}{4}} = \cos \frac{\pi}{4} + \text{i}\sin \frac{\pi}{4} = \dfrac{\sqrt{2}}{2} + \text{i}\dfrac{\sqrt{2}}{2}$ et 
+
+$\text{e\,}^{\text{i}\frac{3\pi}{4}} = \cos \frac{3\pi}{4} + \text{i}\sin \frac{3\pi}{4} = - \dfrac{\sqrt{2}}{2} + \text{i}\dfrac{\sqrt{2}}{2}$, donc
+
+$z_{\text{C}} = \dfrac{\sqrt{2}}{2} + \text{i}\dfrac{\sqrt{2}}{2} - \dfrac{\sqrt{2}}{2} +  \text{i}\dfrac{\sqrt{2}}{2} = \text{i}\sqrt{2}$.
+
+\smallskip
+
+\emph{Rem.} On pouvait aussi calculer :
+
+$\text{e\,}^{\text{i}\frac{\pi}{4}} + \text{e\,}^{\text{i}\frac{3\pi}{4}} = \text{e\,}^{\text{i}\frac{\pi}{4}}\left(1 + \text{e\,}^{\text{i}\frac{\pi}{2}} \right) = \text{e\,}^{\text{i}\frac{\pi}{4}}\left(1 + \text{i} \right) = \left(\frac{\sqrt{2}}{2} + \text{i}\frac{\sqrt{2}}{2} \right)(1 + \text{i}) = \frac{\sqrt{2}}{2} + \text{i}\frac{\sqrt{2}}{2} + \text{i}\frac{\sqrt{2}}{2} - \frac{\sqrt{2}}{2} = \text{i}\sqrt{2}$.
+
+On a donc $\text{CO} = \left|z_{\text{C}} \right| = \sqrt{2}$.
+
+Le cercle circonscrit au triangle OAB est donc centré en C et a pour rayon $\sqrt{2}$.
+
+Équation $(E)$ : on a $\Delta = 6 - 8 = - 2 = \left(\text{i}\sqrt{2}\right)^2$.
+
+Cette équation a donc deux solutions complexes conjuguées $z_1$ et $z_2$ affixes des points $M_1$ et $M_2$ :
+
+$\bullet~~$$z_1 = \dfrac{\sqrt{6} - \text{i}\sqrt{2}}{2}$.
+
+Le carré de la  distance du point $M_1$ d'affixe $z_1$ au point C est :
+
+$\left|z_1 - z_{\text{C}}\right|^2 = \left|\dfrac{\sqrt{6} - \text{i}\sqrt{2}}{2} - \text{i}\sqrt{2} \right|^2 = \left|\dfrac{\sqrt{6} - \text{i}3\sqrt{2}}{2}  \right|^2 = \dfrac{6}{4} + \left(\dfrac{3\sqrt{2}}{2} \right)^2 = \dfrac{3}{2}   + \dfrac{9}{2}  = 6$. Donc C$M_1 = \sqrt{6} \neq \sqrt{2}$.
+
+On pouvait éviter le calcul en remarquant qu'un point de partie imaginaire négative ne peut appartenir au cercle.
+
+$\bullet~~$$z_2 = \dfrac{\sqrt{6} + \text{i}\sqrt{2}}{2}$.
+
+Le carré de la  distance du point $M_2$ d'affixe $z_2$ au point C est :
+
+$\left|z_2 - z_{\text{C}}\right|^2 = \left|\dfrac{\sqrt{6} + \text{i}\sqrt{2}}{2} - \text{i}\sqrt{2} \right|^2 = \left|\dfrac{\sqrt{6} - \text{i}\sqrt{2}}{2} \right|^2 = \dfrac{6}{4} + \dfrac{2}{4} = \dfrac{8}{4} = 2$. Donc C$M_2 = \sqrt{2}$, donc le point $M_2$ appartient au cercle circonscrit au triangle AOB}
+\end{enumerate}
+}

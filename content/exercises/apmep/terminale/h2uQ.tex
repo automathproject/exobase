@@ -1,0 +1,134 @@
+\uuid{h2uQ}
+\titre{Bac S – Liban, 31 mai 2019 – Exercice 4 (spécialité)}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{baccalauréat S, annales APMEP, spécialité, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Dans un jardin public, un artiste doit installer une œuvre aquatique commandée par la mairie. Cette œuvre sera constituée de deux bassins A et B ainsi que d'une réserve filtrante R. 
+
+Au départ, les deux bassins contiennent chacun 100 litres d'eau. 
+
+Un système de canalisations devra alors permettre de réaliser, toutes les heures et dans cet ordre, les transferts d'eau suivants: 
+
+\setlength\parindent{10mm}
+\begin{itemize}
+\item dans un premier temps, la moitié du bassin A se vide dans la réserve R ; 
+\item ensuite, les trois quarts du bassin B se vident dans le bassin A ; 
+\item enfin, on rajoute $200$ litres d'eau dans le bassin A et $300$~litres d'eau dans le bassin B. 
+\end{itemize}
+\setlength\parindent{0mm}
+
+\smallskip
+
+Une étude de faisabilité du projet amène à étudier la contenance des deux bassins A et B qui est à prévoir pour éviter tout débordement. 
+
+\medskip
+
+On modélise les quantités d'eau des deux bassins A et B à l'aide de deux suites $\left(a_n\right)$ et $\left(b_n\right)$ : plus précisément pour tout entier naturel $n$, on note $a_n$ et $b_n$ les quantités d'eau en centaines de litres qui seront respectivement contenues dans les bassins A et B au bout de $n$ heures. On suppose pour cette étude mathématique que les bassins sont a priori suffisamment grands pour qu'il n'y ait pas de débordement. 
+
+\medskip
+
+Pour tout entier naturel $n$, on note $U_n$ la matrice colonne $U_n = \begin{pmatrix}a_n\\b_n \end{pmatrix}$. Ainsi $U_0 = \begin{pmatrix}1\\1 \end{pmatrix}$.}
+\begin{enumerate}
+  \item \question{Justifier que, pour tout entier naturel $n$,\, $U_{n+1} = MU_n + C$ où $M = \begin{pmatrix}0,5&0,75\\0&0,25\end{pmatrix}$ et $C = \begin{pmatrix}2\\3\end{pmatrix}$.}
+  \reponse{D'après l'énoncé, on a
+
+$\begin{cases}
+a_{n+1}=\dfrac{1}{2}a_n+\dfrac{3}{4}b_n+2\\
+b_{n+1}=\dfrac{1}{4}b_n+3
+\end{cases}~\Longleftrightarrow~\begin{cases}
+a_{n+1}=0,5a_n+0,75b_n+2\\
+b_{n+1}=0,25b_n+3
+\end{cases}$
+
+Ce système se traduit par $U_{n+1} = MU_n + C$ où $M = \begin{pmatrix}0,5&0,75\\0&0,25\end{pmatrix}$ et $C = \begin{pmatrix}2\\3\end{pmatrix}$.}
+  \item \question{On considère la matrice $P = \begin{pmatrix}1 &3\\0&- 1\end{pmatrix}$.}
+  \begin{enumerate}
+    \item \question{Calculer $P^2$. En déduire que la matrice $P$ est inversible et préciser sa matrice inverse.}
+    \reponse{$P^2 = \begin{pmatrix}1 &0\\0& 1\end{pmatrix}=I_2$ avec $I_2$ la matrice identité d'ordre 2.
+		
+		On en déduit que $P$ est inversible et $P^{-1}=P$}
+    \item \question{Montrer que $PMP$ est une matrice diagonale $D$ que l'on précisera.}
+    \reponse{$PMP=\begin{pmatrix}1 &3\\0&- 1\end{pmatrix}\times \begin{pmatrix}0,5&0,75\\0&0,25\end{pmatrix} \times \begin{pmatrix}1 &3\\0&- 1\end{pmatrix}=\begin{pmatrix}0,5&1,5\\0&-0,25\end{pmatrix} \times \begin{pmatrix}1 &3\\0&- 1\end{pmatrix}=\begin{pmatrix}0,5&0\\0&0,25\end{pmatrix}$
+		
+		Donc $PMP=D$ avec $D$ la matrice diagonale$\begin{pmatrix}0,5&0\\0&0,25\end{pmatrix}$}
+    \item \question{Calculer $PDP$.}
+    \reponse{$PDP=\begin{pmatrix}1 &3\\0&- 1\end{pmatrix}\times \begin{pmatrix}0,5&0\\0&0,25\end{pmatrix} \times \begin{pmatrix}1 &3\\0&- 1\end{pmatrix}=\begin{pmatrix}0,5&0,75\\0&-0,25\end{pmatrix} \times \begin{pmatrix}1 &3\\0&- 1\end{pmatrix}=\begin{pmatrix}0,5&0,75\\0&0,25\end{pmatrix}=M$}
+    \item \question{Démontrer par récurrence que, pour tout entier naturel $n$,\, $M^n = PD^nP$.}
+    \reponse{\textbf{\underline{Initialisation}}: $M^0=I_2$ et $PD^0P=PI_2P=P^2=I_2$ d'après la question \textbf{2.a.}
+							
+		\vspace{0.2cm}
+		\textbf{\underline{Hérédité}}: Soit $n$ un entier naturel tel que $M^n = PD^nP$
+							
+		$M^{n+1}=PD^nP\times M$ d'après l'hypothèse de récurrence
+				
+		$\hphantom{M^{n+1}}=PD^nP\times PDP$ d'après la question précédente
+				
+		$\hphantom{M^{n+1}}=PD^nI_2DP$ d'après la question \textbf{2.a.}
+				
+		$\hphantom{M^{n+1}}=PD^{n+1}P$  
+							
+		On en déduit que la propriété est héréditaire à partir du rang 0 or elle est vérifiée à ce même rang. 
+							
+		Par le principe de récurrence on peut donc conclure que $\forall n\in \N~,~M^n = PD^nP$}
+  \end{enumerate}
+\end{enumerate}
+\texte{On admet par la suite que pour tout entier naturel $n$,\, $M^n = \begin{pmatrix}0,5^n& 3 \times 0,5^n - 3 \times 0,25^n\\0&0,25^n\end{pmatrix}$.}
+\begin{enumerate}
+  \item \question{Montrer que la matrice $X = \begin{pmatrix}10\\4\end{pmatrix}$ vérifie $X = MX + C$.}
+  \reponse{$MX + C=\begin{pmatrix}0,5&0,75\\0&0,25\end{pmatrix}\times\begin{pmatrix}10\\4\end{pmatrix}+\begin{pmatrix}2\\3\end{pmatrix} $
+
+$\hphantom{MX + C}=\begin{pmatrix}8\\1\end{pmatrix}+\begin{pmatrix}2\\3\end{pmatrix}=\begin{pmatrix}10\\4\end{pmatrix} $
+
+On a donc bien $X = MX + C$}
+  \item \question{Pour tout entier naturel $n$, on définit la matrice $V_n$ par $V_n = U_n - X$.}
+  \begin{enumerate}
+    \item \question{Montrer que tout entier naturel $n$,\, $V_{n+1} = MV_n$.}
+    \reponse{$\forall n \in \N~,~V_{n+1}=U_{n+1}-X$
+		
+		$\hphantom{\forall n \in \N~,~V_{n+1}}=MU_{n}+C-X$ d'après la question \textbf{1.}
+		
+		$\hphantom{\forall n \in \N~,~V_{n+1}}=MU_{n}-MX$ d'après la question \textbf{3.}
+		
+		$\hphantom{\forall n \in \N~,~V_{n+1}}=M\left( U_{n}-X\right) $
+		
+		$\hphantom{\forall n \in \N~,~V_{n+1}}=MV_n $}
+    \item \question{On admet que, pour tout entier naturel non nul $n$,\, $V_n = M^n V_0$. 
+
+Montrer que pour tout entier naturel non nul $n$,\, $U_n = \begin{pmatrix}-18 \times  0,5^n  + 9 \times 0,25^n + 10\\- 3 \times  0,25^n + 4\end{pmatrix}$.}
+    \reponse{$\forall n \in \N~,~V_{n}=U_{n}-X~\Longleftrightarrow~U_n=V_n+X$
+
+$U_n=V_n+X$
+
+$\hphantom{U_n}=M^nV_0+X$ ~~~avec $V_0=U_0-X=\begin{pmatrix}-9\\-3\end{pmatrix}$
+
+$\hphantom{U_n}=\begin{pmatrix}0,5^n& 3 \times 0,5^n - 3 \times 0,25^n\\0&0,25^n\end{pmatrix}\times \begin{pmatrix}-9\\-3\end{pmatrix} + \begin{pmatrix}10\\4\end{pmatrix}$
+
+$\hphantom{U_n}=\begin{pmatrix}-18 \times  0,5^n  + 9 \times 0,25^n + 10\\- 3 \times  0,25^n + 4\end{pmatrix}$}
+  \end{enumerate}
+  \item
+  \begin{enumerate}
+    \item \question{Montrer que la suite $\left(b_n\right)$ est croissante et majorée. Déterminer sa limite.}
+    \reponse{$\forall n \in \N~,~b_n=-3\times0,25^n + 4$ donc $b_{n+1}-b_n=-3\times0,25^{n+1}+ 3\times  0,25^n=3\times0,25^n\left(1-0,25\right) =9\times0,25^{n+1}>0$
+		
+On en déduit que $\left( b_n\right) $ est croissante.
+		
+De plus, $\forall n \in \N~,~4-3\times 0,25^n < 4$ donc $\left(b_n\right)$ est majorée par 4.
+		
+$\left| 0,25\right| < 1$ donc $\displaystyle\lim_{n\to+\infty}0,25^{n}$=~0 et par opération sur les limites on a $\displaystyle\lim_{n\to+\infty}b_n$=~4.}
+    \item \question{Déterminer la limite de la suite $\left(a_n\right)$.}
+    \reponse{$\left| 0,25\right| <1$ et $\left| 0,5\right| <1$ donc $\displaystyle\lim_{n\to+\infty}0,25^{n}$=~$\displaystyle\lim_{n\to+\infty}0,5^{n}$=~0 et par opération sur les limites on a $\displaystyle\lim_{n\to+\infty}a_n$=~10}
+    \item \question{On admet que la suite $\left(a_n\right)$ est croissante. En déduire la contenance des deux bassins A et B qui est à prévoir pour la faisabilité du projet, c'est-à-dire pour éviter tout débordement.}
+    \reponse{$\displaystyle\lim_{n\to+\infty}a_n$=~10 et $\left(a_n\right)$ est croissante, donc elle est majorée par sa limite 10. On sait d'autre part que $\left( b_n\right)$ est majorée par 4.
+		
+Finalement il suffit de prévoir une contenance de 1000 litres pour le bassin A et 400 litres pour le bassin B.}
+  \end{enumerate}
+\end{enumerate}
+}

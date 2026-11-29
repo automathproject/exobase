@@ -1,0 +1,127 @@
+\uuid{b6If}
+\titre{Bac S – Liban 29 mai 2018 – Exercice 5}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Nombres premiers, nombres premiers entre eux}
+\theme{baccalauréat S, annales APMEP, spécialité, matrices, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{On définit la suite de réels $\left(a_n\right)$ par :
+\[\left\{\begin{array}{l c l}
+a_0 &= &0\\
+a_1 &= &1\\
+a_{n+1} &=& a_n + a_{n-1}\: \text{ pour }\: n \geqslant 1.
+\end{array}\right.\]
+
+On appelle cette suite la suite de Fibonacci.}
+\begin{enumerate}
+  \item \question{Recopier et compléter l'algorithme ci-dessous pour qu'à la fin de son exécution la variable $A$
+contienne le terme $a_n$.
+
+\begin{center}
+\begin{tabularx}{0.4\linewidth}{|c X|}\hline
+1&$A \gets 0$\\
+2& $B \gets 1$\\
+3& Pour $i$ allant de 1 à $n$ :\\
+4& \multicolumn{1}{|l|}{\hspace{0.4cm} $C \gets A + B$}\\
+5& \multicolumn{1}{|l|}{\hspace{0.4cm} $A \gets \ldots$}\\
+6& \multicolumn{1}{|l|}{\hspace{0.4cm} $B \gets \ldots$}\\
+7& Fin Pour\\ \hline
+\end{tabularx}
+\end{center}
+
+On obtient ainsi les premières valeurs de la suite $a_n$ :
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|c|*{11}{>{\centering \arraybackslash}X|}}\hline
+$n$		&0 	&1 	&2 	&3 	&4 	&5 &6 	&7 		&8 	&9 &10\\ \hline
+$a_n$	&0	& 1 &1	&2 	&3	&5 &8 	&13 	&21 &34 &55\\ \hline
+\end{tabularx}
+\end{center}}
+  \reponse{\begin{center}
+\begin{tabularx}{0.5\linewidth}{|c X|}\hline
+			1&$A \gets 0$\\
+			2& $B \gets 1$\\
+			3& Pour $i$ allant de 1 à $n$ :\\
+			4& \multicolumn{1}{|l|}{\hspace{0.4cm} $C \gets A + B$}\\
+			5& \multicolumn{1}{|l|}{\hspace{0.4cm} $A \gets$ \textbf{$B$}}\\
+			6& \multicolumn{1}{|l|}{\hspace{0.4cm} $B \gets$ \textbf{$C$}}\\
+			7& Fin Pour\\ \hline
+\end{tabularx}
+\end{center}}
+  \item \question{Soit la matrice $A = \begin{pmatrix}1&1\\1&0\end{pmatrix}$.
+
+Calculer $A^2$, $A^3$ et $A^4$. 
+
+Vérifier que $A^5 = \begin{pmatrix}8&5\\5&3\end{pmatrix}$.}
+  \reponse{$A = \begin{pmatrix}1&1\\1&0\end{pmatrix}$ donc 	
+	$A^2= \begin{pmatrix}2&1\\1&1\end{pmatrix}$, $A^3= \begin{pmatrix}3&2\\2&1\end{pmatrix}$, $A^4= \begin{pmatrix}5&3\\3&2\end{pmatrix}$ et $A^5= \begin{pmatrix}8&5\\5&3\end{pmatrix}$}
+  \item \question{On peut démontrer, et nous admettrons, que pour tout entier naturel $n$ non nul,
+
+\[A^n = \begin{pmatrix}a_{n+1}&a_n\\a_n&a_{n-1}\end{pmatrix}.\]}
+  \begin{enumerate}
+    \item \question{Soit $p$ et $q$ deux entiers naturels non nuls. Calculer le produit $A^p \times A^q$ et en déduire que
+		
+		\[a_{p+q} = a_p \times a_{q+1} + a_{p-1} \times a_q.\]}
+    \reponse{$A^p= \begin{pmatrix}a_{p+1}&a_p\\a_p&a_{p-1}\end{pmatrix}$ et $A^q= \begin{pmatrix}a_{q+1}&a_q\\a_q&a_{q-1}\end{pmatrix}$	
+		
+		$A^p\times A^q=A^{p+q}=\begin{pmatrix}a_{p+q+1}&a_{p+q}\\a_{p+q}&a_{p+q-1}\end{pmatrix}$
+		
+		On en déduit, en calculant le terme de $A^{p+q}$ situé sur la seconde ligne et première colonne que pour tous entiers naturels non nuls $p$ et $q$,
+		
+		$a_{p+q} = a_p \times a_{q+1} + a_{p-1} \times a_q$}
+    \item \question{En déduire que si un entier $r$ divise les entiers $a_p$ et $a_q$, alors $r$ divise également $a_{p+q}$.}
+    \reponse{si $r$ divise $a_p$ et $a_q$ alors il existe deux entiers $k$ et $k'$ tels que $a_p=rk$ et $a_q=rk'$.
+		
+On a alors $a_{p+q} = rk \times a_{q+1} + a_{p-1} \times rk'=r\left(k \times a_{q+1} + a_{p-1} \times k' \right)$.
+		
+Or $\left(k \times a_{q+1} + a_{p-1} \times k' \right) \in \Z$. 
+		
+Donc on en déduit que si un entier $r$ divise les entiers $a_p$ et $a_q$, alors $r$ divise également $a_{p+q}$}
+    \item \question{Soit $p$ un entier naturel non nul.
+		
+Démontrer, en utilisant un raisonnement par récurrence sur $n$, que pour tout entier naturel
+$n$ non nul, $a_p$ divise $a_{np}$.}
+    \reponse{\textbf{\emph{Initialisation}}: pour $n=1$
+		
+$a_p$ divise évidemment $a_{1\times p}$
+		
+\vspace{0.3cm}
+		
+\textbf{\emph{Hérédité}}: Soit $n$ un entier naturel non nul tel que $a_p$ divise $a_{np}$ donc il existe un entier $k$ tel que $a_{np}=k\times a_p$ alors 
+		
+$a_{(n+1)p}=a_{np+p} = a_{np} \times a_{p+1} + a_{np-1} \times a_p$
+		
+		$\hphantom{a_{(n+1)p}=a_{np+p} }=a_p\times \left( k \times a_{p+1} + a_{np-1}\right) $ d'après l'hypothèse de récurrence. 
+		
+Or $\left( k \times a_{p+1} + a_{np-1}\right) \in \Z$ 
+		
+On en déduit que $a_p$ divise $a_{(n+1)p}$
+		
+La propriété est donc héréditaire à partir du rang $n = 1$ or elle est vérifiée à ce rang 1 donc par le principe de récurrence on vient de montrer que 
+pour tous entiers naturels non nuls $n$ et $p$, $a_p$ divise $a_{np}$.}
+  \end{enumerate}
+  \item
+  \begin{enumerate}
+    \item \question{Soit $n$ un entier supérieur ou égal à 5. Montrer que si $n$ est un entier naturel qui n'est pas premier, alors $a_n$ n'est pas un nombre premier.}
+    \reponse{Si $n\geqslant5$ n'est pas premier alors il existe deux entiers naturels 
+		
+$m\geqslant3$ et $p\geqslant2$ tels que $n=mp$ alors $a_n=a_{mp}$ est divisible par $a_m$ d'après la question précédente. 
+		
+Or pour tout entier $m\geqslant 3$, $a_m>1$ donc $a_n$ n'est pas premier car divisible par $a_m$ qui est un entier supérieur strictement à 1
+		
+Finalement si $n \geqslant 5$ n'est pas premier alors $a_n$ n'est pas premier.}
+    \item \question{On peut calculer $a_{19} = 4181 = 37 \times 113$.
+		
+Que penser de la réciproque de la propriété obtenue dans la question 4. a. ?}
+    \reponse{$4181$ n'est pas un nombre premier mais 19 est premier donc si $a_n$ n'est pas premier, $n$ peut l'être.
+		
+On peut conclure que la réciproque de la propriété précédente est fausse.}
+  \end{enumerate}
+\end{enumerate}
+}

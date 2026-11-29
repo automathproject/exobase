@@ -1,0 +1,124 @@
+\uuid{CYdA}
+\titre{Bac S – Métropole – La Réunion, septembre 2020 – Exercice 2, partie C}
+\auteur{APMEP}
+\datecreate{2026-11-29}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Racine carrée, équation du second degré}
+\theme{baccalauréat S, annales APMEP}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{On dispose de deux urnes $U$ et $V$ contenant des boules fabriquées comme précédemment. Sur chacune des boules est inscrit l'un des nombres $- 1$, 1, ou 2.
+
+L'urne $U$ contient une boule portant le nombre 1 et trois boules portant le nombre $- 1$. 
+
+L'urne $V$ contient une boule portant le nombre 1 et trois boules portant le nombre $2$. 
+
+On considère un jeu dans lequel chaque partie se déroule de la manière suivante : dans un premier temps on tire au hasard une boule dans l'urne $U$, on note $x$ le nombre inscrit sur cette boule puis on la met dans l'urne $V$. Dans un deuxième temps, on tire au hasard une boule dans l'urne $V$ et on note $y$ le nombre inscrit sur cette boule.
+
+On considère les évènements suivants :
+
+\setlength\parindent{9mm}
+\begin{itemize}[label=\textbullet]
+\item $U_1$ : «~on tire une boule portant le nombre 1 dans l'urne $U$, c'est-à-dire $x = 1$~» ;
+\item $U_{-1}$ : «~on tire une boule portant le nombre $- 1$ dans l'urne $U$ c'est-à-dire $x =  -1$~» ;
+\item $V_2$ : «~on tire une boule portant le nombre 2 dans l'urne $V$ c'est-à-dire $y = 2$~»; 
+\item $V_1$ : «~on tire une boule portant le nombre 1 dans l'urne $V$ c'est-à-dire $y = 1$~»;
+\item $V_{-1}$ : «~on tire une boule portant le nombre $- 1$ dans l'urne $V$~», c'est-à-dire $y = -1$~».
+\end{itemize}
+\setlength\parindent{0mm}}
+\begin{enumerate}
+  \item \question{Recopier et compléter l'arbre pondéré représenté ci-dessous
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={inner sep=0pt,outer sep=3pt}]
+\node (R) at (0,0) {};
+\node (U1) at (2,0.86) {$U_1$};
+\node (U2) at (2,-1.86) {$U_{-1}$};
+\node (A1) at (4.1,1.32) {$V_2$};
+\node (A2) at (4.1,0.35) {$V_1$};
+\node (B1) at (4.1,-0.86) {$V_2$};
+\node (B2) at (4.1,-1.86) {$V_1$};
+\node (B3) at (4.1,-2.97) {$V_{-1}$};
+\draw (R) -- node[auto,inner sep=1pt]{\ldots} (U1);
+\draw (R) -- node[auto,swap,inner sep=1pt]{\ldots} (U2);
+\draw (U1) -- node[auto,inner sep=1pt]{\ldots} (A1);
+\draw (U1) -- node[auto,swap,inner sep=1pt]{\ldots} (A2);
+\draw (U2) -- node[auto,inner sep=1pt]{$\frac{3}{5}$} (B1);
+\draw (U2) -- node[auto,inner sep=1pt]{\ldots} (B2);
+\draw (U2) -- node[auto,swap,inner sep=1pt]{\ldots} (B3);
+\end{tikzpicture}
+\end{center}}
+  \reponse{On complète l'arbre pondéré:
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={inner sep=0pt,outer sep=3pt},lab/.style={midway,fill=white,text=red,inner sep=1pt,outer sep=0pt}]
+\node (R) at (0,0) {};
+\node (U1) at (2.5,1.33) {$U_1$};
+\node (U2) at (2.5,-1.39) {$U_{-1}$};
+\node (A1) at (5.1,1.86) {$V_2$};
+\node (A2) at (5.1,0.8) {$V_1$};
+\node (B1) at (5.1,-0.3) {$V_2$};
+\node (B2) at (5.1,-1.39) {$V_1$};
+\node (B3) at (5.1,-2.35) {$V_{-1}$};
+\draw (R) -- node[lab]{$\frac{1}{4}$} (U1);
+\draw (R) -- node[lab]{$\frac{3}{4}$} (U2);
+\draw (U1) -- node[auto,text=red,inner sep=1pt]{$\frac{3}{5}$} (A1);
+\draw (U1) -- node[auto,swap,text=red,inner sep=1pt]{$\frac{2}{5}$} (A2);
+\draw (U2) -- node[auto,inner sep=1pt]{$\frac{3}{5}$} (B1);
+\draw (U2) -- node[lab]{$\frac{1}{5}$} (B2);
+\draw (U2) -- node[auto,swap,text=red,inner sep=1pt]{$\frac{1}{5}$} (B3);
+\end{tikzpicture}
+\end{center}}
+  \item \question{Dans ce jeu, à chaque partie on associe le nombre complexe $z =  x +  \text{i}y$.
+
+Calculer les probabilités des évènements suivants. Les réponses seront justifiées.}
+  \reponse{Dans ce jeu, à chaque partie on associe le nombre complexe $z =  x +  \text{i}y$.
+
+On calcule les probabilités des évènements suivants.}
+  \begin{enumerate}
+    \item \question{$A$ : «~$z = - 1 - \text{i}$~» ;}
+    \reponse{Cela signifie que $x = - 1$ et $y = - 1$, donc que 
+
+$P(A) = P\left(U_{-1} \cap V_{-1}\right) = P\left(U_{-1} \right) \times P_{U_{-1}}\left(V_{-1} \right) = \dfrac{3}{4} \times \dfrac{1}{5} = \dfrac{3}{20} = \dfrac{15}{100} = 0,15$.}
+    \item \question{$B$ : «~$z$ est solution de l'équation $t^2 + 2t + 5 = 0$~»;}
+    \reponse{Avec $\Delta = 4 - 20 = - 16 = (4\text{i})^2 < 0$, on sait qu'il y a deux solutions complexes :
+
+$z_1 = \dfrac{- 2 + 4\text{i}}{2} = - 1 + 2\text{i}$ et $z_2 = \dfrac{- 2 - 4\text{i}}{2} = - 1 - 2\text{i}$.
+
+Dans le premier cas : $x = - 1$ et $y = 2$ et dans le second $x = - 1$ et $y = -2$ ce qui n'arrive pas.
+
+On a donc $P(B) = P\left(U_{-1} \cap V_2\right) = P\left(U_{-1}\right) \times P_{U_{-1}}\left(V_2\right) = \dfrac{3}{4} \times \dfrac{3}{5} = \dfrac{9}{20} = \dfrac{45}{100} = 0,45$.}
+    \item \question{$C$ : «~Dans le plan complexe rapporté à un repère orthonormal $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)${} le point $M$ d'affixe $z$ appartient au disque de centre O et de rayon 2~».}
+    \reponse{Les coordonnées $(x~;~y)$ d'un point $M$ du disque vérifient $x^2 + y^2 \leqslant 4$.
+
+$\bullet~~$si $x = 1$ et $y=1$, alors $x^2+y^2 = 2 \leqslant 4$;
+$P(U_1\cap V_1)= \dfrac{1}{4}\times \dfrac{2}{5} = \dfrac{2}{20}$.
+
+$\bullet~~$si $x = - 1$ et $y=-1$, alors $x^2+y^2 = 2\leqslant 4$;
+$P(U_{-1}\cap V_{-1})= \dfrac{3}{4}\times \dfrac{1}{5} = \dfrac{3}{20}$.
+
+$\bullet~~$si $x = - 1$ et $y=1$, alors $x^2+y^2 = 2\leqslant 4$;
+$P(U_{-1}\cap V_{1})= \dfrac{3}{4}\times \dfrac{1}{5} = \dfrac{3}{20}$.
+
+Conclusion: $P(C) = \dfrac{2}{20} + \dfrac{3}{20} + \dfrac{3}{20} = \dfrac{8}{20} = \dfrac{2}{5}$.}
+  \end{enumerate}
+  \item \question{Lors d'une partie, on obtient le nombre 1 sur chacune des boules tirées. Montrer que le nombre complexe $z$ associé à cette partie vérifie $z^{2020} = - 2^{1010}$.}
+  \reponse{On a donc $z = 1 + 1\text{i} = 1 + \text{i}$, donc $|z|^2 = 1^2 + 1^2 = 2$. 
+
+On peut écrire $z$ sous la forme :
+$z = \sqrt{2}\left(\dfrac{\sqrt{2}}{2} + \text{i}\dfrac{\sqrt{2}}{2}\right) = \sqrt{2}\left(\cos \frac{\pi}{4}  + \text{i}\sin \frac{\pi}{4}\right) = \sqrt{2}\mathrm{e}^{\text{i}\frac{\pi}{4}}$.
+
+Il en résulte que : $z^{2020} = \left(\sqrt{2}\text{e}^{\text{i}\frac{\pi}{4}}\right)^{2020} = \left (\sqrt{2}\right )^{2020}\times \left (\mathrm{e}^{\mathrm{i}\frac{\pi}{4}}\right )^{2020}$.
+
+$\bullet~~$ $\left(\sqrt{2}\right)^{2020} = \left(\sqrt{2}\right)^{2 \times 1010} = \left(\sqrt{2}^{2}\right)^{1010} = 2^{1010}$
+
+$\bullet~~$ $\left(\mathrm{e}^{\mathrm{i}\frac{\pi}{4}}\right)^{2020} = \mathrm{e}^{\mathrm{i}\frac{2020\pi}{4}} = \mathrm{e}^{505\mathrm{i}\pi} = \mathrm{e}^{\mathrm{i}\pi}\times \mathrm{e}^{504\mathrm{i}\pi} 
+= -1 \times \left (\mathrm{e}^{2\mathrm{i}\pi}\right )^{252} = -1\times 1^{252} = - 1$. 
+
+Finalement : $z^{2020} = - 2^{1010}$.}
+\end{enumerate}
+}
