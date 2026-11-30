@@ -18,8 +18,8 @@ sujet est dans `content/provenance/apmep.json`.
 - `pstricks/` : figures d'origine, extraites des sujets. `tikz/` : leur
   version TikZ, redessinée et comparée à l'original, insérée telle quelle dans
   l'exercice (OpenYourMath compile les `tikzpicture` en SVG).
-- `qcm/` : 29 QCM vrai/faux, un par affirmation, tirés des 11 sujets « vrai ou
-  faux, justifier ». `qcm/sujets.json` associe chaque sujet aux UUID de ses qcm.
+- `qcm/` : les 11 sujets « vrai ou faux, justifier », publiés en qcm vrai/faux
+  sous l'UUID du sujet. `qcm/sujets.json` en donne la liste.
 - `tikzcheck.py` : compile une figure de `tikz/` avec le préambule d'OpenYourMath.
 - `render_ref.py` : compile les figures d'origine en PNG, pour comparaison.
 - `check_render.mjs` : passe chaque bloc par le prétraitement d'OpenYourMath, puis
@@ -39,15 +39,19 @@ python3 tools/validate/check_qcm_sources.py content/qcm/apmep
 
 Un sujet où chaque question est une affirmation à déclarer vraie ou fausse se
 joue mieux en QCM qu'en exercice. Pour les 11 sujets de `qcm/sujets.json`,
-`--write` n'écrit pas l'exercice (et retire celui qui existait) ; il copie les
-qcm de `qcm/`, un par affirmation :
+`--write` n'écrit pas l'exercice (et retire celui qui existait) ; il copie le
+qcm de `qcm/`, qui garde l'UUID et le titre du sujet :
 
+- une **série ordonnée** (`\serie{ordonnee}`) par sujet, une question par
+  affirmation, dans l'ordre de l'épreuve : le sujet reste une unité, comme au
+  bac. Un sujet d'une seule affirmation (7Ie3, f71z) est un qcm simple ;
+- `\texte{}` : la consigne « Pour chacune des affirmations suivantes… » et le
+  contexte commun à tout le sujet (repère, nombre $c$…) ;
+- chaque question : son contexte propre (équation, ensemble de points…), sauf
+  s'il vient d'être posé à la question précédente, puis l'affirmation ;
 - `\qtype{truefalse}`, réponses `Vrai` puis `Faux` (`\qkeeporder`) ;
-- `\texte{}` : le contexte de l'affirmation (équation, repère, suite…), sans la
-  consigne de l'épreuve ;
-- l'énoncé de la question : l'affirmation seule ;
 - `explanations` : la justification du corrigé APMEP, conclue par le verdict ;
-- titre du sujet suivi de « affirmation n », thème complété de « vrai ou faux ».
+- thème complété de « vrai ou faux ».
 
 Ces qcm sont des sources relues, comme les figures de `tikz/` : un premier jet a
 été extrait des exercices exportés, puis corrigé à la main (verdicts vérifiés

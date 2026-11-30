@@ -14,7 +14,7 @@ HERE = pathlib.Path(__file__).parent
 EXOBASE = pathlib.Path("/home/maxime/Documents/COET/git/plateformes/exobase")
 OUT_DIR = HERE / "out"
 TIKZ_DIR = HERE / "tikz"
-QCM_DIR = HERE / "qcm"  # QCM vrai/faux relus, tirés des sujets « vrai ou faux, justifier » (voir README)
+QCM_DIR = HERE / "qcm"  # sujets « vrai ou faux, justifier » relus et publiés en qcm (voir README)
 FIG_DIR = HERE / "pstricks"
 DATE = "2026-11-29"
 
@@ -470,33 +470,34 @@ def main(write=False):
     if write:
         if missing: sys.exit("refus d'écrire : figures sans TikZ " + " ".join(sorted(missing)))
         dest = EXOBASE / "content" / "exercises" / "apmep" / "terminale"; dest.mkdir(parents=True, exist_ok=True)
-        qcm_of = json.loads((QCM_DIR / "sujets.json").read_text(encoding="utf-8"))
+        qcm_of = set(json.loads((QCM_DIR / "sujets.json").read_text(encoding="utf-8")))
         qdest = EXOBASE / "content" / "qcm" / "apmep" / "terminale"; qdest.mkdir(parents=True, exist_ok=True)
         for u, *_ in report:
             if u in qcm_of:
                 (dest / f"{u}.tex").unlink(missing_ok=True)
                 continue
             (dest / f"{u}.tex").write_text((OUT_DIR / "terminale" / f"{u}.tex").read_text(encoding="utf-8"), encoding="utf-8")
-        for qs in qcm_of.values():
-            for q in qs:
-                (qdest / f"{q}.tex").write_text((QCM_DIR / f"{q}.tex").read_text(encoding="utf-8"), encoding="utf-8")
+        for old in qdest.glob("*.tex"):
+            if old.stem not in qcm_of: old.unlink()  # qcm d'une conversion précédente
+        for u in sorted(qcm_of):
+            (qdest / f"{u}.tex").write_text((QCM_DIR / f"{u}.tex").read_text(encoding="utf-8"), encoding="utf-8")
         for p in prov:
-            if p["uuid"] in qcm_of: p["qcm"] = qcm_of[p["uuid"]]
+            p["type"] = "qcm" if p["uuid"] in qcm_of else "exercice"
         manifest = {
             "source": "APMEP — annales du baccalauréat S, via MathALÉA",
             "url": "https://www.apmep.fr/-Annales-Bac-Brevet-BTS-",
             "format_source": "LaTeX APMEP repris dans MathALÉA (src/exercicesStatiques/term_a_relire, branche Maxime-Term-TexARelire)",
             "transformation": "conversion vers le format exobase : questions et réponses appariées, macros développées, figures PSTricks redessinées en TikZ",
             "exercices": len(report) - len(qcm_of),
-            "qcm": sum(len(v) for v in qcm_of.values()),
+            "qcm": len(qcm_of),
             "datecreate": DATE,
             "niveau": "Terminale",
-            "notes": "Sujets de bac S 2017 à 2020 (complexes, arithmétique et matrices de spécialité). Les cinq sujets 2019 présents à la fois dans arithmetique_2019.tex et matrices_2019.tex ne sont exportés qu'une fois. Les énoncés et corrigés ont été relus et corrigés dans MathALÉA avant l'export. Les sujets « vrai ou faux, justifier » sont publiés en QCM vrai/faux, une affirmation par qcm : pour ces sujets, le champ qcm liste les UUID produits et aucun exercice n'est écrit.",
+            "notes": "Sujets de bac S 2017 à 2020 (complexes, arithmétique et matrices de spécialité). Les cinq sujets 2019 présents à la fois dans arithmetique_2019.tex et matrices_2019.tex ne sont exportés qu'une fois. Les énoncés et corrigés ont été relus et corrigés dans MathALÉA avant l'export. Les sujets « vrai ou faux, justifier » sont publiés en qcm vrai/faux (une série ordonnée par sujet, sous le même UUID) au lieu d'un exercice : champ type de chaque entrée.",
             "fichiers": prov,
         }
         (EXOBASE / "content" / "provenance" / "apmep.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"écrit : {len(report) - len(qcm_of)} exercices dans {dest}, "
-              f"{sum(len(v) for v in qcm_of.values())} qcm dans {qdest} et content/provenance/apmep.json")
+              f"{len(qcm_of)} qcm dans {qdest} et content/provenance/apmep.json")
     for r in report:
         if r[3] != "questions appariées": print("  bloc unique :", r)
 
