@@ -1,0 +1,295 @@
+\uuid{3lZQ}
+\titre{Bac S – Métropole et La Réunion, 22 juin 2015 – Exercice 3}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Pgcd, ppcm, algorithme d'Euclide}
+\theme{baccalauréat S, annales APMEP, spécialité, matrices, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\begin{enumerate}
+  \item
+  \texte{On considère l'équation (E) à résoudre dans $\Z$ : 
+
+\[7 x - 5 y = 1.\]}
+  \begin{enumerate}
+    \item
+    \question{Vérifier que le couple (3~;~4) est solution de (E).}
+    \reponse{On considère l'équation (E) à résoudre dans $\Z$: $7x-5y=1$.
+
+ $7 \times 3 - 5\times 4 = 21-20=1$ donc $(3\,;\,4)$ est solution de (E).}
+    \item
+    \question{Montrer que le couple d'entiers $(x~;~y)$ est solution de (E) si et seulement si
+$7(x - 3) = 5(y - 4)$.}
+    \reponse{$(x\,;\,y)$ solution de (E) $\iff 7x-5y=1 \iff 7x-21=5y-20 \iff 7(x-3)=5(y-4)$}
+    \item
+    \question{Montrer que les solutions entières de l'équation (E) sont exactement les couples $(x~;~y)$ d'entiers relatifs tels que :
+
+\[\left\{\begin{array}{l c l}
+x &=&5k + 3\\
+y &=&7k + 4
+\end{array}\right.\:\text{où}\: k \in \Z.\]}
+    \reponse{\begin{itemize}
+
+		\item
+Soit $(x\,;\, y)$ un couple d'entiers solution de (E), ce qui équivaut à $7(x-3)=5(y-4)$.
+
+$7(x-3)=5(y-4)$ entraîne que 7 divise $5(y-4)$; or 7 et 5 sont premiers entre eux, donc, d'après le théorème de Gauss, 7 divise $y-4$. Donc il existe un entier relatif $k$ tel que $y-4=7k$ ce qui équivaut à $y=7k+4$ avec $k\in \Z$.
+
+\smallskip
+
+Comme $7(x-3)=5(y-4)$ et $y-4=7k$, cela implique que $7(x-3)=5\times 7k$ ce qui équivaut à $x-3=5k$ ou encore $x=5k+3$.
+
+\smallskip
+
+Donc si $(x\,;\, y)$ est solution de (E), alors 
+$\left\lbrace 
+\begin{array}{l  l}
+x & 5k+3\\
+y & 7k+4
+\end{array}
+\right. \text{ où } k \in \Z$
+
+\item
+Réciproquement, si le couple d'entiers $(x\,;\, y)$ est tel que 
+
+$\left\lbrace 
+\begin{array}{l  l}
+x & 5k+3\\
+y & 7k+4
+\end{array}
+\right. \text{ où } k \in \Z$,
+alors $7x-5y= 7(5k+3)-5(7k+4) = 35k + 21 -35k -20 = 1$ donc $(x\,;\, y)$ est solution de (E).
+
+\item
+Donc les solutions entières de l'équation (E) sont exactement les couples $(x\,;\, y)$ d'entiers relatifs tels que
+
+$\left\lbrace 
+\begin{array}{l  l}
+x & 5k+3\\
+y & 7k+4
+\end{array}
+\right. \text{ où } k \in~\Z$
+
+\end{itemize}}
+  \end{enumerate}
+  \item
+  \question{Une boîte contient 25 jetons, des rouges, des verts et des blancs. Sur les 25 jetons il y a $x$ jetons rouges et $y$ jetons verts. Sachant que $7x - 5 y = 1$, quels peuvent être les nombres de jetons rouges, verts et blancs ?}
+  \reponse{Une boîte contient 25 jetons, des rouges, des verts et des blancs. Sur les 25 jetons il y a $x$ jetons rouges et $y$ jetons verts. On sait que $7x-5y=1$.
+
+D'après la question \textbf{1}, on peut dire que $x=5k+3$ et $y=7k+4$ avec $k$ entier relatif. Le nombre de jetons est un nombre positif, et ne doit pas dépasser 25 qui est le nombre total de jetons dans la boîte.
+
+Pour $k=0$, $x=3$ et $y=4$; il peut donc y avoir 3 jetons rouges, 4 jetons verts et $25-3-4=18$ jetons blancs.
+
+Pour $k=1$, $x=8$ et $y=11$; il peut donc y avoir 8 jetons rouges, 11 jetons verts et $25-8-11=6$ jetons blancs.
+
+Les autres valeurs de $k$ ne donnent pas de résultats répondant au problème : pour $k\leqslant -1$, $x=5k+3<0$ et pour $k\geqslant 2$, $x+y=12k+7\geqslant 31>25$.}
+  \item
+  \texte{Dans la suite, on supposera qu'il y a 3 jetons rouges et 4 jetons verts.}
+  \texte{On considère la marche aléatoire suivante d'un pion sur un triangle ABC. À chaque étape, on tire au hasard un des jetons parmi les 25, puis on le remet dans la boîte.
+
+$\bullet~~$Lorsqu'on est en A :
+
+Si le jeton tiré est rouge, le pion va en B. Si le jeton tiré est vert, le pion va en C. Si le jeton tiré est blanc, le pion reste en A.
+
+$\bullet~~$Lorsqu'on est en B :
+
+Si le jeton tiré est rouge, le pion va en A. Si le jeton tiré est vert, le pion va en C. Si le jeton tiré est blanc, le pion reste en B.
+
+$\bullet~~$Lorsqu'on est en C :
+
+Si le jeton tiré est rouge, le pion va en A. Si le jeton tiré est vert, le pion va en B. Si le jeton tiré est blanc, le pion reste en C.
+
+Au départ, le pion est sur le sommet A.
+
+Pour tout entier naturel $n$, on note $a_n$,\: $b_n$ et $c_n$ les probabilités que le pion soit respectivement sur les sommets A, B et C à l'étape $n$.
+
+On note $X_n$ la matrice ligne $\begin{pmatrix}a_n& b_n& c_n\end{pmatrix}$ et $T$ la matrice $\begin{pmatrix}0,72 &0,12 &0,16\\
+0,12 &0,72 &0,16\\
+0,12& 0,16& 0,72\end{pmatrix}$.}
+  \question{Donner la matrice ligne $X_0$ et montrer que, pour tout entier naturel $n$,\: 
+
+ $X_{n+1} = X_nT$.}
+  \reponse{Comme au départ c'est-à-dire pour $n=0$, le pion est en A, on peut dire que $X_0=\begin{pmatrix} 1 & 0 & 0 \end{pmatrix}$.
+
+D'après le texte, on tire au hasard un pion dans la boîte, donc il y a équiprobabilité. Il y a 3 pions rouges sur 25 donc la probabilité de tirer un pion rouge est $\dfrac{3}{25}=0,12$. On calcule de même la probabilité de tirer un pion vert: $\dfrac{4}{25}=0,16$ et la probabilité de tirer un pion blanc: $\dfrac{18}{25}=0,72$.
+
+On cherche la probabilité $a_{n+1}$ qu'à l'étape $n+1$ le pion soit en A.
+
+S'il était en A à l'étape $n$, il faut tirer une boule blanche pour qu'il y reste, ce qui se fait avec une probabilité de 0,72. Comme il avait une probabilité égale à $a_{n}$ d'être en A à l'étape $n$, on retient $0,72a_{n}$.
+
+S'il était en B à l'étape $n$, il faut tirer une boule rouge pour qu'il passe en A, ce qui se fait avec une probabilité de 0,12. Comme il avait une probabilité égale à $b_{n}$ d'être en B à l'étape $n$, on retient $0,12b_{n}$.
+
+S'il était en C à l'étape $n$, il faut tirer une boule rouge pour qu'il passe en A, ce qui se fait avec une probabilité de 0,12. Comme il avait une probabilité égale à $c_{n}$ d'être en C à l'étape $n$, on retient $0,12c_{n}$.
+
+On peut donc dire que: $a_{n+1}=0,72a_n+0,12b_n+0,12c_n$.
+
+On justifie de la même façon $b_{n+1}$ et $c_{n+1}$ et l'on a:
+$\left\lbrace 
+\begin{array}{l  c  c  c}
+a_{n+1} & 0,72 a_n & 0,12 b_n & 0,12 c_n\\
+b_{n+1} & 0,12 a_n & 0,72 b_n & 0,16 c_n\\
+c_{n+1} & 0,16 a_n & 0,16 b_n & 0,72 c_n
+\end{array}
+\right.$
+
+ce qui donne sous forme matricielle
+
+$\begin{pmatrix} a_{n+1} & b_{n+1} & c_{n+1} \end{pmatrix}
+=
+\begin{pmatrix} a_{n} & b_{n} & c_{n} \end{pmatrix}
+\times
+\begin{pmatrix} 
+0,72 & 0,12 & 0,16 \\
+0,12 & 0,72 & 0,16 \\
+0,12 & 0,16 & 0,72 
+\end{pmatrix}$
+
+soit $X_{n+1}=X_{n}T$ où 
+$T=
+\begin{pmatrix} 
+0,72 & 0,12 & 0,16 \\
+0,12 & 0,72 & 0,16 \\
+0,12 & 0,16 & 0,72 
+\end{pmatrix}$
+
+\emph{La situation décrite dans le texte peut être modélisée par le graphe ci-dessous:}
+
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=4pt,width=4pt]}]
+\node[red] (A) at (0,0) {$A$};
+\node (B) at (6,0) {$B$};
+\node[blue] (C) at (3,-4.2) {$C$};
+\draw[->,red,bend left=15,shorten >=3pt,shorten <=3pt] (A) to node[above,inner sep=4pt,pos=0.5] {0,12} (B);
+\draw[->,red,bend left=15,shorten >=3pt,shorten <=3pt] (A) to node[above right,inner sep=3pt] {0,16} (C);
+\draw[->,red,shorten >=3pt,shorten <=3pt] (A) to[out=60,in=120,looseness=12] node[above left,inner sep=2pt] {0,72} (A);
+\draw[->,bend left=15,shorten >=3pt,shorten <=3pt] (B) to node[below,inner sep=4pt] {0,12} (A);
+\draw[->,bend left=15,shorten >=3pt,shorten <=3pt] (B) to node[below left,inner sep=3pt] {0,16} (C);
+\draw[->,shorten >=3pt,shorten <=3pt] (B) to[out=-60,in=0,looseness=12] node[below right,inner sep=2pt] {0,72} (B);
+\draw[->,blue,bend left=15,shorten >=3pt,shorten <=3pt] (C) to node[below left,inner sep=3pt] {0,12} (A);
+\draw[->,blue,bend left=15,shorten >=3pt,shorten <=3pt] (C) to node[above left,inner sep=3pt] {0,16} (B);
+\draw[->,blue,shorten >=3pt,shorten <=3pt] (C) to[out=-120,in=-60,looseness=12] node[below,inner sep=3pt] {0,72} (C);
+\end{tikzpicture}
+\end{center}
+
+\emph{La matrice $T$ est alors la matrice de transition de ce graphe, les sommets étant rangés dans l'ordre A, B, C.}}
+  \item
+  \texte{On admet que $T = PDP^{-1}$ où $P^{-1} = \begin{pmatrix}\frac{3}{10}&\frac{37}{110}&\frac{4}{11}\\ \frac{1}{10}&- \frac{1}{10}&0\\0&\frac{1}{11}&- \frac{1}{11}\end{pmatrix}$ et $D = \begin{pmatrix}1&0&0&\\0&0,6&0\\0&0&0,56\end{pmatrix}$.}
+  \begin{enumerate}
+    \item
+    \question{À l'aide de la calculatrice, donner les coefficients de la matrice $P$. On pourra remarquer qu'ils sont entiers.}
+    \reponse{On admet que $T=PDP^{-1}$ où
+$P^{-1}=
+\begin{pmatrix} 
+\dfrac{3}{10} & \dfrac{37}{110} & \dfrac{4}{11} \\[7pt]
+\dfrac{1}{10} & -\dfrac{1}{10} & 0 \\[7pt]
+0 			  & \dfrac{1}{11} & -\dfrac{1}{11} 
+\end{pmatrix}$
+et
+$D=
+\begin{pmatrix} 
+1 & 0 & 0 \\
+0 & 0,6 & 0 \\
+0 & 0 & 0,56 
+\end{pmatrix}$
+
+ On sait que $P=\left (P^{-1}\right )^{-1}$; on cherche donc à la calculatrice l'inverse de la matrice $P^{-1}$ et on trouve:
+$P=
+\begin{pmatrix} 
+1 & 7 & 4 \\
+1 & -3 & 4 \\
+1 & -3 & -7 
+\end{pmatrix}$}
+    \item
+    \question{Montrer que $T^n = PD^nP^{-1}$.}
+    \reponse{On va démontrer par récurrence sur $n$ ($n \geqslant 1$) la propriété $\mathcal P_n$: $T^n=PD^nP^{-1}$.
+
+\begin{itemize}
+\item On sait que $T=PDP^{-1}$ donc $T=PD^1P^{-1}$ et donc la propriété est vraie au rang $n=1$.
+
+\item On suppose la propriété vraie à un rang $p$ ($p \geqslant 1)$, c'est-à-dire $T^p=PD^pP^{-1}$; c'est l'hypothèse de récurrence.
+
+On veut démontrer que la propriété est vraie au rang $p+1$.
+
+$T^{p+1} = T^p\times T$; d'après l'hypothèse de récurrence, $T^p=PD^pP^{-1}$ et on sait que $T=PDP^{-1}$.
+Donc $T^{p+1} = PD^pP^{-1}\times PDP^{-1} = PD^pP^{-1}PDP^{-1}= PD^{p+1}P^{-1}$
+et donc la propriété est vraie au rang $p+1$.
+
+\item La propriété est vraie au rang 1, elle est héréditaire, donc elle est vraie pour tout $n \geqslant 1$.
+
+\end{itemize}
+
+On a donc démontré que, pour tout $n\in \N^*$, $T^n=PD^nP^{-1}$.}
+    \item
+    \question{Donner sans justification les coefficients de la matrice $D^n$.}
+    \reponse{La matrice $D$ est une matrice diagonale; 
+$D^n=
+\begin{pmatrix} 
+1 & 0 & 0 \\
+0 & 0,6^n & 0 \\
+0 & 0 & 0,56^n 
+\end{pmatrix}$}
+  \end{enumerate}
+  \item
+  \texte{On note $\alpha_n,\:\beta_n,\:\gamma_n$ les coefficients de la première ligne de la matrice $T^n$ ainsi :
+
+\[T^n = \begin{pmatrix}\alpha_n&\beta_n&\gamma_n\\\ldots&\ldots&\ldots\\\ldots&\ldots&\ldots\end{pmatrix}.\]
+
+On admet que $\alpha_n = \dfrac{3}{10} + \dfrac{7}{10} \times 0,6^n$ et $\beta_n = \dfrac{37 - 77 \times 0,6^n + 40 \times 0,56^n}{110}$.
+
+On ne cherchera pas à calculer les coefficients de la deuxième ligne ni ceux de la troisième ligne.}
+  \texte{On rappelle que, pour tout entier naturel $n$,\: $X_n = X_0T^n$.}
+  \begin{enumerate}
+    \item
+    \question{Déterminer les nombres $a_n$,\: $b_n$, à l'aide des coefficients $\alpha_n$ et $\beta_n$. En déduire $c_n$.}
+    \reponse{$X_n =
+ \begin{pmatrix} a_n & b_n & c_n \end{pmatrix}$
+ et 
+$X_0 =
+ \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}$
+
+$X_n=X_0T^n
+\iff
+ \begin{pmatrix}  a_n & b_n & c_n  \end{pmatrix}
+ = 
+  \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}
+  \times
+  \begin{pmatrix} 
+\alpha_n & \beta_n & \gamma_n \\
+\ldots & \ldots & \ldots \\
+\ldots & \ldots & \ldots 
+\end{pmatrix}\\
+\phantom{X_n=X_0T^n}
+\iff
+\begin{pmatrix}  a_n & b_n & c_n  \end{pmatrix}
+ = 
+\begin{pmatrix}  \alpha_n & \beta_n & \gamma_n  \end{pmatrix}
+$
+
+Donc $a_n=\alpha_n$ et $b_n=\beta_n$. Or comme à chaque étape, le pion est soit en A, soit en B, soit en C, $a_n+b_n+c_n=1$ et donc $c_n=1-a_n-b_n=1-\alpha_n-\beta_n$.}
+    \item
+    \question{Déterminer les limites des suites $\left(a_n\right)$,\: $\left(b_n\right)$ et $\left(c_n\right)$.}
+    \reponse{$a_n=\dfrac{3}{10}+\dfrac{7}{10}\times 0,6^n$; or $-1<0,6<1$ donc 
+$\displaystyle\lim_{n \to +\infty}0,6^n=0$ d'où l'on déduit que 
+$\displaystyle\lim_{n \to +\infty} a_n=\dfrac{3}{10}$.
+
+$b_n=\dfrac{37-77\times 0,6^n +40\times 0,56^n}{110}$; or $- 1 < 0,56 < 1$ donc 
+$\displaystyle\lim_{n \to +\infty}0,56^n=0$ et comme 
+$\displaystyle\lim_{n \to +\infty}0,6^n=0$, on peut en déduire que
+$\displaystyle\lim_{n \to +\infty}b_n=\dfrac{37}{110}$.
+
+$c_n=1-a_n-b_n$ donc $\displaystyle\lim_{n \to +\infty}c_n = 1-\dfrac{3}{10} - \dfrac{37}{110} = \dfrac{4}{11}$.}
+    \item
+    \question{Sur quel sommet a-t-on le plus de chance de se retrouver après un grand nombre d'itérations de cette marche aléatoire ?}
+    \reponse{$\displaystyle\lim_{n \to +\infty}a_n=\dfrac{3}{10}=\dfrac{33}{110}$;
+$\displaystyle\lim_{n \to +\infty}b_n=\dfrac{37}{110}$ et
+$\displaystyle\lim_{n \to +\infty}c_n=\dfrac{4}{11}=\dfrac{40}{110}$
+
+Le sommet sur lequel on a le plus de chance de se retrouver après un grand nombre d'itérations est le sommet qui a la plus grande probabilité au rang $n$; c'est donc le sommet C.}
+  \end{enumerate}
+\end{enumerate}
+}

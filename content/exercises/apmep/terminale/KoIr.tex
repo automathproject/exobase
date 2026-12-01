@@ -1,0 +1,75 @@
+\uuid{KoIr}
+\titre{Bac S – Amérique du Nord, 1er juin 2016 – Exercice 3}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Géométrie}
+\theme{baccalauréat S, annales APMEP}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Le plan complexe est rapporté à un repère orthonormé direct $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$.
+
+On considère le point A d'affixe 4, le point B d'affixe 4i et les points C et D tels que ABCD
+est un carré de centre O.
+
+Pour tout entier naturel non nul $n$, on appelle $M_n$ le point d'affixe $z_n = (1 + \text{i})^n$.}
+\begin{enumerate}
+  \item
+  \question{Écrire le nombre $1 + \text{i}$ sous forme exponentielle.}
+  \reponse{\textbf{$1 + \text{i}$}$=\sqrt{2}\left(\dfrac{\sqrt{2}}{2}+\text{i}\dfrac{\sqrt{2}}{2} \right)$\textbf{$=\sqrt{2}\text{e}^{^{\text{i}\frac{\pi}{4}}} $}}
+  \item
+  \question{Montrer qu'il existe un entier naturel $n_0$, que l'on précisera, tel que, pour tout entier
+
+$n \geqslant n_0$, le point $M_n$ est à l'extérieur du carré ABCD.}
+  \reponse{\begin{minipage}{6cm}
+La distance maximale entre O et un point quelconque  d'un côté du carré est 4.
+
+Un point $M_n$ tel que $OM_n > 4$ est donc en dehors du carré.
+
+\vspace{0.5cm}
+or $OM_n=\left|z_n \right|=\left( \sqrt{2}\right) ^n$
+
+\vspace{0.5cm}
+$OM_n > 4 \Longleftrightarrow \left( \sqrt{2}\right) ^n>4$
+
+$\hphantom{OM_n>4} \Longleftrightarrow \left( \sqrt{2}\right) ^n>\left( \sqrt{2}\right) ^4 $
+
+$\hphantom{OM_n>4}\Longleftrightarrow n>4$
+
+\vspace{0.5cm}
+Donc pour $n_0=5$, pour tout entier
+
+$n \geqslant n_0$, le point $M_n$ est à l'extérieur du carré ABCD
+\vspace{5cm} 
+\end{minipage}\hspace{1cm}
+\begin{minipage}{10cm}
+
+\begin{tikzpicture}[x=0.6cm,y=0.6cm,>={Stealth[length=4pt,width=4pt]}]
+\clip (-4.36,-8.64) rectangle (5,5);
+\fill[brown!60!black!10] (4,0)--(0,4)--(-4,0)--(0,-4)--cycle;
+\draw[brown!60!black] (4,0)--(0,4)--(-4,0)--(0,-4)--cycle;
+\draw[->,line width=0.8pt] (-10,0)--(23,0);
+\draw[->,line width=0.8pt] (0,-10)--(0,8);
+\foreach \i in {-10,...,23} \draw (\i,-0.12)--(\i,0.12);
+\foreach \i in {-10,...,8} \draw (-0.12,\i)--(0.12,\i);
+\draw[->] (0,0)--(1,0);
+\draw[->] (0,0)--(0,1);
+\fill (0,0) circle (1.5pt) (4,0) circle (1.5pt) (0,4) circle (1.5pt) (-4,0) circle (1.5pt) (0,-4) circle (1.5pt);
+\node[font=\scriptsize,below left,inner sep=1pt] at (0,0) {$O$};
+\node[font=\scriptsize,above right,inner sep=1pt] at (4,0) {$A$};
+\node[font=\scriptsize,above right,inner sep=1pt] at (0,4) {$B$};
+\node[font=\scriptsize,below,inner sep=1pt] at (-4,0) {$C$};
+\node[font=\scriptsize,below right,inner sep=1pt] at (0,-4) {$D$};
+\node[font=\scriptsize,below right,inner sep=1pt] at (0.4,0) {$u$};
+\node[font=\scriptsize,above left,inner sep=1pt] at (0,0.4) {$v$};
+\foreach \x/\y/\n/\pos in {1/1/1/above right,0/2/2/above right,-2/2/3/above left,-4/0/4/above right,-4/-4/5/above right,0/-8/6/above right}{
+ \fill[blue] (\x,\y) circle (3pt);
+ \node[blue,font=\scriptsize,\pos,inner sep=2pt] at (\x,\y) {$M_\n$};}
+\end{tikzpicture}
+\end{minipage}}
+\end{enumerate}
+}

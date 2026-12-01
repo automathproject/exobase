@@ -1,0 +1,118 @@
+\uuid{Ldj7}
+\titre{Bac S – Amérique du Nord, 1er juin 2016 – Exercice 4}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Inverse, méthode de Gauss}
+\theme{baccalauréat S, annales APMEP, spécialité, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{On dispose de deux urnes U et V contenant chacune deux boules. Au départ, l'urne U contient
+deux boules blanches et l'urne V contient deux boules noires.
+
+On effectue des tirages successifs dans ces urnes de la façon suivante : chaque tirage consiste
+à prendre au hasard, de manière simultanée, une boule dans chaque urne et à la mettre dans
+l'autre urne.
+
+Pour tout entier naturel $n$ non nul, on note $X_n$ la variable aléatoire égale au nombre de boules
+blanches que contient l'urne U à la fin du $n$-ième tirage.}
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item
+    \question{Traduire par une phrase la probabilité $P_{(X_n=1)} \left(X_{n+1} = 1\right)$ puis déterminer les probabilités conditionnelles suivantes :
+
+		\[P_{(X_n=0)} \left(X_{n+1} = 1\right) , P_{(X_n=1)} \left(X_{n+1} = 1\right)\:\: \text{et}\:\: P_{(X_n=2)} \left(X_{n+1} = 1\right).\]}
+    \reponse{$P_{(X_n=1)} \left(X_{n+1} = 1\right)$ est la probabilité qu'il y ait exactement une blanche dans l'urne U après le $(n+1)-$ième tirage sachant qu'il y en avait exactement une au $n-$ième tirage
+
+		\textbf{$P_{(X_n=1)} \left(X_{n+1} = 1\right)=\dfrac{1}{2}$} car il s'agit de choisir une blanche dans chaque urne  avec une probabilité $\dfrac{1}{4}$ ou de choisir une boule noire dans chaque urne avec une probabilité de $\dfrac{1}{4}$ pour que la situation reste inchangée.
+
+		\textbf{$P_{(X_n=0)} \left(X_{n+1} = 1\right)=1$} car cela signifie que U ne contient que des boules noires et que l'on cherche la probabilité que l'urne V nous redonne une blanche (probabilité =1 car V ne contient que des blanches) 
+
+		\textbf{$P_{(X_n=2)} \left(X_{n+1} = 1\right)=1$} car cela signifie que U ne contient que des boules blanches et que l'on cherche la probabilité que l'urne V nous redonne une noire (probabilité =1 car V ne contient que des noires)}
+    \item
+    \question{Exprimer $P\left(X_{n+1} = 1\right)$ en fonction de $P\left(X_n = 0\right),\: P\left(X_n = 1\right)$ et $P\left(X_n = 2\right)$.}
+    \reponse{$\left(X_n = 0\right)~,~\left(X_n = 1\right)~\text{et}~\left(X_n = 2\right)$ forment une partition de l'univers de départ du $(n+1)-$ième tirage
+
+		on a donc 
+
+		\textbf{$P\left(X_{n+1} = 1\right)$}$=P\left(\left(X_{n+1} = 1\right)\cap\left(X_n = 0\right) \right) +P\left(\left(X_{n+1} = 1\right)\cap\left(X_n = 1\right) \right) +P\left(\left(X_{n+1} = 1\right)\cap\left(X_n = 2\right) \right) $
+		\vspace{0.5cm}
+
+		$=P_{(X_n=0)} \left(X_{n+1} = 1\right)\times P\left(X_n = 0\right)+P_{(X_n=1)} \left(X_{n+1} = 1\right)\times P\left(X_n = 1\right)+P_{(X_n=2)} \left(X_{n+1} = 1\right)\times P\left(X_n = 2\right)$
+		\vspace{0.5cm}
+
+		\textbf{$=P\left(X_n = 0\right)+\dfrac{1}{2}P\left(X_n = 1\right)+P\left(X_n = 2\right)$}}
+  \end{enumerate}
+  \item
+  \texte{Pour tout entier naturel $n$ non nul, on note $R_n$
+ la matrice ligne définie par :
+
+\[R_n = \begin{pmatrix}P\left(X_n = 0\right)& P\left(X_n = 1\right)& P\left(X_n = 2\right)\end{pmatrix}\]
+
+et on considère $M$ la matrice $\begin{pmatrix}0&1&0\\\dfrac{1}{4}&\dfrac{1}{2}&\dfrac{1}{4}\\0&1&0\end{pmatrix}$.
+
+On note $R_0$ la matrice ligne $\begin{pmatrix}0 &0 &1\end{pmatrix}$.
+
+On admettra par la suite que, pour tout entier naturel $n,\: R_{n+1} = R_n \times M$.}
+  \question{Déterminer $R_1$ et justifier que, pour tout entier naturel $n,\: R_n = R_0 \times  M^n$.}
+  \reponse{\textbf{$R_1$}$=R_0\times M=\begin{pmatrix}0 &0 &1\end{pmatrix} \times \begin{pmatrix}0&1&0\\\dfrac{1}{4}&\dfrac{1}{2}&\dfrac{1}{4}\\0&1&0\end{pmatrix}$\textbf{$=\begin{pmatrix}0 &1 &0\end{pmatrix} $}
+
+\vspace{1cm}
+\textbf{Démonstration par récurrence de $\forall n\in \N,\: R_n = R_0 \times  M^n$}
+
+\vspace{0.3cm}
+Initialisation : $M^0=I_3$ et $R_0\times I_3=R_0$
+
+Hérédité : supposons que pour $n$ entier naturel  on ait $R_n = R_0 \times  M^{n}$ 
+
+Alors $R_{n+1}=R_n\times M = R_0 \times  M^{n}\times M=R_0 \times  M^{n+1}$
+
+la propriété est vraie au rang 0 et si elle est vraie au rang $n \geqslant 0 $ elle l'est aussi au rang $n + 1$  donc d'après le principe de récurrence :
+\textbf{$\forall n\in \N,\: R_n = R_0 \times  M^n$}}
+  \item
+  \texte{On admet que $M = P \times D \times P^{- 1}$ avec :
+
+\[P = \dfrac{1}{6} \begin{pmatrix}2&3&1\\- 1&0&1\\2&- 3&1\end{pmatrix}, \: \: D = \begin{pmatrix}- \dfrac{1}{2}&0&0\\0&0&0\\0&0&1\end{pmatrix}\:\:\text{et}\:\: P^{-1} = \begin{pmatrix}1&-2&1\\1&0&- 1\\1&4&1\end{pmatrix}.\]}
+  \question{Établir que, pour tout entier naturel $n,\: M^n = P \times D^n \times P^{-1}$.}
+  \reponse{\emph{Initialisation} : $M^0=I_3$ et $P\times D^0\times P^{-1}=P\times I_3\times P^{-1} =P\times  P^{-1}=I_3$
+
+\vspace{0.3cm}
+\emph{Hérédité} : supposons que pour tout entier naturel $k$, on ait  $M^k = P \times D^k \times P^{-1}$ 
+
+Alors $M^{k+1}=M^k\times M = P \times D^k \times P^{-1} \times M =P \times D^k \times P^{-1} \times P \times D \times P^{- 1}= P \times D^k \times D \times P^{- 1}=P \times D^{k+1} \times P^{-1}$.
+
+La propriété est donc héréditaire à partir du rang 0 et vraie au rang 0 donc on a bien d'après le principe de récurrence :
+
+\textbf{$\forall n\in \N,\: M^n = P \times D^n \times P^{-1}$}}
+  \item
+  \texte{On admettra que, pour tout entier naturel $n,\: D^n = \begin{pmatrix} \left(- \dfrac{1}{2} \right)^n&0&0\\0&0&0\\0&0&1\end{pmatrix}$.}
+  \begin{enumerate}
+    \item
+    \question{Calculer $D^n \times P^{-1}$ en fonction de $n$.}
+    \reponse{\textbf{$D^n \times P^{-1}$}$=\begin{pmatrix} \left(- \dfrac{1}{2} \right)^n&0&0\\0&0&0\\0&0&1\end{pmatrix}\times \begin{pmatrix}1&-2&1\\1&0&- 1\\1&4&1\end{pmatrix}$\textbf{$=\begin{pmatrix}\left(- \dfrac{1}{2} \right)^n&\left(- \dfrac{1}{2} \right)^{n-1}&\left(- \dfrac{1}{2} \right)^n\\0&0&0\\1&4&1\end{pmatrix}$}}
+    \item
+    \question{Sachant que $R_0P = \begin{pmatrix}\dfrac{1}{3}&- \dfrac{1}{2}&\dfrac{1}{6} \end{pmatrix}$, déterminer les coefficients de $R_n$ en fonction de $n$.}
+    \reponse{$\forall n\in \N,\: R_n = R_0 \times  M^n=R_0 \times P \times D^n \times P^{-1}=$
+
+		$\begin{pmatrix}\dfrac{1}{3}&- \dfrac{1}{2}&\dfrac{1}{6} \end{pmatrix}\times \begin{pmatrix}\left(- \dfrac{1}{2} \right)^n&\left(- \dfrac{1}{2} \right)^{n-1}&\left(- \dfrac{1}{2} \right)^n\\0&0&0\\1&4&1\end{pmatrix}$
+
+		On a donc \textbf{$R_n=\begin{pmatrix}\vphantom{\sqrt{\dfrac{\dfrac{}{}}{\dfrac{}{}}}}\dfrac{1}{3}\left(- \dfrac{1}{2} \right)^n+\dfrac{1}{6}\quad&\quad\dfrac{1}{3}\left(- \dfrac{1}{2} \right)^{n-1}+\dfrac{2}{3}\quad&\quad\dfrac{1}{3}\left(- \dfrac{1}{2} \right)^n+\dfrac{1}{6}\end{pmatrix}$}}
+  \end{enumerate}
+  \item
+  \question{Déterminer $\displaystyle\lim_{n \to + \infty} P\left(X_n = 0\right),\: \displaystyle\lim_{n \to + \infty} P\left(X_n = 1\right)$ et $\displaystyle\lim_{n \to + \infty} P\left(X_n = 2\right)$.
+
+Interpréter ces résultats.}
+  \reponse{$\displaystyle\lim_{n\to+\infty}\left(- \dfrac{1}{2} \right)^n$~=~$\displaystyle\lim_{n\to+\infty}\left(- \dfrac{1}{2} \right)^{n+1}$~=~0
+
+Donc par produit et somme \textbf{$\displaystyle\lim_{n\to+\infty}P\left(X_n = 0\right)$~=~$\displaystyle\lim_{n\to+\infty}P\left(X_n = 2\right)$~$=\dfrac{1}{6}$} et  
+
+\textbf{$\displaystyle\lim_{n\to+\infty}P\left(X_n = 1\right)$~$=\dfrac{2}{3}$} 
+
+Cela signifie que la probabilité que les urnes se retrouvent dans la situation initiale se stabilise vers $\dfrac{1}{6}$ quand $n$ devient grand la probabilité que les urnes soient «~monochrome~»~  se stabilise vers $\dfrac{1}{3}$ : ~~ $\left( \dfrac{1}{6} ~ \text{pour chaque couleur} \right) $}
+\end{enumerate}
+}

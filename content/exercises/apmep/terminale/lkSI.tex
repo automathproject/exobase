@@ -1,0 +1,231 @@
+\uuid{lkSI}
+\titre{Bac S – Asie 23 juin 2016 – Exercice 4}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Divisibilité, division euclidienne}
+\theme{baccalauréat S, annales APMEP, spécialité, matrices}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{\textbf{Candidat/e/s ayant suivi l'enseignement de spécialité }
+
+\medskip
+
+L'objet du problème est l'étude d'une méthode de cryptage, dite «~chiffrement de Hill~», dans un cas particulier. Cette méthode nécessite une matrice de la forme $\begin{pmatrix}a&b\\c&d\end{pmatrix}$, dont les coefficients sont des nombres entiers choisis entre 0 et 25, et tels que $ad -bc$ soit premier avec $26$. 
+
+Cette matrice est connue seulement de l'émetteur et du destinataire. 
+
+\begin{center}\textbf{Les deux parties de cet exercice sont indépendantes}\end{center} 
+
+\textbf{Partie A : quelques résultats}}
+\begin{enumerate}
+  \item
+  \texte{On considère l'équation $(E) : \: 9d - 26m = 1$, où $d$ et $m$ désignent deux entiers relatifs.}
+  \begin{enumerate}
+    \item
+    \question{Donner une solution simple de cette équation, de sorte que $d$ et $m$ soient des nombres entiers compris entre $0$ et $3$.}
+    \reponse{Les nombres 9 et 26 sont premiers entre eux donc, d'après le théorème de \textsc{Bézout}, l'équation $(E)$: $9d - 26m=1$ admet des solutions entières.
+
+$9\times 3 - 26\times 1=1$ donc le couple $(3~;~1)$ est solution de l'équation $(E)$.}
+    \item
+    \question{Démontrer que le couple $(d,\: m)$ est solution de l'équation $(E)$ si et seulement si : 
+
+\[9 (d - 3) = 26 ( m - 1).\]}
+    \reponse{\begin{tabular}[t]{@{} l !{si et seulement si} l}
+Le couple $(d~;~m)$ est solution de $(E)$
+    & $9d - 26m=1$\\
+    & $9d - 26m=9\times 3 - 26 \times 1$\\
+    & $9(d-3) - 26(m-1)=0$\\
+    & $9(d-3) = 26(m-1)$
+\end{tabular}}
+    \item
+    \question{En déduire que les solutions de l'équation $(E)$ sont les nombres entiers relatifs de la forme : 
+
+\[\left\{\begin{array}{l c l}
+d &=&26k+3\\ 
+m&=&9k+1 
+\end{array}\right. ,\:\quad \text{avec }\:k \in  \Z.\]}
+    \reponse{$9(d-3) = 26(m-1)$ donc 9 divise $26(m-1)$. Or 9 et 26 sont premiers entre eux donc, d'après le théorème de \textsc{Gauss}, 9 divise $m-1$. On peut donc écrire $m-1$ sous la forme $9k$ avec $k\in \Z$. Donc $m=9k+1$ avec $k\in\Z$.
+
+$9(d-3) = 26(m-1)$ et $m-1=9k$ donc $9(d-3) = 26\times 9k$ ce qui équivaut à $d-3=26k$ ou encore $d=26k + 3$ avec $k\in\Z$.
+
+Réciproquement, si $d=26k + 3$ et $m=9k+1$ avec $k\in\Z$, alors \\
+$9d-26m = 9(26k+3) - 26(9k+1) = 9\times 26k + 27 - 26\times 9k - 26 = 1$
+et donc le couple $(d~;~m)$ est solution de $(E)$.
+
+Les solutions de l'équation $(E)$ sont donc les couples $(d~;~m)$ tels que
+
+\[\left\lbrace 
+\begin{array}{l  l}
+d & 26k+3\\
+m & 9k+1
+\end{array}
+\right., \text{ avec } k \in \Z.\]}
+  \end{enumerate}
+  \item
+  \begin{enumerate}
+    \item
+    \question{Soit $n$ un nombre entier. Démontrer que si $n = 26 k - 1$, avec $k$ entier relatif, alors $n$ et $26$ sont premiers entre eux.}
+    \reponse{$n=26k-1 \iff 26k-n=1 \iff 26k + n(-1)=1$
+
+Il existe donc deux entiers relatifs $k$ et $-1$ tels que $26k + n(-1)=1$ donc, d'après le théorème de \textsc{Bézout}, les nombres $n$ et 26 sont premiers entre eux.}
+    \item
+    \question{En déduire que les nombres $9d - 28$, avec $d = 26k + 3$ et $k \in  \Z$, sont premiers avec $26$.}
+    \reponse{Soit $n=9d-28$, avec $d=26k+3$ et $k\in \Z$.
+
+$n=9d-28 = 9(26k+3)-28 = 9\times 26k +27-28 = 26(9k)-1 = 26K-1$ où $K\in\Z$
+
+D'après la question précédente, on peut déduire que $n=9d-28$ et 26 sont premiers entre eux.}
+  \end{enumerate}
+\end{enumerate}
+\texte{\textbf{Partie B : cryptage et décryptage}
+
+\medskip
+
+ On considère la matrice $A = \begin{pmatrix}9&4\\7&3\end{pmatrix}$.
+
+On utilisera le tableau suivant pour la correspondance entre les lettres et les nombres. 
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|*{13}{>{\centering \arraybackslash \small}X|}}\hline
+A	&B	&C	&D	&E	&F	&G	&H	&I	&J	&K	&L	&M\\ \hline
+0	&1	&2	&3	&4	&5	&6	&7	&8	&9	&10	&11	&12\\ \hline\hline
+N	&O	&P	&Q	&R	&S	&T	&U	&V	&W	&X	&Y	&Z\\ \hline   
+13	&14	&15	&16&17	&18	&19	&20	&21	&22	&23	&24 &25\\ \hline   
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|p{6cm}|*{2}{>{\centering \arraybackslash}X|}}\hline
+\multicolumn{1}{|>{\centering \arraybackslash}m{6cm}|}{\textbf{Méthode de cryptage (pour un mot comportant un nombre pair de lettres)}}&\multicolumn{2}{|c|}{\textbf{Exemple : avec le mot MATH}}\\ \hline   
+ \textbf{1.}  On regroupe les lettres par paires. &\multicolumn{2}{|c|}{MA\quad TH}\\ \hline   
+\textbf{2.} On remplace les lettres par les valeurs  
+associées à l'aide du tableau précédent, et on  place les couples de nombres obtenus dans   des matrices colonne. &$C_1 = \begin{pmatrix}12\\0\end{pmatrix}$&$C_2 = \begin{pmatrix}19\\7\end{pmatrix}$\\ \hline          
+\textbf{3.} On multiplie les matrices colonne par la      
+gauche par la matrice $A = \begin{pmatrix}9&4\\7&3\end{pmatrix}$ &  $AC_1 = \begin{pmatrix} 108\\84\end{pmatrix}$&   $AC_2  =   \begin{pmatrix}
+199\\ 154\end{pmatrix}$\\ \hline    
+\textbf{4.} On remplace chaque coefficient des  
+matrices colonne obtenues par leur reste dans
+la division euclidienne par 26.&$108 = 4\times 26 + 4$ 
+
+$84= 3 \times 26 + 6$
+
+On obtient :  $\begin{pmatrix} 4\\6\end{pmatrix}$&$\begin{pmatrix} 17\\24\end{pmatrix}$\\ \hline  
+\textbf{5.} On utilise le tableau de correspondance   
+entre lettres et nombres pour obtenir le mot   
+crypté. &\multicolumn{2}{|c|}{EGRY}\\ \hline
+\end{tabularx}
+\psline{->}(2.5,6.8)(2.1,6.5)\psline{->}(3.9,6.8)(4.8,6.5)
+\psline{->}(2.8,1.6)(3.,1.4)\psline{->}(4.5,2.3)(3.4,1.4)
+\end{center}}
+\begin{enumerate}
+  \item
+  \question{En cryptant par cette méthode le mot «~PION~», on obtient «~LZWH~». En détaillant les étapes pour les lettres «~ES~», crypter le mot «~ESPION~».}
+  \reponse{En cryptant par cette méthode le mot «~PION~», on obtient «~LZWH~»; on veut crypter le mot «~ESPION~».
+
+Les lettres ES correspondent à la matrice colonne 
+$\begin{pmatrix} 4\\18\end{pmatrix}$; 
+$\begin{pmatrix}
+9 & 4 \\ 7 & 3
+\end{pmatrix}
+\times
+\begin{pmatrix} 4\\18\end{pmatrix}
+=
+\begin{pmatrix} 36+72\\ 28+54\end{pmatrix}
+=
+\begin{pmatrix} 108\\82\end{pmatrix}$
+
+$\left. 
+\begin{array}{ l}
+108 = 4\times 26+4 \text{ donc } 108 \equiv 4 \text{ modulo 26}\\
+82 = 3\times 26+4 \text{ donc } 82 \equiv 4 \text{ modulo 26}
+\end{array}
+\right\rbrace 
+\text{ donc } 
+\begin{pmatrix} 108\\82\end{pmatrix}
+\equiv
+\begin{pmatrix} 4\\4\end{pmatrix} \text{ modulo 26}$
+ce qui correspond à EE.
+
+Le mot ESPION se code donc en EELZWH.}
+  \item
+  \texte{\textbf{Méthode de décryptage}
+
+\medskip 
+
+\textbf{Notation :} lorsqu'on manipule des matrices de nombres entiers relatifs, on peut utiliser la notation «~$\equiv$~» pour parler de congruence coefficient par coefficient. Par exemple, on peut écrire : 
+
+\[\begin{pmatrix}108\\84\end{pmatrix}\equiv\begin{pmatrix}4\\6\end{pmatrix}\: \text{modulo } \\26 \text{ car }\:108 \equiv  4 \text{ modulo } 26 \text{ et }\: 84 \equiv 6 \text{ modulo } 26.\] 
+
+Soient $a$, $b$, $x$, $y$, $x'$ et $y'$ des nombres entiers relatifs. 
+
+On sait que si $x \equiv x'$ modulo $26$ et $y \equiv y'$  modulo $26$ alors : 
+
+$ax + by \equiv ax' + by'$ modulo $26$. 
+
+Ce résultat permet d'écrire que, si $A$ est une matrice $2 \times 2$, et $B$ et $C$ sont deux matrices colonne $2 \times 1$, alors: 
+
+\[B \equiv C \text{ modulo }  26 \text{ implique  } AB \equiv AC \text{ modulo } 26. \]}
+  \begin{enumerate}
+    \item
+    \question{Établir que la matrice $A$ est inversible, et déterminer son inverse.}
+    \reponse{$A=
+\begin{pmatrix}
+9 & 4 \\ 7 & 3
+\end{pmatrix}$;
+$\det(A)=9\times 3 - 4\times 7 = -1\neq 0$ donc la matrice $A$ est inversible.
+
+On trouve son inverse à la calculatrice:
+$A^{-1}=
+\begin{pmatrix}
+-3 & 4 \\ 7 & -9
+\end{pmatrix}$}
+    \item
+    \question{Décrypter le mot : XQGY.}
+    \reponse{Au cryptage, une matrice colonne $X$ correspondant à deux lettres, est d'abord transformée en la matrice $Y$ telle que $AX=Y$. Puis on cherche la matrice $Y'$  composée de nombres entiers entre 0 et 25 et telle que $Y' \equiv Y$ modulo~26.
+
+Au décryptage, on cherche la matrice colonne $Y$ correspondant aux deux lettres à décrypter. Puis on détermine la matrice $X$ telle que $AX=Y$, autrement dit telle que $X=A^{-1}Y$. Enfin on détermine la matrice colonne $X'$ composée des restes des éléments de $X$ modulo 26.
+
+Comme $X \equiv X'$ modulo 26, d'après le texte $AX \equiv AX'$ modulo~26 et donc $AX$ et $AX'$ correspondent à la même matrice colonne $Y$ modulo 26; ce qui valide le processus de décryptage.
+
+Pour décrypter les lettres XQ, on cherche la matrice colonne correspondant à ces deux lettres: 
+$\begin{pmatrix} 23\\16 \end{pmatrix}$
+puis on multiplie à gauche par la matrice $A^{-1}$
+
+$\begin{pmatrix}
+-3 & 4 \\ 7 & -9
+\end{pmatrix}
+\times
+\begin{pmatrix} 23\\16 \end{pmatrix}
+=
+\begin{pmatrix} -3\times 23+4\times 16\\7\times 23 -9\times 16 \end{pmatrix}
+=
+\begin{pmatrix} -5\\17 \end{pmatrix}
+\equiv
+\begin{pmatrix} 21\\17 \end{pmatrix}$ modulo~26
+ce qui correspond à VR.
+
+On fait de même avec GY représenté par
+$\begin{pmatrix} 6\\24 \end{pmatrix}$:
+
+$\begin{pmatrix}
+-3 & 4 \\ 7 & -9
+\end{pmatrix}
+\times
+\begin{pmatrix} 6\\24 \end{pmatrix}
+=
+\begin{pmatrix} -3\times 6+4\times 24\\7\times 6 -9\times 24 \end{pmatrix}
+=
+\begin{pmatrix} 78\\-174 \end{pmatrix}
+\equiv
+\begin{pmatrix} 0\\8 \end{pmatrix}$ modulo~26
+ce qui correspond à AI.
+
+Le mot XQGY se décode en VRAI.}
+  \end{enumerate}
+\end{enumerate}
+}

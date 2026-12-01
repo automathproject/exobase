@@ -2,7 +2,12 @@
 import re, pathlib, json, sys
 SRC = pathlib.Path("/home/maxime/Documents/coopmath/mathalea/src/exercicesStatiques/term_a_relire")
 FILES = ["arithmetique.tex","arithmetique_2018.tex","arithmetique_2019.tex","complexes.tex","complexes_2017.tex",
-         "complexes_2018.tex","complexes_2019.tex","matrices.tex","matrices_2019.tex"]
+         "complexes_2018.tex","complexes_2019.tex","matrices.tex","matrices_2019.tex",
+         "arithmetique_2015.tex","complexes_2015.tex","matrices_2015.tex",
+         "arithmetique_2016.tex","matrices_2016.tex","complexes_2016.tex"]
+# Lot du 1er décembre 2026 (sujets 2015 et 2016), daté à part dans exobase.
+LOT2 = {"arithmetique_2015.tex","complexes_2015.tex","matrices_2015.tex",
+        "arithmetique_2016.tex","matrices_2016.tex","complexes_2016.tex"}
 
 def strip_comments(s):
     out=[]

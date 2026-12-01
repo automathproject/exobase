@@ -1,0 +1,14 @@
+\begin{tikzpicture}[>={Stealth[length=4pt,width=4pt]}]
+\node[red] (A) at (0,0) {$A$};
+\node (B) at (6,0) {$B$};
+\node[blue] (C) at (3,-4.2) {$C$};
+\draw[->,red,bend left=15,shorten >=3pt,shorten <=3pt] (A) to node[above,inner sep=4pt,pos=0.5] {0,12} (B);
+\draw[->,red,bend left=15,shorten >=3pt,shorten <=3pt] (A) to node[above right,inner sep=3pt] {0,16} (C);
+\draw[->,red,shorten >=3pt,shorten <=3pt] (A) to[out=60,in=120,looseness=12] node[above left,inner sep=2pt] {0,72} (A);
+\draw[->,bend left=15,shorten >=3pt,shorten <=3pt] (B) to node[below,inner sep=4pt] {0,12} (A);
+\draw[->,bend left=15,shorten >=3pt,shorten <=3pt] (B) to node[below left,inner sep=3pt] {0,16} (C);
+\draw[->,shorten >=3pt,shorten <=3pt] (B) to[out=-60,in=0,looseness=12] node[below right,inner sep=2pt] {0,72} (B);
+\draw[->,blue,bend left=15,shorten >=3pt,shorten <=3pt] (C) to node[below left,inner sep=3pt] {0,12} (A);
+\draw[->,blue,bend left=15,shorten >=3pt,shorten <=3pt] (C) to node[above left,inner sep=3pt] {0,16} (B);
+\draw[->,blue,shorten >=3pt,shorten <=3pt] (C) to[out=-120,in=-60,looseness=12] node[below,inner sep=3pt] {0,72} (C);
+\end{tikzpicture}

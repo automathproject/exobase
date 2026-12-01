@@ -1,0 +1,202 @@
+\uuid{nIcw}
+\titre{Bac S – Asie, 16 juin 2015 – Exercice 4}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Pgcd, ppcm, algorithme d'Euclide}
+\theme{baccalauréat S, annales APMEP, spécialité, matrices, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{On dit qu'un entier naturel non nul $N$ est un nombre triangulaire s'il existe un entier naturel $n$ tel que : $N = 1+2+ \ldots + n$.
+
+Par exemple, 10 est un nombre triangulaire car $10 = 1 + 2 + 3 + 4$.
+
+Le but de ce problème est de déterminer des nombres triangulaires qui sont les carrés d'un entier.
+
+\medskip
+
+On rappelle que, pour tout entier naturel non nul $n$, on a :
+
+\[ 1 + 2 + \ldots + n = \dfrac{n(n + 1)}{2}.\]
+
+\textbf{Partie A : nombres triangulaires et carrés d'entiers}}
+\begin{enumerate}
+  \item
+  \question{Montrer que $36$ est un nombre triangulaire, et qu'il est aussi le carré d'un entier.}
+  \reponse{$36 = \dfrac{72}{2} = \dfrac{8\times 9}{2}= 1+2+3+4+5+6+7+8$ donc $36$ est un nombre triangulaire.
+
+De plus, $36=6^2$.}
+  \item
+  \begin{enumerate}
+    \item
+    \question{Montrer que le nombre $1 + 2 + \ldots + n$ est le carré d'un entier si et seulement s'il existe un entier naturel $p$ tel que : $n^2 + n - 2 p^2 = 0$.}
+    \reponse{$1 + 2 + \ldots + n = p^2 \iff \dfrac{n(n+1)}{2}=p^2 \iff n(n+1)=2p^2 \iff n^2+n-2p^2=0$.
+
+Donc le nombre $1 + 2 + \ldots + n$ est le carré d'un entier si et seulement s'il existe un entier naturel $p$ tel que : $n^2 + n - 2 p^2 = 0$.}
+    \item
+    \question{En déduire que le nombre $1 + 2 + \ldots + n$ est le carré d'un entier si et seulement s'il existe un entier naturel $p$ tel que : $(2n + 1)^2 - 8 p^2 = 1$.}
+    \reponse{$n^2 + n - 2 p^2 = 0 \iff 4n^2 + 4n - 8 p^2 = 0 \iff  4n^2 + 4n +1 - 8 p^2 = 1 \iff (2n+1)^2 - 8p^2=1$
+
+Donc le nombre $1 + 2 + \ldots + n$ est le carré d'un entier si et seulement s'il existe un entier naturel $p$ tel que : $(2n + 1)^2 - 8 p^2 = 1$.}
+  \end{enumerate}
+\end{enumerate}
+\texte{\textbf{Partie B : étude de l'équation diophantienne associée}
+
+\medskip
+
+On considère (E) l'équation diophantienne 
+
+\[x^2 - 8 y^2 = 1,\]
+
+où $x$ et $y$ désignent deux entiers relatifs.}
+\begin{enumerate}
+  \item
+  \question{Donner deux couples d'entiers naturels inférieurs à 10 qui sont solution de (E).}
+  \reponse{Deux couples solution sont, par exemple, $(3\,;\,1)$ et $(1\,;\,0)$.}
+  \item
+  \question{Démontrer que, si un couple d'entiers relatifs non nuls $(x~;~y)$ est solution de (E), alors les entiers relatifs $x$ et $y$ sont premiers entre eux.}
+  \reponse{Soit  $(x~;~y)$ un couple d'entiers relatifs non nuls $(x~;~y)$ solution de (E).
+
+Soit $d$ un diviseur commun à $x$ et $y$. 
+
+Alors $d$ divise $x^2$, $y^2$, $8y^2$ et donc $d$ divise $x^2-8y^2$ donc $d$ divise 1.
+
+On en déduit que $d=1$ ou $d=-1$ ce qui veut dire que $x$ et $y$ sont premiers entre eux.}
+\end{enumerate}
+\texte{\textbf{Partie C : lien avec le calcul matriciel}
+
+\medskip
+
+Soit $x$ et $y$ deux entiers relatifs. On considère la matrice $A = \begin{pmatrix}3&8\\1&3\end{pmatrix}$.
+
+On définit les entiers relatifs $x'$ et $y'$ par l'égalité : $\begin{pmatrix}x'\\y'\end{pmatrix} =  A\begin{pmatrix}x\\y\end{pmatrix}$.}
+\begin{enumerate}
+  \item
+  \question{Exprimer $x'$ et $y'$ en fonction de $x$ et de $y$.}
+  \reponse{$\begin{pmatrix}x'\\y'\end{pmatrix} =  A\begin{pmatrix}x\\y\end{pmatrix}
+\iff
+\begin{pmatrix}x'\\y'\end{pmatrix} =  
+\begin{pmatrix}3&8\\1&3\end{pmatrix} \times
+\begin{pmatrix}x\\y\end{pmatrix}
+\iff 
+\begin{pmatrix}x'\\y'\end{pmatrix} =  
+\begin{pmatrix}3x+8y\\times+3y\end{pmatrix}
+\iff
+\left\lbrace 
+\begin{array}{r  l}
+x' & 3x+8y\\
+y' & x+3y
+\end{array}
+\right. 
+$}
+  \item
+  \question{Déterminer la matrice $A^{-1}$, puis exprimer $x$ et $y$ en fonction de $x'$ et $y'$.}
+  \reponse{La matrice $A$ a un déterminant égal à 1, donc non nul, donc elle admet une matrice inverse $A^{-1}$.
+
+Pour déterminer $A^{-1}$ on peut chercher la matrice carrée
+$A'=\begin{pmatrix}a&b\\c&d\end{pmatrix}$
+et résoudre le système de 4 équations à 4 inconnues 
+$A\times A'=
+\begin{pmatrix}1&0\\0&1\end{pmatrix}$;
+enfin il faut vérifier que $A'\times A = \begin{pmatrix}1&0\\0&1\end{pmatrix}$.
+
+On peut également déterminer $A^{-1}$ à la calculatrice et on trouve:
+$A^{-1} =
+\begin{pmatrix}3&-8\\-1&3\end{pmatrix}$.
+
+$\begin{pmatrix}x'\\y'\end{pmatrix} =  A\begin{pmatrix}x\\y\end{pmatrix}
+\iff
+A^{-1}\times\begin{pmatrix}x'\\y'\end{pmatrix} =  \begin{pmatrix}x\\y\end{pmatrix}
+\iff
+\begin{pmatrix}3&-8\\-1&3\end{pmatrix} \times
+\begin{pmatrix}x'\\y'\end{pmatrix} =
+\begin{pmatrix}x\\y\end{pmatrix}
+\iff 
+\begin{pmatrix}3x'-8y'\\-x'+3y'\end{pmatrix}=
+\begin{pmatrix}x\\y\end{pmatrix}\\
+\phantom{\begin{pmatrix}x'\\y'\end{pmatrix} =  A\begin{pmatrix}x\\y\end{pmatrix}}
+\iff
+\left\lbrace 
+\begin{array}{r  l}
+x & 3x'-8y'\\
+y & -x'+3y'
+\end{array}
+\right. 
+$}
+  \item
+  \question{Démontrer que $(x~;~y)$ est solution de (E) si et seulement si $(x'~;~y')$ est solution de (E).}
+  \reponse{$\begin{array}{ l  l}
+(x~;~y) \text{ est solution de (E)} & x^2-8y^2=1\\
+ & \left(3x'-8y'\right)^2 - 8\left(-x'+3y'\right)^2=1\\
+ & 9x'^2 - 48 x'y' + 64y'^2 -8\left(x'^2-6x'y'+9y'^2\right)=1\\
+ & 9x'^2 - 48 x'y' + 64y'^2 -8x'^2 +48x'y' - 72y'^2 =1\\
+ & x'^2-8y'^2 = 1\\
+ & (x'~;~y') \text{ est solution de (E)}
+\end{array}$}
+  \item
+  \texte{On considère les suites $\left(x_n\right)$ et $\left(y_n\right)$ définies par $x_0 = 3$,\: $y_0 = 1$ et, pour tout entier naturel $n$,
+
+$\begin{pmatrix}x_{n+1}\\y_{n+1}\end{pmatrix} =  A\begin{pmatrix}x_n\\y_n\end{pmatrix}$. On admet que, ainsi définis, les nombres $x_n$ et $y_n$ sont des entiers naturels pour toute valeur de l'entier $n$.}
+  \question{Démontrer par récurrence que, pour tout entier naturel $n$, le couple $\left(x_n~;~y_n\right)$ est solution de (E).}
+  \reponse{Soit $\mathcal P_n$ la propriété: $(x_n\,;\,y_n)$ est solution de (E).
+
+\begin{itemize}
+
+\item Pour $n=0$: $x_0=3$ et $y_0=1$ donc $x_0^2-8y_0^2=9-8=1$ donc $(x_0\,;\,y_0)$ est solution de (E).
+
+La propriété est vraie au rang 0.
+
+\item On suppose que la propriété est vraie à un rang $p$ ($p\geqslant 0$) c'est-à-dire que $(x_p\,;\,y_p)$ est solution de (E); c'est l'hypothèse de récurrence.
+
+On veut démontrer que $(x_{p+1}\,;\,y_{p+1})$ est solution de (E).
+
+On a vu dans la question précédente que si $(x\,;\, y)$ était solution de (E), alors $(x'\,;\, y')$ défini par
+$\begin{pmatrix}x'\\y'\end{pmatrix} =  A\begin{pmatrix}x\\y\end{pmatrix}$
+est aussi solution de (E).
+
+Comme $(x_{n}\,;\,y_{n})$ est solution de (E), on peut dire que $(x_{n+1}\,;\,y_{n+1})$ est solution de (E) puisque $\begin{pmatrix}x_{n+1}\\y_{n+1}\end{pmatrix} =  A\begin{pmatrix}x_n\\y_n\end{pmatrix}$.
+Donc la propriété est vraie au rang $p+1$.
+
+\item La propriété est vraie au rang 0; elle est héréditaire. Donc elle est vraie pour tout $n$.
+
+\end{itemize}
+
+Pour tout entier naturel $n$, le couple $(x_n\,;\,y_n)$ est solution de (E).}
+\end{enumerate}
+\texte{\textbf{Partie D : retour au problème initial}}
+\question{À l'aide des parties précédentes, déterminer un nombre triangulaire supérieur à 2015 qui est le carré d'un entier.}
+\reponse{On cherche un nombre triangulaire supérieur à 2015 qui est le carré d'un entier.
+
+\begin{itemize}
+
+\item On cherche $n$ entier naturel tel que: $1+2+3+ \ldots +n \geqslant 2015$.\\
+Ce qui équivaut à $\dfrac{n(n+1)}{2}\geqslant 2015 \iff n^2+n-4030\geqslant 0$.
+
+L'équation $x^2+x-4030=0$ a pour solutions $\dfrac{-1-7\displaystyle\sqrt{329}}{2}\approx -63,98$ et $\dfrac{-1+7\displaystyle\sqrt{329}}{2}\approx 62,98$.\\[5pt]
+Pour que le nombre triangulaire soit supérieur à 2015, il faut que $n\geqslant 63$.
+
+\item Dans la partie \textbf{A} on a vu qu'un nombre triangulaire $1+2+\ldots +n$ était un carré si et seulement s'il existait un entier $p$ tel que $(2n+1)^2-8p^2=1$.
+
+\item Dans la partie \textbf{C} on a déterminé une suite de couples $(x_n\,;\,y_n)$ qui étaient tous solutions de l'équation $x^2 - 8y^2 = 1$.
+
+\item On va donc chercher $n\geqslant 63$ tel que $(2n + 1)^2 - 8p^2=1$; si $n\geqslant 63$, alors $2n+1\geqslant 127$. 
+
+Ce qui revient à chercher les couples $(x_n\,;\,y_n)$ solutions de (E) avec $x_n\geqslant 127$.
+
+\item En partant de 
+$\begin{pmatrix} 3\\1 \end{pmatrix}$ 
+et en multipliant successivement par la matrice $A$, on trouve comme solutions
+$\begin{pmatrix} 17\\6 \end{pmatrix}$, 
+$\begin{pmatrix} 99\\35 \end{pmatrix}$, 
+$\begin{pmatrix} 577\\204 \end{pmatrix}$ \ldots 
+
+\item $577 = 2\times 288 +1$ donc un nombre triangulaire supérieur à 2015 est $1+2+3+ \ldots + 288 = \dfrac{288\times 289}{2} = 41\,616$.
+
+\item On peut vérifier que $41\,616 = 204^2$ (résultat en conformité avec la question \textbf{A. 2. a.}).
+
+\end{itemize}}
+}

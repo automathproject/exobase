@@ -1,0 +1,198 @@
+\uuid{qv6u}
+\titre{Bac S – Centres étrangers 8 juin 2016 – Exercice 4}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Divisibilité, division euclidienne}
+\theme{baccalauréat S, annales APMEP, spécialité, matrices}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{\textbf{Candidat/e/s ayant choisi la spécialité mathématique}
+
+Le but de cet exercice est d'étudier, sur un exemple, une méthode de chiffrement publiée en 1929 par le mathématicien et cryptologue Lester Hill. Ce chiffrement repose sur la donnée d'une matrice $A$, connue  uniquement de l'émetteur et du destinataire.
+
+Dans tout l'exercice,  on note $A$ la matrice définie par : $A = \begin{pmatrix}5&2\\7&7\end{pmatrix}$.
+
+\textbf{Partie A -- Chiffrement de Hill}
+
+Voici les différentes étapes de chiffrement pour un mot comportant un nombre pair de lettres :
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|l|X|}\hline
+Étape 1&On divise le mot en blocs de deux lettres consécutives puis, pour chaque bloc, on
+effectue chacune des étapes suivantes.\\ \hline
+Étape 2&On associe aux deux lettres du bloc les deux entiers $x_1$ et $x_2$ tous deux compris entre 0
+et 25, qui correspondent aux deux lettres dans le même ordre, dans le tableau suivant :
+
+\begin{tabular}{|*{13}{c|}}\hline
+A	&B	&C 	&D 	&E 	&F 	&G 	&H 	&I 	&J 	&K 	&L 	&M\\ \hline
+0	&1 	&2 	&3 	&4 	&5 	&6 	&7 	&8 	&9 	&10 &11 &12\\ \hline\hline
+N	&O 	&P 	&Q	&R 	&S 	&T 	&U 	&V	&W 	&X	&Y 	&Z\\ \hline
+13 	&14 &15 &16 &17 &18 &19 &20 &21	&22 &23 &24 &25\\ \hline
+\end{tabular}
+\\ \hline
+Étape 3& On transforme la matrice $X = \begin{pmatrix}x_1\\times_2\end{pmatrix}$ en la matrice $Y = \begin{pmatrix}y_1\\y_2\end{pmatrix}$ vérifiant $Y = A X$.\\ \hline
+Étape 4&On transforme la matrice $Y = \begin{pmatrix}y_1\\y_2\end{pmatrix}$ en la matrice $R = \begin{pmatrix}r_1\\r_2\end{pmatrix}$, où $r_1$ est le reste de la division euclidienne de $y_1$ par 26 et $r_2$ celui de la division euclidienne de $y_2$ par 26.\\ \hline
+Étape 5&On associe aux entiers $r_1$ et $r_2$ les deux lettres correspondantes du tableau de l'étape 2.
+
+Le bloc chiffré est le bloc obtenu en juxtaposant ces deux lettres.\\ \hline
+\end{tabularx}
+\end{center}}
+\question{\textbf{Question :} utiliser la méthode de chiffrement exposée pour chiffrer le mot «~HILL~».}
+\reponse{D'une part :
+\[\text{HI}\longrightarrow\begin{pmatrix}H\\I\end{pmatrix}\longrightarrow\begin{pmatrix}x_1\\times_2\end{pmatrix}=\begin{pmatrix}7\\8\end{pmatrix}
+\longrightarrow\begin{pmatrix}y_1\\y_2\end{pmatrix}=\begin{pmatrix}5&2\\7&7\end{pmatrix}\begin{pmatrix}7\\8\end{pmatrix}=\begin{pmatrix}51\\105\end{pmatrix}\longrightarrow\begin{pmatrix}r_1\\r_2\end{pmatrix}=\begin{pmatrix}25\\1\end{pmatrix}\longrightarrow\begin{pmatrix}Z\\B\end{pmatrix}\]
+D'autre part :
+\[\text{LL}\longrightarrow\begin{pmatrix}L\\L\end{pmatrix}\longrightarrow\begin{pmatrix}x_1\\times_2\end{pmatrix}=\begin{pmatrix}11\\11\end{pmatrix}
+\longrightarrow\begin{pmatrix}y_1\\y_2\end{pmatrix}=\begin{pmatrix}5&2\\7&7\end{pmatrix}\begin{pmatrix}11\\11\end{pmatrix}=\begin{pmatrix}77\\154\end{pmatrix}\longrightarrow\begin{pmatrix}r_1\\r_2\end{pmatrix}=\begin{pmatrix}25\\24\end{pmatrix}\longrightarrow\begin{pmatrix}Z\\Y\end{pmatrix}\]
+\[\text{Le mot HILL est chiffré par le mot ZBZY}\]}
+\texte{\textbf{Partie B - Quelques outils mathématiques nécessaires au déchiffrement}}
+\begin{enumerate}
+  \item
+  \texte{Soit $a$ un entier relatif premier avec 26.}
+  \question{Démontrer qu'il existe un entier relatif $u$ tel que $u \times a \equiv  1 \:\text{modulo}\: 26$.}
+  \reponse{Puisque $a$ et $26$ sont premiers entre eux, alors, d'après le théorème de Bézout, il existe deux entiers u et v tels que 
+\[au+26v=1\]
+Puisque $26\equiv 0\mod 26$, alors $26v\equiv 26\times 0\mod 26$, soit $26v\equiv 0\mod 26$.
+
+En ajoutant au à chacun des deux membres de la congruence précédente, on obtient : 
+\[au+26v\equiv au\mod 26\]
+soit \[au\equiv 1\mod 26\]
+\[\text{P.G.C.D\;(a,26)=1}\;\Longrightarrow\;\exists u\in\Z\quad a\times u\equiv 1\mod 26 \]}
+  \item
+  \texte{On considère l'algorithme suivant :
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|l|X|}\hline
+VARIABLES :	&$a, u$, et $r$ sont des nombres ($a$ est naturel et premier avec 26)\\
+TRAITEMENT :&Lire $a$\\
+			&$u$ prend la valeur 0, et $r$ prend la valeur 0\\
+			&Tant que $r \ne  1$\\
+			&\hspace{0.8cm}$u$ prend la valeur $u + 1$\\
+			&$\hspace{0.8cm}r$ prend la valeur du reste de la division euclidienne de $u \times a$ par 26
+\\
+			&Fin du Tant que\\
+SORTIE 		&Afficher $u$\\ \hline
+\end{tabularx}
+\end{center}
+
+On entre la valeur $a = 21$ dans cet algorithme.}
+  \begin{enumerate}
+    \item
+    \question{Reproduire sur la copie et compléter le tableau suivant, jusqu'à l'arrêt de l'algorithme.
+
+\begin{center}
+\begin{tabularx}{0.7\linewidth}{|*{4}{>{\centering \arraybackslash}X|}X}\hline
+$u$&0&1&2&\ldots\\ \hline
+$r$&0&21&\ldots&\ldots\\ \hline
+\end{tabularx}
+\end{center}}
+    \reponse{~\par
+\begin{center}
+\begin{tabular}{*{7}{|c}|}
+\hline
+u&0&1&2&3&4&5\\
+\hline
+r&0&21&16&11&6&1\\
+\hline
+\end{tabular}
+\end{center}}
+    \item
+    \question{En déduire que $5 \times 21 \equiv 1 \:\:\text{modulo}\:\: 26$.}
+    \reponse{L'algorithme affiche 5, qui est donc le plus petit entier u tel que $a\times u\equiv 1\mod 26$.
+Par suite :
+\[5\times 21\equiv 1\mod 26\]}
+  \end{enumerate}
+  \item
+  \texte{On rappelle que $A$ est la matrice $A = \begin{pmatrix}5&2\\7&7\end{pmatrix}$ et on note $I$ la matrice : $I = \begin{pmatrix}1&0\\0&1\end{pmatrix}$.}
+  \begin{enumerate}
+    \item
+    \question{Calculer la matrice $12A - A^2$.}
+    \reponse{$\begin{array}{lcl}
+12A-A^2&=&12\begin{pmatrix}5&2\\7&7\end{pmatrix}-\begin{pmatrix}5&2\\7&7\end{pmatrix}\begin{pmatrix}5&2\\7&7\end{pmatrix}\\
+&&\\
+&=&12\begin{pmatrix}5&2\\7&7\end{pmatrix}-\begin{pmatrix}5\times 5+2\times 7& 5\times 2+2\times 7\\7\times5+7\times 7&7\times2+7\times7\end{pmatrix}\\
+&&\\
+&=&\begin{pmatrix}60&24\\84&84\end{pmatrix}-\begin{pmatrix}39&24\\84&63\end{pmatrix}\\
+&&\\
+&=&\begin{pmatrix}21&0\\0&21\end{pmatrix}\\
+&&\\
+&=&21\times I\\
+\end{array}$}
+    \item
+    \question{En déduire la matrice $B$ telle que $BA = 21I$.}
+    \reponse{L'égalité $12A-A^2=21I$ s'écrit $(12I-A)\times A=21I$. Par suite : 
+\[B=12I-A\]}
+    \item
+    \question{Démontrer que si $A X = Y$, alors $21 X = B Y$.}
+    \reponse{Supposons :
+\[A\times X=Y\]
+Multiplions chacun des deux membres de l'égalité (à gauche) par B :
+\[B\times A\times X=B\times Y\]
+Puisque $BA=21I$, l'égalité ci-dessus s'écrit :
+\[21X=BY\]
+On a prouvé :
+\[AX=Y\Longrightarrow 21X=BY\]}
+  \end{enumerate}
+\end{enumerate}
+\texte{\textbf{Partie C - Déchiffrement}
+	
+\medskip
+
+On veut déchiffrer le mot VLUP.
+
+On note $X = \begin{pmatrix}x_1\\times_2\end{pmatrix}$ la matrice associée, selon le tableau de correspondance, à un bloc de deux lettres
+avant chiffrement, et $Y = \begin{pmatrix}y_1\\y_2\end{pmatrix}$ la matrice définie par l'égalité : $Y =  A X = \begin{pmatrix}5&2\\7&7\end{pmatrix}X$.
+
+Si $r_1$ et $r_2$ sont les restes respectifs de $y_1$ et $y_2$ dans la division euclidienne par 26, le bloc de deux lettres après chiffrement est associé à la matrice $R = \begin{pmatrix}r_1\\r_2\end{pmatrix}$.}
+\begin{enumerate}
+  \item
+  \question{Démontrer que : $\left\{\begin{array}{l c l}
+21x_1 &=& \phantom{-}7y_1 - 2y_2\\
+21x_2 &=&- 7y_1 + 5 y_2
+\end{array}\right.$}
+  \reponse{Puisque, par hypothèse, Y=AX, on en déduit, d'après la partie précédente :
+\[21X=BY\]
+où B est la matrice $12I-A=\begin{pmatrix}12&0\\0&12\end{pmatrix}-\begin{pmatrix}5&2\\7&7\end{pmatrix}=\begin{pmatrix}7&-2\\-7&5\end{pmatrix}$
+\par\medskip
+$\bullet\;$On a d'une part $21X=\begin{pmatrix}21x_1\\21x_2\end{pmatrix}$
+
+$\bullet\;$D'autre part :
+
+$
+BY=\begin{pmatrix}7&-2\\-7&5\end{pmatrix}\begin{pmatrix}y_1\\y_2\end{pmatrix}=\begin{pmatrix}7y_1-2y_2\\-7y_1+5y_2\end{pmatrix}$ 
+On en déduit :
+\[\left\{\begin{array}{l}21x_1=7y_1-2y_2\\ 21x_2=-7y_1+5y_2\end{array}\right.\]}
+  \item
+  \question{En utilisant la question B .2., établir que: $\left\{\begin{array}{l c l r}
+x_1	&\equiv&9r_1 + 16r_2 \:\:&\text{modulo}\: 26\\
+x_2 &\equiv&17r_1 + 25r_2 \:\:&\text{modulo}\: 26
+\end{array}\right.$}
+  \reponse{Multiplions chacune des deux égalités ci-dessus par 5 :
+\[\left\{\begin{array}{l}105x_1=35y_1-10y_2\\ 105x_2=-35y_1+25y_2\end{array}\right.\]
+
+$\bullet\;$Prouvons : $x_1\equiv 9r_1+16r_2\mod 26$ :
+
+Puisque $105\equiv 1\mod 26$, alors \[105x_1\equiv x_1\mod 26\;(a)\]
+
+De $\left\{\begin{array}{l}35\equiv 9\mod 26\\ \text{et}\\ y_1\equiv r_1\mod 26\end{array}\right.$, on déduit, par produit : $35y_1\equiv 9r_1\mod 26\;(1)$.
+
+De $\left\{\begin{array}{l}-10\equiv 16\mod 26\\ \text{et}\\ y_2\equiv r_2\mod 26\end{array}\right.$, on déduit, par produit : $-10y_2\equiv 16r_2\mod 26\;(2)$.
+
+En ajoutant membre à membre les congruences (1) et (2), on obtient \[35y_1-10y_2\equiv 9r_1+16r_2\mod 26\;(b)\]
+
+De (a) et (b) on déduit :
+\[x_1\equiv 9r_1+16r_2\mod 26\]
+$\bullet\;$Un raisonnement analogue montre que
+\[x_2\equiv 17r_1+25r_2\mod 26\]}
+  \item
+  \question{Déchiffrer le mot VLUP, associé aux matrices $\begin{pmatrix}21\\11\end{pmatrix}$ et $\begin{pmatrix}20\\15\end{pmatrix}$.}
+  \reponse{\[VL\rightarrow\begin{pmatrix}r_1\\r_2\end{pmatrix}=\begin{pmatrix}21\\11\end{pmatrix}\rightarrow\begin{pmatrix}9r_1+16r_2\\17r_1+25r_2\end{pmatrix}=\begin{pmatrix}365\\632\end{pmatrix}\rightarrow\begin{pmatrix}1\\8\end{pmatrix}\rightarrow BI\]
+\[UP\rightarrow\begin{pmatrix}r_1\\r_2\end{pmatrix}=\begin{pmatrix}20\\15\end{pmatrix}\rightarrow\begin{pmatrix}9r_1+16r_2\\17r_1+25r_2\end{pmatrix}=\begin{pmatrix}420\\715\end{pmatrix}\rightarrow\begin{pmatrix}4\\13\end{pmatrix}\rightarrow EN\]
+\[\text{VLUP code le mot BIEN}\]}
+\end{enumerate}
+}

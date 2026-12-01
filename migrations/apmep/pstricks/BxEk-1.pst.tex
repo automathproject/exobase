@@ -1,0 +1,15 @@
+\def\xmin {-1}   \def\xmax {5}
+\def\ymin {-3}   \def\ymax {4}
+\psset{unit=0.8cm,PtNameMath=false}
+\begin{pspicture*}(\xmin,\ymin)(\xmax,\ymax)
+\psgrid[subgriddiv=1, griddots=10, gridlabels=0, gridcolor=black] 
+\psaxes[arrowsize=3pt 3, ticksize=-2pt 2pt, labels=none](0,0)(\xmin,\ymin)(\xmax,\ymax)
+\uput[dl](0,0){O}
+\psaxes[ linewidth=1.8pt]{->}(0,0)(1,1)
+\uput[d](0.5,0){$\vect{u}$} \uput[l](0,0.5){$\vect{v}$}
+\pstGeonode[PosAngle={-60,150,0}](4,0){B}(0,-2){C}(0,3){A}
+\pstLineAB[nodesep=-1]{B}{C}
+\psset{PointNameA=none,PointNameB=none,PointSymbolA=none,PointSymbolB=none}
+\pstMediatorAB[nodesep=-3,CodeFig=true,CodeFigColor=red,linecolor=red,RightAngleSize=0.2]{C}{B}{I}{M_I}
+\rput(3,-2){$\Delta$}
+\end{pspicture*}

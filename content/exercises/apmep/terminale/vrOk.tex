@@ -1,0 +1,121 @@
+\uuid{vrOk}
+\titre{Bac S – Métropole et La Réunion, 22 juin 2015 – Exercice 3}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Géométrie}
+\theme{baccalauréat S, annales APMEP, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\begin{enumerate}
+  \item
+  \question{Résoudre dans l'ensemble $\C$ des nombres complexes l'équation (E) d'inconnue $z$ :
+
+\[z^2 - 8z + 64 = 0.\]}
+  \reponse{Soit l'équation $z^2 - 8z + 64 = 0$.
+
+\noindent $\Delta=64-4\times 64=-3\times 64<0$.
+
+\noindent L'équation a deux solutions complexes conjuguées :
+
+\noindent $z_1=\dfrac{8+\mathrm{i}\sqrt{3\times 64}}{2}=\boxed{4+4\mathrm{i}\sqrt{3}}$ et $z_2=\overline{z_1}=\boxed{4-4\mathrm{i}\sqrt{3}}$.
+
+Le plan complexe est muni d'un repère orthonormé direct $\left(O~;~\overrightarrow{u}~;~\overrightarrow{v}\right)$.}
+  \item
+  \texte{Le plan complexe est muni d'un repère orthonormé direct $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$.}
+  \texte{On considère les points A, B et C d'affixes respectives $a = 4 + 4\text{i}\sqrt{3}$,\:
+
+$b = 4 - 4\text{i}\sqrt{3}$ et $c = 8\text{i}$.}
+  \begin{enumerate}
+    \item
+    \question{Calculer le module et un argument du nombre $a$.}
+    \reponse{(figure à la fin de l'exercice)
+
+ 
+		$\vert a\vert=\vert 4+4\mathrm{i}\sqrt{3}\vert=4\vert1+\mathrm{i}\sqrt{3}\vert=4\times 2=\boxed{8}$.
+
+		On en déduit $a=8\left(\dfrac{1}{2}+\mathrm{i}\dfrac{\sqrt{3}}{2}\right)=8\mathrm{e}^{\mathrm{i}\frac\pi{3}}$. Un argument de $a$ est donc $\dfrac{\pi}{3}$.}
+    \item
+    \question{Donner la forme exponentielle des nombres $a$ et $b$.}
+    \reponse{On a trouvé $a=8\mathrm{e}^{\mathrm{i}\frac\pi3}$ et  $b = \overline{a}=8\mathrm{e}^{-\mathrm{i}\frac{\pi}{3}}$.}
+    \item
+    \question{Montrer que les points A, B et C sont sur un même cercle de centre O dont on déterminera le rayon.}
+    \reponse{$\vert a\vert=8$~;~$\vert b\vert=\left\vert \overline{a}\right\vert=\vert a\vert=8$ et $\vert c\vert=\vert8\mathrm{i}\vert=8$. Les points A, B et C sont donc sur le cercle de centre 0 et de rayon 8.}
+    \item
+    \question{Placer les points A, B et C dans le repère $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$.}
+    \reponse{Voir la figure ci-dessous.
+\begin{center}
+
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+\clip (-9,-9) rectangle (9,9);
+\fill[cyan!40,opacity=0.3] (0,0)--(4,4)--(-1.4641016151377544,5.464101615137755)--cycle;
+\draw[gray] (-9,-9) grid (9,9);
+\draw (0,0) circle (8);
+\draw (-4,6.92820323027551)--(4,-6.928203230275509);
+\draw (8,0)--(0,8);
+\draw (-6.928203230275509,4)--(4,6.928203230275509);
+\draw[color={rgb,1:red,0.6;green,0.2;blue,0}] (0,0)--(4,4)--(-1.4641016151377544,5.464101615137755)--cycle;
+\foreach \p/\n/\pos in {{4,6.928203230275509}/A/above right,{4,-6.928203230275509}/B/above right,{0,8}/C/above right,{-4,6.92820323027551}/A'/above right,{8,0}/B'/above right,{-6.928203230275509,4}/C'/above right,{0,0}/{O=R}/above right}{
+ \fill[blue] (\p) circle (1.5pt);
+ \node[blue,\pos,inner sep=1pt] at (\p) {$\n$};}
+\foreach \p/\n in {{4,4}/S,{-1.4641016151377544,5.464101615137755}/T}{
+ \fill[darkgray] (\p) circle (1.5pt);
+ \node[darkgray,above right,inner sep=1pt] at (\p) {$\n$};}
+\draw[line width=2pt,-{Stealth[length=6pt,width=6pt]}] (-9,0)--(9,0);
+\draw[line width=2pt,-{Stealth[length=6pt,width=6pt]}] (0,-9)--(0,9);
+\foreach \i in {-8,-6,-4,-2,2,4,6,8}{
+ \draw (\i,0.15)--(\i,-0.15) node[below,font=\scriptsize]{$\i$};
+ \draw (0.15,\i)--(-0.15,\i) node[left,font=\scriptsize]{$\i$};}
+\end{tikzpicture}
+\end{center}}
+  \end{enumerate}
+  \item
+  \texte{Pour la suite de l'exercice, on pourra s'aider de la figure de la question \textbf{2. d.} complétée au fur et à mesure de l'avancement des questions.}
+  \texte{On considère les points A$'$, B$'$ et C$'$ d'affixes respectives $a' = a \text{e}^{\text{i}\frac{\pi}{3}}$, $b' = b\text{e}^{\text{i}\frac{\pi}{3}}$ et $c' = c\text{e}^{\text{i}\frac{\pi}{3}}$.}
+  \begin{enumerate}
+    \item
+    \question{Montrer que $b' = 8$.}
+    \reponse{$b'=b\mathrm{e}^{\mathrm{i}\frac\pi3}=8\mathrm{e}^{-\mathrm{i}\frac\pi3}\times \mathrm{e}^{\mathrm{i}\frac\pi3}=\boxed{8}$.}
+    \item
+    \question{Calculer le module et un argument du nombre $a'$.}
+    \reponse{$\vert a' \vert=\left\vert a\mathrm{e}^{\mathrm{i}\frac\pi3} \right\vert=\vert a \vert\times \left\vert \mathrm{e}^{\mathrm{i}\frac\pi3} \right\vert=\vert a \vert=\boxed{8}$ car $\left\vert \mathrm{e}^{\mathrm{i}\theta}\right \vert=1$ pour tout $\theta$ réel.
+
+		$\arg(a')=\arg\left(a\mathrm{e}^{\mathrm{i}\frac\pi3}\right)=\arg(a)+\arg\left(\mathrm{e}^{\mathrm{i}\frac\pi3}\right)=\dfrac{\pi}{3}+\dfrac{\pi}{3}=\boxed{\dfrac{2\pi}{3}}$}
+  \end{enumerate}
+\end{enumerate}
+\texte{Pour la suite on admet que $a' = -4 + 4\text{i}\sqrt{3}$ et $c' = - 4\sqrt{3} + 4\text{i}$.}
+\begin{enumerate}
+  \item
+  \texte{On admet que si $M$ et $N$ sont deux points du plan d'affixes respectives $m$ et $n$ alors le milieu $I$ du segment $[MN]$ a pour affixe $\dfrac{m + n}{2}$ et la longueur $MN$ est égale à $|n - m|$.}
+  \begin{enumerate}
+    \item
+    \texte{On note $r$, $s$ et $t$ les affixes des milieux respectifs R, S et T des segments [A$'$B],\: [B$'$C] et [C$'$A].}
+    \question{Calculer $r$ et $s$. On admet que $t = 2 - 2\sqrt{3} + \text{i}\left(2 + 2\sqrt{3}\right)$.}
+    \reponse{On a : $r=\dfrac{a'+b}{2}=\dfrac{-4+4\mathrm{i}\sqrt{3}+4-4\mathrm{i}\sqrt{3}}{2}=\boxed{0}$.
+
+\noindent $s=\dfrac{b'+c}{2}=\dfrac{8+8\mathrm{i}}{2}=4+4\mathrm{i}$.
+
+\noindent On a admis que $t = 2 - 2\sqrt{3} + \text{i}\left(2 + 2\sqrt{3}\right)$.}
+    \item
+    \question{Quelle conjecture peut-on faire quant à la nature du triangle RST ? Justifier ce résultat.}
+    \reponse{Il semble que le triangle RST soit équilatéral.
+
+\begin{enumerate}[$\bullet$]
+\item 		$RS=\vert s-r \vert=\vert 4+4\mathrm{i} \vert=4\vert 1+\mathrm{i} \vert=\boxed{4\sqrt{2}}$.
+
+\item $ST=\vert t-s \vert=\vert -2-2\sqrt{3}+\mathrm{i}\left(-2+2\sqrt{3}\right) \vert=2\vert -1-\sqrt{3}+\mathrm{i}\left(-1+\sqrt{3}\right) \vert\\
+=2\sqrt{\left(-1-\sqrt{3}\right)^2+\left(-1+\sqrt{3}\right)^2}=2\sqrt{\left(1+2\sqrt{3}+3+1-2\sqrt{3}+3\right)}=2\sqrt{8}\\
+=\boxed{4\sqrt{2}}$.
+
+\item $RT=\vert t-r \vert=\vert -2-2\sqrt{3}+\mathrm{i}(-2+2\sqrt{3}) \vert\\
+=2\vert -1-\sqrt{3}+\mathrm{i}(-1+\sqrt{3}) \vert=2\sqrt{1+2\sqrt{3}+3+1-2\sqrt{3}+3}=2\sqrt{8}\\
+=\boxed{4\sqrt{2}}$.
+\end{enumerate}
+$RS=ST=RT=4\sqrt{2}$ donc le triangle RST est \textbf{équilatéral}.}
+  \end{enumerate}
+\end{enumerate}
+}

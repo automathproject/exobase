@@ -1,0 +1,136 @@
+\uuid{ltxM}
+\titre{Bac S – Polynésie, 12 juin 2015 – Exercice 5}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{baccalauréat S, annales APMEP, spécialité, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{On considère la matrice $A = \begin{pmatrix}-4&6\\- 3& 5\end{pmatrix}$.}
+\begin{enumerate}
+  \item
+  \texte{On appelle $I$ la matrice identité d'ordre 2.}
+  \question{Vérifier que $A^2 = A + 2I$.}
+  \reponse{$A^2 = \begin{pmatrix}16 -18&-24+30\\12-15&-18+25\end{pmatrix} = \begin{pmatrix}- 2&6\\- 3&7\end{pmatrix}$
+
+$A + 2I 
+= \begin{pmatrix}-4&6\\- 3& 5\end{pmatrix} + 
+\begin{pmatrix}2 & 0 \\- 0 & 2\end{pmatrix}
+= \begin{pmatrix}-4 + 2&6\\- 3& 5 + 2\end{pmatrix} = \begin{pmatrix}- 2&6\\- 3&7\end{pmatrix} = A^2$}
+  \item
+  \question{En déduire une expression de $A^3$ et une expression de $A^4$ sous la forme 
+
+$\alpha A + \beta I$ où $\alpha$ et $\beta$ sont des réels.}
+  \reponse{En partant de l'égalité $A^2 = A + 2I$, on obtient en multipliant chaque membre par $A$ :
+
+$A^3 = A(A + 2I) = A^2 + 2A = A + 2I + 2A = 3A + 2I$ et on recommence:
+
+$A^4 = A\times A^3 = A(3A + 2I) = 3A^2 + 2A = 3(A + 2I) + 2A = 5A + 6I$}
+  \item
+  \texte{On considère les suites $\left(r_n\right)$ et $\left(s_n\right)$ définies par $r_0 = 0$ et $s_0 = 1$ et, pour tout entier naturel $n$,
+
+\[\left\{\begin{array}{l c l}
+r_{n+1}&=&\phantom{2}r_n + s_n\\
+s_{n+1}&=&2r_n
+\end{array}\right.\]}
+  \question{Démontrer que, pour tout entier naturel $n,\: A^n = r_nA + s_nI$.}
+  \reponse{\begin{itemize}
+
+\item 
+\emph{Initialisation:} Pour $n = 0$, \: $A^0 = I  = 0A  + 1I = r_0A + s_0I$. La relation est vraie au rang $0$.
+
+\item
+\emph{Hérédité:} Supposons qu'il existe un naturel $p$ tel que $A^p = r_pA + s_pI$.
+En multipliant chaque membre par $A$, on obtient :
+
+$A \times A^p = A\left(r_pA + s_pI \right) \iff A^{p+1} = r_pA^2 + s_pA = r_p(A + 2I) + s_pA = $
+
+$\left(r_p + s_p \right)A + 2r_pI = r_{p+1}A + s_{p+1}I$ : la relation est donc vraie au rang $p + 1$.
+
+\item
+On a donc démontré par récurrence que, pour tout entier naturel $n$,\:
+
+$ A^n = r_nA + s_nI$.
+
+\end{itemize}}
+  \item
+  \question{Démontrer que la suite $\left(k_n\right)$ définie pour tout entier naturel $n$ par
+$k_n = r_n - s_n$ est géométrique de raison $- 1$. 
+
+En déduire, pour tout entier naturel $n$, une expression explicite de $k_n$ en fonction de $n$.}
+  \reponse{On a pour tout entier naturel $n$ non nul :
+
+$k_{n+1} = r_{n + 1} - s_{n + 1} = r_n + s_n - 2r_n = s_n - r_n = -\left(r_n - s_n\right) = - k_n$.
+
+L'égalité $k_{n+1}  = - k_n$ montre que la suite $\left(k_n\right)$ est géométrique de raison $- 1$.
+
+On sait qu'alors $k_n = k_0(- 1)^n = - (- 1)^n$.}
+  \item
+  \texte{On admet que la suite $\left(t_n\right)$ définie pour tout entier naturel $n$ par
+
+$t_n = r_n + \dfrac{(- 1)^n}{3}$ est géométrique de raison 2.}
+  \question{En déduire, pour tout entier naturel $n$, une expression explicite de $t_n$ en fonction de $n$.}
+  \reponse{$r_1=r_0+s_0=1$
+donc $t_1 = r_1 + \dfrac{(- 1)^1}{3} = 1 - \dfrac{1}{3} = \dfrac{2}{3}$
+
+On sait qu'alors pour tout $n\geqslant 1$, $t_n = t_1\times 2^{n-1} = \dfrac{2}{3}\,2^{n - 1} = \dfrac{1}{3}\,2^n$}
+  \item
+  \question{Déduire des questions précédentes, pour tout entier naturel $n$, une expression explicite de $r_n$ et $s_n$ en fonction de $n$.}
+  \reponse{On a donc $r_n = t_n - \dfrac{(- 1)^n}{3} = \dfrac{1}{3}\,2^{n} - \dfrac{(- 1)^n}{3}$
+
+Pour tout $n\geqslant 1$, $k_n=r_n-s_n$ et $k_n=-(-1)^n$; on en déduit que 
+
+$s_n=r_n + (-1)^n = \dfrac{1}{3}\,2^n - \dfrac{1}{3}(-1)^n + (-1)^n = \dfrac{1}{3}\,2^n + \dfrac{2}{3}(-1)^n$}
+  \item
+  \question{En déduire alors, pour tout entier naturel $n$, une expression des coefficients de la matrice $A^n$.}
+  \reponse{$A^n=r_n A + s_n I$ donc
+$A_n
+=
+\begin{pmatrix}
+-4 r_n & 6 r_n \\ -3 r_n & 5 r_n 
+\end{pmatrix}
++
+\begin{pmatrix}
+s_n & 0 \\ 0 & s_n
+\end{pmatrix}
+=
+\begin{pmatrix}
+-4 r_n + s_n & 6 r_n \\ -3 r_n & 5 r_n + s_n
+\end{pmatrix}$
+
+\begin{itemize}
+
+\item
+$- 4r_n + s_n = -\dfrac{4}{3}\,2^n +\dfrac{4}{3}\,(-1)^n + \dfrac{1}{3}\,2^n + \dfrac{2}{3}\,(-1)^n
+= -2^n+2(-1)^n$
+
+\item
+$6r_n =  \dfrac{6}{3}\,2^n -\dfrac{6}{3}\,(-1)^n
+= 2^{n+1} -2(-1)^n$
+
+\item
+$- 3r_n = -3\left ( \dfrac{1}{3}\,2^n - \dfrac{1}{3}\,(-1)^n\right )
+= -2^n+(-1)^n$
+
+\item
+$5r_n + s_n = \dfrac{5}{3}\,2^n - \dfrac{5}{3}(-1)^n + \dfrac{1}{3}\,2^n + \dfrac{2}{3}(-1)^n
+= 2\times 2^n - (-1)^n = 2^{n+1}- (-1)^n$
+
+\end{itemize}
+
+Conclusion: 
+$A^n = 
+\begin{pmatrix}
+-2^n+2(-1)^n
+& 2^{n+1} -2(-1)^n
+\\
+-2^n+(-1)^n
+& 2^{n+1}- (-1)^n
+\end{pmatrix}$}
+\end{enumerate}
+}

@@ -1,0 +1,397 @@
+\uuid{dTLG}
+\titre{Bac S – Métropole 12 septembre 2016 – Exercice 3}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{baccalauréat S, annales APMEP, spécialité}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{On dispose d'un dé équilibré à 6 faces numérotées de 1 à 6 et de 3 pièces A, B et C ayant chacune un côté pile et un côté face. 
+
+Un jeu consiste à lancer une ou plusieurs fois le dé.
+
+Après chaque lancer de dé, si l'on obtient 1 ou 2, alors on retourne la pièce A, si l'on obtient 3 ou 4, alors on retourne la pièce B et si l'on obtient 5 ou 6, alors on retourne la pièce C.
+
+Au début du jeu, les 3 pièces sont toutes du côté face.}
+\begin{enumerate}
+  \item
+  \texte{Dans l'algorithme ci-dessous, 0 code le côté face et 1 code le côté pile. Si $a$ code un côté de la pièce A, alors $1 - a$ code l'autre côté de la pièce A.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|lX|}\hline
+\textbf{Variables :}	&$a$, $b$, $c$, $d$, $s$ sont des entiers naturels\\
+						&$i$, $n$ sont des entiers supérieurs ou égaux à 1\\
+\textbf{Initialisation :}&$a$ prend la valeur $0$\\
+						&$b$ prend la valeur 0\\
+						&$c$ prend la valeur 0\\
+						&Saisir $n$\\
+\textbf{Traitement :}	& Pour $i$ allant de $1$ à $n$ faire\\
+						&\begin{tabular}{|l}
+$d$ prend la valeur d'un entier aléatoire compris\\
+ entre 1 et 6\\
+Si $d \leqslant 2$\\
+\hspace{0.5cm}	\begin{tabular}{|l}
+alors $a$ prend la valeur $1 - a$\\
+sinon Si $d \leqslant 4$\\
+\hspace{1.5cm}\begin{tabular}{|l} alors $b$ prend la valeur $1 - b$\\
+sinon $c$ prend la valeur $1 - c$
+				\end{tabular}\\				
+\hspace{1cm}FinSi\\
+				\end{tabular}\\
+FinSi\\
+$s$ prend la valeur $a + b + c$\\
+\end{tabular}\\
+&FinPour\\
+\textbf{Sortie :}&Afficher $s$\\ \hline
+\end{tabularx}
+\end{center}}
+  \begin{enumerate}
+    \item
+    \question{On exécute cet algorithme en saisissant $n = 3$ et en supposant que les valeurs aléatoires générées successivement pour $d$ sont 1 ; 4 et 2. Recopier et compléter le tableau donné ci-dessous contenant l'état des variables au cours de l'exécution de l'algorithme :
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.2cm,y=0.6cm]
+\foreach \i in {0,...,5} \draw (-3,\i)--(6,\i);
+\foreach \i in {0,...,6} \draw (\i,0)--(\i,5);
+\draw (-3,0)--(-3,5);
+\node[right] at (-3,0.5) {\small 3\textsuperscript{e} passage boucle Pour};
+\node[right] at (-3,1.5) {\small 2\textsuperscript{e} passage boucle Pour};
+\node[right] at (-3,2.5) {\small 1\textsuperscript{er} passage boucle Pour};
+\node[right] at (-3,3.5) {\small initialisation};
+\node[right] at (-3,4.5) {\small variables};
+\node at (0.5,4.5) {$i$};
+\node at (1.5,4.5) {$d$};
+\node at (2.5,4.5) {$a$};
+\node at (3.5,4.5) {$b$};
+\node at (4.5,4.5) {$c$};
+\node at (5.5,4.5) {$s$};
+\draw (0,3)--(1,4)--(2,3) (0,4)--(1,3)--(2,4);
+\draw (5,3)--(6,4) (5,4)--(6,3);
+\end{tikzpicture}
+\end{center}}
+    \reponse{On complète le tableau:
+
+\begin{center}
+
+\begin{tikzpicture}[x=1.5cm,y=0.6cm]
+\foreach \i in {0,...,5} \draw (-3,\i)--(6,\i);
+\foreach \i in {0,...,6} \draw (\i,0)--(\i,5);
+\draw (-3,0)--(-3,5);
+\node[right] at (-3,0.5) {\small 3\textsuperscript{e} passage boucle Pour};
+\node[right] at (-3,1.5) {\small 2\textsuperscript{e} passage boucle Pour};
+\node[right] at (-3,2.5) {\small 1\textsuperscript{er} passage boucle Pour};
+\node[right] at (-3,3.5) {\small initialisation};
+\node[right] at (-3,4.5) {\small variables};
+\node at (0.5,4.5) {$i$};
+\node at (1.5,4.5) {$d$};
+\node at (2.5,4.5) {$a$};
+\node at (3.5,4.5) {$b$};
+\node at (4.5,4.5) {$c$};
+\node at (5.5,4.5) {$s$};
+\draw (0,3)--(1,4)--(2,3) (0,4)--(1,3)--(2,4);
+\draw (5,3)--(6,4) (5,4)--(6,3);
+\begin{scope}[red,font=\bfseries]
+\foreach \x/\y/\t in {0.5/2.5/1,0.5/1.5/2,0.5/0.5/3,1.5/2.5/1,1.5/1.5/4,1.5/0.5/2,
+2.5/3.5/0,2.5/2.5/1,2.5/1.5/1,2.5/0.5/0,3.5/3.5/0,3.5/2.5/0,3.5/1.5/1,3.5/0.5/1,
+4.5/3.5/0,4.5/2.5/0,4.5/1.5/0,4.5/0.5/0,5.5/2.5/1,5.5/1.5/2,5.5/0.5/1}
+  \node at (\x,\y) {\t};
+\end{scope}
+\end{tikzpicture}
+\end{center}}
+    \item
+    \question{Cet algorithme permet-il de savoir si, après une exécution de $n$ tirages, les trois pièces sont du côté pile ?}
+    \reponse{Les variables $a$, $b$ et $c$ sont à 0 ou 1 selon que la pièce montre le côté face ou le côté pile; 		
+la variable $s=a+b+c$  donne donc  le nombre de pièces qui sont du côté pile.
+
+Après une exécution de $n$ tirages, les trois pièces sont du côté pile si $s=3$.}
+  \end{enumerate}
+  \item
+  \texte{Pour tout entier naturel $n$, on note :
+
+$\bullet~~$ $X_n$ l'évènement: «~À l'issue de $n$ lancers de dés, les trois pièces sont du côté face~»
+
+$\bullet~~$ $Y_n$ l'évènement: «~À l'issue de $n$ lancers de dés, une seule pièce est du côté pile et les autres sont du côté face~»
+
+$\bullet~~$ $Z_n$ l'évènement: «~À l'issue de $n$ lancers de dés, exactement deux pièces sont du côté pile et l'autre est du côté face~»
+
+$\bullet~~$ $T_n$ l'évènement: «~À l'issue de $n$ lancers de dés, les trois pièces sont du côté pile~».
+
+De plus on note, $x_n = p\left(X_n\right)$ ; $y_n = p\left(Y_n\right)$ ; $z_n = p\left(Z_n\right)$ et $t_n = p\left(T_n\right)$ les probabilités respectives
+des évènements $X_n$, $Y_n$,  $Z_n$ et $T_n$.}
+  \begin{enumerate}
+    \item
+    \question{Donner les probabilités $x_0$ ,$y_0$, $z_0$ et $t_0$ respectives qu'au début du jeu il y ait 0, 1, 2 ou 3 pièces du côté pile.}
+    \reponse{Au début du jeu, les trois pièces sont du côté face donc
+$x_0=1$, $y_0=0$, $z_0=0$ et $t_0=0$.}
+    \item
+    \question{Recopier l'arbre ci-dessous et compléter les probabilités sur ses branches :
+
+\begin{center}
+\begin{tikzpicture}
+\node (R) at (0,2.5) {};
+\node (X) at (4,5) {$X_n$};
+\node (Y) at (4,3.5) {$Y_n$};
+\node (Z) at (4,1.5) {$Z_n$};
+\node (T) at (4,0) {$T_n$};
+\node (a) at (8,5) {$Y_{n+1}$};
+\node (b) at (8,4) {$X_{n+1}$};
+\node (c) at (8,3) {$Z_{n+1}$};
+\node (d) at (8,2) {$Y_{n+1}$};
+\node (e) at (8,1) {$T_{n+1}$};
+\node (f) at (8,0) {$Z_{n+1}$};
+\draw (R) -- node[above left=-1pt]{$x_n$} (X.west);
+\draw (R) -- node[above left=-1pt]{$y_n$} (Y.west);
+\draw (R) -- node[above right=-2pt]{$z_n$} (Z.west);
+\draw (R) -- node[above right=-2pt]{$t_n$} (T.west);
+\draw (X.east) -- (a.west);
+\draw (Y.east) -- (b.west);
+\draw (Y.east) -- (c.west);
+\draw (Z.east) -- (d.west);
+\draw (Z.east) -- (e.west);
+\draw (T.east) -- (f.west);
+\end{tikzpicture}
+\end{center}}
+    \reponse{\begin{itemize}
+
+\item À chaque tirage, on retourne une pièce et une seule; donc si les trois pièces sont du côté face après le $n$-ième tirage, il y aura une et une seule pièce du côté pile après le $n+1$-ième tirage. On en déduit que
+$P_{X_n}(Y_{n+1})=1$.
+
+\item Par un raisonnement analogue, on démontre que
+$P_{T_n}(Z_{n+1})=1$.
+
+\item Si après le $n$-ième tirage, il y a une seule pièce du côté pile, il y a deux possibilités: 
+
+\begin{itemize}
+
+\item c'est cette pièce qui est retournée lors du $n+1$-ième tirage, avec une probabilité de $\dfrac{1}{3}$, et donc $P_{Y_n}(X_{n+1})=\dfrac{1}{3}$; 
+
+\item c'est une des deux autres pièces qui est retournée, avec une probabilité de $\dfrac{2}{3}$, et donc $P_{Y_n}(Z_{n+1})=\dfrac{2}{3}$.
+
+\end{itemize}
+
+\item Par un raisonnement analogue, on démontre que 
+$P_{Z_n}(Y_{n+1})=\dfrac{2}{3}$
+et que
+$P_{Z_n}(T_{n+1})=\dfrac{1}{3}$.
+
+\end{itemize}
+
+On peut donc compléter l'arbre proposé:
+
+\begin{center}
+\begin{tikzpicture}
+\node (R) at (0,2.5) {};
+\node (X) at (4,5) {$X_n$};
+\node (Y) at (4,3.5) {$Y_n$};
+\node (Z) at (4,1.5) {$Z_n$};
+\node (T) at (4,0) {$T_n$};
+\node (a) at (8,5) {$Y_{n+1}$};
+\node (b) at (8,4) {$X_{n+1}$};
+\node (c) at (8,3) {$Z_{n+1}$};
+\node (d) at (8,2) {$Y_{n+1}$};
+\node (e) at (8,1) {$T_{n+1}$};
+\node (f) at (8,0) {$Z_{n+1}$};
+\draw (R) -- node[above left=-1pt]{$x_n$} (X.west);
+\draw (R) -- node[above left=-1pt]{$y_n$} (Y.west);
+\draw (R) -- node[above right=-2pt]{$z_n$} (Z.west);
+\draw (R) -- node[above right=-2pt]{$t_n$} (T.west);
+\draw (X.east) -- node[above,red]{1} (a.west);
+\draw (Y.east) -- node[above,red]{1/3} (b.west);
+\draw (Y.east) -- node[below,red]{2/3} (c.west);
+\draw (Z.east) -- node[above,red]{2/3} (d.west);
+\draw (Z.east) -- node[below,red]{1/3} (e.west);
+\draw (T.east) -- node[below,red]{1} (f.west);
+\end{tikzpicture}
+\end{center}}
+  \end{enumerate}
+  \item
+  \texte{Pour tout entier naturel $n$, on note $U_n$ la matrice ligne $\left(x_n y_n z_n t_n\right)$.}
+  \begin{enumerate}
+    \item
+    \question{Donner la matrice $U_0$.}
+    \reponse{Pour tout entier naturel $n$, on note $U_n$ la matrice ligne 
+$\begin{pmatrix} x_n & y_n & z_n & t_n \end{pmatrix}$.
+
+ $U_0 = \begin{pmatrix} x_0 & y_0 & z_0 & t_0 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 0 & 0 \end{pmatrix}$.}
+    \item
+    \question{À l'aide de l'arbre précédemment rempli, déterminer la matrice carrée $M$ telle que, pour tout entier naturel $n$, $U_{n+1} = U_n \times  M$.}
+    \reponse{On cherche la matrice carrée  $M$ telle que, pour tout entier naturel $n$, $U_{n+1} = U_n \times  M$.
+
+D'après l'arbre et le théorème des probabilités totales, on peut dire que:
+
+\[\left\lbrace		
+\begin{array}{c  c c c c}
+x_{n+1} & & \dfrac{1}{3} y_n & &\\[7pt]
+y_{n+1} & x_n & & +\dfrac{2}{3} z_n &\\[7pt]
+z_{n+1} & & \dfrac{2}{3} y_n & & +t_n \\[7pt]
+t_{n+1} & & & \dfrac{1}{3} z_n &
+\end{array}		
+\right.\]
+
+Cela s'écrit sous forme matricielle:
+
+\[\begin{pmatrix} x_{n+1} & y_{n+1} & z_{n+1} & t_{n+1} \end{pmatrix}
+=
+\begin{pmatrix} x_{n} & y_{n} & z_{n} & t_{n} \end{pmatrix}
+\times
+\begin{pmatrix}
+0            & 1            & 0            & 0 \\
+\dfrac{1}{3} & 0            & \dfrac{2}{3} & 0 \\
+0            & \dfrac{2}{3} & 0            & \dfrac{1}{3}\\
+0            & 0            & 1            & 0
+ \end{pmatrix}\]
+
+Et donc 
+$M= 
+\begin{pmatrix}
+0            & 1            & 0            & 0 \\
+\dfrac{1}{3} & 0            & \dfrac{2}{3} & 0 \\
+0            & \dfrac{2}{3} & 0            & \dfrac{1}{3}\\
+0            & 0            & 1            & 0
+ \end{pmatrix}$}
+  \end{enumerate}
+  \item
+  \question{Démontrer que, pour tout entier naturel $n$, $U_n = U_0 \times  M^n$.}
+  \reponse{On va démontrer par récurrence que, pour tout entier naturel $n$, $U_n = U_0 \times  M^n$.
+
+Soit $\mathcal P_n$ la propriété $U_n = U_0 \times  M^n$.
+
+\begin{itemize}
+
+\item \textbf{Initialisation}
+
+Pour $n=0$, $M^0 = I_4$ la matrice identité d'ordre 4.
+
+$U_0\times M^0 = U_0 \times I_4 = U_0$ donc la propriété est vraie au rang 0.
+
+\item \textbf{Hérédité}
+
+On suppose la propriété vraie pour un rang $p\geqslant 0$, c'est-à-dire
+$U_p = U_0 \times M^p$.
+
+$U_{p+1} = U_p \times M = U_0 \times M^p \times M = U_0\times M^{p+1}$ donc la propriété est vraie au rang $p+1$; elle est donc héréditaire.
+
+\item \textbf{Conclusion}
+
+La propriété est vraie au rang 0 et elle est héréditaire, donc elle est vraie pour tout $n\geqslant 0$.
+
+\end{itemize}
+
+On a donc démontré que, pour tout $n$, $U_n= U_0\times M^n$.}
+  \item
+  \texte{On admet que, pour tout entier $n \geqslant 1$,
+
+\begin{center}
+\begin{tabularx}{\linewidth}{X X}
+$x_n = \frac{(- 1)^n + 3 \times \left(- \frac{1}{3}\right)^n +   3\times \left(\frac{1}{3}\right)^n + 1}{8}$ ; &$y_n = \frac{- 3 \times \left(- \frac{1}{3}\right)^n + 3 \times \left(\frac{1}{3}\right)^n - (- 1)^n \times 3  + 3}{8}$\\[8pt]
+$z_n = \frac{- 3 \times \left(- \frac{1}{3}\right)^n - 3 \times \left(\frac{1}{3}\right)^n +   (- 1)^n\times 3 + 3}{8}$ ; &$t_n = \frac{- (- 1)^n + 3 \times \left(- \frac{1}{3}\right)^n -   3\times \left(\frac{1}{3}\right)^n + 1}{8}$
+\end{tabularx}
+\end{center}}
+  \begin{enumerate}
+    \item
+    \question{Calculer la probabilité, arrondie à $10^{-3}$ près, qu'au bout de 5 lancers de dés, une seule des trois pièces soit du côté pile.}
+    \reponse{La probabilité qu'au bout de 5 lancers de dés, une seule des trois pièces soit du côté pile est $y_5$.
+
+$y_5 = 	\dfrac{- 3 \times \left(- \frac{1}{3}\right)^5 + 3 \times \left(\frac{1}{3}\right)^5 - (- 1)^5 \times 3  + 3}{8}
+= \dfrac{61}{81} \approx 0,753$.}
+    \item
+    \question{Préciser si les affirmations suivantes sont vraies ou fausses. Une réponse non justifiée n'est pas prise en compte
+
+$\bullet~~$ Première affirmation :
+
+«~À l'issue d'un nombre pair de lancers de dés, les pièces peuvent être toutes les trois du
+côté pile~».
+
+$\bullet~~$  Deuxième affirmation:
+
+«~Au cours du jeu, la probabilité que les pièces soient toutes les trois du côté pile peut être supérieure ou égale à $\dfrac{1}{4}$~». 
+
+$\bullet~~$ Troisième affirmation:
+
+«~Au cours du jeu, la probabilité que les pièces soient toutes les trois du côté pile peut être supérieure ou égale à $0,249$~».}
+    \reponse{\begin{itemize}
+
+\item \textbf{Première affirmation}
+
+«~À l'issue d'un nombre pair de lancers de dés, les pièces peuvent être toutes les trois du côté pile~».
+
+\medskip
+
+On veut savoir si, à l'issue d'un nombre pair de lancers, on peut avoir $t_n=1$.
+
+Si $n$ est pair, alors $(-1)^n=1$ et $\left (-\dfrac{1}{3}\right )^n= \left (\dfrac{1}{3}\right )^n$; on en déduit que $t_n=0$.
+
+\smallskip
+
+Donc l'affirmation est \textbf{fausse}.
+
+\medskip
+
+\item  \textbf{Deuxième affirmation}
+
+«~Au cours du jeu, la probabilité que les pièces soient toutes les trois du côté pile peut être supérieure ou égale à $\dfrac{1}{4}$~». 
+
+\medskip
+
+On a vu que si $n$ était pair, $t_n$ valait 0 qui est inférieur à $\dfrac{1}{4}$.
+
+Si $n$ est impair, $(-1)^n=-1$ et $\left (-\dfrac{1}{3}\right )^n = -\left (\dfrac{1}{3}\right )^n$.
+
+Donc $t_n=\dfrac{1 -3\times \left (\dfrac{1}{3}\right )^n -3\times \left (\dfrac{1}{3}\right )^n +1}{8} 
+= \dfrac{2 -6\times \left (\dfrac{1}{3}\right )^n }{8}
+= \dfrac{1}{4} - \dfrac{3}{4}\times \left (\dfrac{1}{3}\right )^n 
+<\dfrac{1}{4}$
+
+Donc l'affirmation est \textbf{fausse}.
+
+\medskip
+
+\item \textbf{Troisième affirmation}
+
+«~Au cours du jeu, la probabilité que les pièces soient toutes les trois du côté pile peut être supérieure ou égale à $0,249$~».
+
+\medskip
+
+On calcule $t_n$ pour quelques valeurs de $n$:
+
+\begin{center}
+\begin{tabular}{|*8{>{\centering\arraybackslash}p{1.2cm}|}}
+\hline
+$n$   & 1 & 2 & 3           & 4 & 5           & 6 & 7 \\
+\hline
+$t_n$ & 0 & 0 & 0{,}22222 & 0 & 0{,}24691 & 0 & 0{,}24966\\
+\hline
+\end{tabular}
+\end{center}
+
+$t_7>0,249$ donc l'affirmation est \textbf{vraie}.
+
+\medskip
+
+\emph{Remarque}
+
+On a vu plus haut que, pour $n$ impair, $t_n = \dfrac{1}{4} - \dfrac{3}{4}\times \left (\dfrac{1}{3} \right )^n$.
+
+La suite $(u_n)$ définie sur $\N$ par $u_n = \dfrac{1}{4} - \dfrac{3}{4}\times \left (\dfrac{1}{3} \right )^n$ est convergente et a pour limite $\dfrac{1}{4}$. 
+
+Donc il existe un rang $n_0$ à partir duquel $u_n > 0,249$.
+
+La suite $(t_n)$ coïncide avec la suite $(u_n)$ pour tous les $n$ impairs. 
+
+Donc si $n_0$ est impair, $t_{n_0}=u_{n_0}>0,249$.
+
+Et si $n_0$ est pair, on prend $n_1=n_0+1$ et $t_{n_1}=u_{n_1}>0,249$.
+
+\emph{Les suites extraites ne sont certes pas au programme de terminale S mais cet exemple est assez facile à comprendre pour un élève attentif. Et puis, c'est tellement plus joli qu'avec la calculatrice!\\
+Enfin ce raisonnement permet de dire qu'il existe des rangs $n$ (impairs) pour lesquels $t_n > 0{,}249999$ ; ce n'est pas vrai à partir d'un certain rang, puisque $t_n = 0$ pour $n$ pair.}
+
+\end{itemize}}
+  \end{enumerate}
+\end{enumerate}
+}

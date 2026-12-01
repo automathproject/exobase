@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=4cm,y=4cm]
+\draw[line width=1.25pt] (-2.8,0)--(1.5,0);
+\draw[line width=1.25pt] (0,-0.5)--(0,2.1);
+\draw[line width=1.25pt,-{Stealth[length=3pt,width=4pt]}] (0,0)--(1,0);
+\draw[line width=1.25pt,-{Stealth[length=3pt,width=4pt]}] (0,0)--(0,1);
+\node[below] at (0.5,0) {$\vec{u}$};
+\node[left] at (0,0.5) {$\vec{v}$};
+\coordinate (O) at (0,0);
+\coordinate (A4) at (120:1.7778);
+\coordinate (A5) at (150:2.0528);
+\coordinate (A3p) at (150:1.5396);
+\foreach \r/\a in {0/0,1/0,1.1547/30,1.3333/60,1.5396/90,1.7778/120,2.0528/150,2.3704/180,1.5396/150}{\fill (\a:\r) circle (1.5pt);}
+\node[above right] at (1,0) {$A_0$};
+\node[above right] at (30:1.1547) {$A_1$};
+\node[above right] at (60:1.3333) {$A_2$};
+\node[above right] at (90:1.5396) {$A_3$};
+\node[above] at (A4) {$A_4$};
+\node[above] at (A5) {$A_5$};
+\node[above] at (180:2.3704) {$A_6$};
+\node[above] at (A3p) {$A_3'$};
+\node[below left] at (0,0) {$O$};
+\draw (O) -- ($(O)!{1+0.2/2.0528}!(A5)$);
+\draw (O) -- ($(O)!{1+0.2/1.7778}!(A4)$);
+\draw ($(A4)!{-0.2/1.0264}!(A5)$) -- ($(A5)!{-0.2/1.0264}!(A4)$);
+\coordinate (p) at ($(A4)!0.3cm!(O)$); \coordinate (q) at ($(A4)!0.3cm!(A5)$); \draw (p) -- ($(p)+(q)-(A4)$) -- (q);
+\draw[dashed] (85:1.5396) arc (85:155:1.5396);
+\draw[dashed] ($(90:1.5396)+(205:1.5396)$) arc (205:275:1.5396);
+\draw[->] (120:0.4) arc (120:150:0.4);
+\node[font=\scriptsize] at (135:0.5) {$\frac{\pi}{6}$};
+\end{tikzpicture}

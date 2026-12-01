@@ -1,0 +1,136 @@
+\uuid{49aH}
+\titre{Bac S – Polynésie, 9 septembre 2015 – Exercice 4}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Divisibilité, division euclidienne}
+\theme{baccalauréat S, annales APMEP, spécialité}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Pour tout entier naturel $n$ non nul, on appelle $S(n)$ le nombre égal à la somme des diviseurs positifs de $n$.}
+\begin{enumerate}
+  \item
+  \question{Vérifier que $S(6) = 12$ et calculer $S(7)$.}
+  \reponse{Le nombre 6 a pour diviseurs positifs 1, 2, 3 et 6; donc $S(6)=1+2+3+6=12$.
+
+Le nombre 7 n'a que 2 diviseurs, 1 et 7; donc $S(7)=1+7=8$.}
+  \item
+  \begin{enumerate}
+    \item
+    \question{Démontrer que, pour tout entier naturel $n$ supérieur ou égal à 2, $S(n) \geqslant 1 + n$.}
+    \reponse{Tout nombre entier $n$ supérieur ou égal à 2 a au moins 2 diviseurs, 1 et lui-même; \\
+donc $S(n) \geqslant 1+n$.}
+    \item
+    \question{Quels sont les entiers naturels $n$ tels que $S(n) = 1 + n$ ?}
+    \reponse{Les entiers naturels $n$ tels que $S(n) = 1 + n$ sont les entiers qui ont exactement 2 diviseurs: 1 et $n$; ce sont donc tous les nombres premiers.}
+  \end{enumerate}
+  \item
+  \texte{On suppose dans cette question que $n$ s'écrit $p \times q$ où $p$ et $q$ sont des nombres premiers distincts.}
+  \begin{enumerate}
+    \item
+    \question{Démontrer que $S(n) = (1 + p)(1 + q)$.}
+    \reponse{Si $n=p \times q$ où $p$ et $q$ sont deux nombres premiers distincts, alors les seuls diviseurs de $n$ sont: $1$, $p$, $q$ et $p\times q$.
+
+Donc $S(n)=1+p+q+pq = (1+p) + q(1+p) = (1+p)(1+q)$.}
+    \item
+    \texte{On considère la proposition suivante :
+
+«~Pour tous entiers naturels $n$ et $m$ non nuls distincts,
+
+$S(n \times m) = S(n) \times S(m)$~».}
+    \question{Cette proposition est-elle vraie ou fausse ? Justifier.}
+    \reponse{L'ensemble des diviseurs de 4 est $\left\lbrace 1\,;\, 2 \,;\, 4 \right\rbrace $ donc $S(4)=1+2+4=7$.
+
+On a déjà vu que $S(6)=12$.
+
+$4\times 6 = 24$; les diviseurs de 24 sont 1, 2, 3, 4, 6, 8, 12 et 24, donc $S(24)= 1+ 2+ 3+ 4+ 6+ 8+ 12 + 24 = 60$.
+
+$S(4)\times S(6)=7\times 12 = 84$ est différent de $S(4\times 6) = 60$.
+
+La proposition est donc fausse.}
+  \end{enumerate}
+  \item
+  \texte{On suppose dans cette question que l'entier $n$ s'écrit $p^k$, où $p$ est un nombre premier
+et $k$ un nombre entier naturel non nul.}
+  \begin{enumerate}
+    \item
+    \question{Quels sont les diviseurs de $n$ ?}
+    \reponse{Les diviseurs de $n=p^k$ sont $1$, $p$, $p^2$,\ldots{}, $p^k$.}
+    \item
+    \question{En déduire que $S(n) = \dfrac{1- p^{k+1}}{1- p}$.}
+    \reponse{La suite $(1,\, p,\, p^2,\,\ldots,\, p^k,\,\ldots)$ est une suite géométrique de premier terme 1 et de raison $p$; 		
+on en déduit que $S(n)=1+p+p^2+\ldots+ p^k = \dfrac{1-p^{k+1}}{1-p}$ d'après la formule qui donne la somme des premiers termes d'une suite géométrique:
+$\text{premier terme}\times \dfrac{1-\text{raison}^{\text{nombre de termes}}}{1-\text{raison}}$}
+  \end{enumerate}
+  \item
+  \texte{On suppose dans cette question que $n$ s'écrit $p^{13} \times q^7$, où $p$ et $q$ sont des nombres premiers distincts.}
+  \begin{enumerate}
+    \item
+    \texte{Soit $m$ un entier naturel.}
+    \question{Démontrer que $m$ divise $n$ si, et seulement si, il existe deux nombres entiers $s$ et $t$ avec $0 \leqslant s \leqslant 13$ et $0 \leqslant t \leqslant 7$ tels que $m = p^s \times q^t$.}
+    \reponse{On suppose que $n$ s'écrit $p^{13} \times q^7$, où $p$ et $q$ sont des nombres premiers distincts.
+
+\begin{itemize}
+\item On suppose que l'entier naturel $m$ s'écrit $p^s \times q^t$ avec $0 \leqslant s \leqslant 13$ et $0 \leqslant t \leqslant 7$.
+
+$\left ( p^s \times p^{13-s} \right )\left (q^t \times q^{7-t} \right ) = p^{13} \times q^{7} 
+\Leftrightarrow \left( p^s \times q^t \right )\left ( p^{13-s} \times q^{7-t} \right )=n 
+\Leftrightarrow m\left ( p^{13-s} \times q^{7-t} \right )=n$.
+
+On peut donc dire que $m$ est un diviseur de $n$.
+
+\item Soit $m$ est un diviseur de $n$. On décompose $m$ en produit de facteurs premiers; si $r$ est un facteur premier de la décomposition de $m$, alors $r$ divise $p^{13}q^{7}$ donc, d'après le théorème de Gauss, $r$ divise $p^{13}$ ou $r$ divise $q^7$, donc $r=p$ ou $r=q$.
+
+Donc $m$ s'écrit $p^s \times q^t$ avec $s\in \N $ et $t\in \N$.
+
+Comme $m$ est un diviseur de $n$, on peut écrire $n=m\times m'$ où $m'$ est un autre diviseur de $n$ qui peut donc s'écrire $m'= p^{s'}\times q^{t'}$.
+Or $n=p^{13}\times q^{7}$ et $n=m\times m'$.
+
+On a donc 
+$p^{13}q^{7} = p^{s}q^{t} \times p^{s'}q^{t'}$ ce qui équivaut à   
+$p^{13}q^{7} = p^{s+s'}q^{t+t'}$.
+
+D'après l'unicité de la décomposition en produit de facteurs premiers, on peut dire que $s+s'=13$ et que $t+t'=7$ et comme $s$, $s'$, $t$ et $t'$ sont des entiers naturels, on peut en déduire que $s\leqslant 13$ et que $t\leqslant 7$.
+
+Donc tout diviseur $m$ de $n$ s'écrit $p^s \times q^t$ avec $0 \leqslant s \leqslant 13$ et $0 \leqslant t \leqslant 7$.
+
+\end{itemize}
+
+Tous les diviseurs de $n$ sont: 
+\hspace*{1cm}
+$\begin{array}{ccccccc}
+1 & p & p^2 & \ldots & p^i & \ldots & p^{13}\\[5pt]
+q & pq & p^2q & \ldots & p^iq & \ldots & p^{13}q\\[5pt]
+
+\ldots & \ldots & \ldots & \ldots & \ldots & \ldots & \ldots\\[5pt]
+q^j & pq^j & p^2q^j & \ldots & p^iq^j & \ldots & p^{13}q^j\\[5pt]
+\ldots & \ldots & \ldots & \ldots & \ldots & \ldots & \ldots\\[5pt]
+q^7 & pq^7 & p^2q^7 & \ldots & p^iq^7 & \ldots & p^{13}q^7\\[5pt]
+\end{array}$}
+    \item
+    \question{Démontrer que $S(n) = \dfrac{1 - p^{14}}{1 - p}  \times  \dfrac{1 - q^8}{1 - q}$.}
+    \reponse{La somme des $14\times 8=112$ diviseurs de $n$ est:
+
+$S(n)=
+\left (1 + p + p^2 + \ldots + p^{13}\right )
++
+\left (q + pq + p^2q + \ldots + p^{13}q\right )
++
+\ldots
++
+\left (q^7 + pq^7 + p^2q^7 + \ldots + p^{13}q^7\right )\\[5pt]
+\phantom{S(n)} =
+\left (1 + p + p^2 + \ldots + p^{13}\right )
++
+\left (1 + p + p^2 + \ldots + p^{13}\right )q
++ \ldots +
+\left (1 + p + p^2 + \ldots + p^{13}\right )q^7\\[5pt]
+\phantom{S(n)} =
+\left ( 1+p+p^2+ \ldots + p^{13}\right )\left (1+q+q^2+ \ldots + q^7 \right ) = \dfrac{1-p^{14}}{1-p} \times \dfrac{1-q^{8}}{1-q}$}
+  \end{enumerate}
+\end{enumerate}
+}

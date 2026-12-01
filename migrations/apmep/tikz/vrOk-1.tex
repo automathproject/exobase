@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+\clip (-9,-9) rectangle (9,9);
+\fill[cyan!40,opacity=0.3] (0,0)--(4,4)--(-1.4641016151377544,5.464101615137755)--cycle;
+\draw[gray] (-9,-9) grid (9,9);
+\draw (0,0) circle (8);
+\draw (-4,6.92820323027551)--(4,-6.928203230275509);
+\draw (8,0)--(0,8);
+\draw (-6.928203230275509,4)--(4,6.928203230275509);
+\draw[color={rgb,1:red,0.6;green,0.2;blue,0}] (0,0)--(4,4)--(-1.4641016151377544,5.464101615137755)--cycle;
+\foreach \p/\n/\pos in {{4,6.928203230275509}/A/above right,{4,-6.928203230275509}/B/above right,{0,8}/C/above right,{-4,6.92820323027551}/A'/above right,{8,0}/B'/above right,{-6.928203230275509,4}/C'/above right,{0,0}/{O=R}/above right}{
+ \fill[blue] (\p) circle (1.5pt);
+ \node[blue,\pos,inner sep=1pt] at (\p) {$\n$};}
+\foreach \p/\n in {{4,4}/S,{-1.4641016151377544,5.464101615137755}/T}{
+ \fill[darkgray] (\p) circle (1.5pt);
+ \node[darkgray,above right,inner sep=1pt] at (\p) {$\n$};}
+\draw[line width=2pt,-{Stealth[length=6pt,width=6pt]}] (-9,0)--(9,0);
+\draw[line width=2pt,-{Stealth[length=6pt,width=6pt]}] (0,-9)--(0,9);
+\foreach \i in {-8,-6,-4,-2,2,4,6,8}{
+ \draw (\i,0.15)--(\i,-0.15) node[below,font=\scriptsize]{$\i$};
+ \draw (0.15,\i)--(-0.15,\i) node[left,font=\scriptsize]{$\i$};}
+\end{tikzpicture}

@@ -1,0 +1,172 @@
+\uuid{CWVB}
+\titre{Bac S – Pondichéry 22 avril 2016 – Exercice 2}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Géométrie}
+\theme{baccalauréat S, annales APMEP}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{L'objectif de cet exercice est de trouver une méthode pour construire à la règle et au compas
+un pentagone régulier.
+
+\medskip
+
+\parbox{0.6\linewidth}{Dans le plan complexe muni d'un repère
+orthonormé direct $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$, on considère le pentagone régulier $A_0A_1A_2A_3A_4$, de centre $O$ tel
+que $\overrightarrow{OA_0} = \overrightarrow{u}$.
+
+On rappelle que dans le pentagone régulier $A_0A_1A_2A_3A_4$, ci-contre :
+
+\setlength\parindent{1cm}
+\begin{itemize}
+\item[$\bullet~~$] les cinq côtés sont de même longueur;
+\item[$\bullet~~$] les points $A_0,\:A_1,\:A_2,\:A_3$ et $A_4$
+appartiennent au cercle trigonométrique ;
+\item[$\bullet~~$] pour tout entier $k$ appartenant à $\{0~;~1~;~2~;~3\}$ on a 
+
+$\left(\overrightarrow{OA_k}~;~\overrightarrow{OA_{k+1}}\right) = \dfrac{2\pi}{5}$.
+\end{itemize}
+\setlength\parindent{0cm}}\hfill
+\parbox{0.39\linewidth}{\begin{tikzpicture}[x=2.5cm,y=2.5cm,>={Stealth[length=4pt,width=4pt]}]
+\draw[->,line width=1.25pt] (-1.2,0)--(1,0);
+\draw[->,line width=1.25pt] (0,-1.1)--(0,1);
+\draw (1,0)--(72:1)--(144:1)--(216:1)--(288:1)--cycle;
+\node[below] at (0.5,0) {$\vec{u}$};
+\node[left] at (0,0.5) {$\vec{v}$};
+\node[below left] at (0,0) {O};
+\draw (-1,0.04)--(-1,-0.04) node[below] {$-1$};
+\draw (0.04,-1)--(-0.04,-1) node[left] {$-1$};
+\node[above right] at (0:1) {$A_0$};
+\node[above right] at (72:1) {$A_1$};
+\node[above left] at (144:1) {$A_2$};
+\node[below left] at (216:1) {$A_3$};
+\node[below right] at (288:1) {$A_4$};
+\end{tikzpicture}
+}}
+\begin{enumerate}
+  \item
+  \texte{On considère les points $B$ d'affixe $- 1$ et $J$ d'affixe $\dfrac{\text{i}}{2}$.
+
+Le cercle $\mathcal{C}$ de centre $J$ et de rayon $\dfrac{1}{2}$ coupe le segment $[BJ]$ en un point $K$.}
+  \question{Calculer $BJ$, puis en déduire $BK$.}
+  \reponse{Le théorème de Pythagore appliqué au triangle $OBJ$ rectangle en $O$ donne :
+
+$BJ^2  = BO^2 + OJ^2 = 1^2  + \left (\dfrac{1}{2}\right )^2  = \dfrac{5}{4} \Rightarrow BJ = \displaystyle\sqrt{\dfrac{5}{4}} = \dfrac{\sqrt{5}}{2}$.
+
+$BK = BJ - JK = \dfrac{\sqrt{5}}{2} - \dfrac{1}{2} = \dfrac{\sqrt{5} - 1}{2}$}
+  \item
+  \begin{enumerate}
+    \item
+    \question{Donner sous forme exponentielle l'affixe du point $A_2$. Justifier brièvement.}
+    \reponse{L'affixe de $A_2$ a pour module 1 et pour argument $\dfrac{2\pi}{5} + \dfrac{2\pi}{5} = \dfrac{4\pi}{5}$. Donc $z_{A_2} = \text{e}^{\text{i}\frac{4\pi}{5}}$}
+    \item
+    \question{Démontrer que $BA_2\,^2 = 2 +  2\cos \left(\dfrac{4\pi}{5}\right)$.}
+    \reponse{$BA_2\,^2 = \left|z_{A_2} - z_{B} \right|^2 
+= \left|\text{e}^{\text{i}\frac{4\pi}{5}} - (- 1) \right|^2 
+= \left|\text{e}^{\text{i}\frac{4\pi}{5}} + 1 \right|^2 
+= \left|\cos \dfrac{4\pi}{5} + 1 + \text{i}\sin  \dfrac{4\pi}{5}\right|^2 \\
+\phantom{BA_2\,^2} = \left(\cos \dfrac{4\pi}{5} + 1 \right)^2 + \sin ^2 \dfrac{4\pi}{5}
+= \cos^2 \dfrac{4\pi}{5}  + 2\cos \dfrac{4\pi}{5} + 1 + \sin^2 \dfrac{4\pi}{5} 
+= 2 +  2\cos \left(\dfrac{4\pi}{5}\right)$}
+    \item
+    \question{Un logiciel de calcul formel affiche les résultats ci-dessous, que l'on pourra utiliser
+sans justification :
+\begin{center}
+\begin{tabularx}{0.5\linewidth}{|c|X|}\hline
+\multicolumn{2}{|l|}{$\blacktriangleright$ Calcul formel}\\\hline
+1&cos (4*pi/5)\\
+&\rule[-5mm]{0mm}{11mm}$\to \dfrac{1}{4}\left(- \sqrt{5} - 1\right)$\\ \hline
+2&sqrt((3 - sqrt(5))/2)\\ \hline
+&\rule[-5mm]{0mm}{11mm}$\to \dfrac{1}{2}\left(\sqrt{5} - 1\right)$\\ \hline
+\end{tabularx}
+
+«~sqrt~» signifie «~racine carrée~»
+\end{center}
+
+En   déduire, grâce à ces résultats, que $BA_2 = BK$.}
+    \reponse{D'après le logiciel de calcul formel, $\cos \dfrac{4\pi}{5} = \dfrac{1}{4}\left (-\sqrt{5}- 1\right )$ donc:
+
+$BA_2^2 = 2 + 2\times \dfrac{1}{4}\left(- \sqrt{5} - 1\right) = 2 - \dfrac{1}{2} - \dfrac{\sqrt{5}}{2} = \dfrac{3 - \sqrt{5}}{2}$
+
+Donc $BA_2 = \displaystyle\sqrt{\dfrac{3 - \sqrt{5}}{2}} = \dfrac{1}{2}\left (\sqrt{5}-1\right )$ d'après le logiciel de calcul formel.
+
+On en déduit que $BA_2=BK$.}
+  \end{enumerate}
+  \item
+  \question{Dans le repère $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)${} donné en annexe, construire à la règle et au compas un pentagone régulier. N'utiliser ni le rapporteur ni les graduations de la règle et laisser apparents les traits de construction.}
+  \reponse{\begin{itemize}
+
+\item Soit $C$ le point de coordonnées (0~;~1). La médiatrice de $[\text{O}C]$ coupe l'axe des ordonnées au point $J$ de coordonnées $\left(0~;~\frac{1}{2}\right)$.
+
+On place le point  $B$ sur l'axe des abscisses, d'abscisse négative tel que OB = 2OJ, on construit  $[BJ]$ et le cercle $\mathcal C$ centré en $J$ passant par $O$ donc de rayon $\dfrac{1}{2}$ ;
+
+\item on obtient le point $K$ à l'intersection du cercle $\mathcal C$ et du segment $[BJ]$;
+
+\item le cercle de centre $B$ de rayon $BK$ coupe le cercle unitaire aux points $A_2$ et $A_3$ ;
+
+\item le cercle de centre $A_2$ passant par $A_3$ recoupe le cercle unitaire en $A_1$;
+
+\item le cercle de centre $A_3$ passant par $A_2$ recoupe le cercle unitaire en $A_4$;
+
+\item le point $A_0$ est le point d'affixe 1.
+
+\end{itemize}
+
+\begin{figure}[!t]\label{Pondi_S_fig2}
+
+\centering
+\begin{tikzpicture}[x=3.5cm,y=3.5cm,>={Stealth[length=4pt,width=4pt]}]
+\draw[->,line width=1.25pt] (-1.2,0)--(1,0);
+\draw[->,line width=1.25pt] (0,-1.1)--(0,1);
+\node[below] at (0.5,0) {$\vec{u}$};
+\node[left] at (0,0.5) {$\vec{v}$};
+\node[below left] at (0,0) {$O$};
+\draw (85:0.5) arc (85:95:0.5);
+\draw (175:0.5) arc (175:185:0.5);
+\fill (-1,0) circle (1pt) (0,0.5) circle (1pt);
+\node[above left] at (-1,0) {$B$};
+\node[right] at (0,0.5) {$J$};
+\draw[blue] (-1,0)--(0,0.5);
+\node[above left] at (-0.447,0.25) {$K$};
+\draw[dashed,blue] (0,0.5) circle (0.5);
+\node[blue,below right] at (0.4,0.2) {$\mathcal{C}$};
+\draw[dashed,blue] (0,0) circle (1);
+\draw[dashed] ($(-1,0)+(-90:0.618)$) arc (-90:90:0.618);
+\draw[dashed] ($(144:1)+(-90:1.1756)$) arc (-90:30:1.1756);
+\draw[dashed] ($(216:1)+(-30:1.1756)$) arc (-30:90:1.1756);
+\node[above left] at (144:1) {$A_2$};
+\node[below left] at (216:1) {$A_3$};
+\node[above right] at (72:1) {$A_1$};
+\node[below right] at (288:1) {$A_4$};
+\node[right] at (1,0) {$A_0$};
+\draw[red,line width=1.5pt] (1,0)--(72:1)--(144:1)--(216:1)--(288:1)--cycle;
+\draw[dashed] (15:1.2) arc (15:35:1.2);
+\draw[dashed] ($(0,1)+(-35:1.2)$) arc (-35:-15:1.2);
+\draw[dashed] (150:1.2) arc (150:170:1.2);
+\draw[dashed] ($(0,1)+(-170:1.2)$) arc (-170:-150:1.2);
+\draw[line width=0.2pt] (-1.1,0.5)--(1.1,0.5);
+\node[above left] at (0,1) {$C$};
+\draw (-0.5,-0.03)--(-0.5,0.03) (-0.03,-1)--(0.03,-1) (-1,-0.03)--(-1,0.03);
+\node[below] at (-1,-0.03) {$-1$};
+\node[left] at (0,-1) {$-1$};
+\end{tikzpicture}
+\end{figure}}
+\end{enumerate}
+\texte{\paragraph{Annexe de construction}
+
+\begin{tikzpicture}[x=3.5cm,y=3.5cm,>={Stealth[length=4pt,width=4pt]}]
+\draw[line width=1pt] (-1.25,0)--(1.25,0);
+\draw[line width=1pt] (0,-1.25)--(0,1.25);
+\draw[->,line width=1.5pt] (0,0)--(1,0);
+\draw[->,line width=1.5pt] (0,0)--(0,1);
+\node[below] at (0.5,0) {$\vec{u}$};
+\node[left] at (0,0.5) {$\vec{v}$};
+\node[below left] at (0,0) {O};
+\foreach \t in {-1,1} {\draw (\t,0.03)--(\t,-0.03) node[below] {\scriptsize $\t$}; \draw (0.03,\t)--(-0.03,\t) node[left] {\scriptsize $\t$};}
+\end{tikzpicture}}
+}

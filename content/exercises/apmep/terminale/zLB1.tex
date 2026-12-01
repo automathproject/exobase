@@ -1,0 +1,263 @@
+\uuid{zLB1}
+\titre{Bac S – Antilles-Guyane septembre 2016 – Exercice 4}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{baccalauréat S, annales APMEP, spécialité}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Parmi les ordinateurs d'un parc informatique, 60\,\% présentent des failles de sécurité. Afin
+de pallier ce problème, on demande à un technicien d'intervenir chaque jour pour traiter
+les défaillances.
+
+On estime que chaque jour, il remet en état 7\,\% des ordinateurs défaillants, tandis que de
+nouvelles failles apparaissent chez 3\,\% des ordinateurs sains. On suppose de plus que le
+nombre d'ordinateurs est constant sur la période étudiée.
+
+\medskip
+
+Pour tout entier naturel $n$, on note $a_n$ la proportion d'ordinateurs sains de ce parc
+informatique au bout de $n$ jours d'intervention, et $b_n$ la proportion d'ordinateurs
+défaillants au bout de $n$ jours.
+
+Ainsi $a_0 = 0,4$ et $b_0 = 0,6$.
+
+\medskip
+
+\textbf{Partie A}}
+\begin{enumerate}
+  \item
+  \question{Décrire la situation précédente à l'aide d'un graphe ou d'un arbre pondéré.}
+  \reponse{On décrit la situation précédente à l'aide d'un graphe en appelant A l'état «~être sain~» et B l'état «~être défaillant~»:
+
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=4pt,width=4pt]}]
+\node[red] (G) at (0,0) {$A$};
+\node (D) at (5.2,0) {$B$};
+\draw[->,red] (G) to[bend left=15] node[above=2pt,midway]{$0{,}03$} (D);
+\draw[->] (D) to[bend left=15] node[below=2pt,midway]{$0{,}07$} (G);
+\draw[->,red] (G.150) to[out=150,in=210,looseness=9] node[left=3pt]{$0{,}97$} (G.210);
+\draw[->] (D.30) to[out=30,in=-30,looseness=9] node[right=3pt]{$0{,}93$} (D.-30);
+\end{tikzpicture}
+\end{center}}
+  \item
+  \question{Déterminer $a_1$ et $b_1$.}
+  \reponse{$a_1=0,97a_0+0,07b_0 = 0,97 \times 0,4+0,07 \times 0,6 = 0,43$
+
+$b_1 = 0,03a_0+0,93b_0 = 0,03\times 0,4 + 0,93 \times 0,6 = 0,57$}
+  \item
+  \question{Pour tout entier naturel $n$, exprimer $a_{n+1}$ et $b_{n+1}$ en fonction de $a_n$ et $b_n$.}
+  \reponse{D'après le texte, on peut dire que
+$\left \lbrace
+\begin{array}{l  l}
+a_{n+1} & 0,97\,a_n + 0,07\,b_n\\
+b_{n+1} & 0,03\,a_n + 0,93\,b_n
+\end{array}
+\right .$}
+  \item
+  \texte{Soit la matrice $A = \begin{pmatrix}0,97&0,07\\0,03 &0,93\end{pmatrix}$. On pose $X_n = \begin{pmatrix}a_n\\b_n\end{pmatrix}$.}
+  \begin{enumerate}
+    \item
+    \question{Justifier que pour tout entier naturel $n, \:X_{n+1} = AX_n$.}
+    \reponse{La traduction matricielle du système précédent, est :
+
+$\begin{pmatrix}
+a_{n+1} \\ b_{n+1}
+\end{pmatrix}
+=
+\begin{pmatrix}
+0,97 & 0,07 \\ 0,03 & 0,93
+\end{pmatrix}
+\begin{pmatrix}
+a_{n} \\ b_{n}
+\end{pmatrix}$
+
+ou encore $X_{n+1}= A X_n$.}
+    \item
+    \question{Montrer, par récurrence, que pour tout entier naturel $n,\: X_n = A^n X_0$.}
+    \reponse{Soit $\mathscr P_n$ la propriété $X_n = A^n X_0$.
+
+\begin{itemize}
+
+\item \textbf{Initialisation}
+
+Pour $n=0$, $A^n=A^0 = I_2$ la matrice identité d'ordre 2.
+
+$A^0\times X_0= I_2 \times X_0=X_0$ donc la propriété est vraie pour $n=0$.
+
+\item \textbf{Hérédité}
+
+On suppose la propriété vraie à un rang $p\geqslant 0$; on va démontrer qu'elle est vraie au rang $p+1$.
+
+On a comme hypothèse que $X_p = A^p X_0$. 
+
+$X_{p+1}=A \times X_p = A\times \left ( A^p X_0\right )
+= \left (A\times A^p\right )\times X_0 = A^{p+1}X_0$
+
+Donc la propriété est démontrée pour le rang $p+1$.
+
+\item \textbf{Conclusion}
+
+La propriété est vraie au rang 0 et elle est héréditaire, donc elle est vraie pour tout $n$.
+\end{itemize}
+
+On a donc démontré que, pour tout entier naturel $n$, $X_{n} = A^nX_0$.}
+    \item
+    \question{Calculer, à l'aide de la calculatrice, $X_{30}$. En donner une interprétation concrète (les coefficients seront arrondis au millième).}
+    \reponse{$X_{30}=A^{30}X_0 \approx
+\begin{pmatrix}
+0,687 \\ 0,313
+\end{pmatrix}$
+
+Au bout de 30 jours, il y a $68,7\,\%$ d'appareils sains, et $31,3\,\%$ d'appareils défectueux.}
+  \end{enumerate}
+\end{enumerate}
+\texte{\textbf{Partie B}}
+\begin{enumerate}
+  \item
+  \texte{On pose $D = \begin{pmatrix}0,9&0\\0 &0,9\end{pmatrix}$ et $B = \begin{pmatrix}0,07\\ 0,03\end{pmatrix}$.}
+  \begin{enumerate}
+    \item
+    \question{Justifier que, pour tout entier naturel $n,\: a_{n+1} + b_{n+1} = 1$.}
+    \reponse{Au bout de $n+1$ jours, un appareil est soit sain soit défectueux; la proportion d'appareils sains est $a_{n+1}$ et la proportion d'appareil défectueux est $b_{n+1}$ donc $a_{n+1} + b_{n+1}=1$.}
+    \item
+    \question{Montrer que, pour tout entier naturel $n$,\:
+
+\[X_{n+1} = DX_n + B.\]}
+    \reponse{On a vu que
+
+$\left \lbrace
+\begin{array}{l  l}
+a_{n+1} & 0,97\,a_n + 0,07\,b_n\\
+b_{n+1} & 0,03\,a_n + 0,93\,b_n
+\end{array}
+\right .$;
+
+or, pour tout $n$, $a_n+b_n=1$,
+donc
+$\left \lbrace
+\begin{array}{l  l}
+a_{n+1} & 0,97\,a_n + 0,07\,(1-a_n)\\
+b_{n+1} & 0,03\,(1-b_n) + 0,93\,b_n
+\end{array}
+\right .$
+
+ce qui équivaut à
+$\left \lbrace
+\begin{array}{l  l}
+a_{n+1} & 0,9\,a_n + 0,07\\
+b_{n+1} & 0,9\,b_n + 0,03 
+\end{array}
+\right .$
+
+$DX_n+B = 
+\begin{pmatrix}0,9&0\\0 &0,9\end{pmatrix}
+\times
+\begin{pmatrix}
+a_n \\ b_n
+\end{pmatrix}
++
+\begin{pmatrix}0,07\\ 0,03\end{pmatrix}
+=
+\begin{pmatrix}0,9 a_n\\ 0,9 b_n \end{pmatrix}
++
+\begin{pmatrix}0,07\\ 0,03\end{pmatrix}
+=
+\begin{pmatrix} 0,9a_n + 0,07\\ 0,9b_n + 0,03\end{pmatrix}
+=
+\begin{pmatrix} a_{n+1} \\ b_{n+1} \end{pmatrix}
+=
+X_{n+1}$}
+  \end{enumerate}
+  \item
+  \texte{On pose, pour tout entier naturel $n$,\: $Y_n = X_n - 10B$.}
+  \begin{enumerate}
+    \item
+    \question{Montrer que pour tout entier naturel $n$,\: $Y_{n+1} = DY_n$.}
+    \reponse{On pose, pour tout entier naturel $n$,\: $Y_n = X_n - 10B$, donc $X_n=Y_n+10B$.
+
+$Y_{n+1}= X_{n+1} -10B = DX_n+B-10B = D\left (Y_n+10B\right )-9B
+= DY_n + 10DB - 9B$
+
+$10D =  
+\begin{pmatrix}
+9 & 0 \\ 0 & 9 
+\end{pmatrix}
+= 9 I_2$
+donc
+$10DB - 9B = 9I_2B-9B = 9B-9B=0$
+
+Donc $Y_{n+1} = DY_n$.}
+    \item
+    \texte{On admet que pour tout entier naturel $n$,\: $Y_n = D^nY_0$.}
+    \question{En déduire que pour tout entier naturel $n$, \:$X_n = D^n\left(X_0 - 10B\right) + 10B$.}
+    \reponse{Donc $X_n=Y_n+10B = D^nY_0 + 10B = D^n\left ( X_0-10B \right ) +10B$.}
+    \item
+    \question{Donner l'expression de $D^n$ puis en déduire $a_{n+1}$ et $b_{n+1}$ en fonction de $n$.}
+    \reponse{$D = \begin{pmatrix}0,9&0\\0 &0,9\end{pmatrix}$ donc
+$D=0,9I_2$ ;
+
+on a donc $D^n= 0,9^n I_2^n = 0,9^n I_2 =
+\begin{pmatrix}0,9^n&0\\0 &0,9^n\end{pmatrix}$
+
+$X_0=\begin{pmatrix} 0,4\\0,6 \end{pmatrix}$
+et
+$B= \begin{pmatrix} 0,07\\0,03 \end{pmatrix}$
+donc
+$10B= \begin{pmatrix} 0,7\\0,3 \end{pmatrix}$
+
+$X_n= D^n\left ( X_0-10B \right ) +10B
+\iff
+X_n= 
+\begin{pmatrix}0,9^n&0\\0 &0,9^n\end{pmatrix} \times
+\left [ 
+\begin{pmatrix} 0,4\\0,6 \end{pmatrix}
+-
+\begin{pmatrix} 0,7\\0,3 \end{pmatrix}
+\right ] 
++
+\begin{pmatrix} 0,7\\0,3 \end{pmatrix}\\
+\phantom{X_n= D^n\left ( X_0-10B \right ) +10B}
+\iff
+X_n= 
+\begin{pmatrix}0,9^n&0\\0 &0,9^n\end{pmatrix} \times
+\begin{pmatrix} -0,3\\0,3 \end{pmatrix}
++
+\begin{pmatrix} 0,7\\0,3 \end{pmatrix}$
+
+$\phantom{X_n= D^n\left ( X_0-10B \right ) +10B}\iff
+X_n= 
+\begin{pmatrix}-0,3\times 0,9^n \\ 0,3\times 0,9^n\end{pmatrix}
++
+\begin{pmatrix} 0,7\\0,3 \end{pmatrix}\\
+\phantom{X_n= D^n\left ( X_0-10B \right ) +10B}
+\iff
+X_n= 
+\begin{pmatrix}-0,3\times 0,9^n +0,7 \\ 0,3\times 0,9^n + 0,3\end{pmatrix}
+$
+
+$\phantom{X_n= D^n\left ( X_0-10B \right ) +10B}\iff
+\left \lbrace
+\begin{array}{l  l}
+a_{n} & -0,3\times 0,9^n +0,7\\
+b_{n} & 0,3\times 0,9^n + 0,3
+\end{array}
+\right .
+$}
+  \end{enumerate}
+  \item
+  \question{Selon cette étude, que peut-on dire de la proportion d'ordinateurs défaillants sur le
+long terme ?}
+  \reponse{La proportion d'ordinateurs défaillants est $b_n$ et on cherche
+$\displaystyle\lim_{n \to +\infty}b_n$.
+
+Or $-1<0,9<1$ donc  $\displaystyle\lim_{n \to +\infty} 0,9^n = 0$ et on en déduit que $\displaystyle\lim_{n \to +\infty}b_n = 0,3$.
+
+Sur le long terme, on peut dire que la proportion d'ordinateurs défaillants va tendre vers 30\,\%.}
+\end{enumerate}
+}

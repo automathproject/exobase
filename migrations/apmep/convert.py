@@ -7,7 +7,7 @@ tikz/<key>.tex (a tikzpicture environment). Missing replacements leave a visible
 """
 import re, sys, json, random, string, difflib, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from parse import FILES, SRC, strip_comments
+from parse import FILES, SRC, LOT2, strip_comments
 from figures import find_regions
 
 HERE = pathlib.Path(__file__).parent
@@ -17,6 +17,7 @@ TIKZ_DIR = HERE / "tikz"
 QCM_DIR = HERE / "qcm"  # sujets « vrai ou faux, justifier » relus et publiés en qcm (voir README)
 FIG_DIR = HERE / "pstricks"
 DATE = "2026-11-29"
+DATE_LOT2 = "2026-12-01"
 
 # ---------------------------------------------------------------- sujets
 FOOT = re.compile(r"\{\\(?:small|footnotesize)\s*\\href\{[^}]*\}\{[^}]*\}(?:\s*·\s*\\href\{[^}]*\}\{[^}]*\})?\}\s*(?:\\par)?")
@@ -29,8 +30,11 @@ def sujets(name):
     res = []
     for i in range(1, len(parts), 2):
         title, chunk = parts[i].strip(), parts[i + 1]
-        m = re.match(r"\s*(.*?)\\par", chunk, re.S)
+        if r"\subsection*{Énoncé}" not in chunk: continue  # page de garde du fichier
+        head = chunk.split(r"\subsection*{Énoncé}", 1)[0]
+        m = re.match(r"\s*(.*?)\\par", head, re.S)
         exo = m.group(1).strip() if m else ""
+        if " --- " in title: title, exo = [x.strip() for x in title.split(" --- ", 1)]  # fichiers 2015
         en = chunk.split(r"\subsection*{Énoncé}", 1)[1].split(r"\subsection*{Corrigé}", 1)[0]
         co = chunk.split(r"\subsection*{Corrigé}", 1)[1]
         urls = {}
@@ -109,7 +113,7 @@ def numprint(x):
 TEXT_OV = lambda *a: r"$\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$"
 
 def expand(t):
-    t = re.sub(r"\\(begingroup|endgroup|newpage|clearpage|boldmath|unboldmath|columnbreak)(?![A-Za-z])", "", t)
+    t = re.sub(r"\\(begingroup|endgroup|newpage|clearpage|boldmath|unboldmath|columnbreak|pagebreak)(?![A-Za-z])", "", t)
     t = re.sub(r"\\(?:re)?newcommand\*?\{\\[A-Za-z]+\}(\[\d\])?\{[^{}\n]*(\{[^{}\n]*\}[^{}\n]*)*\}[^\n]*\n?", "", t)
     t = re.sub(r"\\def\\[A-Za-z]+[0-9a-z]*\s*\{[^{}\n]*(\{[^{}\n]*\}[^{}\n]*)*\}[^\n]*\n?", "", t)
     t = t.replace(r"\m2pi", r"~[2\pi]")
@@ -119,8 +123,14 @@ def expand(t):
     t = re.sub(r"\\left\\\{\s*\\begin\{tabular\}\{l\}(.*?)\\end\{tabular\}\s*\\right\.",
                lambda m: r"\left\{\begin{array}{l}" + r" \\ ".join(r"\text{%s}" % r.strip() for r in re.split(r"\\\\", m.group(1)) if r.strip()) + r"\end{array}\right.",
                t, flags=re.S)
+    t = re.sub(r"\\begin\{array\}\[[tbc]\]", r"\\begin{array}", t)  # KaTeX : pas d'alignement vertical
+    t = re.sub(r"\\hspace(\*?)\{(\d+),(\d+)(\w+)\}", r"\\hspace\1{\2.\3\4}", t)
+    def no_multicolumn(m):  # KaTeX ne connaît pas \multicolumn dans array : contenu dans la 1re cellule
+        return replace_cmd(m.group(0), "multicolumn", 3, lambda n, spec, x: x + " &" * (int(n) - 1) if n.strip().isdigit() else x)
+    t = re.sub(r"\\begin\{array\}.*?\\end\{array\}", no_multicolumn, t, flags=re.S)
     def fix_spec(m):
         spec = m.group(2)
+        spec = re.sub(r"\*(\d+)\{([^{}]*)\}", lambda r: r.group(2) * int(r.group(1)), spec)
         for _ in range(3): spec = re.sub(r"[!@<>]\{[^{}]*(\{[^{}]*\}[^{}]*)*\}", "", spec)
         spec = re.sub(r"[pmb]\{[^{}]*\}", "l", spec)
         return m.group(1) + "{" + spec + "}"
@@ -137,6 +147,14 @@ def expand(t):
     t = replace_cmd(t, "psset", 1, lambda a: "")
     t = replace_cmd(t, "newrgbcolor", 2, lambda a, b: "")
     t = re.sub(r"\\begin\{solution\}|\\end\{solution\}", "", t)
+    t = re.sub(r"\\renewcommand\s*\\arraystretch\s*\{[^}]*\}", "", t)
+    t = replace_cmd(t, "index", 1, lambda a: "")
+    t = replace_cmd(t, "mat", 1, lambda a: r"\begin{pmatrix}%s\end{pmatrix}" % a)
+    t = replace_cmd(t, "syst", 2, lambda a, b: r"\left\{\begin{array}{%s}%s\end{array}\right." % (a, b))
+    t = replace_cmd(t, "ofg", 1, lambda a: r"«~%s~»" % a.strip())
+    t = replace_cmd(t, "coord", 2, lambda a, b: r"\left(%s\,;\,%s\right)" % (a, b))
+    t = re.sub(r"\\subsubsection\*?\{([^{}]*)\}", lambda m: r"\textbf{%s}" % m.group(1), t)
+    t = re.sub(r"\\eurologo(?![A-Za-z])(\{\})?", "€", t)
     t = re.sub(r"\\Ouv(?![A-Za-z])", lambda m: TEXT_OV(), t)
     t = re.sub(r"\\Oij(?![A-Za-z])", lambda m: r"$\left(\text{O}~;~\overrightarrow{\imath},~\overrightarrow{\jmath}\right)$", t)
     t = re.sub(r"\\Oijk(?![A-Za-z])", lambda m: r"$\\left(\\text{O}~;~\\overrightarrow{\\imath},~\\overrightarrow{\\jmath},~\\overrightarrow{k}\\right)$", t)
@@ -153,7 +171,7 @@ def expand(t):
     t = replace_cmd(t, "cdashline", 1, lambda a: "")
     t = re.sub(r"\\(red|blue)(?![A-Za-z])\s*", "", t)
     simple = {"i": r"\mathrm{i}", "im": r"\mathrm{i}", "e": r"\mathrm{e}", "equi": r"\Longleftrightarrow",
-              "imp": r"\Longrightarrow", "pg": r"\geqslant", "pp": r"\leqslant", "ds": r"\displaystyle",
+              "imp": r"\Longrightarrow", "ssi": r"\Leftrightarrow", "dc": r"\Longrightarrow", "j": r"\mathrm{j}", "pg": r"\geqslant", "pp": r"\leqslant", "ds": r"\displaystyle",
               "cg": r"\texttt{]}", "cd": r"\texttt{[}", "ca": r"\centering\arraybackslash", "degres": "°"}
     for k, v in simple.items():
         t = re.sub(r"\\" + k + r"(?![A-Za-z])(\{\})?", lambda m, v=v: v + (" " if False else ""), t)
@@ -296,16 +314,241 @@ def emit_items(eitems, citems, b, depth=1):
             if rb: b.add(rb)
     b.add(ind[:-2] + r"\end{enumerate}")
 
+# ---------------------------------------------------------------- balisage fin (lot 2015-2016)
+# Les sujets du lot 2 passent par un découpage plus fin : un énoncé de question est coupé en
+# paragraphes, le contexte (sans consigne) part dans \texte, une « question chapeau » sans consigne
+# devient un \texte, et les paragraphes d'une réponse qui recopient l'énoncé sont retirés.
+STRUCT = False
+QVERB = (r"(?:Déterminer|Montrer|Démontrer|Calculer|Justifier|Exprimer|Donner|En déduire|Résoudre|Vérifier|"
+         r"Placer|Construire|[ÉE]tablir|Prouver|Conjecturer|Interpréter|Compléter|Recopier|[ÉE]crire|Expliquer|"
+         r"Préciser|Tracer|Représenter|[ÉE]tudier|Trouver|Décoder|Coder|Crypter|Décrypter|Chiffrer|Déchiffrer|"
+         r"Proposer|Indiquer|Dresser|Traduire|Utiliser|Identifier|Comparer|[ÉE]noncer|Factoriser|Développer|"
+         r"Simplifier|Discuter|Encadrer|Choisir|Retrouver|Conclure|Lister|Citer|Reproduire|Associer|Décrire|"
+         r"Illustrer|Modifier|Effectuer|Exécuter|Tester|Appliquer|Faire|Quel|Quelle|Quels|Quelles|Que |Qu'|"
+         r"Combien|Pourquoi|Comment|Existe-t-il|Peut-on|Est-il|Est-elle|Sont-ils|Sont-elles|Cet algorithme)")
+QSTART = re.compile(r"(?:^\s*|[.:;!?]\s+|\n\s*|\\item(?:\[[^\]]*\])?\s*|\}\s*)" + QVERB)
+CONTEXT_START = re.compile(r"^\s*(?:\\(?:textbf|emph)\{\s*)?(?:Dans (?:toute )?la suite|Pour (?:toute )?la suite|"
+                           r"On admet|On suppose|On pose|On note|On considère|On définit|On appelle|On rappelle|On munit|Le plan |Dans le plan |"
+                           r"Soit |Soient |Généralisation|Partie )")
+HEADING = re.compile(r"^\s*(?:\\textbf\{|\{\\bf\s*|\\subsubsection\*?\{)?\s*Partie\s+[A-Z0-9][^\n]{0,90}?\}?\s*(?:\\par|\\medskip|\\smallskip|\s)*$")
+
+def strip_math(t):
+    t = re.sub(r"\\\[.*?\\\]|\$\$.*?\$\$|\\\(.*?\\\)", " ", t, flags=re.S)
+    return re.sub(r"(?<!\\)\$.*?(?<!\\)\$", " ", t, flags=re.S)
+
+QLOWER = re.compile(r"[,:]\}?\s*(?:chiffrer|utiliser|déterminer|montrer|démontrer|calculer|justifier|exprimer|donner|en déduire|résoudre|"
+                    r"vérifier|construire|trouver|placer|décoder|coder|tracer|établir)\b")
+
+def is_question(t):
+    # un tableau, un algorithme ou une figure sont des données, pas une consigne
+    u = re.sub(r"\\begin\{(tabularx?|array|pspicture\*?|tikzpicture)\}.*?\\end\{\1\}", " ", t, flags=re.S)
+    u = strip_math(u)
+    return "?" in u or bool(QSTART.search(u)) or bool(QLOWER.search(u))
+
+def balanced_chunk(t):
+    if not env_balanced(t): return False
+    depth = 0; i = 0
+    while i < len(t):
+        if t[i] == "\\": i += 2; continue
+        depth += {"{": 1, "}": -1}.get(t[i], 0); i += 1
+    if depth: return False
+    if t.count(r"\[") != t.count(r"\]"): return False
+    return len(re.findall(r"(?<!\\)\$", t)) % 2 == 0
+
+def paragraphs(t):
+    out, cur = [], ""
+    for p in re.split(r"\n[ \t]*\n", t):
+        cur = p if not cur else cur + "\n\n" + p
+        if balanced_chunk(cur): out.append(cur); cur = ""
+    if cur: out.append(cur)
+    return [p for p in out if not is_trivial(p)]
+
+def split_question(t):
+    """(contexte avant, consigne, contexte après) ; consigne None si aucun paragraphe n'en contient."""
+    ps = paragraphs(t)
+    qi = [i for i, p in enumerate(ps) if is_question(p)]
+    if not qi: return t, None, ""
+    a, z = qi[0], qi[-1]
+    post = ps[z + 1:]
+    keep = []
+    while post and not CONTEXT_START.match(post[0]) and not re.search(r"\bon admet\b", strip_math(post[0]), re.I):  # formule ou suite de la consigne
+        keep.append(post.pop(0))
+    return "\n\n".join(ps[:a]), "\n\n".join(ps[a:z + 1] + keep), "\n\n".join(post)
+
+def copied_from(c, e, min_block=12):
+    """Part de c (normalisé) retrouvée dans e par blocs d'au moins min_block caractères consécutifs."""
+    c, e = norm(c), norm(e)
+    if not c: return 1.0
+    sm = difflib.SequenceMatcher(None, c, e, autojunk=False)
+    return sum(b.size for b in sm.get_matching_blocks() if b.size >= min_block) / len(c)
+
+def clean_reponse(r, e_all):
+    """Retire de la réponse les paragraphes de tête qui recopient l'énoncé et les titres de partie."""
+    r = re.sub(r"\\(?:begingroup|endgroup)(?![A-Za-z])", "", r)
+    r = re.sub(r"^\s*(?:\\textbf\{|\{\\bf\s*|\\subsubsection\*?\{)\s*Partie\s+[A-Z0-9][^{}\n]{0,90}\}\s*(?:\\par|\\medskip|\\smallskip)?\s*", "", r)
+    ps = paragraphs(r)
+    while ps and (HEADING.match(ps[0]) or (not FIGKEY.search(ps[0]) and copied_from(ps[0], e_all) > 0.9)):
+        ps.pop(0)
+    while ps and HEADING.match(ps[-1]): ps.pop()
+    # rappel d'une hypothèse de l'énoncé pour la suite (« On admet que… ») recopié en fin de réponse
+    while ps and re.search(r"\bon admet\b", ps[-1], re.I) and copied_from(ps[-1], e_all) > 0.9: ps.pop()
+    r = "\n\n".join(ps)
+    return re.sub(r"(?:\s|\\par\b|\\(?:medskip|smallskip|bigskip)\b)*(?:\\textbf\{|\{\\bf\s*|\\subsubsection\*?\{)\s*Partie\s+[A-Z0-9][^{}\n]{0,90}\}(?:\s|\\par\b|\\(?:medskip|smallskip|bigskip)\b)*$", "", r)
+
+PART_LINE = re.compile(r"^\s*(?:\\textbf\{|\{\\bf\s*|\\subsubsection\*?\{)\s*Partie\s+[A-Z0-9][^\n]*$", re.M)
+
+def split_parts(t):
+    """Coupe un texte aux titres « Partie X » ; chaque morceau garde son titre."""
+    starts = [m.start() for m in PART_LINE.finditer(t)]
+    if len(starts) < 2: return [t]
+    chunks = [t[:starts[0]]] if not is_trivial(t[:starts[0]]) else []
+    if chunks: return [t]  # du texte avant le premier titre : on ne découpe pas
+    return [t[a:b] for a, b in zip(starts, starts[1:] + [len(t)])]
+
+def emit_items2(eitems, citems, b, e_all, depth=1):
+    """Variante fine d'emit_items. Renvoie le contexte resté en fin de liste (à placer après elle)."""
+    ind = "  " * depth
+    flat = all(nested(e)[1] is None for e in eitems)
+    if flat and all(is_trivial(expand(clean_reponse(strip_restated(c, e), e_all))) for e, c in zip(eitems, citems)):
+        body = "\\begin{itemize}\n" + "\n".join("\\item " + expand(e).strip() for e in eitems) + "\n\\end{itemize}"
+        b.add(ind[:-2] + block("texte", body)); return ""
+    b.add(ind[:-2] + r"\begin{enumerate}")
+    carry = ""
+    for ei, ci in zip(eitems, citems):
+        es, ek, et = nested(ei); cs, ck, ct = nested(ci)
+        b.add(f"{ind}\\item")
+        if carry:
+            b.add(block("texte", expand(carry), ind)); carry = ""
+        if ek is not None and ck is not None and len(ek) == len(ck):
+            pre_ctx, q, post_ctx = split_question(es)
+            stem_r = clean_reponse(strip_restated(cs, es), e_all)
+            first_sub = None
+            if q is None:  # question chapeau : du contexte seulement
+                tb = block("texte", expand(es), ind)
+                if tb: b.add(tb)
+                if not is_trivial(expand(stem_r)): first_sub = stem_r
+            else:
+                for cmd, body in (("texte", pre_ctx), ("question", q)):
+                    x = block(cmd, expand(body), ind)
+                    if x: b.add(x)
+                r = block("reponse", expand(stem_r), ind)
+                if r: b.add(r)
+                x = block("texte", expand(post_ctx), ind)
+                if x: b.add(x)
+            sub_c = list(ck); sub_e = list(ek)
+            if first_sub: sub_c[0] = first_sub + "\n\n" + sub_c[0]
+            if ct.strip() and not is_trivial(expand(ct)): sub_c[-1] += "\n\n" + ct
+            if et.strip() and not is_trivial(expand(et)): sub_e[-1] += "\n\n" + et
+            left = emit_items2(sub_e, sub_c, b, e_all, depth + 1)
+            if left: carry = left
+        else:
+            pre_ctx, q, post_ctx = split_question(ei)
+            if q is None: pre_ctx, q, post_ctx = "", ei, ""
+            r = expand(clean_reponse(strip_restated(ci, ei), e_all))
+            x = block("texte", expand(pre_ctx), ind)
+            if x: b.add(x)
+            qq = expand(q)
+            if is_trivial(qq): qq = "Traiter cette question."
+            b.add(block("question", qq, ind))
+            rb = block("reponse", r, ind)
+            if rb: b.add(rb)
+            carry = post_ctx
+    b.add(ind[:-2] + r"\end{enumerate}")
+    return carry
+
+def build_contenu2(s, E, C, e_enums, c_enums):
+    r"""Assemblage fin : un texte de l'énoncé qui pose une question devient \question + \reponse,
+    la réponse étant le texte du corrigé placé au même endroit (entre les mêmes listes)."""
+    e_all = s["enonce"]
+    e_text_all = "\n".join(x[1] for x in E if x[0] == "text") + "\n" + s["enonce"]
+    c_items = [list(x[1]) for x in c_enums]
+    c_gap = {}; k = 0
+    for x in C:
+        if x[0] == "enum": k += 1; continue
+        txt = CANDIDATS.sub("", x[1])
+        if is_trivial(expand(txt)) or similar_inside(txt, e_text_all) > 0.85: continue
+        c_gap.setdefault(k, []).append(txt)
+    e_gap_q = set(); k = 0
+    for x in E:
+        if x[0] == "enum": k += 1
+        elif split_question(CANDIDATS.sub("", x[1]))[1] is not None and c_gap.get(k): e_gap_q.add(k)
+    for g, txts in c_gap.items():  # corrigé d'un texte sans question : rattaché à la réponse voisine
+        if g in e_gap_q: continue
+        if g == 0 and c_items: c_items[0][0] = "\n\n".join(txts) + "\n\n" + c_items[0][0]
+        elif g > 0: c_items[g - 1][-1] += "\n\n" + "\n\n".join(txts)
+    b = Builder(); k = 0; carry = ""
+    for x in E:
+        if x[0] == "text":
+            t = CANDIDATS.sub("", x[1])
+            if carry: t = carry + "\n\n" + t; carry = ""
+            ep, cp = split_parts(t), split_parts("\n\n".join(c_gap.get(k, [])))
+            if k in e_gap_q and len(ep) > 1 and len(ep) == len(cp):
+                # plusieurs parties sans liste (« Partie B », « Partie C ») : chacune avec sa réponse
+                for et_, ct_ in zip(ep, cp):
+                    pre, q, post = split_question(et_)
+                    if q is None:
+                        bb = block("texte", expand(et_))
+                        if bb: b.add(bb)
+                        continue
+                    for cmd, body in (("texte", pre), ("question", q)):
+                        bb = block(cmd, expand(body))
+                        if bb: b.add(bb)
+                    r = block("reponse", expand(clean_reponse(ct_, e_all)))
+                    if r: b.add(r)
+                    bb = block("texte", expand(post))
+                    if bb: b.add(bb)
+            elif k in e_gap_q:
+                pre, q, post = split_question(t)
+                for cmd, body in (("texte", pre), ("question", q)):
+                    bb = block(cmd, expand(body))
+                    if bb: b.add(bb)
+                r = block("reponse", expand(clean_reponse("\n\n".join(c_gap[k]), e_all)))
+                if r: b.add(r)
+                bb = block("texte", expand(post))
+                if bb: b.add(bb)
+            else:
+                tb = block("texte", expand(t))
+                if tb: b.add(tb)
+        else:
+            if carry:
+                tb = block("texte", expand(carry))
+                if tb: b.add(tb)
+                carry = ""
+            carry = emit_items2(x[1], c_items[k], b, e_all); k += 1
+    if carry:
+        tb = block("texte", expand(carry))
+        if tb: b.add(tb)
+    return "\n".join(b.lines), "questions appariées"
+
 def build_contenu(s):
     E = top_blocks(s["enonce"]); C = top_blocks(s["corrige"])
     e_text_all = "\n".join(x[1] for x in E if x[0] == "text") + "\n" + s["enonce"]
     e_enums = [x for x in E if x[0] == "enum"]; c_enums = [x for x in C if x[0] == "enum"]
     b = Builder()
-    if not e_enums or [len(x[1]) for x in e_enums] != [len(x[1]) for x in c_enums]:
+    e_lens, c_lens = [len(x[1]) for x in e_enums], [len(x[1]) for x in c_enums]
+    if e_enums and e_lens != c_lens and sum(e_lens) == sum(c_lens):
+        # même nombre de questions, découpées autrement (corrigé en plusieurs listes, ou l'inverse) :
+        # on remet bout à bout les items du corrigé, puis on les redistribue selon les listes de l'énoncé
+        flat, pending = [], []
+        for x in C:
+            if x[0] == "enum":
+                items = list(x[1])
+                if pending: items[0] = "\n\n".join(pending) + "\n\n" + items[0]; pending = []
+                flat += items
+            else:
+                txt = CANDIDATS.sub("", x[1])
+                if is_trivial(expand(txt)) or similar_inside(txt, e_text_all) > 0.85: continue
+                if flat: flat[-1] += "\n\n" + txt
+                else: pending.append(txt)
+        groups, k = [], 0
+        for n in e_lens: groups.append(flat[k:k + n]); k += n
+        C = [("enum", g, "") for g in groups]; c_enums = C; c_lens = e_lens
+    if not e_enums or e_lens != c_lens:
         q = expand(CANDIDATS.sub("", s["enonce"])); r = expand(s["corrige"])
         r = expand(strip_restated(CANDIDATS.sub("", s["corrige"]), CANDIDATS.sub("", s["enonce"])))
         b.add(block("question", q)); b.add(block("reponse", r) or r"\reponse{Voir le corrigé.}")
         return "\n".join(b.lines), "bloc unique"
+    if STRUCT: return build_contenu2(s, E, C, e_enums, c_enums)
     # corrigé texts: keep those not already in the énoncé, attach to neighbouring answers
     c_items = [list(x[1]) for x in c_enums]
     enum_idx = -1; pending = []
@@ -365,6 +608,23 @@ def insert_figures(t, missing):
         return r"\textbf{[Figure à venir : %s]}" % key
     return re.sub(r"\\FIGPLACEHOLDER\{([^}]*)\}", rep, t)
 
+# ---------------------------------------------------------------- merges
+# Exercices de spécialité 2016 découpés entre deux fichiers MathALÉA (une partie en arithmétique,
+# l'autre en matrices) : ils sont réunis en un seul exercice, sous l'UUID de la première partie.
+MERGE = {
+    ("arithmetique_2016.tex", "Antilles-Guyane 20 juin 2016"): ("matrices_2016.tex", "Antilles-Guyane 20 juin 2016", "Exercice 4 de spécialité"),
+    ("arithmetique_2016.tex", "Polynésie 10 juin 2016"): ("matrices_2016.tex", "Polynésie 10 juin 2016", "Exercice 4 de spécialité, propositions 1 à 5"),
+}
+
+def merged(f, s):
+    other = MERGE.get((f, s["title"]))
+    if not other: return s, None
+    of, ot, exo = other
+    o = [x for x in sujets(of) if x["title"] == ot][0]
+    s = dict(s, exo=exo, enonce=s["enonce"] + "\n\n" + o["enonce"], corrige=s["corrige"] + "\n\n" + o["corrige"],
+             urls={**o["urls"], **s["urls"]})
+    return s, o
+
 # ---------------------------------------------------------------- metadata
 SHARED = {"Amérique du Nord, 28 mai 2019", "Polynésie, 19 juin 2019", "Asie, 20 juin 2019",
           "Métropole -- La Réunion, 21 juin 2019", "Amérique du Sud, 8 novembre 2019"}
@@ -405,6 +665,9 @@ def classify(file, s):
     best = max(scores)
     return chap, (best[1] if best[0] > 0 else "Autre")
 
+# Sous-chapitres fixés à la main quand les mots-clés ne tranchent pas (« Autre »).
+SOUS_CHAPITRE = {"f23C": "Forme cartésienne, forme polaire"}
+
 def theme(file, s, chap):
     th = ["baccalauréat S", "annales APMEP"]
     if "spécialité" in (s["exo"] + s["enonce"][:400]) and "pas suivi" not in s["enonce"][:400]: th.append("spécialité")
@@ -438,22 +701,36 @@ def main(write=False):
     OUT_DIR.mkdir(exist_ok=True); (OUT_DIR / "terminale").mkdir(exist_ok=True); FIG_DIR.mkdir(exist_ok=True)
     report, missing, prov = [], set(), []
     order = ["matrices_2019.tex"] + [f for f in FILES if f != "matrices_2019.tex"]
+    seen_body, used_keys = {}, set()
     for f in order:
         for s in sujets(f):
             if f == "arithmetique_2019.tex" and s["title"] in SHARED: continue
+            # sujet recopié mot pour mot dans un autre fichier : exporté une seule fois, depuis le premier
+            s, part = merged(f, s)
+            if part:
+                seen_body[re.sub(r"\s+", "", strip_comments(part["enonce"] + part["corrige"]))] = f
+            body = re.sub(r"\s+", "", strip_comments(s["enonce"] + s["corrige"]))
+            if body in seen_body:
+                print(f"  doublon ignoré : {f} | {s['title']} (déjà exporté depuis {seen_body[body]})"); continue
+            seen_body[body] = f
             key = f"{f}|{s['title']}"
+            if key in used_keys: key += f"|{s['exo']}"  # deux sujets du même centre dans un fichier
+            used_keys.add(key)
             if key not in mapping: mapping[key] = new_uuid(ids)
             u = mapping[key]
             s = dict(s)
             en_defs = "\n".join(re.findall(r"^\\def\\[^\n]*", strip_comments(s["enonce"]), re.M))
             s["enonce"] = extract_figures(strip_comments(s["enonce"]), u, registry)
             s["corrige"] = extract_figures(strip_comments(s["corrige"]), u, registry, en_defs)
+            global STRUCT
+            STRUCT = f in LOT2
             contenu, mode = build_contenu(s)
             contenu = insert_figures(contenu, missing)
             chap, sous = classify(f, s)
+            sous = SOUS_CHAPITRE.get(u, sous)
             exo = s["exo"][0].upper() + s["exo"][1:] if s["exo"] else ""
             titre = f"Bac S – {lieu(s)} – {exo}".replace("{", "").replace("}", "")
-            meta = [f"\\uuid{{{u}}}", f"\\titre{{{titre}}}", r"\auteur{APMEP}", f"\\datecreate{{{DATE}}}",
+            meta = [f"\\uuid{{{u}}}", f"\\titre{{{titre}}}", r"\auteur{APMEP}", f"\\datecreate{{{DATE_LOT2 if f in LOT2 else DATE}}}",
                     r"\niveau{Terminale}", r"\module{Algèbre}", f"\\chapitre{{{chap}}}", f"\\sousChapitre{{{sous}}}",
                     f"\\theme{{{theme(f, s, chap)}}}", r"\organisation{APMEP}", r"\difficulte{2}"]
             tex = "\n".join(meta) + "\n\n\\contenu{\n" + contenu + "\n}\n"
@@ -468,9 +745,10 @@ def main(write=False):
                                                   "provenance": prov}, ensure_ascii=False, indent=1))
     print(f"{len(report)} exercices, {len(registry['src'])} figures, {len(missing)} figures sans TikZ")
     if write:
+        qcm_of = set(json.loads((QCM_DIR / "sujets.json").read_text(encoding="utf-8")))
+        missing = {k for k in missing if k.split("-")[0] not in qcm_of}  # un qcm ne porte pas de figure
         if missing: sys.exit("refus d'écrire : figures sans TikZ " + " ".join(sorted(missing)))
         dest = EXOBASE / "content" / "exercises" / "apmep" / "terminale"; dest.mkdir(parents=True, exist_ok=True)
-        qcm_of = set(json.loads((QCM_DIR / "sujets.json").read_text(encoding="utf-8")))
         qdest = EXOBASE / "content" / "qcm" / "apmep" / "terminale"; qdest.mkdir(parents=True, exist_ok=True)
         for u, *_ in report:
             if u in qcm_of:
@@ -492,7 +770,7 @@ def main(write=False):
             "qcm": len(qcm_of),
             "datecreate": DATE,
             "niveau": "Terminale",
-            "notes": "Sujets de bac S 2017 à 2020 (complexes, arithmétique et matrices de spécialité). Les cinq sujets 2019 présents à la fois dans arithmetique_2019.tex et matrices_2019.tex ne sont exportés qu'une fois. Les énoncés et corrigés ont été relus et corrigés dans MathALÉA avant l'export. Les sujets « vrai ou faux, justifier » sont publiés en qcm vrai/faux (une série ordonnée par sujet, sous le même UUID) au lieu d'un exercice : champ type de chaque entrée.",
+            "notes": "Sujets de bac S 2015 à 2020 (complexes, arithmétique et matrices de spécialité), en deux lots : 2017-2020 le 29 novembre 2026, 2015-2016 le 1er décembre 2026 (champ datecreate de chaque contenu). Un sujet recopié dans deux fichiers MathALÉA n'est exporté qu'une fois. Deux exercices de spécialité 2016 découpés entre arithmetique_2016.tex et matrices_2016.tex (Antilles-Guyane 20 juin, Polynésie 10 juin) sont réunis en un seul contenu. Les énoncés et corrigés ont été relus et corrigés dans MathALÉA avant l'export. Les sujets « vrai ou faux, justifier » sont publiés en qcm vrai/faux (une série ordonnée par sujet, sous le même UUID) au lieu d'un exercice : champ type de chaque entrée.",
             "fichiers": prov,
         }
         (EXOBASE / "content" / "provenance" / "apmep.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -1,0 +1,26 @@
+\def\xmin {-3}  \def\xmax {6}
+\def\ymin {0}   \def\ymax {5}
+\def\xmin {-3}  \def\xmax {6}
+\def\ymin {0}   \def\ymax {5}
+\psset{xunit=1.5cm, yunit=0.6cm}
+\pstree[treemode=R,nodesepA=0pt,nodesepB=2.5pt,levelsep=4cm]{\TR{}}
+{
+	\pstree[nodesepA=2.5pt]{\TR{$X_n$}\taput{$x_n$}}
+	  { 
+		  \TR{$Y_{n+1}$}\naput{\red 1}	   
+	  }
+	\pstree[nodesepA=2.5pt]{\TR{$Y_n$}\taput{$y_n$}}
+	  { 
+		  \TR{$X_{n+1}$}\naput{\red 1/3}
+		  \TR{$Z_{n+1}$}\nbput{\red 2/3}	   
+	  }
+	\pstree[nodesepA=2.5pt]{\TR{$Z_n$}\taput{$z_n$}}
+	  { 
+		  \TR{$Y_{n+1}$}\naput{\red 2/3}
+		  \TR{$T_{n+1}$}\nbput{\red 1/3}
+	  }
+	\pstree[nodesepA=2.5pt]{\TR{$T_n$}\tbput{$t_n$}}
+	  { 
+		  \TR{$Z_{n+1}$}\nbput{\red 1}   
+	  }	  
+}

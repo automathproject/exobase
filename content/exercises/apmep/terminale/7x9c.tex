@@ -1,0 +1,231 @@
+\uuid{7x9c}
+\titre{Bac S – Liban, 27 mai 2015 – Exercice 4}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{baccalauréat S, annales APMEP, spécialité, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Un fumeur décide d'arrêter de fumer. On choisit d'utiliser la modélisation suivante :
+
+\setlength\parindent{6mm}
+\begin{itemize}
+\item[$\bullet~~$] s'il ne fume pas un jour donné, il ne fume pas le jour suivant avec une probabilité de 0,9 ;
+\item[$\bullet~~$] s'il fume un jour donné, il fume le jour suivant avec une probabilité de 0,6.
+\end{itemize}
+\setlength\parindent{0mm}
+
+On appelle $p_n$ la probabilité de ne pas fumer le $n$-ième jour après sa décision d'arrêter de fumer et $q_n$, la probabilité de fumer le $n$-ième jour après sa décision d'arrêter de fumer.
+
+On suppose que $p_0 = 0$ et $q_0 = 1$.}
+\begin{enumerate}
+  \item
+  \question{Calculer $p_1$ et $q_1$.}
+  \reponse{Puisque $q_0 = 1$, cela signifie que le fumeur a fumé le jour où il a décidé d'arrêter de fumer ! Donc il aura une probabilité de 0{,}6 de fumer le lendemain, et donc $q_1 = 0{,}6$ soit $p_1=0{,}4$.}
+  \item
+  \texte{On utilise un tableur pour automatiser le calcul des termes successifs des suites $\left(p_n\right)$
+et $\left(q_n\right)$. Une copie d'écran de cette feuille de calcul est fournie ci-dessous :
+
+\begin{center}
+\begin{tabularx}{0.5\linewidth}{|*{5}{>{\centering \arraybackslash}X|}}
+\multicolumn{1}{c|}{~}&A &B &C &D\\ \hline
+1 &$n$ 	&$p_n$ &$q_n$	&\\ \hline
+2 &0 	&0 		&1		&\\ \hline
+3 &1	&		&		&\\ \hline
+4 &2	&		&		&\\ \hline
+5 &3	&		&		&\\ \hline
+\end{tabularx}
+\end{center}
+
+Dans la colonne A figurent les valeurs de l'entier naturel $n$.}
+  \question{Quelles formules peut-on écrire dans les cellules B3 et C3 de façon qu'en les recopiant
+vers le bas, on obtienne respectivement dans les colonnes B et C les termes successifs
+des suites $\left(p_n\right)$ et $\left(q_n\right)$ ?}
+  \reponse{On peut modéliser la situation par un arbre :
+
+\begin{center}
+\begin{tikzpicture}
+\node (R) at (0,0) {};
+\node (A) at (3,1.2) {$\overline{F}$};
+\node (B) at (3,-1.2) {$F$};
+\node (A1) at (6,1.8) {$\overline{F}$};
+\node (A2) at (6,0.6) {$F$};
+\node (B1) at (6,-0.6) {$\overline{F}$};
+\node (B2) at (6,-1.8) {$F$};
+\draw (R) -- node[fill=white,inner sep=1pt,text=blue]{$p_n$} (A.west);
+\draw (R) -- node[fill=white,inner sep=1pt,text=blue]{$q_n$} (B.west);
+\draw (A.east) -- node[fill=white,inner sep=1pt,text=red]{0,9} (A1.west);
+\draw (A.east) -- node[fill=white,inner sep=1pt,text=red]{0,1} (A2.west);
+\draw (B.east) -- node[fill=white,inner sep=1pt,text=red]{0,4} (B1.west);
+\draw (B.east) -- node[fill=white,inner sep=1pt,text=red]{0,6} (B2.west);
+\end{tikzpicture}
+\end{center}
+
+ d'où 
+
+\[p_{n+1}=0{,}9p_n+0{,}4q_n\quad\text{ et}\quad q_{n+1}=0{,}1 p_n+0{,}6q_n.\]
+
+Ce qui se traduira par les formules:
+
+\begin{description}
+\item[\textbullet\;] En B3 :  $= 0{,}9\times B2+0{,}4\times C2$ 
+\item[\textbullet\;] En C3 : $ =0{,}1\times B2+0{,}6\times C2 $
+\end{description}}
+  \item
+  \texte{On définit les matrices $M$ et, pour tout entier naturel $n$,\: $X_n$ par
+
+\[M = \begin{pmatrix}0,9& 0,4\\0,1& 0,6\end{pmatrix}\quad  \text{et}\quad  X_n = \begin{pmatrix}p_n\\q_n \end{pmatrix}.\]
+
+On admet que $X_{n+1} = M \times X_n$ et que, pour tout entier naturel $n$,\: 
+
+$X_n = M^n \times X_0$.
+
+On définit les matrices $A$ et $B$ par $A = \begin{pmatrix}0,8&0,8\\0,2&0,2\end{pmatrix}$ et $B = \begin{pmatrix}0,2& -0,8\\-0,2&0,8\end{pmatrix}$.}
+  \begin{enumerate}
+    \item
+    \question{Démontrer que $M = A + 0,5B$.}
+    \reponse{$A+0{,}5B=\begin{pmatrix}
+0{,}8 & 0{,}8 \\ 
+0{,}2 & 0{,}2
+\end{pmatrix}+0{,}5\times
+\begin{pmatrix}
+0{,}2 & -0{,}8 \\ 
+-0{,}2 & 0{,}8
+\end{pmatrix}=
+\begin{pmatrix}
+0{,}8 & 0{,}8 \\ 
+0{,}2 & 0{,}2
+\end{pmatrix}
++
+\begin{pmatrix}
+0{,}1 & -0{,}4 \\ 
+-0{,}1 & 0{,}4
+\end{pmatrix}
+=
+\begin{pmatrix}
+0{,}9 & 0{,}4 \\ 
+0{,}1 & 0{,}6
+\end{pmatrix}=
+M
+$}
+    \item
+    \question{Vérifier que $A^2 = A$, et que $A \times B = B \times A = \begin{pmatrix}0& 0\\0& 0\end{pmatrix}$.}
+    \reponse{d'une part
+
+\[A^2=\begin{pmatrix}
+0{,}8 & 0{,}8 \\ 
+0{,}2 & 0{,}2
+\end{pmatrix}
+\times
+\begin{pmatrix}
+0{,}8 & 0{,}8 \\ 
+0{,}2 & 0{,}2
+\end{pmatrix}
+=
+\begin{pmatrix}
+0{,}64+0{,}16 & 0{,}64+0{,}16  \\ 
+0{,}16+0{,}04 & 0{,}16+0{,}04
+\end{pmatrix}
+=
+\begin{pmatrix}
+0{,}8 & 0{,}8 \\ 
+0{,}2 & 0{,}2
+\end{pmatrix}
+=A
+\]
+d'autre part
+
+\[A\times B=\begin{pmatrix}
+0{,}8 & 0{,}8 \\ 
+0{,}2 & 0{,}2
+\end{pmatrix}
+\times
+\begin{pmatrix}
+0{,}2 & -0{,}8 \\ 
+-0{,}2 & 0{,}8
+\end{pmatrix}
+=
+\begin{pmatrix}
+0{,}16-0{,}16 & -0{,}64+0{,}64  \\ 
+0{,}04-0{,}04 & -0{,}16+0{,}16 
+\end{pmatrix}
+=
+\begin{pmatrix}
+0 & 0 \\ 
+0 & 0
+\end{pmatrix}
+\]
+
+On vérifie de même que 
+
+\[B\times A=
+\begin{pmatrix}
+0 & 0 \\ 
+0 & 0
+\end{pmatrix}
+\]}
+    \item
+    \texte{On admet dans la suite que, pour tout entier naturel $n$ strictement positif, $A^n = A$ et $B^n = B$.}
+    \question{Démontrer que, pour tout entier naturel $n$,\: $M^n = A + 0,5^n B$.}
+    \reponse{On procède par récurrence:
+
+\textbullet\; Initialisation: C'est vrai pour $n = 0$, en effet:
+
+\[M^0=
+\begin{pmatrix}
+1 & 0 \\ 
+0 & 1
+\end{pmatrix}
+\quad\text{et}\quad
+A+0{,}5^0B=A+B=
+\begin{pmatrix}
+1 & 0 \\ 
+0 & 1
+\end{pmatrix}\]
+
+\textbullet\; Hérédité : supposons que $M^n = A + 0{,}5^nB$, alors il vient
+
+\begin{align*}
+M^{n+1}&=M^n\times M=(A+0{,}5^nB)\times (A+0{,}5B)\\
+&=A^2+0{,}5^nB\times A+0{,}5A\times B +0{,}5^{n+1}B^2\\
+&=A+0{,}5^{n+1}\times B
+\end{align*}
+\textbullet\; Conclusion: pour tout $n$
+
+\[M^n=A+0{,}5^nB.\]}
+    \item
+    \question{En déduire que, pour tout entier naturel $n$,\: $p_n = 0,8 - 0,8 \times 0,5^n$.}
+    \reponse{Comme $  X_n=\begin{pmatrix}
+p_n  \\ 
+q_n 
+\end{pmatrix}  $ et que $X_n=M^n\times X_0$, il vient
+\[X_n=\left(A+0{,}5^nB\right)\times X_0=
+\begin{pmatrix}
+0{,}8+0{,}5^n\times0{,}2 & 0{,}8-0{,}5^n\times0{,}8 \\ 
+0{,}2-0{,}5^n\times0{,}2 & 0{,}2+0{,}5^n\times0{,}8
+\end{pmatrix}\times \begin{pmatrix}
+0  \\ 1 
+\end{pmatrix}
+=\begin{pmatrix}
+0{,}8-0{,}5^n\times0{,}8  \\ 
+0{,}2+0{,}5^n\times0{,}8
+\end{pmatrix}
+\]
+
+Donc 
+\[p_n=0{,}8-0{,}8\times 0{,}5^n\]}
+    \item
+    \question{À long terme, peut-on affirmer avec certitude que le fumeur arrêtera de fumer ?}
+    \reponse{Comme $0<0{,}5<1$, on a $\displaystyle\lim_{n\to+\infty}0{,}5^n=0$ et donc
+
+\[\lim_{n\to+\infty}p_n=0{,}8.\]
+
+À long terme la probabilité qu'il arrête de fumer va se stabiliser vers 0{,}8. On n'a pas la certitude qu'il arrêtera de fumer.}
+  \end{enumerate}
+\end{enumerate}
+}

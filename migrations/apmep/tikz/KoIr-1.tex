@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=0.6cm,y=0.6cm,>={Stealth[length=4pt,width=4pt]}]
+\clip (-4.36,-8.64) rectangle (5,5);
+\fill[brown!60!black!10] (4,0)--(0,4)--(-4,0)--(0,-4)--cycle;
+\draw[brown!60!black] (4,0)--(0,4)--(-4,0)--(0,-4)--cycle;
+\draw[->,line width=0.8pt] (-10,0)--(23,0);
+\draw[->,line width=0.8pt] (0,-10)--(0,8);
+\foreach \i in {-10,...,23} \draw (\i,-0.12)--(\i,0.12);
+\foreach \i in {-10,...,8} \draw (-0.12,\i)--(0.12,\i);
+\draw[->] (0,0)--(1,0);
+\draw[->] (0,0)--(0,1);
+\fill (0,0) circle (1.5pt) (4,0) circle (1.5pt) (0,4) circle (1.5pt) (-4,0) circle (1.5pt) (0,-4) circle (1.5pt);
+\node[font=\scriptsize,below left,inner sep=1pt] at (0,0) {$O$};
+\node[font=\scriptsize,above right,inner sep=1pt] at (4,0) {$A$};
+\node[font=\scriptsize,above right,inner sep=1pt] at (0,4) {$B$};
+\node[font=\scriptsize,below,inner sep=1pt] at (-4,0) {$C$};
+\node[font=\scriptsize,below right,inner sep=1pt] at (0,-4) {$D$};
+\node[font=\scriptsize,below right,inner sep=1pt] at (0.4,0) {$u$};
+\node[font=\scriptsize,above left,inner sep=1pt] at (0,0.4) {$v$};
+\foreach \x/\y/\n/\pos in {1/1/1/above right,0/2/2/above right,-2/2/3/above left,-4/0/4/above right,-4/-4/5/above right,0/-8/6/above right}{
+ \fill[blue] (\x,\y) circle (3pt);
+ \node[blue,font=\scriptsize,\pos,inner sep=2pt] at (\x,\y) {$M_\n$};}
+\end{tikzpicture}

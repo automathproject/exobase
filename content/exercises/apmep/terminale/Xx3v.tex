@@ -1,0 +1,94 @@
+\uuid{Xx3v}
+\titre{Bac S – Polynésie, 12 juin 2015 – Exercice 2}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Géométrie}
+\theme{baccalauréat S, annales APMEP}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Le plan complexe est rapporté à un repère orthonormé $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$. À tout point $M$ d'affixe $z$
+du plan, on associe le point $M'$ d'affixe $z'$ définie par :
+
+\[z' = z^2 + 4z + 3.\]}
+\begin{enumerate}
+  \item
+  \texte{Un point $M$ est dit invariant lorsqu'il est confondu avec le point $M'$ associé.}
+  \question{Démontrer qu'il existe deux points invariants. Donner l'affixe de chacun de ces points sous forme algébrique, puis sous forme exponentielle.}
+  \reponse{$M(z)$ est invariant si $M' = M \iff z' = z \iff  z^2 + 4z + 3 = z \iff z^2 + 3z + 3 = 0$.
+
+$\Delta = 3^2 - 4 \times 3 = 9 - 12 = - 3 = \left(\text{i}\sqrt{3}\right)^2$.
+
+Cette équation a deux solutions :
+
+$z_1 = \dfrac{ - 3 + \text{i}\sqrt{3}}{2}$ et $z_2 = \dfrac{ - 3 - \text{i}\sqrt{3}}{2}$.
+
+On a $\left|z_1\right|^2 = \left(- \frac{3}{2}\right)^2 + \left(\frac{\sqrt{3}}{2} \right)^2 = \frac{9}{4} + \frac{3}{4} = 3  \Rightarrow \left|z_1\right| = \sqrt{3}$.
+
+Le même calcul donne $\left|z_2\right| = \sqrt{3}$.
+
+On a donc $z_1 = \dfrac{ - 3 + \text{i}\sqrt{3}}{2} = \sqrt{3}\left(- \dfrac{\sqrt{3}}{2}  + \text{i}\dfrac{1}{2}\right) = \sqrt{3}\left(\cos \frac{5\pi}{6}  + \text{i}\sin \frac{5\pi}{6}\right) = \sqrt{3}\text{e}^{\text{i}\frac{5\pi}{6}}$.
+
+On trouve de la même façon que $z_2 = \sqrt{3}\text{e}^{-\text{i}\frac{5\pi}{6}}$.}
+  \item
+  \texte{Soit A le point d'affixe $\dfrac{- 3 - \text{i}\sqrt{3}}{2}$ et B le point d'affixe $\dfrac{- 3 + \text{i}\sqrt{3}}{2}$.}
+  \question{Montrer que OAB est un triangle équilatéral.}
+  \reponse{On a $z_{\text{A}} = z_2$, donc $\left|z_{\text{A}} \right| = \text{OA} = \left|z_2 \right| = \sqrt{3}$.
+
+De même $z_{\text{B}} = z_1$, donc $\left|z_{\text{B}} \right| = \text{OB} = \left|z_1 \right| = \sqrt{3}$.
+
+Enfin $\text{AB} = \left|z_{\text{B}} - z_{\text{A}} \right| = \left|\dfrac{- 3 + \text{i}\sqrt{3}}{2} - \left(\dfrac{- 3 - \text{i}\sqrt{3}}{2} \right) \right| = \left|\text{i}\sqrt{3} \right| = \sqrt{3}$. 
+
+On a donc $\text{OA} = \text{OB} = \text{AB} = \sqrt{3}$ : le triangle  OAB est un triangle équilatéral.}
+  \item
+  \question{Déterminer l'ensemble $\mathcal{E}$ des points $M$ d'affixe $z = x + \text{i}y$ où $x$ et $y$ sont réels, tels que le point $M'$ associé soit sur l'axe des réels.}
+  \reponse{Soit $M(x~;~y)$ et $M'(x'~;~y')$ son point associé.
+
+$M'$ est sur l'axe des réels si $y' = 0$.
+
+Or on sait que l'affixe du point $M$ est :
+
+$z^2 + 4z + 3 =  (x + \text{i}y)^2 + 4(x + \text{i}y) + 3 = x^2 - y^2 + 2\text{i}xy + 4x + 4\text{i}y + 3 = x^2 - y^2 + 4x + 3 + \text{i}(2xy + 4y)$.
+
+On a donc $y' = 0 \iff 2xy + 4y = 0 \iff 2y(x + 2) = 0 \iff \left\{\begin{array}{l c l}
+y&=&0\\
+x + 2&=&0
+\end{array}\right. \iff \left\{\begin{array}{l c l}
+y&=&0\\
+x &=&- 2
+\end{array}\right.$
+
+Conclusion : l'ensemble $\mathcal{E}$ est constitué des points d'ordonnée nulle donc de l'axe des abscisses et des points de la droite verticale dont une équation est $x = - 2$ (droites en bleu).}
+  \item
+  \question{Dans le plan complexe, représenter les points A et B ainsi que l'ensemble $\mathcal{E}$.}
+  \reponse{~
+\begin{center}
+\begin{tikzpicture}[x=2cm,y=2cm]
+\draw (-3,0)--(2,0) (0,-1.8)--(0,1.8);
+\foreach \i in {-3,...,2} \draw (\i,-0.04)--(\i,0.04);
+\foreach \i in {-1,1} \draw (-0.04,\i)--(0.04,\i);
+\foreach \i in {-3,-2,-1,1,2} \node[below,font=\scriptsize,inner sep=2pt] at (\i,-0.04) {$\i$};
+\node[left,font=\scriptsize,inner sep=2pt] at (-0.04,0) {$0$};
+\node[left,font=\scriptsize,inner sep=2pt] at (-0.04,-1) {$-1$};
+\node[left,font=\scriptsize,inner sep=2pt] at (-0.04,1) {$1$};
+\draw[->,>={Stealth[length=4pt,width=4pt]}] (0,0)--(1,0);
+\draw[->,>={Stealth[length=4pt,width=4pt]}] (0,0)--(0,1);
+\node[below] at (0.5,0) {$\vec{u}$};
+\node[left] at (0,0.5) {$\vec{v}$};
+\draw (0,0) circle (1.73205);
+\draw[dotted] (-1.5,0)--(150:1.73205);
+\draw[dotted] (-1.5,0)--(-150:1.73205);
+\node[above right] at (0,0) {O};
+\node[above left] at (150:1.73205) {A};
+\node[below left] at (-150:1.73205) {B};
+\draw (150:1.73205)--(-150:1.73205)--(0,0)--cycle;
+\draw[blue,line width=1.5pt] (-3,0)--(2,0);
+\draw[blue,line width=1.5pt] (-2,-1.73205)--(-2,1.73205);
+\end{tikzpicture}
+\end{center}}
+\end{enumerate}
+}

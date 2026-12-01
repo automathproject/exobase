@@ -1,0 +1,128 @@
+\uuid{jkDU}
+\titre{Bac S – Nouvelle-Calédonie, 19 novembre 2015 – Exercice 4}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{baccalauréat S, annales APMEP, spécialité, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Un organisme propose un apprentissage de langues étrangères en ligne. Deux niveaux sont
+présentés : débutant ou avancé. Au début de chaque mois, un internaute peut s'inscrire, se désinscrire ou changer de niveau.
+
+On souhaite étudier l'évolution sur le long terme, de la fréquentation du site à partir d'un mois
+noté $0$.
+
+Des relevés de la fréquentation du site ont conduit aux observations suivantes :
+
+\setlength\parindent{8mm}
+\begin{itemize}
+\item[$\bullet~~$]Au début du mois $0$, il y avait $300$ internautes au niveau débutant et $450$ au niveau avancé.
+\item[$\bullet~~$]Chaque mois, la moitié des débutants passe au niveau avancé, l'autre moitié reste au niveau débutant et la moitié des avancés ayant terminé leur formation, se désinscrit du site.
+\item[$\bullet~~$]Chaque mois, $100$ nouveaux internautes s'inscrivent en débutant et $70$ en avancé.
+\end{itemize}
+\setlength\parindent{0mm}
+
+\smallskip
+
+On modélise cette situation par deux suites de nombres réels $\left(d_n\right)$ et $\left(a_n\right)$. Pour tout entier naturel $n,\: d_n$ et $a_n$ sont respectivement des approximations du nombre de débutants et du nombre d'avancés au début du mois $n$.
+
+Pour tout entier naturel $n$, on note $U_n$ la matrice colonne $\begin{pmatrix}d_n\\a_n\end{pmatrix}$.
+
+On  pose $d_0 = 300$,\: $a_0 = 450$ et, pour tout entier $n \geqslant 0$
+
+\[\left\{\begin{array}{l c l}
+d_{n+1} &=&\dfrac{1}{2}d_n + 100\rule[-4mm]{0mm}{8mm}\\
+a_{n+1}&=&\dfrac{1}{2}d_n + \dfrac{1}{2}a_n + 70\rule[-4mm]{0mm}{8mm}
+\end{array}\right.\]}
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item
+    \question{Justifier l'égalité $a_{n+1} = \dfrac{1}{2}d_n  + \dfrac{1}{2}a_n + 70$ dans le contexte de l'exercice.}
+    \reponse{D'après l'énoncé, le nombre d'avancés au début du mois $n+1$ sera composé de la moitié des débutants du mois précédent passant au niveau avancé soit $\dfrac12d_n$, de la moitié du nombre des avancés ne s'étant pas désinscrits soit $\dfrac12a_n$ et des 70 personnes qui se sont inscrites en début du mois. 
+
+		On obtient bien: $$a_{n+1}=\dfrac12d_n+\dfrac12a_n+70$$}
+    \item
+    \question{Déterminer les matrices $A$ et $B$ telles que pour tout entier naturel $n$,
+
+		\[U_{n+1} =  AU_n + B.\]}
+    \reponse{En posant $U_n=\begin{pmatrix} d_n\\ a_n\end{pmatrix}$, $A=\begin{pmatrix} \frac 12 & 0 \\ \frac 12 & \frac 12\end{pmatrix}$ et $B=\begin{pmatrix} 100\\ 70\end{pmatrix}$, le système s'écrit sous la forme matricielle: \[U_{n+1}=AU_n+B\]}
+  \end{enumerate}
+  \item
+  \question{Démontrer par récurrence que pour tout entier naturel $n \geqslant 1$, on a
+
+\[A^n =  \left(\dfrac{1}{2}\right)^n\left(I_2 + nT \right)\quad  \text{où}\:\: T = \begin{pmatrix}0&0\\1&0\end{pmatrix} \quad \text{et} \:\: I_2 = \begin{pmatrix}1&0\\0&1\end{pmatrix}.\]}
+  \reponse{\label{QExoVBacI} Pour $n=1$, on a bien $A=\begin{pmatrix} \frac 12 & 0 \\ \frac 12 & \frac 12\end{pmatrix}=\dfrac12\begin{pmatrix} 1 & 0 \\ 1 & 1\end{pmatrix}=\dfrac12\left(I_2+T\right)$.
+
+		Supposons que la relation soit vérifiée pour un certain entier $k$ non nul. En multipliant l'expression $A^k=\left(\dfrac12\right)^k\big(I_2+kT\big)$ par $A=\dfrac12\big(I_2+T\big)$ à gauche ou à droite car $I_2$ et $T$ commutent, on obtient:
+
+		$$A^{k+1}=\left(\dfrac12\right)^k\big(I_2+kT\big)\times \dfrac12\big(I_2+T\big)=\left(\dfrac12\right)^{k+1}\big(I_2+T+kT+kT^2\big)$$
+
+				Or, $T^2=\begin{pmatrix} 0 & 0 \\ 0 & 0\end{pmatrix}$. On dit qu'elle est nilpotente d'ordre $2$.
+
+				Donc $A^{k+1}=\left(\dfrac12\right)^{k+1}\big(I_2+(k+1)T\big)$ et la relation est héréditaire.
+
+				
+La propriété est donc initialisée et héréditaire, elle est donc vraie pour tout $n\in \N^*$.}
+  \item
+  \begin{enumerate}
+    \item
+    \question{Déterminer la matrice $C$ qui vérifie l'égalité $C = AC + B$.}
+    \reponse{Comme $\det (I_2-A)=\begin{vmatrix} \frac12 & 0 \\ -\frac12 & \frac 12 \end{vmatrix}=\dfrac14\neq 0$, la matrice $I_2-A$ est inversible et on a $(I_2-A)^{-1} = \begin{pmatrix} 2 & 0 \\ 2 & 2\end{pmatrix}$.
+
+		\begin{align*}
+		\text{D'où } C = AC+B \iff (I_2-A)C = B \iff C & = (I_2-A)^{-1}B \\ & = \begin{pmatrix} 2 & 0 \\ 2 & 2\end{pmatrix}\begin{pmatrix} 100 \\ 70\end{pmatrix} = \begin{pmatrix} 200 \\ 340\end{pmatrix}.
+		\end{align*}}
+    \item
+    \texte{Pour tout entier $n \geqslant 0$, on pose $V_n =  U_n - \begin{pmatrix}200\\340\end{pmatrix}$.}
+    \question{Montrer que pour tout entier naturel $n$,
+
+\[V_{n+1} = AV_n.\]}
+    \reponse{Il suffit de se servir des questions précédentes en remarquant que $\begin{pmatrix} 200 \\ 340\end{pmatrix}=C=AC+B$.
+
+		$$V_{n+1} = U_{n+1}-C \iff V_{n+1} = AU_n+ B-(AC+B) \iff U_{n+1}=A(U_n-C)=AV_n$$}
+    \item
+    \texte{On admet que pour tout entier $n \geqslant 1$,\: $V_n = A^nV_0$.}
+    \question{En déduire que pour tout entier naturel $n \geqslant 1$,
+
+\[U_n = \begin{pmatrix} 100\left(\dfrac{1}{2}\right)^n + 200\\
+100n\left(\dfrac{1}{2}\right)^n + 110\left(\dfrac{1}{2}\right)^n + 340 \end{pmatrix}  \]}
+    \reponse{On a $V_0=U_0-C=\begin{pmatrix} 300 \\ 450\end{pmatrix}-\begin{pmatrix} 200 \\ 340\end{pmatrix}=\begin{pmatrix} 100 \\ 110\end{pmatrix}$.
+
+		Par définition de $V_n$, on a aussi: $U_n=A^n\begin{pmatrix} 100 \\ 110\end{pmatrix}+\begin{pmatrix} 200 \\ 340\end{pmatrix}$. 
+
+		En utilisant le résultat de la question \eqref{QExoVBacI}, on obtient, par calcul matriciel:
+		\begin{align*}
+	U_n & =\left(\dfrac12\right)^n\big(I_2+nT\big)\begin{pmatrix} 100 \\ 110\end{pmatrix}+\begin{pmatrix} 200 \\ 340\end{pmatrix} = \begin{pmatrix} \left(\dfrac12\right)^n & 0 \\ n\left(\dfrac12\right)^n & \left(\dfrac12\right)^n\end{pmatrix}\begin{pmatrix} 100 \\ 110\end{pmatrix}+\begin{pmatrix} 200 \\ 340\end{pmatrix} \\
+	 & = \begin{pmatrix} 100\left(\dfrac12\right)^n +200 \\ 100n\left(\dfrac12\right)^n + 110\left(\dfrac12\right)^n+340\end{pmatrix}.
+	\end{align*}}
+  \end{enumerate}
+  \item
+  \begin{enumerate}
+    \item
+    \texte{On admet que pour tout entier $n \geqslant 4$,\: $2^n \geqslant n^2$.}
+    \question{En déduire que pour tout entier $n \geqslant 4$,
+
+\[0 \leqslant 100n\left(\dfrac{1}{2}\right)^n \leqslant \dfrac{100}{n}.\]}
+    \reponse{En admettant que pour $n\geqslant 4$, $2^n\geqslant n^2>0$, en composant par la fonction inverse, décroissante sur $\R_+^*$, on obtient $0<\dfrac1{2^n}\leqslant \dfrac1{n^2}$. 
+
+		En multipliant les membres de l'inégalité par $100n$, on obtient, après simplification: $$0\leqslant 100n\left(\dfrac12\right)^n\leqslant \dfrac{100}n$$}
+    \item
+    \question{En utilisant les questions précédentes, que peut-on prévoir pour l'évolution de la fréquentation du site sur le long terme ?}
+    \reponse{D'après les théorèmes d'encadrement, comme $\displaystyle \lim_{n\to +\infty} \dfrac{100}n=0$, on obtient $\displaystyle \lim_{n\to +\infty} 100n\left(\dfrac12\right)^n=0$.
+
+		D'après les résultats sur les limites de suites géométriques de raison $\dfrac12$, on sait aussi que $\displaystyle \lim_{n\to +\infty} 100\left(\dfrac12\right)^n=0$.
+
+		Enfin, d'après les théorèmes sur les limites de sommes, on obtient:
+		$$\lim_{n\to +\infty} U_n=\begin{pmatrix} \displaystyle \lim_{n\to +\infty} 100\left(\dfrac12\right)^n +200  \\ \displaystyle \lim_{n\to +\infty} 100n\left(\dfrac12\right)^n + 110\left(\dfrac12\right)^n+340\end{pmatrix} = \begin{pmatrix} 200 \\ 340\end{pmatrix}$$
+
+		
+		La fréquentation se stabilise, à long terme, autour de 200 internautes débutants et $340$ internautes avancés.}
+  \end{enumerate}
+\end{enumerate}
+}

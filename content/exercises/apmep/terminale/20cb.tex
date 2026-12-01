@@ -1,0 +1,307 @@
+\uuid{20cb}
+\titre{Bac S – Amérique du Sud, 24 novembre 2015 – Exercice 4}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Inverse, méthode de Gauss}
+\theme{baccalauréat S, annales APMEP, spécialité}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Dans un pays de population constante égale à 120 millions, les habitants vivent soit en zone rurale, soit en ville. Les mouvements de population peuvent être modélisés de la façon suivante :
+
+\setlength\parindent{8mm}
+\begin{itemize}
+\item[$\bullet~~$]en 2010, la population compte $90$ millions de ruraux et $30$ millions de citadins ;
+\item[$\bullet~~$]chaque année, 10\,\% des ruraux émigrent à la ville;
+\item[$\bullet~~$]chaque année, 5\,\% des citadins émigrent en zone rurale.
+\end{itemize}
+\setlength\parindent{0mm}
+
+\smallskip
+
+Pour tout entier naturel $n$, on note :
+
+\setlength\parindent{8mm}
+\begin{itemize}
+\item[$\bullet~~$]$R_n$ l'effectif de la population rurale, exprimé en millions d'habitants, en l'année $2010 + n$,
+\item[$\bullet~~$]$C_n$ l'effectif de la population citadine, exprimé en millions d'habitants, en l'année $2010 + n$.
+\end{itemize}
+\setlength\parindent{0mm}
+
+On a donc $R_0 = 90$ et $C_0 = 30$.}
+\begin{enumerate}
+  \item
+  \texte{On considère les matrices $M = \begin{pmatrix}0,9& 0,05\\0,1& 0,95\end{pmatrix}$ et, pour tout entier naturel $n,$ 
+
+$U_n = \begin{pmatrix}R_n\\C_n \end{pmatrix}$.}
+  \begin{enumerate}
+    \item
+    \question{Démontrer que, pour tout entier naturel $n,\: U_{n+1} = MU_n$.}
+    \reponse{D'après le texte:
+$\left\lbrace 
+\begin{array}{l  l}
+R_{n+1} & 0,9 R_n + 0,05 C_n\\
+C_{n+1} & 0,1 R_n + 0,95 C_n
+\end{array}
+\right. $
+ce qui s'écrit sous forme matricielle:
+
+$\begin{pmatrix}
+R_{n+1} \\ C_{n+1}
+\end{pmatrix}
+=
+\begin{pmatrix}
+0,9 & 0,05\\
+0,1 & 0,95
+\end{pmatrix}
+\times
+\begin{pmatrix}
+R_{n} \\ C_{n}
+\end{pmatrix}$
+ou encore
+$U_{n+1} = MU_n$}
+    \item
+    \question{Calculer $U_1$. En déduire le nombre de ruraux et le nombre de citadins en 2011.}
+    \reponse{$U_0=
+\begin{pmatrix}
+R_0 \\ C_0
+\end{pmatrix}
+=
+\begin{pmatrix}
+90 \\ 30
+\end{pmatrix}
+$
+donc 
+$U_1= MU_0 =
+\begin{pmatrix}
+0,9 & 0,05\\
+0,1 & 0,95
+\end{pmatrix}
+\times
+\begin{pmatrix}
+90 \\ 30
+\end{pmatrix}
+=
+\begin{pmatrix}
+0,9\times 90 + 0,05\times 30\\
+0,1\times 90 + 0,95\times 30
+\end{pmatrix}
+=
+\begin{pmatrix}
+82,5 \\ 37,5
+\end{pmatrix}
+$
+
+Donc il y a $82,5$ millions de ruraux et $37,5$ de citadins en 2011.}
+  \end{enumerate}
+  \item
+  \question{Pour tout entier naturel $n$ non nul, exprimer $U_n$ en fonction de $M^n$ et de $U_0$.}
+  \reponse{D'après le cours, on sait que si, pour tout $n\geqslant 0$, $U_{n+1}=MU_n$ alors $U_n=M^nU_0$.
+
+\emph{La démonstration par récurrence de cette propriété a été faite plusieurs fois au cours de l'année; elle peut donc être considérée comme faisant partie du cours.}}
+  \item
+  \question{Soit la matrice $P = \begin{pmatrix}1&1\\2&- 1 \end{pmatrix}$. Montrer que la matrice $\begin{pmatrix}\dfrac{1}{3}&\dfrac{1}{3}\\\dfrac{2}{3}&-\dfrac{1}{3}\end{pmatrix}$ est la matrice inverse
+de $P$ et on la notera $P^{-1}$.}
+  \reponse{Soit la matrice $P = \begin{pmatrix}1&1\\2&- 1 \end{pmatrix}$.
+Soit $P'$ la matrice
+$\begin{pmatrix}
+\dfrac{1}{3}&\dfrac{1}{3}\\[7pt]
+\dfrac{2}{3}&-\dfrac{1}{3}
+\end{pmatrix}$;
+on remarque que $P'=\dfrac{1}{3}P$.
+
+$P\times P
+= \begin{pmatrix}1&1\\2&- 1 \end{pmatrix}
+\times
+\begin{pmatrix}1&1\\2&- 1 \end{pmatrix}
+=
+\begin{pmatrix}
+1\times 1 + 1\times 2 & 1\times 1 + 1\times (-1)\\
+2\times 1 + (-1)\times 2 & 2\times 1 + (-1)\times (-1) 
+\end{pmatrix}
+=
+\begin{pmatrix}
+3 & 0\\
+0 & 3
+\end{pmatrix} = 3I$
+où $I$ est la matrice identité d'ordre 2:
+$I= \begin{pmatrix}
+1 & 0 \\ 0 & 1
+\end{pmatrix}$.
+
+On en déduit que:
+$P\times P' = P \times \dfrac{1}{3}P = \dfrac{1}{3}P\times P =
+\dfrac{1}{3}\times 3I = I$
+et que:
+$P'\times P = \dfrac{1}{3}P \times P = 
+\dfrac{1}{3}\times 3I = I$
+
+Donc la matrice $P'$ est l'inverse de la matrice $P$; on l'appelle alors $P^{-1}$.}
+  \item
+  \begin{enumerate}
+    \item
+    \question{On pose $\Delta = P^{-1}MP$. Calculer $\Delta$ à l'aide de la calculatrice.}
+    \reponse{On pose $\Delta = P^{-1}MP$. 
+\`A l'aide de la calculatrice, on trouve 
+$\Delta=		
+\begin{pmatrix}
+1 & 0 \\ 0 & 0,85
+\end{pmatrix}$}
+    \item
+    \question{Démontrer que : $M = P\Delta P^{-1}$.}
+    \reponse{On utilise les propriétés de la matrice identité et l'associativité du produit des matrices:
+
+\[\Delta=P^{-1}MP \iff P\Delta=MP \iff P\Delta P^{-1}=M.\]}
+    \item
+    \question{Démontrer par récurrence que, pour tout entier naturel $n$ non nul:
+
+		\[M^n = P\Delta^nP^{-1}.\]}
+    \reponse{Soit $\mathcal P_n$ la propriété $M^n = P\Delta^nP^{-1}$
+
+\begin{itemize}
+\item Pour $n=1$: $M^n=M$ et $P\Delta^nP^{-1} = P\Delta P^{-1}=M$ (vu à la question précédente).
+
+Donc la propriété est vraie au rang 1.
+
+\item On suppose la propriété vraie au rang $p\geqslant 1$ c'est à dire
+$M^p = P\Delta^p P^{-1}$
+
+$M^{p+1} = M^p \times M = P\Delta^p P^{-1} \times P\Delta P^{-1}
+= P\Delta^p (P^{-1}P)\Delta P^{-1}
+= P\Delta^p \Delta P^{-1}
+= P\Delta^{p+1} P^{-1}$
+
+La propriété est donc démontrée au rang $p+1$.
+
+\item La propriété $\mathcal P_n$ est vraie au rang 1; elle est héréditaire. 
+
+Donc elle est vraie pour tout $n\geqslant 1$.
+
+\end{itemize}
+
+Pour tout $n\geqslant 1$, $M^n=P\Delta^nP^{-1}$}
+  \end{enumerate}
+  \item
+  \begin{enumerate}
+    \item
+    \texte{On admet que le calcul matriciel précédent donne :
+
+		\[
+		M^n = \begin{pmatrix}\dfrac{1}{3} + \dfrac{2}{3} \times 0,85^n&\dfrac{1}{3} - \dfrac{1}{3} \times 0,85^n\\\dfrac{2}{3} - \dfrac{2}{3} \times 0,85^n&\dfrac{2}{3} + \dfrac{1}{3} \times 0,85^n\end{pmatrix}.\]}
+    \question{En déduire que, pour tout entier naturel $n$,\: $R_n = 50 \times  0,85^n + 40$ et déterminer l'expression de $C_n$ en fonction de $n$.}
+    \reponse{On admet que:
+$M^n = 
+\begin{pmatrix}
+\dfrac{1}{3} + \dfrac{2}{3} \times 0,85^n&\dfrac{1}{3} - \dfrac{1}{3} \times 0,85^n\\[8pt]
+\dfrac{2}{3} - \dfrac{2}{3} \times 0,85^n&\dfrac{2}{3} + \dfrac{1}{3} \times 0,85^n
+\end{pmatrix}$.
+
+Pour tout $n\geqslant 1$, $U_n=M^nU_0$ donc
+
+$\begin{pmatrix}
+R_n \\ C_n
+\end{pmatrix}
+=
+\begin{pmatrix}
+\dfrac{1}{3} + \dfrac{2}{3} \times 0,85^n&\dfrac{1}{3} - \dfrac{1}{3} \times 0,85^n\\[8pt]
+\dfrac{2}{3} - \dfrac{2}{3} \times 0,85^n&\dfrac{2}{3} + \dfrac{1}{3} \times 0,85^n
+\end{pmatrix}
+\times
+\begin{pmatrix}
+90 \\ 30
+\end{pmatrix}
+=
+\begin{pmatrix}
+\left (\dfrac{1}{3} + \dfrac{2}{3} \times 0,85^n\right ) \times 90 +\left (\dfrac{1}{3} - \dfrac{1}{3} \times 0,85^n\right )\times 30\\[8pt]
+\left (\dfrac{2}{3} - \dfrac{2}{3} \times 0,85^n\right )\times 90 +\left ( \dfrac{2}{3} + \dfrac{1}{3} \times 0,85^n\right )\times 30
+\end{pmatrix}\\
+\phantom{\begin{pmatrix}
+R_n \\ C_n
+\end{pmatrix}}
+=
+\begin{pmatrix}
+30 + 60 \times 0,85^n +10 - 10 \times 0,85^n\\[8pt]
+60 - 60 \times 0,85^n +20 + 10 \times 0,85^n
+\end{pmatrix}
+=
+\begin{pmatrix}
+40 + 50 \times 0,85^n\\[8pt]
+80 - 50 \times 0,85^n
+\end{pmatrix}
+$
+
+Donc $R_n=40 + 50 \times 0,85^n$ et $C_n=80 - 50 \times 0,85^n$}
+    \item
+    \question{Déterminer la limite de $R_n$ et de $C_n$  lorsque $n$ tend vers $+ \infty$.
+
+Que peut-on en conclure pour la population étudiée ?}
+    \reponse{La suite $(0,85^n)$ est géométrique de raison $0,85$; or $-1<0,85<1$ donc $\displaystyle\lim_{n\to +\infty} 0,85^n=0$ et donc $\displaystyle\lim_{n\to +\infty} 50\times 0,85^n=0$
+
+On en déduit que $\displaystyle\lim_{n\to +\infty} R_n = 40$ et $\displaystyle\lim_{n\to +\infty} C_n = 80$.
+
+À long terme, la population rurale se stabilise autour de 40~millions d'habitants et la population citadine autour de 80~millions : un tiers de ruraux et deux tiers de citadins.}
+  \end{enumerate}
+  \item
+  \begin{enumerate}
+    \item
+    \texte{On admet que $\left(R_n\right)$ est décroissante et que $\left(C_n\right)$ est croissante.}
+    \question{Compléter l'algorithme donné en annexe  afin qu'il affiche le nombre
+d'années au bout duquel la population urbaine dépassera la population rurale.}
+    \reponse{Algorithme de l'annexe complété :
+
+\begin{center}
+\begin{tabularx}{0.75\linewidth}{|l X|}\hline
+Entrée :		&$n$, \:$R$ et $C$ sont des nombres\\
+Initialisation :&$n$ prend la valeur $0$\\
+				&$R$ prend la valeur $90$\\
+				&$C$ prend la valeur $30$\\
+Traitement :	&Tant que $R \geqslant C$ faire\\
+				&\hspace{0.75cm}$n$ prend la valeur $n+1$\\
+				&\hspace{0.75cm}$R$ prend la valeur $50 \times 0,85^n + 40$\\
+				&\hspace{0.75cm}$C$ prend la valeur $80-50 \times 0,85^n$\\
+				&Fin Tant que\\
+Sortie :		&Afficher $n$\\ \hline
+\end{tabularx}
+\end{center}}
+    \item
+    \question{En résolvant l'inéquation d'inconnue $n,\: 50 \times  0,85^n + 40 < 80 - 50 \times  0,85^n$, retrouver la valeur affichée par l'algorithme.}
+    \reponse{On résout l'inéquation d'inconnue $n$, $50 \times  0,85^n + 40 < 80 - 50 \times  0,85^n$
+
+$\begin{array}{ l  l l}
+R_n < C_n & 50 \times  0,85^n + 40 < 80 - 50 \times  0,85^n & \\
+ & 100 \times 0,85^n < 40 &\\
+ & 0,85^n < 0,4 &\\
+ & \ln\left (0,85^n\right ) < \ln 0,4 & \text{la fonction ln est croissante sur } \texttt{]} 0\,;\, +\infty\texttt{[} \\
+ & n\times \ln 0,85 < \ln 0,4 & \text{propriété de la fonction ln}\\
+ & n > \dfrac{\ln 0,4}{\ln 0,85} & \text{car } \ln 0,85 < 0
+\end{array}$
+
+$\dfrac{\ln 0,4}{\ln 0,85} \approx 5,6$ donc la valeur de $n$ donnée par l'algorithme est 6.}
+  \end{enumerate}
+\end{enumerate}
+\texte{\begin{center}
+\textbf{Exercice 4 Spécialité}
+
+\textbf{Question 6 (à compléter et à remettre avec la copie)}
+
+\bigskip
+
+\begin{tabularx}{0.75\linewidth}{|l X|}\hline
+Entrée :		&$n$, \:$R$ et $C$ sont des nombres\\
+Initialisation :&$n$ prend la valeur $0$\\
+				&$R$prend la valeur $90$\\
+				&$C$ prend la valeur $30$\\
+Traitement :	&Tant que \ldots \ldots faire\\
+				&\hspace{0.75cm}$n$ prend la valeur \ldots\\
+				&\hspace{0.75cm}$R$ prend la valeur $50 \times 0,85^n + 40$\\
+				&\hspace{0.75cm}$C$ prend la valeur \ldots\\
+				&Fin Tant que\\
+Sortie :		&Afficher $n$\\ \hline
+\end{tabularx}
+\hyperlink{Index}{*}
+\end{center}}
+}

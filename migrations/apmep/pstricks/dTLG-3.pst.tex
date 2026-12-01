@@ -1,0 +1,33 @@
+\def\xmin {-3}  \def\xmax {6}
+\def\ymin {0}   \def\ymax {5}
+\def\xmin {-3}  \def\xmax {6}
+\def\ymin {0}   \def\ymax {5}
+\psset{xunit=1.5cm, yunit=0.6cm}
+\begin{pspicture}(\xmin,\ymin)(\xmax,\ymax)
+
+\multido{\i=0+1}{6}{\psline(\xmin,\i)(\xmax,\i)}
+\multido{\i=0+1}{7}{\psline(\i,\ymin)(\i,\ymax)}
+\psline(\xmin,\ymin)(\xmin,\ymax)
+\uput[r](\xmin,0.5){\small 3\ieme{} passage boucle Pour}
+\uput[r](\xmin,1.5){\small 2\ieme{} passage boucle Pour}
+\uput[r](\xmin,2.5){\small 1\ier{} passage boucle Pour}
+\uput[r](\xmin,3.5){\small initialisation}
+\uput[r](\xmin,4.5){\small variables}
+\uput[u](0.5,4){$i$}
+\uput[u](1.5,4){$d$}
+\uput[u](2.5,4){$a$}
+\uput[u](3.5,4){$b$}
+\uput[u](4.5,4){$c$}
+\uput[u](5.5,4){$s$}
+\psline(0,3)(1,4)(2,3) \psline(0,4)(1,3)(2,4)
+\psline(5,3)(6,4)
+\psline(5,4)(6,3)
+{\red \bf
+\uput[u](0.5,2){1} \uput[u](0.5,1){2} \uput[u](0.5,0){3}
+\uput[u](1.5,2){1} \uput[u](1.5,1){4} \uput[u](1.5,0){2}
+\uput[u](2.5,3){0}\uput[u](2.5,2){1}\uput[u](2.5,1){1}\uput[u](2.5,0){0}
+\uput[u](3.5,3){0}\uput[u](3.5,2){0}\uput[u](3.5,1){1}\uput[u](3.5,0){1}
+\uput[u](4.5,3){0}\uput[u](4.5,2){0}\uput[u](4.5,1){0}\uput[u](4.5,0){0}
+\uput[u](5.5,2){1} \uput[u](5.5,1){2} \uput[u](5.5,0){1} 
+}
+\end{pspicture}

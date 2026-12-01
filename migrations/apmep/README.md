@@ -1,6 +1,6 @@
 # Source apmep — annales du bac S via MathALÉA
 
-Export des sujets de bac S 2017 à 2020 (complexes, arithmétique et matrices de
+Export des sujets de bac S 2015 à 2020 (complexes, arithmétique et matrices de
 spécialité) relus dans MathALÉA (`src/exercicesStatiques/term_a_relire/`, branche
 `Maxime-Term-TexARelire`) vers `content/exercises/apmep/terminale/`, au niveau
 `Terminale`. Les sujets « vrai ou faux, justifier » partent en QCM vrai/faux
@@ -18,7 +18,7 @@ sujet est dans `content/provenance/apmep.json`.
 - `pstricks/` : figures d'origine, extraites des sujets. `tikz/` : leur
   version TikZ, redessinée et comparée à l'original, insérée telle quelle dans
   l'exercice (OpenYourMath compile les `tikzpicture` en SVG).
-- `qcm/` : les 11 sujets « vrai ou faux, justifier », publiés en qcm vrai/faux
+- `qcm/` : les 19 sujets « vrai ou faux, justifier », publiés en qcm vrai/faux
   sous l'UUID du sujet. `qcm/sujets.json` en donne la liste.
 - `tikzcheck.py` : compile une figure de `tikz/` avec le préambule d'OpenYourMath.
 - `render_ref.py` : compile les figures d'origine en PNG, pour comparaison.
@@ -38,13 +38,15 @@ python3 tools/validate/check_qcm_sources.py content/qcm/apmep
 ## Sujets « vrai ou faux » publiés en QCM
 
 Un sujet où chaque question est une affirmation à déclarer vraie ou fausse se
-joue mieux en QCM qu'en exercice. Pour les 11 sujets de `qcm/sujets.json`,
+joue mieux en QCM qu'en exercice. Pour les 19 sujets de `qcm/sujets.json`,
 `--write` n'écrit pas l'exercice (et retire celui qui existait) ; il copie le
 qcm de `qcm/`, qui garde l'UUID et le titre du sujet :
 
 - une **série ordonnée** (`\serie{ordonnee}`) par sujet, une question par
   affirmation, dans l'ordre de l'épreuve : le sujet reste une unité, comme au
-  bac. Un sujet d'une seule affirmation (7Ie3, f71z) est un qcm simple ;
+  bac. Un sujet d'une seule affirmation (7Ie3, f71z, K9fy) est un qcm simple ;
+  un sujet dont chaque question propose plusieurs propositions (YRjn) garde
+  une question par item, avec ses propositions comme réponses à cocher ;
 - `\texte{}` : la consigne « Pour chacune des affirmations suivantes… » et le
   contexte commun à tout le sujet (repère, nombre $c$…) ;
 - chaque question : son contexte propre (équation, ensemble de points…), sauf
@@ -63,6 +65,21 @@ correction de ces sujets dans MathALÉA ne s'y répercute donc pas : la reporter
 dans le fichier de `qcm/` concerné.
 
 Les chemins vers MathALÉA et OpenYourMath sont écrits en dur en tête des scripts.
-Les cinq sujets 2019 communs à `arithmetique_2019.tex` et `matrices_2019.tex`
-(Amérique du Nord, Polynésie, Asie, Métropole 21 juin, Amérique du Sud) ne sont
-exportés qu'une fois, depuis `matrices_2019.tex`.
+
+## Doublons et sujets réunis
+
+- Les cinq sujets 2019 communs à `arithmetique_2019.tex` et `matrices_2019.tex`
+  (Amérique du Nord, Polynésie, Asie, Métropole 21 juin, Amérique du Sud) ne sont
+  exportés qu'une fois, depuis `matrices_2019.tex`.
+- Plus généralement, un sujet recopié mot pour mot dans un second fichier est
+  ignoré la seconde fois (sept sujets 2015-2016) : l'ordre de `FILES` dans
+  `parse.py` décide du fichier retenu, donc du chapitre.
+- `MERGE` réunit les exercices de spécialité 2016 que MathALÉA découpe entre
+  `arithmetique_2016.tex` et `matrices_2016.tex` : Antilles-Guyane 20 juin
+  (parties A et B, 5Pi2) et Polynésie 10 juin (propositions 1 à 5, etvv).
+
+## Lots
+
+Le lot 2017-2020 est daté du 29 novembre 2026, le lot 2015-2016 (`LOT2` dans
+`parse.py`) du 1er décembre 2026. `SOUS_CHAPITRE` fixe à la main un
+sous-chapitre que les mots-clés ne trouvent pas.

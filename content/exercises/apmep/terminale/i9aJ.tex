@@ -1,0 +1,134 @@
+\uuid{i9aJ}
+\titre{Bac S – Antilles-Guyane, 22 juin 2015 – Exercice 3}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Forme cartésienne, forme polaire}
+\theme{baccalauréat S, annales APMEP, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{\textbf{Partie A}
+
+\medskip
+
+On appelle $\C$ l'ensemble des nombres complexes.
+
+Dans le plan complexe muni d'un repère orthonormé $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)${} on a placé un point $M$ d'affixe $z$
+appartenant à $\C$, puis le point $R$ intersection du cercle de centre O passant par $M$ et du demi-axe
+$\left[\text{O}~;~ \overrightarrow{u}\right)$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=0.8cm]
+\draw[line width=1pt] (-3,0)--(3,0);
+\draw[line width=1pt] (0,-2.7)--(0,2.7);
+\draw[line width=1.5pt,-{Stealth[length=3pt,width=4pt]}] (0,0)--(1,0);
+\draw[line width=1.5pt,-{Stealth[length=3pt,width=4pt]}] (0,0)--(0,1);
+\draw (0,0) circle (2.6);
+\fill (63:2.6) circle (2pt) (2.6,0) circle (2pt) (0,0) circle (2pt);
+\node[above right] at (63:2.6) {$M$};
+\node[below right] at (2.6,0) {$R$};
+\node[below left] at (0,0) {O};
+\node[below] at (0.5,0) {$\vec{u}$};
+\node[left] at (0,0.5) {$\vec{v}$};
+\end{tikzpicture}
+\end{center}}
+\begin{enumerate}
+  \item
+  \question{Exprimer l'affixe du point $R$ en fonction de $z$.}
+  \reponse{Puisque O$M$ = O$R$, on a $\left|z_M \right| = \left|z_R \right| = |z|$.
+
+Comme $R$ a un argument égal à $0$ à $2\pi$ près on a $z_R = |z|$.}
+  \item
+  \texte{Soit le point $M'$ d'affixe $z'$ définie par
+
+\[z' = \dfrac{1}{2}\left(\dfrac{z + |z|}{2}\right) .\]}
+  \question{Reproduire la figure sur la copie et construire le point $M'$.}
+  \reponse{L'affixe de $\dfrac{z + |z|}{2}$ est égale à la demi-somme des affixes de celles de $M$ et de $R$. Le point ayant cette affixe  est donc le milieu $I$ du segment $[MR]$.
+
+Finalement le point $M'$ est le milieu de [O$I$].
+
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=0.8cm]
+\draw[line width=1.25pt] (-3,0)--(3,0);
+\draw[line width=1.25pt] (0,-2.7)--(0,2.7);
+\draw[line width=1.25pt,-{Stealth[length=3pt,width=4pt]}] (0,0)--(1,0);
+\draw[line width=1.25pt,-{Stealth[length=3pt,width=4pt]}] (0,0)--(0,1);
+\draw (0,0) circle (2.6);
+\draw (63:2.6)--(2.6,0);
+\draw (0,0)--(31.5:2.6);
+\fill (63:2.6) circle (2pt) (2.6,0) circle (2pt) (0,0) circle (2pt) (1.879,1.158) circle (2pt) (0.939,0.579) circle (2pt);
+\node[above] at (1.879,1.158) {$I$};
+\node[above left] at (0.939,0.579) {$M'$};
+\node[above right] at (63:2.6) {$M$};
+\node[below right] at (2.6,0) {$R$};
+\node[below left] at (0,0) {O};
+\node[below] at (0.5,0) {$\vec{u}$};
+\node[left] at (0,0.5) {$\vec{v}$};
+\end{tikzpicture}
+\end{center}}
+\end{enumerate}
+\texte{\textbf{Partie B}
+
+\medskip
+
+On définit la suite de nombres complexes $\left(z_n\right)$ par un premier terme $z_0$ appartenant à $\C$ et, pour tout entier naturel $n$, par la relation de récurrence :
+
+\[z_{n + 1} = \dfrac{z_n + \left|z_n \right|}{4}.\]
+
+Le but de cette partie est d'étudier si le comportement à l'infini de la suite $\left(\left|z_n\right|\right)$ dépend du choix de $z_0$.}
+\begin{enumerate}
+  \item
+  \question{Que peut-on dire du comportement à l'infini de la suite $\left(\left|z_n\right|\right)$ quand $z_0$ est un nombre réel négatif ?}
+  \reponse{Si $z_0$ est un nombre réel négatif, on a $\left|z_0  \right| = - z_0$. D'où 
+
+$z_1 = \dfrac{z_0 + \left|z_0 \right|}{4} = \dfrac{z_0 - z_0 }{4} = 0$ et tous les termes suivants de la suite sont nuls. La suite converge vers $0$.}
+  \item
+  \question{Que peut-on dire du comportement à l'infini de la suite $\left(\left|z_n\right|\right)$ quand $z_0$ est un nombre réel positif ?}
+  \reponse{Si $z_0$ est un nombre réel positif, on a $\left|z_0  \right| =  z_0$. D'où
+
+$z_1 = \dfrac{z_0 + \left|z_0 \right|}{4} = \dfrac{z_0 + z_0}{4} = \dfrac{z_0}{2}$, puis $z_2 = \dfrac{z_1 + \left|z_1 \right|}{4} = \dfrac{\frac{z_0 }{2} + \frac{z_0 }{2}}{4} = \dfrac{z_0}{4}$.
+
+Montrons par récurrence que $z_n = \dfrac{z_0}{2^n}$.
+
+Initialisation : on a vu que la relation est vraie pour $n = 0$.
+
+Hérédité : supposons qu'il existe $p \in \N$ tel que $z_p = \dfrac{z_0}{2^p}$ ; alors 
+
+$z_{p+1} = \dfrac{z_p + \left|z_p \right|}{4} =
+ \frac{\frac{z_0}{2^p} + \frac{z_0}{2^p} }{4} 
+= \frac{\frac{z_0}{2^{p - 1}}}{2^2} =
+ \frac{z_0}{2^{p+1}}$ : la relation est vraie au rang $p + 1$.
+
+On a donc démontré que pour tout entier naturel $n$, $z_n = \dfrac{z_0}{2^n}$.
+
+La suite $\left(z_n\right)$ est donc une suite géométrique de premier terme $z_0$ et de raison $\frac{1}{2}$. Comme $- 1 < \frac{1}{2} < 1$, on sait que cette suite converge vers $0$.}
+  \item
+  \texte{On suppose désormais que $z_0$ n'est pas un nombre réel.}
+  \begin{enumerate}
+    \item
+    \question{Quelle conjecture peut-on faire sur le comportement à l'infini de la suite $\left(\left|z_n\right|\right)$ ?}
+    \reponse{D'après la première construction, le module de $z_M'$ est inférieur à celui de $z_M$  et son argument est égal à la moitié. On peut donc conjecturer que la suite $\left(\left|z_n\right|\right)$ va elle aussi converger vers $0$.}
+    \item
+    \question{Démontrer cette conjecture, puis conclure.}
+    \reponse{On sait (inégalité triangulaire) que pour tous complexes $z_1$ et $z_2$, 
+
+$\left|z_1 + z_2 \right|\leqslant \left|z_1 \right| + \left|z_2 \right|$.
+
+En appliquant cette inégalité à $\frac{z_n}{4}$ et à $\frac{|z_n|}{4}$, on obtient :
+
+$\left|z_{n+1} \right| \leqslant \left|\frac{z_n}{4} \right| +  \left| \frac{|z_n|}{4}\right|$ ou encore 
+
+$\left|z_{n+1} \right| \leqslant \dfrac{2\left|z_n \right|}{4} $ ou 
+
+$\left|z_{n+1} \right| \leqslant \dfrac{\left|z_n \right|}{2}$.
+
+On montre de la même façon que précédemment par récurrence que $\left|z_n \right| \leqslant \dfrac{\left|z_0 \right|}{2^n}$.
+
+La suite $\left(\dfrac{\left|z_0 \right|}{2^n} \right)$ est une suite géométrique de raison $\frac{1}{2}$ qui converge vers $0$.   Donc d'après le théorème des gendarmes  la suite 	$\left(\left|z_n\right|\right)$  converge elle aussi vers $0$.}
+  \end{enumerate}
+\end{enumerate}
+}

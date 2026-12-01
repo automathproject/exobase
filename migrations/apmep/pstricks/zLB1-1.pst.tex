@@ -1,0 +1,20 @@
+\psset{unit=1cm}
+\begin{pspicture}(-2,-1)(4,1.2)
+\psset{nodesep=5pt,arcangle=15,arrowsize=2pt 3}
+
+
+\def\nomG{A}
+\def\nomD{B}
+\def\valGD{0,03}
+\def\valDG{0,07}
+\def\valGG{0,97}
+\def\valDD{0,93}
+
+
+\Rnode{G}{\red \nomG} \hskip 4cm \Rnode{D}{\nomD}
+\ncarc[linecolor=red]{->}{G}{D} \Aput{\red\valGD}
+\ncarc{->}{D}{G} \Aput{\valDG}
+\nccircle[linecolor=red,angleA=90]{->}{G}{4mm}   
+   \Bput{\red \valGG}
+\nccircle[angleA=-90]{->}{D}{.4cm} \Bput{\valDD}
+\end{pspicture}

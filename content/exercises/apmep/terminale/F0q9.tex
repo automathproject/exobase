@@ -1,0 +1,196 @@
+\uuid{F0q9}
+\titre{Bac S – Amérique du Sud, 22 novembre 2016 – Exercice 5}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Divisibilité, division euclidienne}
+\theme{baccalauréat S, annales APMEP, spécialité}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Les entiers naturels 1, 11, 111, 1111, \ldots sont des rep-units. On appelle ainsi les entiers naturels ne s'écrivant qu'avec des 1.
+
+Pour tout entier naturel $p$ non nul, on note $N_p$ le rep-unit s'écrivant avec $p$ fois le chiffre~1~:
+
+\[N_p = \underbrace{11 \ldots 1}_{\substack{p \text{ répétitions} \\ \text{du chiffre } 1}} = \displaystyle\sum_{k=0}^{k=p-1} 10^k.\]
+
+\vspace{-0.3cm}
+
+Dans tout l'exercice, $p$ désigne un entier naturel non nul.
+
+L'objet de cet exercice est d'étudier quelques propriétés des rep-units.
+
+\bigskip
+
+\textbf{Partie A : divisibilité des rep-units dans quelques cas particuliers}}
+\begin{enumerate}
+  \item
+  \question{Montrer que $N_p$ n'est divisible ni par 2 ni par 5.}
+  \reponse{Le chiffre des unités de $N_p$ est 1 donc $N_p$ est impair donc il n'est pas divisible par 2.
+
+Et comme le chiffre des unités n'est ni 0 ni 5, le nombre $N_p$ n'est pas divisible par 5.}
+  \item
+  \texte{Dans cette question, on étudie la divisibilité de $N_p$ par 3.}
+  \begin{enumerate}
+    \item
+    \question{Prouver que, pour tout entier naturel $j$,\: $10^j \equiv  1 \:\:\text{mod } 3$.}
+    \reponse{$10=3\times 3+1 \equiv 1 \mod 3$ et donc, pour tout $j$ de $\N$, $10^{j} \equiv 1^j \mod 3$ donc $10^{j} \equiv 1 \mod 3$.}
+    \item
+    \question{En déduire que $N_p \equiv  p \:\:\text{mod } 3$.}
+    \reponse{$N_p$ est la somme de $p$ termes de la forme $10^j$ avec $j\in\N$, et
+pour tout $j$ de $\N$,  $10^j   \equiv 1 \mod 3$.
+
+Donc $N_p \equiv p \mod 3$.}
+    \item
+    \question{Déterminer une condition nécessaire et suffisante pour que le rep-unit $N_p$ soit divisible par 3.}
+    \reponse{On peut donc dire que $N_p$ est divisible par 3 si et seulement si $p$ est divisible par 3.}
+  \end{enumerate}
+  \item
+  \texte{Dans cette question, on étudie la divisibilité de $N_p$ par $7$.}
+  \begin{enumerate}
+    \item
+    \question{Recopier et compléter le tableau de congruences ci-dessous, où $a$ est l'unique
+entier relatif appartenant à $\{-3~;~-2~;~- 1~;~0~;~1~;~2~;~3\}$ tel que $10^m \equiv a \:\:\text{mod}\: \:7$.
+
+\emph{On ne demande pas de justification.}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|*{8}{>{\centering \arraybackslash}X|}}\hline
+$m$	&0	&1	&2	&3	&4	&5	&6\\ \hline
+$a$	&	&	&	&	&	&	&\\ \hline
+\end{tabularx}
+\end{center}}
+    \reponse{On complète le tableau de congruences ci-dessous, où $a$ est l'unique entier relatif appartenant à $\left \lbrace-3~;~-2~;~- 1~;~0~;~1~;~2~;~3 \rule{0pt}{9pt}\right \rbrace$ tel que $10^m \equiv a \:\:\text{mod}\: \:7$:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|*{8}{>{\centering \arraybackslash}X|}}\hline
+$m$	&0	&1	&2	&3		&4		&5		&6\\ \hline
+$a$	&1	&3	&2	&$-1$	&$-3$	&$-2$	&1\\ \hline
+\end{tabularx}
+\end{center}}
+    \item
+    \texte{Soit $p$ un entier naturel non nul.}
+    \question{Montrer que $10^p \equiv 1 \:\:\text{mod}\: 7$ si et seulement si $p$ est un multiple de $6$.
+
+\emph{On pourra utiliser la division euclidienne de $p$ par $6$.}}
+    \reponse{La division euclidienne de $p$ par 6 permet d'écrire $p=6q+r$ avec $q\in \N$ et $r \in \left \lbrace 0~;~1~;~2~;~3~;~4~;~5 \rule{0pt}{9pt} \right \rbrace$.
+
+$10^p=10^{6q+r} = 10^{6q}\times 10^r = \left (10^6 \right )^q \times 10^r$
+
+Or d'après la question précédente, $10^6 \equiv 1 \mod 7$ donc $\left( 10^6 \right)^q \equiv 1^q \mod 7$ et donc $10^{6q} \equiv 1 \mod 7$. 
+
+On en déduit que $10^p \equiv 10^r \mod 7$.
+
+\begin{itemize}
+
+\item
+Si $p$ est un multiple de 6, alors $r=0$ et 
+$10^{r}=10^{0} \equiv 1 \mod 7$.
+Donc $10^{p} \equiv 1 \mod 7$.
+
+\item
+Si $p$ vérifie  $10^p \equiv 1 \mod 7$, alors $10^r \equiv 1 \mod 7$ où $r$ est le reste de la division de $p$ par 6.
+
+D'après le tableau de la question précédente, la seule valeur possible de $r$ dans $\left \lbrace 0~;~1~;~2~;~3~;~4~;~5 \rule{0pt}{9pt} \right \rbrace$ pour que $10^{r} \equiv 1 \mod 7$ est $r=0$. On en déduit que $p$ est un multiple de 6. 
+
+\end{itemize}
+
+On a donc démontré que $10^{p} \equiv 1 \mod 7$ si et seulement si $p$ est un multiple de 6.}
+    \item
+    \question{Justifier  que, pour tout entier naturel $p$ non nul, $N_p = \dfrac{10^p - 1}{9}$.}
+    \reponse{$N_p= \displaystyle\sum_{k=0}^{p-1} 10^{k} = 1+10+10^2+ \ldots + 10^{p-1}$ est la somme des $p$ premiers termes de la suite géométrique de premier terme 1 et de raison 10.
+
+Donc $N_p= \text{premier terme} \times \dfrac{1- \text{raison}^{\text{nombre de termes}}}{1-\text{raison}} = 1\times \dfrac{1-10^{p}}{1-10} = \dfrac{10^p-1}{9}$.}
+    \item
+    \question{Démontrer que «~7 divise $N_p$~» est équivalent à «~7 divise $9N_p$~».}
+    \reponse{\begin{itemize}
+
+\item
+Si 7 divise $N_p$, alors 7 divise tout multiple de $N_p$ donc 7 divise $9 N_p$.
+
+\item On suppose que 7 divise $9 N_p$. 
+
+On sait que 7 et 9 sont premiers entre eux; donc, d'après le théorème de Gauss, 7 divise $N_p$.
+
+\end{itemize}
+
+On a démontré que  «~7 divise $N_p$~» est équivalent à «~7 divise $9N_p$~».}
+    \item
+    \question{En déduire que $N_p$ est divisible par 7 si et seulement si $p$ est un multiple de 6.}
+    \reponse{On a vu dans une question précédente que $N_p=\dfrac{10^p-1}{9}$ ce qui équivaut à $9N_p= 10^p-1$.
+
+$\begin{array}{l  l l}
+N_p \text{ est divisible par } 7 
+       & 9 N_p  \text{ est divisible par } 7 & \text{(question d.)} \\
+       & 9 N_p \equiv 0 \mod 7 & \\
+       & 10^p - 1 \equiv 0 \mod 7\\
+       & 10^p \equiv 1 \mod 7 \\
+       & p \text{ est multiple de } 6 & \text{(question b.)}
+\end{array}$}
+  \end{enumerate}
+\end{enumerate}
+\texte{\textbf{Partie B : un rep-unit strictement supérieur à 1 n'est jamais un carré parfait}}
+\begin{enumerate}
+  \item
+  \texte{Soit $n$ un entier naturel supérieur ou égal à $2$.
+
+On suppose que l'écriture décimale de $n^2$ se termine par le chiffre 1, c'est-à-dire
+$n^2 \equiv 1 \:\:\text{mod}\: 10$.}
+  \begin{enumerate}
+    \item
+    \question{Recopier et compléter le tableau de congruences ci-dessous.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|c|*{10}{>{\centering \arraybackslash}X|}}\hline
+$n \equiv \ldots \ \ [10]$&  0 & 1 & 2 & 3 & 4 &5 & 6 & 7 & 8 & 9 \\ \hline
+\rule[-2mm]{0mm}{7mm}$n^2 \equiv \ldots \ \ [10]$&&&&&&&&&&\\ \hline
+\end{tabularx}	
+\end{center}}
+    \reponse{On complète le tableau de congruences ci-dessous:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|c|*{10}{>{\centering \arraybackslash}X|}}\hline
+$n \equiv \ldots \ \ [10]$&  0 & 1 & 2 & 3 & 4 &5 & 6 & 7 & 8 & 9 \\ \hline
+\rule[-2mm]{0mm}{7mm}$n^2 \equiv \ldots \ \ [10]$& 0 & 1 & 4 & 9 & 6 & 5 & 6 & 9 & 4 & 1 \\ 
+\hline
+\end{tabularx}	
+\end{center}}
+    \item
+    \question{En déduire qu'il existe un entier naturel $m$ tel que: $n = 10m + 1$ ou 
+
+$n = 10m - 1$.}
+    \reponse{D'après le tableau de la question précédente, pour avoir $n^2 \equiv 1 \mod 10$ il faut 
+
+\begin{itemize}
+\item soit $n \equiv 1 \mod 10$ donc $n=10m+1$ avec $m\in \N$;
+\item soit $n \equiv 9 \mod 10$ donc $n=10m'+9$ avec $m'\in \N$, soit $n=10m-1$ avec $m=m'+1\in \N^*$.
+\end{itemize}}
+    \item
+    \question{Conclure que $n^2 \equiv  1 \:\: \text{mod}\: 20$.}
+    \reponse{\begin{itemize}
+\item Si $n=10m+1$, alors $n^2= 100m^2 + 20m +1 = 20\left (5m^2+m\right )+1 \equiv 1 \mod 20$;
+\item Si $n=10m-1$, alors $n^2= 100m^2 - 20m +1 = 20\left (5m^2-m\right )+1 \equiv 1 \mod 20$.
+\end{itemize}}
+  \end{enumerate}
+  \item
+  \texte{Soit $p$ un entier naturel supérieur ou égal à 2.}
+  \question{Quel est le reste de la division euclidienne de $N_p$ par 20 ?}
+  \reponse{Soit $p$ un entier naturel supérieur ou égal à 2.
+On sait que $N_p= \displaystyle\sum_{k=0}^{p-1} 10^{k}$.
+
+Pour tout $k\geqslant 2$, $10^{k} = 100\times 10^{k-2} = 20\left ( 5\times 10^{k-2}\right )\equiv 0 \mod 20$.
+Donc $\displaystyle\sum_{k\geqslant 2} 10^k \equiv0 \mod 20$.
+
+Donc $N_p \equiv 1+10\mod 20$ c'est-à-dire $N_p\equiv 11\mod 20$.}
+  \item
+  \question{En déduire que, pour $p$ entier naturel supérieur ou égal à 2, le rep-unit $N_p$ n'est pas le carré d'un entier.}
+  \reponse{On a vu que $n^2\equiv 1 \mod 10 \implies n^2 \equiv 1 \mod 20$; donc tout nombre qui a pour reste 1 dans la division par 10 et qui est un carré parfait, a pour reste 1 dans la division par 20.
+
+Le nombre $N_p$ a pour reste 1 dans la division par 10 et pour reste 11 dans la division par 20. 
+
+Donc $N_p$ ne peut pas être le carré d'un entier.}
+\end{enumerate}
+}

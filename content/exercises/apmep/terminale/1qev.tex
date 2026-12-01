@@ -1,0 +1,72 @@
+\uuid{1qev}
+\titre{Bac S – Métropole 12 septembre 2016 – Exercice 2}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Forme cartésienne, forme polaire}
+\theme{baccalauréat S, annales APMEP, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{On considère les nombres complexes $z_n$ définis pour tout entier $n \geqslant 0$ par la donnée de $z_0$, où $z_0$ est différent de 0 et de 1, et la relation de récurrence :
+
+\[z_{n+1} = 1- \dfrac{1}{z_n}.\]}
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item
+    \question{Dans cette question, on suppose que $z_0 = 2$. Déterminer les nombres $z_1$, $z_2$, $z_3$,  $z_4$,  $z_5$ et $z_6$.}
+    \reponse{$z_1 = 1 - \dfrac{1}{z_0} = 1 - \dfrac{1}{2} = \dfrac{1}{2}$ ;
+$z_{2} = 1 - \dfrac{1}{z_1} = 1 - 2 = - 1$ ;
+$z_3 = 1 - \dfrac{1}{z_2}  = 1 - \dfrac{1}{- 1} = 1 + 1 = 2$ ;
+
+ensuite on retrouve $z_4 = \dfrac{1}{2}$, $z_5 = - 1$ et $z_6 = 2$.}
+    \item
+    \question{Dans cette question, on suppose que $z_0 = \text{i}$. Déterminer la forme algébrique des nombres complexes $z_1$, $z_2$, $z_3$,  $z_4$,  $z_5$ et $z_6$.}
+    \reponse{$z_1 = 1 - \dfrac{1}{\text{i}} = 1  + \text{i}$ ;
+$z_{2} = 1 - \dfrac{1}{z_1} = 1 - \dfrac{1}{1  + \text{i}} =  1 - \dfrac{1  - \text{i}}{1 + 1} = \dfrac{2 - 1 + \text{i}}{2} = \dfrac{1 + \text{i}}{2}$ ;
+
+$z_3 = 1 - \dfrac{1}{z_2}  = 1 - \dfrac{1}{\dfrac{1 + \text{i}}{2}} = 1 - \dfrac{2}{1 + \text{i}}= \dfrac{1 + \text{i} - 2}{1 + \text{i}} = \dfrac{- 1 + \text{i}}{1 + \text{i}} = \dfrac{(- 1 + \text{i})(1 - \text{i})}{(1 + \text{i})(1 - \text{i})} = \dfrac{- 1 + 1 +\text{i} + \text{i}}{1 + 1} = \text{i} = z_0$ ;
+
+ensuite on retrouve $z_4 = z_1 =  1  + \text{i}$ , puis $z_5 = \dfrac{1 + \text{i}}{2}$ et $z_6 =\text{i}$.}
+    \item
+    \question{Dans cette question on revient au cas général où $z_0$ est un complexe donné. Que peut-on conjecturer pour les valeurs prises par $z_{3n}$ selon les valeurs de l'entier naturel $n$ ?
+
+Prouver cette conjecture.}
+    \reponse{Des résultats de la question précédente, on peut conjecturer que $z_{3n} = z_0$, pour $n \in \N$.
+
+On démontre cette conjecture par récurrence sur $n$:
+
+$\bullet~~$\textbf{Initialisation:} on a bien $z_{3\times 0} = z_0$. L'égalité est vraie au rang $0$.
+
+$\bullet~~$\textbf{Hérédité:} supposons que pour   $n \in \N$,\: $z_{3n} = z_0$, alors 
+
+$z_{3(n+1)} = z_{3n + 3} = 1 - \dfrac{1}{z_{3n+2}} = 1 - \dfrac{1}{1 - \dfrac{1}{z_{3n+1}}} =   1 - \dfrac{z_{3n+1}}{z_{3n+1} - 1} =  \dfrac{z_{3n+1}  - 1 - z_{3n+1} }{z_{3n+1}  - 1} \\[8pt]
+\phantom{z_{3(n+1)}}=
+\dfrac{- 1}{z_{3n+1} - 1} = \dfrac{- 1}{1 - \dfrac{1}{z_{3n}} - 1} = \dfrac{- 1}{- \dfrac{1}{z_{3n}}} = z_{3n} = z_0$.
+
+$\bullet~~$\textbf{Conclusion:} on a donc démontré que $z_{3\times 0} = z_0$ et si \:$z_{3n} = z_0$, alors   $z_{3(n+1)} = z_0$ : d'après le principe de récurrence on a démontré que quel que soit $n \in \N$, \: $z_{3n} = z_0$.}
+  \end{enumerate}
+  \item
+  \question{Déterminer $z_{2016}$ dans le cas où $z_0 = 1 + \text{i}$.}
+  \reponse{Comme $2016 = 3 \times 672$, on a d'après la question précédente $z_{2016} = z_0 = 1 + \text{i}$.}
+  \item
+  \question{Existe-t-il des valeurs de $z_0$ telles que $z_0 = z_1$ ? Que peut-on dire de la suite $\left(z_n\right)$ dans ce cas ?}
+  \reponse{On a $z_0 = z_1 \iff z_0 = 1 - \dfrac{1}{z_0}$ (avec $z_0 \ne 0$) ou encore 
+
+$z_0^2 = z_0 - 1 \iff z_0^2 - z_0 + 1 = 0 \iff \left(z_0 - \frac{1}{2}\right)^2 - \frac{1}{4} + 1 = 0 \iff \left(z_0 - \frac{1}{2}\right)^2 + \frac{3}{4} = 0 \iff \left(z_0 - \frac{1}{2} + \text{i}\frac{\sqrt{3}}{2} \right)\left(z_0 - \frac{1}{2} - \text{i}\frac{\sqrt{3}}{2} \right) = 0 \iff \left\{\begin{array}{l c l}
+z_0 - \frac{1}{2} - \text{i}\frac{\sqrt{3}}{2}&=&0\\
+z_0 - \frac{1}{2} + \text{i}\frac{\sqrt{3}}{2}&=&0
+\end{array}\right. \iff \left\{\begin{array}{l c l}
+z_0 &=&\frac{1}{2} + \text{i}\frac{\sqrt{3}}{2}\\
+z_0 &=&\frac{1}{2} - \text{i}\frac{\sqrt{3}}{2}
+\end{array}\right.$
+
+Il y a donc deux valeurs de $z_0$ pour lesquelles $z_1 = z_0$.
+
+Dans ces deux cas, $z_2 = 1 - \dfrac{1}{z_1} = 1 - \dfrac{1}{z_0} = z_1$, et ainsi de suite, donc les suites $\left(z_n\right)$ sont constantes.}
+\end{enumerate}
+}

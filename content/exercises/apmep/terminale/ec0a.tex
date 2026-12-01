@@ -1,0 +1,152 @@
+\uuid{ec0a}
+\titre{Bac S – Nouvelle-Calédonie, 17 novembre 2016 – Exercice 5}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Inverse, méthode de Gauss}
+\theme{baccalauréat S, annales APMEP, spécialité, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{On observe la taille d'une colonie de fourmis tous les jours.
+
+Pour tout entier naturel $n$ non nul, on note $u_n$ le nombre de fourmis, exprimé en milliers, dans cette population au bout du $n$-ième jour.
+
+Au début de l'étude la colonie compte 5000 fourmis et au bout d'un jour elle compte 5100 fourmis. Ainsi, on a $u_0 = 5$ et $u_1 = 5,1$.
+
+On suppose que l'accroissement de la taille de la colonie d'un jour sur l'autre diminue de
+10\:\% chaque jour.
+
+En d'autres termes, pour tout entier naturel $n$,
+
+\[u_{n+2} - u_{n+1} = 0,9\left(u_{n+1} - u_n\right).\]}
+\begin{enumerate}
+  \item
+  \question{Démontrer, dans ces conditions, que $u_2 = 5,19$.}
+  \reponse{D'après le texte, $u_2-u_1 = 0,9\left (u_1-u_0\right )$ donc
+
+$u_2 = 0,9\left ( 5,1 - 5\right ) + 5,1 = 0,9\times 0,1 + 5,1 = 0,09+5,1 = 5,19$}
+  \item
+  \texte{Pour tout entier naturel $n$, on pose $V_n = \begin{pmatrix}u_{n+1}\\u_n\end{pmatrix}$ et $A = \begin{pmatrix}1,9& -0,9\\1& 0\end{pmatrix}$.}
+  \begin{enumerate}
+    \item
+    \question{Démontrer que, pour tout entier naturel $n$, on a $V_{n+1} = AV_n$.}
+    \reponse{$u_{n+2} - u_{n+1} = 0,9\left(u_{n+1} - u_n\right)
+\iff
+u_{n+2} = 0,9\,u_{n+1} - 0,9\,u_n + u_{n+1}
+\iff
+u_{n+2} = 1,9\,u_{n+1} - 0,9\,u_n$ 		
+
+On a :
+$\left\{\begin{array}{rcccc} u_{n+2} &=& 1,9u_{n+1}&-&0,9u_n \\ u_{n+1}&=& u_{n+1}&+&0\times u_n\end{array}\right.$, système qui s'écrit sous la forme matricielle: 
+
+$\begin{pmatrix}u_{n+2} \\ u_{n+1}\end{pmatrix}=\begin{pmatrix} 1,9 & -0,9\\ 1 & 0 \end{pmatrix}\begin{pmatrix} u_{n+1} \\ u_n \end{pmatrix}\iff V_{n+1}=AV_n,$
+avec $A =	\begin{pmatrix} 1,9 & -0,9\\ 1 & 0 \end{pmatrix}$.}
+    \item
+    \texte{On admet alors que, pour tout entier naturel $n,\: V_n = A^nV_0$.}
+    \texte{On pose $P =  \begin{pmatrix}0,9&1\\1&1\end{pmatrix}$. On admet que la matrice $P$ est inversible.}
+    \question{À l'aide de la calculatrice, déterminer la matrice $P^{-1}$.
+
+En détaillant les calculs, déterminer la matrice $D$ définie par $D = P^{-1} AP$.}
+    \reponse{On pose $P =  \begin{pmatrix}0,9&1\\1&1\end{pmatrix}$. On admet que la matrice $P$ est inversible.				
+Avec la calculatrice, on trouve $P^{-1} = \begin{pmatrix} -10 & 10\\ 10 & -9 \end{pmatrix}$.
+
+$P^{-1}A = 
+\begin{pmatrix}-10&10\\10&-9\end{pmatrix}
+\begin{pmatrix}1,9&-0,9\\1&0\end{pmatrix}
+=
+\begin{pmatrix} -10\times 1,9+10\times 1 & -10\times (-0,9)+10\times 0\\
+10\times 1,9 -9\times 1 & 10\times (-0,9) -9\times 0
+\end{pmatrix}
+=
+\begin{pmatrix}
+-9 & 9 \\ 10 & -9
+\end{pmatrix}
+$
+
+$P^{-1}AP =
+\begin{pmatrix} -9 & 9 \\ 10 & -9 \end{pmatrix}
+\begin{pmatrix}0,9&1\\1&1\end{pmatrix}
+=
+\begin{pmatrix} 
+-9\times 0,9 + 9\times 1 & -9\times 1 + 9\times 1\\
+10\times 0,9 - 9\times 1 & 10\times 1 - 9\times 1
+\end{pmatrix}
+=
+\begin{pmatrix} 0,9 & 0 \\ 0 & 1 \end{pmatrix}$
+
+Donc $D = \begin{pmatrix} 0,9 & 0\\ 0 & 1 \end{pmatrix}$.}
+    \item
+    \question{Démontrer par récurrence que, pour tout entier naturel $n$, on a 
+
+$A^n = PD^nP^{-1}$.}
+    \reponse{Soit $\mathcal P_n$ la propriété $A^n = PD^nP^{-1}$.
+
+\begin{itemize}
+\item \textbf{Initialisation}
+
+On appelle $I_2$ la matrice identité d'ordre 2:
+$I_2=
+\begin{pmatrix}
+1 & 0 \\ 0 & 1
+\end{pmatrix}$.
+
+$A^0=I_2$ et
+$D^0=I_2$ donc $PD^0P^{-1}=PI_2P^{-1}=PP^{-1}=I_2$
+
+Donc la propriété $\mathcal P_0$ est vérifiée.
+\item \textbf{Hérédité}
+
+Soit $n$ un entier naturel quelconque; supposons que la propriété est vraie au rang $n$, c'est-à-dire que $A^n = PD^nP^{-1}$ (hypothèse de récurrence).
+
+On veut démontrer que la propriété est vraie au rang $n+1$.
+
+$A^{n+1} = A\times A^n = \big(PDP^{-1}\big)\big(PD^nP^{-1}\big) = PD\big(P^{-1}P\big)D^nP^{-1} = PD^{n+1}P^{-1}$ 
+
+La propriété est donc vraie au rang $n + 1$.
+
+On a démontré que, pour tout $n$, $P_{n} \implies P_{n+1}$.
+
+La propriété est donc héréditaire à partir du rang 0.
+
+\item \textbf{Conclusion}
+
+La propriété est vraie au rang 0 ; elle est héréditaire à partir du rang 0, donc, d'après le principe de récurrence, elle est vraie pour tout entier naturel $n$.
+
+\end{itemize}		
+
+On a donc démontré que, pour tout entier naturel $n$, $A^n = PD^nP^{-1}$.}
+    \item
+    \texte{Pour tout entier naturel $n$, on admet que
+
+\[A^n = \begin{pmatrix}-10 \times  0,9^{n+1} + 10& 10 \times  0,9^{n+1} - 9\\
+- 10 \times 0,9^n + 10& 10 \times  0,9^n - 9\end{pmatrix}.\]}
+    \question{En déduire que, pour tout entier naturel $n$,\: $u_n = 6 - 0,9^n$.}
+    \reponse{Pour tout entier $n$, on a $V_n = A^n V_0$ c'est-à-dire $\begin{pmatrix}u_{n+1} \\ u_{n}\end{pmatrix}=A^n\begin{pmatrix}u_{1} \\ u_{0}\end{pmatrix}$. 
+
+$\text{D'où : } u_n
+= \big(-10\times 0,9^{n}+10\big)\times u_1 + \big(10\times 0,9^{n}-9\big)\times u_0 \\
+\phantom{\text{D'où : } u_n}
+= \big(-10\times 0,9^{n}+10\big)\times 5,1 + \big(10\times 0,9^{n}-9\big)\times 5\\
+\phantom{\text{D'où : } u_n}
+= -51\times 0,9^n + 51 + 50\times 0,9^n - 45\\
+\phantom{\text{D'où : } u_n}
+= 6 - 0,9^n$}
+  \end{enumerate}
+  \item
+  \question{Calculer la taille de la colonie au bout du 10\up{e} jour. On arrondira le résultat à une fourmi près.}
+  \reponse{La taille de la colonie au bout du 10\ieme{} jour est $u_{10}=6-0,9^{10}\approx 5,651$. 
+
+Au bout du dixième jour, il y aura donc environ 5651 fourmis.}
+  \item
+  \question{Calculer la limite de la suite $\left(u_n\right)$. Interpréter ce résultat dans le contexte.}
+  \reponse{Comme $0<0,9<1$, $\displaystyle\lim_{n\to+\infty} 0,9^n = 0$. 
+
+D'après les théorèmes sur les sommes de limite de suites, la suite $(u_n)$ converge donc vers $6$.
+
+Le nombre de fourmis dans la colonie tendra $6000$ individus.}
+\end{enumerate}
+}

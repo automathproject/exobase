@@ -1,0 +1,115 @@
+\uuid{etvv}
+\titre{Bac S – Polynésie 10 juin 2016 – Exercice 4 de spécialité, propositions 1 à 5}
+\auteur{APMEP}
+\organisation{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Divisibilité, division euclidienne}
+\difficulte{2}
+\theme{baccalauréat S, annales APMEP, spécialité, matrices, suites, vrai ou faux}
+\serie{ordonnee}
+
+\contenu{
+\texte{Pour chacune des propositions suivantes, indiquer si elle est vraie ou fausse.}
+
+\begin{question}
+\qtype{truefalse}
+\qkeeporder
+Pour tout entier naturel $n$, le chiffre des unités de $n^2 + n$ n'est jamais égal à 4.
+\begin{answers}
+\good{Vrai}
+\bad{Faux}
+\end{answers}
+\begin{explanations}
+On a $n^2+n=n(n+1)$. Le chiffre des unités de $n(n+1)$ ne dépend que de celui de $n$ :
+
+\begin{center}
+\begin{tabular}{|c|c|c|}\hline
+dernier chiffre de $n$ & dernier chiffre de $n+1$ & dernier chiffre de $n(n+1)$\\ \hline
+0 & 1 & 0\\ \hline
+1 & 2 & 2\\ \hline
+2 & 3 & 6\\ \hline
+3 & 4 & 2\\ \hline
+4 & 5 & 0\\ \hline
+5 & 6 & 0\\ \hline
+6 & 7 & 2\\ \hline
+7 & 8 & 6\\ \hline
+8 & 9 & 2\\ \hline
+9 & 0 & 0\\ \hline
+\end{tabular}
+\end{center}
+
+Le chiffre des unités de $n^2+n$ vaut 0, 2 ou 6, jamais 4 : la proposition est vraie.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{truefalse}
+\qkeeporder
+On considère la suite $u$ définie, pour $n \geqslant 1$, par $u_n = \dfrac{1}{n} \text{pgcd}(20~;~n)$.
+
+La suite $\left(u_n\right)$ est convergente.
+\begin{answers}
+\good{Vrai}
+\bad{Faux}
+\end{answers}
+\begin{explanations}
+Pour tout $n \in \N^*$, $1 \leqslant \text{pgcd}(20~;~n) \leqslant 20$, donc $\dfrac{1}{n} \leqslant u_n \leqslant \dfrac{20}{n}$.
+
+Or $\displaystyle\lim_{n\to+\infty}\dfrac{1}{n} = \lim_{n\to+\infty}\dfrac{20}{n} = 0$ donc, d'après le théorème des gendarmes, $\left(u_n \right)$ converge vers 0 : la proposition est vraie.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{truefalse}
+\qkeeporder
+Pour toutes matrices $A$ et $B$ carrées de dimension 2, on a $A \times B = B \times A$.
+\begin{answers}
+\bad{Vrai}
+\good{Faux}
+\end{answers}
+\begin{explanations}
+Contre-exemple : si $A=\begin{pmatrix}1&2\\1&2\end{pmatrix}$ et $B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, alors $A\times B=\begin{pmatrix}2&1\\2&1\end{pmatrix}$ et $B\times A=\begin{pmatrix}1&2\\1&2\end{pmatrix}$.
+
+La proposition est donc fausse.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{truefalse}
+\qkeeporder
+Un mobile peut occuper deux positions $A$ et $B$. À chaque étape, il peut soit rester dans la position dans laquelle il se trouve, soit en changer. Pour tout entier naturel $n$, on note $A_n$ l'évènement « le mobile se trouve dans la position $A$ à l'étape $n$ » et $a_n$ sa probabilité, $B_n$ l'évènement « le mobile se trouve dans la position $B$ à l'étape $n$ » et $b_n$ sa probabilité, et $X_n$ la matrice colonne $\begin{pmatrix}a_n\\b_n\end{pmatrix}$. On admet que, pour tout entier naturel $n$, $X_{n+1} = M \times X_n$ avec $M = \begin{pmatrix}0,55&0,3\\ 0,45&0,7\end{pmatrix}$.
+
+La probabilité $P_{A_n} \left(B_{n+1}\right)$ vaut 0,45.
+\begin{answers}
+\good{Vrai}
+\bad{Faux}
+\end{answers}
+\begin{explanations}
+Pour tout $n\in \N$, $X_{n+1} = M \times X_n$, donc $P \left(B_{n+1}\right)=b_{n+1}=0,45\times a_n+0,7\times b_n=0,45\times P \left(A_{n}\right)+0,7\times P \left(B_{n}\right)$.
+
+Or, d'après la formule des probabilités totales, $P \left(B_{n+1}\right)=P_{A_n} \left(B_{n+1}\right) \times P \left(A_{n}\right)+P_{B_n} \left(B_{n+1}\right) \times P \left(B_{n}\right)$.
+
+On en déduit $P_{A_n} \left(B_{n+1}\right)=0,45$ : la proposition est vraie.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{truefalse}
+\qkeeporder
+Avec les notations de la proposition précédente : il existe un état initial $X_0 = \begin{pmatrix}a_0\\b_0\end{pmatrix}$ tel que la probabilité d'être en $B$ à l'étape 1 est trois fois plus grande que celle d'être en $A$ à l'étape 1, autrement dit tel que $b_1 = 3a_1$.
+\begin{answers}
+\bad{Vrai}
+\good{Faux}
+\end{answers}
+\begin{explanations}
+$\begin{pmatrix}a_1\\b_1\end{pmatrix}=X_1=M\times X_0 =\begin{pmatrix}0,55\times a_0+0,3\times b_0\\0,45\times a_0+0,7\times b_0\end{pmatrix}$, donc
+
+$b_1=3a_1 \Longleftrightarrow 0,45\times a_0+0,7\times b_0=1,65\times a_0+0,9\times b_0 \Longleftrightarrow 1,2a_0=-0,2b_0$.
+
+Or $a_0$ et $b_0$ sont des probabilités : ils sont positifs et $a_0+b_0=1$. L'égalité $1,2a_0=-0,2b_0$ imposerait $a_0=b_0=0$, ce qui est impossible. La proposition est donc fausse.
+\end{explanations}
+\end{question}
+}

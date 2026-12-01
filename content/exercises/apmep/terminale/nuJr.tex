@@ -1,0 +1,77 @@
+\uuid{nuJr}
+\titre{Bac S – Liban 31 mai 2016 – Exercice 5}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Géométrie}
+\theme{baccalauréat S, annales APMEP, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{On considère la suite $\left(z_n\right)$ de nombres complexes définie pour tout entier naturel $n$ par :
+
+\[\left\{\begin{array}{l c l}
+z_0		& =& 0\\
+z_{n+ 1}& =& \dfrac{1}{2} \text{i} \times z_n + 5
+\end{array}\right.\]
+
+Dans le plan rapporté à un repère orthonormé, on note $M_n$ le point d'affixe $z_n$.
+
+On considère le nombre complexe $z_{\text{A}} = 4 + 2\text{i}$ et A le point du plan d'affixe $z_{\text{A}}$.}
+\begin{enumerate}
+  \item
+  \texte{Soit $\left(u_n\right)$ la suite définie pour tout entier naturel $n$ par $u_n = z_n - z_{\text{A}}$.}
+  \begin{enumerate}
+    \item
+    \question{Montrer que, pour tout entier naturel $n,\: u_{n+1} = \dfrac{1}{2} \text{i} \times u_n$.}
+    \reponse{Pour tout entier naturel $n$, $u_{n+1}=z_{n+1} - z_{\text{A}}=\dfrac{1}{2} \text{i} \times z_n + 5-(4 + 2\text{i})=\dfrac{1}{2} \text{i} \times z_n+1-2\text{i}$.
+
+Pour tout entier naturel $n$,	$\dfrac{1}{2} \text{i} \times u_n=\dfrac{1}{2} \text{i}\left(z_n - z_{\text{A}}\right)=\dfrac{1}{2} \text{i}\left(z_n - 4-2\text{i}\right)= \dfrac{1}{2} \text{i} \times z_n+1-2\text{i}$.
+
+Et pour tout entier naturel $n$, $u_{n+1} = \dfrac{1}{2} \text{i} \times u_n$.}
+    \item
+    \question{Démontrer que, pour tout entier naturel $n$ :
+
+\[u_n = \left(\dfrac{1}{2} \text{i}\right)^n (- 4 - 2\text{i}).\]}
+    \reponse{On va démontrer par récurrence que, pour tout $n$, la propriété $\mathcal P_n$ : $u_n=\left(\dfrac{1}{2} \text{i}\right)^n (- 4 - 2\text{i})$ est vraie.		
+
+\begin{itemize}
+
+\item \emph{Initialisation} : $u_0 = z_0 - z_A = - z_A = - 4 -2\text{i}$; 
+pour $n=0$, $\left(\dfrac{1}{2} \text{i}\right)^n (- 4 - 2\text{i}) = \left(\dfrac{1}{2} \text{i}\right)^0 (- 4 - 2\text{i})= - 4 - 2\text{i}$
+
+Donc la propriété est vraie pour $n=0$.
+
+\item \emph{Hérédité} : on suppose la propriété vraie au rang  quelconque $p\geqslant 0$, c'est-à-dire $u_p=\left(\dfrac{1}{2} \text{i}\right)^p (- 4 - 2\text{i})$; on va la démontrer au rang $p+1$.
+
+$u_{p+1} = \dfrac{1}{2}\text{i} u_p= \dfrac{1}{2}\text{i} \times \left(\dfrac{1}{2} \text{i}\right)^p (- 4 - 2\text{i}) = \left(\dfrac{1}{2} \text{i}\right)^{p+1} (- 4 - 2\text{i})$
+
+Donc la propriété est vraie au rang $p+1$.
+
+\item La propriété est vraie au rang 0, elle est héréditaire, donc, d'après le principe de récurrence,  elle est vraie pour tout entier naturel $n$.
+
+\end{itemize}	
+
+Pour tout entier naturel $n$, 
+$u_n = \left(\dfrac{1}{2} \text{i}\right)^n (- 4 - 2\text{i})$}
+  \end{enumerate}
+  \item
+  \question{Démontrer que, pour tout entier naturel $n$, les points A, $M_n$ et $M_{n+4}$ sont alignés.}
+  \reponse{Le vecteur $\overrightarrow{\text AM_n}$ a pour affixe $u_n=z_n-z_{\text A}$,
+et le vecteur $\overrightarrow{\text AM_{n+4}}$ a pour affixe $u_{n+4}=z_{n+4}-z_{\text A}$.
+
+Mais d'après la question précédente, pour tout entier naturel $n$, 
+$u_{n+4} = \left(\dfrac{1}{2} \text{i}\right)^{n+4} (- 4 - 2\text{i})$ et $u_{n} = \left(\dfrac{1}{2} \text{i}\right)^{n} (- 4 - 2\text{i})$. 
+
+On en déduit que pour tout entier naturel $n$, $u_{n+4} = \left(\dfrac{1}{2} \text{i}\right)^{4} u_n$.
+
+Mais $\left(\dfrac{1}{2} \text{i}\right)^{4}=\dfrac{1}{16}$
+
+On en déduit que pour tout entier naturel $n$, $u_{n+4} =\dfrac{1}{16}u_n$ et $\overrightarrow{\text AM_{n+4}}=\dfrac{1}{16}\overrightarrow{\text AM_n}$ 
+
+Ce qui prouve que, pour tout entier naturel $n$, les vecteurs sont colinéaires et par conséquent les points A, $M_n$ et $M_{n+4}$ sont alignés.}
+\end{enumerate}
+}

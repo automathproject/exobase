@@ -1,0 +1,237 @@
+\uuid{5Pi2}
+\titre{Bac S – Antilles-Guyane 20 juin 2016 – Exercice 4 de spécialité}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Pgcd, ppcm, algorithme d'Euclide}
+\theme{baccalauréat S, annales APMEP, spécialité, matrices, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{\textbf{Partie A}
+
+\smallskip
+
+On considère l'équation suivante d'inconnues $x$ et $y$ entiers relatifs:
+
+\begin{equation}
+\tag{E}
+7x-3y = 1.
+\end{equation}}
+\begin{enumerate}
+  \item
+  \question{Un  algorithme incomplet est donné ci-dessous. Le recopier et le compléter, en écrivant ses lignes manquantes (1) et (2) de manière à ce qu'il donne les solutions entières $(x~;~y)$ de l'équation (E) vérifiant $-5\leqslant x\leqslant 10$ et $-5\leqslant y\leqslant 10$.
+\begin{center}
+\fbox{
+\begin{minipage}{8cm}
+\begin{tabular}{ll}
+Variables: & X est un nombre entier\\
+& Y est un nombre entier\\
+Début: & Pour X variant de $-5$ à 10\\
+&\phantom{XXXX} (1) $\ldots\ldots\ldots\ldots\ldots$\\
+&\phantom{XXXXXXXX} (2) $\ldots\ldots\ldots\ldots\ldots$\\
+&\phantom{XXXXXXXX} Alors Afficher X et Y\\
+&\phantom{XXXXXXXX} Fin Si\\
+&\phantom{XXXX}Fin Pour\\
+&Fin Pour\\
+Fin&
+\end{tabular}
+\end{minipage}
+}
+\end{center}}
+  \reponse{\begin{center}
+\fbox{
+\begin{minipage}{8cm}
+\begin{tabular}{ll}
+Variables: & X est un nombre entier\\
+& Y est un nombre entier\\
+Début: & Pour X variant de $-5$ à 10\\
+&\phantom{XXXX} {Pour Y variant de $-5$ à 10}\\
+&\phantom{XXXXXXXX} {Si 7X-3Y=1}\\
+&\phantom{XXXXXXXX} Alors Afficher X et Y\\
+&\phantom{XXXXXXXX} Fin Si\\
+&\phantom{XXXX}Fin Pour\\
+&Fin Pour\\
+Fin&
+\end{tabular}
+\end{minipage}
+}
+\end{center}}
+  \item
+  \begin{enumerate}
+    \item
+    \question{Donner une solution particulière de l'équation (E).}
+    \reponse{\textbf{$(x~;~y)=(1~;~2)$ est une solution particulière de l'équation (E)}}
+    \item
+    \question{Déterminer l'ensemble des couples d'entiers relatifs solutions de l'équation (E).}
+    \reponse{$\begin{cases}
+ (x~;~y) \text{~solution de (E)}\\(1~;~2) \text{~solution de (E)}
+ \end{cases} \Longleftrightarrow \begin{cases}
+  7x-3y=1\\7\times 1-3\times 2=1
+  \end{cases} \Longleftrightarrow \begin{cases}
+    7(x-1)-3(y-2)=0\\(1~;~2)\text{~solution de (E)}
+    \end{cases}$ 
+
+Donc $(x~;~y)$ solution de (E) si et seulement si $7(x-1)=3(y-2)$
+
+On en déduit que 7 divise $3(y-2)$ or 7 et 3 sont premiers entre eux donc, d'après le théorème de Gauss, 7 divise $y-2$
+
+Alors il existe un entier relatif $k$ tel que $y-2=7k$, on en déduit $7(x-1)=21k$ soit $x-1=3k$
+
+Finalement \textbf{les solutions de (E) sont les couples $(x~;~y)$ de la forme }
+
+\textbf{$(1+3k~;~2+7k)~~~(k\in\Z)$}}
+    \item
+    \question{Déterminer l'ensemble des couples $(x~;~y)$ d'entiers relatifs solutions de l'équation (E) tels que $-5\leqslant x\leqslant 10$ et $-5\leqslant y\leqslant 10$.}
+    \reponse{Pour $k<-2$ ou $k>3$ les valeurs trouvées pour $x$ n'appartiennent pas à $[-5~;~10]$
+
+Pour $k<-1$ ou $k>1$ les valeurs trouvées pour $y$ n'appartiennent pas à $[-5~;~10]$
+
+Finalement, il faut $k\in \{-1~;~0~;~1\}$ et on obtient donc trois couples solution:
+
+\textbf{$(-2~;~-5)~~,~~(1~;~2)~~\text{et}~~(4~;~9)$}}
+  \end{enumerate}
+\end{enumerate}
+\texte{\textbf{Partie B}
+
+\medskip
+
+Le plan complexe est rapporté à un repère orthonormé $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$.
+
+\smallskip
+
+On considère la droite $\mathcal{D}$ d'équation 
+\[
+7x - 3y-1=0
+\]
+On définit la suite $(A_n)$ de points du plan de coordonnées $(x_n~:~y_n)$ vérifiant pour tout $n$ entier naturel:
+\[
+\left\{
+\begin{array}{rcl}
+x_0&=&1\\
+y_0&=&2
+\end{array}
+\right.\qquad\text{et}\qquad
+\left\{
+\begin{array}{rcl}
+x_{n+1}&=& - \frac{13}{2}x_n + 3y_n\\[1.5ex]
+y_{n+1}&=& - \frac{35}{2}x_n + 8y_n
+\end{array}
+\right.
+\]}
+\begin{enumerate}
+  \item
+  \texte{On note $M$ la matrice $\begin{pmatrix}
+\frac{-13}{2}&3\\\frac{-35}{2}&8
+\end{pmatrix}$. Pour tout entier naturel $n$, on pose 
+ 
+$X_n=\begin{pmatrix}
+x_n\\y_n
+\end{pmatrix}$.}
+  \begin{enumerate}
+    \item
+    \question{Montrer que, pour tout entier naturel $n$, $X_{n+1}=MX_n$.}
+    \reponse{$\left\{
+\begin{array}{rcl}
+x_{n+1}&=&-\frac{13}{2}x_n+3y_n\\[1.5ex]
+y_{n+1}&=&-\frac{35}{2}x_n+8y_n
+\end{array}
+\right. \Longleftrightarrow \begin{pmatrix}
+x_{n+1}\\y_{n+1}\end{pmatrix}=\begin{pmatrix}
+\frac{-13}{2}&3\\\frac{-35}{2}&8
+\end{pmatrix} \times \begin{pmatrix}
+x_n\\y_n
+\end{pmatrix}$
+
+On a donc bien \textbf{$\forall n \in \N~,~X_{n+1}=MX_n$}}
+    \item
+    \question{Sans justifier, exprimer pour tout entier naturel $n$, $X_n$ en fonction de $M^n$ et $X_0$.}
+    \reponse{\textbf{$\forall n \in \N~,~X_n=M^nX_0$}}
+  \end{enumerate}
+  \item
+  \texte{On considère la matrice $P=\begin{pmatrix}
+ -2&-3\\-5&-7
+ \end{pmatrix}$ et on admet que la matrice inverse de $P$, notée $P^{-1}$, est définie par $P^{-1}=\begin{pmatrix}
+7&-3\\-5&2
+ \end{pmatrix}$.}
+  \begin{enumerate}
+    \item
+    \question{Vérifier que $P^{-1}MP$ est une matrice diagonale $D$ que l'on précisera.}
+    \reponse{$P^{-1}MP=\begin{pmatrix}
+  7&-3\\-5&2
+\end{pmatrix}\times \begin{pmatrix}
+\frac{-13}{2}&3\\\frac{-35}{2}&8
+\end{pmatrix} \times \begin{pmatrix}
+     -2&-3\\-5&-7
+\end{pmatrix}=\begin{pmatrix}
+         7&-3\\\frac{-5}{2}&1
+\end{pmatrix} \times \begin{pmatrix}
+          -2&-3\\-5&-7
+\end{pmatrix}=\begin{pmatrix}
+                    1&0\\0&\frac{1}{2}
+\end{pmatrix}$
+
+Donc \textbf{$P^{-1}MP=D=\begin{pmatrix}
+                        1&0\\0&\dfrac{1}{2}
+                        \end{pmatrix}$ qui est une matrice diagonale}.}
+    \item
+    \question{Pour tout entier naturel $n$, donner $D^n$ sans justification.}
+    \reponse{\textbf{$\forall n \in \N~,~D^n=\begin{pmatrix}
+                          1&0\\0&\left( \dfrac{1}{2}\right) ^n
+\end{pmatrix}$}}
+    \item
+    \question{Démontrer par récurrence que, pour tout entier naturel $n$, $M^n = PD^nP^{-1}$.}
+    \reponse{Soit $I_2$ la matrice identité d'ordre 2
+
+$M^n=PD^nP^{-1} \Longleftrightarrow P^{-1}\left( M^n\right) P=P^{-1}\left( PD^nP^{-1}\right) P \Longleftrightarrow P^{-1}M^nP=I_2D^nI_2=D^n$.
+
+\vspace{0.5cm}
+Alors $M^n=PD^nP^{-1} \Longleftrightarrow D^n=P^{-1}M^nP$ 
+
+Montrons donc que $\forall n \in \N~,~D^n=P^{-1}M^nP$
+
+\vspace{0.5cm}
+\emph{Initialisation} : pour $n=0$ $D^0=I_2$ et $P^{-1}M^0P=P^{-1}I_2P=P^{-1}P=I_2$
+
+\vspace{0.5cm}
+\emph{Hérédité} : Supposons que pour $n$  entier naturel, \: $D^n = P^{-1}M^nP$
+
+alors $D^{n+1}=D^n\times D=P^{-1}M^nP\times D=P^{-1}M^nP\times P^{-1}MP=P^{-1}M^{n+1}P$.
+
+Conclusion : la propriété est  vraie au rang $0$ et si elle est vraie au rang $n$ elle l'est aussi au rang $n + 1$,  donc d'après le principe de récurrence on a bien 
+
+$\forall n \in \N,~D^n=P^{-1}M^nP$ donc \textbf{$\forall n \in \N~,~M^n=PD^nP^{-1}$}}
+  \end{enumerate}
+  \item
+  \question{On admet que, pour tout entier naturel $n$, $M^n=\begin{pmatrix}
+ -14+\frac{15}{2^n}&6-\frac{6}{2^n}\\[1.5ex]
+ -35+\frac{35}{2^n}&15-\frac{14}{2^n}
+ \end{pmatrix}$.
+
+ En déduire, pour tout entier naturel $n$, une expression de $x_n$ et $y_n$ en fonction de $n$.}
+  \reponse{$\forall n \in \N~,~\begin{pmatrix}
+  x_n\\y_n
+  \end{pmatrix}=X_n=M^nX_0=\begin{pmatrix}
+  -14+\frac{15}{2^n}&6-\frac{6}{2^n}\\[1.5ex]
+  -35+\frac{35}{2^n}&15-\frac{14}{2^n}
+\end{pmatrix}\times \begin{pmatrix}
+   1\\2
+\end{pmatrix} $
+
+On a donc \textbf{$\forall n \in \N~,~\left\{
+
+\begin{array}{rcl}
+   x_n&=&-2+\dfrac{3}{2^n}\\
+   y_n&=&-5+\dfrac{7}{2^n}
+   \end{array}
+\right.$}}
+  \item
+  \question{Montrer que, pour tout entier naturel $n$, le point $A_n$ appartient à la droite $\mathcal{D}$.}
+  \reponse{$\forall n \in \N~,~7x_n-3y_n-1=-14+\dfrac{21}{2^n}+15-\dfrac{21}{2^n}-1=0$
+
+Donc \textbf{$\forall n \in \N~,~A_n \in \mathcal{D}$}}
+\end{enumerate}
+}

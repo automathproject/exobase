@@ -1,0 +1,186 @@
+\uuid{3XaI}
+\titre{Bac S – Nouvelle-Calédonie, mars 2016 – Exercice 4}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Divisibilité, division euclidienne}
+\theme{baccalauréat S, annales APMEP, spécialité, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{\emph{Les parties A et B peuvent être traitées de manière indépendante}
+
+\medskip
+
+\textbf{Partie A}
+
+\medskip
+
+Afin de crypter un message, on utilise un chiffrement affine.
+
+Chaque lettre de l'alphabet est associée à un nombre entier comme indiqué dans le tableau ci-dessous :
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|*{26}{>{\centering \arraybackslash\tiny}X|}}\hline
+A&B&C&D&E&F&G&H&I&J&K	&L	&M	&N	&O	&P	&Q	&R	&S	&T	&U	&V	&W	&X	&Y	&Z\\ \hline
+0&1&2&3&4&5&6&7&8&9&10	&11	&12	&13	&14	&15	&16	&17	&18	&19	&20	&21	&22	&23	&24	&25\\ \hline
+\end{tabularx}
+\end{center}
+
+Soit $x$ le nombre associé à la lettre à coder. On détermine le reste $y$ de la division euclidienne de $7x + 5$ par $26$, puis on en déduit la lettre associée à $y$ (c'est elle qui code la lettre d'origine).
+
+Exemple :
+
+M correspond à $x = 12$
+
+$7 \times 12 + 5 = 89$
+
+Or $89 \equiv 11\:\: [26]$ et 11 correspond à la lettre L,
+donc la lettre M est codée par la lettre L.}
+\begin{enumerate}
+  \item
+  \question{Coder la lettre L.}
+  \reponse{La lettre L correspond à $x=11$; $7\times 11 +5 = 82$ qui a pour reste 4 dans la division par 26. 
+
+Le nombre 4 correspond à E donc la lettre L est codée E.}
+  \item
+  \begin{enumerate}
+    \item
+    \question{Soit $k$ un entier relatif. Montrer que si $k \equiv 7x \:\: [26]$ alors $15k \equiv x\:\:[26]$.}
+    \reponse{Soit $k$ un entier relatif;
+$k \equiv 7x \:\: [26] 
+\implies
+15k \equiv 15\times 7x \:\: [26]$
+
+Or $15\times 7 = 105 = 4\times 26 + 1$ donc $105 \equiv 1 \:\: [26]$ et $105x \equiv x \:\: [26]$
+
+Donc  $k \equiv 7x \:\: [26] 
+\implies
+15k \equiv x \:\: [26]$}
+    \item
+    \question{Démontrer la réciproque de l'implication précédente.}
+    \reponse{Soit $k$ un entier relatif;
+$15k \equiv x  \:\: [26] 
+\implies
+7\times 15k \equiv 7x \:\: [26]$
+
+Or, on a vu que $7\times 15 = 105 \equiv 1 \:\: [26]$ donc $105k \equiv k \:\: [26]$
+
+Donc $15k \equiv x  \:\: [26] 
+\implies
+k \equiv 7x \:\: [26]$
+
+On a donc démontré que: $15k \equiv x  \:\: [26] 
+\iff
+k \equiv 7x \:\: [26]$}
+    \item
+    \question{En déduire que $y \equiv  7x + 5\:\:[26]$ équivaut à $x \equiv  15y + 3\:\:[26]$.}
+    \reponse{$\begin{array}{ l  l l}
+y \equiv  7x + 5\:\:[26] & y-5 \equiv  7x \:\:[26]\\
+ & 15(y-5) \equiv x \:\:[26] & \text{voir question précédente avec }k=y-5\\
+ & 15y-75 \equiv x \:\:[26]
+\end{array}$
+
+Or $-75 = 26\times (-3) + 3$ donc $-75 \equiv 3 \:\:[26]$ et donc $15y-75 \equiv 15y+ 3 \:\:[26]$	
+
+On en déduit que $15y-75 \equiv x \:\:[26] \iff 15y+3 \equiv x \:\:[26]$ et donc que  
+
+$y \equiv  7x + 5\:\:[26] \iff 15y+3 \equiv x \:\:[26]$}
+  \end{enumerate}
+  \item
+  \question{À l'aide de la question précédente décoder la lettre F.}
+  \reponse{D'après les questions précédentes, pour \textbf{décoder} une lettre, on cherche à quel nombre $y$ elle correspond, puis on détermine $x$ entre 0 et 25 tel que $y \equiv 7x+5 \:\:[26]$ donc tel que $x \equiv 15y+3 \:\:[26]$.
+
+La lettre F correspond à $y=5$; $15y+3=78$ qui a pour reste 0 dans la division par 26. 
+
+Le nombre 0 correspond à la lettre A donc le décodage de la lettre F donne la lettre A.}
+\end{enumerate}
+\texte{\textbf{Partie B}
+
+On considère les suites $\left(a_n\right)$ et $\left(b_n\right)$ telles que $a_0$ et $b_0$ sont des entiers compris entre 0 et 25 inclus et pour tout entier naturel $n,\: a_{n+1} = 7a_n + 5$ et $b_{n+1} = 15b_n + 3$.}
+\question{Montrer que pour tout entier naturel $n,\: a_n = \left(a_0 + \dfrac{5}{6}\right) \times 7^n - \dfrac{5}{6}$.}
+\reponse{Soit $P_n$ la propriété: $a_n = \left(a_0 + \dfrac{5}{6}\right) \times 7^n  - \dfrac{5}{6}$
+
+\begin{itemize}
+
+\item Pour $n=0$,
+$\left(a_0 + \dfrac{5}{6}\right) \times 7^0  - \dfrac{5}{6}
+= a_0 + \dfrac{5}{6} - \dfrac{5}{6} = a_0$; donc $P_0$ est vérifiée. 
+
+\item On suppose la propriété vraie au rang $p\geqslant 0$; c'est-à-dire
+$a_p = \left(a_0 + \dfrac{5}{6}\right) \times 7^p  - \dfrac{5}{6}$
+
+$a_{p+1} = 7a_p+5 = 7\left ( \left(a_0 + \dfrac{5}{6}\right) \times 7^p  - \dfrac{5}{6} \right ) +5
+=
+\left(a_0 + \dfrac{5}{6}\right) \times 7^{p+1}  - 7\times \dfrac{5}{6}  +5
+= 
+\left(a_0 + \dfrac{5}{6}\right) \times 7^{p+1}  -  \dfrac{35}{6}  + 
+ \dfrac{30}{6}\\
+\phantom{a_{p+1}}
+= 
+\left(a_0 + \dfrac{5}{6}\right) \times 7^{p+1}  -  \dfrac{5}{6} $
+
+Donc la propriété est vraie au rang $p+1$. 
+
+\item La propriété est vraie au rang 0 et elle est héréditaire, donc elle est vraie pour tout $n\geqslant 0$.
+
+\end{itemize}}
+\texte{On admet pour la suite du problème que pour tout entier naturel $n,$
+
+$ b_n = \left(b_0 + \dfrac{3}{14}\right) \times 15^n - \dfrac{3}{14}$.}
+\texte{\textbf{Partie C}}
+\question{Déchiffrer un message codé avec un chiffrement affine ne pose pas de difficulté (on peut tester les 312 couples de coefficients possibles). Afin d'augmenter cette difficulté de décryptage, on propose
+d'utiliser une clé qui indiquera pour chaque lettre le nombre de fois où on lui applique le chiffrement affine de la partie A.
+
+Par exemple pour coder le mot MATH avec la clé 2-2-5-6, on applique «~2~» fois le chiffrement affine à la lettre M (cela donne E), «~2~» fois le chiffrement à la lettre A, «~5~» fois le chiffrement à la lettre T et enfin «~6~» fois le chiffrement à la lettre H.
+
+Dans cette partie, on utilisera la clé 2-2-5-6.
+
+Décoder la lettre Q dans le mot IYYQ.}
+\reponse{On veut décoder la lettre Q dans le mot IYYQ.
+
+\textbf{Première méthode}
+
+On cherche une lettre qui codée 6 fois de suite donne la lettre Q. Autrement dit, il suffit de décoder 6 fois de suite la lettre Q pour obtenir le résultat demandé.
+
+\begin{center}
+\begin{tabular}{|*5{c|}}
+\hline
+lettre & \hspace*{0.4cm}$y$\hspace*{0.4cm} & $15y+3$ & reste $x$ & lettre \\
+\hline
+Q & 16 & 243 & 9 & J \\
+\hline
+J & 9 & 138 & 8 & I \\
+\hline
+I & 8 & 123 & 19 & T \\
+\hline
+T & 19 & 288 & 2 & C \\
+\hline
+C & 2 & 33 & 7 & H \\
+\hline
+H & 7 & 108 & 4 & E \\
+\hline
+\end{tabular}
+\end{center}
+
+Donc la lettre Q se décode en E.
+
+\textbf{Deuxième méthode}
+
+On peut utiliser les résultats de la partie \textbf{B.}
+
+On doit appliquer 6 fois la fonction $x \longmapsto 15x+3$ successivement au nombre 16 (correspondant à Q), puis à son image, puis à l'image de l'image, etc.
+
+On cherche donc, avec les notations de la partie \textbf{B}, le nombre $b_6$ sachant que $b_0=16$.
+
+$b_6= \left ( 16 +\dfrac{3}{14}\right ) \times 15^6 - \dfrac{3}{14}
+= 184\,690\,848$
+
+Le reste de la division de 184\,690\,848 par 26 est 4 qui correspond bien à E. 
+
+\emph{Remarque\\
+Le mot IYYQ se décode en CODE par le processus détaillé dans la partie \textbf{C}.}}
+}

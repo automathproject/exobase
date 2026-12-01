@@ -1,0 +1,280 @@
+\uuid{w0hR}
+\titre{Bac S – Amérique du Nord, 2 juin 2015 – Exercice 2}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Trigonométrie}
+\theme{baccalauréat S, annales APMEP, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{On se place dans un repère orthonormé et, pour tout entier naturel $n$, on définit les points $\left(A_n\right)$ par leurs coordonnées $\left(x_n~;~y_n\right)$ de la façon suivante :
+
+\[\left\{\begin{array}{l c l}
+x_0 &=&- 3\\
+y_0 &=&\phantom{-}4
+\end{array}\right. \quad \text{et pour tout entier naturel }\:n : \left\{\begin{array}{l c l}
+x_{n+1}&=&0,8x_n - 0,6y_n\\
+y_{n+1}&=&0,6x_n + 0,8y_n
+\end{array}\right.\]}
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item
+    \question{Déterminer les coordonnées des points $A_0,\: A_1$ et $A_2$.}
+    \reponse{On applique les formules de récurrence proposées en utilisant un petit programme fait à la calculatrice.\\
+		On obtient:
+
+\[
+A_0 \,
+\left(-3\,;\,4\right)
+\qquad
+A_1 \,
+\left(-4,8\,;\,1,4\right)
+\qquad
+A_2 \,
+\left(-4,68\,;\,-1,76\right)
+\]	
+
+\fcolorbox{black}{lightgray}{\parbox{\linewidth}{
+Ceux qui font l'option mathématiques auront reconnu qu'on peut définir matriciellement la suite des coordonnées. C'est d'ailleurs comme cela que l'on peut rapidement calculer les termes de la suite à la calculatrice.
+}}}
+    \item
+    \texte{Pour construire les points $A_n$ ainsi obtenus, on écrit l'algorithme suivant :
+
+\begin{center}
+\begin{tabularx}{0.65\linewidth}{|X|}\hline
+Variables : \\
+$i, x, y,  t$ : nombres réels\\
+\\
+Initialisation :\\
+$x$ prend la valeur $- 3$\\
+$y$ prend la valeur 4\\
+\\
+Traitement :\\ 
+Pour $i$ allant de 0 à 20\\ 
+\hspace{1cm}Construire le point de coordonnées $(x~;~y)$\\
+\hspace{1cm}$t$ prend la valeur $x$\\
+\hspace{1cm}$x$ prend la valeur \ldots.\\
+\hspace{1cm}$y$ prend la valeur \ldots.\\
+Fin Pour \\ \hline
+\end{tabularx}
+\end{center}}
+    \question{Recopier et compléter cet algorithme pour qu'il construise les points $A_0$ à $A_{20}$.}
+    \reponse{Voir plus bas:
+
+\begin{center}
+\begin{tabularx}{0.65\linewidth}{|X|}\hline
+Variables : \\
+$i, x, y,  t$ : nombres réels\\ 
+\\
+Initialisation :\\ 
+$x$ prend la valeur  $- 3$\\
+$y$ prend la valeur 4 \\
+\\
+Traitement :\\ 
+Pour $i$ allant de 0 à 20\\ 
+\hspace{1cm}Construire le point de coordonnées $(x~;~y)$\\
+ \hspace{1cm}$t$ prend la valeur $x$\\ 
+\hspace{1cm}$x$ prend la valeur $0,8 \times x - 0,6 \times y$\\
+\hspace{1cm}$y$ prend la valeur  $0,6 \times t + 0,8 \times y$\\
+Fin Pour \\ \hline
+\end{tabularx}
+\end{center}
+
+\fcolorbox{black}{lightgray}{\parbox{\linewidth}{
+L'erreur à ne pas commettre ici était d'utiliser $x$ dans le calcul de $y$. En effet, à ce stade, $x$ a déjà été modifié. C'est d'ailleurs pour cela que l'algorithme propose de stocker temporairement l'ancienne valeur de $x$ dans la variable $t$.
+}}}
+    \item
+    \texte{À l'aide d'un tableur, on a obtenu le nuage de points suivant:
+
+\begin{center}
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+\draw[->,>={Stealth[length=4pt,width=4pt]},line width=1.25pt] (-7,0)--(8,0);
+\draw[->,>={Stealth[length=4pt,width=4pt]},line width=1.25pt] (0,-6)--(0,6);
+\foreach \i in {-7,...,7} \draw (\i,-0.1)--(\i,0.1);
+\foreach \i in {-6,...,5} \draw (-0.1,\i)--(0.1,\i);
+\foreach \i in {-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7} \node[below,font=\scriptsize,inner sep=2pt] at (\i,-0.1) {$\i$};
+\foreach \i in {-6,-5,-4,-3,-2,-1,1,2,3,4,5} \node[left,font=\scriptsize,inner sep=2pt] at (-0.1,\i) {$\i$};
+\node[left,font=\scriptsize,inner sep=2pt] at (-0.1,0) {$0$};
+\fill (126.87:5) circle (2.2pt);
+\fill (163.74:5) circle (2.2pt);
+\fill (200.61:5) circle (2.2pt);
+\fill (237.48:5) circle (2.2pt);
+\fill (274.35:5) circle (2.2pt);
+\fill (311.22:5) circle (2.2pt);
+\fill (348.09:5) circle (2.2pt);
+\fill (24.96:5) circle (2.2pt);
+\fill (61.83:5) circle (2.2pt);
+\fill (98.7:5) circle (2.2pt);
+\fill (135.57:5) circle (2.2pt);
+\fill (172.44:5) circle (2.2pt);
+\fill (209.31:5) circle (2.2pt);
+\fill (246.18:5) circle (2.2pt);
+\fill (283.05:5) circle (2.2pt);
+\fill (319.92:5) circle (2.2pt);
+\fill (356.79:5) circle (2.2pt);
+\fill (33.66:5) circle (2.2pt);
+\fill (70.53:5) circle (2.2pt);
+\end{tikzpicture}
+\end{center}}
+    \question{Identifier les points $A_0,\: A_1$ et $A_2$. On les nommera sur la figure jointe en \textbf{annexe 2, (à rendre avec la copie)}.
+
+Quel semble être l'ensemble auquel appartiennent les points $A_n$ pour tout $n$ entier naturel ?}
+    \reponse{On a identifié les points sur l'annexe en fonction de leurs coordonnées. Ils semblent appartenir à un cercle de centre $O$ et de rayon $5$.}
+  \end{enumerate}
+  \item
+  \texte{Le but de cette question est de construire géométriquement les points $A_n$ pour tout $n$ entier naturel.
+
+Dans le plan complexe, on nomme, pour tout entier naturel $n,\: z_n = x_n + \text{i}y_n$ l'affixe du point $A_n$.}
+  \begin{enumerate}
+    \item
+    \question{Soit $u_n = \left|z_n\right|$. Montrer que, pour tout entier naturel $n$,\: $u_n = 5$. Quelle interprétation géométrique peut-on faire de ce résultat ?}
+    \reponse{Faisons une démonstration par récurrence puisque la suite $z$ est définie par récurrence.\\
+Au rang $0$, $\lvert z_0 \rvert = \sqrt{(-3)^2+4^2}=5$. La propriété est vérifiée.\\
+Fixons un entier $p$ et supposons que $\lvert z_p \rvert = \sqrt{x_p^2+y_p^2}= 5$.\\
+Au rang $p+1$:
+\begin{align*}
+\lvert z_{p+1} \rvert & = \sqrt{x_{p+1}^2+y_{p+1}^2} \\
+ & = \sqrt{\left(0,8x_p-0,6y_p\right)^2 + \left(0,6x_p+0,8y_p\right)^2} \\
+ & = \sqrt{(0,8^2+0,6^2)x_p^2+(0,6^2+0,8^2)y_p^2+(0,8 \times 0,6 - 0,6 \times 0,8)x_py_p} \\
+ & = \sqrt{x_p^2+y_p^2}. \text{ Or, par hypothèse, $\sqrt{x_p^2+y_p^2}= 5$. Donc:} \\
+\lvert z_{p+1} \rvert & = 5
+\end{align*}
+La propriété est donc héréditaire et initialisée.\\
+Ainsi, pour tout $n$, on a bien $u_n = \lvert z_n \rvert = 5$, ce qui prouve notre conjecture concernant le lieu des points.}
+    \item
+    \texte{On admet qu'il existe un réel $\theta$ tel que $\cos(\theta) = 0,8$ et $\sin(\theta) = 0,6$.}
+    \question{Montrer que, pour tout entier naturel $n$,\: $\text{e}^{\text{i}\theta }z_n = z_{n+ 1}$.}
+    \reponse{Calculons, pour tout $n$, la forme algébrique de $\mathrm{e}^{\mathrm{i} \theta}z_n$:
+\begin{align*}
+\mathrm{e}^{\mathrm{i} \theta}z_n & = \left(\cos(\theta) + \mathrm{i} \sin(\theta)\right)(x_n + \mathrm{i} y_n) \\
+ & = (0,8 + \mathrm{i} 0,6)(x_n + \mathrm{i} y_n) \\
+ & = (0,8x_n+\mathrm{i}^2 0,6 y_n) + (0,6x_n+0,8y_n)\mathrm{i} \\
+ & = (0,8x_n-0,6y_n) + (0,6x_n+0,8y_n) \mathrm{i}\\
+ & \text{ On reconnaît les formules de récurrence de $x_{n+1}$ et $y_{n+1}$:} \\
+\mathrm{e}^{\mathrm{i} \theta}z_n & = x_{n+1} + y_{n+1} \mathrm{i}  \\
+ & = z_{n+1}
+\end{align*}}
+    \item
+    \question{Démontrer que, pour tout entier naturel $n$,\: $z_n = \text{e}^{\text{i}n\theta }z_0$.}
+    \reponse{$z$ est une suite géométrique de raison $\mathrm{e}^{\mathrm{i} \theta}$ sur des complexes. Comme cette notion n'est pas au programme, nous allons redémontrer la formule explicite.
+
+Pour $n=0$ la formule est bien sûr vraie. Supposons-la vraie à un rang $p$ fixé: $z_p = \mathrm{e}^{\mathrm{i} p  \theta} z_0$.\\
+Mais nous savons que $z_{p+1} = \mathrm{e}^{\mathrm{i} \theta}z_p = \mathrm{e}^{\mathrm{i} \theta} \mathrm{e}^{\mathrm{i} p  \theta} z_0$. On a ainsi:\\
+$z_{p+1} = \mathrm{e}^{\mathrm{i} p  \theta + \mathrm{i} \theta} z_0 = \mathrm{e}^{\mathrm{i} (p+1) \theta} z_0$.\\
+La propriété est donc héréditaire et initialisée.\\
+Ainsi, pour tout $n$, on a bien $z_n = \mathrm{e}^{\mathrm{i} n  \theta} z_0$.}
+    \item
+    \question{Montrer que $\theta + \dfrac{\pi}{2}$ est un argument du nombre complexe $z_0$.}
+    \reponse{Posons $\theta_0 = \arg\left(z_0\right)$. Par définition:
+\begin{align*}
+\dfrac{z_0}{\lvert z_0 \rvert} & = \cos\left(\theta_0\right) + \mathrm{i} \sin\left(\theta_0\right). \text{ Or}:\\
+\dfrac{z_0}{\lvert z_0 \rvert} & = \dfrac{-3}{5} + \mathrm{i} \dfrac{4}{5} \\
+& = -0,6 + \mathrm{i} 0,8. \text{ On reconnaît les valeurs de $\cos$ et $\sin$ de $\theta$:} \\
+& = -\sin\left(\theta\right) + \mathrm{i} \cos\left(\theta\right). \text{ En utilisant les formules de trigonométrie, on a:} \\
+\dfrac{z_0}{\lvert z_0 \rvert} & = \cos\left(\dfrac{\pi}{2}+\theta\right) + \mathrm{i} \sin\left(\dfrac{\pi}{2}+\theta\right)
+\end{align*}		
+On a donc bien, en identifiant la première et la dernière ligne, $\arg(z_0) = \theta_0 = \dfrac{\pi}{2} + \theta$
+
+\fcolorbox{black}{lightgray}{\parbox{\linewidth}{
+On pouvait également calculer le forme algébrique de $\lvert z_0 \rvert \mathrm{e}^{\mathrm{i} \left(\frac{\pi}{2}+\theta\right)}$ et montrer qu'elle était identique à celle de $z_0$. Cette méthode est d'ailleurs certainement plus « facile » à mettre en œuvre.
+}}}
+    \item
+    \question{Pour tout entier naturel $n$, déterminer, en fonction de $n$ et $\theta$, un argument du nombre complexe $z_n$.
+
+Représenter $\theta$ sur la figure jointe en \textbf{annexe 2, (à rendre avec la copie).} 
+
+Expliquer, pour tout entier naturel $n$, comment construire le point $A_{n+ 1}$ à partir du point $A_n$.}
+    \reponse{On utilise les propriétés de l'argument:
+\[\arg(z_n)= \arg\left(\mathrm{e}^{\mathrm{i} n \theta}z_0\right) = \arg\left(\mathrm{e}^{\mathrm{i} n \theta}\right) + \arg(z_0) = n \theta + \dfrac{\pi}{2} + \theta = (n+1) \theta + \dfrac{\pi}{2}\]	
+
+\smallskip
+On représente $\theta$ en utilisant le point $A_0$. En effet, ce point vérifie $\left(\vec{\imath};~\overrightarrow{OA_0} \right) = \arg(z_0) = \theta + \dfrac{\pi}{2}$.\\
+Ainsi, on obtient facilement, par différence, que $\left(\vec{\jmath};~\overrightarrow{OA_0} \right) = \theta$.\\
+On a tracé $\theta$ en annexe en utilisant cette dernière remarque.
+
+\smallskip
+Pour obtenir $A_{n+1}$:\\
+À partir du point $A_{n}$, on se déplace d'un angle $\theta$ sur le cercle de rayon $5$ et de centre $O$ pour obtenir $A_{n+1}$. Cette opération peut se faire à l'aide d'un compas en reportant une longueur correspondant à $\theta$.			
+
+\begin{center}
+\textbf{Annexe 2 (Exercice 2)}
+
+\vspace{2cm}
+
+\begin{tikzpicture}[x=0.8cm,y=0.8cm]
+\draw[->,>={Stealth[length=4pt,width=4pt]},line width=1.25pt] (-7,0)--(8,0);
+\draw[->,>={Stealth[length=4pt,width=4pt]},line width=1.25pt] (0,-6)--(0,6);
+\foreach \i in {-7,...,7} \draw (\i,-0.1)--(\i,0.1);
+\foreach \i in {-6,...,5} \draw (-0.1,\i)--(0.1,\i);
+\foreach \i in {-7,...,7} \node[below,font=\scriptsize,inner sep=2pt] at (\i,-0.1) {$\i$};
+\foreach \i in {-6,-5,-4,-3,-2,-1,1,2,3,4,5} \node[left,font=\scriptsize,inner sep=2pt] at (-0.1,\i) {$\i$};
+\node[left,font=\scriptsize,inner sep=2pt] at (-0.1,0) {$0$};
+\fill (126.87:5) circle (2.2pt);
+\fill (163.74:5) circle (2.2pt);
+\fill (200.61:5) circle (2.2pt);
+\fill (237.48:5) circle (2.2pt);
+\fill (274.35:5) circle (2.2pt);
+\fill (311.22:5) circle (2.2pt);
+\fill (348.09:5) circle (2.2pt);
+\fill (24.96:5) circle (2.2pt);
+\fill (61.83:5) circle (2.2pt);
+\fill (98.7:5) circle (2.2pt);
+\fill (135.57:5) circle (2.2pt);
+\fill (172.44:5) circle (2.2pt);
+\fill (209.31:5) circle (2.2pt);
+\fill (246.18:5) circle (2.2pt);
+\fill (283.05:5) circle (2.2pt);
+\fill (319.92:5) circle (2.2pt);
+\fill (356.79:5) circle (2.2pt);
+\fill (33.66:5) circle (2.2pt);
+\fill (70.53:5) circle (2.2pt);
+\node[above right,inner sep=1pt,font=\scriptsize] at (-3,4) {$A_0$};
+\node[above right,inner sep=1pt,font=\scriptsize] at (-4.8,1.4) {$A_1$};
+\node[above right,inner sep=1pt,font=\scriptsize] at (-4.68,-1.76) {$A_2$};
+\foreach \x/\y in {-3/4,-4.8/1.4,-4.68/-1.76} \draw[line width=0.6pt] (\x-0.14,\y-0.14)--(\x+0.14,\y+0.14) (\x-0.14,\y+0.14)--(\x+0.14,\y-0.14);
+\draw[blue,->,>={Stealth[length=4pt,width=4pt]},line width=0.8pt] (90:5) arc (90:126.87:5);
+\node[blue,font=\small] at (-1.6,4.8) {$\theta$};
+\end{tikzpicture} 
+\end{center}}
+  \end{enumerate}
+\end{enumerate}
+\texte{\begin{center}
+\textbf{Annexe 2 (Exercice 2)}
+
+\vspace{2cm}
+
+\begin{tikzpicture}[x=0.8cm,y=0.8cm]
+\draw[->,>={Stealth[length=4pt,width=4pt]},line width=1.25pt] (-7,0)--(8,0);
+\draw[->,>={Stealth[length=4pt,width=4pt]},line width=1.25pt] (0,-6)--(0,6);
+\foreach \i in {-7,...,7} \draw (\i,-0.1)--(\i,0.1);
+\foreach \i in {-6,...,5} \draw (-0.1,\i)--(0.1,\i);
+\foreach \i in {-7,...,7} \node[below,font=\scriptsize,inner sep=2pt] at (\i,-0.1) {$\i$};
+\foreach \i in {-6,-5,-4,-3,-2,-1,1,2,3,4,5} \node[left,font=\scriptsize,inner sep=2pt] at (-0.1,\i) {$\i$};
+\node[left,font=\scriptsize,inner sep=2pt] at (-0.1,0) {$0$};
+\fill (126.87:5) circle (2.2pt);
+\fill (163.74:5) circle (2.2pt);
+\fill (200.61:5) circle (2.2pt);
+\fill (237.48:5) circle (2.2pt);
+\fill (274.35:5) circle (2.2pt);
+\fill (311.22:5) circle (2.2pt);
+\fill (348.09:5) circle (2.2pt);
+\fill (24.96:5) circle (2.2pt);
+\fill (61.83:5) circle (2.2pt);
+\fill (98.7:5) circle (2.2pt);
+\fill (135.57:5) circle (2.2pt);
+\fill (172.44:5) circle (2.2pt);
+\fill (209.31:5) circle (2.2pt);
+\fill (246.18:5) circle (2.2pt);
+\fill (283.05:5) circle (2.2pt);
+\fill (319.92:5) circle (2.2pt);
+\fill (356.79:5) circle (2.2pt);
+\fill (33.66:5) circle (2.2pt);
+\fill (70.53:5) circle (2.2pt);
+\end{tikzpicture}
+\end{center}}
+}

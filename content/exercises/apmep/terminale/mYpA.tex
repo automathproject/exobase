@@ -1,0 +1,161 @@
+\uuid{mYpA}
+\titre{Bac S – Antilles-Guyane, septembre 2015 – Exercice 4}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Divisibilité, division euclidienne}
+\theme{baccalauréat S, annales APMEP, spécialité, suites}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{\textbf{Partie A}
+
+\medskip
+
+On considère l'équation
+
+\[51x - 26y = 1\]
+
+où $x$ et $y$ sont des nombres entiers relatifs.}
+\begin{enumerate}
+  \item
+  \question{Justifier, en énonçant un théorème du cours, que cette équation admet au moins un couple solution.}
+  \reponse{$51=3\times 17$ et $26=2\times 13$ donc les deux nombres 51 et 26 sont premiers entre eux; d'après le théorème de Bézout, on peut en déduire que l'équation $51x - 26y = 1$ admet des solutions en entiers relatifs.}
+  \item
+  \begin{enumerate}
+    \item
+    \question{Donner un couple solution $\left(x_0~;~y_0\right)$ de cette équation.}
+    \reponse{Comme $2\times 26 = 52 = 51+1$, on a: $(-1)\times 51 - (-2)\times 26 = 1$ donc le couple $(x_0\,;\,y_0) = (-1\,;\,-2)$ est solution de l'équation.}
+    \item
+    \question{Déterminer l'ensemble des couples solutions de cette équation.}
+    \reponse{On cherche un couple $(x\,;\,y)$ solution donc tel que $51x-26y=1$; or le couple $(x_0\,;\,y_0)$ est solution. On a donc:
+
+\begin{center}
+$\begin{array}{l  l  l}
+51x & 26 y & 1\\
+51x_0 & 26 y_0 & 1\\
+\hline
+51\,(x-x_0) & 26\,(y-y_0) & 0
+\end{array}$
+\end{center}
+
+$51\,(x-x_0) - 26\,(y-y_0) = 0
+\iff
+51\,(x-x_0) = 26\,(y-y_0)$
+
+$51$ divise $26\,(y-y_0)$;
+or 51 et 26 sont premiers entre eux, donc, d'après le théorème de Gauss, 51 divise $y-y_0$.
+On peut donc écrire $y-y_0=51k$ avec $k\in \Z$.
+
+$51\,(x-x_0) = 26\,(y-y_0)$ et $y-y_0=51k$ donc  $51\,(x-x_0) = 26\times 51k$ et donc $x-x_0=26k$.
+
+Si $(x\,;\,y)$ est solution, alors $x=x_0+26k = -1+26k$ et $y=y_0+51k = -2+51k$, avec $k\in \Z$.
+
+réciproquement, si $x=-1+26k$ et $y= -2+51k$, où $k\in \Z$, alors $51x-26y=1$ donc le couple $(x\,;\,y)$ est solution de l'équation $51x-26y=1$.
+
+L'ensemble des couples solutions de l'équation $51x-26y=1$ est donc l'ensemble des couples $(-1+26k\,;\,-2+51k)$ avec $k\in\Z$.}
+  \end{enumerate}
+\end{enumerate}
+\texte{\textbf{Partie B}
+
+\medskip
+
+On fait correspondre à chaque lettre de l'alphabet un nombre entier comme l'indique le tableau ci-dessous :
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|*{13}{>{\centering \arraybackslash}X|}}\hline
+A &B &C &D &E &F &G &H &I &J &K &L &M\\ \hline
+0 &1 &2 &3 &4 &5 &6 &7 &8 &9 &10 &11 &12\\ \hline \hline
+N &O &P &Q &R &S &T &U &V &W &X &Y &Z\\ \hline
+13 &14 &15 &16 &17 &18 &19 &20 &21 &22 &23 &24 &25\\ \hline
+\end{tabularx}
+\end{center}
+
+Afin de coder une lettre de l'alphabet, correspondant à un entier $x$ compris entre $0$ et $25$, on définit une fonction de codage $f$ par $f(x) = y$, où $y$ est le reste de la division euclidienne de $51x + 2$ par $26$.
+
+La lettre de l'alphabet correspondant à l'entier $x$ est ainsi codée par la lettre correspondant à l'entier $y$.}
+\begin{enumerate}
+  \item
+  \question{Coder la lettre N.}
+  \reponse{La lettre N correspond à $x=13$ donc $51x+2 = 51\times 13+2= 665$. Comme $665=25\times 26+15$, le reste de la division de 665 par 26 est 15 et $f(13)=15$. Le nombre 15 correspond à la lettre P donc la lettre N est codée en P.}
+  \item
+  \question{En utilisant la partie A, déterminer l'entier $a$ tel que $0 \leqslant a \leqslant 25$ et $51a \equiv  1\:\:[26]$.}
+  \reponse{$51a \equiv  1\:\:[26]$ signifie que $51a$ s'écrit $1+26b$ avec $b\in\Z$.
+
+$51a=1+26b \iff 51a-26b=1$ donc, d'après la partie A, $a=-1+26k$ avec $k\in \Z$.
+On cherche $k$ de $\Z$ pour que $0\leqslant a\leqslant 25$ donc on prend $k=1$ ce qui donne $a=25$.
+
+L'entier $a$ tel que $0\leqslant a\leqslant 25$ et $51a \equiv  1\:\:[26]$ est $a=25$.}
+  \item
+  \question{Démontrer que si la lettre correspondant à un entier $x$ est codée par une lettre correspondant à un entier $y$, alors $x$ est le reste de la division euclidienne de $ay + 2$ par $26$.}
+  \reponse{On suppose que la lettre correspondant à un entier $x$ est codée par la lettre correspondant à un entier $y$; alors $y$ est le reste de la division de $51x+2$ par 26 ce qui signifie que $y\equiv 51x+2~[26]$ et $0\leqslant y\leqslant 25$.
+
+$a=25$ donc $ay+2=25y+2$
+
+$y\equiv 51x+2~[26]
+\implies
+25y \equiv 25\times 51x + 25\times 2~[26]
+$
+
+On sait que $51a\equiv 1~[26]$ donc $51\times 25 \equiv 1~[26]$ et donc $25\times 51x \equiv x~[26]$
+
+On peut donc dire que $25y \equiv x + 50~[26]$ donc que $25y+2 \equiv x + 52~[26]$.
+
+Or $52=2\times 26$ donc $52\equiv 0~[26]$.
+Donc $25y + 2\equiv x~[26]$
+
+On sait que $x$ est le nombre correspondant à une lettre donc $0\leqslant x\leqslant 25$.
+
+$\left.
+\begin{array}{l}
+25y + 2\equiv x~[26]\\
+0\leqslant x\leqslant 25
+\end{array}
+\right\rbrace
+\implies
+x \text{ est le reste de la division de } 25y+2 \text{ par } 26
+$}
+  \item
+  \question{Déterminer alors la lettre qui est codée par la lettre N.}
+  \reponse{La lettre N correspond au nombre 13. On cherche donc le nombre $x$ tel que $y=f(x)$ soit égal à 13.
+
+Si $y=13$, alors $x$ est le reste de la division de $25y+2$ par 26.
+
+$25\times 13+2 = 327$ et $327 = 26\times 12 + 15$ donc $x=15$
+
+La lettre qui est codée N correspond au nombre 15 donc c'est P.}
+  \item
+  \question{On applique $100$ fois de suite la fonction de codage $f$ à un nombre $x$ correspondant à une certaine lettre. Quelle lettre obtient-on ?}
+  \reponse{Soit une lettre $\Omega$ correspondant au nombre $x$. Elle se code en une lettre $\Omega_1$ correspondant au nombre $x_1$, reste de la division de $51x+2$ par 26, donc $x_1\equiv 51x+2~[26]$.
+Si on cherche à coder $\Omega_1$, on aura la lettre $\Omega_2$ correspondant au reste $x_2$ de la division de $51x_1 + 2$ par 26 donc $x_2 \equiv 51x_1+2~[26]$.
+
+$\left.
+\begin{array}{ l  l}
+x_1 & 51x+2~[26]\\
+x_2 & 51x_1+2~[26]
+\end{array}
+\right\rbrace
+\implies
+x_2 \equiv 51\,(51x+2)+2~[26]
+\iff
+x_2 \equiv 2601x+ 104~[26]
+$
+
+$2601 = 26\times 100+1$ donc $2601 \equiv 1~[26]$ et donc $2601x \equiv x~[26]$ 
+
+$104 = 26\times 4$ donc $104\equiv 0~[26]$
+
+Donc $x_2 \equiv 2601x+ 104~[26] \iff x_2 \equiv x~[26]$
+
+Et comme $x$ et $x_2$ sont tous les deux des restes dans la division par 26, $x_2=x$.
+
+Cela veut dire que si on applique deux fois la fonction de codage $f$ à un nombre correspondant à une certaine lettre, on retrouve ce nombre : $f(f(x))=x$.
+
+Ce sera encore vrai si on applique un nombre pair de fois la fonction de codage.
+
+Donc si on applique 100 fois de suite la fonction de codage $f$ à un nombre correspondant à une certaine lettre, on obtient la lettre du départ.}
+\end{enumerate}
+}

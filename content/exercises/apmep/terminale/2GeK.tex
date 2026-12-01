@@ -1,0 +1,185 @@
+\uuid{2GeK}
+\titre{Bac S – Métropole 20 juin 2016 – Exercice 3}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Pgcd, ppcm, algorithme d'Euclide}
+\theme{baccalauréat S, annales APMEP, spécialité}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{Pour tout couple d'entiers relatifs non nuls $(a,\:b)$, on note pgcd$(a,\:b)$ le plus grand diviseur commun de $a$ et $b$.
+
+Le plan est muni d'un repère $\left(\text{O}~;~\overrightarrow{\imath},~\overrightarrow{\jmath}\right)$.}
+\begin{enumerate}
+  \item
+  \texte{Exemple. Soit $\Delta_1$ la droite d'équation $y = \dfrac{5}{4} x - \dfrac{2}{3}$.}
+  \begin{enumerate}
+    \item
+    \question{Montrer que si $(x,\:y)$ est un couple d'entiers relatifs alors l'entier $15x - 12y$ est divisible par $3$.}
+    \reponse{Soit $(x~;~y)$ un couple d'entiers relatifs.
+
+On a  
+
+\[15x-12y=3(5x-4y)\]
+
+$5x$ et $4y$ sont deux entiers. La différence de deux entiers étant un entier, $5x-4y$ est un entier, et $3(5x-4y)$ est ainsi un multiple de $3$ :
+
+\[\text{Si }x \text{ et }y \text{ sont deux entiers relatifs, alors l'entier }15x -12y \text{ est divisible par 3}\]}
+    \item
+    \question{Existe-il au moins un point de la droite $\Delta_1$ dont les coordonnées sont deux entiers relatifs ? Justifier.}
+    \reponse{Supposons qu'existe un point de la droite $\Delta_1$ dont les coordonnées $(x_0,y_0)$ sont entières.
+
+On a alors \[y_0=\frac{5}{4}x_0-\frac{2}{3}\]
+Soit :
+\[15x_0-8=12y_0\]
+Ou encore :
+\[15x_0-12y_0=8\]
+D'après la question précédente, $15x_0-12y_0$ est un multiple de 3. 
+
+Or $15x_0-12y_0$ est égal à 8. Comme 8 n'est pas un multiple de 3
+\[\text{Aucun point de la droite }\Delta_1 \text{ n'a ses coordonnées entières.}\]}
+  \end{enumerate}
+  \item
+  \texte{\textbf{Généralisation}
+
+On considère désormais une droite $\Delta$ d'équation $(E) \::\: y = \dfrac{m}{n} x - \dfrac{p}{q}$ où $m, n, p$ et $q$ sont des entiers relatifs non nuls tels que pgcd$(m,\: n) = \text{pgcd}(p,\: q) = 1$.
+
+Ainsi, les coefficients de l'équation $(E)$ sont des fractions irréductibles et on dit que $\Delta$ est une droite rationnelle.
+
+Le but de l'exercice est de déterminer une condition nécessaire et suffisante sur $m, n, p$ et $q$ pour qu'une droite rationnelle $\Delta$ comporte au moins un point dont les coordonnées sont deux entiers relatifs.}
+  \texte{On suppose ici que la droite $\Delta$ comporte un point de coordonnées $\left(x_0,\:y_0\right)$ où $x_0$ et $y_0$ sont des entiers relatifs.}
+  \begin{enumerate}
+    \item
+    \question{En remarquant que le nombre $n y_0 - m x_0$ est un entier relatif, démontrer que $q$ divise le produit $np$.}
+    \reponse{Puisque le point de coordonnées $(x_0,y_0)$ appartient à $\Delta$, on en déduit :
+\[y_0=\frac{m}{n}x_0-\frac{p}{q}\]
+Soit :
+\[\ nqy_0=mqx_0-pn\]
+Ou encore:
+\[q(mx_0-ny_0)=np\]
+
+Puisque $x_0$, $y_0$, $m$ et $n$ sont des entiers, alors $mx_0-ny_0$ est un entier : 
+\[q(mx_0-ny_0)\text{ est donc un multiple de }q\] 
+
+Puisque $np=q(mx_0-ny_0)$, alors
+\[q \text{ divise }np\]}
+    \item
+    \question{En déduire que $q$ divise $n$.}
+    \reponse{D'après la question précédente, $q$ divise $np$. Comme, par hypothèse, $q$ et $p$ sont premiers entre eux, on en déduit, d'après le théorème de Gauss, que $q$ divise $n$.
+\[q \text{ divise }n\]}
+  \end{enumerate}
+  \item
+  \texte{Réciproquement, on suppose que $q$ divise $n$, et on souhaite trouver un couple 
+	$\left(x_0,\:y_0\right)$ d'entiers relatifs tels que
+$y_0 = \dfrac{m}{n}x_0 - \dfrac{p}{q}$.}
+  \begin{enumerate}
+    \item
+    \question{On pose $n = qr$, où $r$ est un entier relatif non nul. Démontrer qu'on peut trouver deux entiers relatifs $u$ et $v$ tels que $qru - mv = 1$.}
+    \reponse{Puisque $n$	et $m$ sont premiers entre eux, alors, en vertu du théorème de Bézout, il existe deux entiers relatifs $u$ et $v'$ tels que \[nu +mv'=1\]	
+Puisque $n=qr$, l'égalité précédente s'écrit :
+\[qru-m(-v')=1\]
+soit, en posant $v=-v'$ :
+\[qru-mv=1\] 
+\[\text{Il existe deux entiers }u  \text{ et }v \text{ tels que }qru-mv=1\]}
+    \item
+    \question{En déduire qu'il existe un couple $\left(x_0,\:y_0\right)$ d'entiers relatifs tels que 
+		$y_0 = \dfrac{m}{n} x_0 - \dfrac{p}{q}$.}
+    \reponse{L'égalité 
+\[y_0=\frac{m}{n}x_0-\frac{p}{q}\]
+est équivalente, d'après la question 2.a, à l'égalité
+\[q(mx_0-ny_0)=np\]
+soit :
+\[q(mx_0-ny_0)=qrp\]
+Puisque $q\ne 0$, cette dernière égalité est équivalente à l'égalité :
+\[mx_0-ny_0=rp\quad(1)\]
+
+D'après la question précédente, on sait qu'il existe deux entiers relatifs $u$ et $v$ tels que 
+\[nu-mv=1\]
+Multiplions chacun des deux membres de cette égalité par $rp$. On obtient alors :
+\[nurp-mvrp=rp\]
+soit :
+\[m(-vrp)-n(-urp)=rp\quad(2)\] 
+En comparant les égalités (1) et (2), on en déduit :
+\[\text{Le point de coordonnées }(-vrp,-urp)\text{ est un point  de }\Delta\]}
+  \end{enumerate}
+  \item
+  \question{Soit $\Delta$ la droite d'équation $y = \dfrac{3}{8} x - \dfrac{7}{4}$. Cette droite possède-t-elle un point dont les coordonnées sont des entiers relatifs ? Justifier.}
+  \reponse{Les questions 2 et 3 permettent d'énoncer le résultat suivant :
+\par\medskip
+{\setlength{\extrarowheight}{7pt}
+\begin{tabular}{|p{15cm}|}
+\hline
+Soit $\Delta$ la droite d'équation $y=\dfrac{m}{n}x-\dfrac{p}{q}$ où $m$, $n$, $p$ et $q$ sont des entiers relatifs non nuls tels que pgcd$(n,m)=$pgcd$(p,q)=1$.
+
+Alors il existe un point de $\Delta$ dont les coordonnées sont des entiers \emph{si et seulement si }$q$ divise $n$. \\
+\hline
+\end{tabular}}
+\par\medskip
+Dans le cas présent $\Delta$ est la droite d'équation $y=\dfrac{3}{8}x-\dfrac74$.
+
+Puisque $\left\{\begin{array}{l}\text{pgcd}(3,8)=\text{pgcd}(7,4)=1\\ \text{et}\\ \text{4 divise 8}\end{array}\right.$, alors 
+\[\text{Il existe un point de }\Delta\text{ dont les coordonnées sont des entiers}\]}
+  \item
+  \texte{On donne l'algorithme suivant :
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|l X|}\hline
+\textbf{Variables :}&$M, N, P, Q$ : entiers relatifs non nuls, tels que pgcd$(M,\: N)$ = pgcd$(P,\:Q) = 1$\\
+					&$X$ : entier naturel\\
+\textbf{Entrées :}	&Saisir les valeurs de $M, N, P, Q$\\
+\textbf{Traitement et sorties :}&\\
+					&Si $Q$ divise $N$ alors\\
+					&\begin{tabular}{|l}
+					$X$ prend la valeur $0$\\
+					Tant que $\left(\dfrac{M}{N}X - \dfrac{P}{Q} \text{n'est pas entier}\right)$\\  et $							\left(-\dfrac{M}{N}X - \dfrac{P}{Q}  \text{n'est pas entier}\right)$ faire\\
+						\hspace{0.5cm}\begin{tabular}{|l}
+						$X$ prend la valeur $X + 1$
+						\end{tabular}\\
+					Fin tant que\\
+					Si $\dfrac{M}{N}X - \dfrac{P}{Q}$ est entier alors\\
+					\hspace{0.5cm}\begin{tabular}{|l}
+						Afficher $X, \dfrac{M}{N}X - \dfrac{P}{Q}$
+						\end{tabular}\\
+					Sinon\\
+					\hspace{0.5cm}\begin{tabular}{|l}	
+					Afficher $-X,  - \dfrac{M}{N}X - \dfrac{P}{Q}$
+					\end{tabular}\\
+					Fin Si\\
+					\end{tabular}\\
+					&Sinon\\
+		&\begin{tabular}{|l}
+		Afficher «~Pas de solution~»
+		\end{tabular}\\
+			&Fin Si\\\hline
+\end{tabularx}
+\end{center}}
+  \begin{enumerate}
+    \item
+    \question{Justifier que cet algorithme se termine pour toute entrée de $M, N, P, Q$, entiers relatifs non nuls tels que pgcd$(M,\: N)$ = pgcd$(P,\: Q) = 1$.}
+    \reponse{Soit $\Delta$ la droite d'équation $y=\frac{M}{N}x-\frac{P}{Q}$. 
+
+On applique le résultat énoncé au début de la question précédente : 
+
+\begin{itemize} 
+\item
+Si Q ne divise pas N,  alors l'algorithme affiche «~pas de solution~» : il se termine donc.
+\item
+Si Q divise N, on sait qu'il existe un point de $\Delta$ à  coordonnées entières. Autrement dit, il existe un couple d'entiers $(x_0,y_0)$ tel que \[y_0=\frac{M}{N}x_0-\frac{P}{Q}\]
+
+Il est clair qu'un tel couple existe si et seulement si il existe un entier \emph{relatif} $x_0$ tel que $\frac{M}{N}x_0-\frac{P}{Q}$ est un entier.
+
+Lorsque $X$ parcourt $\N$ (i.e prend les valeurs $0,1,2,\dots$), il existe donc un entier naturel $X_0$ tel que $\frac{M}{N}X_0-\frac{P}{Q}$ ou $-\frac{M}{N}X_0-\frac{P}{Q}$ est un entier \emph{relatif} : l'algorithme se termine donc. 
+\end{itemize}		
+\[\text{L'algorithme se termine}\]}
+    \item
+    \question{Que permet-il d'obtenir ?}
+    \reponse{\begin{tabular}{p{15cm}}
+L'algorithme affiche les coordonnées du point de la droite d'équation $y=\frac{M}{N}x-\frac{P}{Q}$ dont l'abscisse a la plus petite valeur absolue.
+\end{tabular}}
+  \end{enumerate}
+\end{enumerate}
+}

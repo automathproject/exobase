@@ -1,0 +1,118 @@
+\uuid{jbRX}
+\titre{Bac S – Pondichéry, 17 avril 2015 – Exercice 4}
+\auteur{APMEP}
+\datecreate{2026-12-01}
+\niveau{Terminale}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Divisibilité, division euclidienne}
+\theme{baccalauréat S, annales APMEP, spécialité}
+\organisation{APMEP}
+\difficulte{2}
+
+\contenu{
+\texte{\textbf{Candidat ayant suivi l'enseignement de spécialité}
+
+\medskip
+
+Les nombres de la forme $2^n - 1$ où $n$ est un entier naturel non nul sont appelés \textbf{nombres de Mersenne}.}
+\begin{enumerate}
+  \item
+  \texte{On désigne par $a,\: b$ et $c$ trois entiers naturels non nuls tels que 
+
+PGCD$(b~;~c) = 1$.}
+  \question{Prouver, à l'aide du théorème de Gauss, que :
+
+\begin{center}si $b$ divise $a$ et $c$ divise $a$ alors le produit $bc$ divise $a$.\end{center}}
+  \reponse{Voir le cours.}
+  \item
+  \texte{On considère le nombre de Mersenne $2^{33} - 1$.
+
+Un élève utilise sa calculatrice et obtient les résultats ci-dessous.
+
+\begin{center}
+
+\begin{tabularx}{0.5\linewidth}{|*{2}{>{\centering \arraybackslash}X|}} \hline
+$\left(2^{33} - 1 \right)\div 3$&\\
+&2863311530\\
+$\left(2^{33} - 1 \right)\div 4$&\\
+&2147483648\\
+$\left(2^{33} - 1 \right)\div 12$&\\
+&715827882,6\\\hline
+\end{tabularx}
+
+\end{center}
+
+Il affirme que 3 divise $\left(2^{33} - 1 \right)$ et 4 divise $\left(2^{33} - 1 \right)$ et 12 ne divise pas $\left(2^{33} - 1 \right)$.}
+  \begin{enumerate}
+    \item
+    \question{En quoi cette affirmation contredit-elle le résultat démontré à la question \textbf{1.} ?}
+    \reponse{Si 3 divise $2^{33} - 1$ et 4 divise $2^{33} - 1$, comme 3 et 4 sont premiers entre eux, d'après le \textbf{1.} 12 devrait diviser $2^{33} - 1$ ce qui est contradictoire avec ce que dit l'élève : il a donc tort.}
+    \item
+    \question{Justifier que, en réalité, 4 ne divise pas $\left(2^{33} - 1 \right)$.}
+    \reponse{$2^{33}$ est un naturel pair donc $2^{33} - 1$ est impair donc 4 ne peut le diviser.}
+    \item
+    \question{En remarquant que $2 \equiv  - 1\quad  [3]$, montrer que, en réalité, 3 ne divise pas $2^{33} - 1$.}
+    \reponse{$2 \equiv  - 1\quad  [3] \Rightarrow 2^3 \equiv (- 1)^3 \quad  [3] \iff 2^3 \equiv - 1 \quad  [3] \Rightarrow \left(2^3 \right)^{11} \equiv (- 1)^{11}  \quad  [3] \iff 2^{33} \equiv - 1 \quad  [3]$  donc $2^{33} -1\equiv - 2 \quad  [3]$ ce qui prouve que 3 ne divise pas $2^{33} - 1$.}
+    \item
+    \question{Calculer la somme $S = 1+2^3 + \left(2^3\right)^2 + \left(2^3\right)^3 + \cdots  + \left(2^3\right)^{10}$.}
+    \reponse{$2^3S = 2^3+\left(2^3\right)^2 + \left(2^3\right)^3 + \cdots  + \left(2^3\right)^{11}$, d'où par différence :
+
+$7S = \left(2^3\right)^{11} - 1 \iff S = \dfrac{\left(2^3\right)^{11} - 1}{7}$.}
+    \item
+    \question{En déduire que 7 divise $2^{33} - 1$.}
+    \reponse{$S$ est une somme d'entiers naturels donc est un entier naturel ; le résultat précédent montre que $\left(2^3\right)^{11} - 1$ est donc un multiple de 7.
+
+Finalement $2^{33} - 1$ est divisible par 7.}
+  \end{enumerate}
+  \item
+  \question{On considère le nombre de Mersenne $2^7 - 1$. Est-il premier ? Justifier.}
+  \reponse{$2^7 - 1 = 128 - 1 = 127$.
+
+Ce nombre n'est divisible ni par 2, ni par 3, ni par 5, ni par 7 (dans la division reste 1), ni par 11 (dans la division reste 6), ni par 13 (dans la division reste 10) et comme $13^2 = 169$, il est inutile de continuer : 127 est premier.}
+  \item
+  \texte{On donne l'algorithme suivant où MOD$(N,~k)$ représente le reste de la division
+euclidienne de $N$ par $k$.
+
+\begin{center}
+\begin{tabularx}{0.9\linewidth}{|l X|}\hline	
+Variables :& $n$ entier naturel supérieur ou égal à 3\\
+&$k$ entier naturel supérieur ou égal à 2\\
+Initialisation :& Demander à l'utilisateur la valeur de $n$.\\
+&Affecter à $k$ la valeur 2.\\
+Traitement :& Tant que MOD$\left(2^n - 1,~k\right) \ne  0$  et $k \leqslant \sqrt{2^n -1}$\\
+&\hspace{1cm} Affecter à $k$ la valeur $k + 1$\\
+&Fin de Tant que.\\
+Sortie :&\textbf{Afficher} $k$.\\
+&Si $k > \sqrt{2^n -1}$\\
+&\hspace{1cm}\textbf{Afficher} «~CAS 1~»\\
+&Sinon\\
+&\hspace{1cm}\textbf{Afficher} «~CAS 2~»\\
+&Fin de Si\\ \hline
+\end{tabularx}
+\end{center}}
+  \begin{enumerate}
+    \item
+    \question{Qu'affiche cet algorithme si on saisit $n = 33$ ? Et si on saisit $n = 7$ ?}
+    \reponse{Comme on vient de le voir pour 127, l'algorithme cherche le reste de la division de $2^{33} - 1$ par les naturels 2, 3, 4, etc., $k \leqslant \displaystyle\sqrt{2^n -1}$ tant que le reste est non nul.
+
+On a vu que le nombre $2^{33} - 1$ n'était divisible ni par 2 ni par 3, donc il n'est divisible ni par 4 ni par 6.
+Il faut regarder si ce nombre est divisible par 5.
+
+$2^{11}=2048$ donc $2^{11} \equiv 3 \quad  [5]$ donc $\left (2^{11}\right )^3 \equiv 3^3 \quad  [5]$; $3^3= 27 \equiv 2 \quad  [5]$ donc $\left (2^{11}\right )^3 \equiv 2 \quad  [5]$ ce qui entraine que $2^{33} \equiv 2 \quad  [5]$ et donc que $2^{33}-1 \equiv 1 \quad  [5]$. 
+
+On a donc démontré que 5 ne divisait pas $2^{33}-1$.
+
+On a vu dans une question précédente que le nombre $2^{33} - 1$ était divisible par 7, donc l'algorithme va afficher son premier diviseur 7 et «~CAS 2~».
+
+Si on entre $n = 7$, l'algorithme affiche 12 et «~CAS 1~».}
+    \item
+    \question{Que représente le CAS 2 pour le nombre de Mersenne étudié ? Que représente
+alors le nombre $k$ affiché pour le nombre de Mersenne étudié ?}
+    \reponse{Le CAS 2 concerne donc les nombres de Mersenne non premiers et le nombre $k$ est le plus petit de ses diviseurs (différent de 1).}
+    \item
+    \question{Que représente le CAS 1 pour le nombre de Mersenne étudié ?}
+    \reponse{Le CAS 1 concerne les nombres de Mersenne premiers comme $2^7 - 1$.}
+  \end{enumerate}
+\end{enumerate}
+}
