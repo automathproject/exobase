@@ -17,13 +17,33 @@ TIKZ_DIR = HERE / "tikz"
 QCM_DIR = HERE / "qcm"  # sujets « vrai ou faux, justifier » relus et publiés en qcm (voir README)
 FIG_DIR = HERE / "pstricks"
 DATE = "2026-11-29"
-DATE_LOT2 = "2026-12-01"
+DATE_LOT2 = "2026-12-01"  # lot 2015-2016 et recueil BacSComplexes2012
 
 # ---------------------------------------------------------------- sujets
 FOOT = re.compile(r"\{\\(?:small|footnotesize)\s*\\href\{[^}]*\}\{[^}]*\}(?:\s*·\s*\\href\{[^}]*\}\{[^}]*\})?\}\s*(?:\\par)?")
 URL = re.compile(r"\\href\{([^}]*)\}\{([^}]*)\}")
 
+# Recueils APMEP d'énoncés seuls (sans corrigé), gardés dans sources/ : un \section par exercice.
+INDEX_FILES = {"BacSComplexes2012.tex": "https://www.apmep.fr/IMG/tex/BacSComplexes2012.tex"}
+SOURCES = HERE / "sources"
+
+def sujets_index(name):
+    t = (SOURCES / name).read_text(encoding="utf-8")
+    body = t.split(r"\begin{document}", 1)[1].split(r"\end{document}")[0]
+    body = strip_comments(body.split(r"\aldineleft", 1)[0])  # sans le colophon ni les exercices commentés
+    parts = re.split(r"\\section\{\\textbf\{([^{}]*)\}\}", body)
+    res = []
+    for i in range(1, len(parts), 2):
+        title = re.sub(r"\s+", " ", parts[i].replace("--", "-")).strip()
+        en = re.sub(r"\\vspace\{[^}]*\}\s*\\hfill\s*\\hyperlink\{[^}]*\}\{Retour au tableau\}", "", parts[i + 1])
+        en = re.sub(r"\\hypertarget\{[^}]*\}\{\}|\\newpage", "", en)
+        # restes de mise en page du livret : \textbf{\Large \item } (un \item enfermé dans un groupe), \textbf{\Large }
+        en = re.sub(r"^\s*(?:\\item\s*)?\\textbf\{\s*\\Large\s*(?:\\item\s*)?\}\s*$", "", en, flags=re.M).replace("\xad", "")
+        res.append(dict(file=name, title=title, exo="", enonce=en, corrige="", urls={"recueil": INDEX_FILES[name]}))
+    return res
+
 def sujets(name):
+    if name in INDEX_FILES: return sujets_index(name)
     t = (SRC / name).read_text(encoding="utf-8")
     body = t.split(r"\begin{document}", 1)[1].split(r"\end{document}")[0]
     parts = re.split(r"\\section\*\{([^}]*)\}", body)
@@ -120,6 +140,7 @@ def expand(t):
     t = re.sub(r"\\\[\s*\\begin\{tabularx\}\{[^{}]*\}\{[^{}]*\}(.*?)\\end\{tabularx\}\s*\\\]",
                lambda m: r"\[\begin{array}{rcl}" + m.group(1).replace("$", "") + r"\end{array}\]", t, flags=re.S)
     t = re.sub(r"\$\s*(\\begin\{tabularx?\}.*?\\end\{tabularx?\})\s*\$", lambda m: m.group(1), t, flags=re.S)
+    t = re.sub(r"\\\[\s*(\\begin\{tabularx?\}.*?\\end\{tabularx?\})\s*\\\]", lambda m: m.group(1), t, flags=re.S)
     t = re.sub(r"\\left\\\{\s*\\begin\{tabular\}\{l\}(.*?)\\end\{tabular\}\s*\\right\.",
                lambda m: r"\left\{\begin{array}{l}" + r" \\ ".join(r"\text{%s}" % r.strip() for r in re.split(r"\\\\", m.group(1)) if r.strip()) + r"\end{array}\right.",
                t, flags=re.S)
@@ -148,7 +169,17 @@ def expand(t):
     t = replace_cmd(t, "newrgbcolor", 2, lambda a, b: "")
     t = re.sub(r"\\begin\{solution\}|\\end\{solution\}", "", t)
     t = re.sub(r"\\renewcommand\s*\\arraystretch\s*\{[^}]*\}", "", t)
+    if INDEX:  # restes de mise en page du livret
+        t = re.sub(r"\\vspace\*?\{[^}]*\}|\\hfill(?![A-Za-z])|\\parbox\{[^{}]*\}\{\s*\}", "", t)
+        t = re.sub(r"\\fbox\{\s*Annexe[^{}]*\}|\\textbf\{\s*EXERCICE\s*\d+\s*\}", "", t)
     t = replace_cmd(t, "index", 1, lambda a: "")
+    t = replace_cmd(t, "nombre", 1, numprint)
+    t = re.sub(r"\\degre(?![A-Za-z])(\{\})?", "°", t)
+    t = re.sub(r"\\No(?![A-Za-z])(\{\})?", "n°", t)
+    for acc, table in (("`", dict(a="à", e="è", u="ù", A="À", E="È")), ("'", dict(e="é", E="É")),
+                       ("^", dict(a="â", e="ê", i="î", o="ô", u="û")), ('"', dict(e="ë", i="ï", u="ü"))):
+        for k, v in table.items():
+            t = re.sub(r"\\" + re.escape(acc) + r"(?:\{\\?" + k + r"\}|\\" + k + r"(?![A-Za-z])|" + k + ")", v, t)
     t = replace_cmd(t, "mat", 1, lambda a: r"\begin{pmatrix}%s\end{pmatrix}" % a)
     t = replace_cmd(t, "syst", 2, lambda a, b: r"\left\{\begin{array}{%s}%s\end{array}\right." % (a, b))
     t = replace_cmd(t, "ofg", 1, lambda a: r"«~%s~»" % a.strip())
@@ -319,16 +350,17 @@ def emit_items(eitems, citems, b, depth=1):
 # paragraphes, le contexte (sans consigne) part dans \texte, une « question chapeau » sans consigne
 # devient un \texte, et les paragraphes d'une réponse qui recopient l'énoncé sont retirés.
 STRUCT = False
+INDEX = False  # recueil d'énoncés seuls : règles de découpage supplémentaires
 QVERB = (r"(?:Déterminer|Montrer|Démontrer|Calculer|Justifier|Exprimer|Donner|En déduire|Résoudre|Vérifier|"
          r"Placer|Construire|[ÉE]tablir|Prouver|Conjecturer|Interpréter|Compléter|Recopier|[ÉE]crire|Expliquer|"
          r"Préciser|Tracer|Représenter|[ÉE]tudier|Trouver|Décoder|Coder|Crypter|Décrypter|Chiffrer|Déchiffrer|"
          r"Proposer|Indiquer|Dresser|Traduire|Utiliser|Identifier|Comparer|[ÉE]noncer|Factoriser|Développer|"
          r"Simplifier|Discuter|Encadrer|Choisir|Retrouver|Conclure|Lister|Citer|Reproduire|Associer|Décrire|"
-         r"Illustrer|Modifier|Effectuer|Exécuter|Tester|Appliquer|Faire|Quel|Quelle|Quels|Quelles|Que |Qu'|"
+         r"Illustrer|Modifier|Effectuer|Exécuter|Tester|Appliquer|Faire|Déduire|Quel|Quelle|Quels|Quelles|Que |Qu'|"
          r"Combien|Pourquoi|Comment|Existe-t-il|Peut-on|Est-il|Est-elle|Sont-ils|Sont-elles|Cet algorithme)")
 QSTART = re.compile(r"(?:^\s*|[.:;!?]\s+|\n\s*|\\item(?:\[[^\]]*\])?\s*|\}\s*)" + QVERB)
 CONTEXT_START = re.compile(r"^\s*(?:\\(?:textbf|emph)\{\s*)?(?:Dans (?:toute )?la suite|Pour (?:toute )?la suite|"
-                           r"On admet|On suppose|On pose|On note|On considère|On définit|On appelle|On rappelle|On munit|Le plan |Dans le plan |"
+                           r"On admet|On suppose|On pose|On note|On considère|On définit|On appelle|On rappelle|On munit|On désigne|On cherche|Le plan |Dans le plan |"
                            r"Soit |Soient |Généralisation|Partie )")
 HEADING = re.compile(r"^\s*(?:\\textbf\{|\{\\bf\s*|\\subsubsection\*?\{)?\s*Partie\s+[A-Z0-9][^\n]{0,90}?\}?\s*(?:\\par|\\medskip|\\smallskip|\s)*$")
 
@@ -336,7 +368,7 @@ def strip_math(t):
     t = re.sub(r"\\\[.*?\\\]|\$\$.*?\$\$|\\\(.*?\\\)", " ", t, flags=re.S)
     return re.sub(r"(?<!\\)\$.*?(?<!\\)\$", " ", t, flags=re.S)
 
-QLOWER = re.compile(r"[,:]\}?\s*(?:chiffrer|utiliser|déterminer|montrer|démontrer|calculer|justifier|exprimer|donner|en déduire|résoudre|"
+QLOWER = re.compile(r"[,:;]\}?\s*(?:chiffrer|utiliser|déduire|écrire|déterminer|montrer|démontrer|calculer|justifier|exprimer|donner|en déduire|résoudre|"
                     r"vérifier|construire|trouver|placer|décoder|coder|tracer|établir)\b")
 
 def is_question(t):
@@ -369,9 +401,26 @@ def split_question(t):
     qi = [i for i, p in enumerate(ps) if is_question(p)]
     if not qi: return t, None, ""
     a, z = qi[0], qi[-1]
+    if INDEX and CONTEXT_START.match(ps[a]):
+        # « On note A et B … . Placer ces points … » : la définition part dans le contexte
+        for m in re.finditer(r"(?:(?<=[.!?])|(?<=\\\]))\s+(?=" + QVERB + ")", ps[a]):
+            head = ps[a][:m.start()]
+            if balanced_chunk(head) and not is_question(head):
+                ps = ps[:a] + [head, ps[a][m.end():]] + ps[a + 1:]
+                a += 1; z += 1
+                break
+    if INDEX:
+        # contexte coupé au milieu d'une phrase (« … où », « On pose ») : il appartient à la consigne
+        while a > 0 and not re.search(r"[.:;!?]\s*(?:\$|\\\]|\})?\s*$", ps[a - 1].rstrip()):
+            a -= 1
+        # « … Dans toute la suite, M est différent de Ω. » en fin de consigne : contexte des questions suivantes
+        m = re.search(r"(?<=[.!?])\s+(?=(?:Dans (?:toute )?la suite|Pour (?:toute )?la suite|Dans la suite))", ps[z])
+        if m and balanced_chunk(ps[z][:m.start()]):
+            ps = ps[:z] + [ps[z][:m.start()], ps[z][m.end():]] + ps[z + 1:]
     post = ps[z + 1:]
     keep = []
-    while post and not CONTEXT_START.match(post[0]) and not re.search(r"\bon admet\b", strip_math(post[0]), re.I):  # formule ou suite de la consigne
+    while post and not CONTEXT_START.match(post[0]) and not re.search(r"\bon admet\b", strip_math(post[0]), re.I) \
+            and not (INDEX and (re.fullmatch(r"\s*\\textbf\{[^{}]*\}\s*", post[0]) or re.match(r"\s*(Dans (toute )?la suite|Pour (toute )?la suite)", post[0]))):  # formule ou suite de la consigne
         keep.append(post.pop(0))
     return "\n\n".join(ps[:a]), "\n\n".join(ps[a:z + 1] + keep), "\n\n".join(post)
 
@@ -520,6 +569,79 @@ def build_contenu2(s, E, C, e_enums, c_enums):
         if tb: b.add(tb)
     return "\n".join(b.lines), "questions appariées"
 
+def emit_enonce(eitems, b, depth=1, force_q=False):
+    r"""Liste de l'énoncé sans corrigé : consignes en \question, contexte en \texte."""
+    ind = "  " * depth
+    force_q = force_q or any(re.search(r"\\textbf\{\s*(?:Affirmation|Proposition)", e) for e in eitems)
+    if not force_q and all(nested(e)[1] is None and split_question(e)[1] is None for e in eitems):
+        body = "\\begin{itemize}\n" + "\n".join("\\item " + expand(e).strip() for e in eitems) + "\n\\end{itemize}"
+        b.add(ind[:-2] + block("texte", body)); return ""
+    b.add(ind[:-2] + r"\begin{enumerate}")
+    carry = ""
+    for ei in eitems:
+        es, ek, et = nested(ei)
+        b.add(f"{ind}\\item")
+        if carry:
+            b.add(block("texte", expand(carry), ind)); carry = ""
+        if ek is not None:
+            pre, q, post = split_question(es)
+            if q is None: pre, q, post = es, "", ""
+            for cmd, body in (("texte", pre), ("question", q), ("texte", post)):
+                x = block(cmd, expand(body), ind)
+                if x: b.add(x)
+            sub = list(ek)
+            if et.strip() and not is_trivial(expand(et)): sub[-1] += "\n\n" + et
+            carry = emit_enonce(sub, b, depth + 1, force_q=bool(q) and q.rstrip().endswith(":"))
+        else:
+            pre, q, post = split_question(ei)
+            if q is None and not force_q and CONTEXT_START.match(ei):  # donnée de l'énoncé, pas une consigne
+                x = block("texte", expand(ei), ind)
+                if x: b.add(x)
+                continue
+            if q is None: pre, q, post = "", ei, ""
+            for cmd, body in (("texte", pre), ("question", q)):
+                x = block(cmd, expand(body), ind)
+                if x: b.add(x)
+            carry = post
+    b.add(ind[:-2] + r"\end{enumerate}")
+    return carry
+
+VF_LIST = re.compile(r"\\begin\{itemize\}(.*?)\\end\{itemize\}", re.S)
+
+def build_contenu_enonce(s):
+    b = Builder(); carry = ""; vf_ctx = False
+    for x in top_blocks(s["enonce"]):
+        if x[0] == "text":
+            t = (carry + "\n\n" if carry else "") + x[1]; carry = ""
+            m = VF_LIST.search(t)
+            if m and re.search(r"vraies? ou fausses?|vrai ou faux", t[:m.start()], re.I):
+                # propositions à déclarer vraies ou fausses : chacune est une question
+                bb = block("texte", expand(t[:m.start()]))
+                if bb: b.add(bb)
+                b.add(r"\begin{enumerate}")
+                for it in split_items(m.group(1)):
+                    qq = block("question", expand(it), "  ")
+                    if qq: b.add("  \\item"); b.add(qq)
+                b.add(r"\end{enumerate}")
+                bb = block("texte", expand(t[m.end():]))
+                if bb: b.add(bb)
+                continue
+            pre, q, post = split_question(t) if x is not None else (t, None, "")
+            if q is None: pre, q, post = t, "", ""
+            for cmd, body in (("texte", pre), ("question", q), ("texte", post)):
+                bb = block(cmd, expand(body))
+                if bb: b.add(bb)
+        else:
+            if carry:
+                bb = block("texte", expand(carry))
+                if bb: b.add(bb)
+            carry = emit_enonce(x[1], b, force_q=vf_ctx)
+        vf_ctx = x[0] == "text" and bool(re.search(r"vraies? ou fausses?|vrai ou faux", x[1], re.I))
+    if carry:
+        bb = block("texte", expand(carry))
+        if bb: b.add(bb)
+    return "\n".join(b.lines), "énoncé seul"
+
 def build_contenu(s):
     E = top_blocks(s["enonce"]); C = top_blocks(s["corrige"])
     e_text_all = "\n".join(x[1] for x in E if x[0] == "text") + "\n" + s["enonce"]
@@ -657,7 +779,7 @@ KEYS = {
 def classify(file, s):
     # Les sujets 2019 de SHARED sont des exercices d'arithmétique quand ils viennent des fichiers
     # d'arithmétique ou de matrices ; un exercice de complexes du même sujet reste en complexes.
-    if file.startswith("complexes"): chap = "Nombres complexes"
+    if file.startswith("complexes") or "Complexes" in file: chap = "Nombres complexes"
     elif s["title"] in SHARED or file.startswith("arithmetique"): chap = "Arithmétique dans Z"
     else: chap = "Matrice"
     txt = s["enonce"] + s["corrige"]
@@ -700,7 +822,7 @@ def main(write=False):
     registry = {"by_code": {}, "count": {}, "src": {}}
     OUT_DIR.mkdir(exist_ok=True); (OUT_DIR / "terminale").mkdir(exist_ok=True); FIG_DIR.mkdir(exist_ok=True)
     report, missing, prov = [], set(), []
-    order = ["matrices_2019.tex"] + [f for f in FILES if f != "matrices_2019.tex"]
+    order = ["matrices_2019.tex"] + [f for f in FILES if f != "matrices_2019.tex"] + list(INDEX_FILES)
     seen_body, used_keys = {}, set()
     for f in order:
         for s in sujets(f):
@@ -722,21 +844,24 @@ def main(write=False):
             en_defs = "\n".join(re.findall(r"^\\def\\[^\n]*", strip_comments(s["enonce"]), re.M))
             s["enonce"] = extract_figures(strip_comments(s["enonce"]), u, registry)
             s["corrige"] = extract_figures(strip_comments(s["corrige"]), u, registry, en_defs)
-            global STRUCT
+            global STRUCT, INDEX
             STRUCT = f in LOT2
-            contenu, mode = build_contenu(s)
+            INDEX = f in INDEX_FILES
+            contenu, mode = build_contenu_enonce(s) if f in INDEX_FILES else build_contenu(s)
             contenu = insert_figures(contenu, missing)
             chap, sous = classify(f, s)
             sous = SOUS_CHAPITRE.get(u, sous)
             exo = s["exo"][0].upper() + s["exo"][1:] if s["exo"] else ""
-            titre = f"Bac S – {lieu(s)} – {exo}".replace("{", "").replace("}", "")
-            meta = [f"\\uuid{{{u}}}", f"\\titre{{{titre}}}", r"\auteur{APMEP}", f"\\datecreate{{{DATE_LOT2 if f in LOT2 else DATE}}}",
+            titre = f"Bac S – {lieu(s)} – {exo or 'Nombres complexes'}".replace("{", "").replace("}", "")
+            meta = [f"\\uuid{{{u}}}", f"\\titre{{{titre}}}", r"\auteur{APMEP}", f"\\datecreate{{{DATE_LOT2 if f in LOT2 or f in INDEX_FILES else DATE}}}",
                     r"\niveau{Terminale}", r"\module{Algèbre}", f"\\chapitre{{{chap}}}", f"\\sousChapitre{{{sous}}}",
                     f"\\theme{{{theme(f, s, chap)}}}", r"\organisation{APMEP}", r"\difficulte{2}"]
             tex = "\n".join(meta) + "\n\n\\contenu{\n" + contenu + "\n}\n"
             (OUT_DIR / "terminale" / f"{u}.tex").write_text(tex, encoding="utf-8")
             report.append((u, f, s["title"], mode))
-            prov.append({"uuid": u, "fichier_mathalea": f"src/exercicesStatiques/term_a_relire/{f}",
+            src_key = ({"fichier_source": f"migrations/apmep/sources/{f}"} if f in INDEX_FILES
+                       else {"fichier_mathalea": f"src/exercicesStatiques/term_a_relire/{f}"})
+            prov.append({"uuid": u, **src_key,
                          "sujet": s["title"], "exercice": s["exo"], **{f"url_{k}": v for k, v in s["urls"].items()}})
     map_file.write_text(json.dumps(mapping, ensure_ascii=False, indent=1))
     for k, src in registry["src"].items():
@@ -764,13 +889,13 @@ def main(write=False):
         manifest = {
             "source": "APMEP — annales du baccalauréat S, via MathALÉA",
             "url": "https://www.apmep.fr/-Annales-Bac-Brevet-BTS-",
-            "format_source": "LaTeX APMEP repris dans MathALÉA (src/exercicesStatiques/term_a_relire, branche Maxime-Term-TexARelire)",
+            "format_source": "LaTeX APMEP repris dans MathALÉA (src/exercicesStatiques/term_a_relire, branche Maxime-Term-TexARelire), et recueil APMEP BacSComplexes2012.tex gardé dans migrations/apmep/sources",
             "transformation": "conversion vers le format exobase : questions et réponses appariées, macros développées, figures PSTricks redessinées en TikZ",
             "exercices": len(report) - len(qcm_of),
             "qcm": len(qcm_of),
             "datecreate": DATE,
             "niveau": "Terminale",
-            "notes": "Sujets de bac S 2015 à 2020 (complexes, arithmétique et matrices de spécialité), en deux lots : 2017-2020 le 29 novembre 2026, 2015-2016 le 1er décembre 2026 (champ datecreate de chaque contenu). Un sujet recopié dans deux fichiers MathALÉA n'est exporté qu'une fois. Deux exercices de spécialité 2016 découpés entre arithmetique_2016.tex et matrices_2016.tex (Antilles-Guyane 20 juin, Polynésie 10 juin) sont réunis en un seul contenu. Les énoncés et corrigés ont été relus et corrigés dans MathALÉA avant l'export. Les sujets « vrai ou faux, justifier » sont publiés en qcm vrai/faux (une série ordonnée par sujet, sous le même UUID) au lieu d'un exercice : champ type de chaque entrée.",
+            "notes": "Sujets de bac S 2015 à 2020 (complexes, arithmétique et matrices de spécialité), en deux lots : 2017-2020 le 29 novembre 2026, 2015-2016 le 1er décembre 2026 (champ datecreate de chaque contenu). S'y ajoutent les exercices de complexes de 1999 à 2012 du recueil APMEP BacSComplexes2012.tex (énoncés seuls, sans corrigé ; champ fichier_source) ; ses QCM et vrai/faux sont publiés en qcm avec des réponses établies et vérifiées pour l'export. Un sujet recopié dans deux fichiers MathALÉA n'est exporté qu'une fois. Deux exercices de spécialité 2016 découpés entre arithmetique_2016.tex et matrices_2016.tex (Antilles-Guyane 20 juin, Polynésie 10 juin) sont réunis en un seul contenu. Les énoncés et corrigés ont été relus et corrigés dans MathALÉA avant l'export. Les sujets « vrai ou faux, justifier » sont publiés en qcm vrai/faux (une série ordonnée par sujet, sous le même UUID) au lieu d'un exercice : champ type de chaque entrée.",
             "fichiers": prov,
         }
         (EXOBASE / "content" / "provenance" / "apmep.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -3,12 +3,17 @@ import json, re, subprocess, pathlib, shutil, sys
 HERE = pathlib.Path(__file__).parent
 SRC = pathlib.Path("/home/maxime/Documents/coopmath/mathalea/src/exercicesStatiques/term_a_relire")
 rep = json.loads((HERE / "report.json").read_text())
-file_of = {p["uuid"]: pathlib.Path(p["fichier_mathalea"]).name for p in rep["provenance"]}
+file_of = {p["uuid"]: pathlib.Path(p.get("fichier_mathalea") or p["fichier_source"]).name for p in rep["provenance"]}
+SOURCES = HERE / "sources"
 work = HERE / "figwork"; work.mkdir(exist_ok=True)
 ok = []
+only = set(sys.argv[1:])  # clés à rendre (toutes par défaut)
 for src in sorted((HERE / "pstricks").glob("*.pst.tex")):
     key = src.name[:-len(".pst.tex")]; uuid = key.split("-")[0]
-    full = (SRC / file_of[uuid]).read_text(encoding="utf-8")
+    name = file_of.get(uuid)
+    if name is None: continue  # figure d'un sujet qui n'est plus exporté
+    if only and key not in only: continue
+    full = ((SOURCES if (SOURCES / name).exists() else SRC) / name).read_text(encoding="utf-8")
     pre, body = full.split(r"\begin{document}", 1)
     pre = re.sub(r"\\usepackage(\[[^\]]*\])?\{(hyperref|fancyhdr)\}", "", pre)
     i = pre.find(r"\hypersetup")

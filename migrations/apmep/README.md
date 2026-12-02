@@ -18,8 +18,9 @@ sujet est dans `content/provenance/apmep.json`.
 - `pstricks/` : figures d'origine, extraites des sujets. `tikz/` : leur
   version TikZ, redessinée et comparée à l'original, insérée telle quelle dans
   l'exercice (OpenYourMath compile les `tikzpicture` en SVG).
-- `qcm/` : les 19 sujets « vrai ou faux, justifier », publiés en qcm vrai/faux
-  sous l'UUID du sujet. `qcm/sujets.json` en donne la liste.
+- `qcm/` : les 31 sujets « vrai ou faux » ou QCM, publiés en qcm sous l'UUID du
+  sujet. `qcm/sujets.json` en donne la liste.
+- `sources/BacSComplexes2012.tex` : recueil APMEP d'énoncés sans corrigé (voir plus bas).
 - `tikzcheck.py` : compile une figure de `tikz/` avec le préambule d'OpenYourMath.
 - `render_ref.py` : compile les figures d'origine en PNG, pour comparaison.
 - `check_render.mjs` : passe chaque bloc par le prétraitement d'OpenYourMath, puis
@@ -38,7 +39,7 @@ python3 tools/validate/check_qcm_sources.py content/qcm/apmep
 ## Sujets « vrai ou faux » publiés en QCM
 
 Un sujet où chaque question est une affirmation à déclarer vraie ou fausse se
-joue mieux en QCM qu'en exercice. Pour les 19 sujets de `qcm/sujets.json`,
+joue mieux en QCM qu'en exercice. Pour les 31 sujets de `qcm/sujets.json`,
 `--write` n'écrit pas l'exercice (et retire celui qui existait) ; il copie le
 qcm de `qcm/`, qui garde l'UUID et le titre du sujet :
 
@@ -83,3 +84,22 @@ Les chemins vers MathALÉA et OpenYourMath sont écrits en dur en tête des scri
 Le lot 2017-2020 est daté du 29 novembre 2026, le lot 2015-2016 (`LOT2` dans
 `parse.py`) du 1er décembre 2026. `SOUS_CHAPITRE` fixe à la main un
 sous-chapitre que les mots-clés ne trouvent pas.
+
+## Recueil BacSComplexes2012 (énoncés seuls)
+
+`sources/BacSComplexes2012.tex` est le recueil APMEP des exercices de bac S sur
+les complexes de septembre 1999 à juin 2012 (https://www.apmep.fr/IMG/tex/BacSComplexes2012.tex,
+tapuscrit Denis Vergès). Il n'a **pas de corrigé** : ses 141 exercices sont
+publiés sans `\reponse` (`build_contenu_enonce`), consignes en `\question`,
+contexte en `\texte`. L'en-tête du fichier note les réparations faites à
+l'import : encodage latin-1 mêlé de MacRoman ramené en UTF-8, une liste non
+fermée, une faute de commande.
+
+Ses 12 QCM et vrai/faux entiers sont publiés en qcm (dont Centres étrangers
+juin 2012 et Liban juin 2008, des affirmations à juger sans que le recueil donne la consigne) : faute de corrigé, les
+réponses et leurs justifications ont été établies pour l'export, vérifiées par le
+calcul (Python), puis revérifiées par une relecture indépendante. Métropole 22 juin
+2011 (FcJ4), question 2 : le sujet annonce une seule bonne réponse, mais deux
+propositions sont justes (la médiatrice de [AD] est aussi celle de [BC]) ; les
+deux sont marquées justes. Les deux exercices qui mêlent une partie classique et
+un vrai/faux (8EQL, ysEE) restent des exercices.
