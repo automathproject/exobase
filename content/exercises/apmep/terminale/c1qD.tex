@@ -23,22 +23,52 @@
     \item
     \question{Déterminer une relation entre $a$ et $b$ pour que le point $C$ appartienne à l'axe
 $\left(\text{O}~;~\overrightarrow{v}\right)$.}
+    \reponse{\emph{Données :} A d'affixe $a\in\R$ ; B d'affixe $b+\mathrm{i}$, $b\in\R$ ; C image de B par la rotation de centre A et d'angle $\frac{\pi}{3}$.
+\textbf{Hors programme actuel.} Rotation de centre A et d'angle $\frac{\pi}{3}$ : $z'-a=\mathrm{e}^{\mathrm{i}\pi/3}(z-a)$, avec $\mathrm{e}^{\mathrm{i}\pi/3}=\frac12+\mathrm{i}\frac{\sqrt3}{2}$. Translation de vecteur $\overrightarrow{\mathrm{AC}}$ : $z'=z+(c-a)$.
+
+$c=a+\left(\dfrac12+\mathrm{i}\dfrac{\sqrt3}{2}\right)\big((b-a)+\mathrm{i}\big)$. En développant :
+\[\mathrm{Re}(c)=a+\frac{b-a}{2}-\frac{\sqrt3}{2},\qquad\mathrm{Im}(c)=\frac{\sqrt3}{2}(b-a)+\frac12.\]
+C est sur l'axe des imaginaires si et seulement si $\mathrm{Re}(c)=0$, soit $\boxed{a+b=\sqrt3}$.}
     \item
     \question{Exprimer alors l'affixe du point $C$ en fonction de $a$.}
+    \reponse{On remplace $b$ par $\sqrt3-a$ dans la partie imaginaire :
+\[\mathrm{Im}(c)=\frac{\sqrt3}{2}(\sqrt3-2a)+\frac12=2-\sqrt3\,a,\qquad\boxed{c=\mathrm{i}\,(2-\sqrt3\,a)}.\]}
   \end{enumerate}
   \item
   \texte{Dans cette question, on pose $a=\sqrt{3}$ et $b=0$. On considère les points $C$ d'affixe $c=-\text{i}$ et $D$ d'affixe $d=2+\sqrt{3}-2\text{i}\sqrt{3}$.}
   \begin{enumerate}
     \item
     \question{Quelle est la nature du triangle $ABC$~?}
+    \reponse{\emph{Données :} $a=\sqrt3$, $b=0$ ; C et D d'affixes $c=-\mathrm{i}$ et $d=2+\sqrt3-2\mathrm{i}\sqrt3$. B a donc pour affixe $\mathrm{i}$.
+
+On a $a+b=\sqrt3$, et la formule redonne $c=-\mathrm{i}$ : C est l'image de B par la rotation. Donc $\mathrm{AC}=\mathrm{AB}$ et $\widehat{\mathrm{BAC}}=\frac{\pi}{3}$ : \textbf{ABC est équilatéral} (de côté 2).}
     \item
     \question{Calculer le quotient $\dfrac{d - a}{c - a}$ ; que peut-on en déduire pour le triangle $ACD$~?}
+    \reponse{$d-a=2-2\mathrm{i}\sqrt3$ et $c-a=-\sqrt3-\mathrm{i}$ :
+\[\frac{d-a}{c-a}=\frac{(2-2\mathrm{i}\sqrt3)(-\sqrt3+\mathrm{i})}{4}=\frac{8\mathrm{i}}{4}=2\mathrm{i}.\]
+\textbf{ACD est rectangle en A}, avec $\mathrm{AD}=2\,\mathrm{AC}$.}
     \item
     \question{Déterminer l'affixe du point $E$ image de $D$ dans la rotation de centre  $A$ et d'angle $\dfrac{\pi}{3}$.}
+    \reponse{$d-a=4\left(\dfrac12-\mathrm{i}\dfrac{\sqrt3}{2}\right)=4\mathrm{e}^{-\mathrm{i}\pi/3}$. Donc $e-a=\mathrm{e}^{\mathrm{i}\pi/3}(d-a)=4$ et $\boxed{e=4+\sqrt3}$.}
     \item
     \question{Déterminer l'affixe du point $F$ image de $D$ dans la translation de vecteur $\overrightarrow{AC}$.}
+    \reponse{$f=d+(c-a)=2-\mathrm{i}\,(2\sqrt3+1)$.}
     \item
     \question{Déterminer la nature du triangle $BEF$.}
+    \reponse{On calcule les carrés des trois côtés :
+\[\mathrm{BE}^2=(4+\sqrt3)^2+1=20+8\sqrt3,\]
+\[\mathrm{BF}^2=|2-\mathrm{i}(2\sqrt3+2)|^2=4+(2\sqrt3+2)^2=20+8\sqrt3,\]
+\[\mathrm{EF}^2=(2+\sqrt3)^2+(2\sqrt3+1)^2=(7+4\sqrt3)+(13+4\sqrt3)=20+8\sqrt3.\]
+Les trois côtés sont égaux : \textbf{BEF est équilatéral}.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\draw[very thin,gray!30] (-1,-5) grid (7,2); \draw[->] (-1,0)--(7,0); \draw[->] (0,-5)--(0,2); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (A) at (1.732,0); \coordinate (B) at (0,1); \coordinate (C) at (0,-1); \coordinate (D) at (3.732,-3.464);
+\coordinate (E) at (5.732,0); \coordinate (F) at (2,-4.464);
+\draw (A)--(B)--(C)--cycle; \draw (A)--(D)--(E)--cycle; \draw[red] (B)--(E)--(F)--cycle;
+\fill (A) circle (1.5pt) node[above]{A}; \fill (B) circle (1.5pt) node[above left]{B}; \fill (C) circle (1.5pt) node[below left]{C}; \fill (D) circle (1.5pt) node[below right]{D}; \fill (E) circle (1.5pt) node[above right]{E}; \fill (F) circle (1.5pt) node[below]{F};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
 \end{enumerate}
 }

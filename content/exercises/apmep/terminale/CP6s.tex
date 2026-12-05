@@ -23,8 +23,12 @@
 s'écrive : 
 
 \[(z-2)(z^2 + az + b) = 0.\]}
+    \reponse{\emph{Équation :} (E) $z^3+4z^2+2z-28=0$.
+
+$(z-2)(z^2+az+b)=z^3+(a-2)z^2+(b-2a)z-2b$. Par identification : $a-2=4$, $-2b=-28$, soit $a=6$, $b=14$ (et $b-2a=2$, ce qui convient).}
     \item
     \question{Résoudre (E)}
+    \reponse{$z^2+6z+14=0$ a pour discriminant $-20$. Les solutions de (E) sont $\boxed{2}$, $\boxed{-3+\mathrm{i}\sqrt5}$ et $\boxed{-3-\mathrm{i}\sqrt5}$.}
   \end{enumerate}
   \item
   \texte{On note (H) l'ensemble des points $M$ du plan complexe d'affixe $z$ vérifiant :
@@ -36,11 +40,15 @@ s'écrive :
     \question{Montrer que : $M$ appartient à (H) si et seulement si
 
 \[x^2 -y^2 = 4.\]}
+    \reponse{\emph{Donnée :} (H) : $z^2-4=4-\overline z^2$.
+
+La condition s'écrit $z^2+\overline z^2=8$. Or $z^2+\overline z^2=2\,\mathrm{Re}(z^2)=2(x^2-y^2)$. Donc $\mathrm M\in(\mathrm H)\iff x^2-y^2=4$.}
     \item
     \texte{Soient A, B et C les points d'affixes respectives $2,~ -3 - 
 \text{i}\sqrt{5}$ et $-3 + \text{i}\sqrt{5}$.}
     \question{Vérifier
  que A, B et C appartiennent à (H).}
+    \reponse{A$(2;0)$ : $4-0=4$. B$(-3;-\sqrt5)$ et C$(-3;\sqrt5)$ : $9-5=4$. Les trois points sont sur (H).}
   \end{enumerate}
   \item
   \texte{Soit $r$ la rotation de centre O et d'angle $- \dfrac{\pi}{4}$.}
@@ -48,6 +56,14 @@ s'écrive :
     \item
     \question{Déterminer les affixes de A$'$, B$'$ et C$'$, images respectives de A, B et
 C par la rotation $r$ (on donnera ces affixes sous la forme algébrique).}
+    \reponse{\emph{Donnée :} rotation $r$ de centre O et d'angle $-\frac{\pi}{4}$, soit $z'=\dfrac{\sqrt2}{2}(1-\mathrm{i})\,z$.
+
+\[a'=\sqrt2-\mathrm{i}\sqrt2,\qquad b'=\frac{\sqrt2}{2}\big[(-3-\sqrt5)+\mathrm{i}\,(3-\sqrt5)\big],\qquad c'=\frac{\sqrt2}{2}\big[(\sqrt5-3)+\mathrm{i}\,(3+\sqrt5)\big].\]
+
+On inverse la relation : $z=\mathrm{e}^{\mathrm{i}\pi/4}z'=\dfrac{\sqrt2}{2}(1+\mathrm{i})(x'+\mathrm{i} y')$, d'où
+\[x=\frac{\sqrt2}{2}(x'-y'),\qquad y=\frac{\sqrt2}{2}(x'+y').\]
+M$'$ est sur (H$'$) si et seulement si M est sur (H) :
+\[x^2-y^2=\frac12\big[(x'-y')^2-(x'+y')^2\big]=-2x'y'=4\iff\boxed{x'y'=-2}.\]}
     \item
     \texte{On note $M'$ l'image par $r$ du point $M$ d'affixe $z$. On note 
 $z'$ l'affixe de $M'$.  Les parties réelle et imaginaire de $z$ sont 
@@ -64,5 +80,18 @@ l'ensemble des points du plan dont l'antécédent par $r$ est un point de (H).
   \item
   \question{Faire une figure sur laquelle on placera les points A, B, C, A$'$, 
 B$'$, C$'$, la courbe (H$'$), puis la courbe (H).}
+  \reponse{(H$'$) est l'hyperbole d'équation $y=-\dfrac2x$ ; (H) s'en déduit par la rotation d'angle $+\frac{\pi}{4}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw[very thin,gray!30] (-6,-5) grid (6,5); \draw[->] (-6,0)--(6,0); \draw[->] (0,-5)--(0,5); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw[blue,domain=0.4:6,samples=60] plot (\x,{-2/\x});
+\draw[blue,domain=-6:-0.4,samples=60] plot (\x,{-2/\x});
+\draw[red,domain=-1.5:1.5,samples=60] plot ({sqrt(4+(2*\x)^2)},{2*\x});
+\draw[red,domain=-1.5:1.5,samples=60] plot ({-sqrt(4+(2*\x)^2)},{2*\x});
+\fill (2,0) circle (1.5pt) node[above right]{A}; \fill (-3,-2.236) circle (1.5pt) node[right]{B}; \fill (-3,2.236) circle (1.5pt) node[right]{C};
+\fill (1.414,-1.414) circle (1.5pt) node[below left]{A$'$}; \fill (-3.702,0.540) circle (1.5pt) node[below]{B$'$}; \fill (-0.540,3.702) circle (1.5pt) node[right]{C$'$};
+\node[blue] at (5.4,-1) {(H$'$)}; \node[red] at (4.4,3.2) {(H)};
+\end{tikzpicture}
+\end{center}}
 \end{enumerate}
 }

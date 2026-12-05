@@ -1,0 +1,53 @@
+% titre: Nouvelle-Calédonie, 16 novembre 2005 — Exercice 1 (corrigé)
+
+\begingroup
+\emph{Données :} $f$ : $z'=\dfrac{(3+4\ii)z+5\overline z}{6}$ ; A, B, C d'affixes $1+2\ii$, $1$, $3\ii$.
+
+\medskip\textbf{Question 1}\par\smallskip
+\[z_{\mathrm A'}=\frac{(3+4\ii)(1+2\ii)+5(1-2\ii)}{6}=\frac{(-5+10\ii)+(5-10\ii)}{6}=0,\]
+\[z_{\mathrm B'}=\frac{(3+4\ii)+5}{6}=\frac43+\frac23\ii,\]
+\[z_{\mathrm C'}=\frac{(3+4\ii)(3\ii)-15\ii}{6}=\frac{-12-6\ii}{6}=-2-\ii.\]
+
+\medskip\textbf{Question 2}\par\smallskip
+Avec $z=x+\ii y$ :
+\[(3+4\ii)(x+\ii y)+5(x-\ii y)=(3x-4y+5x)+\ii\,(4x+3y-5y).\]
+Donc $\mathrm{Re}(z')=\dfrac{8x-4y}{6}=\dfrac{4x-2y}{3}$ et $\mathrm{Im}(z')=\dfrac{4x-2y}{6}=\dfrac{2x-y}{3}$.
+
+\medskip\textbf{Question 3}\par\smallskip
+M est invariant si et seulement si
+\[\frac{4x-2y}{3}=x\quad\text{et}\quad\frac{2x-y}{3}=y.\]
+La première égalité s'écrit $x=2y$, la seconde $2x=4y$ : c'est la même condition. L'ensemble des points invariants est \textbf{la droite $(D)$ d'équation $y=\frac12x$}.
+
+\textbf{Remarque :} les images A$'=$O, B$'$ et C$'$ sont sur $(D)$.
+
+\medskip\textbf{Question 4}\par\smallskip
+On remarque que $\mathrm{Re}(z')=2\,\mathrm{Im}(z')$ : les coordonnées de M$'$ vérifient $y'=\frac12x'$. \textbf{Toute image appartient à $(D)$.}
+
+\medskip\textbf{Question 5}\par\smallskip
+\textbf{a.}
+\[z'-z=\frac{(3+4\ii)z+5\overline z-6z}{6}=\frac{(-3+4\ii)z+5\overline z}{6}.\]
+On divise chaque coefficient par $z_{\mathrm A}=1+2\ii$, en multipliant par $1-2\ii$ :
+\[\frac{-3+4\ii}{1+2\ii}=\frac{(-3+4\ii)(1-2\ii)}{5}=1+2\ii,\qquad\frac{5}{1+2\ii}=1-2\ii.\]
+Donc
+\[\frac{z'-z}{z_{\mathrm A}}=\frac{(1+2\ii)z+(1-2\ii)\overline z}{6}=\frac{z+\overline z}{6}+\ii\,\frac{z-\overline z}{3}.\]
+Or $z+\overline z=2x$ et $\ii\,(z-\overline z)=\ii\times2\ii y=-2y$ sont réels : \textbf{le quotient est réel}.
+
+\textbf{b.} Si $\mathrm M'\neq\mathrm M$, le quotient des affixes de $\vect{\mathrm{MM'}}$ et $\vect{\mathrm{OA}}$ est un réel non nul : les vecteurs sont colinéaires, donc $(\mathrm{MM'})\parallel(\mathrm{OA})$.
+
+\medskip\textbf{Question 6}\par\smallskip
+\textbf{Construction de N$'$ :}
+\begin{itemize}
+\item si $\mathrm N\in(D)$ : N est invariant, $\mathrm N'=\mathrm N$ (question 3) ;
+\item si $\mathrm N\notin(D)$ : N$'$ est sur $(D)$ (question 4) et sur la parallèle à (OA) passant par N (question 5.b). N$'$ est leur point d'intersection ; il existe car (OA) n'est pas parallèle à $(D)$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+	\corrRepere{-3}{3}{-2}{4}
+	\draw[blue] (-3,-1.5)--(3,1.5) node[right]{$(D)$}; \draw[dashed] (0,0)--(1,2);
+	\coordinate (N) at (-1,2); \coordinate (R) at (-2.667,-1.333);
+	\draw[red] (N)--(R); \draw[red,dotted] (1,2)--(0,0); \draw[red,dotted] (1,0)--(1.333,0.667); \draw[red,dotted] (0,3)--(-2,-1);
+	\corrPt{1,2}{A}{right} \corrPt{1,0}{B}{below} \corrPt{0,3}{C}{right} \corrPt{1.333,0.667}{B$'$}{above} \corrPt{-2,-1}{C$'$}{below right}
+	\corrPt{N}{N}{above} \corrPt{R}{N$'$}{above left}
+\end{tikzpicture}
+\end{center}
+\endgroup

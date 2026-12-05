@@ -1,0 +1,50 @@
+% titre: Liban, 6 juin 2005 — Exercice 4 (corrigé)
+
+\begingroup
+\emph{Données :} $\mathrm j=\e^{2\ii\pi/3}$ ; A, B, C d'affixes $a=8$, $b=6\mathrm j$, $c=8\mathrm j^2$ ; A$'$, B$'$, C$'$ images respectives de B, C, A par les rotations d'angle $\frac{\pi}{3}$ et de centres C, A, B.
+\begin{horsprog}
+Rotation de centre $\Omega$ et d'angle $\frac{\pi}{3}$ : $z'-\omega=\left(\frac12+\ii\frac{\sqrt3}{2}\right)(z-\omega)$.
+\end{horsprog}
+Formes algébriques : $b=-3+3\sqrt3\,\ii$ et $c=-4-4\sqrt3\,\ii$.
+
+\medskip\textbf{Question 1}\par\smallskip
+\begin{center}
+\begin{tikzpicture}[scale=0.22]
+	\draw[->] (-16,0)--(11,0); \draw[->] (0,-16)--(0,14);
+	\coordinate (A) at (8,0); \coordinate (B) at (-3,5.196); \coordinate (C) at (-4,-6.928);
+	\coordinate (D) at (-14,0); \coordinate (E) at (8,-13.856); \coordinate (F) at (7,12.124);
+	\draw (A)--(B)--(C)--cycle; \draw[dashed,red] (A)--(D) (B)--(E) (C)--(F);
+	\corrPt{A}{A}{below right} \corrPt{B}{B}{above left} \corrPt{C}{C}{below left} \corrPt{D}{A$'$}{above} \corrPt{E}{B$'$}{right} \corrPt{F}{C$'$}{right}
+	\node[above left] at (0,0) {O};
+\end{tikzpicture}
+\end{center}
+
+\medskip\textbf{Question 2}\par\smallskip
+\textbf{a.} $b-c=1+7\sqrt3\,\ii$, donc
+\[\left(\frac12+\ii\frac{\sqrt3}{2}\right)(b-c)=\frac{1-21+\ii\,(\sqrt3+7\sqrt3)}{2}=-10+4\sqrt3\,\ii.\]
+D'où $a'=c-10+4\sqrt3\,\ii=-14$ : \textbf{$a'$ est réel}.
+
+\textbf{b.} $c-a=-12-4\sqrt3\,\ii$, donc
+\[b'-a=\left(\frac12+\ii\frac{\sqrt3}{2}\right)(c-a)=-8\sqrt3\,\ii,\qquad b'=8-8\sqrt3\,\ii=16\,\e^{-\ii\pi/3}.\]
+$\arg b=\dfrac{2\pi}{3}$ et $\arg b'=-\dfrac{\pi}{3}$ diffèrent de $\pi$ : B, O, B$'$ sont alignés. \textbf{O appartient à (BB$'$).}
+
+\textbf{c.}
+\begin{itemize}
+\item $a$ et $a'$ sont réels : A, O, A$'$ sont sur l'axe des réels, O $\in$ (AA$'$).
+\item $c'=7+7\sqrt3\,\ii$ a pour argument $\dfrac{\pi}{3}$, et $c$ a pour argument $-\dfrac{2\pi}{3}$ : O $\in$ (CC$'$).
+\end{itemize}
+\textbf{Les droites (AA$'$), (BB$'$), (CC$'$) sont concourantes en O.}
+
+\medskip\textbf{Question 3}\par\smallskip
+\textbf{a.} $\mathrm{OA}+\mathrm{OB}+\mathrm{OC}=8+6+8=22$.
+
+\textbf{b.} $\mathrm j^3=\e^{2\ii\pi}=1$. Puis $(\mathrm j-1)(1+\mathrm j+\mathrm j^2)=\mathrm j^3-1=0$ ; comme $\mathrm j\neq1$ : $1+\mathrm j+\mathrm j^2=0$.
+
+\textbf{c.}
+\[(a-z)+(b-z)\mathrm j^2+(c-z)\mathrm j=a+b\mathrm j^2+c\mathrm j-z\,(1+\mathrm j^2+\mathrm j)=a+b\mathrm j^2+c\mathrm j.\]
+Or $b\mathrm j^2=6\mathrm j^3=6$ et $c\mathrm j=8\mathrm j^3=8$. La somme vaut $8+6+8=22$ : les deux modules sont égaux à 22.
+
+\textbf{d.} On applique l'inégalité triangulaire, avec $|\mathrm j|=|\mathrm j^2|=1$ :
+\[22\leqslant|a-z|+|(b-z)\mathrm j^2|+|(c-z)\mathrm j|=\mathrm{MA}+\mathrm{MB}+\mathrm{MC}.\]
+Pour tout M, la somme est au moins 22, et elle vaut 22 en O : \textbf{$\mathrm{MA}+\mathrm{MB}+\mathrm{MC}$ est minimale lorsque $\mathrm M=\mathrm O$}.
+\endgroup

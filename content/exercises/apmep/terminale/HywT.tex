@@ -19,18 +19,43 @@ On pose $a =  3,~b = 5 - 2\text{i}$ et $c =  5 + 2\text{i}$. On désigne par A, 
   \begin{enumerate}
     \item
     \question{Montrer que ABC est un triangle rectangle isocèle.}
+    \reponse{\emph{Données :} A, B, C d'affixes $a=3$, $b=5-2\mathrm{i}$, $c=5+2\mathrm{i}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+\draw[very thin,gray!30] (-1,-7) grid (8,3); \draw[->] (-1,0)--(8,0); \draw[->] (0,-7)--(0,3); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw[blue] (5,0) circle (2); \draw[red] (3,-4) circle (2);
+\draw (3,0)--(5,-2)--(5,2)--cycle;
+\fill (3,0) circle (1.5pt) node[above left]{A}; \fill (5,-2) circle (1.5pt) node[below right]{B}; \fill (5,2) circle (1.5pt) node[above]{C}; \fill (2,-1) circle (1.5pt) node[left]{$\Omega$}; \fill (5,0) circle (1.5pt) node[right]{K}; \fill (3,-4) circle (1.5pt) node[below]{K$'$};
+\node[blue] at (7.4,1.4) {$\Gamma$}; \node[red] at (5.4,-5) {$\Gamma'$};
+\end{tikzpicture}
+\end{center}
+
+$\mathrm{AB}=|b-a|=|2-2\mathrm{i}|=2\sqrt2$, $\mathrm{AC}=|2+2\mathrm{i}|=2\sqrt2$, $\mathrm{BC}=|4\mathrm{i}|=4$. On a $\mathrm{AB}=\mathrm{AC}$ et $\mathrm{AB}^2+\mathrm{AC}^2=16=\mathrm{BC}^2$ : \textbf{ABC est rectangle isocèle en A}.}
     \item
     \question{Donner une interprétation géométrique de l'argument du nombre complexe $\dfrac{z-3}{ z - 5 + 2\text{i}}$.}
+    \reponse{Pour M distinct de A et B, on remarque que $z-5+2\mathrm{i}=z-b$ :
+\[\arg\frac{z-a}{z-b}=\left(\overrightarrow{\mathrm{BM}},\overrightarrow{\mathrm{AM}}\right)=\left(\overrightarrow{\mathrm{MB}},\overrightarrow{\mathrm{MA}}\right)\ [2\pi],\]
+la dernière égalité venant de ce qu'on remplace les deux vecteurs par leurs opposés.}
     \item
     \question{Déterminer alors l'ensemble des points $M$ d'affixe $z$ tels que $\dfrac{z-3}{ z - 5 + 2\text{i}}$ soit un nombre réel strictement négatif.}
+    \reponse{Un complexe est un réel strictement négatif si et seulement si son argument vaut $\pi$ modulo $2\pi$. Donc $\left(\overrightarrow{\mathrm{MB}},\overrightarrow{\mathrm{MA}}\right)=\pi$ : M est aligné avec A et B, \emph{entre} les deux. L'ensemble est \textbf{le segment [AB] privé de A et de B}.}
   \end{enumerate}
   \item
   \texte{Soit $\Gamma$ le cercle circonscrit au triangle ABC et $\Omega$ le point d'affixe $2 - \text{i}$.}
   \begin{enumerate}
     \item
     \question{Donner l'écriture complexe de la rotation $r$ de centre $\Omega$ et d'angle $-\dfrac{\pi}{2}$.}
+    \reponse{\emph{Données :} $\Gamma$ cercle circonscrit à ABC ; $\Omega$ d'affixe $\omega=2-\mathrm{i}$.
+\textbf{Hors programme actuel.} L'écriture complexe d'une rotation n'est plus au programme. On la rappelle : $z'-\omega=\mathrm{e}^{-\mathrm{i}\pi/2}(z-\omega)$.
+
+$z'=-\mathrm{i}\,(z-2+\mathrm{i})+2-\mathrm{i}$, soit $z'=-\mathrm{i} z+3+\mathrm{i}$.}
     \item
     \question{Déterminer l'image $\Gamma '$ de $\Gamma$ par la rotation $r$. Déterminer une équation paramétrique de $\Gamma '$.}
+    \reponse{ABC est rectangle en A : le centre de $\Gamma$ est le milieu K de l'hypoténuse [BC], d'affixe 5 ; son rayon vaut $\frac{\mathrm{BC}}{2}=2$. L'image de K a pour affixe $-5\mathrm{i}+3+\mathrm{i}=3-4\mathrm{i}$. Une rotation conserve les distances, donc \textbf{$\Gamma'$ a pour centre K$'$ d'affixe $3-4\mathrm{i}$ et pour rayon 2}.
+
+Un point est sur $\Gamma'$ si $z-(3-4\mathrm{i})$ est de module 2 :
+\[z=3-4\mathrm{i}+2\mathrm{e}^{\mathrm{i} t},\ t\in\R,\qquad\text{soit}\qquad\begin{cases}x=3+2\cos t\\ y=-4+2\sin t.\end{cases}\]}
   \end{enumerate}
 \end{enumerate}
 }

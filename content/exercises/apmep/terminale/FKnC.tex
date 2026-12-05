@@ -25,16 +25,28 @@ On note P le point d'affixe $p = - \dfrac{1}{2} + \text{i}\dfrac{\sqrt{3}}{2}$, 
   \begin{enumerate}
     \item
     \question{Montrer que les points P et Q appartiennent au cercle $\Gamma$ de centre O et de rayon 1.}
+    \reponse{$|p|=|q|=\sqrt{\frac14+\frac34}=1$ : $\mathrm P,\mathrm Q\in\Gamma$.}
     \item
     \question{Faire une figure et construire les points P et Q.}
+    \reponse{\emph{Construction :} P et Q sont les points de $\Gamma$ d'abscisse $-\frac12$.}
   \end{enumerate}
   \item
   \begin{enumerate}
     \item
     \question{Déterminer l'ensemble $D$ des points $M$ d'affixe $z$ tels que $|z| = |z + 1|$. Représenter cet ensemble sur la figure.}
+    \reponse{$|z|=\mathrm{OM}$ et $|z+1|=|z-(-1)|=\mathrm{KM}$ : \textbf{$D$ est la médiatrice de [OK]}, d'équation $x=-\frac12$.}
     \item
     \question{Montrer que P et Q sont les points d'intersection de l'ensemble $D$ et du cercle 
 		$\Gamma$.}
+    \reponse{Un point de $D\cap\Gamma$ vérifie $x=-\frac12$ et $x^2+y^2=1$, soit $y^2=\frac34$ et $y=\pm\frac{\sqrt3}{2}$. On retrouve exactement P et Q.
+\begin{center}
+\begin{tikzpicture}[scale=1.8]
+\draw[very thin,gray!30] (-1.4,-1.3) grid (1.4,1.3); \draw[->] (-1.4,0)--(1.4,0); \draw[->] (0,-1.3)--(0,1.3); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw (0,0) circle (1);
+\draw[blue] (-0.5,-1.3)--(-0.5,1.3) node[left]{$D$};
+\fill (120:1) circle (1.5pt) node[above left]{P}; \fill (240:1) circle (1.5pt) node[below left]{Q}; \fill (-1,0) circle (1.5pt) node[above left]{K};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
 \end{enumerate}
 \texte{\textbf{Partie B :}
@@ -49,22 +61,32 @@ On suppose que l'origine O du repère $\left(\text{O}~;~\overrightarrow{u},~\ove
   \begin{enumerate}
     \item
     \question{Montrer que $|a| = |b| = |c|$. En déduire que $\left|\dfrac{b}{a}\right| = \left|\dfrac{c}{a}\right| = 1$.}
+    \reponse{O est le centre du cercle circonscrit : $\mathrm{OA}=\mathrm{OB}=\mathrm{OC}$, soit $|a|=|b|=|c|$. Comme $a\neq0$ : $\left|\dfrac ba\right|=\dfrac{|b|}{|a|}=1$ et de même $\left|\dfrac ca\right|=1$.}
     \item
     \question{Montrer que $a + b + c = 0$.}
+    \reponse{Le centre de gravité a pour affixe $\dfrac{a+b+c}{3}$. C'est O, donc $a+b+c=0$.}
     \item
     \question{Montrer que $\left|\dfrac{b}{a}\right| = \left|\dfrac{b}{a} + 1\right| = 1$.}
+    \reponse{Comme $a+b=-c$ :
+\[\left|\frac ba+1\right|=\left|\frac{b+a}{a}\right|=\left|\frac{-c}{a}\right|=1.\]}
     \item
     \question{En utilisant la partie A, en déduire que $\dfrac{b}{a} = p$ ou $\dfrac{b}{a} = q$.}
+    \reponse{Le nombre $z=\frac ba$ vérifie $|z|=1$ et $|z|=|z+1|$ : son image est dans $\Gamma\cap D$. D'après la partie A, $\dfrac ba=p$ ou $\dfrac ba=q$.}
   \end{enumerate}
   \item
   \texte{Dans cette question, on admet que $\dfrac{b}{a} = p$ et $\dfrac{c}{a} = q$.}
   \begin{enumerate}
     \item
     \question{Montrer que $\dfrac{q - 1}{p - 1} = \text{e}^{\text{i}\frac{\pi}{3}}$.}
+    \reponse{$p-1=-\frac32+\mathrm{i}\frac{\sqrt3}{2}=\sqrt3\,\mathrm{e}^{5\mathrm{i}\pi/6}$ et $q-1=\sqrt3\,\mathrm{e}^{-5\mathrm{i}\pi/6}$. Donc
+\[\frac{q-1}{p-1}=\mathrm{e}^{-5\mathrm{i}\pi/3}=\mathrm{e}^{\mathrm{i}\pi/3}\qquad\left(\text{car }-\tfrac{5\pi}{3}+2\pi=\tfrac\pi3\right).\]}
     \item
     \question{Montrer que $\dfrac{q - 1}{p - 1} = \dfrac{c - a}{b - a}$.}
+    \reponse{$b=ap$ et $c=aq$ :
+\[\frac{c-a}{b-a}=\frac{a(q-1)}{a(p-1)}=\frac{q-1}{p-1}.\]}
     \item
     \question{Déduire des deux questions précédentes la nature du triangle ABC.}
+    \reponse{$\dfrac{c-a}{b-a}=\mathrm{e}^{\mathrm{i}\pi/3}$ : $\mathrm{AC}=\mathrm{AB}$ et $\left(\overrightarrow{\mathrm{AB}},\overrightarrow{\mathrm{AC}}\right)=\frac\pi3$. \textbf{ABC est équilatéral.}}
   \end{enumerate}
 \end{enumerate}
 }

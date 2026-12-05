@@ -19,29 +19,58 @@ A, B, C désignent les points d'affixes respectives $a = -2\sqrt{3},~ b = \sqrt{
   \begin{enumerate}
     \item
     \question{Écrire $b$ sous forme exponentielle.}
+    \reponse{\emph{Données :} A, B, C d'affixes $a=-2\sqrt3$, $b=\sqrt3-3\mathrm{i}$, $c=2\mathrm{i}$.
+
+$|b|=\sqrt{3+9}=2\sqrt3$, $\cos\theta=\dfrac12$, $\sin\theta=-\dfrac{\sqrt3}{2}$ : $b=2\sqrt3\,\mathrm{e}^{-\mathrm{i}\pi/3}$.}
     \item
     \question{Les points A et C sont représentés sur la figure jointe en annexe 2. Construire à la règle et au compas le point B sur ce dessin (laisser les traces de construction apparentes).}
+    \reponse{$\mathrm{OB}=\mathrm{OA}$ : B est sur le cercle de centre O passant par A, à $-60^\circ$. On reporte le rayon à partir du point d'affixe $2\sqrt3$.}
   \end{enumerate}
   \item
   \texte{On désigne par E le barycentre du système $\{$(A~; 1) ; (C ; 3)$\}$ et par F le barycentre du système $\{$(A ; 2) ; (B ; 1)$\}$.}
   \begin{enumerate}
     \item
     \question{Établir que l'affixe $e$ du point E est égale à $ - \dfrac{ \sqrt{3}}{2} + \dfrac{3}{2}\text{i}$.}
+    \reponse{\textbf{Hors programme actuel.} Les barycentres ne sont plus au programme. Définition à fournir : le barycentre des points pondérés $(\mathrm A;\alpha)$, $(\mathrm B;\beta)$, $(\mathrm C;\gamma)$, avec $\alpha+\beta+\gamma\neq0$, a pour affixe $\dfrac{\alpha a+\beta b+\gamma c}{\alpha+\beta+\gamma}$. On peut regrouper des points en les remplaçant par leur barycentre, affecté de la somme des coefficients.
+
+$e=\dfrac{a+3c}{4}=\dfrac{-2\sqrt3+6\mathrm{i}}{4}=-\dfrac{\sqrt3}{2}+\dfrac32\mathrm{i}$.}
     \item
     \question{Déterminer l'affixe $f$ du point F.}
+    \reponse{$f=\dfrac{2a+b}{3}=\dfrac{-3\sqrt3-3\mathrm{i}}{3}=-\sqrt3-\mathrm{i}$.}
   \end{enumerate}
   \item
   \begin{enumerate}
     \item
     \question{Démontrer que le quotient $\dfrac{e - c}{e - b}$ peut s'écrire $k$i où $k$ est un nombre réel à déterminer.
  En déduire que, dans le triangle ABC, le point E est le pied de la hauteur issue de B. Placer le point E sur le dessin.}
+    \reponse{$e-c=-\dfrac{\sqrt3}{2}-\dfrac12\mathrm{i}$ et $e-b=-\dfrac{3\sqrt3}{2}+\dfrac92\mathrm{i}$. Donc
+\[\frac{e-c}{e-b}=\frac{-\sqrt3-\mathrm{i}}{-3\sqrt3+9\mathrm{i}}=\frac{(-\sqrt3-\mathrm{i})(-3\sqrt3-9\mathrm{i})}{108}=\frac{\sqrt3}{9}\mathrm{i}.\]
+Le quotient est imaginaire pur : $(\mathrm{BE})\perp(\mathrm{CE})$. Comme $\mathrm E\in(\mathrm{AC})$, \textbf{E est le pied de la hauteur issue de B}.}
     \item
     \question{Démontrer que le point F possède une propriété analogue. Placer F sur le dessin.}
+    \reponse{$f-c=-\sqrt3-3\mathrm{i}$ et $f-a=\sqrt3-\mathrm{i}$ :
+\[\frac{f-c}{f-a}=\frac{(-\sqrt3-3\mathrm{i})(\sqrt3+\mathrm{i})}{4}=-\sqrt3\,\mathrm{i}.\]
+Donc $(\mathrm{CF})\perp(\mathrm{AB})$ : \textbf{F est le pied de la hauteur issue de C}.}
   \end{enumerate}
   \item
   \texte{On désigne par H le barycentre du système $\{$(A ; 2) ; (B ; 1) ; (C ; 6)$\}$.}
   \question{Démontrer que le point H est le point d'intersection des droites (BE) et (CF).
 
   Qu'en déduit-on pour le point H ?}
+  \reponse{H est le barycentre de $(\mathrm A;2)$, $(\mathrm B;1)$, $(\mathrm C;6)$.
+\begin{itemize}
+\item En regroupant A et B en $(\mathrm F;3)$ : H est le barycentre de $(\mathrm F;3)$, $(\mathrm C;6)$, donc $\mathrm H\in(\mathrm{CF})$.
+\item En regroupant $(\mathrm A;2)$ et $(\mathrm C;6)$ en $(\mathrm E;8)$ : H est le barycentre de $(\mathrm E;8)$, $(\mathrm B;1)$, donc $\mathrm H\in(\mathrm{BE})$.
+\end{itemize}
+H est à l'intersection de deux hauteurs : \textbf{c'est l'orthocentre de ABC}. Son affixe est $-\frac{\sqrt3}{3}+\mathrm{i}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[very thin,gray!30] (-4,-4) grid (3,3); \draw[->] (-4,0)--(3,0); \draw[->] (0,-4)--(0,3); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (A) at (-3.464,0); \coordinate (B) at (1.732,-3); \coordinate (C) at (0,2);
+\coordinate (E) at (-0.866,1.5); \coordinate (F) at (-1.732,-1); \coordinate (H) at (-0.577,1);
+\draw (A)--(B)--(C)--cycle; \draw[red] (B)--(E); \draw[red] (C)--(F);
+\fill (A) circle (1.5pt) node[left]{A}; \fill (B) circle (1.5pt) node[below right]{B}; \fill (C) circle (1.5pt) node[above right]{C}; \fill (E) circle (1.5pt) node[above left]{E}; \fill (F) circle (1.5pt) node[below left]{F}; \fill (H) circle (1.5pt) node[right]{H};
+\end{tikzpicture}
+\end{center}}
 \end{enumerate}
 }

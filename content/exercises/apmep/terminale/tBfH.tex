@@ -17,20 +17,31 @@ La figure est donnée en \textbf{annexe 2}.}
 \begin{enumerate}
   \item
   \question{Donner l'écriture complexe de la rotation $r$ de centre A et d'angle $\dfrac{\pi}{2}$.En déduire que le point J a pour affixe $- 7 + 2\text{i}$.}
+  \reponse{\textbf{Données :} $a=-2$, $b=5\mathrm{i}$, $c=4$.
+
+\textbf{Hors programme actuel.} Rotation de centre A et d'angle $\frac\pi2$ : $z'+2=\mathrm{e}^{\mathrm{i}\pi/2}(z+2)$.
+$z'=\mathrm{i} z-2+2\mathrm{i}$. J est l'image de B : $z_{\mathrm J}=\mathrm{i}\times5\mathrm{i}-2+2\mathrm{i}=-7+2\mathrm{i}$.}
   \item
   \texte{On admettra que l'affixe du point K est - 2 - 6\text{i}.}
   \question{Justifier que les droites (BK) et (JC) sont perpendiculaires et que les segments [BK] et [JC] ont la même longueur. Calculer cette longueur.}
+  \reponse{$z_{\mathrm K}-z_{\mathrm B}=-2-11\mathrm{i}$ et $z_{\mathrm C}-z_{\mathrm J}=11-2\mathrm{i}=\mathrm{i}(-2-11\mathrm{i})$. Donc $\dfrac{z_{\mathrm C}-z_{\mathrm J}}{z_{\mathrm K}-z_{\mathrm B}}=\mathrm{i}$ : $(\mathrm{BK})\perp(\mathrm{JC})$ et $\mathrm{BK}=\mathrm{JC}=\sqrt{125}=5\sqrt5$.}
   \item
   \begin{enumerate}
     \item
     \question{Calculer les affixes des points S et T.}
+    \reponse{Le centre d'un carré est le milieu de ses diagonales. S est le milieu de [BJ] et T celui de [CK] :
+\[s=-\frac72+\frac72\mathrm{i},\qquad t=1-3\mathrm{i}.\]}
     \item
     \question{Déterminer l'affixe du point U.}
+    \reponse{BUC est rectangle isocèle en U et, d'après l'orientation de la figure (carré extérieur), $\left(\overrightarrow{\mathrm{UB}},\overrightarrow{\mathrm{UC}}\right)=+\frac\pi2$. Donc $c-u=\mathrm{i}(b-u)$, d'où $u(\mathrm{i}-1)=\mathrm{i} b-c$ et
+\[u=\frac{c-\mathrm{i} b}{1-\mathrm{i}}=\frac{9}{1-\mathrm{i}}=\frac92+\frac92\mathrm{i}.\]}
     \item
     \question{Démontrer que la droite (AU) est une hauteur du triangle STU.}
+    \reponse{$u-a=\dfrac{13}{2}+\dfrac92\mathrm{i}$ et $t-s=\dfrac92-\dfrac{13}{2}\mathrm{i}$, donc $u-a=\mathrm{i}(t-s)$ et $(\mathrm{AU})\perp(\mathrm{ST})$. La droite (AU) passe par le sommet U et est perpendiculaire à (ST) : \textbf{c'est la hauteur issue de U du triangle STU}.}
   \end{enumerate}
   \item
   \question{Déterminer une mesure de l'angle $\left(\overrightarrow{\text{JC}},\, \overrightarrow{\text{AU}}\right)$.}
+  \reponse{\[\frac{u-a}{c-z_{\mathrm J}}=\frac{13+9\mathrm{i}}{2(11-2\mathrm{i})}=\frac{(13+9\mathrm{i})(11+2\mathrm{i})}{2\times125}=\frac{1+\mathrm{i}}{2},\qquad\left(\overrightarrow{\mathrm{JC}},\overrightarrow{\mathrm{AU}}\right)=\frac\pi4\ [2\pi].\]}
   \item
   \texte{On admet que les droites (BK) et (JC) se coupent au point V d'affixe 
 
@@ -38,8 +49,22 @@ $v = -0,752 + 0,864\text{i}$.}
   \begin{enumerate}
     \item
     \question{Établir que les points A, V et U sont alignés.}
+    \reponse{$v-a=1{,}248+0{,}864\mathrm{i}=0{,}192\times(6{,}5+4{,}5\mathrm{i})=0{,}192\,(u-a)$. Donc $\overrightarrow{\mathrm{AV}}$ et $\overrightarrow{\mathrm{AU}}$ sont colinéaires : A, V, U sont alignés.}
     \item
     \question{Que représente la droite (AU) pour l'angle $\widehat{\text{BVC}}$ ?}
+    \reponse{$v-z_{\mathrm J}=0{,}568\,(c-z_{\mathrm J})$ et $v-b=0{,}376\,(z_{\mathrm K}-b)$ : V est sur les segments [JC] et [BK]. Ainsi $\overrightarrow{\mathrm{VC}}$ est de même sens que $\overrightarrow{\mathrm{JC}}$, et $\overrightarrow{\mathrm{VU}}$ de même sens que $\overrightarrow{\mathrm{AU}}$, d'où $\left(\overrightarrow{\mathrm{VC}},\overrightarrow{\mathrm{VU}}\right)=\frac\pi4$. De plus $\left(\overrightarrow{\mathrm{VB}},\overrightarrow{\mathrm{VC}}\right)=-\frac\pi2$ (question 2). Donc $\left(\overrightarrow{\mathrm{VB}},\overrightarrow{\mathrm{VU}}\right)=-\frac\pi4$ : \textbf{(AU) est la bissectrice de l'angle $\widehat{\mathrm{BVC}}$.}
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+\coordinate (A) at (-2,0); \coordinate (B) at (0,5); \coordinate (C) at (4,0);
+\coordinate (J) at (-7,2); \coordinate (I) at (-5,7); \coordinate (K) at (-2,-6); \coordinate (L) at (4,-6);
+\coordinate (M) at (9,4); \coordinate (N) at (5,9);
+\coordinate (S) at (-3.5,3.5); \coordinate (T) at (1,-3); \coordinate (U) at (4.5,4.5);
+\draw (A)--(B)--(C)--cycle (A)--(B)--(I)--(J)--cycle (A)--(K)--(L)--(C) (B)--(N)--(M)--(C);
+\draw[blue] (B)--(K) (J)--(C); \draw[red] (A)--(U); \draw[dashed] (S)--(T)--(U)--cycle;
+\foreach \p/\pos in {A/left,B/above,C/right,I/above,J/left,K/below,L/below,M/right,N/above,S/left,T/below,U/above right} {\fill (\p) circle (1.5pt) node[\pos]{\p};}
+\fill (-0.752,0.864) circle (1.5pt) node[above left]{V};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
 \end{enumerate}
 }

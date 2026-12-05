@@ -20,20 +20,48 @@
 z_{\text{B}} = -3 - 4\text{i}\quad  \text{et}\quad  z_{\text{C}} = 5 + 4\text{i}.\]}
   \item
   \question{Calculer le module et un argument du quotient $\dfrac{z_{\text{A}} - z_{\text{B}}}{z_{\text{C}} - z_{\text{B}}}$ et en déduire la nature du triangle ABC.}
+  \reponse{\emph{Données :} $z_{\mathrm A}=-11+4\mathrm{i}$, $z_{\mathrm B}=-3-4\mathrm{i}$, $z_{\mathrm C}=5+4\mathrm{i}$.
+
+\[\frac{z_{\mathrm A}-z_{\mathrm B}}{z_{\mathrm C}-z_{\mathrm B}}=\frac{-8+8\mathrm{i}}{8+8\mathrm{i}}=\frac{-1+\mathrm{i}}{1+\mathrm{i}}=\frac{\mathrm{i}(1+\mathrm{i})}{1+\mathrm{i}}=\mathrm{i}.\]
+Module 1, argument $\frac{\pi}{2}$ : \textbf{ABC est rectangle isocèle en B}.}
   \item
   \texte{Soit E l'image du point C par la rotation $\mathcal{R}$ de centre B et d'angle $\dfrac{\pi}{4}$.}
   \question{Montrer que l'affixe de E vérifie $z_{\text{E}} = -3 + \left(8\sqrt{2} - 4 \right)\text{i}$.
 
 Placer le point E.}
+  \reponse{\[z_{\mathrm E}-z_{\mathrm B}=\mathrm{e}^{\mathrm{i}\pi/4}(z_{\mathrm C}-z_{\mathrm B})=\mathrm{e}^{\mathrm{i}\pi/4}\times8\sqrt2\,\mathrm{e}^{\mathrm{i}\pi/4}=8\sqrt2\,\mathrm{i}.\]
+Donc $\boxed{z_{\mathrm E}=-3+(8\sqrt2-4)\mathrm{i}}$.}
   \item
   \texte{Soit D l'image du point E par l'homothétie $\mathcal{H}$ de centre B et de rapport $\dfrac{\sqrt{2}}{2}$.}
   \question{Montrer que D est le centre du cercle circonscrit au triangle ABC.
 
 Placer le point D .}
+  \reponse{\[z_{\mathrm D}-z_{\mathrm B}=\frac{\sqrt2}{2}\times8\sqrt2\,\mathrm{i}=8\mathrm{i},\qquad z_{\mathrm D}=-3+4\mathrm{i}.\]
+Le triangle ABC étant rectangle en B, le centre de son cercle circonscrit est le milieu de l'hypoténuse [AC], d'affixe $\dfrac{-6+8\mathrm{i}}{2}=-3+4\mathrm{i}$. C'est bien D.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+\draw[->] (-12,0)--(7,0); \draw[->] (0,-5)--(0,9);
+\coordinate (A) at (-11,4); \coordinate (B) at (-3,-4); \coordinate (C) at (5,4);
+\coordinate (D) at (-3,4); \coordinate (E) at (-3,7.314);
+\coordinate (F) at (2.657,1.657); \coordinate (I) at (1,5.657); \coordinate (J) at (-0.172,2.828);
+\draw (A)--(B)--(C)--cycle;
+\draw[dashed] (D) circle (8);
+\draw (B)--(E)--(C); \draw (D)--(F);
+\draw[red] (B)--(I);
+\fill (A) circle (1.5pt) node[left]{A}; \fill (B) circle (1.5pt) node[below]{B}; \fill (C) circle (1.5pt) node[right]{C}; \fill (D) circle (1.5pt) node[above left]{D}; \fill (E) circle (1.5pt) node[above]{E};
+\fill (F) circle (1.5pt) node[right]{F}; \fill (I) circle (1.5pt) node[above right]{I}; \fill (J) circle (1.5pt) node[above left]{J};
+\end{tikzpicture}
+\end{center}}
   \item
   \texte{\textbf{Dans cette question, toute trace de recherche, même incomplète, ou d'initiative, même non fructueuse, sera prise en compte dans l'évaluation.}
 
 Soit $\mathcal{D}$ la droite parallèle à la droite (EC) passant par le point D. On note F le point d'intersection de la droite $\mathcal{D}$ et de la droite (BC), I le milieu du segment [EC] et J le milieu du segment [DF].}
   \question{Montrer que B, I et J sont alignés.}
+  \reponse{D'après la question 4, $\overrightarrow{\mathrm{BD}}=k\,\overrightarrow{\mathrm{BE}}$ avec $k=\frac{\sqrt2}{2}$. Dans le triangle BEC, $\mathrm D\in[\mathrm{BE}]$, $\mathrm F\in(\mathrm{BC})$ et $(\mathrm{DF})\parallel(\mathrm{EC})$. Le théorème de Thalès donne $\overrightarrow{\mathrm{BF}}=k\,\overrightarrow{\mathrm{BC}}$.
+
+Comme I est le milieu de [EC] et J celui de [DF] :
+\[\overrightarrow{\mathrm{BJ}}=\frac12\left(\overrightarrow{\mathrm{BD}}+\overrightarrow{\mathrm{BF}}\right)=\frac{k}{2}\left(\overrightarrow{\mathrm{BE}}+\overrightarrow{\mathrm{BC}}\right)=k\,\overrightarrow{\mathrm{BI}}.\]
+Les vecteurs sont colinéaires : \textbf{B, I et J sont alignés}.}
 \end{enumerate}
 }

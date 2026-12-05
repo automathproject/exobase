@@ -18,11 +18,17 @@
 \alpha(1 + \text{i})&=&1 + 3\text{i}\\
 \text{i}\alpha^2&=&- 4 + 3\text{i}\\
 \end{array}\right.$}
+  \reponse{La première équation donne
+\[\alpha=\frac{1+3\mathrm{i}}{1+\mathrm{i}}=\frac{(1+3\mathrm{i})(1-\mathrm{i})}{2}=2+\mathrm{i}.\]
+On vérifie la seconde : $\mathrm{i}\alpha^2=\mathrm{i}(3+4\mathrm{i})=-4+3\mathrm{i}$. Donc $\alpha=2+\mathrm{i}$.}
   \item
   \texte{Pour tout nombre complexe $z$, on pose $f(z) = z^2 - (1 + 3\text{i})z + (- 4 + 3\text{i})$.}
   \question{Montrer que $f(z)$ s'écrit sous la forme $(z - \alpha)(z - \text{i}\alpha)$.
 
 En déduire les solutions sous forme algébrique de l'équation $f(z) = 0$.}
+  \reponse{\emph{Donnée :} $f(z)=z^2-(1+3\mathrm{i})z+(-4+3\mathrm{i})$.
+\[(z-\alpha)(z-\mathrm{i}\alpha)=z^2-\alpha(1+\mathrm{i})z+\mathrm{i}\alpha^2=f(z).\]
+Un produit est nul si l'un des facteurs l'est : les solutions de $f(z)=0$ sont $\boxed{2+\mathrm{i}}$ et $\boxed{-1+2\mathrm{i}}$.}
 \end{enumerate}
 \texte{\textbf{Partie B}
 
@@ -35,22 +41,47 @@ Le plan complexe est rapporté à un repère orthonormé $\left(\text{O}~;~\over
   \question{Placer A et B dans le repère et compléter la figure au fur et à mesure.
 
 Montrer que $b = \text{i}\alpha$, en déduire que le triangle OAB est un triangle  isocèle rectangle tel que $\left(\overrightarrow{\text{OA}},~\overrightarrow{\text{OB}}\right) = \dfrac{\pi}{2}.$}
+  \reponse{\emph{Données :} $a=2+\mathrm{i}$, $b=-1+2\mathrm{i}$.
+
+$b=\mathrm{i}(2+\mathrm{i})=\mathrm{i} a=\mathrm{i}\alpha$. Donc $\dfrac ba=\mathrm{i}$ : $\mathrm{OB}=\mathrm{OA}$ et $\left(\overrightarrow{\mathrm{OA}},\overrightarrow{\mathrm{OB}}\right)=\dfrac{\pi}{2}$. OAB est rectangle isocèle en O.}
   \item
   \texte{On considère le point C d'affixe $c = - 1 + \dfrac{1}{2}\text{i}$.}
   \question{Déterminer l'affixe du point D tel que le triangle OCD soit un triangle  isocèle rectangle tel que $\left(\overrightarrow{\text{OC}},~\overrightarrow{\text{OD}}\right) = \dfrac{\pi}{2}.$
 
 On pourra conjecturer l'affixe de D à l'aide de la figure pour traiter la question suivante.}
+  \reponse{\emph{Donnée :} $c=-1+\frac12\mathrm{i}$. La condition s'écrit $d=\mathrm{i} c$ :
+\[\boxed{d=-\frac12-\mathrm{i}}.\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+\draw[very thin,gray!30] (-2,-2) grid (3,3); \draw[->] (-2,0)--(3,0); \draw[->] (0,-2)--(0,3); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (A) at (2,1); \coordinate (B) at (-1,2); \coordinate (C) at (-1,0.5); \coordinate (D) at (-0.5,-1);
+\coordinate (M) at (-1,1.25); \coordinate (J) at (-0.75,-0.25); \coordinate (K) at (0.75,0); \coordinate (L) at (0.5,1.5);
+\draw (A)--(0,0)--(B)--cycle; \draw (C)--(0,0)--(D)--cycle;
+\draw[dashed] (D)--(A) (C)--(B) (C)--(A) (D)--(B);
+\draw[red,thick] (J)--(K)--(L)--(M)--cycle;
+\fill (A) circle (1.5pt) node[right]{A}; \fill (B) circle (1.5pt) node[above]{B}; \fill (C) circle (1.5pt) node[left]{C}; \fill (D) circle (1.5pt) node[below]{D};
+\fill (M) circle (1.5pt) node[left]{M}; \fill (J) circle (1.5pt) node[left]{J}; \fill (K) circle (1.5pt) node[below right]{K}; \fill (L) circle (1.5pt) node[above right]{L};
+\end{tikzpicture}
+\end{center}}
   \item
   \texte{Soit M le milieu de [CB]. On appelle $z_{\overrightarrow{\text{OM}}}$ et $z_{\overrightarrow{\text{DA}}}$ les affixes respectives des vecteurs $\overrightarrow{\text{OM}}$ et $\overrightarrow{\text{DA}}$.}
   \question{Prouver que : $\dfrac{z_{\overrightarrow{\text{OM}}}}{z_{\overrightarrow{\text{DA}}}} = \dfrac{1}{2}\text{i}$.}
+  \reponse{M milieu de [CB] : $z_{\overrightarrow{\mathrm{OM}}}=\dfrac{b+c}{2}=-1+\dfrac54\mathrm{i}$. Par ailleurs $z_{\overrightarrow{\mathrm{DA}}}=a-d=\dfrac52+2\mathrm{i}$. On remarque que
+\[\frac{\mathrm{i}}{2}\left(\frac52+2\mathrm{i}\right)=-1+\frac54\mathrm{i},\qquad\text{donc }\frac{z_{\overrightarrow{\mathrm{OM}}}}{z_{\overrightarrow{\mathrm{DA}}}}=\frac12\mathrm{i}.\]}
   \item
   \question{Donner une mesure en radians de l'angle $\left(\overrightarrow{\text{DA}},~\overrightarrow{\text{OM}}\right).$}
+  \reponse{Un argument de ce quotient est $\left(\overrightarrow{\mathrm{DA}},\overrightarrow{\mathrm{OM}}\right)=\dfrac{\pi}{2}$.}
   \item
   \question{Prouver que $\text{OM} = \dfrac{1}{2}\text{DA}$.}
+  \reponse{Son module est $\dfrac{\mathrm{OM}}{\mathrm{DA}}=\dfrac12$, d'où $\mathrm{OM}=\dfrac12\mathrm{DA}$.}
   \item
   \texte{On appelle J, K et L les milieux respectifs des segments [CD], [DA] et [AB].
 
 On admet que le quadrilatère JKLM est un parallélogramme.}
   \question{Démontrer que c'est un carré.}
+  \reponse{Dans les triangles CDA et CDB, la droite des milieux donne
+\[\overrightarrow{\mathrm{JK}}=\frac12\overrightarrow{\mathrm{CA}},\qquad\overrightarrow{\mathrm{JM}}=\frac12\overrightarrow{\mathrm{DB}}.\]
+Or $a-c=3+\dfrac12\mathrm{i}$ et $b-d=-\dfrac12+3\mathrm{i}=\mathrm{i}\,(a-c)$. Donc $\mathrm{DB}=\mathrm{CA}$ et $(\mathrm{DB})\perp(\mathrm{CA})$. Le parallélogramme JKLM a deux côtés consécutifs [JK] et [JM] égaux et perpendiculaires : \textbf{c'est un carré}.}
 \end{enumerate}
 }

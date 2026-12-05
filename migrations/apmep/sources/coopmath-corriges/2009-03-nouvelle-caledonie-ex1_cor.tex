@@ -1,0 +1,40 @@
+% titre: Nouvelle-Calédonie, mars 2009 — Exercice 1 (corrigé)
+
+\begingroup
+\emph{Données :} $z_{\mathrm A}=1$, $z_{\mathrm B}=3+4\ii$, $z_{\mathrm C}=2\sqrt3+\ii(-2-\sqrt3)$, $z_{\mathrm D}=-2\sqrt3+\ii(-2+\sqrt3)$.
+
+\medskip\textbf{Question 1}\par\nopagebreak
+\textbf{a.} L'image $z'$ de B par la rotation de centre A et d'angle $\frac{2\pi}{3}$ vérifie
+\[z'-1=\left(-\frac12+\ii\frac{\sqrt3}{2}\right)(2+4\ii)=-1-2\sqrt3+\ii(\sqrt3-2).\]
+Donc $z'=-2\sqrt3+\ii(-2+\sqrt3)=z_{\mathrm D}$ : l'image de B est D.
+
+\textbf{b.} Une rotation conserve les distances à son centre : $\mathrm{AD}=\mathrm{AB}=|2+4\ii|=2\sqrt5$. B et D sont sur le cercle $\mathcal C$ de centre A et de rayon $2\sqrt5$.
+
+\medskip\textbf{Question 2}\par\nopagebreak
+\textbf{a.} $\vect{\mathrm{BF}}=\dfrac32\vect{\mathrm{BA}}$, donc $z_{\mathrm F}=3+4\ii+\dfrac32(-2-4\ii)=-2\ii$.
+
+\textbf{b.} $\dfrac{z_{\mathrm C}+z_{\mathrm D}}{2}=\dfrac{-4\ii}{2}=-2\ii$ : F est le milieu de [CD].
+
+\textbf{c.} $z_{\mathrm C}-z_{\mathrm F}=2\sqrt3-\ii\sqrt3=\sqrt3\,(2-\ii)$ et $z_{\mathrm A}-z_{\mathrm F}=1+2\ii$. Comme $2-\ii=-\ii\,(1+2\ii)$ :
+\[\frac{z_{\mathrm C}-z_{\mathrm F}}{z_{\mathrm A}-z_{\mathrm F}}=-\ii\sqrt3=\sqrt3\,\e^{-\ii\pi/2}.\]
+Donc $(\mathrm{FC})\perp(\mathrm{FA})$. La droite (AF) est perpendiculaire à (CD) en F, milieu de [CD] : \textbf{(AF) est la médiatrice de [CD]}.
+
+\medskip\textbf{Question 3 -- Programme de construction}\par\nopagebreak
+\begin{enumerate}
+\item Tracer le cercle $\mathcal C$ de centre A passant par B.
+\item À partir de B, reporter deux fois le rayon sur $\mathcal C$, dans le sens direct (deux angles de $60^\circ$) : on obtient D.
+\item Construire C, symétrique de D par rapport à F.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\corrRepere{-5}{6}{-5}{5}
+\coordinate (A) at (1,0); \coordinate (B) at (3,4); \coordinate (C) at (3.464,-3.732);
+\coordinate (D) at (-3.464,-0.268); \coordinate (F) at (0,-2);
+\coordinate (H) at ($(A)!1!60:(B)$);
+\draw[blue] (A) circle (4.472);
+\draw (C)--(D); \draw[red] (B)--(F); \draw[dashed] (B)--(H)--(D);
+\corrPt{A}{A}{above right} \corrPt{B}{B}{above right} \corrPt{C}{C}{below right} \corrPt{D}{D}{left} \corrPt{F}{F}{below left} \corrPt{H}{H}{above left}
+\end{tikzpicture}
+\end{center}
+\emph{H est le point intermédiaire du report : $\mathrm{BH}=\mathrm{HD}=\mathrm{AB}$.}
+\endgroup

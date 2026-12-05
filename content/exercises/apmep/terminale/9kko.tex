@@ -23,27 +23,49 @@ Soient A, B et I les points d'affixes respectives 1 + i, $3 - \text{i}$ et 2.
   \question{Faire une figure sur une feuille de papier millimétré et compléter cette figure tout au long de l'exercice.}
   \item
   \question{Calculer les affixes des points A$'$ et B$'$, images respectives des points A et B. Que remarque-t-on ?}
+  \reponse{\emph{Données :} A, B, I d'affixes $1+\mathrm{i}$, $3-\mathrm{i}$, $2$ ; $z'=z^2-4z$.
+
+\[z_{\mathrm A'}=(1+\mathrm{i})^2-4(1+\mathrm{i})=2\mathrm{i}-4-4\mathrm{i}=-4-2\mathrm{i},\]
+\[z_{\mathrm B'}=(3-\mathrm{i})^2-4(3-\mathrm{i})=8-6\mathrm{i}-12+4\mathrm{i}=-4-2\mathrm{i}.\]
+\textbf{A et B ont la même image.} La question 4 l'explique : A et B sont symétriques par rapport à I.}
   \item
   \question{Déterminer les points qui ont pour image le point d'affixe $- 5$.}
+  \reponse{On cherche $z$ tel que $z^2-4z=-5$, soit $z^2-4z+5=0$. $\Delta=16-20=-4$ : les points cherchés ont pour affixes $2+\mathrm{i}$ et $2-\mathrm{i}$.}
   \item
   \begin{enumerate}
     \item
     \question{Vérifier que pour tout nombre complexe $z$, on a : $z' + 4 = (z - 2)^2$.}
+    \reponse{$(z-2)^2=z^2-4z+4=z'+4$.}
     \item
     \question{En déduire une relation entre $\left|z' + 4\right|$ et $|z - 2|$ et, lorsque $z$ est différent de 2, une relation entre
 	arg$\left(z' +4\right)$ et arg $(z - 2)$,}
+    \reponse{Le module d'un carré est le carré du module, et son argument est le double :
+\[|z'+4|=|z-2|^2,\qquad\arg(z'+4)=2\arg(z-2)\ [2\pi]\quad(z\neq2).\]}
     \item
     \question{Que peut-on dire du point $M'$ lorsque $M$ décrit le cercle $\mathcal{C}$ de centre I et de rayon 2 ?}
+    \reponse{Si $\mathrm M\in\mathcal C$, alors $|z-2|=2$, donc $|z'+4|=4$ : M$'$ est sur le cercle de centre J d'affixe $-4$ et de rayon 4. Quand l'argument de $z-2$ parcourt un tour, celui de $z'+4$ en parcourt deux : \textbf{M$'$ décrit tout ce cercle}.}
   \end{enumerate}
   \item
   \texte{Soient E le point d'affixe $2+ 2\text{e}^{\text{i}\frac{\pi}{3}}$, J le point d'affixe $-4$ et E$'$ l'image de E.}
   \begin{enumerate}
     \item
     \question{Calculer la distance IE et une mesure en radians de l'angle $\left(\overrightarrow{u}~; \overrightarrow{\text{IE}}\right)$.}
+    \reponse{$z_{\mathrm E}-2=2\mathrm{e}^{\mathrm{i}\pi/3}$ : $\mathrm{IE}=2$ et $\left(\overrightarrow{u},\overrightarrow{\mathrm{IE}}\right)=\dfrac{\pi}{3}$.}
     \item
     \question{Calculer la distance JE$'$ et une mesure en radians de l'angle $\left(\overrightarrow{u}~; \overrightarrow{\text{JE}'}\right)$.}
+    \reponse{D'après 4.a, $z_{\mathrm E'}+4=(z_{\mathrm E}-2)^2=4\mathrm{e}^{2\mathrm{i}\pi/3}$ : $\mathrm{JE'}=4$ et $\left(\overrightarrow{u},\overrightarrow{\mathrm{JE'}}\right)=\dfrac{2\pi}{3}$.}
     \item
     \question{Construire à la règle et au compas le point E$'$ ; on laissera apparents les traits de construction.}
+    \reponse{\textbf{Construction :} tracer le cercle de centre J et de rayon 4 (il passe par O). À partir de O, reporter deux fois le rayon dans le sens direct (deux angles de $60^\circ$) : le second point est E$'$.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\draw[very thin,gray!30] (-9,-5) grid (5,5); \draw[->] (-9,0)--(5,0); \draw[->] (0,-5)--(0,5); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (I) at (2,0); \coordinate (J) at (-4,0); \coordinate (E) at (3,1.732); \coordinate (H) at (-2,3.464); \coordinate (F) at (-6,3.464);
+\draw (I) circle (2); \draw[blue] (J) circle (4); \draw[dashed] (0,0)--(H)--(F)--(J); \draw (I)--(E);
+\fill (I) circle (1.5pt) node[below]{I}; \fill (J) circle (1.5pt) node[below]{J}; \fill (E) circle (1.5pt) node[above right]{E}; \fill (F) circle (1.5pt) node[above left]{E$'$}; \fill (H) circle (1.5pt) node[above]{};
+\fill (1,1) circle (1.5pt) node[above]{A}; \fill (3,-1) circle (1.5pt) node[below right]{B}; \fill (-4,-2) circle (1.5pt) node[below]{A$'$ = B$'$};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
 \end{enumerate}
 }

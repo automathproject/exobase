@@ -24,6 +24,7 @@ Soient $z$ et $z'$ deux nombres complexes non nuls.}
 \question{Démontrer que :
 
 \[ \text{arg}\left(\dfrac{z}{z'}\right) = \text{arg}(z) - \text{arg}(z')\]}
+\reponse{\emph{Prérequis :} $\arg(zz')=\arg z+\arg z'$. En écrivant $z=\dfrac{z}{z'}\times z'$ : $\arg z=\arg\dfrac{z}{z'}+\arg z'$, d'où $\arg\dfrac{z}{z'}=\arg z-\arg z'\ [2\pi]$.}
 \texte{\textbf{Partie B}
 
 On note A et B les points d'affixes respectives $-\text{i}$ et $3\text{i}$.
@@ -36,21 +37,39 @@ d'affixe $z'$ telle que :
   \begin{enumerate}
     \item
     \question{Démontrer que $f$ admet deux points invariants J et K appartenant au cercle de diamètre [AB]. Placer ces points sur le dessin.}
+    \reponse{\emph{Données :} A et B d'affixes $-\mathrm{i}$ et $3\mathrm{i}$ ; pour $z\neq-\mathrm{i}$, $z'=\dfrac{\mathrm{i} z+3}{z+\mathrm{i}}$.
+
+\[z'=z\iff\mathrm{i} z+3=z^2+\mathrm{i} z\iff z^2=3.\]
+Les points invariants J et K ont pour affixes $\sqrt3$ et $-\sqrt3$. Le cercle de diamètre [AB] a pour centre le point $\Omega$ d'affixe $\mathrm{i}$ et pour rayon 2. Or $|\pm\sqrt3-\mathrm{i}|=2$ : J et K sont sur ce cercle.}
     \item
     \texte{On note C le point d'affixe $c = - 2 + \text{i}$.}
     \question{Démontrer que le point C$'$, image de C par $f$, appartient à l'axe des abscisses.}
+    \reponse{Pour $c=-2+\mathrm{i}$ : $\mathrm{i} c+3=2-2\mathrm{i}$ et $c+\mathrm{i}=-2+2\mathrm{i}$, donc $c'=-1$. C$'$ est sur l'axe des abscisses.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[very thin,gray!30] (-3,-2) grid (3,4); \draw[->] (-3,0)--(3,0); \draw[->] (0,-2)--(0,4); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw[blue] (0,1) circle (2);
+\fill (0,-1) circle (1.5pt) node[below left]{A}; \fill (0,3) circle (1.5pt) node[above left]{B}; \fill (1.732,0) circle (1.5pt) node[below right]{J}; \fill (-1.732,0) circle (1.5pt) node[below left]{K}; \fill (-2,1) circle (1.5pt) node[left]{C}; \fill (-1,0) circle (1.5pt) node[above]{C$'$};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
   \item
   \question{Pour tout point $M$ du plan distinct de A et B, démontrer que
 
 arg$\left(z'\right) = \left(\overrightarrow{M\text{A}},~\overrightarrow{M\text{B}}\right) + \dfrac{\pi}{2}$ à $2\pi$ près.}
+  \reponse{On factorise le numérateur par $\mathrm{i}$, car $3=\mathrm{i}\times(-3\mathrm{i})$ :
+\[z'=\mathrm{i}\,\frac{z-3\mathrm{i}}{z+\mathrm{i}}=\mathrm{i}\,\frac{z-z_{\mathrm B}}{z-z_{\mathrm A}}.\]
+Pour M distinct de A et B, l'argument d'un produit donne
+\[\arg z'=\frac{\pi}{2}+\left(\overrightarrow{\mathrm{MA}},\overrightarrow{\mathrm{MB}}\right)\ [2\pi].\]}
   \item
   \texte{Étude de deux ensembles de points.}
   \begin{enumerate}
     \item
     \question{Déterminer l'ensemble des points $M$ d'affixe $z$ tels que $z'$ soit un nombre complexe imaginaire pur.}
+    \reponse{$z'$ est imaginaire pur si $z'=0$, c'est-à-dire $\mathrm M=\mathrm B$, ou si $\arg z'=\frac{\pi}{2}$ modulo $\pi$. Ce second cas équivaut à $\left(\overrightarrow{\mathrm{MA}},\overrightarrow{\mathrm{MB}}\right)=0$ modulo $\pi$ : M, A, B alignés. L'ensemble est \textbf{la droite (AB) privée de A}.}
     \item
     \question{Soit $M$ d'affixe $z$ un point du cercie de diamètre [AB]  privé des points A et B. À quel ensemble appartient le point $M'$ ?}
+    \reponse{Si M est sur le cercle de diamètre [AB], privé de A et B, alors $\left(\overrightarrow{\mathrm{MA}},\overrightarrow{\mathrm{MB}}\right)=\frac{\pi}{2}$ modulo $\pi$. Donc $\arg z'=\pi$ modulo $\pi$, avec $z'\neq0$ : \textbf{M$'$ appartient à l'axe des réels privé de O}.}
   \end{enumerate}
 \end{enumerate}
 }

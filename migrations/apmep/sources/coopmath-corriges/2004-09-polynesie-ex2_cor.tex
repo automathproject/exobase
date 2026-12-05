@@ -1,0 +1,46 @@
+% titre: Polynésie, septembre 2004 — Exercice 2 (corrigé)
+
+\begingroup
+\emph{Données :} M, M$'$, M$''$ d'affixes $z$, $z'=z-2$, $z''=z^2$.
+
+\par\medskip\textbf{Question 1}\par\smallskip
+\textbf{a.} $z^2=z\iff z(z-1)=0$ : les points d'affixes $0$ et $1$.
+
+\textbf{b.} $z^2=z-2\iff z^2-z+2=0$, $\Delta=-7$ : les points d'affixes $\dfrac{1+\ii\sqrt7}{2}$ et $\dfrac{1-\ii\sqrt7}{2}$.
+
+\par\medskip\textbf{Question 2}\par\smallskip
+Avec $z=x+\ii y$ : M$'$ est sur l'axe des ordonnées si $x-2=0$ ; M$''$ y est si $\mathrm{Re}(z^2)=x^2-y^2=0$. On obtient $x=2$ et $y=\pm2$ : exactement deux points, d'affixes $2+2\ii$ et $2-2\ii$, \textbf{conjuguées}.
+
+\par\medskip\textbf{Question 3}\par\smallskip
+\textbf{a.} $z'-z=-2$, donc
+\[\frac{z''-z}{z'-z}=\frac{z^2-z}{-2}=\frac{-x^2+y^2+x}{2}+\ii\,\frac{y\,(1-2x)}{2}.\]
+\textbf{b.} M, M$'$, M$''$ sont alignés si et seulement si ce quotient est réel :
+\[y\,(1-2x)=0\iff y=0\ \text{ou}\ x=\frac12.\]
+E est \textbf{la réunion de l'axe des réels et de la droite d'équation $x=\frac12$}.
+
+\par\medskip\textbf{Question 4}\par\smallskip
+\emph{Donnée :} $z=\sqrt3\,\e^{\ii\theta}$ avec $\theta\in\left[0;\frac{\pi}{2}\right]$.
+
+\textbf{a.}
+\begin{itemize}
+\item $\Gamma$ : $|z|=\sqrt3$ et $\arg z\in[0;\frac{\pi}{2}]$ : quart de cercle de centre O et de rayon $\sqrt3$.
+\item $\Gamma'$ : $z'+2=z$ : quart de cercle de centre d'affixe $-2$ et de rayon $\sqrt3$ (image du précédent par le décalage de $-2$).
+\item $\Gamma''$ : $z''=3\,\e^{2\ii\theta}$ avec $2\theta\in[0;\pi]$ : demi-cercle supérieur de centre O et de rayon 3.
+\end{itemize}
+\textbf{b.} Voir la figure ci-dessous : E en vert, $\Gamma$ et $\Gamma'$ en bleu, $\Gamma''$ en rouge.
+
+\textbf{c.} Pour $\theta=\frac{\pi}{6}$ :
+\[z_3=\frac32+\ii\frac{\sqrt3}{2},\quad z_3'=-\frac12+\ii\frac{\sqrt3}{2},\quad z_3''=3\e^{\ii\pi/3}=\frac32+\ii\frac{3\sqrt3}{2}.\]
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\corrRepere{-4}{4}{-1}{4}
+\draw[blue] (1.732,0) arc (0:90:1.732); \draw[blue] (-0.268,0) arc (0:90:1.732); \draw[red] (3,0) arc (0:180:3);
+\coordinate (M) at (1.5,0.866); \coordinate (P) at (-0.5,0.866); \coordinate (Q) at (1.5,2.598);
+\draw[green!50!black,very thick] (-4,0)--(4,0); \draw[green!50!black,very thick] (0.5,-1)--(0.5,4); \node[green!50!black] at (3.2,-0.4) {E};
+\draw (M)--(P)--(Q)--cycle;
+\corrPt{M}{M$_3$}{right} \corrPt{P}{M$_3'$}{above left} \corrPt{Q}{M$_3''$}{above}
+\node[blue] at (1.8,0.4) {$\Gamma$}; \node[blue] at (-1.6,1.9) {$\Gamma'$}; \node[red] at (-2.8,2) {$\Gamma''$};
+\end{tikzpicture}
+\end{center}
+$z_3'-z_3=-2$ est réel et $z_3''-z_3=\ii\sqrt3$ est imaginaire pur : \textbf{le triangle est rectangle en M$_3$}. Les côtés de l'angle droit mesurent $2$ et $\sqrt3$ : il \textbf{n'est pas isocèle}.
+\endgroup

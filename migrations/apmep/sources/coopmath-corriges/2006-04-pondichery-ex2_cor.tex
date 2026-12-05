@@ -1,0 +1,41 @@
+% titre: Pondichéry, 3 avril 2006 — Exercice 2 (corrigé)
+
+\begingroup
+\emph{Données :} $z_0=2$ et, pour tout $n\in\mathbb N$, $z_{n+1}=\dfrac{1+\ii}{2}z_n$ ; $A_n$ d'affixe $z_n$.
+
+\medskip
+\textbf{Question 1}\par\smallskip
+\[z_1=1+\ii,\quad z_2=\frac{(1+\ii)^2}{2}=\ii,\quad z_3=\frac{-1+\ii}{2},\quad z_4=\frac{(1+\ii)(-1+\ii)}{4}=-\frac12.\]
+$z_4$ est bien un réel.
+\begin{center}
+	\begin{tikzpicture}[scale=2.2]
+		\corrRepere{-1}{2}{0}{1}
+		\draw[blue] (2,0)--(1,1)--(0,1)--(-0.5,0.5)--(-0.5,0);
+		\draw[dashed] (0,0)--(1,1) (0,0)--(-0.5,0.5);
+		\corrPt{2,0}{$A_0$}{above} \corrPt{1,1}{$A_1$}{above} \corrPt{0,1}{$A_2$}{above right} \corrPt{-0.5,0.5}{$A_3$}{left} \corrPt{-0.5,0}{$A_4$}{below}
+	\end{tikzpicture}
+\end{center}
+
+\medskip
+\textbf{Question 2}\par\smallskip
+Le module d'un produit est le produit des modules :
+\[u_{n+1}=\left|\frac{1+\ii}{2}\right|\times|z_n|=\frac{\sqrt2}{2}\,u_n=\frac{1}{\sqrt2}\,u_n.\]
+$(u_n)$ est géométrique de raison $\dfrac1{\sqrt2}$ et de premier terme $u_0=2$, donc $u_n=2\left(\dfrac1{\sqrt2}\right)^n$.
+
+\medskip
+\textbf{Question 3}\par\smallskip
+$A_n$ est dans le disque si $u_n\leqslant0{,}1$ :
+\[2\left(\frac{1}{\sqrt2}\right)^n\leqslant\frac1{10}\iff(\sqrt2)^n\geqslant20\iff2^n\geqslant400.\]
+(On a élevé au carré des nombres positifs.) Or $2^8=256<400\leqslant512=2^9$. La suite $(u_n)$ étant décroissante, tous les points sont dans le disque à partir de $\boxed{n_0=9}$.
+
+\medskip
+\textbf{Question 4}\par\smallskip
+\textbf{a.} Pour tout $n$, $z_n\neq0$ et $\dfrac{z_n}{z_{n+1}}=\dfrac{2}{1+\ii}=1-\ii$. Donc
+\[\frac{z_{n+1}-z_n}{z_{n+1}}=1-(1-\ii)=\ii.\]
+D'où $A_nA_{n+1}=OA_{n+1}$ et $(A_nA_{n+1})\perp(OA_{n+1})$ : \textbf{$OA_nA_{n+1}$ est rectangle isocèle en $A_{n+1}$}.
+
+\textbf{b.} D'après a., $A_kA_{k+1}=u_{k+1}$. Donc $\ell_n=u_1+u_2+\dots+u_n$ : somme de $n$ termes d'une suite géométrique de premier terme $u_1=\sqrt2$.
+\[\ell_n=\sqrt2\times\frac{1-\left(\frac1{\sqrt2}\right)^n}{1-\frac1{\sqrt2}}.\]
+Comme $0<\frac1{\sqrt2}<1$, on a $\displaystyle\lim_{n\to+\infty}\left(\tfrac1{\sqrt2}\right)^n=0$, donc
+\[\lim_{n\to+\infty}\ell_n=\frac{\sqrt2}{1-\frac1{\sqrt2}}=\frac{2}{\sqrt2-1}=\boxed{2\sqrt2+2}.\]
+\endgroup

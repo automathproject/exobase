@@ -1,0 +1,45 @@
+% titre: Antilles-Guyane, juin 2006 — Exercice 4 (corrigé)
+
+\begingroup
+\emph{Données :} A d'affixe $a\in\R$ ; B d'affixe $b+\ii$, $b\in\R$ ; C image de B par la rotation de centre A et d'angle $\frac{\pi}{3}$.
+\begin{horsprog}
+	Rotation de centre A et d'angle $\frac{\pi}{3}$ : $z'-a=\e^{\ii\pi/3}(z-a)$, avec $\e^{\ii\pi/3}=\frac12+\ii\frac{\sqrt3}{2}$. Translation de vecteur $\vect{\mathrm{AC}}$ : $z'=z+(c-a)$.
+\end{horsprog}
+\medskip
+\textbf{Question 1}\par\smallskip
+\textbf{a.} $c=a+\left(\dfrac12+\ii\dfrac{\sqrt3}{2}\right)\big((b-a)+\ii\big)$. En développant :
+\[\mathrm{Re}(c)=a+\frac{b-a}{2}-\frac{\sqrt3}{2},\qquad\mathrm{Im}(c)=\frac{\sqrt3}{2}(b-a)+\frac12.\]
+C est sur l'axe des imaginaires si et seulement si $\mathrm{Re}(c)=0$, soit $\boxed{a+b=\sqrt3}$.
+
+\textbf{b.} On remplace $b$ par $\sqrt3-a$ dans la partie imaginaire :
+\[\mathrm{Im}(c)=\frac{\sqrt3}{2}(\sqrt3-2a)+\frac12=2-\sqrt3\,a,\qquad\boxed{c=\ii\,(2-\sqrt3\,a)}.\]
+
+\medskip
+\textbf{Question 2}\par\smallskip
+\emph{Données :} $a=\sqrt3$, $b=0$ ; C et D d'affixes $c=-\ii$ et $d=2+\sqrt3-2\ii\sqrt3$. B a donc pour affixe $\ii$.
+
+\textbf{a.} On a $a+b=\sqrt3$, et la formule redonne $c=-\ii$ : C est l'image de B par la rotation. Donc $\mathrm{AC}=\mathrm{AB}$ et $\widehat{\mathrm{BAC}}=\frac{\pi}{3}$ : \textbf{ABC est équilatéral} (de côté 2).
+
+\textbf{b.} $d-a=2-2\ii\sqrt3$ et $c-a=-\sqrt3-\ii$ :
+\[\frac{d-a}{c-a}=\frac{(2-2\ii\sqrt3)(-\sqrt3+\ii)}{4}=\frac{8\ii}{4}=2\ii.\]
+\textbf{ACD est rectangle en A}, avec $\mathrm{AD}=2\,\mathrm{AC}$.
+
+\textbf{c.} $d-a=4\left(\dfrac12-\ii\dfrac{\sqrt3}{2}\right)=4\e^{-\ii\pi/3}$. Donc $e-a=\e^{\ii\pi/3}(d-a)=4$ et $\boxed{e=4+\sqrt3}$.
+
+\textbf{d.} $f=d+(c-a)=2-\ii\,(2\sqrt3+1)$.
+
+\textbf{e.} On calcule les carrés des trois côtés :
+\[\mathrm{BE}^2=(4+\sqrt3)^2+1=20+8\sqrt3,\]
+\[\mathrm{BF}^2=|2-\ii(2\sqrt3+2)|^2=4+(2\sqrt3+2)^2=20+8\sqrt3,\]
+\[\mathrm{EF}^2=(2+\sqrt3)^2+(2\sqrt3+1)^2=(7+4\sqrt3)+(13+4\sqrt3)=20+8\sqrt3.\]
+Les trois côtés sont égaux : \textbf{BEF est équilatéral}.
+\begin{center}
+	\begin{tikzpicture}[scale=0.55]
+		\corrRepere{-1}{7}{-5}{2}
+		\coordinate (A) at (1.732,0); \coordinate (B) at (0,1); \coordinate (C) at (0,-1); \coordinate (D) at (3.732,-3.464);
+		\coordinate (E) at (5.732,0); \coordinate (F) at (2,-4.464);
+		\draw (A)--(B)--(C)--cycle; \draw (A)--(D)--(E)--cycle; \draw[red] (B)--(E)--(F)--cycle;
+		\corrPt{A}{A}{above} \corrPt{B}{B}{above left} \corrPt{C}{C}{below left} \corrPt{D}{D}{below right} \corrPt{E}{E}{above right} \corrPt{F}{F}{below}
+	\end{tikzpicture}
+\end{center}
+\endgroup

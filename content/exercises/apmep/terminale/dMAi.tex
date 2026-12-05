@@ -34,23 +34,55 @@ On désigne par i le nombre complexe de module 1 et d'argument $\dfrac{\pi}{2}$.
 \begin{enumerate}
   \item
   \question{Démontrer que, quel que soit le point $M$ choisi sur le cercle $\mathcal{C}$, on a  $\left|m - \dfrac{1}{2}\right| = \dfrac{1}{2}$.}
+  \reponse{\emph{Données :} O et A d'affixes 0 et 1 ; M, variable sur le cercle $\mathcal C$ de diamètre [OA], distinct de O et A ; MAPN et MKLO sont des carrés directs ; $k,l,m,n,p$ affixes de K, L, M, N, P.
+\begin{center}
+\begin{tikzpicture}[scale=3]
+\coordinate (O) at (0,0); \coordinate (A) at (1,0);
+\coordinate (M) at (0.25,0.433); \coordinate (K) at (-0.183,0.683); \coordinate (L) at (-0.433,0.25);
+\coordinate (N) at (0.683,1.183); \coordinate (P) at (1.433,0.75); \coordinate (W) at (0.5,0.5);
+\draw[blue] (0.5,0) circle (0.5); \draw (O)--(A);
+\draw (M)--(K)--(L)--(O)--cycle; \draw (M)--(A)--(P)--(N)--cycle; \draw[dashed] (L)--(P); \draw[red] (N)--(K)--(W)--cycle;
+\fill (O) circle (1.5pt) node[below left]{O}; \fill (A) circle (1.5pt) node[below right]{A}; \fill (M) circle (1.5pt) node[below right]{M}; \fill (K) circle (1.5pt) node[above left]{K}; \fill (L) circle (1.5pt) node[left]{L};
+\fill (N) circle (1.5pt) node[above]{N}; \fill (P) circle (1.5pt) node[right]{P}; \fill (W) circle (1.5pt) node[below right]{$\Omega$};
+\end{tikzpicture}
+\end{center}
+
+Le cercle de diamètre [OA] a pour centre le milieu de [OA], d'affixe $\frac12$, et pour rayon $\frac12$. M est sur ce cercle : $\left|m-\dfrac12\right|=\dfrac12$.}
   \item
   \question{établir les relations suivantes : $l = \text{i}m$ et $p = - \text{i}m + 1 +\text{i}$. On admettra que l'on a également $n = (1 - \text{i})m + \text{i}$ et $k = (1 + \text{i})m$.}
+  \reponse{\textbf{Idée :} dans un carré direct, un côté se déduit du côté voisin par un quart de tour.
+\begin{itemize}
+\item Dans MKLO : $\mathrm{OL}=\mathrm{OM}$ et $\left(\overrightarrow{\mathrm{OM}},\overrightarrow{\mathrm{OL}}\right)=\frac{\pi}{2}$, donc $\dfrac{l}{m}=\mathrm{i}$, soit $\boxed{l=\mathrm{i} m}$.
+\item Dans MAPN : $\mathrm{AP}=\mathrm{AM}$ et $\left(\overrightarrow{\mathrm{AM}},\overrightarrow{\mathrm{AP}}\right)=-\frac{\pi}{2}$, donc $p-1=-\mathrm{i}\,(m-1)$, soit $\boxed{p=-\mathrm{i} m+1+\mathrm{i}}$.
+\end{itemize}
+On admet $n=(1-\mathrm{i})m+\mathrm{i}$ et $k=(1+\mathrm{i})m$.}
   \item
   \begin{enumerate}
     \item
     \question{Démontrer que le milieu $\Omega$ du segment [PL] est un point indépendant de la position du point $M$ sur le cercle $\mathcal{C}$.}
+    \reponse{\[\omega=\frac{p+l}{2}=\frac{-\mathrm{i} m+1+\mathrm{i}+\mathrm{i} m}{2}=\frac{1+\mathrm{i}}{2}.\]
+$\Omega$ \textbf{ne dépend pas de M}.}
     \item
     \question{Démontrer que le point $\Omega$ appartient au cercle $\mathcal{C}$ et préciser sa position sur ce cercle.}
+    \reponse{$\left|\omega-\dfrac12\right|=\left|\dfrac\mathrm{i}2\right|=\dfrac12$ : $\Omega\in\mathcal C$. Il est sur la médiatrice de [OA], du côté des ordonnées positives : c'est le milieu du demi-cercle supérieur.}
   \end{enumerate}
   \item
   \begin{enumerate}
     \item
     \question{Calculer la distance $KN$ et démontrer que cette distance est constante.}
+    \reponse{\[\mathrm{KN}=|n-k|=|\mathrm{i}-2\mathrm{i} m|=|\mathrm{i}|\times|1-2m|=2\left|m-\tfrac12\right|=1.\]
+La distance KN est \textbf{constante}.}
     \item
     \question{Quelle est la nature du triangle $\Omega NK$ ?}
+    \reponse{On fait apparaître $m-\frac12$ :
+\[n-\omega=(1-\mathrm{i})\left(m-\tfrac12\right),\qquad k-\omega=(1+\mathrm{i})\left(m-\tfrac12\right).\]
+Comme $m\neq\frac12$ (le centre n'est pas sur le cercle) :
+\[\frac{k-\omega}{n-\omega}=\frac{1+\mathrm{i}}{1-\mathrm{i}}=\mathrm{i}.\]
+Donc $\Omega\mathrm K=\Omega\mathrm N$ et $(\Omega\mathrm K)\perp(\Omega\mathrm N)$ : \textbf{$\Omega$NK est rectangle isocèle en $\Omega$}.}
   \end{enumerate}
   \item
   \question{Démontrer que le point $N$ appartient à un cercle fixe, indépendant du point $M$, dont on déterminera le centre et le rayon.}
+  \reponse{\[\Omega\mathrm N=|1-\mathrm{i}|\times\left|m-\tfrac12\right|=\sqrt2\times\frac12=\frac{\sqrt2}{2}.\]
+\textbf{N appartient au cercle de centre $\Omega$ et de rayon $\dfrac{\sqrt2}{2}$}, quel que soit M.}
 \end{enumerate}
 }

@@ -24,8 +24,13 @@ Soient $M,~ N$ et $P$ trois points du plan, d'affixes respectives $m,~ n$ et $p$
   \begin{enumerate}
     \item
     \question{Démontrer que : arg $\left(\dfrac{p - m}{n - m}\right) 	= \left(\overrightarrow{MN},~\overrightarrow{MP}\right)$.}
+    \reponse{\emph{Rappel de l'énoncé :} pour un vecteur $\overrightarrow{w}\neq\overrightarrow{0}$ d'affixe $z$, $|z|=\|\overrightarrow{w}\|$ et $\arg z=\left(\overrightarrow{u},\overrightarrow{w}\right)$. M, N, P ont pour affixes $m,n,p$ avec $m\neq n$ et $m\neq p$.
+
+$\overrightarrow{\mathrm{MN}}$ et $\overrightarrow{\mathrm{MP}}$ sont non nuls, d'affixes $n-m$ et $p-m$. L'argument d'un quotient est la différence des arguments, puis on utilise la relation de Chasles sur les angles :
+\[\arg\frac{p-m}{n-m}=\left(\overrightarrow{u},\overrightarrow{\mathrm{MP}}\right)-\left(\overrightarrow{u},\overrightarrow{\mathrm{MN}}\right)=\left(\overrightarrow{\mathrm{MN}},\overrightarrow{\mathrm{MP}}\right)\ [2\pi].\]}
     \item
     \question{Interpréter géométriquement le nombre $\left|\dfrac{p - m}{n - m} \right|$}
+    \reponse{Le module d'un quotient est le quotient des modules : $\left|\dfrac{p-m}{n-m}\right|=\dfrac{\mathrm{MP}}{\mathrm{MN}}$.}
   \end{enumerate}
   \item
   \texte{On considère les points A, B, C et D d'affixes respectives 
@@ -38,8 +43,14 @@ que :
   \begin{enumerate}
     \item
     \question{Préciser les images des points A et B par $f$.}
+    \reponse{\emph{Données :} A, B, C, D d'affixes $4+\mathrm{i}$, $1+\mathrm{i}$, $5\mathrm{i}$, $-3-\mathrm{i}$ ; $f$ : $z'=(1+2\mathrm{i})z-2-4\mathrm{i}$.
+
+\[(1+2\mathrm{i})(4+\mathrm{i})-2-4\mathrm{i}=(2+9\mathrm{i})-2-4\mathrm{i}=5\mathrm{i},\qquad f(\mathrm A)=\mathrm C.\]
+\[(1+2\mathrm{i})(1+\mathrm{i})-2-4\mathrm{i}=(-1+3\mathrm{i})-2-4\mathrm{i}=-3-\mathrm{i},\qquad f(\mathrm B)=\mathrm D.\]}
     \item
     \question{Montrer que $f$ admet un unique point invariant $\Omega$, dont on précisera l'affixe $\omega$.}
+    \reponse{\[z'=z\iff2\mathrm{i} z=2+4\mathrm{i}\iff z=\frac{2+4\mathrm{i}}{2\mathrm{i}}=2-\mathrm{i}.\]
+L'équation a une solution unique : $\boxed{\omega=2-\mathrm{i}}$.}
   \end{enumerate}
   \item
   \begin{enumerate}
@@ -47,13 +58,37 @@ que :
     \question{Montrer que pour tout nombre complexe $z$, on a :
 
 \[z'-z =  -2\text{i}(2 - \text{i} - z).\]}
+    \reponse{D'une part $z'-z=2\mathrm{i} z-2-4\mathrm{i}$. D'autre part $-2\mathrm{i}(2-\mathrm{i}-z)=-4\mathrm{i}-2+2\mathrm{i} z$. Les deux expressions sont égales.}
     \item
     \question{En déduire, pour tout point $M$ différent du point $\Omega$, la valeur de $\dfrac{MM'}{\Omega M}$	et une mesure en radians de l'angle $\left(\overrightarrow{M \Omega},~\overrightarrow{MM'}\right)$}
+    \reponse{\textbf{Idée :} $2-\mathrm{i}=\omega$, donc $z'-z=-2\mathrm{i}\,(\omega-z)$. Pour $\mathrm M\neq\Omega$ :
+\[\frac{z'-z}{\omega-z}=-2\mathrm{i}.\]
+Le membre de gauche est le quotient des affixes de $\overrightarrow{\mathrm{MM'}}$ et $\overrightarrow{\mathrm M\Omega}$. Donc
+\[\frac{\mathrm{MM'}}{\Omega\mathrm M}=|-2\mathrm{i}|=2,\qquad\left(\overrightarrow{\mathrm M\Omega},\overrightarrow{\mathrm{MM'}}\right)=\arg(-2\mathrm{i})=-\frac{\pi}{2}\ [2\pi].\]}
     \item
     \question{Quelle est la nature du triangle $\Omega MM'$ ?}
+    \reponse{$\Omega\mathrm{MM'}$ est \textbf{rectangle en M}, avec $\mathrm{MM'}=2\,\mathrm M\Omega$.}
     \item
     \texte{Soit E le point d'affixe $z_{\text{E}} =  - 1 - \text{i}\sqrt{3}$.}
     \question{Écrire $z_{\text{E}}$ sous forme exponentielle puis placer le point E sur la figure. Réaliser ensuite la construction du point E$'$ associé au point E.}
+    \reponse{$|z_{\mathrm E}|=\sqrt{1+3}=2$, $\cos\theta=-\frac12$, $\sin\theta=-\frac{\sqrt3}{2}$ : $z_{\mathrm E}=2\mathrm{e}^{-2\mathrm{i}\pi/3}$.
+
+\textbf{Construction de E$'$ :}
+\begin{enumerate}
+\item tracer la perpendiculaire à $(\mathrm E\Omega)$ passant par E ;
+\item choisir la demi-droite telle que $\left(\overrightarrow{\mathrm E\Omega},\overrightarrow{\mathrm{EE'}}\right)=-\frac{\pi}{2}$ ;
+\item y reporter deux fois la longueur $\mathrm E\Omega$.
+\end{enumerate}
+Contrôle : $z_{\mathrm E'}=(1+2\mathrm{i})(-1-\mathrm{i}\sqrt3)-2-4\mathrm{i}=(2\sqrt3-3)-\mathrm{i}(\sqrt3+6)$.
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\draw[very thin,gray!30] (-4,-9) grid (5,6); \draw[->] (-4,0)--(5,0); \draw[->] (0,-9)--(0,6); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (W) at (2,-1); \coordinate (E) at (-1,-1.732); \coordinate (F) at (0.464,-7.732);
+\draw (E)--(W)--(F)--cycle;
+\fill (4,1) circle (1.5pt) node[right]{A}; \fill (1,1) circle (1.5pt) node[above]{B}; \fill (0,5) circle (1.5pt) node[right]{C}; \fill (-3,-1) circle (1.5pt) node[left]{D};
+\fill (W) circle (1.5pt) node[right]{$\Omega$}; \fill (E) circle (1.5pt) node[left]{E}; \fill (F) circle (1.5pt) node[right]{E$'$};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
 \end{enumerate}
 }

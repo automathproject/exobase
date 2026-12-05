@@ -1,0 +1,50 @@
+% titre: Centres étrangers, 15 juin 2007 — Exercice 2 (corrigé)
+
+\begingroup
+\textbf{I -- Restitution organisée de connaissances}\par\smallskip
+On pose $z=x+\ii y$, avec $x$ et $y$ réels ; alors $\overline z=x-\ii y$.
+
+\textbf{1.} $\overline z=-z\iff x-\ii y=-x-\ii y\iff x=0\iff z$ est imaginaire pur.
+
+\textbf{2.} $\overline z=z\iff x-\ii y=x+\ii y\iff y=0\iff z$ est réel.
+
+\textbf{3.} $z\overline z=(x+\ii y)(x-\ii y)=x^2+y^2=|z|^2$.
+
+\medskip
+\textbf{II -- Cas particulier}\par\smallskip
+\emph{Données :} $a=3+\ii$, $b=-1+3\ii$, $c=-\sqrt5-\ii\sqrt5$.
+
+\textbf{1.} $|a|^2=10$, $|b|^2=10$, $|c|^2=5+5=10$ : $\mathrm{OA}=\mathrm{OB}=\mathrm{OC}$.
+
+\textbf{2.} H a pour affixe $(2-\sqrt5)+\ii(4-\sqrt5)$, soit environ $-0{,}24+1{,}76\,\ii$.
+\begin{center}
+	\begin{tikzpicture}[scale=0.8]
+		\corrRepere{-4}{4}{-4}{4}
+		\coordinate (A) at (3,1); \coordinate (B) at (-1,3); \coordinate (C) at (-2.236,-2.236); \coordinate (H) at (-0.236,1.764);
+		\draw[dashed] (0,0) circle (3.162); \draw (A)--(B)--(C)--cycle;
+		\draw[red] (A)--($(B)!(A)!(C)$); \draw[red] (B)--($(A)!(B)!(C)$); \draw[red] (C)--($(A)!(C)!(B)$);
+		\corrPt{A}{A}{right} \corrPt{B}{B}{above} \corrPt{C}{C}{below left} \corrPt{H}{H}{below left}
+	\end{tikzpicture}
+\end{center}
+
+\medskip
+\textbf{III -- Cas général}\par\smallskip
+\textbf{1.} O est le centre du cercle circonscrit si et seulement si $|a|=|b|=|c|$, c'est-à-dire, les modules étant positifs, $a\overline a=b\overline b=c\overline c$.
+
+\textbf{2.a.} $w=\overline bc-b\overline c$, donc $\overline w=b\overline c-\overline bc=-w$ : $w$ est imaginaire pur.
+
+\textbf{b.}
+\[(b+c)(\overline b-\overline c)=b\overline b-b\overline c+c\overline b-c\overline c=w,\]
+car $b\overline b=c\overline c$. En multipliant par $\overline{b-c}$ :
+\[\frac{b+c}{b-c}=\frac{(b+c)(\overline b-\overline c)}{|b-c|^2}=\frac{w}{|b-c|^2}.\]
+\textbf{c.} $w$ est imaginaire pur et $|b-c|^2$ est un réel strictement positif : le quotient est imaginaire pur.
+
+\textbf{3.a.} $\vect{\mathrm{AH}}$ a pour affixe $b+c$ ; $\vect{\mathrm{CB}}$ a pour affixe $b-c$.
+
+\textbf{b.} Si $b+c\neq0$, le quotient $\dfrac{b+c}{b-c}$ est imaginaire pur non nul, donc $\left(\vect{\mathrm{CB}},\vect{\mathrm{AH}}\right)=\dfrac{\pi}{2}+k\pi$.
+
+\begin{attention}
+	Si $b+c=0$, [BC] est un diamètre, $\mathrm H=\mathrm A$ et le vecteur $\vect{\mathrm{AH}}$ est nul : l'angle n'est pas défini. L'énoncé oublie ce cas. Le triangle est alors rectangle en A, et A est bien son orthocentre.
+\end{attention}
+\textbf{c.} $(\mathrm{AH})\perp(\mathrm{BC})$ et de même $(\mathrm{BH})\perp(\mathrm{AC})$ : \textbf{H est l'orthocentre de ABC}.
+\endgroup

@@ -27,20 +27,27 @@ et} \quad z_{\text{I}} = 1 - 2\text{i}.\]}
 \dfrac{z_{\text{I}} - z_{\text{A}}}{z_{\text{I}} - z_{\text{B}}}$.
 
 Que peut-on en déduire sur la nature du triangle IAB ?}
+    \reponse{\emph{Données :} A, B, I d'affixes $3+2\mathrm{i}$, $-3$, $1-2\mathrm{i}$.
+
+$Z=\dfrac{z_{\mathrm I}-z_{\mathrm A}}{z_{\mathrm I}-z_{\mathrm B}}=\dfrac{-2-4\mathrm{i}}{4-2\mathrm{i}}=-\mathrm{i}$, car $-\mathrm{i}\,(4-2\mathrm{i})=-2-4\mathrm{i}$. Donc $\mathrm{IA}=\mathrm{IB}$ et $(\mathrm{IA})\perp(\mathrm{IB})$ : \textbf{IAB est rectangle isocèle en I}.}
     \item
     \question{Calculer l'affixe $z_{C}$ du point $C$ image de I par l'homothétie de centre A et de rapport 2.}
+    \reponse{$\overrightarrow{\mathrm{AC}}=2\,\overrightarrow{\mathrm{AI}}$, donc $z_{\mathrm C}=2z_{\mathrm I}-z_{\mathrm A}=-1-6\mathrm{i}$.}
     \item
     \question{Soit $D$ le barycentre du système $\left\{(\text{A},~ 1) ~;~ 
 (\text{B},~ - 1)~ ;~ (C,~ 1)\right\}$ ;  
 calculer l'affixe $z_D$ du point $D$.}
+    \reponse{D est le barycentre de $(\mathrm A,1)$, $(\mathrm B,-1)$, $(\mathrm C,1)$ ; la somme des coefficients vaut 1 : $z_{\mathrm D}=z_{\mathrm A}-z_{\mathrm B}+z_{\mathrm C}=5-4\mathrm{i}$.}
     \item
     \question{Montrer que AB$CD$ est un carré.}
+    \reponse{$z_{\mathrm B}-z_{\mathrm A}=-6-2\mathrm{i}=z_{\mathrm C}-z_{\mathrm D}$ : ABCD est un parallélogramme. De plus $z_{\mathrm C}-z_{\mathrm B}=2-6\mathrm{i}=\mathrm{i}\,(-6-2\mathrm{i})$ : deux côtés consécutifs sont égaux et perpendiculaires. \textbf{ABCD est un carré.}}
   \end{enumerate}
   \item
   \question{Déterminer et construire l'ensemble $\Gamma_1$ des points $M$ du plan tels que :
 
 \[\left\|\overrightarrow{M\text{A}} - \overrightarrow{M\text{B}} + \overrightarrow{MC}\right\| = 
 \dfrac{1}{2}\left\|\overrightarrow{M\text{A}} + \overrightarrow{MC}\right\|.\]}
+  \reponse{Pour tout M : $\overrightarrow{\mathrm{MA}}-\overrightarrow{\mathrm{MB}}+\overrightarrow{\mathrm{MC}}=\overrightarrow{\mathrm{MD}}$ (définition de D). I est le milieu de [AC], donc $\overrightarrow{\mathrm{MA}}+\overrightarrow{\mathrm{MC}}=2\overrightarrow{\mathrm{MI}}$. La condition devient $\mathrm{MD}=\mathrm{MI}$ : \textbf{$\Gamma_1$ est la médiatrice de [DI]}.}
   \item
   \texte{On considère l'ensemble $\Gamma_2$ des points $M$ du plan tels que 
 
@@ -48,8 +55,22 @@ calculer l'affixe $z_D$ du point $D$.}
   \begin{enumerate}
     \item
     \question{Montrer que B appartient à $\Gamma_2$.}
+    \reponse{La condition s'écrit $\mathrm{MD}=4\sqrt5$.
+
+$\mathrm{DB}=|-8+4\mathrm{i}|=\sqrt{80}=4\sqrt5$ : $\mathrm B\in\Gamma_2$.}
     \item
     \question{Déterminer et construire l'ensemble $\Gamma_2$.}
+    \reponse{\textbf{$\Gamma_2$ est le cercle de centre D et de rayon $4\sqrt5$.}
+\begin{center}
+\begin{tikzpicture}[scale=0.4]
+\draw[very thin,gray!30] (-5,-13) grid (15,5); \draw[->] (-5,0)--(15,0); \draw[->] (0,-13)--(0,5); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (A) at (3,2); \coordinate (B) at (-3,0); \coordinate (C) at (-1,-6); \coordinate (D) at (5,-4); \coordinate (I) at (1,-2);
+\draw (A)--(B)--(C)--(D)--cycle; \draw[red] (D) circle (8.944);
+\draw[blue] (0,-9)--(6,3) node[right]{$\Gamma_1$};
+\fill (A) circle (1.5pt) node[above]{A}; \fill (B) circle (1.5pt) node[left]{B}; \fill (C) circle (1.5pt) node[below left]{C}; \fill (D) circle (1.5pt) node[right]{D}; \fill (I) circle (1.5pt) node[left]{I};
+\node[red] at (13,3) {$\Gamma_2$};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
 \end{enumerate}
 }

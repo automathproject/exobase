@@ -30,17 +30,27 @@ les affixes respectives des points M, N, P et Q.}
 \[m = \text{e}^{\text{i}\frac{\pi}{3}}(a - b) + b, \qquad n = \text{e}^{\text{i}\frac{\pi}{3}}(c - b) + b,\]
 
 \[p = \text{e}^{\text{i}\frac{\pi}{3}}(c - d) + d, \qquad q = \text{e}^{\text{i}\frac{\pi}{3}}(a - d) + d.\]}
+  \reponse{\emph{Données :} quadrilatère ABCD avec $\left(\overrightarrow{\mathrm{AB}},\overrightarrow{\mathrm{AD}}\right)=\alpha$, $\left(\overrightarrow{\mathrm{CD}},\overrightarrow{\mathrm{CB}}\right)=\beta$, $\alpha,\beta\in\,]0;\pi[$ ; triangles équilatéraux DCP, DAQ, BAM, BCN avec des angles orientés de $\frac{\pi}{3}$ en D ou en B.
+
+BAM est équilatéral avec $\left(\overrightarrow{\mathrm{BA}},\overrightarrow{\mathrm{BM}}\right)=\frac{\pi}{3}$ et $\mathrm{BM}=\mathrm{BA}$ : $m-b=\mathrm{e}^{\mathrm{i}\pi/3}(a-b)$. Le même raisonnement pour les trois autres triangles donne
+\[m=\mathrm{e}^{\mathrm{i}\pi/3}(a-b)+b,\quad n=\mathrm{e}^{\mathrm{i}\pi/3}(c-b)+b,\quad p=\mathrm{e}^{\mathrm{i}\pi/3}(c-d)+d,\quad q=\mathrm{e}^{\mathrm{i}\pi/3}(a-d)+d.\]}
   \item
   \texte{En utilisant les relations précédentes :}
   \begin{enumerate}
     \item
     \question{Démontrer que MNPQ est un parallélogrammme.}
+    \reponse{$m-n=\mathrm{e}^{\mathrm{i}\pi/3}(a-c)$ et $q-p=\mathrm{e}^{\mathrm{i}\pi/3}(a-c)$ : $\overrightarrow{\mathrm{NM}}=\overrightarrow{\mathrm{PQ}}$, donc \textbf{MNPQ est un parallélogramme}.}
     \item
     \question{Démontrer que l'on a :
 
 \[ \left(\overrightarrow{\text{AC}},~\overrightarrow{\text{QP}}\right) = \dfrac{\pi}{3} \quad [2\pi], \quad \text{AC} = \text{QP}\]
 
 \[\left(\overrightarrow{\text{NP}},~\overrightarrow{\text{BD}}\right) = \dfrac{\pi}{3} \quad [2\pi], \quad \text{et} \quad \text{NP} = \text{BD}.\]}
+    \reponse{$p-q=\mathrm{e}^{\mathrm{i}\pi/3}(c-a)$ : $\left(\overrightarrow{\mathrm{AC}},\overrightarrow{\mathrm{QP}}\right)=\dfrac{\pi}{3}$ et $\mathrm{QP}=\mathrm{AC}$.
+
+Ensuite $p-n=\mathrm{e}^{\mathrm{i}\pi/3}(b-d)+d-b=(\mathrm{e}^{\mathrm{i}\pi/3}-1)(b-d)$. Or $\mathrm{e}^{\mathrm{i}\pi/3}-1=\mathrm{e}^{2\mathrm{i}\pi/3}$, donc
+\[p-n=\mathrm{e}^{2\mathrm{i}\pi/3}(b-d)=\mathrm{e}^{-\mathrm{i}\pi/3}(d-b).\]
+D'où $\left(\overrightarrow{\mathrm{BD}},\overrightarrow{\mathrm{NP}}\right)=-\dfrac{\pi}{3}$, soit $\left(\overrightarrow{\mathrm{NP}},\overrightarrow{\mathrm{BD}}\right)=\dfrac{\pi}{3}$, et $\mathrm{NP}=\mathrm{BD}$.}
   \end{enumerate}
   \item
   \question{Démontrer que MNPQ est un carré si, et seulement si, les diagonales [AC] et [BD] du quadrilatère ABCD vérifient :
@@ -48,5 +58,12 @@ les affixes respectives des points M, N, P et Q.}
 \[\text{AC} = \text{BD} \quad \text{et} \quad \left(\overrightarrow{\text{AC}},~\overrightarrow{\text{BD}}\right) = \dfrac{\pi}{6} + k\pi\]
 
 où $k$ est un entier relatif.}
+  \reponse{Le parallélogramme MNPQ est un carré si et seulement si deux côtés consécutifs, [NP] et [PQ], sont égaux et perpendiculaires.
+\begin{itemize}
+\item $\mathrm{NP}=\mathrm{PQ}\iff\mathrm{BD}=\mathrm{AC}$.
+\item D'après 2.b, $\arg(p-q)=\arg(c-a)+\frac{\pi}{3}$ et $\arg(p-n)=\arg(d-b)-\frac{\pi}{3}$. La perpendicularité s'écrit $\arg(p-q)-\arg(p-n)=\frac{\pi}{2}+k\pi$, soit
+\[\left(\overrightarrow{\mathrm{AC}},\overrightarrow{\mathrm{BD}}\right)=\frac{2\pi}{3}-\frac{\pi}{2}-k\pi=\frac{\pi}{6}+k'\pi.\]
+\end{itemize}
+\textbf{MNPQ est un carré si et seulement si $\mathrm{AC}=\mathrm{BD}$ et $\left(\overrightarrow{\mathrm{AC}},\overrightarrow{\mathrm{BD}}\right)=\dfrac{\pi}{6}+k\pi$.}}
 \end{enumerate}
 }

@@ -17,6 +17,7 @@ On prendra 1~cm pour unité graphique.}
 \begin{enumerate}
   \item
   \question{Résoudre dans $\C$ l'équation $z^2 - 2z + 2 = 0$.}
+  \reponse{$\Delta=(-2)^2-4\times2=-4<0$, donc $\mathcal S=\{1+\mathrm{i}~;~1-\mathrm{i}\}$.}
   \item
   \texte{Soit A, B, C et D les points d'affixes respectives : 
 
@@ -24,12 +25,29 @@ On prendra 1~cm pour unité graphique.}
   \question{Construire une figure et la compléter tout au long de l'exercice.}
   \item
   \question{Montrer que les trois points A, B et C appartiennent à un même cercle de centre D dont on précisera le rayon.}
+  \reponse{On a $z_{\mathrm A}=1+\mathrm{i}$, $z_{\mathrm B}=1-\mathrm{i}$, $z_{\mathrm C}=2z_{\mathrm B}=2-2\mathrm{i}$ et $z_{\mathrm D}=3$. Pour montrer que A, B, C sont sur un cercle de centre D, on calcule leurs distances à D :
+\[\mathrm{DA}=|-2+\mathrm{i}|=\sqrt5,\quad\mathrm{DB}=|-2-\mathrm{i}|=\sqrt5,\quad\mathrm{DC}=|-1-2\mathrm{i}|=\sqrt5.\]
+\textbf{A, B, C sont sur le cercle de centre D et de rayon $\sqrt5$.}}
   \item
   \question{Calculer $\dfrac{z_{\text{C}} - 3}{z_{\text{A}} - 3}$. En déduire la nature du triangle DAC.}
+  \reponse{\[\frac{z_{\mathrm C}-3}{z_{\mathrm A}-3}=\frac{-1-2\mathrm{i}}{-2+\mathrm{i}}=\frac{(-1-2\mathrm{i})(-2-\mathrm{i})}{5}=\frac{5\mathrm{i}}{5}=\mathrm{i}.\]
+Le module 1 donne $\mathrm{DC}=\mathrm{DA}$ ; l'argument $\frac\pi2$ donne $\left(\overrightarrow{\mathrm{DA}},\overrightarrow{\mathrm{DC}}\right)=\frac\pi2$. \textbf{DAC est rectangle isocèle en D.}}
   \item
   \texte{\emph{Dans cette question, toute trace de recherche, même incomplète, ou d'initiative même non fructueuse, sera prise en compte dans l'évaluation}.
 
 On note $h$ l'homothétie de centre D et de rapport 2. On note $r$ la rotation de centre D et d'angle $\dfrac{\pi}{2}$. On appelle C$'$ l'image de C par $h$ et C$''$ l'image de C$'$ par $r$.}
   \question{Montrer que les droites (AC) et (C$'$C$''$) sont perpendiculaires.}
+  \reponse{\textbf{Hors programme actuel.} Homothétie de centre D, de rapport 2 : $c'-3=2(z_{\mathrm C}-3)$. Rotation de centre D, d'angle $\frac\pi2$ : $c''-3=\mathrm{i}(c'-3)$.
+$c'=3+2(-1-2\mathrm{i})=1-4\mathrm{i}$, puis $c''=3+\mathrm{i}(-2-4\mathrm{i})=3-2\mathrm{i}+4=7-2\mathrm{i}$.
+
+$\overrightarrow{\mathrm{AC}}$ a pour affixe $z_{\mathrm C}-z_{\mathrm A}=1-3\mathrm{i}$ et $\overrightarrow{\mathrm{C'C''}}$ a pour affixe $c''-c'=6+2\mathrm{i}$. Le produit scalaire vaut $1\times6+(-3)\times2=0$. \textbf{Les droites (AC) et (C$'$C$''$) sont perpendiculaires.}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[very thin,gray!30] (-1,-4.5) grid (8,2); \draw[->] (-1,0)--(8,0); \draw[->] (0,-4.5)--(0,2); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw[dashed] (3,0) circle (2.236);
+\draw[blue] (1,1)--(2,-2); \draw[red] (1,-4)--(7,-2);
+\fill (1,1) circle (1.5pt) node[above]{A}; \fill (1,-1) circle (1.5pt) node[left]{B}; \fill (2,-2) circle (1.5pt) node[below]{C}; \fill (3,0) circle (1.5pt) node[above]{D}; \fill (1,-4) circle (1.5pt) node[left]{C$'$}; \fill (7,-2) circle (1.5pt) node[right]{C$''$};
+\end{tikzpicture}
+\end{center}}
 \end{enumerate}
 }

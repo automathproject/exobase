@@ -28,10 +28,15 @@ On rappelle que :}
 \setlength\parindent{0mm}
 
 Exprimer l'affixe $c$ du point $C$ en fonction de $a,\, b$ et  $\theta$.}
+\reponse{\textbf{Hors programme actuel.} Écriture complexe d'une rotation (ancienne démonstration de cours).
+Si $\mathrm A\neq\mathrm B$ : $\left|\dfrac{c-a}{b-a}\right|=\dfrac{\mathrm{AC}}{\mathrm{AB}}=1$ et $\arg\left(\dfrac{c-a}{b-a}\right)=\theta\ [2\pi]$. Donc $\dfrac{c-a}{b-a}=\mathrm{e}^{\mathrm{i}\theta}$, soit
+\[\boxed{c=\mathrm{e}^{\mathrm{i}\theta}(b-a)+a}.\]
+Si $\mathrm A=\mathrm B$, alors $\mathrm C=\mathrm A$ et la formule reste vraie.}
 \texte{\textbf{Partie B}}
 \begin{enumerate}
   \item
   \question{Résoudre dans $\C$ l'équation $2z^2 - 6z + 9 = 0$.}
+  \reponse{$\Delta=36-72=-36<0$ ; les solutions sont $\dfrac{6\pm6\mathrm{i}}{4}$, soit $\dfrac32(1+\mathrm{i})$ et $\dfrac32(1-\mathrm{i})$.}
   \item
   \texte{Dans la suite de l'exercice, on désigne par P, Q et R les points d'affixes respectives 
 
@@ -40,18 +45,34 @@ Exprimer l'affixe $c$ du point $C$ en fonction de $a,\, b$ et  $\theta$.}
   \item
   \texte{On note S le symétrique du point R par rapport au point Q.}
   \question{Vérifier que l'affixe $z_{\text{S}}$ du point S est $3 + \text{i}\left(2\sqrt{3}  - 3\right)$.}
+  \reponse{S est le symétrique de R par rapport à Q, donc Q est le milieu de [RS] :
+\[z_{\mathrm S}=2z_{\mathrm Q}-z_{\mathrm R}=3-3\mathrm{i}+2\mathrm{i}\sqrt3=3+\mathrm{i}(2\sqrt3-3).\]}
   \item
   \texte{Soit $r$ la rotation de centre O  et d'angle $\dfrac{\pi}{2}$.}
   \question{Déterminer les affixes $z_{\text{A}}$ et $z_{\text{C}}$ des points A et C, images respectives des points R et S par la rotation $r$.}
+  \reponse{\emph{(Hors programme : rotation de centre O et d'angle $\frac\pi2$, $z'=\mathrm{i} z$.)}
+\[z_{\mathrm A}=\mathrm{i} z_{\mathrm R}=\mathrm{i}\times(-2\mathrm{i}\sqrt3)=2\sqrt3,\qquad z_{\mathrm C}=\mathrm{i} z_{\mathrm S}=3-2\sqrt3+3\mathrm{i}.\]}
   \item
   \texte{On désigne par B et D les images respectives des points S et R par la translation de vecteur $3\overrightarrow{v}$.}
   \question{Calculer les affixes $z_{\text{B}}$ et $z_{\text{D}}$ des points B et D.}
+  \reponse{\emph{(Hors programme : translation, $z'=z+3\mathrm{i}$.)} $z_{\mathrm B}=z_{\mathrm S}+3\mathrm{i}=3+2\mathrm{i}\sqrt3$ et $z_{\mathrm D}=z_{\mathrm R}+3\mathrm{i}=\mathrm{i}(3-2\sqrt3)$.}
   \item
   \begin{enumerate}
     \item
     \question{Démontrer que $\dfrac{z_{\text{C}} - z_{\text{P}}}{z_{\text{B}} - z_{\text{P}}}	= \text{i}$.}
+    \reponse{$z_{\mathrm C}-z_{\mathrm P}=\dfrac32-2\sqrt3+\dfrac32\mathrm{i}$ et $z_{\mathrm B}-z_{\mathrm P}=\dfrac32+\mathrm{i}\left(2\sqrt3-\dfrac32\right)$. En développant, $\mathrm{i}(z_{\mathrm B}-z_{\mathrm P})=z_{\mathrm C}-z_{\mathrm P}$, donc le quotient vaut $\mathrm{i}$.}
     \item
     \question{En déduire la nature du quadrilatère ABCD.}
+    \reponse{Les milieux de [AC] et de [BD] ont tous deux pour affixe $\frac32+\frac32\mathrm{i}=z_{\mathrm P}$ : ABCD est un parallélogramme de centre P. D'après 6.a, $\mathrm{PC}=\mathrm{PB}$ et $(\mathrm{PB})\perp(\mathrm{PC})$ : les diagonales ont la même longueur et sont perpendiculaires. \textbf{ABCD est un carré.}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[very thin,gray!30] (-1.5,-4) grid (4.5,4); \draw[->] (-1.5,0)--(4.5,0); \draw[->] (0,-4)--(0,4); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw[thick] (3.464,0)--(3,3.464)--(-0.464,3)--(0,-0.464)--cycle;
+\draw[dashed] (0,-3.464)--(3,0.464);
+\fill (1.5,1.5) circle (1.5pt) node[above]{P}; \fill (1.5,-1.5) circle (1.5pt) node[right]{Q}; \fill (0,-3.464) circle (1.5pt) node[left]{R}; \fill (3,0.464) circle (1.5pt) node[right]{S};
+\fill (3.464,0) circle (1.5pt) node[below right]{A}; \fill (3,3.464) circle (1.5pt) node[above right]{B}; \fill (-0.464,3) circle (1.5pt) node[above left]{C}; \fill (0,-0.464) circle (1.5pt) node[below left]{D};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
 \end{enumerate}
 }

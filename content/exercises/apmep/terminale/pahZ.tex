@@ -18,29 +18,69 @@ les points A et B d'affixes respectives $2$ et $(-2)$ et on définit l'applicati
   \begin{enumerate}
     \item
     \question{Déterminer l'affixe du point P$'$ image par $f$ du point P d'affixe $(1 + \text{i})$.}
+    \reponse{\emph{Données :} A et B d'affixes $2$ et $-2$ ; pour $\mathrm M\neq\mathrm A$, $z'=\dfrac{\overline z\,(z-2)}{\overline z-2}$.
+
+Avec $z=1+\mathrm{i}$ :
+\[z'=\frac{(1-\mathrm{i})(-1+\mathrm{i})}{-1-\mathrm{i}}=\frac{2\mathrm{i}}{-1-\mathrm{i}}=\frac{2\mathrm{i}(-1+\mathrm{i})}{2}=-1-\mathrm{i}.\]
+Donc $z_{\mathrm P'}=-1-\mathrm{i}$.}
     \item
     \question{Montrer que les droites (AP) et (BP$'$) sont parallèles.}
+    \reponse{$\overrightarrow{\mathrm{AP}}$ a pour affixe $-1+\mathrm{i}$ et $\overrightarrow{\mathrm{BP'}}$ a pour affixe $1-\mathrm{i}=-(-1+\mathrm{i})$. Ces vecteurs sont colinéaires : $(\mathrm{AP})\parallel(\mathrm{BP'})$.}
     \item
     \question{Établir que les droites (AP) et (PP$'$) sont perpendiculaires.}
+    \reponse{$\overrightarrow{\mathrm{PP'}}$ a pour affixe $-2-2\mathrm{i}$, et $\dfrac{-2-2\mathrm{i}}{-1+\mathrm{i}}=2\mathrm{i}$, imaginaire pur. Donc $(\mathrm{AP})\perp(\mathrm{PP'})$.}
   \end{enumerate}
   \item
   \question{Déterminer l'ensemble des points invariants par $f$ (c'est-à-dire l'ensemble des points 	tels que $M'= M$).}
+  \reponse{Pour $z\neq2$ :
+\[z'=z\iff\overline z(z-2)=z(\overline z-2)\iff-2\overline z=-2z\iff z=\overline z.\]
+L'ensemble des points invariants est \textbf{l'axe des abscisses privé du point A}.}
   \item
   \texte{On cherche à généraliser les propriétés \textbf{1.b} et \textbf{1.c} pour obtenir une construction de l'image $M'$ d'un point $M$ quelconque du plan.}
   \begin{enumerate}
     \item
     \question{Montrer que pour tout nombre complexe $z$, le nombre $(z - 2)\left(\overline{z} - 2\right)$ est réel.}
+    \reponse{Comme $\overline z-2=\overline{z-2}$, on a $(z-2)(\overline z-2)=|z-2|^2\in\R$.}
     \item
     \question{En déduire que pour tout nombre complexe distinct de $2$, $\dfrac{z' + 2}{z - 2}$ est réel.}
+    \reponse{\[z'+2=\frac{\overline z(z-2)+2(\overline z-2)}{\overline z-2}=\frac{|z|^2-4}{\overline z-2}.\]
+D'où, pour $z\neq2$ :
+\[\frac{z'+2}{z-2}=\frac{|z|^2-4}{(z-2)(\overline z-2)}=\frac{|z|^2-4}{|z-2|^2}\in\R.\]}
     \item
     \question{Montrer que les droites (A$M$) et (B$M'$) sont parallèles.}
+    \reponse{$z'+2$ est l'affixe de $\overrightarrow{\mathrm{BM'}}$ et $z-2$ celle de $\overrightarrow{\mathrm{AM}}$. Leur quotient est réel : les vecteurs sont colinéaires, donc $(\mathrm{AM})\parallel(\mathrm{BM'})$.
+
+\textbf{Attention.} Si $|z|=2$, le quotient est nul : $\mathrm M'=\mathrm B$ et la droite $(\mathrm{BM'})$ n'est pas définie. L'énoncé ne le précise pas.}
   \end{enumerate}
   \item
   \question{\emph{Dans cette question, toute trace de recherche, même incomplète, ou d'initiative, sera prise en compte dans l'évaluation}.
 	
 Soit $M$ un point quelconque non situé sur la droite (AB). Généraliser les résultats de la question \textbf{1.c}.}
+  \reponse{On veut généraliser : $(\mathrm{AM})\perp(\mathrm{MM'})$.
+\[z'-z=\frac{\overline z(z-2)-z(\overline z-2)}{\overline z-2}=\frac{2(z-\overline z)}{\overline z-2}=\frac{4\mathrm{i}\,\mathrm{Im}(z)}{\overline z-2}.\]
+Donc
+\[\frac{z'-z}{z-2}=\frac{4\mathrm{i}\,\mathrm{Im}(z)}{|z-2|^2}.\]
+Si M n'est pas sur la droite (AB), c'est-à-dire sur l'axe des abscisses, alors $\mathrm{Im}(z)\neq0$ : ce quotient est un imaginaire pur non nul. Ainsi $\boxed{(\mathrm{AM})\perp(\mathrm{MM'})}$.}
   \item
   \texte{Soit $M$ un point distinct de A.}
   \question{Déduire des questions précédentes une construction du point $M'$ image de $M$ par $f$. Réaliser une figure pour le point Q d'affixe $3 - 2\text{i}$.}
+  \reponse{\textbf{Construction.}
+\begin{itemize}
+\item Si M est sur l'axe des abscisses ($\mathrm M\neq\mathrm A$) : $\mathrm M'=\mathrm M$.
+\item Sinon, M$'$ est l'intersection de la perpendiculaire à (AM) passant par M et de la parallèle à (AM) passant par B.
+\end{itemize}
+Lorsque $|z|=2$, cette construction donne bien B (M est alors sur le cercle de diamètre [AB]).
+
+Pour Q d'affixe $3-2\mathrm{i}$ :
+\[z_{\mathrm Q'}=\frac{(3+2\mathrm{i})(1-2\mathrm{i})}{1+2\mathrm{i}}=\frac{7-4\mathrm{i}}{1+2\mathrm{i}}=\frac{(7-4\mathrm{i})(1-2\mathrm{i})}{5}=-\frac15-\frac{18}{5}\mathrm{i}.\]
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[very thin,gray!30] (-3,-4) grid (4,1); \draw[->] (-3,0)--(4,0); \draw[->] (0,-4)--(0,1); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (A) at (2,0); \coordinate (B) at (-2,0); \coordinate (Q) at (3,-2); \coordinate (R) at (-0.2,-3.6);
+\draw[blue] (A)--(Q); \draw[blue] (B)--(R);
+\draw[red] (Q)--(R);
+\fill (A) circle (1.5pt) node[above]{A}; \fill (B) circle (1.5pt) node[above]{B}; \fill (Q) circle (1.5pt) node[right]{Q}; \fill (R) circle (1.5pt) node[below]{Q$'$};
+\end{tikzpicture}
+\end{center}}
 \end{enumerate}
 }

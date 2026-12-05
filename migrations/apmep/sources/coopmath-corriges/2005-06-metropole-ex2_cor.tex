@@ -1,0 +1,49 @@
+% titre: Métropole, juin 2005 — Exercice 2 (corrigé)
+
+\begingroup
+\emph{Données :} O et A d'affixes 0 et 1 ; M, variable sur le cercle $\mathcal C$ de diamètre [OA], distinct de O et A ; MAPN et MKLO sont des carrés directs ; $k,l,m,n,p$ affixes de K, L, M, N, P.
+\begin{center}
+\begin{tikzpicture}[scale=3]
+	\coordinate (O) at (0,0); \coordinate (A) at (1,0);
+	\coordinate (M) at (0.25,0.433); \coordinate (K) at (-0.183,0.683); \coordinate (L) at (-0.433,0.25);
+	\coordinate (N) at (0.683,1.183); \coordinate (P) at (1.433,0.75); \coordinate (W) at (0.5,0.5);
+	\draw[blue] (0.5,0) circle (0.5); \draw (O)--(A);
+	\draw (M)--(K)--(L)--(O)--cycle; \draw (M)--(A)--(P)--(N)--cycle; \draw[dashed] (L)--(P); \draw[red] (N)--(K)--(W)--cycle;
+	\corrPt{O}{O}{below left} \corrPt{A}{A}{below right} \corrPt{M}{M}{below right} \corrPt{K}{K}{above left} \corrPt{L}{L}{left}
+	\corrPt{N}{N}{above} \corrPt{P}{P}{right} \corrPt{W}{$\Omega$}{below right}
+\end{tikzpicture}
+\end{center}
+
+\medskip\textbf{Question 1}\par\smallskip
+Le cercle de diamètre [OA] a pour centre le milieu de [OA], d'affixe $\frac12$, et pour rayon $\frac12$. M est sur ce cercle : $\left|m-\dfrac12\right|=\dfrac12$.
+
+\medskip\textbf{Question 2}\par\smallskip
+\textbf{Idée :} dans un carré direct, un côté se déduit du côté voisin par un quart de tour.
+\begin{itemize}
+\item Dans MKLO : $\mathrm{OL}=\mathrm{OM}$ et $\left(\vect{\mathrm{OM}},\vect{\mathrm{OL}}\right)=\frac{\pi}{2}$, donc $\dfrac{l}{m}=\ii$, soit $\boxed{l=\ii m}$.
+\item Dans MAPN : $\mathrm{AP}=\mathrm{AM}$ et $\left(\vect{\mathrm{AM}},\vect{\mathrm{AP}}\right)=-\frac{\pi}{2}$, donc $p-1=-\ii\,(m-1)$, soit $\boxed{p=-\ii m+1+\ii}$.
+\end{itemize}
+On admet $n=(1-\ii)m+\ii$ et $k=(1+\ii)m$.
+
+\medskip\textbf{Question 3}\par\smallskip
+\textbf{a.}
+\[\omega=\frac{p+l}{2}=\frac{-\ii m+1+\ii+\ii m}{2}=\frac{1+\ii}{2}.\]
+$\Omega$ \textbf{ne dépend pas de M}.
+
+\textbf{b.} $\left|\omega-\dfrac12\right|=\left|\dfrac\ii2\right|=\dfrac12$ : $\Omega\in\mathcal C$. Il est sur la médiatrice de [OA], du côté des ordonnées positives : c'est le milieu du demi-cercle supérieur.
+
+\medskip\textbf{Question 4}\par\smallskip
+\textbf{a.}
+\[\mathrm{KN}=|n-k|=|\ii-2\ii m|=|\ii|\times|1-2m|=2\left|m-\tfrac12\right|=1.\]
+La distance KN est \textbf{constante}.
+
+\textbf{b.} On fait apparaître $m-\frac12$ :
+\[n-\omega=(1-\ii)\left(m-\tfrac12\right),\qquad k-\omega=(1+\ii)\left(m-\tfrac12\right).\]
+Comme $m\neq\frac12$ (le centre n'est pas sur le cercle) :
+\[\frac{k-\omega}{n-\omega}=\frac{1+\ii}{1-\ii}=\ii.\]
+Donc $\Omega\mathrm K=\Omega\mathrm N$ et $(\Omega\mathrm K)\perp(\Omega\mathrm N)$ : \textbf{$\Omega$NK est rectangle isocèle en $\Omega$}.
+
+\medskip\textbf{Question 5}\par\smallskip
+\[\Omega\mathrm N=|1-\ii|\times\left|m-\tfrac12\right|=\sqrt2\times\frac12=\frac{\sqrt2}{2}.\]
+\textbf{N appartient au cercle de centre $\Omega$ et de rayon $\dfrac{\sqrt2}{2}$}, quel que soit M.
+\endgroup

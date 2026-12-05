@@ -22,20 +22,28 @@ Soit $F$ l'application de $\mathcal{P}$ privé de O dans $\mathcal{P}$ qui à to
     \item
     \texte{Soit E le point d'affixe $\text{e}^{\text{i}\frac{\pi}{3}}$ ; on appelle $E'$ son image par $F$.}
     \question{Déterminer l'affixe de $E'$ sous forme exponentielle, puis sous forme algébrique.}
+    \reponse{\emph{Données :} A et B d'affixes $1$ et $-1$ ; pour $z\neq0$, $F$ associe à M le point M$'$ d'affixe $z'=\dfrac{-1}{\overline z}$.
+
+Pour $z=\mathrm{e}^{\mathrm{i}\pi/3}$, $\overline z=\mathrm{e}^{-\mathrm{i}\pi/3}$, donc
+\[z'=-\mathrm{e}^{\mathrm{i}\pi/3}=\mathrm{e}^{\mathrm{i}\pi}\mathrm{e}^{\mathrm{i}\pi/3}=\mathrm{e}^{-2\mathrm{i}\pi/3}=-\frac12-\mathrm{i}\frac{\sqrt3}{2}.\]}
     \item
     \texte{On note $\mathcal{C}_{1}$ le cercle de centre O et de rayon 1.}
     \question{Déterminer l'image de 
 $\mathcal{C}_{1}$ par l'application $F$.}
+    \reponse{Si $|z|=1$, alors $z\overline z=1$, donc $\dfrac{1}{\overline z}=z$ et $z'=-z$ : M$'$ est le symétrique de M par rapport à O. Le cercle $\mathcal C_1$ étant symétrique par rapport à O, \textbf{son image est $\mathcal C_1$ tout entier}.}
   \end{enumerate}
   \item
   \begin{enumerate}
     \item
     \texte{Soit K le point d'affixe $2\text{e}^{\text{i}\frac{5\pi}{6}}$ et $K'$ l'image de K par $F$.}
     \question{Calculer l'affixe de $K'$.}
+    \reponse{Pour $z=2\mathrm{e}^{5\mathrm{i}\pi/6}$ :
+\[z'=\frac{-1}{2\mathrm{e}^{-5\mathrm{i}\pi/6}}=-\frac12\,\mathrm{e}^{5\mathrm{i}\pi/6}=\frac12\,\mathrm{e}^{-\mathrm{i}\pi/6}=\frac{\sqrt3}{4}-\frac14\mathrm{i}.\]}
     \item
     \texte{Soit $\mathcal{C}_{2}$ le cercle de centre O et de rayon 2.}
     \question{Déterminer l'image de 
 $\mathcal{C}_{2}$ par l'application $F$.}
+    \reponse{Si $|z|=2$, alors $z\overline z=4$, donc $z'=-\dfrac z4$. Ainsi $|z'|=\frac12$ et $\arg z'=\arg z+\pi$ prend toutes les valeurs : \textbf{l'image de $\mathcal C_2$ est le cercle de centre O et de rayon $\frac12$}.}
   \end{enumerate}
   \item
   \texte{On désigne par $R$ un point d'affixe $1 + \text{e}^{\text{i}\theta}$ où $\theta \in ]- \pi~;~\pi[$. $R$ appartient au cercle $\mathcal{C}_{3}$ de centre A et de rayon 1.}
@@ -44,10 +52,25 @@ $\mathcal{C}_{2}$ par l'application $F$.}
     \question{Montrer que $z' + 1 = \dfrac{\overline{z} - 1}{\overline{z}}$.
 
 En déduire que : $\left|z' + 1\right| = \left|z'\right|$.}
+    \reponse{\emph{Donnée :} R d'affixe $z=1+\mathrm{e}^{\mathrm{i}\theta}$, $\theta\in\,]-\pi;\pi[$. On a $|z-1|=1$ : R est sur le cercle $\mathcal C_3$ de centre A et de rayon 1 ; $\theta\neq\pm\pi$ assure $z\neq0$.
+
+\[z'+1=\frac{-1}{\overline z}+1=\frac{\overline z-1}{\overline z}.\]
+Le conjugué conserve le module, donc $|\overline z-1|=|z-1|=1$ et
+\[|z'+1|=\frac{1}{|z|}=|z'|.\]}
     \item
     \question{Si on considère maintenant les points d'affixe $1 + \text{e}^{\text{i}\theta}$ où 
 
 $\theta \in ]- \pi~;~\pi[$, montrer que leurs images sont situées sur une droite. On pourra utiliser le résultat du \textbf{a.}.}
+    \reponse{L'égalité $|z'+1|=|z'|$ s'écrit $\mathrm{M'B}=\mathrm{M'O}$ : les images sont sur \textbf{la médiatrice de [OB], droite d'équation $x=-\frac12$}.
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\draw[very thin,gray!30] (-2,-2) grid (3,2); \draw[->] (-2,0)--(3,0); \draw[->] (0,-2)--(0,2); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw (1,0) circle (1); \draw[blue] (-0.5,-1.8)--(-0.5,1.8);
+\coordinate (R) at (1.5,0.866); \coordinate (S) at (-0.5,-0.289);
+\draw[dashed] (R)--(S);
+\fill (1,0) circle (1.5pt) node[above]{A}; \fill (-1,0) circle (1.5pt) node[above]{B}; \fill (R) circle (1.5pt) node[above right]{R}; \fill (S) circle (1.5pt) node[below left]{R$'$};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
 \end{enumerate}
 }

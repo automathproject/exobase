@@ -15,10 +15,15 @@
 \begin{enumerate}
   \item
   \question{Démontrer qu' un nombre complexe $z$ est imaginaire pur si et seulement si $\overline{z} =  -z$.}
+  \reponse{On pose $z=x+\mathrm{i} y$, avec $x$ et $y$ réels ; alors $\overline z=x-\mathrm{i} y$.
+
+$\overline z=-z\iff x-\mathrm{i} y=-x-\mathrm{i} y\iff x=0\iff z$ est imaginaire pur.}
   \item
   \question{Démontrer qu'un nombre complexe $z$ est réel si et seulement si $\overline{z}= z$.}
+  \reponse{$\overline z=z\iff x-\mathrm{i} y=x+\mathrm{i} y\iff y=0\iff z$ est réel.}
   \item
   \question{Démontrer que pour tout nombre complexe $z$, on a l'égalité : $z\overline{z} = |z|^2$.}
+  \reponse{$z\overline z=(x+\mathrm{i} y)(x-\mathrm{i} y)=x^2+y^2=|z|^2$.}
 \end{enumerate}
 \texte{Le plan complexe est rapporté a un repère orthonormal direct $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$. On se propose de démontrer, à l'aide des nombres complexes, que tout triangle de sommets A, B, C, deux à deux distincts, d'affixes respective $a,~b,~c$, et dont le centre du cercle circonscrit est situé à l'origine O, a pour orthocentre le point H d'affixe $a + b + c$.
 
@@ -32,8 +37,21 @@ On pose : $a = 3 + \text{i},~b = -1 + 3\text{i},~c = - \sqrt{5} - \text{i}\sqrt{
 \begin{enumerate}
   \item
   \question{Vérifier que O est le centre du cercle circonscrit au triangle ABC.}
+  \reponse{\emph{Données :} $a=3+\mathrm{i}$, $b=-1+3\mathrm{i}$, $c=-\sqrt5-\mathrm{i}\sqrt5$.
+
+$|a|^2=10$, $|b|^2=10$, $|c|^2=5+5=10$ : $\mathrm{OA}=\mathrm{OB}=\mathrm{OC}$.}
   \item
   \question{Placer les points A, B, C et le point H d'aflixe $a + b + c$, puis vérifier graphiquement que le point H est l'orthocentre du triangle ABC.}
+  \reponse{H a pour affixe $(2-\sqrt5)+\mathrm{i}(4-\sqrt5)$, soit environ $-0{,}24+1{,}76\,\mathrm{i}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[very thin,gray!30] (-4,-4) grid (4,4); \draw[->] (-4,0)--(4,0); \draw[->] (0,-4)--(0,4); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (A) at (3,1); \coordinate (B) at (-1,3); \coordinate (C) at (-2.236,-2.236); \coordinate (H) at (-0.236,1.764);
+\draw[dashed] (0,0) circle (3.162); \draw (A)--(B)--(C)--cycle;
+\draw[red] (A)--($(B)!(A)!(C)$); \draw[red] (B)--($(A)!(B)!(C)$); \draw[red] (C)--($(A)!(C)!(B)$);
+\fill (A) circle (1.5pt) node[right]{A}; \fill (B) circle (1.5pt) node[above]{B}; \fill (C) circle (1.5pt) node[below left]{C}; \fill (H) circle (1.5pt) node[below left]{H};
+\end{tikzpicture}
+\end{center}}
 \end{enumerate}
 \texte{\textbf{III. Étude du cas général.}
 
@@ -45,27 +63,38 @@ ABC est un triangle dont O est le centre du cercle circonscrit, et $a,~ b,~ c$ s
   \question{Justifier le fait que O est le centre du cercle circonscrit au triangle ABC si et seulement si :
 
 \[a\overline{a} = b\overline{b} = c\overline{c}.\]}
+  \reponse{O est le centre du cercle circonscrit si et seulement si $|a|=|b|=|c|$, c'est-à-dire, les modules étant positifs, $a\overline a=b\overline b=c\overline c$.}
   \item
   \texte{On pose $w= \overline{b}c - b\overline{c}$.}
   \begin{enumerate}
     \item
     \question{En utilisant la caractérisation d'un nombre imaginaire pur établie dans le I., démontrer que $w$ est imaginaire pur.}
+    \reponse{$w=\overline bc-b\overline c$, donc $\overline w=b\overline c-\overline bc=-w$ : $w$ est imaginaire pur.}
     \item
     \question{Verifier		l'égalité : $(b + c)\left(\overline{b} - \overline{c}\right) = w$ 
 et justifier que : $\dfrac{b + c}{b - c} = \dfrac{w}{|b - c|^2}.$}
+    \reponse{\[(b+c)(\overline b-\overline c)=b\overline b-b\overline c+c\overline b-c\overline c=w,\]
+car $b\overline b=c\overline c$. En multipliant par $\overline{b-c}$ :
+\[\frac{b+c}{b-c}=\frac{(b+c)(\overline b-\overline c)}{|b-c|^2}=\frac{w}{|b-c|^2}.\]}
     \item
     \question{En déduire que le nombre complexe $\dfrac{b + c}{b - c}$ est imaginaire pur.}
+    \reponse{$w$ est imaginaire pur et $|b-c|^2$ est un réel strictement positif : le quotient est imaginaire pur.}
   \end{enumerate}
   \item
   \texte{Soit H le point d'affixe $a + b + c$.}
   \begin{enumerate}
     \item
     \question{Exprimer en  fonction de $a,~b$ et $c$ les affixes des vecteurs $\overrightarrow{\text{AH}}$ et $\overrightarrow{\text{CB}}$.}
+    \reponse{$\overrightarrow{\mathrm{AH}}$ a pour affixe $b+c$ ; $\overrightarrow{\mathrm{CB}}$ a pour affixe $b-c$.}
     \item
     \question{Prouver que $\left(\overrightarrow{\text{CB}},~\overrightarrow{\text{AH}}\right) = \dfrac{\pi}{2} + k\pi$, où $k$ est un entier relatif quelconque.}
+    \reponse{Si $b+c\neq0$, le quotient $\dfrac{b+c}{b-c}$ est imaginaire pur non nul, donc $\left(\overrightarrow{\mathrm{CB}},\overrightarrow{\mathrm{AH}}\right)=\dfrac{\pi}{2}+k\pi$.
+
+\textbf{Attention.} Si $b+c=0$, [BC] est un diamètre, $\mathrm H=\mathrm A$ et le vecteur $\overrightarrow{\mathrm{AH}}$ est nul : l'angle n'est pas défini. L'énoncé oublie ce cas. Le triangle est alors rectangle en A, et A est bien son orthocentre.}
     \item
     \texte{(On admet de même que $\left(\overrightarrow{\text{CA}},~\overrightarrow{\text{BH}}\right) = \dfrac{\pi}{2} + k\pi$).}
     \question{Que représente le point H pour le triangle ABC ?}
+    \reponse{$(\mathrm{AH})\perp(\mathrm{BC})$ et de même $(\mathrm{BH})\perp(\mathrm{AC})$ : \textbf{H est l'orthocentre de ABC}.}
   \end{enumerate}
 \end{enumerate}
 }

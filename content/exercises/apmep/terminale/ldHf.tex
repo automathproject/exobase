@@ -24,12 +24,19 @@ où $\overline{z}$ désigne le conjugué du nombre complexe $z$.
   \item
   \texte{Soit $z$ un nombre complexe non nul.}
   \question{Déterminer une relation entre les modules de $z$ et $z'$ puis une relation entre les arguments de $z$ et $z'$.}
+  \reponse{\emph{Donnée :} pour $z\neq0$, M$'$ a pour affixe $z'=-\dfrac{1}{\overline z}$.
+
+Comme $|\overline z|=|z|$ et $\arg\overline z=-\arg z$ :
+\[|z'|=\frac{1}{|z|},\qquad\arg z'=\arg(-1)-\arg\overline z=\pi+\arg z\ [2\pi].\]}
   \item
   \question{Démontrer que les points O, $M$ et $M'$ sont alignés.}
+  \reponse{$\left(\overrightarrow{\mathrm{OM}},\overrightarrow{\mathrm{OM'}}\right)=\arg z'-\arg z=\pi$ : O, M, M$'$ sont alignés, O étant entre M et M$'$.}
   \item
   \question{Démontrer que pour tout nombre complexe $z$ non nul on a l'égalité : 
 
 $\overline{z' + 1} =\dfrac{1}{z}(z - 1)$.}
+  \reponse{Le conjugué d'une somme est la somme des conjugués :
+\[\overline{z'+1}=\overline{z'}+1=-\frac1z+1=\frac{z-1}{z}=\frac1z(z-1).\]}
 \end{enumerate}
 \texte{\textbf{B - Construction de l'image d'un point}
  
@@ -39,17 +46,33 @@ On désigne par A et B les deux points d'affixes respectives 1 et $-1$.
 \begin{enumerate}
   \item
   \question{Quelle est la nature de l'ensemble $\mathcal{C}$ ?}
+  \reponse{\emph{Données :} A et B d'affixes $1$ et $-1$ ; $\mathcal C$ ensemble des points tels que $|z-1|=1$.
+
+$|z-1|=\mathrm{AM}$ : $\mathcal C$ est le cercle de centre A et de rayon 1. Il passe par O.}
   \item
   \texte{Soit $M$ un point de $\mathcal{C}$ d'affixe $z$, distinct du point O.}
   \begin{enumerate}
     \item
     \question{Démontrer que $\left|z '+ 1\right|  = \left|z'\right|$. Interpréter géométriquement cette égalité.}
+    \reponse{Un nombre et son conjugué ont le même module. Avec A.3 et $|z-1|=1$ :
+\[|z'+1|=\frac{|z-1|}{|z|}=\frac{1}{|z|}=|z'|.\]
+Or $|z'+1|=\mathrm{M'B}$ et $|z'|=\mathrm{M'O}$ : M$'$ est sur la médiatrice de [OB], d'équation $x=-\frac12$.}
     \item
     \question{Est-il vrai que si $z'$ vérifie l'égalité : $\left|z '+ 1\right|  = \left|z'\right|$, alors $z$ vérifie l'égalité  :
 
  $|z - 1| = 1$ ?}
+    \reponse{\textbf{Oui, la réciproque est vraie.} Si $|z'+1|=|z'|$, alors $\dfrac{|z-1|}{|z|}=\dfrac{1}{|z|}$. En multipliant par $|z|\neq0$ : $|z-1|=1$.}
   \end{enumerate}
   \item
   \question{Tracer l'ensemble $\mathcal{C}$ sur une figure. Si $M$ est un point de $\mathcal{C}$, décrire et réaliser la construction du point $M'$.}
+  \reponse{\textbf{Construction}, pour M sur $\mathcal C$ distinct de O : M$'$ est l'intersection de la droite (OM) (question A.2) et de la médiatrice de [OB] (question B.2.a).
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\draw[very thin,gray!30] (-1,-2) grid (2,2); \draw[->] (-1,0)--(2,0); \draw[->] (0,-2)--(0,2); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (M) at (1.5,0.866); \coordinate (N) at (-0.5,-0.289);
+\draw (1,0) circle (1); \draw[blue] (-0.5,-1.6)--(-0.5,1.6); \draw[red] (N)--(M);
+\fill (1,0) circle (1.5pt) node[above]{A}; \fill (-1,0) circle (1.5pt) node[above]{B}; \fill (M) circle (1.5pt) node[above right]{M}; \fill (N) circle (1.5pt) node[below left]{M$'$};
+\end{tikzpicture}
+\end{center}}
 \end{enumerate}
 }

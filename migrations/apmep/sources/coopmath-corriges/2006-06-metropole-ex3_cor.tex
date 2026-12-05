@@ -1,0 +1,46 @@
+% titre: Métropole, 15 juin 2006 — Exercice 3 (corrigé)
+
+\begingroup
+\medskip
+\textbf{Question 1 (question de cours)}\par\smallskip
+\emph{Prérequis :} $\arg(zz')=\arg z+\arg z'$ et $\arg z=\left(\vect u,\vect w\right)$ pour $\vect w$ d'affixe $z\neq0$.
+
+\textbf{a.} On écrit $z=\dfrac{z}{z'}\times z'$. Le prérequis donne $\arg z=\arg\dfrac{z}{z'}+\arg z'$, d'où $\arg\dfrac{z}{z'}=\arg z-\arg z'\ [2\pi]$.
+
+\textbf{b.} A, B, C étant deux à deux distincts :
+\[\arg\frac{c-a}{b-a}=\arg(c-a)-\arg(b-a)=\left(\vect u,\vect{\mathrm{AC}}\right)-\left(\vect u,\vect{\mathrm{AB}}\right)=\left(\vect{\mathrm{AB}},\vect{\mathrm{AC}}\right)\ [2\pi].\]
+
+\medskip
+\textbf{Question 2}\par\smallskip
+\emph{Données :} pour $z\neq0$, $z'=\dfrac{1}{\overline z}$ ; U et V d'affixes $1$ et $\ii$.
+
+\textbf{a.} $\arg z'=-\arg\overline z=\arg z\ [2\pi]$ : $\left(\vect{\mathrm{OM}},\vect{\mathrm{OM'}}\right)=0$, M et M$'$ sont sur la même demi-droite d'origine O.
+
+\textbf{b.} $z'=z\iff z\overline z=1\iff|z|^2=1$ : les points invariants forment le cercle de centre O et de rayon 1.
+
+\textbf{c.} On réduit chaque terme au même dénominateur :
+\[z'-1=\frac{1-\overline z}{\overline z},\qquad z'-\ii=\frac{1-\ii\overline z}{\overline z}.\]
+De plus $1-\ii\overline z=-\ii\,(\overline z+\ii)$. En divisant :
+\[\frac{z'-1}{z'-\ii}=\frac{-(\overline z-1)}{-\ii(\overline z+\ii)}=\frac1\ii\left(\frac{\overline z-1}{\overline z+\ii}\right).\]
+Enfin $\overline{z-\ii}=\overline z+\ii$ et $\dfrac1\ii=-\ii$, d'où $-\ii\,\overline{\left(\dfrac{z-1}{z-\ii}\right)}$. L'argument d'un conjugué étant l'opposé :
+\[\arg\frac{z'-1}{z'-\ii}=-\frac{\pi}{2}-\arg\frac{z-1}{z-\ii}\ [2\pi].\]
+
+\medskip
+\textbf{Question 3}\par\smallskip
+\textbf{a.} $z-1$ et $z-\ii$ sont les affixes de $\vect{\mathrm{UM}}$ et $\vect{\mathrm{VM}}$, non nuls si $\mathrm M\neq\mathrm U,\mathrm V$. Le quotient, non nul, est réel si et seulement si ces vecteurs sont colinéaires, c'est-à-dire $\mathrm M\in(\mathrm{UV})$.
+
+\textbf{b.} \emph{Sens direct.} Si $\mathrm M\in(\mathrm{UV})\setminus\{\mathrm U,\mathrm V\}$, l'argument du quotient vaut $0$ modulo $\pi$. D'après 2.c, $\arg\dfrac{z'-1}{z'-\ii}=-\dfrac{\pi}{2}$ modulo $\pi$ : $(\mathrm{M'U})\perp(\mathrm{M'V})$. M$'$ est sur le cercle de diamètre [UV], distinct de U, V. Il est aussi distinct de O, qui n'est l'image d'aucun point (ce cercle passe par O).
+
+\emph{Réciproque.} On a $f(f(\mathrm M))=\mathrm M$, car $\dfrac{1}{\overline{z'}}=z$. Soit N un point du cercle, distinct de O, U, V, et $\mathrm M=f(\mathrm N)$. La relation de 2.c appliquée à N montre que le quotient associé à M est réel : $\mathrm M\in(\mathrm{UV})$, et $\mathrm N=f(\mathrm M)$.
+
+\textbf{L'image est le cercle de diamètre [UV] privé de O, U et V.}
+\begin{center}
+	\begin{tikzpicture}[scale=2]
+		\corrRepere{-1}{2}{-1}{2}
+		\draw[blue] (0.5,0.5) circle (0.707); \draw (-0.5,1.5)--(1.5,-0.5);
+		\coordinate (M) at (1.3,-0.3); \coordinate (N) at (0.73,-0.17);
+		\draw[dashed] (0,0)--(M);
+		\corrPt{1,0}{U}{above right} \corrPt{0,1}{V}{above left} \corrPt{M}{M}{right} \corrPt{N}{M$'$}{below}
+	\end{tikzpicture}
+\end{center}
+\endgroup

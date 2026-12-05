@@ -1,0 +1,63 @@
+% titre: Amérique du Sud, novembre 2009 — Exercice 2 (corrigé)
+
+\begingroup
+\emph{Données :} A et B d'affixes $2$ et $-2$ ; pour $\mathrm M\neq\mathrm A$, $z'=\dfrac{\overline z\,(z-2)}{\overline z-2}$.
+
+\medskip\textbf{Question 1.a}\par\nopagebreak
+Avec $z=1+\ii$ :
+\[z'=\frac{(1-\ii)(-1+\ii)}{-1-\ii}=\frac{2\ii}{-1-\ii}=\frac{2\ii(-1+\ii)}{2}=-1-\ii.\]
+Donc $z_{\mathrm P'}=-1-\ii$.
+
+\medskip\textbf{Question 1.b}\par\nopagebreak
+$\vect{\mathrm{AP}}$ a pour affixe $-1+\ii$ et $\vect{\mathrm{BP'}}$ a pour affixe $1-\ii=-(-1+\ii)$. Ces vecteurs sont colinéaires : $(\mathrm{AP})\parallel(\mathrm{BP'})$.
+
+\medskip\textbf{Question 1.c}\par\nopagebreak
+$\vect{\mathrm{PP'}}$ a pour affixe $-2-2\ii$, et $\dfrac{-2-2\ii}{-1+\ii}=2\ii$, imaginaire pur. Donc $(\mathrm{AP})\perp(\mathrm{PP'})$.
+
+\medskip\textbf{Question 2}\par\nopagebreak
+Pour $z\neq2$ :
+\[z'=z\iff\overline z(z-2)=z(\overline z-2)\iff-2\overline z=-2z\iff z=\overline z.\]
+L'ensemble des points invariants est \textbf{l'axe des abscisses privé du point A}.
+
+\medskip\textbf{Question 3.a}\par\nopagebreak
+Comme $\overline z-2=\overline{z-2}$, on a $(z-2)(\overline z-2)=|z-2|^2\in\R$.
+
+\medskip\textbf{Question 3.b}\par\nopagebreak
+\[z'+2=\frac{\overline z(z-2)+2(\overline z-2)}{\overline z-2}=\frac{|z|^2-4}{\overline z-2}.\]
+D'où, pour $z\neq2$ :
+\[\frac{z'+2}{z-2}=\frac{|z|^2-4}{(z-2)(\overline z-2)}=\frac{|z|^2-4}{|z-2|^2}\in\R.\]
+
+\medskip\textbf{Question 3.c}\par\nopagebreak
+$z'+2$ est l'affixe de $\vect{\mathrm{BM'}}$ et $z-2$ celle de $\vect{\mathrm{AM}}$. Leur quotient est réel : les vecteurs sont colinéaires, donc $(\mathrm{AM})\parallel(\mathrm{BM'})$.
+
+\begin{attention}
+Si $|z|=2$, le quotient est nul : $\mathrm M'=\mathrm B$ et la droite $(\mathrm{BM'})$ n'est pas définie. L'énoncé ne le précise pas.
+\end{attention}
+
+\medskip\textbf{Question 4}\par\nopagebreak
+On veut généraliser : $(\mathrm{AM})\perp(\mathrm{MM'})$.
+\[z'-z=\frac{\overline z(z-2)-z(\overline z-2)}{\overline z-2}=\frac{2(z-\overline z)}{\overline z-2}=\frac{4\ii\,\mathrm{Im}(z)}{\overline z-2}.\]
+Donc
+\[\frac{z'-z}{z-2}=\frac{4\ii\,\mathrm{Im}(z)}{|z-2|^2}.\]
+Si M n'est pas sur la droite (AB), c'est-à-dire sur l'axe des abscisses, alors $\mathrm{Im}(z)\neq0$ : ce quotient est un imaginaire pur non nul. Ainsi $\boxed{(\mathrm{AM})\perp(\mathrm{MM'})}$.
+
+\medskip\textbf{Question 5}\par\nopagebreak
+\textbf{Construction.}
+\begin{itemize}
+\item Si M est sur l'axe des abscisses ($\mathrm M\neq\mathrm A$) : $\mathrm M'=\mathrm M$.
+\item Sinon, M$'$ est l'intersection de la perpendiculaire à (AM) passant par M et de la parallèle à (AM) passant par B.
+\end{itemize}
+Lorsque $|z|=2$, cette construction donne bien B (M est alors sur le cercle de diamètre [AB]).
+
+Pour Q d'affixe $3-2\ii$ :
+\[z_{\mathrm Q'}=\frac{(3+2\ii)(1-2\ii)}{1+2\ii}=\frac{7-4\ii}{1+2\ii}=\frac{(7-4\ii)(1-2\ii)}{5}=-\frac15-\frac{18}{5}\ii.\]
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\corrRepere{-3}{4}{-4}{1}
+\coordinate (A) at (2,0); \coordinate (B) at (-2,0); \coordinate (Q) at (3,-2); \coordinate (R) at (-0.2,-3.6);
+\draw[blue] (A)--(Q); \draw[blue] (B)--(R);
+\draw[red] (Q)--(R);
+\corrPt{A}{A}{above} \corrPt{B}{B}{above} \corrPt{Q}{Q}{right} \corrPt{R}{Q$'$}{below}
+\end{tikzpicture}
+\end{center}
+\endgroup

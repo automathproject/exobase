@@ -24,13 +24,30 @@ où $z$ désigne un nombre complexe.
   \begin{enumerate}
     \item
     \question{Montrer que (E) admet une solution réelle, note $z_{1}$.}
+    \reponse{\emph{Équation :} (E) $z^3-(4+\mathrm{i})z^2+(7+\mathrm{i})z-4=0$. \emph{Les parties A et B sont indépendantes.}
+
+\textbf{Idée :} on cherche un réel $x$ solution. Pour $x$ réel, on sépare parties réelle et imaginaire :
+\[x^3-(4+\mathrm{i})x^2+(7+\mathrm{i})x-4=(x^3-4x^2+7x-4)+\mathrm{i}\,(-x^2+x).\]
+Un complexe est nul si et seulement si ses deux parties sont nulles. La partie imaginaire $x(1-x)$ impose $x=0$ ou $x=1$. La partie réelle vaut $-4$ en $0$ et $0$ en $1$. Donc $\boxed{z_1=1}$.}
     \item
     \question{Déterminer les deux nombres complexes $a$ et $b$ tels que, pour tout nombre complexe $z$ on ait :
 \[
 z^3 - (4 + \text{i})z^2 + (7 + \text{i})z - 4  = \left(z - z_{1}\right)(z -  2 -  2\text{i})(az + b)\]}
+    \reponse{On cherche $a$ et $b$ dans
+\[(z-1)(z-2-2\mathrm{i})(az+b).\]
+\begin{itemize}
+\item Le coefficient de $z^3$ est $a$ : donc $a=1$.
+\item Le terme constant est $(-1)(-2-2\mathrm{i})\,b=(2+2\mathrm{i})\,b$ : il doit valoir $-4$, d'où
+\[b=\frac{-4}{2+2\mathrm{i}}=\frac{-2(1-\mathrm{i})}{(1+\mathrm{i})(1-\mathrm{i})}=-1+\mathrm{i}.\]
+\end{itemize}
+
+(indispensable, car on n'a utilisé que deux coefficients) :
+\[(z-2-2\mathrm{i})(z-1+\mathrm{i})=z^2-(3+\mathrm{i})z+4,\]
+puis $(z-1)\big(z^2-(3+\mathrm{i})z+4\big)=z^3-(4+\mathrm{i})z^2+(7+\mathrm{i})z-4$.}
   \end{enumerate}
   \item
   \question{Résoudre (E).}
+  \reponse{Un produit est nul si et seulement si l'un des facteurs est nul : les solutions sont $\boxed{1}$, $\boxed{2+2\mathrm{i}}$ et $\boxed{1-\mathrm{i}}$. (Les coefficients n'étant pas réels, les solutions ne sont pas deux à deux conjuguées.)}
 \end{enumerate}
 \texte{\textbf{Partie B}
 
@@ -43,12 +60,29 @@ d'affixes respectives $1,~ 2 + 2\text{i}$ et $1 - \text{i}$.}
   \question{Représenter A, B et C.}
   \item
   \question{Déterminer le module et un argument de $\dfrac{2 + 2\text{i}}{1 - \text{i}}$.	 En déduire la nature du triangle OBC.}
+  \reponse{\emph{Données :} A, B, C d'affixes $1$, $2+2\mathrm{i}$, $1-\mathrm{i}$.
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[very thin,gray!30] (-1,-2) grid (3,3); \draw[->] (-1,0)--(3,0); \draw[->] (0,-2)--(0,3); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw[blue] (0,0)--(1,-1)--(2,0)--(2,2)--cycle; \draw[dashed] (1,-1)--(2,2);
+\fill (1,0) circle (1.5pt) node[above]{A}; \fill (2,2) circle (1.5pt) node[above right]{B}; \fill (1,-1) circle (1.5pt) node[below]{C}; \fill (2,0) circle (1.5pt) node[below right]{D};
+\end{tikzpicture}
+\end{center}
+
+On multiplie par le conjugué du dénominateur :
+\[\frac{2+2\mathrm{i}}{1-\mathrm{i}}=\frac{(2+2\mathrm{i})(1+\mathrm{i})}{(1-\mathrm{i})(1+\mathrm{i})}=\frac{4\mathrm{i}}{2}=2\mathrm{i}.\]
+Module 2, argument $\dfrac{\pi}{2}$. Ce quotient est celui des affixes de $\overrightarrow{\mathrm{OB}}$ et $\overrightarrow{\mathrm{OC}}$ : $\dfrac{\mathrm{OB}}{\mathrm{OC}}=2$ et $\left(\overrightarrow{\mathrm{OC}},\overrightarrow{\mathrm{OB}}\right)=\dfrac{\pi}{2}$. \textbf{OBC est rectangle en O} (non isocèle).}
   \item
   \question{Que représente la droite (OA) pour le triangle OBC ? Justifier votre affirmation.}
+  \reponse{(OA) est l'axe des réels. Or $\arg(2+2\mathrm{i})=\frac{\pi}{4}$ et $\arg(1-\mathrm{i})=-\frac{\pi}{4}$ : $\left(\overrightarrow{\mathrm{OC}},\overrightarrow{\mathrm{OA}}\right)=\left(\overrightarrow{\mathrm{OA}},\overrightarrow{\mathrm{OB}}\right)=\frac{\pi}{4}$. \textbf{(OA) est la bissectrice de l'angle $\widehat{\mathrm{BOC}}$.}
+
+\textbf{Hors programme actuel.} Rotation de centre C et d'angle $-\frac{\pi}{2}$ : $z'-c=\mathrm{e}^{-\mathrm{i}\pi/2}(z-c)=-\mathrm{i}\,(z-c)$.}
   \item
   \texte{Soit D l'image de O par la rotation d'angle $- \dfrac{\pi}{2}$	et de centre C.}
   \question{Déterminer l'affixe de D.}
+  \reponse{Avec $z=0$ : $d-c=\mathrm{i} c=\mathrm{i}(1-\mathrm{i})=1+\mathrm{i}$, donc $d=(1-\mathrm{i})+(1+\mathrm{i})=\boxed{2}$.}
   \item
   \question{Quelle est. la nature de OCDB ?}
+  \reponse{La rotation donne $\mathrm{CD}=\mathrm{CO}$ et $(\mathrm{CD})\perp(\mathrm{CO})$. De plus $(\mathrm{OB})\perp(\mathrm{OC})$. Les droites (CD) et (OB), perpendiculaires à (OC), sont parallèles. Comme $\mathrm{CD}=\sqrt2$ et $\mathrm{OB}=2\sqrt2$, ce n'est pas un parallélogramme : \textbf{OCDB est un trapèze rectangle} en O et en C.}
 \end{enumerate}
 }

@@ -25,30 +25,45 @@ Soit $f$ l'application qui, à tout point $M$ du plan différent de A, d'affixe 
     \item
     \question{Déterminer les images de B
     et de C par l'application $f$.}
+    \reponse{\emph{Données :} A, B, C d'affixes $\mathrm{i}$, $1+\mathrm{i}$, $-1+\mathrm{i}$ ; pour $z\neq\mathrm{i}$, $z'=\dfrac{\mathrm{i} z+2}{z-\mathrm{i}}$.
+
+Pour $z=1+\mathrm{i}$ : $z'=\dfrac{1+\mathrm{i}}{1}=1+\mathrm{i}$. Pour $z=-1+\mathrm{i}$ : $z'=\dfrac{1-\mathrm{i}}{-1}=-1+\mathrm{i}$. \textbf{B et C sont invariants.}}
     \item
     \question{Montrer que, pour tout nombre complexe $z$ différent de i, on a la 
 relation : 
 
 \[(z'- \text{i})(z - \text{i}) = 1.\]}
+    \reponse{$z'-\mathrm{i}=\dfrac{\mathrm{i} z+2-\mathrm{i} z-1}{z-\mathrm{i}}=\dfrac{1}{z-\mathrm{i}}$, donc $(z'-\mathrm{i})(z-\mathrm{i})=1$.}
     \item
     \texte{Soit D le point d'affixe 1 + 2i.}
     \question{Placer les points A, B, C et D sur une  figure (unité graphique 4 cm).
 
 Déduire de la question précédente une construction du point D$'$ image du point D par l' application $f$.}
+    \reponse{Il en résulte $\mathrm{AM'}=\dfrac{1}{\mathrm{AM}}$ et $\left(\overrightarrow{u},\overrightarrow{\mathrm{AM'}}\right)=-\left(\overrightarrow{u},\overrightarrow{\mathrm{AM}}\right)$. Pour D d'affixe $1+2\mathrm{i}$ : $z_{\mathrm D'}=\mathrm{i}+\dfrac{1}{1+\mathrm{i}}=\dfrac12+\dfrac12\mathrm{i}$. \textbf{Construction :} D$'$ est sur la symétrique de la demi-droite [AD) par rapport à (AB), à la distance $\frac{\sqrt2}{2}$ de A : c'est le milieu de [OB].
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\draw[very thin,gray!30] (-2,0) grid (2,2); \draw[->] (-2,0)--(2,0); \draw[->] (0,0)--(0,2); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw (1,2)--(0,1)--(0.5,0.5); \draw[dashed] (-1,1)--(1,1)--(0,0);
+\fill (0,1) circle (1.5pt) node[above left]{A}; \fill (1,1) circle (1.5pt) node[right]{B}; \fill (-1,1) circle (1.5pt) node[left]{C}; \fill (1,2) circle (1.5pt) node[right]{D}; \fill (0.5,0.5) circle (1.5pt) node[right]{D$'$};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
   \item
   \texte{Soit $R$ un nombre réel strictement positif.}
   \question{Quelle est l'image par l'application $f$ du cercle de centre A et de rayon $R$ ?}
+  \reponse{Si $\mathrm{AM}=R$, alors $\mathrm{AM'}=\dfrac1R$, l'argument prenant toutes les valeurs : \textbf{l'image est le cercle de centre A et de rayon $\dfrac1R$}.}
   \item
   \begin{enumerate}
     \item
     \question{Montrer que, si l'affixe du point $M$ est un imaginaire pur différent de i, alors l'affixe du point $M'$ est un imaginaire pur. Que signifie ce résultat pour
 l'image par l'application $f$ de l'axe imaginaire privé du point A ?}
+    \reponse{Pour $z=\mathrm{i} y$ avec $y\neq1$ : $z'=\dfrac{2-y}{\mathrm{i}\,(y-1)}=\mathrm{i}\,\dfrac{y-2}{y-1}$, imaginaire pur. L'image de l'axe imaginaire privé de A est incluse dans l'axe imaginaire. Comme $\dfrac{y-2}{y-1}=1-\dfrac{1}{y-1}$ prend toutes les valeurs sauf 1, \textbf{l'image est l'axe imaginaire privé de A}.}
     \item
     \texte{Soit $\mathcal{D}$ la droite passant par le point A et de vecteur 
 directeur $\overrightarrow{u}$.}
     \question{Déterminer
 l' image de la droite $\mathcal{D}$ privée du point A par l'application $f$.}
+    \reponse{$\mathcal D$ privée de A : $z=x+\mathrm{i}$, $x\neq0$. Alors $z'=\mathrm{i}+\dfrac1x$, et $\dfrac1x$ prend toutes les valeurs non nulles : \textbf{l'image est $\mathcal D$ privée de A}.}
   \end{enumerate}
 \end{enumerate}
 }

@@ -20,6 +20,8 @@
 
 Donner les solutions sous forme algébrique et sous forme exponentielle (justifier 
 les réponses).}
+  \reponse{\emph{Équation :} $(z-2\mathrm{i})(z^2-2z+2)=0$. Un produit est nul si l'un des facteurs est nul. Le second a pour discriminant $-4$ et pour racines $1\pm\mathrm{i}$. Les solutions sont
+\[2\mathrm{i}=2\mathrm{e}^{\mathrm{i}\pi/2},\qquad1+\mathrm{i}=\sqrt2\,\mathrm{e}^{\mathrm{i}\pi/4},\qquad1-\mathrm{i}=\sqrt2\,\mathrm{e}^{-\mathrm{i}\pi/4}.\]}
   \item
   \texte{Soient A et B les points d'affixes respectives $z_{\text{A}} = 1 + 
 \text{i}$ et $z_{\text{B}} = 2\text{i}.$
@@ -33,10 +35,14 @@ les réponses).}
     \question{Montrer que B $\in (E)$.
 
 Déterminer et construire l'ensemble ($E$).}
+    \reponse{\emph{Données :} A et B d'affixes $1+\mathrm{i}$ et $2\mathrm{i}$ ; pour $z\neq1+\mathrm{i}$, $z'=\dfrac{z-2\mathrm{i}}{z-1-\mathrm{i}}$.
+
+Pour $z=2\mathrm{i}$, $z'=0$, imaginaire pur : $\mathrm B\in(E)$. Pour $\mathrm M\neq\mathrm A,\mathrm B$, $\arg z'=\left(\overrightarrow{\mathrm{AM}},\overrightarrow{\mathrm{BM}}\right)$ ; $z'$ est imaginaire pur si cet angle vaut $\frac{\pi}{2}$ modulo $\pi$. Donc \textbf{(E) est le cercle de diamètre [AB] privé de A}.}
     \item
     \texte{Soit ($F$) l'ensemble des points $M$ d'affixe $z$ tels que 
 $\left|z'\right|  = 1$.}
     \question{Déterminer et construire ($F$).}
+    \reponse{$|z'|=1\iff\mathrm{BM}=\mathrm{AM}$ : \textbf{(F) est la médiatrice de [AB]}, d'équation $y=x+1$.}
   \end{enumerate}
   \item
   \texte{Soit $R$ la rotation de centre 
@@ -46,8 +52,24 @@ $\dfrac{\pi}{2}$.}
     \item
     \question{Calculer l'affixe du point $B'$, image de B par $R$ et l'affixe du point 
 $I'$, image par $R$ du point I$\left(\dfrac{1}{2}~;~\dfrac{3}{2}\right)$.}
+    \reponse{\emph{Données :} $R$ rotation de centre $\Omega$ d'affixe $\omega=\frac32+\frac52\mathrm{i}$ et d'angle $\frac{\pi}{2}$ : $z'-\omega=\mathrm{i}\,(z-\omega)$.
+
+$b'=\omega+\mathrm{i}\left(-\frac32-\frac12\mathrm{i}\right)=2+\mathrm{i}$. Pour I d'affixe $\frac12+\frac32\mathrm{i}$ : $I'=\omega+\mathrm{i}\,(-1-\mathrm{i})=\frac52+\frac32\mathrm{i}$.}
     \item
     \question{Quelles sont les images de ($E$) et ($F$) par $R$ ?}
+    \reponse{I est le milieu de [AB]. L'image de A a pour affixe $\omega+\mathrm{i}\left(-\frac12-\frac32\mathrm{i}\right)=3+2\mathrm{i}$.
+\begin{itemize}
+\item $R((E))$ est le cercle de centre I$'$ et de rayon $\frac{\sqrt2}{2}$, privé du point A$'(3;2)$.
+\item $R((F))$ est la médiatrice de [A$'$B$'$] : droite passant par I$'$, perpendiculaire à (F), d'équation $y=-x+4$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\draw[very thin,gray!30] (-1,-1) grid (5,4); \draw[->] (-1,0)--(5,0); \draw[->] (0,-1)--(0,4); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw[blue] (0.5,1.5) circle (0.707); \draw[blue] (-0.8,0.2)--(2.5,3.5);
+\draw[red] (2.5,1.5) circle (0.707); \draw[red] (0.5,3.5)--(4.5,-0.5);
+\fill (1,1) circle (1.5pt) node[below right]{A}; \fill (0,2) circle (1.5pt) node[above left]{B}; \fill (3,2) circle (1.5pt) node[above right]{A$'$}; \fill (2,1) circle (1.5pt) node[below left]{B$'$}; \fill (1.5,2.5) circle (1.5pt) node[above]{$\Omega$};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
 \end{enumerate}
 }

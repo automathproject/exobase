@@ -28,20 +28,43 @@ On note $M_{n}$ le point d'affixe $z_{n}$.}
   \begin{enumerate}
     \item
     \question{Vérifier les égalités : $z_{1} = \text{i}~ ;~ z_{2} = (\lambda + 1)\text{i}~ ;~ z_{3}  = (\lambda^2 +\lambda + 1)\text{i}$.}
+    \reponse{\emph{Données :} $\lambda\in\C\setminus\{0;1\}$ ; $z_0=0$ et $z_{n+1}=\lambda z_n+\mathrm{i}$ ; $\mathrm M_n$ a pour affixe $z_n$.
+
+$z_1=\mathrm{i}$, $z_2=\lambda\mathrm{i}+\mathrm{i}=(\lambda+1)\mathrm{i}$, $z_3=\lambda(\lambda+1)\mathrm{i}+\mathrm{i}=(\lambda^2+\lambda+1)\mathrm{i}$.}
     \item
     \question{Démontrer que, pour tout entier $n$ positif ou nul : $z_{n} = \dfrac{\lambda^n - 1}{\lambda - 1}\cdot \text{i}$.}
+    \reponse{Par récurrence. Soit $P_n$ : $z_n=\dfrac{\lambda^n-1}{\lambda-1}\,\mathrm{i}$.
+\begin{itemize}
+\item \emph{Initialisation :} pour $n=0$, le membre de droite vaut $0=z_0$.
+\item \emph{Hérédité :} si $P_n$ est vraie, alors
+\[z_{n+1}=\lambda\,\frac{\lambda^n-1}{\lambda-1}\mathrm{i}+\mathrm{i}=\frac{\lambda^{n+1}-\lambda+\lambda-1}{\lambda-1}\mathrm{i}=\frac{\lambda^{n+1}-1}{\lambda-1}\mathrm{i}.\]
+\end{itemize}
+Donc $P_n$ est vraie pour tout entier naturel $n$.}
   \end{enumerate}
   \item
   \texte{Étude du cas $\lambda = \text{i}$.}
   \begin{enumerate}
     \item
     \question{Montrer que $z_{4} = 0$.}
+    \reponse{$\mathrm{i}^4=1$, donc $z_4=0$.}
     \item
     \question{Pour tout entier naturel $n$, exprimer $z_{n+1}$ en fonction de $z_{n}$.}
+    \reponse{Comme $\mathrm{i}^4=1$, la formule du 1.b donne $z_{n+4}=\dfrac{\mathrm{i}^{n+4}-1}{\mathrm{i}-1}\,\mathrm{i}=\dfrac{\mathrm{i}^{n}-1}{\mathrm{i}-1}\,\mathrm{i}=z_n$. Par ailleurs, la définition de la suite s'écrit ici $z_{n+1}=\mathrm{i} z_n+\mathrm{i}$.
+
+\textbf{Hors programme actuel.} La reconnaissance d'une rotation à partir de $z'=\mathrm{i} z+\mathrm{i}$ n'est plus au programme. On la remplace par : « Montrer qu'il existe un point $\Omega$ tel que $\Omega\mathrm M_{n+1}=\Omega\mathrm M_n$ et déterminer l'angle $\left(\overrightarrow{\Omega\mathrm M_n},\overrightarrow{\Omega\mathrm M_{n+1}}\right)$. »}
     \item
     \question{Montrer que $M_{n+1}$ est l'image de $M_{n}$ par une rotation dont on précisera le centre et l'angle.}
+    \reponse{On cherche le point invariant : $\omega=\mathrm{i}\omega+\mathrm{i}$ donne $\omega=\dfrac{\mathrm{i}}{1-\mathrm{i}}=\dfrac{-1+\mathrm{i}}{2}$. Par différence : $z_{n+1}-\omega=\mathrm{i}\,(z_n-\omega)$. $\mathrm M_{n+1}$ est l'image de $\mathrm M_n$ par la \textbf{rotation de centre $\Omega$ et d'angle $\frac{\pi}{2}$}. ($\mathrm M_n\neq\Omega$ pour tout $n$, puisque $\mathrm M_0\neq\Omega$.)}
     \item
     \question{Représenter les points $M_{0}~, M_{1},~ M_{2},~ M_{3}$ et $M_{4}$ dans le repère $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$.}
+    \reponse{$z_0=0$, $z_1=\mathrm{i}$, $z_2=-1+\mathrm{i}$, $z_3=-1$, $z_4=0$ : les points forment un carré.
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\draw[very thin,gray!30] (-2,-1) grid (1,2); \draw[->] (-2,0)--(1,0); \draw[->] (0,-1)--(0,2); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw[blue] (0,0)--(0,1)--(-1,1)--(-1,0)--cycle;
+\fill (0,0) circle (1.5pt) node[above right]{M$_0$}; \fill (0,1) circle (1.5pt) node[above right]{M$_1$}; \fill (-1,1) circle (1.5pt) node[above left]{M$_2$}; \fill (-1,0) circle (1.5pt) node[below left]{M$_3$}; \fill (-0.5,0.5) circle (1.5pt) node[right]{$\Omega$};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
   \item
   \texte{Caractérisation de certaines suites $\left(z_{n}\right)$.}
@@ -49,8 +72,10 @@ On note $M_{n}$ le point d'affixe $z_{n}$.}
     \item
     \texte{On suppose qu'il existe un entier naturel $k$ tel que $\lambda^k=1$.}
     \question{Démontrer que, pour tout entier naturel $n$, on a l'égalité :	 $z_{n+k}= z_{n}$.}
+    \reponse{Si $\lambda^k=1$, alors $\lambda^{n+k}=\lambda^n\lambda^k=\lambda^n$, donc d'après la formule de 1.b, $z_{n+k}=z_n$.}
     \item
     \question{Réciproquement, monter que s'il existe un entier naturel $k$ tel que, pour tout entier naturel $n$ on ait l'égalité $z_{n+k}= z_{n}$ alors : $\lambda^k = 1$.}
+    \reponse{Réciproque : si $z_{n+k}=z_n$ pour tout $n$, alors en particulier pour $n=0$ : $z_k=z_0=0$. Donc $\dfrac{\lambda^k-1}{\lambda-1}\mathrm{i}=0$, d'où $\lambda^k=1$.}
   \end{enumerate}
 \end{enumerate}
 }

@@ -16,6 +16,8 @@
   \question{Résoudre dans $\C$ l'équation 
 
 \[z^2 - 2z + 5 = 0.\]}
+  \reponse{C'est une équation du second degré à coefficients réels. $\Delta=(-2)^2-4\times1\times5=-16<0$ : il y a deux solutions complexes conjuguées
+\[\frac{-b\pm\mathrm{i}\sqrt{-\Delta}}{2a}=\frac{2\pm4\mathrm{i}}{2},\qquad\boxed{\mathcal S=\{1-2\mathrm{i}~;~1+2\mathrm{i}\}}.\]}
   \item
   \texte{Le plan complexe est rapporté à un repère orthonormal direct $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)${} d'unité graphique 2~cm. 
 
@@ -27,12 +29,28 @@ On considère les points A, B, C et D d'affixes respectives $z_{\text{A}}, z_{\t
     \question{Placer les points A et B dans le repère $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$.}
     \item
     \question{Calculer 	$\dfrac{z_{\text{B}} - z_{\text{C}}}{z_{\text{A}} - z_{\text{C}}}$	et donner le résultat sous forme algébrique.}
+    \reponse{On a $z_{\mathrm A}=1+2\mathrm{i}$, $z_{\mathrm B}=1-2\mathrm{i}$, $z_{\mathrm C}=1+\sqrt3+\mathrm{i}$ et $z_{\mathrm D}=1+\sqrt3-\mathrm{i}$.
+
+$z_{\mathrm B}-z_{\mathrm C}=-\sqrt3-3\mathrm{i}$ et $z_{\mathrm A}-z_{\mathrm C}=-\sqrt3+\mathrm{i}$. On multiplie numérateur et dénominateur par le conjugué du dénominateur :
+\[\frac{z_{\mathrm B}-z_{\mathrm C}}{z_{\mathrm A}-z_{\mathrm C}}=\frac{(-\sqrt3-3\mathrm{i})(-\sqrt3-\mathrm{i})}{3+1}=\frac{3+\sqrt3\,\mathrm{i}+3\sqrt3\,\mathrm{i}-3}{4}=\mathrm{i}\sqrt3.\]}
     \item
     \question{En déduire la nature du triangle ABC.}
+    \reponse{Ce quotient a pour argument $\frac\pi2$ : $\left(\overrightarrow{\mathrm{CA}},\overrightarrow{\mathrm{CB}}\right)=\frac\pi2$, donc \textbf{ABC est rectangle en C}. Son module donne de plus $\mathrm{CB}=\sqrt3\,\mathrm{CA}$.}
   \end{enumerate}
   \item
   \question{Démontrer que les points A, B, C et D appartiennent à un même cercle $\Gamma$ dont on précisera le centre et le rayon.}
+  \reponse{Un triangle rectangle est inscrit dans le cercle ayant pour diamètre son hypoténuse. A, B, C sont donc sur le cercle de centre E, milieu de [AB], d'affixe 1, et de rayon $\frac{\mathrm{AB}}{2}=2$. Il reste à vérifier D : $\mathrm{ED}=|\sqrt3-\mathrm{i}|=\sqrt{3+1}=2$. \textbf{A, B, C, D appartiennent au cercle $\Gamma$ de centre E(1) et de rayon 2.}}
   \item
   \question{Construire les points C et D dans le repère $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)$. Expliquer la construction proposée.}
+  \reponse{$\sqrt3$ ne se place pas directement à la règle, mais C est sur $\Gamma$ et a pour ordonnée 1. On trace donc $\Gamma$ et la droite $y=1$ : C est leur point d'intersection d'abscisse supérieure à 1. D est le symétrique de C par rapport à l'axe des abscisses, car $z_{\mathrm D}=\overline{z_{\mathrm C}}$.
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[very thin,gray!30] (-1.4,-2.4) grid (3.4,2.4); \draw[->] (-1.4,0)--(3.4,0); \draw[->] (0,-2.4)--(0,2.4); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw (1,0) circle (2);
+\draw[dashed] (-1.4,1)--(3.4,1) node[right]{$y=1$};
+\draw (1,2)--(1,-2)--(2.732,1)--cycle;
+\fill (1,2) circle (1.5pt) node[above]{A}; \fill (1,-2) circle (1.5pt) node[below]{B}; \fill (2.732,1) circle (1.5pt) node[above right]{C}; \fill (2.732,-1) circle (1.5pt) node[below right]{D}; \fill (1,0) circle (1.5pt) node[below right]{E};
+\end{tikzpicture}
+\end{center}}
 \end{enumerate}
 }

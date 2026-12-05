@@ -25,13 +25,17 @@ $y'$ sont des nombres réels.}
   \begin{enumerate}
     \item
     \question{Exprimer $x'$ et $y'$ en fonction de $x$ et $y$.}
+    \reponse{En développant avec $z=x+\mathrm{i} y$ :
+\[x'=x^2-y^2-2x+2y,\qquad y'=2xy-2x-2y.\]}
     \item
     \texte{Soit $\mathcal{H}$ l'ensemble des points $M$ tels que $z'$ soit un nombre réel.}
     \question{Montrer que $\mathcal{H}$ est la repréésentation graphique d'une fonction $h$ que l'on déterminera (l'étude de la ronction $h$ n'est pas demandée). $\mathcal{H}$ est tracée sur ie graphique ci-dessous.}
+    \reponse{$z'$ est réel si $y'=0$, soit $y(x-1)=x$. Pour $x=1$ c'est impossible. Donc $y=\dfrac{x}{x-1}$ : $\mathcal H$ est la courbe de \textbf{$h:x\mapsto\dfrac{x}{x-1}$} sur $\R\setminus\{1\}$.}
   \end{enumerate}
   \item
   \question{Montrer que le point A d'affixe $a = 2(1 + \text{i})$ appartient à à
 $\Gamma$ et $\mathcal{H}$.}
+  \reponse{Pour $a=2+2\mathrm{i}$ : $|a|=2\sqrt2$ et $h(2)=2$ : A appartient à $\Gamma$ et à $\mathcal H$.}
   \item
   \texte{Soit R la rotation de centre O et d'angle $\dfrac{2\pi}{3}$. On note B et C les
  points tels que R(A) = B et R(C) = A.}
@@ -39,10 +43,17 @@ $\Gamma$ et $\mathcal{H}$.}
     \item
     \question{Montrer que R(B) = C et que les triangles OAB, OBC et OCA 
 sont isométriques.}
+    \reponse{\emph{Données :} $R$ rotation de centre O d'angle $\frac{2\pi}{3}$ ; $\mathrm B=R(\mathrm A)$, $R(\mathrm C)=\mathrm A$. On note $\mathrm j=\mathrm{e}^{2\mathrm{i}\pi/3}$.
+
+$b=\mathrm j a$ et $c=\mathrm j^2a$ (car $\mathrm j^3=1$). Donc $R(\mathrm B)$ a pour affixe $\mathrm j^2a=c$. $R$ transforme OAB en OBC puis OBC en OCA : les trois triangles sont isométriques.}
     \item
     \question{Quelle est la nature du triangle ABC ?}
+    \reponse{Il en résulte $\mathrm{AB}=\mathrm{BC}=\mathrm{CA}$ : \textbf{ABC est équilatéral}.}
     \item
     \question{Montrer que B et C appartiennent à $\Gamma$ et $\mathcal{H}$.}
+    \reponse{$|b|=|c|=|a|$ : B, C $\in\Gamma$. En remarquant que $z'=z^2-az$ et $a^2=8\mathrm{i}$ :
+\[b'=a^2(\mathrm j^2-\mathrm j)=8\mathrm{i}\times(-\mathrm{i}\sqrt3)=8\sqrt3,\qquad c'=a^2(\mathrm j^4-\mathrm j^2)=8\mathrm{i}\times\mathrm{i}\sqrt3=-8\sqrt3.\]
+Ces nombres sont réels : B, C $\in\mathcal H$.}
     \item
     \question{Tracer $\Gamma$ et placer A, B et C sur le graphique ci-dessous.
 
@@ -60,6 +71,18 @@ sont isométriques.}
 \draw[domain=-5:0.75,samples=80] plot (\x,{\x/(\x-1)});
 \draw[domain=1.333:4,samples=80] plot (\x,{\x/(\x-1)});
 \end{tikzpicture} 
+\end{center}}
+    \reponse{$b=(-1-\sqrt3)+\mathrm{i}\,(\sqrt3-1)$ et $c=(\sqrt3-1)+\mathrm{i}\,(-1-\sqrt3)$.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[very thin,gray!30] (-4,-4) grid (5,5); \draw[->] (-4,0)--(5,0); \draw[->] (0,-4)--(0,5); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw (0,0) circle (2.828);
+\draw[blue,domain=-4:0.8,samples=60] plot (\x,{\x/(\x-1)});
+\draw[blue,domain=1.26:5,samples=60] plot (\x,{\x/(\x-1)});
+\coordinate (A) at (2,2); \coordinate (B) at (-2.732,0.732); \coordinate (C) at (0.732,-2.732);
+\draw[red] (A)--(B)--(C)--cycle;
+\fill (A) circle (1.5pt) node[above right]{A}; \fill (B) circle (1.5pt) node[above left]{B}; \fill (C) circle (1.5pt) node[below right]{C};
+\end{tikzpicture}
 \end{center}}
   \end{enumerate}
 \end{enumerate}

@@ -25,6 +25,27 @@ $\dfrac{2\pi}{3}$ et $h$ l'homothétie de centre $\Omega$ et
   \question{Placer sur une figure les points A et $\Omega$, l'image B du
  point A par $r$, l'image C du point B par $r$ et l'image D du point A 
  par $h$.}
+  \reponse{$a-\omega=\sqrt3-\mathrm{i}=2\mathrm{e}^{-\mathrm{i}\pi/6}$. Donc $b-\omega=2\mathrm{e}^{\mathrm{i}\pi/2}$, $b=-1+4\mathrm{i}$ ; $c-\omega=2\mathrm{e}^{7\mathrm{i}\pi/6}$, $c=-1-\sqrt3+\mathrm{i}$ ; $d-\omega=-\frac12(a-\omega)$, $d=-1-\frac{\sqrt3}{2}+\frac52\mathrm{i}$.
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[very thin,gray!30] (-4,-1) grid (2,5); \draw[->] (-4,0)--(2,0); \draw[->] (0,-1)--(0,5); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (A) at (0.732,1); \coordinate (B) at (-1,4); \coordinate (C) at (-2.732,1); \coordinate (D) at (-1.866,2.5); \coordinate (W) at (-1,2);
+\draw (W) circle (2); \draw (A)--(B)--(C)--cycle; \draw[dashed] (A)--(D);
+\fill (A) circle (1.5pt) node[right]{A}; \fill (B) circle (1.5pt) node[above]{B}; \fill (C) circle (1.5pt) node[left]{C}; \fill (D) circle (1.5pt) node[left]{D}; \fill (W) circle (1.5pt) node[above right]{$\Omega$};
+\end{tikzpicture}
+\end{center}
+
+$|a-\omega|=2$ : \textbf{VRAI} pour «~2~», \textbf{FAUX} pour «~4~» et pour «~$\sqrt3-\mathrm{i}$~».
+
+$\arg(a-\omega)=-\frac{\pi}{6}$ $[2\pi]$. $-\frac{5\pi}{6}$ : \textbf{FAUX} ; $\frac{47\pi}{6}=8\pi-\frac{\pi}{6}$ : \textbf{VRAI} ; $\frac{\pi}{6}$ : \textbf{FAUX}.
+
+$\left(\overrightarrow{v},\overrightarrow{\Omega\mathrm C}\right)=\arg(c-\omega)-\frac{\pi}{2}=\frac{7\pi}{6}-\frac{\pi}{2}=\frac{2\pi}{3}$. Or $(\omega-c)\mathrm{i}=(\sqrt3+\mathrm{i})\mathrm{i}=-1+\sqrt3\,\mathrm{i}$ a pour argument $\frac{2\pi}{3}$ : «~$\arg((\omega-c)\mathrm{i})$~» : \textbf{VRAI}. Un angle orienté de vecteurs ne change pas quand on remplace ses deux vecteurs par leurs opposés, donc $\left(-\overrightarrow{v},\overrightarrow{\mathrm C\Omega}\right)=\left(\overrightarrow{v},\overrightarrow{\Omega\mathrm C}\right)=\frac{2\pi}{3}$ : \textbf{VRAI}. «~$\frac{2\pi}{3}$~» : \textbf{VRAI}.
+
+$\dfrac{a+b+c}{3}=-1+2\mathrm{i}=\omega$ : \textbf{VRAI} ; $a+b+c$ : \textbf{FAUX} ; $b-2\mathrm{i}=-1+2\mathrm{i}$ : \textbf{VRAI}.
+
+$b-d=\frac{\sqrt3}{2}+\frac32\mathrm{i}$ et $a-d=\frac{3\sqrt3}{2}-\frac32\mathrm{i}$ ; le quotient vaut $\frac{\sqrt3}{3}\mathrm{i}$. «~$\frac{\sqrt3}{2}\mathrm{i}$~» : \textbf{FAUX} ; «~$-\frac{\sqrt3}{3}\mathrm{i}$~» : \textbf{FAUX} ; «~$\frac{\sqrt3}{3}\mathrm{i}$~» : \textbf{VRAI}.
+
+Image de $\Omega$ par la translation de vecteur $\frac12\overrightarrow{\mathrm A\Omega}$ : $\omega+\frac12(\omega-a)=d$, \textbf{VRAI}. Par l'homothétie de centre A, de rapport $\frac32$ : $a+\frac32(\omega-a)=d$, \textbf{VRAI}. Par la rotation de centre B, d'angle $-\frac{\pi}{6}$ : on obtient $-2+(4-\sqrt3)\mathrm{i}\neq d$, \textbf{FAUX}.}
   \item
   \texte{On note $b,~ c$ et $d$ les affixes respectives des points B, C et D.}
 \end{enumerate}

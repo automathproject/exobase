@@ -1,0 +1,42 @@
+% titre: Antilles-Guyane, septembre 2008 — Exercice 2 (corrigé)
+
+\begingroup
+\medskip
+\textbf{Question 1}\par\smallskip
+  \emph{Équation :} $z^2-2\sqrt3\,z+4=0$. Le discriminant est $\Delta=(-2\sqrt3)^2-16=-4<0$. Les deux solutions sont complexes conjuguées :
+  \[z=\frac{2\sqrt3\pm2\ii}{2},\qquad\text{soit }\sqrt3+\ii\text{ et }\sqrt3-\ii.\]
+  
+  \medskip
+\textbf{Question 2}\par\smallskip
+  \emph{Données :} A et B d'affixes $\sqrt3-\ii$ et $\sqrt3+\ii$ ; C milieu de [OB].
+  
+  \textbf{a.} $|\sqrt3+\ii|=2$, $\cos\theta=\frac{\sqrt3}{2}$, $\sin\theta=\frac12$ : $z_{\mathrm B}=2\e^{\ii\pi/6}$. Par conjugaison, $z_{\mathrm A}=2\e^{-\ii\pi/6}$. Enfin $z_{\mathrm C}=\frac12z_{\mathrm B}=\e^{\ii\pi/6}$.
+  
+  \textbf{c.} $\mathrm{OA}=\mathrm{OB}=2$ et $\mathrm{AB}=|z_{\mathrm B}-z_{\mathrm A}|=|2\ii|=2$ : OAB est équilatéral.
+  
+  \medskip
+\textbf{Question 3}\par\smallskip
+  \begin{horsprog}
+    Rotation de centre O et d'angle $-\frac{\pi}{2}$ : $z'=\e^{-\ii\pi/2}z=-\ii z$. Translation de vecteur $2\vect v$ (affixe $2\ii$) : $z'=z+2\ii$.
+  \end{horsprog}
+  \textbf{a et b.}
+  \[z_{\mathrm D}=\e^{-\ii\pi/2}\e^{\ii\pi/6}=\e^{-\ii\pi/3}=\frac12-\ii\frac{\sqrt3}{2},\qquad z_{\mathrm E}=z_{\mathrm D}+2\ii=\frac12\left[1+\ii(4-\sqrt3)\right].\]
+  \begin{center}
+    \begin{tikzpicture}[scale=1.6]
+      \corrRepere{-1}{3}{-2}{2}
+      \coordinate (A) at (1.732,-1); \coordinate (B) at (1.732,1); \coordinate (C) at (0.866,0.5);
+      \coordinate (D) at (0.5,-0.866); \coordinate (E) at (0.5,1.134);
+      \draw (0,0)--(A)--(B)--cycle; \draw[blue] (0,0)--(E)--(B); \draw[red,dashed] (A)--(E);
+      \corrPt{A}{A}{below right} \corrPt{B}{B}{right} \corrPt{C}{C}{below right} \corrPt{D}{D}{below} \corrPt{E}{E}{above}
+    \end{tikzpicture}
+  \end{center}
+  \textbf{c.} D'une part :
+  \[\mathrm{OE}^2=\frac{1^2+(4-\sqrt3)^2}{4}=\frac{1+16-8\sqrt3+3}{4}=5-2\sqrt3.\]
+  D'autre part, $z_{\mathrm E}-z_{\mathrm B}=\left(\frac12-\sqrt3\right)+\ii\left(1-\frac{\sqrt3}{2}\right)$, donc
+  \[\mathrm{BE}^2=\left(\frac14-\sqrt3+3\right)+\left(1-\sqrt3+\frac34\right)=5-2\sqrt3.\]
+  Les longueurs étant positives, $\mathrm{OE}=\mathrm{BE}=\sqrt{5-2\sqrt3}$.
+  
+  \medskip
+\textbf{Question 4}\par\smallskip
+  \textbf{Idée :} utiliser la médiatrice de [OB]. On a $\mathrm{EO}=\mathrm{EB}$, donc E est sur cette médiatrice. Dans le triangle équilatéral OAB, $\mathrm{AO}=\mathrm{AB}$ : A y est aussi. Enfin C est le milieu de [OB]. Les trois points A, C et E sont sur la médiatrice de [OB] : \textbf{ils sont alignés}.
+\endgroup

@@ -27,6 +27,12 @@ $z = \text{e}^{\text{i}\theta}$  si et seulement si  $|z| =1$ et arg$(z) = \thet
 \question{\emph{Démonstration de cours} :  démontrer que la rotation $r$ d'angle $\alpha$ et de centre $\Omega$ d'affixe $\omega$ est la transformation du plan qui à tout point $M$ d'affixe $z$ associe le point $M'$ d'affixe $z'$ tel que
 
 \[z' - \omega = \text{e}^{\text{i}\alpha}(z - \omega).\]}
+\reponse{\textbf{Hors programme actuel.} L'écriture complexe d'une rotation n'est plus un résultat de cours ; la démonstration reste un bon exercice sur le module et l'argument d'un quotient.
+Soit $\mathrm M\neq\Omega$. Par définition, $\mathrm M'=r(\mathrm M)$ signifie
+\[\Omega\mathrm M'=\Omega\mathrm M\quad\text{et}\quad\left(\overrightarrow{\Omega\mathrm M},\overrightarrow{\Omega\mathrm M'}\right)=\alpha\ [2\pi].\]
+D'après le premier résultat admis, cela équivaut à $\left|\dfrac{z'-\omega}{z-\omega}\right|=1$ et $\arg\dfrac{z'-\omega}{z-\omega}=\alpha\ [2\pi]$. D'après le second, à $\dfrac{z'-\omega}{z-\omega}=\mathrm{e}^{\mathrm{i}\alpha}$, soit
+\[z'-\omega=\mathrm{e}^{\mathrm{i}\alpha}(z-\omega).\]
+Pour $\mathrm M=\Omega$, on a $\mathrm M'=\Omega$ et l'égalité reste vraie.}
 \texte{\textbf{Partie B}
 
 Dans un repère orthonormal direct du plan complexe $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)${} d'unité graphique $2$~cm, on considère les points $A,~ B,~ C$ et $D$ d'affixes respectives 
@@ -36,10 +42,16 @@ Dans un repère orthonormal direct du plan complexe $\left(\text{O}~;~\overright
   \begin{enumerate}
     \item
     \question{Donner le module et un argument pour, chacun des quatre nombres complexes $z_{A},~z_{B},~z_{C}$ et $z_{D}$.}
+    \reponse{\emph{Données :} $z_A=-\sqrt3-\mathrm{i}$, $z_B=1-\mathrm{i}\sqrt3$, $z_C=\sqrt3+\mathrm{i}$, $z_D=-1+\mathrm{i}\sqrt3$.
+
+Les quatre modules valent 2. En lisant cosinus et sinus :
+\[z_A=2\mathrm{e}^{-5\mathrm{i}\pi/6},\quad z_B=2\mathrm{e}^{-\mathrm{i}\pi/3},\quad z_C=2\mathrm{e}^{\mathrm{i}\pi/6},\quad z_D=2\mathrm{e}^{2\mathrm{i}\pi/3}.\]}
     \item
     \question{Comment construire à la règle et au compas les points $A,~ B,~ C$ et $D$ dans le repère $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)${} ?}
+    \reponse{Les quatre points sont sur le cercle de centre O de rayon 2. C est son point d'ordonnée 1 et d'abscisse positive ; A est diamétralement opposé à C. B est son point d'abscisse 1 et d'ordonnée négative ; D est diamétralement opposé à B.}
     \item
     \question{Quelle est la nature du quadrilatère $ABCD$ ?}
+    \reponse{$z_C=-z_A$ et $z_D=-z_B$ : les diagonales [AC] et [BD] ont le même milieu O. Elles ont la même longueur 4. Enfin $\arg z_B-\arg z_A=\frac{\pi}{2}$ : elles sont perpendiculaires. \textbf{ABCD est un carré.}}
   \end{enumerate}
   \item
   \texte{On considère la rotation $r$ de centre B et d'angle $- \dfrac{\pi}{3}$. Soient $E$ et $F$ les points du plan définis par :
@@ -47,10 +59,27 @@ $E = r(A)$ et $F = r(C)$.}
   \begin{enumerate}
     \item
     \question{Comment construire à la règle et au compas les points $F$ et $E$ dans le repère précédent ?}
+    \reponse{\emph{Données :} $r$ rotation de centre B et d'angle $-\frac{\pi}{3}$ ; $E=r(A)$, $F=r(C)$.
+
+$BE=BA$ et l'angle en B vaut $\frac{\pi}{3}$ : ABE est équilatéral. E est l'intersection des cercles de centres A et B de rayon AB, en choisissant le point pour lequel $\left(\overrightarrow{BA},\overrightarrow{BE}\right)=-\frac{\pi}{3}$. On construit F de même avec le triangle CBF.}
     \item
     \question{Donner l'écriture complexe de $r$.}
+    \reponse{$z'-z_B=\mathrm{e}^{-\mathrm{i}\pi/3}(z-z_B)$.}
     \item
     \question{Déterminer l'affixe du point $E$.}
+    \reponse{$z_A-z_B=(-\sqrt3-1)+\mathrm{i}(\sqrt3-1)$ et $\mathrm{e}^{-\mathrm{i}\pi/3}=\dfrac12-\mathrm{i}\dfrac{\sqrt3}{2}$. En développant :
+\[\mathrm{Re}(z_E-z_B)=\frac{-\sqrt3-1}{2}+\frac{\sqrt3(\sqrt3-1)}{2}=1-\sqrt3,\]
+\[\mathrm{Im}(z_E-z_B)=\frac{\sqrt3-1}{2}+\frac{\sqrt3(\sqrt3+1)}{2}=1+\sqrt3.\]
+En ajoutant $z_B=1-\mathrm{i}\sqrt3$ : $\boxed{z_E=2-\sqrt3+\mathrm{i}}$.
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[very thin,gray!30] (-3,-3) grid (4,2); \draw[->] (-3,0)--(4,0); \draw[->] (0,-3)--(0,2); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (A) at (-1.732,-1); \coordinate (B) at (1,-1.732); \coordinate (C) at (1.732,1); \coordinate (D) at (-1,1.732);
+\coordinate (E) at (0.268,1); \coordinate (F) at (3.732,-1);
+\draw (0,0) circle (2); \draw (A)--(B)--(C)--(D)--cycle; \draw[blue] (A)--(E)--(B); \draw[red] (C)--(F)--(B);
+\fill (A) circle (1.5pt) node[left]{A}; \fill (B) circle (1.5pt) node[below]{B}; \fill (C) circle (1.5pt) node[above right]{C}; \fill (D) circle (1.5pt) node[above left]{D}; \fill (E) circle (1.5pt) node[above]{E}; \fill (F) circle (1.5pt) node[right]{F};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
 \end{enumerate}
 }

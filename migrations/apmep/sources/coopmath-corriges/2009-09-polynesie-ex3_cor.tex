@@ -1,0 +1,50 @@
+% titre: Polynésie, septembre 2009 — Exercice 3 (corrigé)
+
+\begingroup
+\emph{Données :} $\Gamma$ cercle de centre O de rayon 1 ; pour $z\neq0$, $z'=z+\ii-\dfrac1z$.
+
+\medskip\textbf{Question 1.a}\par\nopagebreak
+$\dfrac1{\ii}=-\ii$, donc $a'=\ii+\ii+\ii=3\ii$.
+
+$\dfrac1b=\e^{-\ii\pi/6}$, donc $b-\dfrac1b=2\ii\sin\dfrac{\pi}{6}=\ii$ et $b'=\ii+\ii=2\ii$.
+
+\medskip\textbf{Question 1.b}\par\nopagebreak
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\corrRepere{-2}{2}{-2}{4}
+\draw[blue] (0,0) circle (1);
+\coordinate (A) at (0,1); \coordinate (A1) at (0,3); \coordinate (B) at (30:1); \coordinate (B1) at (0,2);
+\coordinate (E) at (-30:1); \coordinate (F) at (210:1); \coordinate (K) at (0,-1);
+\draw (0,0)--(B)--(B1)--cycle;
+\draw[red,very thick] (K)--(A1);
+\corrPt{A}{A}{left} \corrPt{A1}{A$'$}{right} \corrPt{B}{B}{right} \corrPt{B1}{B$'$}{left}
+\corrPt{E}{E$_1$}{right} \corrPt{F}{E$_2$}{left} \corrPt{K}{C}{below right}
+\node[blue] at (1.2,0.9) {$\Gamma$};
+\end{tikzpicture}
+\end{center}
+
+\medskip\textbf{Question 1.c}\par\nopagebreak
+On a $b=\dfrac{\sqrt3}{2}+\dfrac{\ii}{2}$ et $b'-b=-\dfrac{\sqrt3}{2}+\dfrac32\ii$. On vérifie que
+\[\frac{\sqrt3}{3}\ii\,(b'-b)=-\frac{\ii}{2}+\frac{\sqrt3}{2}\ii^2=-\frac{\sqrt3}{2}-\frac{\ii}{2}=-b.\]
+Comme $b'\neq b$ : $\dfrac{-b}{b'-b}=\dfrac{\sqrt3}{3}\ii$.
+
+\medskip\textbf{Question 1.d}\par\nopagebreak
+Ce quotient est celui des affixes de $\vect{\mathrm{BO}}$ et $\vect{\mathrm{BB'}}$. Il est imaginaire pur : \textbf{OBB$'$ est rectangle en B}, avec $\dfrac{\mathrm{BO}}{\mathrm{BB'}}=\dfrac{\sqrt3}{3}$ (en effet $\mathrm{BO}=1$, $\mathrm{BB'}=\sqrt3$, $\mathrm{OB'}=2$).
+
+\medskip\textbf{Question 2.a}\par\nopagebreak
+On reconnaît une identité remarquable :
+\[\left(z+\frac{\ii}{2}+\frac{\sqrt3}{2}\right)\left(z+\frac{\ii}{2}-\frac{\sqrt3}{2}\right)=\left(z+\frac{\ii}{2}\right)^2-\frac34=z^2+\ii z-\frac14-\frac34=z^2+\ii z-1.\]
+
+\medskip\textbf{Question 2.b}\par\nopagebreak
+Pour $z\neq0$ : $z'=0\iff\dfrac{z^2+\ii z-1}{z}=0\iff z^2+\ii z-1=0$. Un produit est nul si et seulement si l'un des facteurs est nul. (E) est formé des points $\mathrm E_1$ et $\mathrm E_2$ d'affixes
+\[\boxed{\frac{\sqrt3}{2}-\frac{\ii}{2}\quad\text{et}\quad-\frac{\sqrt3}{2}-\frac{\ii}{2}}.\]
+
+\medskip\textbf{Question 2.c}\par\nopagebreak
+Ces deux nombres ont pour module $\sqrt{\frac34+\frac14}=1$ : $\mathrm E_1$ et $\mathrm E_2$ appartiennent à $\Gamma$.
+
+\medskip\textbf{Question 3.a}\par\nopagebreak
+\[z'=\e^{\ii\theta}+\ii-\e^{-\ii\theta}=2\ii\sin\theta+\ii=(2\sin\theta+1)\,\ii.\]
+
+\medskip\textbf{Question 3.b}\par\nopagebreak
+Si $\mathrm M\in\Gamma$, alors $z=\e^{\ii\theta}$ pour un réel $\theta$. Ainsi $z'$ est imaginaire pur et, comme $-1\leqslant\sin\theta\leqslant1$, sa partie imaginaire vérifie $-1\leqslant 2\sin\theta+1\leqslant3$. Donc M$'$ appartient au segment [A$'$C], avec C d'affixe $-\ii$ et A$'$ d'affixe $3\ii$.
+\endgroup

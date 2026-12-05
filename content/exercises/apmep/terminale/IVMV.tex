@@ -31,12 +31,34 @@ B$'$ par $F$ d'affixes respectives $a'$ et $b'$.}
   \begin{enumerate}
     \item
     \question{Calculer $a'$ et $b'$.}
+    \reponse{\emph{Données :} $\Gamma$ cercle de centre O de rayon 1 ; pour $z\neq0$, $z'=z+\mathrm{i}-\dfrac1z$.
+
+$\dfrac1{\mathrm{i}}=-\mathrm{i}$, donc $a'=\mathrm{i}+\mathrm{i}+\mathrm{i}=3\mathrm{i}$.
+
+$\dfrac1b=\mathrm{e}^{-\mathrm{i}\pi/6}$, donc $b-\dfrac1b=2\mathrm{i}\sin\dfrac{\pi}{6}=\mathrm{i}$ et $b'=\mathrm{i}+\mathrm{i}=2\mathrm{i}$.}
     \item
     \question{Placer les points A, A$'$ B et B$'$.}
+    \reponse{\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\draw[very thin,gray!30] (-2,-2) grid (2,4); \draw[->] (-2,0)--(2,0); \draw[->] (0,-2)--(0,4); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw[blue] (0,0) circle (1);
+\coordinate (A) at (0,1); \coordinate (A1) at (0,3); \coordinate (B) at (30:1); \coordinate (B1) at (0,2);
+\coordinate (E) at (-30:1); \coordinate (F) at (210:1); \coordinate (K) at (0,-1);
+\draw (0,0)--(B)--(B1)--cycle;
+\draw[red,very thick] (K)--(A1);
+\fill (A) circle (1.5pt) node[left]{A}; \fill (A1) circle (1.5pt) node[right]{A$'$}; \fill (B) circle (1.5pt) node[right]{B}; \fill (B1) circle (1.5pt) node[left]{B$'$};
+\fill (E) circle (1.5pt) node[right]{E$_1$}; \fill (F) circle (1.5pt) node[left]{E$_2$}; \fill (K) circle (1.5pt) node[below right]{C};
+\node[blue] at (1.2,0.9) {$\Gamma$};
+\end{tikzpicture}
+\end{center}}
     \item
     \question{Démontrer que $\dfrac{-b}{b' - b} = \dfrac{\sqrt{3}}{3}\text{i}$.}
+    \reponse{On a $b=\dfrac{\sqrt3}{2}+\dfrac{\mathrm{i}}{2}$ et $b'-b=-\dfrac{\sqrt3}{2}+\dfrac32\mathrm{i}$. On vérifie que
+\[\frac{\sqrt3}{3}\mathrm{i}\,(b'-b)=-\frac{\mathrm{i}}{2}+\frac{\sqrt3}{2}\mathrm{i}^2=-\frac{\sqrt3}{2}-\frac{\mathrm{i}}{2}=-b.\]
+Comme $b'\neq b$ : $\dfrac{-b}{b'-b}=\dfrac{\sqrt3}{3}\mathrm{i}$.}
     \item
     \question{En déduire la nature du triangle OBB$'$.}
+    \reponse{Ce quotient est celui des affixes de $\overrightarrow{\mathrm{BO}}$ et $\overrightarrow{\mathrm{BB'}}$. Il est imaginaire pur : \textbf{OBB$'$ est rectangle en B}, avec $\dfrac{\mathrm{BO}}{\mathrm{BB'}}=\dfrac{\sqrt3}{3}$ (en effet $\mathrm{BO}=1$, $\mathrm{BB'}=\sqrt3$, $\mathrm{OB'}=2$).}
   \end{enumerate}
   \item
   \texte{On recherche l'ensemble (E) des points du plan $P$ privé du point O qui ont pour image par $F$, le point O.}
@@ -44,19 +66,26 @@ B$'$ par $F$ d'affixes respectives $a'$ et $b'$.}
     \item
     \question{Démontrer que, pour tout nombre complexe $z,$
 		\[ z^2 + \text{i}z - 1 = \left(z + \dfrac{\sqrt{3}}{2} + \dfrac{1}{2}\text{i}\right)\left(z - \dfrac{\sqrt{3}}{2} + \dfrac{1}{2}\text{i}\right).\]}
+    \reponse{On reconnaît une identité remarquable :
+\[\left(z+\frac{\mathrm{i}}{2}+\frac{\sqrt3}{2}\right)\left(z+\frac{\mathrm{i}}{2}-\frac{\sqrt3}{2}\right)=\left(z+\frac{\mathrm{i}}{2}\right)^2-\frac34=z^2+\mathrm{i} z-\frac14-\frac34=z^2+\mathrm{i} z-1.\]}
     \item
     \question{En déduire les affixes des points de l'ensemble (E).}
+    \reponse{Pour $z\neq0$ : $z'=0\iff\dfrac{z^2+\mathrm{i} z-1}{z}=0\iff z^2+\mathrm{i} z-1=0$. Un produit est nul si et seulement si l'un des facteurs est nul. (E) est formé des points $\mathrm E_1$ et $\mathrm E_2$ d'affixes
+\[\boxed{\frac{\sqrt3}{2}-\frac{\mathrm{i}}{2}\quad\text{et}\quad-\frac{\sqrt3}{2}-\frac{\mathrm{i}}{2}}.\]}
     \item
     \question{Démontrer que les points de (E) appartiennent à $\left(\Gamma \right)$.}
+    \reponse{Ces deux nombres ont pour module $\sqrt{\frac34+\frac14}=1$ : $\mathrm E_1$ et $\mathrm E_2$ appartiennent à $\Gamma$.}
   \end{enumerate}
   \item
   \texte{Soit $\theta$ un réel.}
   \begin{enumerate}
     \item
     \question{Démontrer que si $z = \text{e}^{\text{i}\theta}$  alors $z' = (2 \sin \theta +1)\text{i}$.}
+    \reponse{\[z'=\mathrm{e}^{\mathrm{i}\theta}+\mathrm{i}-\mathrm{e}^{-\mathrm{i}\theta}=2\mathrm{i}\sin\theta+\mathrm{i}=(2\sin\theta+1)\,\mathrm{i}.\]}
     \item
     \question{En déduire que si $M$ appartient au cercle $\left(\Gamma \right)$ alors $M'$ appartient au segment [A$'$C] 
 où C a pour affixe $- \text{i}$.}
+    \reponse{Si $\mathrm M\in\Gamma$, alors $z=\mathrm{e}^{\mathrm{i}\theta}$ pour un réel $\theta$. Ainsi $z'$ est imaginaire pur et, comme $-1\leqslant\sin\theta\leqslant1$, sa partie imaginaire vérifie $-1\leqslant 2\sin\theta+1\leqslant3$. Donc M$'$ appartient au segment [A$'$C], avec C d'affixe $-\mathrm{i}$ et A$'$ d'affixe $3\mathrm{i}$.}
   \end{enumerate}
 \end{enumerate}
 }

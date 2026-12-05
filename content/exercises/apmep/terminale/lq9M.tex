@@ -24,22 +24,32 @@ $M'$ et $M''$ d'affixes respectives
     \item
     \question{Déterminer les points $M$ pour lesquels
  $M''= M$.}
+    \reponse{\emph{Données :} M, M$'$, M$''$ d'affixes $z$, $z'=z-2$, $z''=z^2$.
+
+$z^2=z\iff z(z-1)=0$ : les points d'affixes $0$ et $1$.}
     \item
     \question{Déterminer les points $M$ pour lesquels $M'' = M'$.}
+    \reponse{$z^2=z-2\iff z^2-z+2=0$, $\Delta=-7$ : les points d'affixes $\dfrac{1+\mathrm{i}\sqrt7}{2}$ et $\dfrac{1-\mathrm{i}\sqrt7}{2}$.}
   \end{enumerate}
   \item
   \question{Montrer qu'il existe exactement deux points M$_1$ et M$_2$ dont 
 les images M$_1',~\text{M}_1'',~\text{M}_2'$ et  M$_2''$  appartiennent à à
 l'axe des ordonnées. Montrer que leurs affixes sont conjuguées.}
+  \reponse{Avec $z=x+\mathrm{i} y$ : M$'$ est sur l'axe des ordonnées si $x-2=0$ ; M$''$ y est si $\mathrm{Re}(z^2)=x^2-y^2=0$. On obtient $x=2$ et $y=\pm2$ : exactement deux points, d'affixes $2+2\mathrm{i}$ et $2-2\mathrm{i}$, \textbf{conjuguées}.}
   \item
   \texte{On pose $z = x + \text{i}y$ où $x$	et $y$ sont des nombres réels.}
   \begin{enumerate}
     \item
     \question{Exprimer sous forme algébrique le nombre complexe 
 $\dfrac{z'' - z}{z' - z}$.}
+    \reponse{$z'-z=-2$, donc
+\[\frac{z''-z}{z'-z}=\frac{z^2-z}{-2}=\frac{-x^2+y^2+x}{2}+\mathrm{i}\,\frac{y\,(1-2x)}{2}.\]}
     \item
     \question{En déduire l'ensemble E des points $M$ du plan pour lesquels 
 les points $M,~ M'$ et $M''$ sont alignés. Représenter E graphiquement et en couleur.}
+    \reponse{M, M$'$, M$''$ sont alignés si et seulement si ce quotient est réel :
+\[y\,(1-2x)=0\iff y=0\ \text{ou}\ x=\frac12.\]
+E est \textbf{la réunion de l'axe des réels et de la droite d'équation $x=\frac12$}.}
   \end{enumerate}
   \item
   \texte{On pose $z = \sqrt{3}\text{e}^{\text{i}\theta}$ où $\theta \in 
@@ -49,11 +59,33 @@ les points $M,~ M'$ et $M''$ sont alignés. Représenter E graphiquement et en c
     \question{Déterminer l'ensemble $\Gamma$ des points $M$ d'affixe $z$
  ainsi définis  et chacun des ensembles $\Gamma'$ et $\Gamma''$
  des points $M'$ et $M''$	associés à $M$.}
+    \reponse{\emph{Donnée :} $z=\sqrt3\,\mathrm{e}^{\mathrm{i}\theta}$ avec $\theta\in\left[0;\frac{\pi}{2}\right]$.
+
+\begin{itemize}
+\item $\Gamma$ : $|z|=\sqrt3$ et $\arg z\in[0;\frac{\pi}{2}]$ : quart de cercle de centre O et de rayon $\sqrt3$.
+\item $\Gamma'$ : $z'+2=z$ : quart de cercle de centre d'affixe $-2$ et de rayon $\sqrt3$ (image du précédent par le décalage de $-2$).
+\item $\Gamma''$ : $z''=3\,\mathrm{e}^{2\mathrm{i}\theta}$ avec $2\theta\in[0;\pi]$ : demi-cercle supérieur de centre O et de rayon 3.
+\end{itemize}}
     \item
     \question{Représenter $\Gamma,~ \Gamma'$  et $\Gamma''$ sur la figure précédente.}
+    \reponse{Voir la figure ci-dessous : E en vert, $\Gamma$ et $\Gamma'$ en bleu, $\Gamma''$ en rouge.}
     \item
     \question{Dans cette question $\theta = \dfrac{\pi}{6}$. Placer le point M$_3$ obtenu pour cette valeur de $\theta$,  et les points M$_3'$ et M$_3''$ qui lui sont  associés.
 Montrer que le triangle M$_3$M$_3'$M$_3''$  est rectangle. Est-il isocèle ?}
+    \reponse{Pour $\theta=\frac{\pi}{6}$ :
+\[z_3=\frac32+\mathrm{i}\frac{\sqrt3}{2},\quad z_3'=-\frac12+\mathrm{i}\frac{\sqrt3}{2},\quad z_3''=3\mathrm{e}^{\mathrm{i}\pi/3}=\frac32+\mathrm{i}\frac{3\sqrt3}{2}.\]
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[very thin,gray!30] (-4,-1) grid (4,4); \draw[->] (-4,0)--(4,0); \draw[->] (0,-1)--(0,4); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw[blue] (1.732,0) arc (0:90:1.732); \draw[blue] (-0.268,0) arc (0:90:1.732); \draw[red] (3,0) arc (0:180:3);
+\coordinate (M) at (1.5,0.866); \coordinate (P) at (-0.5,0.866); \coordinate (Q) at (1.5,2.598);
+\draw[green!50!black,very thick] (-4,0)--(4,0); \draw[green!50!black,very thick] (0.5,-1)--(0.5,4); \node[green!50!black] at (3.2,-0.4) {E};
+\draw (M)--(P)--(Q)--cycle;
+\fill (M) circle (1.5pt) node[right]{M$_3$}; \fill (P) circle (1.5pt) node[above left]{M$_3'$}; \fill (Q) circle (1.5pt) node[above]{M$_3''$};
+\node[blue] at (1.8,0.4) {$\Gamma$}; \node[blue] at (-1.6,1.9) {$\Gamma'$}; \node[red] at (-2.8,2) {$\Gamma''$};
+\end{tikzpicture}
+\end{center}
+$z_3'-z_3=-2$ est réel et $z_3''-z_3=\mathrm{i}\sqrt3$ est imaginaire pur : \textbf{le triangle est rectangle en M$_3$}. Les côtés de l'angle droit mesurent $2$ et $\sqrt3$ : il \textbf{n'est pas isocèle}.}
   \end{enumerate}
 \end{enumerate}
 }

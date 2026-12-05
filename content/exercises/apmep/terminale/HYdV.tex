@@ -17,16 +17,42 @@
 \begin{enumerate}
   \item
   \question{Écrire $Z$ sous forme algébrique.}
+  \reponse{\emph{Données :} $z_1=\sqrt2+\mathrm{i}\sqrt6$, $z_2=2+2\mathrm{i}$, $Z=\dfrac{z_1}{z_2}$.
+
+On multiplie par le conjugué $2-2\mathrm{i}$, avec $|z_2|^2=8$ :
+\[Z=\frac{(\sqrt2+\mathrm{i}\sqrt6)(2-2\mathrm{i})}{8}=\frac{\sqrt6+\sqrt2}{4}+\mathrm{i}\,\frac{\sqrt6-\sqrt2}{4}.\]}
   \item
   \question{Donner les modules et arguments de $z_{1},~  z_{2}$ et $Z$.}
+  \reponse{$|z_1|=\sqrt{2+6}=2\sqrt2$, avec $\cos\theta=\frac12$ et $\sin\theta=\frac{\sqrt3}{2}$ : $\arg z_1=\dfrac{\pi}{3}$. De même $|z_2|=2\sqrt2$ et $\arg z_2=\dfrac{\pi}{4}$. Par quotient :
+\[|Z|=1,\qquad\arg Z=\frac{\pi}{3}-\frac{\pi}{4}=\frac{\pi}{12}.\]}
   \item
   \question{En déduire $\cos \dfrac{\pi}{12}$ et $\sin \dfrac{\pi}{12}$.}
+  \reponse{On identifie les formes algébrique et trigonométrique de $Z$ :
+\[\boxed{\cos\frac{\pi}{12}=\frac{\sqrt6+\sqrt2}{4}},\qquad\boxed{\sin\frac{\pi}{12}=\frac{\sqrt6-\sqrt2}{4}}.\]}
   \item
   \texte{Le plan est muni d'un repère orthonormal ; on prendra 2~cm comme unité graphique.
 
 On désigne par A, B et C les points d'affixes respectives $z_{1},~ z_{2}$ et $Z$.}
   \question{Placer le point B, puis placer les points A et C en utilisant la règle et le compas (on laissera les traits de construction apparents).}
+  \reponse{B a pour coordonnées $(2;2)$. A et C se construisent par leurs modules et arguments :
+\begin{itemize}
+\item A est sur le cercle de centre O passant par B, avec un angle de $60^\circ$ : on reporte le rayon à partir du point de l'axe des abscisses situé sur ce cercle ;
+\item C est sur le cercle de centre O de rayon 1, avec un angle de $15^\circ$ : on construit $60^\circ$, puis deux bissectrices successives.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+\draw[very thin,gray!30] (-1,-1) grid (3,3); \draw[->] (-1,0)--(3,0); \draw[->] (0,-1)--(0,3); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw[dashed] (-15:2.828) arc (-15:90:2.828); \draw[dashed] (-10:1) arc (-10:90:1);
+\coordinate (A) at (60:2.828); \coordinate (B) at (45:2.828); \coordinate (C) at (15:1);
+\draw (0,0)--(A); \draw (0,0)--(B); \draw[red] (0,0)--(C);
+\draw[blue,dotted] (0,0)--(30:2);
+\fill (A) circle (1.5pt) node[above]{A}; \fill (B) circle (1.5pt) node[above right]{B}; \fill (C) circle (1.5pt) node[right]{C};
+\end{tikzpicture}
+\end{center}}
   \item
   \question{Écrire sous forme algébrique le nombre complexe $Z^{2007}$.}
+  \reponse{$Z=\mathrm{e}^{\mathrm{i}\pi/12}$, donc $Z^{2007}=\mathrm{e}^{2007\mathrm{i}\pi/12}$. Or $\dfrac{2007}{12}=167+\dfrac14$, donc
+\[\frac{2007\pi}{12}=167\pi+\frac{\pi}{4}\equiv\pi+\frac{\pi}{4}\ [2\pi].\]
+\[\boxed{Z^{2007}=-\frac{\sqrt2}{2}-\mathrm{i}\,\frac{\sqrt2}{2}}.\]}
 \end{enumerate}
 }

@@ -25,13 +25,19 @@ On appelle A le  point d'affixe $- 2\text{i}$.
   \question{Déterminer la forme algébrique des affixes $a'$ et $b'$ des points $A'$ et 
 $B'$ associés  respectivement aux points A et  B. Placer ces points sur le 
 dessin.}
+  \reponse{\emph{Données :} A d'affixe $-2\mathrm{i}$ ; $z'=-2\overline z+2\mathrm{i}$.
+
+$a'=-2\times(2\mathrm{i})+2\mathrm{i}=-2\mathrm{i}$ : $\mathrm A'=\mathrm A$. Pour $b=3-2\mathrm{i}$ : $b'=-2(3+2\mathrm{i})+2\mathrm{i}=-6-2\mathrm{i}$.}
   \item
   \question{Montrer que si $M$ appartient à la droite ($\Delta$) d'équation $y = - 
 2$ alors $M'$ appartient aussi à ($\Delta$).}
+  \reponse{Si $\mathrm M\in\Delta$, $z=x-2\mathrm{i}$, donc $z'=-2(x+2\mathrm{i})+2\mathrm{i}=-2x-2\mathrm{i}$ : $\mathrm M'\in\Delta$.}
   \item
   \question{Démontrer que pour tout point $M$ d'affixe $z~, \left|z' + 
 2\text{i}\right| = 2|z + 2\text{i}|$ ; interprétez  géométriquement
 cette égalité.}
+  \reponse{\[z'+2\mathrm{i}=-2\overline z+4\mathrm{i}=-2\,(\overline z-2\mathrm{i})=-2\,\overline{(z+2\mathrm{i})}.\]
+En prenant le module : $|z'+2\mathrm{i}|=2\,|z+2\mathrm{i}|$, c'est-à-dire $\boxed{\mathrm{AM'}=2\,\mathrm{AM}}$.}
   \item
   \texte{Pour tout point $M$ distinct de A on appelle $\theta$ un argument de 
 $z + 2\text{i}$.}
@@ -39,14 +45,31 @@ $z + 2\text{i}$.}
     \item
     \question{Justifier que $\theta$ est une mesure de l'angle 
 $\left(\overrightarrow{u},~\overrightarrow{\text{A}M}\right)$.}
+    \reponse{$z+2\mathrm{i}$ est l'affixe de $\overrightarrow{\mathrm{AM}}$, donc $\theta=\left(\overrightarrow{u},\overrightarrow{\mathrm{AM}}\right)$.}
     \item
     \question{Démontrer que $(z+2\text{i})(z'+2\text{i})$ est un réel négatif ou nul.}
+    \reponse{$(z+2\mathrm{i})(z'+2\mathrm{i})=-2\,(z+2\mathrm{i})\overline{(z+2\mathrm{i})}=-2\,|z+2\mathrm{i}|^2$ : réel négatif ou nul.}
     \item
     \question{En déduire un argument  de $z'+2\text{i}$ en fonction de $\theta$.}
+    \reponse{L'argument de ce produit vaut $\pi$ : $\arg(z'+2\mathrm{i})=\pi-\theta\ [2\pi]$.}
     \item
     \question{Que peut-on en déduire pour les demi-droites [A$M$)  et [A$M'$) ?}
+    \reponse{Les demi-droites [AM) et [AM$'$) sont \textbf{symétriques par rapport à la parallèle à l'axe des ordonnées passant par A}, c'est-à-dire l'axe des ordonnées lui-même.}
   \end{enumerate}
   \item
   \question{En utilisant  les résultats précédents, proposer une construction géométrique du point $M'$ associé au point $M$.}
+  \reponse{\begin{enumerate}
+\item construire M$_1$, symétrique de M par rapport à l'axe des ordonnées ;
+\item placer M$'$ sur $[\mathrm{AM_1})$ tel que $\mathrm{AM'}=2\,\mathrm{AM_1}$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[very thin,gray!30] (-7,-4) grid (4,2); \draw[->] (-7,0)--(4,0); \draw[->] (0,-4)--(0,2); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw[dashed] (3,-2)--(-3,-2)--(-6,-2);
+\coordinate (M) at (2,0); \coordinate (N) at (-2,0); \coordinate (P) at (-4,2); \coordinate (A) at (0,-2);
+\draw (A)--(M); \draw[red] (A)--(P);
+\fill (A) circle (1.5pt) node[below right]{A}; \fill (3,-2) circle (1.5pt) node[below]{B}; \fill (-6,-2) circle (1.5pt) node[below]{B$'$}; \fill (M) circle (1.5pt) node[above right]{M}; \fill (N) circle (1.5pt) node[left]{M$_1$}; \fill (P) circle (1.5pt) node[left]{M$'$};
+\end{tikzpicture}
+\end{center}}
 \end{enumerate}
 }

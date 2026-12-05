@@ -1,0 +1,43 @@
+% titre: Asie, juin 2007 — Exercice 2 (corrigé)
+
+\begingroup
+\emph{Données :} $\lambda\in\C\setminus\{0;1\}$ ; $z_0=0$ et $z_{n+1}=\lambda z_n+\ii$ ; $\mathrm M_n$ a pour affixe $z_n$.
+
+\medskip
+\textbf{Question 1}\par\smallskip
+\textbf{a.} $z_1=\ii$, $z_2=\lambda\ii+\ii=(\lambda+1)\ii$, $z_3=\lambda(\lambda+1)\ii+\ii=(\lambda^2+\lambda+1)\ii$.
+
+\textbf{b.} Par récurrence. Soit $P_n$ : $z_n=\dfrac{\lambda^n-1}{\lambda-1}\,\ii$.
+\begin{itemize}
+	\item \emph{Initialisation :} pour $n=0$, le membre de droite vaut $0=z_0$.
+	\item \emph{Hérédité :} si $P_n$ est vraie, alors
+	\[z_{n+1}=\lambda\,\frac{\lambda^n-1}{\lambda-1}\ii+\ii=\frac{\lambda^{n+1}-\lambda+\lambda-1}{\lambda-1}\ii=\frac{\lambda^{n+1}-1}{\lambda-1}\ii.\]
+\end{itemize}
+Donc $P_n$ est vraie pour tout entier naturel $n$.
+
+\medskip
+\textbf{Question 2 : cas $\lambda=\ii$}\par\smallskip
+\textbf{a.} $\ii^4=1$, donc $z_4=0$.
+
+\textbf{b.} Comme $\ii^4=1$, la formule du 1.b donne $z_{n+4}=\dfrac{\ii^{n+4}-1}{\ii-1}\,\ii=\dfrac{\ii^{n}-1}{\ii-1}\,\ii=z_n$. Par ailleurs, la définition de la suite s'écrit ici $z_{n+1}=\ii z_n+\ii$.
+
+\begin{horsprog}
+	La reconnaissance d'une rotation à partir de $z'=\ii z+\ii$ n'est plus au programme. On la remplace par : « Montrer qu'il existe un point $\Omega$ tel que $\Omega\mathrm M_{n+1}=\Omega\mathrm M_n$ et déterminer l'angle $\left(\vect{\Omega\mathrm M_n},\vect{\Omega\mathrm M_{n+1}}\right)$. »
+\end{horsprog}
+\textbf{c.} On cherche le point invariant : $\omega=\ii\omega+\ii$ donne $\omega=\dfrac{\ii}{1-\ii}=\dfrac{-1+\ii}{2}$. Par différence : $z_{n+1}-\omega=\ii\,(z_n-\omega)$. $\mathrm M_{n+1}$ est l'image de $\mathrm M_n$ par la \textbf{rotation de centre $\Omega$ et d'angle $\frac{\pi}{2}$}. ($\mathrm M_n\neq\Omega$ pour tout $n$, puisque $\mathrm M_0\neq\Omega$.)
+
+\textbf{d.} $z_0=0$, $z_1=\ii$, $z_2=-1+\ii$, $z_3=-1$, $z_4=0$ : les points forment un carré.
+\begin{center}
+	\begin{tikzpicture}[scale=2]
+		\corrRepere{-2}{1}{-1}{2}
+		\draw[blue] (0,0)--(0,1)--(-1,1)--(-1,0)--cycle;
+		\corrPt{0,0}{M$_0$}{above right} \corrPt{0,1}{M$_1$}{above right} \corrPt{-1,1}{M$_2$}{above left} \corrPt{-1,0}{M$_3$}{below left} \corrPt{-0.5,0.5}{$\Omega$}{right}
+	\end{tikzpicture}
+\end{center}
+
+\medskip
+\textbf{Question 3}\par\smallskip
+\textbf{a.} Si $\lambda^k=1$, alors $\lambda^{n+k}=\lambda^n\lambda^k=\lambda^n$, donc d'après la formule de 1.b, $z_{n+k}=z_n$.
+
+\textbf{b.} Réciproque : si $z_{n+k}=z_n$ pour tout $n$, alors en particulier pour $n=0$ : $z_k=z_0=0$. Donc $\dfrac{\lambda^k-1}{\lambda-1}\ii=0$, d'où $\lambda^k=1$.
+\endgroup

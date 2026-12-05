@@ -23,20 +23,50 @@ $z_{\text{D}} =  -2\sqrt{3} + \text{i}( -2 +  \sqrt{3})$.
   \begin{enumerate}
     \item
     \question{Montrer que l'image du point B par la rotation de centre A et d'angle $\dfrac{2\pi}{3}$ est le point D.}
+    \reponse{\emph{Données :} $z_{\mathrm A}=1$, $z_{\mathrm B}=3+4\mathrm{i}$, $z_{\mathrm C}=2\sqrt3+\mathrm{i}(-2-\sqrt3)$, $z_{\mathrm D}=-2\sqrt3+\mathrm{i}(-2+\sqrt3)$.
+
+L'image $z'$ de B par la rotation de centre A et d'angle $\frac{2\pi}{3}$ vérifie
+\[z'-1=\left(-\frac12+\mathrm{i}\frac{\sqrt3}{2}\right)(2+4\mathrm{i})=-1-2\sqrt3+\mathrm{i}(\sqrt3-2).\]
+Donc $z'=-2\sqrt3+\mathrm{i}(-2+\sqrt3)=z_{\mathrm D}$ : l'image de B est D.}
     \item
     \question{En déduire que les points B et D sont sur un cercle $\mathcal{C}$ de centre A dont on déterminera le rayon.}
+    \reponse{Une rotation conserve les distances à son centre : $\mathrm{AD}=\mathrm{AB}=|2+4\mathrm{i}|=2\sqrt5$. B et D sont sur le cercle $\mathcal C$ de centre A et de rayon $2\sqrt5$.}
   \end{enumerate}
   \item
   \texte{Soit F, l'image du point A par l'homothétie de centre B et de rapport $\dfrac{3}{2}$.}
   \begin{enumerate}
     \item
     \question{Montrer que l'affixe $z_{\text{F}}$ du point F est $-2\text{i}$.}
+    \reponse{$\overrightarrow{\mathrm{BF}}=\dfrac32\overrightarrow{\mathrm{BA}}$, donc $z_{\mathrm F}=3+4\mathrm{i}+\dfrac32(-2-4\mathrm{i})=-2\mathrm{i}$.}
     \item
     \question{Montrer que le point F est le milieu du segment [CD].}
+    \reponse{$\dfrac{z_{\mathrm C}+z_{\mathrm D}}{2}=\dfrac{-4\mathrm{i}}{2}=-2\mathrm{i}$ : F est le milieu de [CD].}
     \item
     \question{Montrer que $\dfrac{z_{\text{C}} - z_{\text{F}}}{z_{\text{A}} - z_{\text{F}}} = - \text{i}\sqrt{3}$. En déduire la forme exponentielle de $\dfrac{z_{\text{C}} - z_{\text{F}}}{z_{\text{A}} - z_{\text{F}}}$. 
 
 Déduire des questions précédentes que la droite (AF) est la médiatrice du segment [CD].}
+    \reponse{$z_{\mathrm C}-z_{\mathrm F}=2\sqrt3-\mathrm{i}\sqrt3=\sqrt3\,(2-\mathrm{i})$ et $z_{\mathrm A}-z_{\mathrm F}=1+2\mathrm{i}$. Comme $2-\mathrm{i}=-\mathrm{i}\,(1+2\mathrm{i})$ :
+\[\frac{z_{\mathrm C}-z_{\mathrm F}}{z_{\mathrm A}-z_{\mathrm F}}=-\mathrm{i}\sqrt3=\sqrt3\,\mathrm{e}^{-\mathrm{i}\pi/2}.\]
+Donc $(\mathrm{FC})\perp(\mathrm{FA})$. La droite (AF) est perpendiculaire à (CD) en F, milieu de [CD] : \textbf{(AF) est la médiatrice de [CD]}.
+
+\medskip\textbf{Question 3 -- Programme de construction}\par
+\begin{enumerate}
+\item Tracer le cercle $\mathcal C$ de centre A passant par B.
+\item À partir de B, reporter deux fois le rayon sur $\mathcal C$, dans le sens direct (deux angles de $60^\circ$) : on obtient D.
+\item Construire C, symétrique de D par rapport à F.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\draw[very thin,gray!30] (-5,-5) grid (6,5); \draw[->] (-5,0)--(6,0); \draw[->] (0,-5)--(0,5); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (A) at (1,0); \coordinate (B) at (3,4); \coordinate (C) at (3.464,-3.732);
+\coordinate (D) at (-3.464,-0.268); \coordinate (F) at (0,-2);
+\coordinate (H) at ($(A)!1!60:(B)$);
+\draw[blue] (A) circle (4.472);
+\draw (C)--(D); \draw[red] (B)--(F); \draw[dashed] (B)--(H)--(D);
+\fill (A) circle (1.5pt) node[above right]{A}; \fill (B) circle (1.5pt) node[above right]{B}; \fill (C) circle (1.5pt) node[below right]{C}; \fill (D) circle (1.5pt) node[left]{D}; \fill (F) circle (1.5pt) node[below left]{F}; \fill (H) circle (1.5pt) node[above left]{H};
+\end{tikzpicture}
+\end{center}
+\emph{H est le point intermédiaire du report : $\mathrm{BH}=\mathrm{HD}=\mathrm{AB}$.}}
   \end{enumerate}
   \item
   \question{Proposer un programme de construction pour les points D et C à partir des points A, B et F et réaliser la figure.

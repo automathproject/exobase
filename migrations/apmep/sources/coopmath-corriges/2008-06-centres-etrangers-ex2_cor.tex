@@ -1,0 +1,45 @@
+% titre: Centres étrangers, 17 juin 2008 — Exercice 2 (corrigé)
+
+\begingroup
+\medskip
+\textbf{Question 1}\par\smallskip
+  \emph{Équation :} $z^2+4z+8=0$. $\Delta=16-32=-16$, d'où les solutions $-2+2\ii$ et $-2-2\ii$. Leur module est $\sqrt8=2\sqrt2$ :
+  \[-2\pm2\ii=2\sqrt2\left(\cos\frac{3\pi}{4}\pm\ii\sin\frac{3\pi}{4}\right).\]
+  
+  \medskip
+\textbf{Question 2}\par\smallskip
+  \emph{Données :} $a=2-2\ii$, $b=-a=-2+2\ii$.
+  \begin{horsprog}
+    Rotation d'angle $\frac{\pi}{2}$ et de centre d'affixe $\omega$ : $z'-\omega=\ii\,(z-\omega)$.
+  \end{horsprog}
+  \textbf{a.} $c=\ii b=\ii(-2+2\ii)=-2-2\ii$.
+  
+  \textbf{b.} $d-a=\ii\,(c-a)=\ii\times(-4)=-4\ii$, donc $d=a-4\ii=2-6\ii$.
+  
+  \textbf{c.} $b-a=-4+4\ii$ et $c-d=-4+4\ii$ : $\vect{\mathrm{AB}}=\vect{\mathrm{DC}}$, donc \textbf{ABCD est un parallélogramme}. Ce n'est ni un losange ($\mathrm{AB}=4\sqrt2$, $\mathrm{BC}=4$) ni un rectangle (le quotient $\frac{c-b}{a-b}$ n'est pas imaginaire pur).
+  
+  \medskip
+\textbf{Question 3}\par\smallskip
+  \begin{horsprog}
+    Définition à fournir : pour $\alpha\neq0$, $G_\alpha$ est l'unique point tel que
+    \[\vect{G_\alpha\mathrm A}-\vect{G_\alpha\mathrm B}+\alpha\,\vect{G_\alpha\mathrm C}=\vect0.\]
+    Alors, pour tout point M : $\vect{\mathrm{MA}}-\vect{\mathrm{MB}}+\alpha\vect{\mathrm{MC}}=\alpha\,\vect{\mathrm MG_\alpha}$.
+  \end{horsprog}
+  \textbf{a.} Par Chasles, $\vect{G_\alpha\mathrm A}-\vect{G_\alpha\mathrm B}=\vect{\mathrm{BA}}$. La définition donne $\vect{\mathrm{BA}}+\alpha\,\vect{G_\alpha\mathrm C}=\vect0$, d'où
+  \[\vect{\mathrm CG_\alpha}=\frac1\alpha\,\vect{\mathrm{BA}}.\]
+  \textbf{b.} Lorsque $\alpha$ décrit $\R^*$, le réel $\frac1\alpha$ décrit aussi $\R^*$. L'ensemble est \textbf{la parallèle à (AB) passant par C, privée du point C}. Son équation est $y=-x-4$.
+  
+  \textbf{c.} $d-c=4-4\ii=a-b$ : $\vect{\mathrm{CD}}=\vect{\mathrm{BA}}$, donc $\frac1\alpha=1$ et $\boxed{\alpha=1}$.
+  
+  \medskip
+\textbf{Question 4}\par\smallskip
+  Pour $\alpha=2$ : $z_{G_2}=c+\frac12(a-b)=-2-2\ii+2-2\ii=-4\ii$. La somme vectorielle vaut $2\,\vect{\mathrm MG_2}$. La condition s'écrit $2\,\mathrm MG_2=4\sqrt2$, soit $\mathrm MG_2=2\sqrt2$ : \textbf{cercle de centre $G_2$ et de rayon $2\sqrt2$}. Comme $G_2\mathrm C=|-2+2\ii|=2\sqrt2$, ce cercle passe par C.
+  \begin{center}
+    \begin{tikzpicture}[scale=0.55]
+      \corrRepere{-4}{4}{-7}{3}
+      \coordinate (A) at (2,-2); \coordinate (B) at (-2,2); \coordinate (C) at (-2,-2); \coordinate (D) at (2,-6); \coordinate (G) at (0,-4);
+      \draw (A)--(B)--(C)--(D)--cycle; \draw[red,dashed] (-4,0)--(3,-7); \draw[blue] (G) circle (2.828);
+      \corrPt{A}{A}{right} \corrPt{B}{B}{above} \corrPt{C}{C}{left} \corrPt{D}{D}{right} \corrPt{G}{$G_2$}{right}
+    \end{tikzpicture}
+  \end{center}
+\endgroup

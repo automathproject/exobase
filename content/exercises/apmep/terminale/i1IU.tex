@@ -21,21 +21,44 @@ On construit à l'extérieur du triangle OA$B$, les carrés directs O$DC$A et O$
 \begin{enumerate}
   \item
   \question{Déterminer les affixes $c$ et $d$ des points C et D.}
+  \reponse{\emph{Données :} A d'affixe 1 ; B d'affixe $b$ avec $\mathrm{Im}(b)>0$ ; ODCA et OBEF sont des carrés directs extérieurs au triangle OAB.
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\coordinate (O) at (0,0); \coordinate (A) at (1,0); \coordinate (B) at (0.86,0.78);
+\coordinate (C) at (1,-1); \coordinate (D) at (0,-1); \coordinate (F) at (-0.78,0.86);
+\coordinate (E) at (0.08,1.64); \coordinate (G) at (-0.78,-0.14);
+\draw[->] (-1.2,0)--(1.4,0); \draw[->] (0,-1.2)--(0,1.9);
+\draw (O)--(D)--(C)--(A)--cycle; \draw (O)--(B)--(E)--(F)--cycle;
+\draw[dashed] (F)--(G)--(D);
+\draw[red] (E)--(G)--(C)--cycle;
+\fill (O) circle (1.5pt) node[below left]{O}; \fill (A) circle (1.5pt) node[above right]{A}; \fill (B) circle (1.5pt) node[right]{B}; \fill (C) circle (1.5pt) node[below right]{C};
+\fill (D) circle (1.5pt) node[below left]{D}; \fill (E) circle (1.5pt) node[above]{E}; \fill (F) circle (1.5pt) node[left]{F}; \fill (G) circle (1.5pt) node[left]{G};
+\end{tikzpicture}
+\end{center}
+
+ODCA est un carré de côté $\mathrm{OA}=1$ situé sous l'axe des abscisses : $d=-\mathrm{i}$ et $c=1-\mathrm{i}$.}
   \item
   \texte{On note $r$ la rotation de centre O et d'angle $+\frac{\pi}{2}$.}
   \begin{enumerate}
     \item
     \question{Déterminer l'écriture complexe de $r$.}
+    \reponse{$r$, de centre O et d'angle $\frac{\pi}{2}$ : $z'=\mathrm{e}^{\mathrm{i}\pi/2}z=\mathrm{i} z$.}
     \item
     \question{En déduire que l'affixe $f$ du point $F$ est  $\text{i}b$.}
+    \reponse{Le carré OBEF étant direct, $\mathrm{OF}=\mathrm{OB}$ et $\left(\overrightarrow{\mathrm{OB}},\overrightarrow{\mathrm{OF}}\right)=\frac{\pi}{2}$ : $\mathrm F=r(\mathrm B)$, donc $f=\mathrm{i} b$.}
     \item
     \question{Déterminer l'affixe $e$ du point $E$.}
+    \reponse{$\overrightarrow{\mathrm{BE}}=\overrightarrow{\mathrm{OF}}$, donc $e=b+\mathrm{i} b=(1+\mathrm{i})\,b$.}
   \end{enumerate}
   \item
   \texte{On appelle $G$ le point tel que le quadrilatère O$FG$D soit un parallélogramme.}
   \question{Démontrer que l'affixe $g$ du point $G$ est égal à $\text{i}(b -1)$.}
+  \reponse{OFGD est un parallélogramme : $\overrightarrow{\mathrm{DG}}=\overrightarrow{\mathrm{OF}}$, d'où $g=d+f=-\mathrm{i}+\mathrm{i} b=\mathrm{i}\,(b-1)$.}
   \item
   \question{Démontrer que $\dfrac{e - g}{c - g} = \text{i}$ et en déduire que le triangle $EG$C est rectangle et isocèle.}
+  \reponse{\[e-g=b+\mathrm{i},\qquad c-g=1-\mathrm{i} b,\qquad \mathrm{i}\,(c-g)=\mathrm{i}+b=e-g.\]
+De plus $c\neq g$ car $1-\mathrm{i} b=0$ donnerait $b=-\mathrm{i}$, exclu. Donc $\dfrac{e-g}{c-g}=\mathrm{i}$ : $\mathrm{GE}=\mathrm{GC}$ et $\left(\overrightarrow{\mathrm{GC}},\overrightarrow{\mathrm{GE}}\right)=\frac{\pi}{2}$. \textbf{EGC est rectangle isocèle en G}.}
 \end{enumerate}
 \texte{\begin{tikzpicture}[scale=2.25]
 \draw[line width=1.5pt,-{Stealth[length=2mm]}] (-1.5,0)--(1.5,0);

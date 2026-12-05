@@ -1,0 +1,49 @@
+% titre: Nouvelle-Calédonie, 16 novembre 2006 — Exercice 2 (corrigé)
+
+\begingroup
+\emph{Équation :} (E) $z^3-(4+\ii)z^2+(7+\ii)z-4=0$. \emph{Les parties A et B sont indépendantes.}
+
+\medskip
+\textbf{Partie A, question 1}\par\smallskip
+\textbf{a.} \textbf{Idée :} on cherche un réel $x$ solution. Pour $x$ réel, on sépare parties réelle et imaginaire :
+\[x^3-(4+\ii)x^2+(7+\ii)x-4=(x^3-4x^2+7x-4)+\ii\,(-x^2+x).\]
+Un complexe est nul si et seulement si ses deux parties sont nulles. La partie imaginaire $x(1-x)$ impose $x=0$ ou $x=1$. La partie réelle vaut $-4$ en $0$ et $0$ en $1$. Donc $\boxed{z_1=1}$.
+
+\textbf{b.} On cherche $a$ et $b$ dans
+\[(z-1)(z-2-2\ii)(az+b).\]
+\begin{itemize}
+	\item Le coefficient de $z^3$ est $a$ : donc $a=1$.
+	\item Le terme constant est $(-1)(-2-2\ii)\,b=(2+2\ii)\,b$ : il doit valoir $-4$, d'où
+	\[b=\frac{-4}{2+2\ii}=\frac{-2(1-\ii)}{(1+\ii)(1-\ii)}=-1+\ii.\]
+\end{itemize}
+\textbf{Vérification} (indispensable, car on n'a utilisé que deux coefficients) :
+\[(z-2-2\ii)(z-1+\ii)=z^2-(3+\ii)z+4,\]
+puis $(z-1)\big(z^2-(3+\ii)z+4\big)=z^3-(4+\ii)z^2+(7+\ii)z-4$.
+
+\medskip
+\textbf{Partie A, question 2}\par\smallskip
+Un produit est nul si et seulement si l'un des facteurs est nul : les solutions sont $\boxed{1}$, $\boxed{2+2\ii}$ et $\boxed{1-\ii}$. (Les coefficients n'étant pas réels, les solutions ne sont pas deux à deux conjuguées.)
+
+\medskip
+\textbf{Partie B}\par\smallskip
+\emph{Données :} A, B, C d'affixes $1$, $2+2\ii$, $1-\ii$.
+\begin{center}
+	\begin{tikzpicture}[scale=1.1]
+		\corrRepere{-1}{3}{-2}{3}
+		\draw[blue] (0,0)--(1,-1)--(2,0)--(2,2)--cycle; \draw[dashed] (1,-1)--(2,2);
+		\corrPt{1,0}{A}{above} \corrPt{2,2}{B}{above right} \corrPt{1,-1}{C}{below} \corrPt{2,0}{D}{below right}
+	\end{tikzpicture}
+\end{center}
+\textbf{2.} On multiplie par le conjugué du dénominateur :
+\[\frac{2+2\ii}{1-\ii}=\frac{(2+2\ii)(1+\ii)}{(1-\ii)(1+\ii)}=\frac{4\ii}{2}=2\ii.\]
+Module 2, argument $\dfrac{\pi}{2}$. Ce quotient est celui des affixes de $\vect{\mathrm{OB}}$ et $\vect{\mathrm{OC}}$ : $\dfrac{\mathrm{OB}}{\mathrm{OC}}=2$ et $\left(\vect{\mathrm{OC}},\vect{\mathrm{OB}}\right)=\dfrac{\pi}{2}$. \textbf{OBC est rectangle en O} (non isocèle).
+
+\textbf{3.} (OA) est l'axe des réels. Or $\arg(2+2\ii)=\frac{\pi}{4}$ et $\arg(1-\ii)=-\frac{\pi}{4}$ : $\left(\vect{\mathrm{OC}},\vect{\mathrm{OA}}\right)=\left(\vect{\mathrm{OA}},\vect{\mathrm{OB}}\right)=\frac{\pi}{4}$. \textbf{(OA) est la bissectrice de l'angle $\widehat{\mathrm{BOC}}$.}
+
+\begin{horsprog}
+	Rotation de centre C et d'angle $-\frac{\pi}{2}$ : $z'-c=\e^{-\ii\pi/2}(z-c)=-\ii\,(z-c)$.
+\end{horsprog}
+\textbf{4.} Avec $z=0$ : $d-c=\ii c=\ii(1-\ii)=1+\ii$, donc $d=(1-\ii)+(1+\ii)=\boxed{2}$.
+
+\textbf{5.} La rotation donne $\mathrm{CD}=\mathrm{CO}$ et $(\mathrm{CD})\perp(\mathrm{CO})$. De plus $(\mathrm{OB})\perp(\mathrm{OC})$. Les droites (CD) et (OB), perpendiculaires à (OC), sont parallèles. Comme $\mathrm{CD}=\sqrt2$ et $\mathrm{OB}=2\sqrt2$, ce n'est pas un parallélogramme : \textbf{OCDB est un trapèze rectangle} en O et en C.
+\endgroup

@@ -21,30 +21,52 @@ On considère le point A de ($\mathcal{C}$) d'affixe $z_{\text{A}} = \text{e}^{\
   \question{Déterminer l'affixe $z_{\text{B}}$ du point B image de A par la rotation de centre O et d'angle $\dfrac{2\pi}{3}$.
 
 Déterminer l'affixe $z_{\text{C}}$ du point C image de B par la rotation de centre O et d'angle $\dfrac{2\pi}{3}$.}
+  \reponse{\emph{Données :} $(\mathcal C)$ cercle de centre O et de rayon 1 ; A d'affixe $\mathrm{e}^{\mathrm{i}\pi/3}$.
+
+\textbf{Hors programme actuel.} Rotation de centre O et d'angle $\theta$ : $z'=\mathrm{e}^{\mathrm{i}\theta}z$. Homothétie de centre O et de rapport $k$ : $z'=kz$.
+\[z_{\mathrm B}=\mathrm{e}^{2\mathrm{i}\pi/3}\mathrm{e}^{\mathrm{i}\pi/3}=\mathrm{e}^{\mathrm{i}\pi}=-1,\qquad z_{\mathrm C}=\mathrm{e}^{2\mathrm{i}\pi/3}z_{\mathrm B}=\mathrm{e}^{5\mathrm{i}\pi/3}=\mathrm{e}^{-\mathrm{i}\pi/3}.\]}
   \item
   \begin{enumerate}
     \item
     \question{Justifier que ($\mathcal{C}$) est le cercle circonscrit au triangle ABC. Construire les points A, B et C sur la feuille de papier millimétré.}
+    \reponse{Les trois affixes ont pour module 1 : $\mathrm{OA}=\mathrm{OB}=\mathrm{OC}=1$, donc $(\mathcal C)$ est le cercle circonscrit à ABC.}
     \item
     \question{Quelle est la nature du triangle ABC ? Justifier.}
+    \reponse{$\mathrm{AB}=|-1-\mathrm{e}^{\mathrm{i}\pi/3}|=\left|-\frac32-\mathrm{i}\frac{\sqrt3}{2}\right|=\sqrt3$, $\mathrm{BC}=\left|\frac32-\mathrm{i}\frac{\sqrt3}{2}\right|=\sqrt3$ et $\mathrm{CA}=|\mathrm{i}\sqrt3|=\sqrt3$ : \textbf{ABC est équilatéral}.}
   \end{enumerate}
   \item
   \texte{Soit $h$ l'homothétie de centre O et de rapport $-2$.}
   \begin{enumerate}
     \item
     \question{Compléter la figure en plaçant les points P, Q et R images respectives des points A, B et C par $h$.}
+    \reponse{P, Q, R ont pour affixes $-2z_{\mathrm A}=-1-\mathrm{i}\sqrt3$, $-2z_{\mathrm B}=2$, $-2z_{\mathrm C}=-1+\mathrm{i}\sqrt3$.}
     \item
     \question{Quelle est la nature du triangle PQR? Justifier.}
+    \reponse{Une homothétie de rapport $-2$ multiplie les distances par 2 : $\mathrm{PQ}=\mathrm{QR}=\mathrm{RP}=2\sqrt3$. \textbf{PQR est équilatéral.}
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\draw[very thin,gray!30] (-2,-2) grid (3,2); \draw[->] (-2,0)--(3,0); \draw[->] (0,-2)--(0,2); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (A) at (60:1); \coordinate (B) at (-1,0); \coordinate (C) at (-60:1);
+\coordinate (P) at (-1,-1.732); \coordinate (Q) at (2,0); \coordinate (R) at (-1,1.732);
+\draw (0,0) circle (1); \draw[blue] (A)--(B)--(C)--cycle; \draw[red] (P)--(Q)--(R)--cycle;
+\fill (A) circle (1.5pt) node[above right]{A}; \fill (B) circle (1.5pt) node[above left]{B}; \fill (C) circle (1.5pt) node[below right]{C}; \fill (P) circle (1.5pt) node[below left]{P}; \fill (Q) circle (1.5pt) node[above]{Q}; \fill (R) circle (1.5pt) node[left]{R};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
   \item
   \texte{\emph{Dans cette question le candidat est invité à porter sur sa copie les étapes de sa démarche même si elle n'aboutit pas.}}
   \begin{enumerate}
     \item
     \question{Donner l'écriture complexe de $h$.}
+    \reponse{$h$ : $z'=-2z$.}
     \item
     \question{Calculer $z_{\text{A}} + z_{\text{B}} + z_{\text{C}}$. En déduire que A est le milieu du segment [QR].}
+    \reponse{$z_{\mathrm A}+z_{\mathrm B}+z_{\mathrm C}=\mathrm{e}^{\mathrm{i}\pi/3}+\mathrm{e}^{-\mathrm{i}\pi/3}-1=2\cos\frac{\pi}{3}-1=0$. Donc $z_{\mathrm B}+z_{\mathrm C}=-z_{\mathrm A}$ et
+\[\frac{z_{\mathrm Q}+z_{\mathrm R}}{2}=-(z_{\mathrm B}+z_{\mathrm C})=z_{\mathrm A}.\]
+\textbf{A est le milieu de [QR].}}
     \item
     \question{Que peut-on dire de la droite (QR) par rapport au cercle ($\mathcal{C}$) ?}
+    \reponse{$\mathrm{OQ}=\mathrm{OR}=2$ : dans le triangle isocèle OQR, la médiane (OA) est aussi la hauteur. La droite (QR) est perpendiculaire au rayon [OA] en A : elle est \textbf{tangente à $(\mathcal C)$ en A}.}
   \end{enumerate}
 \end{enumerate}
 }

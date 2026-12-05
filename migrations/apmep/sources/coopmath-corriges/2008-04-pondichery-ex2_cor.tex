@@ -1,0 +1,46 @@
+% titre: Pondichéry, 16 avril 2008 — Exercice 2 (corrigé)
+
+\begingroup
+\medskip
+\textbf{Partie A -- Démonstration de cours}\par\smallskip
+  \begin{horsprog}
+    L'écriture complexe d'une rotation n'est plus un résultat de cours ; la démonstration reste un bon exercice sur le module et l'argument d'un quotient.
+  \end{horsprog}
+  Soit $\mathrm M\neq\Omega$. Par définition, $\mathrm M'=r(\mathrm M)$ signifie
+  \[\Omega\mathrm M'=\Omega\mathrm M\quad\text{et}\quad\left(\vect{\Omega\mathrm M},\vect{\Omega\mathrm M'}\right)=\alpha\ [2\pi].\]
+  D'après le premier résultat admis, cela équivaut à $\left|\dfrac{z'-\omega}{z-\omega}\right|=1$ et $\arg\dfrac{z'-\omega}{z-\omega}=\alpha\ [2\pi]$. D'après le second, à $\dfrac{z'-\omega}{z-\omega}=\e^{\ii\alpha}$, soit
+  \[z'-\omega=\e^{\ii\alpha}(z-\omega).\]
+  Pour $\mathrm M=\Omega$, on a $\mathrm M'=\Omega$ et l'égalité reste vraie.
+  
+  \medskip
+\textbf{Partie B, question 1}\par\smallskip
+  \emph{Données :} $z_A=-\sqrt3-\ii$, $z_B=1-\ii\sqrt3$, $z_C=\sqrt3+\ii$, $z_D=-1+\ii\sqrt3$.
+  
+  \textbf{a.} Les quatre modules valent 2. En lisant cosinus et sinus :
+  \[z_A=2\e^{-5\ii\pi/6},\quad z_B=2\e^{-\ii\pi/3},\quad z_C=2\e^{\ii\pi/6},\quad z_D=2\e^{2\ii\pi/3}.\]
+  \textbf{b.} Les quatre points sont sur le cercle de centre O de rayon 2. C est son point d'ordonnée 1 et d'abscisse positive ; A est diamétralement opposé à C. B est son point d'abscisse 1 et d'ordonnée négative ; D est diamétralement opposé à B.
+  
+  \textbf{c.} $z_C=-z_A$ et $z_D=-z_B$ : les diagonales [AC] et [BD] ont le même milieu O. Elles ont la même longueur 4. Enfin $\arg z_B-\arg z_A=\frac{\pi}{2}$ : elles sont perpendiculaires. \textbf{ABCD est un carré.}
+  
+  \medskip
+\textbf{Question 2}\par\smallskip
+  \emph{Données :} $r$ rotation de centre B et d'angle $-\frac{\pi}{3}$ ; $E=r(A)$, $F=r(C)$.
+  
+  \textbf{a.} $BE=BA$ et l'angle en B vaut $\frac{\pi}{3}$ : ABE est équilatéral. E est l'intersection des cercles de centres A et B de rayon AB, en choisissant le point pour lequel $\left(\vect{BA},\vect{BE}\right)=-\frac{\pi}{3}$. On construit F de même avec le triangle CBF.
+  
+  \textbf{b.} $z'-z_B=\e^{-\ii\pi/3}(z-z_B)$.
+  
+  \textbf{c.} $z_A-z_B=(-\sqrt3-1)+\ii(\sqrt3-1)$ et $\e^{-\ii\pi/3}=\dfrac12-\ii\dfrac{\sqrt3}{2}$. En développant :
+  \[\mathrm{Re}(z_E-z_B)=\frac{-\sqrt3-1}{2}+\frac{\sqrt3(\sqrt3-1)}{2}=1-\sqrt3,\]
+  \[\mathrm{Im}(z_E-z_B)=\frac{\sqrt3-1}{2}+\frac{\sqrt3(\sqrt3+1)}{2}=1+\sqrt3.\]
+  En ajoutant $z_B=1-\ii\sqrt3$ : $\boxed{z_E=2-\sqrt3+\ii}$.
+  \begin{center}
+    \begin{tikzpicture}[scale=1.1]
+      \corrRepere{-3}{4}{-3}{2}
+      \coordinate (A) at (-1.732,-1); \coordinate (B) at (1,-1.732); \coordinate (C) at (1.732,1); \coordinate (D) at (-1,1.732);
+      \coordinate (E) at (0.268,1); \coordinate (F) at (3.732,-1);
+      \draw (0,0) circle (2); \draw (A)--(B)--(C)--(D)--cycle; \draw[blue] (A)--(E)--(B); \draw[red] (C)--(F)--(B);
+      \corrPt{A}{A}{left} \corrPt{B}{B}{below} \corrPt{C}{C}{above right} \corrPt{D}{D}{above left} \corrPt{E}{E}{above} \corrPt{F}{F}{right}
+    \end{tikzpicture}
+  \end{center}
+\endgroup

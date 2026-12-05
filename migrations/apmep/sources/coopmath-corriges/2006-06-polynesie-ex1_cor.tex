@@ -1,0 +1,46 @@
+% titre: Polynésie, juin 2006 — Exercice 1 (corrigé)
+
+\begingroup
+\emph{Données :} A et B d'affixes $1$ et $-1$ ; pour $z\neq-1$, $f$ associe à M le point M$'$ d'affixe $z'=\dfrac{z-1}{z+1}$.
+
+\medskip
+\textbf{Question 1}\par\smallskip
+Pour $z\neq-1$ :
+\[z'=z\iff z-1=z(z+1)\iff z^2=-1.\]
+Les points invariants ont pour affixes $\ii$ et $-\ii$.
+
+\medskip
+\textbf{Question 2}\par\smallskip
+\textbf{a.} $z'-1=\dfrac{(z-1)-(z+1)}{z+1}=\dfrac{-2}{z+1}$, donc $(z'-1)(z+1)=-2$.
+
+\textbf{b.} Le module d'un produit est le produit des modules, l'argument d'un produit la somme des arguments, et $\arg(-2)=\pi$ :
+\[|z'-1|\times|z+1|=2,\qquad\arg(z'-1)+\arg(z+1)=\pi\ [2\pi].\]
+En termes géométriques, pour $\mathrm M\neq\mathrm B$ :
+\[\mathrm{AM'}\times\mathrm{BM}=2,\qquad\left(\vect u,\vect{\mathrm{AM'}}\right)=\pi-\left(\vect u,\vect{\mathrm{BM}}\right)\ [2\pi].\]
+
+\medskip
+\textbf{Question 3}\par\smallskip
+$\mathrm M\in(C)$ signifie $\mathrm{BM}=2$. Alors $\mathrm{AM'}=\dfrac{2}{\mathrm{BM}}=1$ : $\mathrm M'\in(C')$.
+
+\medskip
+\textbf{Question 4}\par\smallskip
+\emph{Données :} P d'affixe $p=-2+\ii\sqrt3$ ; Q d'affixe $q=-\overline p$ ; P$'=f(\mathrm P)$.
+
+\textbf{a.} $p+1=-1+\ii\sqrt3=2\left(-\frac12+\ii\frac{\sqrt3}{2}\right)=2\e^{2\ii\pi/3}$.
+
+\textbf{b.} $\mathrm{BP}=|p+1|=2$ : $\mathrm P\in(C)$.
+
+\textbf{c.} $q=2+\ii\sqrt3$. D'après 2.b :
+\[\left(\vect u,\vect{\mathrm{AP'}}\right)=\pi-\frac{2\pi}{3}=\frac{\pi}{3}.\]
+Or $q-1=1+\ii\sqrt3=2\e^{\ii\pi/3}$ a le même argument : \textbf{A, P$'$ et Q sont alignés}.
+
+\textbf{d.} \textbf{Construction :} Q est le symétrique de P par rapport à l'axe des imaginaires. D'après la question 3, P$'$ est sur $(C')$, et d'après 4.c sur la demi-droite [AQ). Comme $\mathrm{AQ}=2$ et $\mathrm{AP'}=1$, \textbf{P$'$ est le milieu de [AQ]}.
+\begin{center}
+	\begin{tikzpicture}[scale=1.2]
+		\corrRepere{-4}{3}{-2}{3}
+		\coordinate (P) at (-2,1.732); \coordinate (Q) at (2,1.732); \coordinate (R) at (1.5,0.866);
+		\draw (-1,0) circle (2); \draw[blue] (1,0) circle (1); \draw[red] (1,0)--(Q); \draw (-1,0)--(P); \draw[dashed] (P)--(Q);
+		\corrPt{1,0}{A}{below} \corrPt{-1,0}{B}{below} \corrPt{P}{P}{above left} \corrPt{Q}{Q}{above right} \corrPt{R}{P$'$}{right}
+	\end{tikzpicture}
+\end{center}
+\endgroup

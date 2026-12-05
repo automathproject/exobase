@@ -1,0 +1,44 @@
+% titre: Centres étrangers, juin 2005 — Exercice 2 (corrigé)
+
+\begingroup
+\emph{Données :} A et B d'affixes $-1$ et $1$ ; $\mathcal E$ : ensemble des points distincts de A, O, B ; à M d'affixe $z$ on associe N et P d'affixes $z^2$ et $z^3$.
+
+\medskip\textbf{Question 1}\par\smallskip
+On factorise les différences, avec $z\notin\{-1;0;1\}$ :
+\[z^2-z=z(z-1)\neq0,\quad z^3-z^2=z^2(z-1)\neq0,\quad z^3-z=z(z-1)(z+1)\neq0.\]
+\textbf{M, N et P sont deux à deux distincts.}
+
+\medskip\textbf{Question 2}\par\smallskip
+\textbf{a.} D'après le théorème de Pythagore et sa réciproque, MNP est rectangle en P si et seulement si $\mathrm{PM}^2+\mathrm{PN}^2=\mathrm{MN}^2$, soit
+\[|z|^2|z-1|^2|z+1|^2+|z|^4|z-1|^2=|z|^2|z-1|^2.\]
+On divise par $|z|^2|z-1|^2$, qui n'est pas nul : $\boxed{|z+1|^2+|z|^2=1}$.
+
+\textbf{b.} On utilise $|w|^2=w\overline w$ :
+\[(z+1)(\overline z+1)+z\overline z=1\iff2z\overline z+z+\overline z=0\iff z\overline z+\frac{z+\overline z}{2}=0.\]
+En ajoutant $\frac14$ aux deux membres : $\left(z+\dfrac12\right)\left(\overline{z+\dfrac12}\right)=\dfrac14$.
+
+\textbf{c.} Cela signifie $\left|z+\frac12\right|=\frac12$. $\mathcal C$ est \textbf{le cercle de centre d'affixe $-\frac12$ et de rayon $\frac12$, privé de A et de O}.
+
+\medskip\textbf{Question 3}\par\smallskip
+\textbf{a.} $z=r\e^{\ii\alpha}$ donne $z^3=r^3\e^{3\ii\alpha}$. C'est un réel strictement positif si et seulement si $3\alpha=2k\pi$, $k\in\mathbb Z$. Dans $]-\pi;\pi]$ :
+\[\alpha=0,\qquad\alpha=\frac{2\pi}{3},\qquad\alpha=-\frac{2\pi}{3}.\]
+$\mathcal F$ est la réunion de \textbf{trois demi-droites d'origine O, privées de O} ; celle d'argument 0 est aussi privée de B.
+
+\textbf{b.}
+\begin{center}
+\begin{tikzpicture}[scale=2.6]
+	\corrRepere{-2}{2}{-1}{1}
+	\draw[blue] (-0.5,0) circle (0.5); \draw[red,thick] (0,0)--(2,0); \draw[red,thick] (0,0)--(120:1.2); \draw[red,thick] (0,0)--(-120:1.2);
+	\corrPt{-1,0}{A}{above left} \corrPt{1,0}{B}{above} \corrPt{120:0.5}{M$_1$}{above left} \corrPt{-120:0.5}{M$_2$}{below right}
+	\node[blue] at (-1,0.45) {$\mathcal C$}; \node[red] at (1.6,0.2) {$\mathcal F$};
+\end{tikzpicture}
+\end{center}
+\textbf{c.} On cherche les points communs à $\mathcal C$ et $\mathcal F$. Avec $z=r\e^{\ii\alpha}$ :
+\[\left|z+\tfrac12\right|^2=\tfrac14\iff r^2+r\cos\alpha=0\iff r=-\cos\alpha\quad(\text{car }r>0).\]
+\begin{itemize}
+\item Pour $\alpha=0$ : $r=-1$, impossible.
+\item Pour $\alpha=\pm\frac{2\pi}{3}$ : $r=\frac12$.
+\end{itemize}
+Les affixes cherchées sont
+\[\boxed{-\frac14+\ii\frac{\sqrt3}{4}}\qquad\text{et}\qquad\boxed{-\frac14-\ii\frac{\sqrt3}{4}}.\]
+\endgroup

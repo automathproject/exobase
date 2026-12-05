@@ -32,6 +32,9 @@ On considère le point K d'affixe $1+\text{i}$.}
     \question{Placer le point K.}
     \item
     \question{Déterminer l'affixe du point K$'$ image de K par $f$.}
+    \reponse{\emph{Données :} A d'affixe $\mathrm{i}$ ; pour $z\neq\mathrm{i}$, $z'=\dfrac{-z^2}{z-\mathrm{i}}$. Le but est de construire M$'$ à partir de M.
+
+Pour K d'affixe $1+\mathrm{i}$ : $z^2=2\mathrm{i}$ et $z-\mathrm{i}=1$, donc $z_{\mathrm K'}=-2\mathrm{i}$.}
     \item
     \question{Placer le point K$'$.}
   \end{enumerate}
@@ -42,9 +45,13 @@ On considère le point K d'affixe $1+\text{i}$.}
     \texte{On considère le point L d'affixe $\dfrac{\text{i}}{2}$.}
     \question{Déterminer son image L$'$  par $f$. Que remarque-t-
 on ?}
+    \reponse{Pour $z=\frac{\mathrm{i}}{2}$ : $-z^2=\frac14$ et $z-\mathrm{i}=-\frac{\mathrm{i}}{2}$, d'où $z_{\mathrm L'}=\dfrac{1/4}{-\mathrm{i}/2}=\dfrac{\mathrm{i}}{2}$. Le point L est invariant.}
     \item
     \texte{Un point est dit invariant par $f$ s'il est confondu avec son image.}
     \question{Démontrer qu'il existe deux points invariants par $f$ dont on déterminera les affixes.}
+    \reponse{Pour $z\neq\mathrm{i}$ :
+\[z'=z\iff-z^2=z(z-\mathrm{i})\iff 2z^2-\mathrm{i} z=0\iff z(2z-\mathrm{i})=0.\]
+Il y a deux points invariants : O (affixe 0) et L (affixe $\frac{\mathrm{i}}{2}$).}
   \end{enumerate}
   \item
   \texte{\textbf{Un procédé de construction}
@@ -53,13 +60,36 @@ On nomme $G$ l'isobarycentre des points A, $M$, et $M'$, et $g$ l'affixe de $G$.
   \begin{enumerate}
     \item
     \question{Vérifier l'égalité $g = \dfrac{1}{3(z - \text{i} )}$.}
+    \reponse{\textbf{Hors programme actuel.} L'isobarycentre de A, M, M$'$ est ici le \textbf{centre de gravité} du triangle ; son affixe est $g=\dfrac{\mathrm{i}+z+z'}{3}$.
+
+On réduit au même dénominateur, avec $(z+\mathrm{i})(z-\mathrm{i})=z^2+1$ :
+\[\mathrm{i}+z+z'=\frac{(z+\mathrm{i})(z-\mathrm{i})-z^2}{z-\mathrm{i}}=\frac{1}{z-\mathrm{i}},\qquad\text{donc }g=\frac{1}{3(z-\mathrm{i})}.\]}
     \item
     \question{En déduire que : si $M$ est un point du cercle de centre A de rayon $r$ , alors G est un point du cercle de centre O de rayon $\dfrac{1}{3r}$.}
+    \reponse{Si M est sur le cercle de centre A et de rayon $r$, alors $|z-\mathrm{i}|=r$, donc $\mathrm{OG}=|g|=\dfrac{1}{3r}$.}
     \item
     \question{Démontrer que arg $g = - \left(\overrightarrow{u}~  ;~\overrightarrow{\text{A}M}\right)$.}
+    \reponse{$3$ est un réel positif : $\arg g=-\arg(z-\mathrm{i})=-\left(\overrightarrow{u},\overrightarrow{\mathrm{AM}}\right)\ [2\pi]$.}
     \item
     \texte{Sur la feuille annexe, on a marqué un point D sur le cercle de centre A et de rayon $\dfrac{1}{2}.$}
     \question{On nomme D$'$ l'image de D par $f$ . Déduire des questions précédentes la construction du point D$'$ et la réaliser sur \textbf{la figure annexe à rendre avec la copie.}}
+    \reponse{\textbf{Construction}, avec $\mathrm{AD}=\frac12$ :
+\begin{enumerate}
+\item tracer le cercle de centre O de rayon $\frac{1}{3\times1/2}=\frac23$ ;
+\item y placer G avec $\left(\overrightarrow{u},\overrightarrow{\mathrm{OG}}\right)=-\left(\overrightarrow{u},\overrightarrow{\mathrm{AD}}\right)$ ;
+\item placer le milieu J de [AD] ;
+\item le centre de gravité est au tiers de la médiane à partir de J : $\overrightarrow{\mathrm{JD'}}=3\,\overrightarrow{\mathrm{JG}}$.
+\end{enumerate}
+Sur la figure de l'énoncé, $\left(\overrightarrow{u},\overrightarrow{\mathrm{AD}}\right)=\frac{\pi}{6}$ ; la construction est tracée ci-dessous.
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[very thin,gray!30] (-1,-4) grid (3,2); \draw[->] (-1,0)--(3,0); \draw[->] (0,-4)--(0,2); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (A) at (0,1); \coordinate (D) at (0.433,1.25); \coordinate (G) at (0.577,-0.333);
+\coordinate (J) at (0.2165,1.125); \coordinate (E) at (1.299,-3.25);
+\draw (A) circle (0.5); \draw[dashed] (0,0) circle (0.6667); \draw[red] (J)--(E); \draw (A)--(D);
+\fill (A) circle (1.5pt) node[left]{A}; \fill (D) circle (1.5pt) node[above right]{D}; \fill (G) circle (1.5pt) node[right]{G}; \fill (J) circle (1.5pt) node[above]{J}; \fill (E) circle (1.5pt) node[right]{D$'$};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
 \end{enumerate}
 }

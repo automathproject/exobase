@@ -28,8 +28,13 @@ arg$(zz') = \text{arg}(z) + \text{arg}(z')$ à $2k\pi$ près, avec $k$ entier re
 
 arg$\left(\dfrac{z}{z'}\right) = \text{arg}(z)- \text{arg}(z')$ à $2k\pi$
 près, avec $k$ entier relatif.}
+    \reponse{\emph{Prérequis :} $\arg(zz')=\arg z+\arg z'$ et $\arg z=\left(\overrightarrow{u},\overrightarrow{w}\right)$ pour $\overrightarrow{w}$ d'affixe $z\neq0$.
+
+On écrit $z=\dfrac{z}{z'}\times z'$. Le prérequis donne $\arg z=\arg\dfrac{z}{z'}+\arg z'$, d'où $\arg\dfrac{z}{z'}=\arg z-\arg z'\ [2\pi]$.}
     \item
     \question{Démontrer que si A, B, C sont trois points du plan, deux à deux distincts, d'affixes respectives $a,~ b,~ c$, on a : arg$\left(\dfrac{c - a}{b - a}\right)  = \left(\overrightarrow{\text{AB}},~ \overrightarrow{\text{AC}}\right)$ à $2k\pi$ près, avec $k$ entier relatif.}
+    \reponse{A, B, C étant deux à deux distincts :
+\[\arg\frac{c-a}{b-a}=\arg(c-a)-\arg(b-a)=\left(\overrightarrow{u},\overrightarrow{\mathrm{AC}}\right)-\left(\overrightarrow{u},\overrightarrow{\mathrm{AB}}\right)=\left(\overrightarrow{\mathrm{AB}},\overrightarrow{\mathrm{AC}}\right)\ [2\pi].\]}
   \end{enumerate}
   \item
   \texte{On considère l'application $f$ de $\mathcal{P}\verb+\+ \{\text{O}\}$ dans $\mathcal{P}\verb+\+ \{\text{O}\}$ qui, au point $M$ du plan d'affixe $z$, associe le point $M'$ d'affixe $z'$ définie par :  $z'= \dfrac{1}{\overline{z}}$. On appelle U et V les points du plan d'affixes respectives $1$ et i.}
@@ -37,13 +42,23 @@ près, avec $k$ entier relatif.}
     \item
     \question{Démontrer que pour $z \neq 0$, on a arg$\left(z'\right) =  \text{arg}(z)$ à $2k\pi$ près, avec $k$ entier relatif.
  En déduire que, pour tout point $M$ de $\mathcal{P}\verb+\+ \{\text{O}\}$ les points $M$ et $M' = f(M)$ appartiennent à une même demi-droite d'origine O.}
+    \reponse{\emph{Données :} pour $z\neq0$, $z'=\dfrac{1}{\overline z}$ ; U et V d'affixes $1$ et $\mathrm{i}$.
+
+$\arg z'=-\arg\overline z=\arg z\ [2\pi]$ : $\left(\overrightarrow{\mathrm{OM}},\overrightarrow{\mathrm{OM'}}\right)=0$, M et M$'$ sont sur la même demi-droite d'origine O.}
     \item
     \question{Déterminer l'ensemble des points $M$ de $\mathcal{P}\verb+\+ \{\text{O}\}$ tels que $f(M) =  M$.}
+    \reponse{$z'=z\iff z\overline z=1\iff|z|^2=1$ : les points invariants forment le cercle de centre O et de rayon 1.}
     \item
     \texte{$M$ est un point du plan $\mathcal{P}$ distinct de O, U et V, on admet que $M'$ est aussi distinct de O, U et V.}
     \question{Établir l'égalité $\dfrac{z' - 1}{z' - \text{i}}= \dfrac{1}{\text{i}}\left(\dfrac{\overline{z} - 1}{\overline{z} + \text{i}}  \right) = -\text{i}\overline{\left(\dfrac{z - 1}{z - \text{i}} \right)}$.
 
 En déduire une relation entre arg$\left(\dfrac{z' - 1}{z' - \text{i}}\right)$ et  arg$\left(\dfrac{z - 1}{z - \text{i}} \right)$}
+    \reponse{On réduit chaque terme au même dénominateur :
+\[z'-1=\frac{1-\overline z}{\overline z},\qquad z'-\mathrm{i}=\frac{1-\mathrm{i}\overline z}{\overline z}.\]
+De plus $1-\mathrm{i}\overline z=-\mathrm{i}\,(\overline z+\mathrm{i})$. En divisant :
+\[\frac{z'-1}{z'-\mathrm{i}}=\frac{-(\overline z-1)}{-\mathrm{i}(\overline z+\mathrm{i})}=\frac1\mathrm{i}\left(\frac{\overline z-1}{\overline z+\mathrm{i}}\right).\]
+Enfin $\overline{z-\mathrm{i}}=\overline z+\mathrm{i}$ et $\dfrac1\mathrm{i}=-\mathrm{i}$, d'où $-\mathrm{i}\,\overline{\left(\dfrac{z-1}{z-\mathrm{i}}\right)}$. L'argument d'un conjugué étant l'opposé :
+\[\arg\frac{z'-1}{z'-\mathrm{i}}=-\frac{\pi}{2}-\arg\frac{z-1}{z-\mathrm{i}}\ [2\pi].\]}
   \end{enumerate}
   \item
   \begin{enumerate}
@@ -51,8 +66,23 @@ En déduire une relation entre arg$\left(\dfrac{z' - 1}{z' - \text{i}}\right)$ e
     \texte{Soit $z$ un nombre complexe tel que $z \neq 1$ et $z \neq \text{i}$ et soit $M$ le point d'affixe $z$.}
     \question{Démontrer que $M$
 est sur la droite (UV) privée de U et de V si et seulement si  $\dfrac{z - 1}{z - \text{i}}$ est un nombre réel non nul.}
+    \reponse{$z-1$ et $z-\mathrm{i}$ sont les affixes de $\overrightarrow{\mathrm{UM}}$ et $\overrightarrow{\mathrm{VM}}$, non nuls si $\mathrm M\neq\mathrm U,\mathrm V$. Le quotient, non nul, est réel si et seulement si ces vecteurs sont colinéaires, c'est-à-dire $\mathrm M\in(\mathrm{UV})$.}
     \item
     \question{Déterminer l'image par $f$ de la droite (UV) privée de U et de V.}
+    \reponse{\emph{Sens direct.} Si $\mathrm M\in(\mathrm{UV})\setminus\{\mathrm U,\mathrm V\}$, l'argument du quotient vaut $0$ modulo $\pi$. D'après 2.c, $\arg\dfrac{z'-1}{z'-\mathrm{i}}=-\dfrac{\pi}{2}$ modulo $\pi$ : $(\mathrm{M'U})\perp(\mathrm{M'V})$. M$'$ est sur le cercle de diamètre [UV], distinct de U, V. Il est aussi distinct de O, qui n'est l'image d'aucun point (ce cercle passe par O).
+
+\emph{Réciproque.} On a $f(f(\mathrm M))=\mathrm M$, car $\dfrac{1}{\overline{z'}}=z$. Soit N un point du cercle, distinct de O, U, V, et $\mathrm M=f(\mathrm N)$. La relation de 2.c appliquée à N montre que le quotient associé à M est réel : $\mathrm M\in(\mathrm{UV})$, et $\mathrm N=f(\mathrm M)$.
+
+\textbf{L'image est le cercle de diamètre [UV] privé de O, U et V.}
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\draw[very thin,gray!30] (-1,-1) grid (2,2); \draw[->] (-1,0)--(2,0); \draw[->] (0,-1)--(0,2); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw[blue] (0.5,0.5) circle (0.707); \draw (-0.5,1.5)--(1.5,-0.5);
+\coordinate (M) at (1.3,-0.3); \coordinate (N) at (0.73,-0.17);
+\draw[dashed] (0,0)--(M);
+\fill (1,0) circle (1.5pt) node[above right]{U}; \fill (0,1) circle (1.5pt) node[above left]{V}; \fill (M) circle (1.5pt) node[right]{M}; \fill (N) circle (1.5pt) node[below]{M$'$};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
 \end{enumerate}
 }

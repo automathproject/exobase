@@ -17,15 +17,21 @@
   \question{Résoudre dans l'ensemble $\C$ des nombres complexes, l'équation díinconnue $z$ :
 
 \[z^2 - 2\sqrt{3}z + 4 = 0.\]}
+  \reponse{\emph{Équation :} $z^2-2\sqrt3\,z+4=0$. Le discriminant est $\Delta=(-2\sqrt3)^2-16=-4<0$. Les deux solutions sont complexes conjuguées :
+\[z=\frac{2\sqrt3\pm2\mathrm{i}}{2},\qquad\text{soit }\sqrt3+\mathrm{i}\text{ et }\sqrt3-\mathrm{i}.\]}
   \item
   \texte{On considère les points A d'affixe $z_{\text{A}} = \sqrt{3} - \text{i}$, B d'affixe  $z_{\text{B}} = \sqrt{3} + \text{i}$ et C le milieu de [OB] d'affixe $z_{\text{C}}$.}
   \begin{enumerate}
     \item
     \question{Déterminer la forme exponentielle de $z_{\text{A}},~z_{\text{B}}$ et $z_{\text{C}}$.}
+    \reponse{\emph{Données :} A et B d'affixes $\sqrt3-\mathrm{i}$ et $\sqrt3+\mathrm{i}$ ; C milieu de [OB].
+
+$|\sqrt3+\mathrm{i}|=2$, $\cos\theta=\frac{\sqrt3}{2}$, $\sin\theta=\frac12$ : $z_{\mathrm B}=2\mathrm{e}^{\mathrm{i}\pi/6}$. Par conjugaison, $z_{\mathrm A}=2\mathrm{e}^{-\mathrm{i}\pi/6}$. Enfin $z_{\mathrm C}=\frac12z_{\mathrm B}=\mathrm{e}^{\mathrm{i}\pi/6}$.}
     \item
     \question{Sur une figure, placer les points A, B et C, en prenant 2~cm pour unité.}
     \item
     \question{Montrer que le triangle OAB est équilatéral.}
+    \reponse{$\mathrm{OA}=\mathrm{OB}=2$ et $\mathrm{AB}=|z_{\mathrm B}-z_{\mathrm A}|=|2\mathrm{i}|=2$ : OAB est équilatéral.}
   \end{enumerate}
   \item
   \texte{Soit D l'image de C par la rotation $r$ de centre O, d'angle $- \dfrac{\pi}{2}$ et E l'image de D par la translation $t$ de vecteur $2\overrightarrow{v}$.}
@@ -34,12 +40,30 @@
     \question{Placer les points D et E sur une figure.}
     \item
     \question{Montrer que l'affixe $z_{\text{E}}$ du point E vérifie : $z_{\text{E}} = \dfrac{1}{2}\left[1 + \text{i}\left(4 - \sqrt{3}\right)\right]$.}
+    \reponse{\textbf{Hors programme actuel.} Rotation de centre O et d'angle $-\frac{\pi}{2}$ : $z'=\mathrm{e}^{-\mathrm{i}\pi/2}z=-\mathrm{i} z$. Translation de vecteur $2\overrightarrow{v}$ (affixe $2\mathrm{i}$) : $z'=z+2\mathrm{i}$.
+
+\[z_{\mathrm D}=\mathrm{e}^{-\mathrm{i}\pi/2}\mathrm{e}^{\mathrm{i}\pi/6}=\mathrm{e}^{-\mathrm{i}\pi/3}=\frac12-\mathrm{i}\frac{\sqrt3}{2},\qquad z_{\mathrm E}=z_{\mathrm D}+2\mathrm{i}=\frac12\left[1+\mathrm{i}(4-\sqrt3)\right].\]
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+\draw[very thin,gray!30] (-1,-2) grid (3,2); \draw[->] (-1,0)--(3,0); \draw[->] (0,-2)--(0,2); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (A) at (1.732,-1); \coordinate (B) at (1.732,1); \coordinate (C) at (0.866,0.5);
+\coordinate (D) at (0.5,-0.866); \coordinate (E) at (0.5,1.134);
+\draw (0,0)--(A)--(B)--cycle; \draw[blue] (0,0)--(E)--(B); \draw[red,dashed] (A)--(E);
+\fill (A) circle (1.5pt) node[below right]{A}; \fill (B) circle (1.5pt) node[right]{B}; \fill (C) circle (1.5pt) node[below right]{C}; \fill (D) circle (1.5pt) node[below]{D}; \fill (E) circle (1.5pt) node[above]{E};
+\end{tikzpicture}
+\end{center}}
     \item
     \question{Montrer que OE = BE $ = \sqrt{5 - 2\sqrt{3}}$.}
+    \reponse{D'une part :
+\[\mathrm{OE}^2=\frac{1^2+(4-\sqrt3)^2}{4}=\frac{1+16-8\sqrt3+3}{4}=5-2\sqrt3.\]
+D'autre part, $z_{\mathrm E}-z_{\mathrm B}=\left(\frac12-\sqrt3\right)+\mathrm{i}\left(1-\frac{\sqrt3}{2}\right)$, donc
+\[\mathrm{BE}^2=\left(\frac14-\sqrt3+3\right)+\left(1-\sqrt3+\frac34\right)=5-2\sqrt3.\]
+Les longueurs étant positives, $\mathrm{OE}=\mathrm{BE}=\sqrt{5-2\sqrt3}$.}
   \end{enumerate}
   \item
   \question{Montrer que les points A, C et E sont alignés.
 
 \emph{Dans cette question, toute trace de recherche, même incomplète, ou d'initiative, même non fructueuse, sera prise en compte dans l'évaluation.}}
+  \reponse{\textbf{Idée :} utiliser la médiatrice de [OB]. On a $\mathrm{EO}=\mathrm{EB}$, donc E est sur cette médiatrice. Dans le triangle équilatéral OAB, $\mathrm{AO}=\mathrm{AB}$ : A y est aussi. Enfin C est le milieu de [OB]. Les trois points A, C et E sont sur la médiatrice de [OB] : \textbf{ils sont alignés}.}
 \end{enumerate}
 }

@@ -18,16 +18,23 @@
   \question{Placer ces points sur une figure, qui sera complétée au fur et à mesure de l'exercice.}
   \item
   \question{Montrer que $J$ est le centre du cercle $\mathcal{C}$ circonscrit au triangle $ABC$. Préciser le rayon du cercle $\mathcal{C}$.}
+  \reponse{\textbf{Données :} $a=-3-\mathrm{i}$, $b=-2+4\mathrm{i}$, $c=3-\mathrm{i}$, $h=-2$, J d'affixe $\mathrm{i}$.
+
+$|a-\mathrm{i}|=|-3-2\mathrm{i}|=\sqrt{13}$, $|b-\mathrm{i}|=|-2+3\mathrm{i}|=\sqrt{13}$, $|c-\mathrm{i}|=|3-2\mathrm{i}|=\sqrt{13}$. J est équidistant des trois sommets : \textbf{c'est le centre du cercle circonscrit, de rayon $\sqrt{13}$.}}
   \item
   \question{Calculer, sous forme algébrique, le nombre complexe $\dfrac{b-c}{h-a}$. En déduire ques les droites $(AH)$ et $(BC)$ sont perpendiculaires.}
+  \reponse{\[\frac{b-c}{h-a}=\frac{-5+5\mathrm{i}}{1+\mathrm{i}}=\frac{(-5+5\mathrm{i})(1-\mathrm{i})}{2}=5\mathrm{i}.\]
+Ce quotient est imaginaire pur non nul : les vecteurs $\overrightarrow{\mathrm{AH}}$ et $\overrightarrow{\mathrm{CB}}$ sont orthogonaux, donc $(\mathrm{AH})\perp(\mathrm{BC})$.}
 \end{enumerate}
 \texte{Dans la suite de l'exercice, on admet que $H$ est l'orthocentre du triangle $ABC$, c'est-à-dire le point d'intersection des hauteurs du triangle $ABC$.}
 \begin{enumerate}
   \item
   \texte{On note $G$ le centre de gravité du triangle $ABC$.}
   \question{Déterminer l'affixe $g$ du point $G$. Placer $G$ sur la figure.}
+  \reponse{Le centre de gravité a pour affixe $g=\dfrac{a+b+c}{3}=-\dfrac23+\dfrac23\mathrm{i}$.}
   \item
   \question{Montrer que le centre de gravité $G$, le centre du cercle cironcscrit $J$ et l'orthocentre $H$ du triangle $ABC$ sont alignés. Le vérifier sur la figure.}
+  \reponse{$h-\mathrm{i}=-2-\mathrm{i}$ et $g-\mathrm{i}=-\dfrac23-\dfrac13\mathrm{i}$. On constate que $h-\mathrm{i}=3(g-\mathrm{i})$, soit $\overrightarrow{\mathrm{JH}}=3\,\overrightarrow{\mathrm{JG}}$ : \textbf{J, G, H sont alignés} (c'est la \emph{droite d'Euler} du triangle).}
   \item
   \texte{On note $A'$ le milieu de $[BC]$ et $K$ celui de $[AH]$. Le point $A'$ a pour affixe 
 
@@ -35,8 +42,21 @@ $a'=\dfrac12+\dfrac32\text{i}$.}
   \begin{enumerate}
     \item
     \question{Déterminer l'affixe du point $K$.}
+    \reponse{K est le milieu de [AH] : $k=\dfrac{a+h}{2}=-\dfrac52-\dfrac12\mathrm{i}$.}
     \item
     \question{Démontrer que le quadrilatère $KHA'J$ est un  parallélogramme.}
+    \reponse{$h-k=\dfrac12+\dfrac12\mathrm{i}$ et $a'-\mathrm{i}=\dfrac12+\dfrac12\mathrm{i}$. Donc $\overrightarrow{\mathrm{KH}}=\overrightarrow{\mathrm{JA'}}$ : \textbf{KHA$'$J est un parallélogramme}.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[very thin,gray!30] (-4,-3) grid (4,5); \draw[->] (-4,0)--(4,0); \draw[->] (0,-3)--(0,5); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw (0,1) circle (3.606);
+\draw (-3,-1)--(-2,4)--(3,-1)--cycle;
+\draw[blue] (-2,0)--(0,1);
+\draw[red,dashed] (-2.5,-0.5)--(-2,0)--(0.5,1.5)--(0,1)--cycle;
+\fill (-3,-1) circle (1.5pt) node[below left]{A}; \fill (-2,4) circle (1.5pt) node[above left]{B}; \fill (3,-1) circle (1.5pt) node[below right]{C}; \fill (-2,0) circle (1.5pt) node[above left]{H};
+\fill (0,1) circle (1.5pt) node[below right]{J}; \fill (-0.667,0.667) circle (1.5pt) node[above]{G}; \fill (0.5,1.5) circle (1.5pt) node[above right]{A$'$}; \fill (-2.5,-0.5) circle (1.5pt) node[left]{K};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
 \end{enumerate}
 }

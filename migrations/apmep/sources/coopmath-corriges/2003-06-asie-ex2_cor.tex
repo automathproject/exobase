@@ -1,0 +1,35 @@
+% titre: Asie, juin 2003 — Exercice 2 (corrigé)
+
+\begingroup
+\medskip\textbf{Question 1}\par\smallskip
+\textbf{a.} En développant avec $z=x+\ii y$ :
+\[x'=x^2-y^2-2x+2y,\qquad y'=2xy-2x-2y.\]
+\textbf{b.} $z'$ est réel si $y'=0$, soit $y(x-1)=x$. Pour $x=1$ c'est impossible. Donc $y=\dfrac{x}{x-1}$ : $\mathcal H$ est la courbe de \textbf{$h:x\mapsto\dfrac{x}{x-1}$} sur $\R\setminus\{1\}$.
+
+\medskip\textbf{Question 2}\par\smallskip
+Pour $a=2+2\ii$ : $|a|=2\sqrt2$ et $h(2)=2$ : A appartient à $\Gamma$ et à $\mathcal H$.
+
+\medskip\textbf{Question 3}\par\smallskip
+\emph{Données :} $R$ rotation de centre O d'angle $\frac{2\pi}{3}$ ; $\mathrm B=R(\mathrm A)$, $R(\mathrm C)=\mathrm A$. On note $\mathrm j=\e^{2\ii\pi/3}$.
+
+\textbf{a.} $b=\mathrm j a$ et $c=\mathrm j^2a$ (car $\mathrm j^3=1$). Donc $R(\mathrm B)$ a pour affixe $\mathrm j^2a=c$. $R$ transforme OAB en OBC puis OBC en OCA : les trois triangles sont isométriques.
+
+\textbf{b.} Il en résulte $\mathrm{AB}=\mathrm{BC}=\mathrm{CA}$ : \textbf{ABC est équilatéral}.
+
+\textbf{c.} $|b|=|c|=|a|$ : B, C $\in\Gamma$. En remarquant que $z'=z^2-az$ et $a^2=8\ii$ :
+\[b'=a^2(\mathrm j^2-\mathrm j)=8\ii\times(-\ii\sqrt3)=8\sqrt3,\qquad c'=a^2(\mathrm j^4-\mathrm j^2)=8\ii\times\ii\sqrt3=-8\sqrt3.\]
+Ces nombres sont réels : B, C $\in\mathcal H$.
+
+\textbf{d.} $b=(-1-\sqrt3)+\ii\,(\sqrt3-1)$ et $c=(\sqrt3-1)+\ii\,(-1-\sqrt3)$.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\corrRepere{-4}{5}{-4}{5}
+\draw (0,0) circle (2.828);
+\draw[blue,domain=-4:0.8,samples=60] plot (\x,{\x/(\x-1)});
+\draw[blue,domain=1.26:5,samples=60] plot (\x,{\x/(\x-1)});
+\coordinate (A) at (2,2); \coordinate (B) at (-2.732,0.732); \coordinate (C) at (0.732,-2.732);
+\draw[red] (A)--(B)--(C)--cycle;
+\corrPt{A}{A}{above right} \corrPt{B}{B}{above left} \corrPt{C}{C}{below right}
+\end{tikzpicture}
+\end{center}
+\endgroup

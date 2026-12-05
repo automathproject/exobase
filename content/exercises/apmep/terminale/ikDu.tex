@@ -20,12 +20,30 @@ La droite (OA) coupe le cercle $\Gamma$ en deux points H et K tels que OH $<$  O
   \begin{enumerate}
     \item
     \question{Faire une figure en prenant 1~cm comme unité graphique.}
+    \reponse{\emph{Données :} A, B, C d'affixes $2+2\mathrm{i}$, $2\mathrm{i}$, $2$ ; $\Gamma$ cercle de centre A et de rayon 2 ; la droite (OA) coupe $\Gamma$ en H et K avec $\mathrm{OH}<\mathrm{OK}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+\draw[very thin,gray!30] (-6,-1) grid (5,6); \draw[->] (-6,0)--(5,0); \draw[->] (0,-1)--(0,6); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (A) at (2,2); \coordinate (H) at (45:0.828); \coordinate (K) at (45:4.828);
+\coordinate (K1) at (135:0.828); \coordinate (H1) at (135:4.828);
+\draw (A) circle (2); \draw (0,0)--(K); \draw (0,0)--(H1);
+\draw[dashed,blue] (135:0.828) arc (135:45:0.828); \draw[dashed,blue] (135:4.828) arc (135:45:4.828);
+\fill (A) circle (1.5pt) node[above left]{A}; \fill (0,2) circle (1.5pt) node[above left]{B}; \fill (2,0) circle (1.5pt) node[below]{C};
+\fill (H) circle (1.5pt) node[right]{H}; \fill (K) circle (1.5pt) node[above]{K}; \fill (K1) circle (1.5pt) node[left]{K$'$}; \fill (H1) circle (1.5pt) node[above]{H$'$};
+\fill (-2,0) circle (1.5pt) node[below]{C$'$};
+\end{tikzpicture}
+\end{center}}
     \item
     \question{Calculer la longueur OA. En déduire les longueurs OK et OH.}
+    \reponse{$\mathrm{OA}=|2+2\mathrm{i}|=\sqrt{4+4}=2\sqrt2$. La droite (OA) passe par le centre A : H et K sont donc diamétralement opposés, avec $\mathrm{AH}=\mathrm{AK}=2$. Comme $\mathrm{OA}>2$, O est extérieur au cercle et
+\[\mathrm{OK}=\mathrm{OA}+2=2\sqrt2+2,\qquad\mathrm{OH}=\mathrm{OA}-2=2\sqrt2-2.\]}
     \item
     \question{Justifier, à l'aide des notions de module et d'argument d'un nombre complexe, que
 
 \[z_{\text{K}} = \left(2\sqrt{2}+2\right)\text{e}^{\text{i}\frac{\pi}{4}} \quad 	z_{\text{H}} = \left(2\sqrt{2}- 2\right)\text{e}^{\text{i}\frac{\pi}{4}}.\]}
+    \reponse{H et K sont sur la demi-droite [OA) : $\arg z_{\mathrm H}=\arg z_{\mathrm K}=\arg(2+2\mathrm{i})=\dfrac{\pi}{4}$. Un complexe de module $r$ et d'argument $\theta$ s'écrit $r\mathrm{e}^{\mathrm{i}\theta}$, donc
+\[z_{\mathrm K}=(2\sqrt2+2)\,\mathrm{e}^{\mathrm{i}\pi/4},\qquad z_{\mathrm H}=(2\sqrt2-2)\,\mathrm{e}^{\mathrm{i}\pi/4}.\]}
   \end{enumerate}
   \item
   \texte{\textbf{Dans toute la suite}, on considère l'application $f$ du plan qui à tout point $M$ d'affixe $z \neq 0$ associe le point $M'$ d'affixe $z'$ telle que :
@@ -34,27 +52,46 @@ La droite (OA) coupe le cercle $\Gamma$ en deux points H et K tels que OH $<$  O
   \begin{enumerate}
     \item
     \question{Déterminer et placer les points images de B et C par $f$.}
+    \reponse{\emph{Donnée :} pour $z\neq0$, $f$ associe à M(z) le point M$'$ d'affixe $z'=\dfrac{-4}{z}$.
+
+$z_{\mathrm B'}=\dfrac{-4}{2\mathrm{i}}=\dfrac{-2}{\mathrm{i}}=2\mathrm{i}$ : B est sa propre image. $z_{\mathrm C'}=\dfrac{-4}{2}=-2$.}
     \item
     \texte{On dit qu'un point est invariant par $f$ s'il est confondu avec son image.}
     \question{Déterminer les points invariants par $f$.}
+    \reponse{M est invariant si $z'=z$ :
+\[\frac{-4}{z}=z\iff z^2=-4=(2\mathrm{i})^2\iff z=2\mathrm{i}\ \text{ou}\ z=-2\mathrm{i}.\]
+Les points invariants sont B et le point d'affixe $-2\mathrm{i}$.}
   \end{enumerate}
   \item
   \begin{enumerate}
     \item
     \question{Montrer que pour tout point $M$ distinct de O, on a :
 \[\text{O}M  \times \text{O}M' = 4.\]}
+    \reponse{Le module d'un quotient est le quotient des modules : $\mathrm{OM'}=\dfrac{|-4|}{|z|}=\dfrac{4}{\mathrm{OM}}$, donc $\mathrm{OM}\times\mathrm{OM'}=4$.}
     \item
     \question{Déterminer arg$\left(z'\right)$ en fonction de arg$(z)$.}
+    \reponse{L'argument d'un quotient est la différence des arguments : $\arg z'=\arg(-4)-\arg z=\pi-\arg z\ [2\pi]$.}
   \end{enumerate}
   \item
   \texte{Soient K$'$ et H$'$ les images respectives de K et H par $f$.}
   \begin{enumerate}
     \item
     \question{Calculer OK$'$ et OH$'$.}
+    \reponse{On utilise la question 3.a puis on multiplie par la quantité conjuguée :
+\[\mathrm{OK'}=\frac{4}{2\sqrt2+2}=\frac{2}{\sqrt2+1}=\frac{2(\sqrt2-1)}{2-1}=2\sqrt2-2.\]
+De même $\mathrm{OH'}=\dfrac{4}{2\sqrt2-2}=2\sqrt2+2$. On remarque : $\mathrm{OK'}=\mathrm{OH}$ et $\mathrm{OH'}=\mathrm{OK}$.}
     \item
     \question{Démontrer que $z_{\text{K}'} = \left(2\sqrt{2} - 2\right)\text{e}^{\text{i}\frac{3\pi}{4}}$ et $z_{\text{H}'} = \left(2\sqrt{2} + 2\right)\text{e}^{\text{i}\frac{3\pi}{4}}$.}
+    \reponse{D'après 3.b, $\arg z_{\mathrm K'}=\arg z_{\mathrm H'}=\pi-\dfrac{\pi}{4}=\dfrac{3\pi}{4}$. D'où
+\[z_{\mathrm K'}=(2\sqrt2-2)\,\mathrm{e}^{3\mathrm{i}\pi/4},\qquad z_{\mathrm H'}=(2\sqrt2+2)\,\mathrm{e}^{3\mathrm{i}\pi/4}.\]}
     \item
     \question{Expliquer comment construire les points K$'$ et H$'$ en utilisant uniquement la règle et le compas à partir des points K et H. Réaliser la construction.}
+    \reponse{\textbf{Construction à la règle et au compas :}
+\begin{enumerate}
+\item tracer la perpendiculaire à (OA) passant par O, et garder la demi-droite du deuxième quadrant (angle $\frac{3\pi}{4}$) ;
+\item le cercle de centre O passant par H la coupe en K$'$ ;
+\item le cercle de centre O passant par K la coupe en H$'$.
+\end{enumerate}}
   \end{enumerate}
 \end{enumerate}
 }

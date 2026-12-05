@@ -16,6 +16,7 @@
   \question{Résoudre dans l'ensemble des nombres complexes, l'équation 
 
 \[z^2  - 6z + 13 = 0.\]}
+  \reponse{\emph{Équation :} $z^2-6z+13=0$. $\Delta=36-52=-16=(4\mathrm{i})^2$. Les solutions sont $\dfrac{6\pm4\mathrm{i}}{2}$, soit $3+2\mathrm{i}$ et $3-2\mathrm{i}$.}
   \item
   \texte{Le plan complexe est rapporté à un repère orthonormal direct $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)${}
  d'unité graphique 1~cm. On considère les points A, B, C d'affixes respectives 
@@ -24,20 +25,41 @@
   \question{Faire une figure et placer les points A, B, C.}
   \item
   \question{Montrer que OABC est un parallélogramme.}
+  \reponse{\emph{Données :} A, B, C d'affixes $a=3-2\mathrm{i}$, $b=3+2\mathrm{i}$, $c=4\mathrm{i}$.
+
+OABC est un parallélogramme si et seulement si $\overrightarrow{\mathrm{OA}}=\overrightarrow{\mathrm{CB}}$. Les affixes sont $a-0=3-2\mathrm{i}$ et $b-c=3-2\mathrm{i}$ : elles sont égales, donc \textbf{OABC est un parallélogramme}.
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+\draw[very thin,gray!30] (-2,-3) grid (5,5); \draw[->] (-2,0)--(5,0); \draw[->] (0,-3)--(0,5); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (A) at (3,-2); \coordinate (B) at (3,2); \coordinate (C) at (0,4); \coordinate (W) at (1.5,1);
+\draw (0,0)--(A)--(B)--(C)--cycle; \draw[blue] (W) circle (3);
+\fill (A) circle (1.5pt) node[below right]{A}; \fill (B) circle (1.5pt) node[right]{B}; \fill (C) circle (1.5pt) node[above left]{C}; \fill (W) circle (1.5pt) node[below]{$\Omega$};
+\end{tikzpicture}
+\end{center}}
   \item
   \question{Déterminer l'affïxe du point $\Omega $, centre du parallélogramme OABC.}
+  \reponse{Le centre $\Omega$ est le milieu de la diagonale [OB] : $\omega=\dfrac b2=\dfrac32+\mathrm{i}$. (Contrôle avec l'autre diagonale : $\frac{a+c}{2}=\frac32+\mathrm{i}$.)}
   \item
   \question{Déterminer et tracer l'ensemble des points $M$ du plan tels que 
 
 $\left\| \overrightarrow{M\text{O}}  + \overrightarrow{M\text{A}}  + \overrightarrow{M\text{B}}  + \overrightarrow{M\text{C}} \right\| = 12$.}
+  \reponse{$\Omega$ est le milieu de [OB] et de [AC], donc $\overrightarrow{\Omega\mathrm O}+\overrightarrow{\Omega\mathrm B}=\overrightarrow{0}$ et $\overrightarrow{\Omega\mathrm A}+\overrightarrow{\Omega\mathrm C}=\overrightarrow{0}$. On introduit $\Omega$ dans chaque vecteur par la relation de Chasles :
+\[\overrightarrow{\mathrm{MO}}+\overrightarrow{\mathrm{MA}}+\overrightarrow{\mathrm{MB}}+\overrightarrow{\mathrm{MC}}=4\,\overrightarrow{\mathrm M\Omega}.\]
+La condition devient $4\,\mathrm M\Omega=12$, soit $\mathrm M\Omega=3$ : \textbf{cercle de centre $\Omega$ et de rayon 3}.}
   \item
   \texte{Soit $M$ un point de la droite (AB). On désigne par $\beta $
  la partie imaginaire de l'affixe du point $M$. On note $N$ l'image du point $M$ par la rotation de centre $\Omega $ et d'angle $\dfrac{\pi }{2}$.}
   \begin{enumerate}
     \item
     \question{Montrer que $N$ a pour affixe $\dfrac{5}{2} - \beta  + \dfrac{5}{2}\text{i}$.}
+    \reponse{\textbf{Hors programme actuel.} Rotation de centre $\Omega$ et d'angle $\frac{\pi}{2}$ : $z_{\mathrm N}-\omega=\mathrm{i}\,(z_{\mathrm M}-\omega)$.
+
+A et B ont la même abscisse 3 : $z_{\mathrm M}=3+\mathrm{i}\beta$. Alors
+\[z_{\mathrm N}-\omega=\mathrm{i}\left(\frac32+\mathrm{i}(\beta-1)\right)=(1-\beta)+\frac32\mathrm{i},\]
+et en ajoutant $\omega$ : $z_{\mathrm N}=\dfrac52-\beta+\dfrac52\mathrm{i}$.}
     \item
     \question{Comment choisir $\beta $ pour que $N$ appartienne à la droite (BC) ?}
+    \reponse{La droite (BC) passe par $\mathrm C(0;4)$ et $\mathrm B(3;2)$ : elle a pour équation $y=4-\frac23x$. N a pour ordonnée $\frac52$, donc N est sur (BC) si $\frac52=4-\frac23x$, soit $x=\frac94$. Il faut donc $\frac52-\beta=\frac94$ : $\boxed{\beta=\dfrac14}$.}
   \end{enumerate}
 \end{enumerate}
 }

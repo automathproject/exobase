@@ -33,14 +33,24 @@ La figure est donnée en annexe  (figure 1).}
     \question{Exprimer $\dfrac{- a}{b - a}$ sous forme algébrique.}
     \item
     \question{En déduire que OAB est un triangle rectangle isocèle en A.}
+    \reponse{\emph{Données :} $a=1+\mathrm{i}\sqrt3$ et $b=1-\sqrt3+(1+\sqrt3)\mathrm{i}$.
+
+On a $b-a=-\sqrt3+\mathrm{i}$. En multipliant par le conjugué :
+\[\frac{-a}{b-a}=\frac{(-1-\mathrm{i}\sqrt3)(-\sqrt3-\mathrm{i})}{3+1}=\frac{4\mathrm{i}}{4}=\mathrm{i}.\]
+C'est le quotient des affixes de $\overrightarrow{\mathrm{AO}}$ et $\overrightarrow{\mathrm{AB}}$ : $\mathrm{AO}=\mathrm{AB}$ et $(\mathrm{AO})\perp(\mathrm{AB})$. \textbf{OAB est rectangle isocèle en A.}}
   \end{enumerate}
   \item
   \question{Démontrer que $c = -2$. On admet que $d = -2 - 2\text{i}$.}
+  \reponse{$a=2\,\mathrm{e}^{\mathrm{i}\pi/3}$, donc $c=\mathrm{e}^{2\mathrm{i}\pi/3}\,a=2\,\mathrm{e}^{\mathrm{i}\pi}=-2$. On admet $d=-2-2\mathrm{i}$.}
   \begin{enumerate}
     \item
     \question{Montrer que la droite (AC) a pour équation $y = \dfrac{\sqrt{3}}{3}(x+ 2)$.}
+    \reponse{La droite (AC), avec $\mathrm A(1;\sqrt3)$ et $\mathrm C(-2;0)$, a pour coefficient directeur $\dfrac{\sqrt3}{3}$ et passe par C : $y=\dfrac{\sqrt3}{3}(x+2)$.}
     \item
     \question{Démontrer que le milieu du segment [BD] appartient à la droite (AC).}
+    \reponse{Le milieu de [BD] a pour coordonnées $\left(\dfrac{-1-\sqrt3}{2};\dfrac{\sqrt3-1}{2}\right)$. Or
+\[\frac{\sqrt3}{3}\left(\frac{-1-\sqrt3}{2}+2\right)=\frac{\sqrt3}{3}\times\frac{3-\sqrt3}{2}=\frac{\sqrt3-1}{2}.\]
+Ce milieu appartient bien à (AC).}
   \end{enumerate}
 \end{enumerate}
 \texte{\textbf{Partie B : étude du cas général}
@@ -57,17 +67,40 @@ L'objectif est de démontrer que la droite (AA$'$) coupe le segment [BB$'$] en s
 \begin{enumerate}
   \item
   \question{Exprimer $a'$ en fonction de $a$ et $\theta$ et $b'$ en fonction de $b$ et $\theta$.}
+  \reponse{$a'=\mathrm{e}^{\mathrm{i}\theta}a$ et $b'=\mathrm{e}^{\mathrm{i}\theta}b$.}
   \item
   \texte{Soit P le point d'affixe $p$ milieu de [AA$'$] et Q le point d'affixe $q$ milieu de [BB$'$].}
   \begin{enumerate}
     \item
     \question{Exprimer $p$ en fonction de $a$ et $\theta$ puis $q$ en fonction de $b$ et $\theta$.}
+    \reponse{$p=\dfrac{a+a'}{2}=\dfrac{(1+\mathrm{e}^{\mathrm{i}\theta})\,a}{2}$ et $q=\dfrac{(1+\mathrm{e}^{\mathrm{i}\theta})\,b}{2}$.
+
+\textbf{Attention.} Pour $\theta=\pi$, $1+\mathrm{e}^{\mathrm{i}\theta}=0$ : $\mathrm P=\mathrm Q=\mathrm O$ et le quotient de la question b n'existe pas. Il faut supposer $\theta\neq\pi$, ce que l'énoncé oublie. Le résultat final reste vrai : la droite (AA$'$) passe alors par O, milieu de [BB$'$].}
     \item
     \question{Démontrer que $\dfrac{-p}{q - p} = \dfrac{- a}{b - a}$.}
+    \reponse{Pour $\theta\neq\pi$, le facteur non nul $\dfrac{1+\mathrm{e}^{\mathrm{i}\theta}}{2}$ se simplifie : $\dfrac{-p}{q-p}=\dfrac{-a}{b-a}$.}
     \item
     \question{En déduire que la droite (OP) est perpendiculaire à la droite (PQ).}
+    \reponse{Ce quotient vaut $\mathrm{i}$ : $(\mathrm{PO})\perp(\mathrm{PQ})$.}
     \item
     \question{Démontrer que le point Q appartient à la droite (AA$'$).}
+    \reponse{$\mathrm{OA}=\mathrm{OA'}$ : le triangle OAA$'$ est isocèle en O (ou aplati), et la droite (OP), qui joint O au milieu de [AA$'$], est perpendiculaire à (AA$'$). Les droites (PQ) et (AA$'$) passent toutes deux par P et sont perpendiculaires à (OP) : elles sont confondues. Donc $\mathrm Q\in(\mathrm{AA'})$.
+
+\textbf{Conclusion :} la droite (AA$'$) coupe le segment [BB$'$] en son milieu.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\draw[very thin,gray!30] (-3,-1) grid (2,3); \draw[->] (-3,0)--(2,0); \draw[->] (0,-1)--(0,3); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (A) at (60:2); \coordinate (B) at (-0.732,2.732);
+\coordinate (A1) at (160:2); \coordinate (B1) at ($(0,0)!1!100:(B)$);
+\coordinate (P) at ($(A)!0.5!(A1)$); \coordinate (Q) at ($(B)!0.5!(B1)$);
+\draw (0,0)--(A)--(B)--cycle; \draw (0,0)--(A1)--(B1)--cycle;
+\draw[red] (A)--(A1); \draw[dashed] (B)--(B1); \draw[blue] (0,0)--(P);
+\fill (A) circle (1.5pt) node[right]{A}; \fill (B) circle (1.5pt) node[above]{B}; \fill (A1) circle (1.5pt) node[above left]{A$'$}; \fill (B1) circle (1.5pt) node[left]{B$'$}; \fill (P) circle (1.5pt) node[above]{P}; \fill (Q) circle (1.5pt) node[above left]{Q};
+\end{tikzpicture}
+
+\emph{Figure réalisée pour $\theta=100^\circ$.}
+\end{center}}
   \end{enumerate}
 \end{enumerate}
 }

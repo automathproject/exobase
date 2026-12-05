@@ -15,25 +15,33 @@
 \begin{enumerate}
   \item
   \question{Montrer que $(1 + \text{i})^6 = - 8\text{i}$.}
+  \reponse{$(1+\mathrm{i})^2=2\mathrm{i}$, donc $(1+\mathrm{i})^6=(2\mathrm{i})^3=-8\mathrm{i}$.}
   \item
   \texte{On considère l'équation (E) : $z^2 = - 8\text{i}$.}
   \begin{enumerate}
     \item
     \question{Déduire de \textbf{1.} une solution de l'équation (E).}
+    \reponse{(E) $z^2=-8\mathrm{i}$ : comme $(1+\mathrm{i})^6=\big((1+\mathrm{i})^3\big)^2$, une solution est $(1+\mathrm{i})^3=2\mathrm{i}\,(1+\mathrm{i})=-2+2\mathrm{i}$.}
     \item
     \question{L'équation (E) possède une autre solution ; écrire cette 
 solution sous forme algébrique.}
+    \reponse{L'autre solution est son opposée : $2-2\mathrm{i}$.}
   \end{enumerate}
   \item
   \question{Déduire également de \textbf{1.} une solution de l'équation (E') $z^3 = - 8\text{i}$.}
+  \reponse{(E$'$) $z^3=-8\mathrm{i}$ : comme $(1+\mathrm{i})^6=\big((1+\mathrm{i})^2\big)^3$, une solution est $(1+\mathrm{i})^2=2\mathrm{i}$.}
   \item
   \texte{On considère le point A d'affixe 2i et la rotation $r$ de centre O et 
 d'angle $\dfrac{2\pi}{3}$.}
   \begin{enumerate}
     \item
     \question{Déterminer l'affixe $b$ du point $B$, image de A par $r$, ainsi que l'affixe $c$ du point $C$, image de $B$ par $r$.}
+    \reponse{\emph{Données :} A d'affixe $2\mathrm{i}$ ; rotation de centre O et d'angle $\frac{2\pi}{3}$.
+
+\[b=\mathrm{e}^{2\mathrm{i}\pi/3}\times2\mathrm{e}^{\mathrm{i}\pi/2}=2\mathrm{e}^{7\mathrm{i}\pi/6}=-\sqrt3-\mathrm{i},\qquad c=\mathrm{e}^{2\mathrm{i}\pi/3}\,b=2\mathrm{e}^{11\mathrm{i}\pi/6}=\sqrt3-\mathrm{i}.\]}
     \item
     \question{Montrer que $b$ et $c$ sont solutions de (E$'$).}
+    \reponse{$b^3=8\mathrm{e}^{7\mathrm{i}\pi/2}=8\mathrm{e}^{3\mathrm{i}\pi/2}=-8\mathrm{i}$ et $c^3=8\mathrm{e}^{11\mathrm{i}\pi/2}=8\mathrm{e}^{3\mathrm{i}\pi/2}=-8\mathrm{i}$ : $b$ et $c$ sont solutions de (E$'$).}
   \end{enumerate}
   \item
   \begin{enumerate}
@@ -41,8 +49,18 @@ d'angle $\dfrac{2\pi}{3}$.}
     \texte{Dans le plan complexe rapporté à un repère orthonormal direct $\left(\text{O}~;~\overrightarrow{u},~\overrightarrow{v}\right)${} (unité graphique 2m), représenter les points A, $B$ et $C$.}
     \item
     \question{Quelle est la nature de la figure que forment les images de ces solutions ?}
+    \reponse{\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[very thin,gray!30] (-3,-2) grid (3,3); \draw[->] (-3,0)--(3,0); \draw[->] (0,-2)--(0,3); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw[dashed] (0,0) circle (2); \draw[blue] (90:2)--(210:2)--(330:2)--cycle;
+\fill (90:2) circle (1.5pt) node[above right]{A}; \fill (210:2) circle (1.5pt) node[left]{B}; \fill (330:2) circle (1.5pt) node[right]{C};
+\end{tikzpicture}
+\end{center}
+
+Les trois points sont sur le cercle de centre O de rayon 2, séparés par des angles de $\frac{2\pi}{3}$ : \textbf{ABC est équilatéral}.}
     \item
     \question{Déterminer le centre de gravité de cette figure.}
+    \reponse{Le centre de gravité a pour affixe $\dfrac{2\mathrm{i}+(-\sqrt3-\mathrm{i})+(\sqrt3-\mathrm{i})}{3}=0$ : \textbf{c'est O}.}
   \end{enumerate}
 \end{enumerate}
 }

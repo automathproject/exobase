@@ -103,3 +103,45 @@ calcul (Python), puis revérifiées par une relecture indépendante. Métropole 
 propositions sont justes (la médiatrice de [AD] est aussi celle de [BC]) ; les
 deux sont marquées justes. Les deux exercices qui mêlent une partie classique et
 un vrai/faux (8EQL, ysEE) restent des exercices.
+
+## Corrigés coopmath des complexes 2003-2011
+
+La banque coopmath `annales-maths-expertes` propose, pour 94 des exercices de complexes
+du recueil BacSComplexes2012 (sessions 2003 à 2009 et 2011), un corrigé détaillé. Ces
+sujets étaient déjà dans exobase en énoncé seul, sous les mêmes UUID : on ne les réimporte
+pas, on **ajoute les corrigés aux exercices existants**. Les énoncés, titres, UUID et
+figures d'exobase ne bougent pas (le diff est purement additif).
+
+- `sources/coopmath-corriges/` : copie des `*_cor.tex` de
+  `annales-maths-expertes/sources/Nombres complexes/`, qui utilisent les macros du
+  `preambule.tex` de cette banque (`\ii`, `\vect`, `\corrPt`, `\corrRepere`,
+  environnements `horsprog`, `methode`, `attention`).
+- `corriges_coopmath.py` : découpe chaque corrigé aux étiquettes (« 1. », « a. »,
+  « Question 3 », « Partie B, question 1 »…), développe les macros coopmath (y compris
+  dans les figures TikZ, qui doivent rester des `tikzpicture` sans `\newcommand`) et insère
+  un `\reponse{}` après chaque `\question{}`. Les figures TikZ des corrigés (72) ont été
+  compilées avec le préambule d'OpenYourMath (`tikzcheck.py` pour une figure isolée).
+- `corriges_coopmath.json` : pour chaque sujet coopmath, l'UUID exobase et l'appariement
+  `map` : une entrée par question, `3` (segment 3 du corrigé), `3+4` (deux segments),
+  `-` (pas de réponse : « Placer… », « Faire une figure »), `^` (traitée avec la question
+  précédente ; la réponse affiche « Voir la réponse à la question précédente »). Il vient d'un
+  calcul d'alignement sur les étiquettes (`--propose`), relu sujet par sujet, puis retouché à la main pour
+  neuf sujets (par exemple `2004-06-metropole-ex2`) ; ne pas relancer `--propose --force` sans
+  reprendre ces retouches. `skip` marque les 11 sujets publiés en qcm.
+- Les 11 qcm (`9LBm`, `P64f`, `do1G`, `J7Tz`, `Oyii`, `CLU8`, `ZEKs`, `IeFr`, `aTw8`,
+  `FcJ4`, `DajW`) ne sont pas touchés : leurs réponses ont été établies et vérifiées pour
+  l'export, et les verdicts vrai/faux explicites des corrigés coopmath les confirment.
+
+```bash
+python3 -I migrations/apmep/corriges_coopmath.py            # construit dans migrations/apmep/out_corriges/ (temporaire)
+python3 -I migrations/apmep/corriges_coopmath.py --show ID  # questions et segments d'un sujet
+python3 -I migrations/apmep/corriges_coopmath.py --write    # ajoute les \reponse dans content/exercises/apmep/terminale/
+```
+
+Le script refuse de tourner sur un exercice qui a déjà une `\reponse` : il ne s'applique
+qu'à des énoncés seuls.
+
+Limite connue : quand l'énoncé d'exobase range une sous-question dans un `\texte` au lieu
+d'un `\question` (par exemple CP6s, question 3.b), sa réponse se retrouve sous la question
+voisine.
+

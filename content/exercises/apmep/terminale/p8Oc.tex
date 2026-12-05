@@ -23,6 +23,10 @@ On réalisera une figure que l'on complétera au fur et à mesure des questions.
   \question{Calculer $\dfrac{z_{\text{B}} - z_{\text{A}}}{z_{\text{C}} - z_{\text{A}}}$.}
   \item
   \question{En déduire la nature du triangle ABC.}
+  \reponse{\textbf{Données :} $z_{\mathrm A}=2-3\mathrm{i}$, $z_{\mathrm B}=\mathrm{i}$, $z_{\mathrm C}=6-\mathrm{i}$.
+
+\[\frac{z_{\mathrm B}-z_{\mathrm A}}{z_{\mathrm C}-z_{\mathrm A}}=\frac{-2+4\mathrm{i}}{4+2\mathrm{i}}=\frac{(-2+4\mathrm{i})(4-2\mathrm{i})}{20}=\frac{20\mathrm{i}}{20}=\mathrm{i}.\]
+Donc $\mathrm{AB}=\mathrm{AC}$ et $\left(\overrightarrow{\mathrm{AC}},\overrightarrow{\mathrm{AB}}\right)=\frac\pi2$ : \textbf{ABC est rectangle isocèle en A}.}
 \end{enumerate}
 \texte{\textbf{Partie B}
 
@@ -35,23 +39,50 @@ On considère l'application $f$ qui, à tout point $M$ d'affixe $z$ distincte de
   \item
   \texte{Soit D le point d'affixe $z_{\text{D}} = 1 - \text{i}$.}
   \question{Déterminer l'affixe du point D$'$ image du point D par $f$.}
+  \reponse{Pour $z\neq\mathrm{i}$ : $z'=\dfrac{\mathrm{i}(z-z_{\mathrm A})}{z-z_{\mathrm B}}$.
+
+\par
+\[z_{\mathrm D'}=\frac{\mathrm{i}(-1+2\mathrm{i})}{1-2\mathrm{i}}=\frac{-\mathrm{i}(1-2\mathrm{i})}{1-2\mathrm{i}}=-\mathrm{i}.\]}
   \item
   \begin{enumerate}
     \item
     \question{Montrer qu'il existe un unique point, noté E, dont l'image par l'application $f$ est le point d'affixe 2i.}
+    \reponse{On résout $z'=2\mathrm{i}$ avec $z\neq\mathrm{i}$ :
+\[\mathrm{i}(z-2+3\mathrm{i})=2\mathrm{i}(z-\mathrm{i})\iff z-2+3\mathrm{i}=2z-2\mathrm{i}\iff z=-2+5\mathrm{i}.\]
+Cette valeur est différente de $\mathrm{i}$ : \textbf{il existe un unique point E, d'affixe $-2+5\mathrm{i}$.}}
     \item
     \question{Démontrer que E est un point de la droite (AB).}
+    \reponse{$z_{\mathrm E}-z_{\mathrm A}=-4+8\mathrm{i}=2(-2+4\mathrm{i})=2(z_{\mathrm B}-z_{\mathrm A})$, donc $\overrightarrow{\mathrm{AE}}=2\,\overrightarrow{\mathrm{AB}}$ : $\mathrm E\in(\mathrm{AB})$.}
   \end{enumerate}
   \item
   \question{Démontrer que, pour tout point $M$ distinct du point B, O$M' = \dfrac{\text{A}M}{\text{B}M}$.}
+  \reponse{\[\mathrm{OM'}=|z'|=\frac{|\mathrm{i}|\times|z-z_{\mathrm A}|}{|z-z_{\mathrm B}|}=\frac{\mathrm{AM}}{\mathrm{BM}}.\]}
   \item
   \question{Démontrer que, pour tout point $M$ distinct du point A et du point B, on a l'égalité :
 
 \[\left(\overrightarrow{u},~\overrightarrow{\text{O}M'} \right) = \left(\overrightarrow{\text{B}M},~\overrightarrow{\text{A}M} \right) + \dfrac{\pi}{2}\:\text{à}\:2\pi\:\text{près}.\]}
+  \reponse{Pour $\mathrm M\notin\{\mathrm A,\mathrm B\}$, $z'\neq0$. L'argument d'un produit est la somme des arguments :
+\[\arg(z')=\arg(\mathrm{i})+\arg\left(\frac{z_{\mathrm A}-z}{z_{\mathrm B}-z}\right)=\frac\pi2+\left(\overrightarrow{\mathrm{MB}},\overrightarrow{\mathrm{MA}}\right)\ [2\pi].\]
+Comme $\left(\overrightarrow{\mathrm{MB}},\overrightarrow{\mathrm{MA}}\right)=\left(\overrightarrow{\mathrm{BM}},\overrightarrow{\mathrm{AM}}\right)$ (on change les deux vecteurs en leurs opposés), on obtient la relation demandée.}
   \item
   \question{Démontrer que si le point $M$ appartient à la médiatrice du segment [AB] alors le point $M'$ 
 appartient à un cercle dont on précisera le centre et le rayon.}
+  \reponse{Si M est sur la médiatrice de [AB], alors $\mathrm{AM}=\mathrm{BM}$ et $\mathrm M\neq\mathrm B$. D'après la question 3, $\mathrm{OM'}=1$ : \textbf{M$'$ appartient au cercle de centre O et de rayon 1.}}
   \item
   \question{Démontrer que si le point $M'$ appartient à l'axe des imaginaires purs, privé du point B, alors le point $M$ appartient à la droite (AB).}
+  \reponse{Supposons $z'$ imaginaire pur. (On a toujours $z'\neq\mathrm{i}$, car $z'=\mathrm{i}$ conduirait à $z-2+3\mathrm{i}=z-\mathrm{i}$, ce qui est impossible.)
+\begin{itemize}
+\item Si $z'=0$, alors $\mathrm M=\mathrm A$, qui est sur (AB).
+\item Sinon, $\arg(z')=\frac\pi2\ [\pi]$, donc d'après la question 4, $\left(\overrightarrow{\mathrm{BM}},\overrightarrow{\mathrm{AM}}\right)=0\ [\pi]$ : les vecteurs sont colinéaires.
+\end{itemize}
+Dans tous les cas (M est distinct de B, où $f$ n’est pas définie), $\mathrm M\in(\mathrm{AB})$.
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+\draw[very thin,gray!30] (-3,-4) grid (7,6); \draw[->] (-3,0)--(7,0); \draw[->] (0,-4)--(0,6); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw (0,1)--(2,-3)--(6,-1)--cycle;
+\draw[dashed,blue] (2,-3)--(-2,5);
+\fill (2,-3) circle (1.5pt) node[below]{A}; \fill (0,1) circle (1.5pt) node[left]{B}; \fill (6,-1) circle (1.5pt) node[right]{C}; \fill (1,-1) circle (1.5pt) node[right]{D}; \fill (0,-1) circle (1.5pt) node[left]{D$'$}; \fill (-2,5) circle (1.5pt) node[left]{E};
+\end{tikzpicture}
+\end{center}}
 \end{enumerate}
 }

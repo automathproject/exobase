@@ -1,0 +1,46 @@
+% titre: Antilles-Guyane, 18 juin 2008 — Exercice 4 (corrigé)
+
+\begingroup
+\emph{Données :} A d'affixe $\ii$ ; pour $z\neq\ii$, $z'=\dfrac{-z^2}{z-\ii}$. Le but est de construire M$'$ à partir de M.
+  
+  \medskip
+\textbf{Question 1}\par\smallskip
+  Pour K d'affixe $1+\ii$ : $z^2=2\ii$ et $z-\ii=1$, donc $z_{\mathrm K'}=-2\ii$.
+  
+  \medskip
+\textbf{Question 2}\par\smallskip
+  \textbf{a.} Pour $z=\frac{\ii}{2}$ : $-z^2=\frac14$ et $z-\ii=-\frac{\ii}{2}$, d'où $z_{\mathrm L'}=\dfrac{1/4}{-\ii/2}=\dfrac{\ii}{2}$. Le point L est invariant.
+  
+  \textbf{b.} Pour $z\neq\ii$ :
+  \[z'=z\iff-z^2=z(z-\ii)\iff 2z^2-\ii z=0\iff z(2z-\ii)=0.\]
+  Il y a deux points invariants : O (affixe 0) et L (affixe $\frac{\ii}{2}$).
+  
+  \medskip
+\textbf{Question 3}\par\smallskip
+  \begin{horsprog}
+    L'isobarycentre de A, M, M$'$ est ici le \textbf{centre de gravité} du triangle ; son affixe est $g=\dfrac{\ii+z+z'}{3}$.
+  \end{horsprog}
+  \textbf{a.} On réduit au même dénominateur, avec $(z+\ii)(z-\ii)=z^2+1$ :
+  \[\ii+z+z'=\frac{(z+\ii)(z-\ii)-z^2}{z-\ii}=\frac{1}{z-\ii},\qquad\text{donc }g=\frac{1}{3(z-\ii)}.\]
+  \textbf{b.} Si M est sur le cercle de centre A et de rayon $r$, alors $|z-\ii|=r$, donc $\mathrm{OG}=|g|=\dfrac{1}{3r}$.
+  
+  \textbf{c.} $3$ est un réel positif : $\arg g=-\arg(z-\ii)=-\left(\vect u,\vect{\mathrm{AM}}\right)\ [2\pi]$.
+  
+  \textbf{d.} \textbf{Construction}, avec $\mathrm{AD}=\frac12$ :
+  \begin{enumerate}
+    \item tracer le cercle de centre O de rayon $\frac{1}{3\times1/2}=\frac23$ ;
+    \item y placer G avec $\left(\vect u,\vect{\mathrm{OG}}\right)=-\left(\vect u,\vect{\mathrm{AD}}\right)$ ;
+    \item placer le milieu J de [AD] ;
+    \item le centre de gravité est au tiers de la médiane à partir de J : $\vect{\mathrm{JD'}}=3\,\vect{\mathrm{JG}}$.
+  \end{enumerate}
+  Sur la figure de l'énoncé, $\left(\vect u,\vect{\mathrm{AD}}\right)=\frac{\pi}{6}$ ; la construction est tracée ci-dessous.
+  \begin{center}
+    \begin{tikzpicture}[scale=1.1]
+      \corrRepere{-1}{3}{-4}{2}
+      \coordinate (A) at (0,1); \coordinate (D) at (0.433,1.25); \coordinate (G) at (0.577,-0.333);
+      \coordinate (J) at (0.2165,1.125); \coordinate (E) at (1.299,-3.25);
+      \draw (A) circle (0.5); \draw[dashed] (0,0) circle (0.6667); \draw[red] (J)--(E); \draw (A)--(D);
+      \corrPt{A}{A}{left} \corrPt{D}{D}{above right} \corrPt{G}{G}{right} \corrPt{J}{J}{above} \corrPt{E}{D$'$}{right}
+    \end{tikzpicture}
+  \end{center}
+\endgroup

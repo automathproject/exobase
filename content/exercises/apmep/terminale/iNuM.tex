@@ -17,21 +17,46 @@ On pose $z_{0} = 2$ et, pour tout entier naturel $n,~ z_{n + 1} = \dfrac{1 + \te
   \item
   \question{Calculer $z_{1},~ z_{2},~ z_{3},~ z_{4}$ et vérifier que $z_{4}$ est un nombre réel.
 Placer les points A$_{0}$,~A$_{1}$,~A$_{2}$,~A$_{3}$ et A$_{4}$ sur une figure.}
+  \reponse{\emph{Données :} $z_0=2$ et, pour tout $n\in\mathbb N$, $z_{n+1}=\dfrac{1+\mathrm{i}}{2}z_n$ ; $A_n$ d'affixe $z_n$.
+
+\[z_1=1+\mathrm{i},\quad z_2=\frac{(1+\mathrm{i})^2}{2}=\mathrm{i},\quad z_3=\frac{-1+\mathrm{i}}{2},\quad z_4=\frac{(1+\mathrm{i})(-1+\mathrm{i})}{4}=-\frac12.\]
+$z_4$ est bien un réel.
+\begin{center}
+\begin{tikzpicture}[scale=2.2]
+\draw[very thin,gray!30] (-1,0) grid (2,1); \draw[->] (-1,0)--(2,0); \draw[->] (0,0)--(0,1); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw[blue] (2,0)--(1,1)--(0,1)--(-0.5,0.5)--(-0.5,0);
+\draw[dashed] (0,0)--(1,1) (0,0)--(-0.5,0.5);
+\fill (2,0) circle (1.5pt) node[above]{$A_0$}; \fill (1,1) circle (1.5pt) node[above]{$A_1$}; \fill (0,1) circle (1.5pt) node[above right]{$A_2$}; \fill (-0.5,0.5) circle (1.5pt) node[left]{$A_3$}; \fill (-0.5,0) circle (1.5pt) node[below]{$A_4$};
+\end{tikzpicture}
+\end{center}}
   \item
   \question{Pour tout entier naturel $n$, on pose $u_{n} =\left|z_{n}\right|$.
  Justifier que la suite $\left(u_{n}\right)$ est une suite géométrique puis établir que, pour tout enfler naturel $n,$
 \[u_{n} = 2\left(\dfrac{1}{\sqrt{2}}\right)^n.\]}
+  \reponse{Le module d'un produit est le produit des modules :
+\[u_{n+1}=\left|\frac{1+\mathrm{i}}{2}\right|\times|z_n|=\frac{\sqrt2}{2}\,u_n=\frac{1}{\sqrt2}\,u_n.\]
+$(u_n)$ est géométrique de raison $\dfrac1{\sqrt2}$ et de premier terme $u_0=2$, donc $u_n=2\left(\dfrac1{\sqrt2}\right)^n$.}
   \item
   \question{À partir de quel rang $n_{0}$ tous les points $A_{n}$ appartiennent-ils au disque de centre O et de rayon 0,1 ?}
+  \reponse{$A_n$ est dans le disque si $u_n\leqslant0{,}1$ :
+\[2\left(\frac{1}{\sqrt2}\right)^n\leqslant\frac1{10}\iff(\sqrt2)^n\geqslant20\iff2^n\geqslant400.\]
+(On a élevé au carré des nombres positifs.) Or $2^8=256<400\leqslant512=2^9$. La suite $(u_n)$ étant décroissante, tous les points sont dans le disque à partir de $\boxed{n_0=9}$.}
   \item
   \begin{enumerate}
     \item
     \question{Établir que, pour tout entier naturel $n,~\dfrac{z_{n+1}- z_{n}}{z_{n+1}} = \text{i}$.
 En déduire la nature du triangle O$A_{n}A_{n+1}$.}
+    \reponse{Pour tout $n$, $z_n\neq0$ et $\dfrac{z_n}{z_{n+1}}=\dfrac{2}{1+\mathrm{i}}=1-\mathrm{i}$. Donc
+\[\frac{z_{n+1}-z_n}{z_{n+1}}=1-(1-\mathrm{i})=\mathrm{i}.\]
+D'où $A_nA_{n+1}=OA_{n+1}$ et $(A_nA_{n+1})\perp(OA_{n+1})$ : \textbf{$OA_nA_{n+1}$ est rectangle isocèle en $A_{n+1}$}.}
     \item
     \question{Pour tout entier naturel $n$, on note $\ell_{n}$ la longueur de la ligne brisée $A_{0}A_{1}A_{2}\ldots A_{n-1}A_{n}$.
 On a ainsi : $\ell_{n} = A_{0}A_{1}+ A_{1}A_{2} +\ldots +  A_{n-1}A_{n}$.
 Exprimer $\ell_{n}$, en fonction de $n$. Quelle est la limite de la suite $\left(\ell_{n}\right)$ ?}
+    \reponse{D'après a., $A_kA_{k+1}=u_{k+1}$. Donc $\ell_n=u_1+u_2+\dots+u_n$ : somme de $n$ termes d'une suite géométrique de premier terme $u_1=\sqrt2$.
+\[\ell_n=\sqrt2\times\frac{1-\left(\frac1{\sqrt2}\right)^n}{1-\frac1{\sqrt2}}.\]
+Comme $0<\frac1{\sqrt2}<1$, on a $\displaystyle\lim_{n\to+\infty}\left(\tfrac1{\sqrt2}\right)^n=0$, donc
+\[\lim_{n\to+\infty}\ell_n=\frac{\sqrt2}{1-\frac1{\sqrt2}}=\frac{2}{\sqrt2-1}=\boxed{2\sqrt2+2}.\]}
   \end{enumerate}
 \end{enumerate}
 }

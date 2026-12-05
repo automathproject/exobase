@@ -22,8 +22,13 @@ Soit $f$ l'application qui à tout point $M$ de P d'affixe non nulle $z$ associe
   \item
   \texte{Soit E le point d'affixe $z_{\text{E}} = - \text{i}$.}
   \question{Déterminer l'affixe du point E$'$, image de E par $f$}
+  \reponse{\emph{Données :} pour $z\neq0$, M$'$ a pour affixe $z'=\dfrac12\left(z+\dfrac1z\right)$ ; A et B ont pour affixes $1$ et $-1$.
+
+Pour $z=-\mathrm{i}$ : $\dfrac{1}{-\mathrm{i}}=\mathrm{i}$, donc $z_{\mathrm E'}=\dfrac12(-\mathrm{i}+\mathrm{i})=0$ : $\mathrm E'=\mathrm O$.}
   \item
   \question{Déterminer l'ensemble des points $M$ tels que $M'= M$.}
+  \reponse{\[z'=z\iff z+\frac1z=2z\iff\frac1z=z\iff z^2=1.\]
+Les points invariants sont A et B.}
   \item
   \texte{On note A et B les points d'affixes respectives $1$ et $-1$.
 Soit $M$ un point distinct des points O, A et B.}
@@ -31,19 +36,37 @@ Soit $M$ un point distinct des points O, A et B.}
     \item
     \question{Montrer que, pour tout nombre complexe $z$ différent de $0,~ 1$ et $-1$, on a :
 \[\dfrac{z' + 1}{z' - 1} = \left(\dfrac{z + 1}{z - 1} \right)^2.\]}
+    \reponse{On calcule séparément :
+\[z'+1=\frac{z^2+2z+1}{2z}=\frac{(z+1)^2}{2z},\qquad z'-1=\frac{z^2-2z+1}{2z}=\frac{(z-1)^2}{2z}.\]
+Comme $z\neq1$, $z'\neq1$, et en divisant : $\dfrac{z'+1}{z'-1}=\left(\dfrac{z+1}{z-1}\right)^2$.}
     \item
     \question{En déduire une expression de $\dfrac{M'\text{B}}{M'\text{A}}$	en fonction de	$\dfrac{M\text{B}}{M\text{A}}$ puis une expression de l'angle $\left(\overrightarrow{M'\text{A}},~\overrightarrow{M'\text{B}}  \right)$ en fonction de l'angle $\left(\overrightarrow{M\text{A}},~\overrightarrow{M\text{B}}  \right)$}
+    \reponse{En prenant le module :
+\[\frac{\mathrm{M'B}}{\mathrm{M'A}}=\left(\frac{\mathrm{MB}}{\mathrm{MA}}\right)^2.\]
+En prenant l'argument, avec $\arg\dfrac{z+1}{z-1}=\arg\dfrac{-1-z}{1-z}=\left(\overrightarrow{\mathrm{MA}},\overrightarrow{\mathrm{MB}}\right)$ :
+\[\left(\overrightarrow{\mathrm{M'A}},\overrightarrow{\mathrm{M'B}}\right)=2\left(\overrightarrow{\mathrm{MA}},\overrightarrow{\mathrm{MB}}\right)\ [2\pi].\]}
   \end{enumerate}
   \item
   \texte{Soit $\Delta$ la médiatrice du segment [A, B].}
   \question{Montrer que si $M$ est un point de $\Delta$ distinct du point O, alors $M'$ est un point de $\Delta$.}
+  \reponse{$\mathrm M\in\Delta$ signifie $\mathrm{MA}=\mathrm{MB}$. La question 3.b donne $\dfrac{\mathrm{M'B}}{\mathrm{M'A}}=1$, donc $\mathrm{M'A}=\mathrm{M'B}$ : $\mathrm M'\in\Delta$.}
   \item
   \texte{Soit $\Gamma$ le cercle de diamètre [A, B].}
   \begin{enumerate}
     \item
     \question{Montrer que si le point $M$ appartient à $\Gamma$ alors le point $M'$ appartient à la droite (AB).}
+    \reponse{$\Gamma$ est le cercle de centre O et de rayon 1. Si $\mathrm M\in\Gamma$, $z=\mathrm{e}^{\mathrm{i}\theta}$ et
+\[z'=\frac{\mathrm{e}^{\mathrm{i}\theta}+\mathrm{e}^{-\mathrm{i}\theta}}{2}=\cos\theta\in\R.\]
+Donc M$'$ appartient à la droite (AB), et même au segment [AB].}
     \item
     \question{Tout point de la droite (AB) a-t-il un antécédent par $f$ ?}
+    \reponse{\textbf{Oui.} Soit $x$ un réel. On résout $z'=x$ :
+\[\frac12\left(z+\frac1z\right)=x\iff z^2-2xz+1=0.\]
+Cette équation a toujours au moins une solution dans $\C$, non nulle puisque le produit des racines vaut 1 :
+\begin{itemize}
+\item si $|x|\geqslant1$ : $z=x+\sqrt{x^2-1}$ convient ;
+\item si $|x|<1$ : $z=x+\mathrm{i}\sqrt{1-x^2}$ convient (point de $\Gamma$).
+\end{itemize}}
   \end{enumerate}
 \end{enumerate}
 }

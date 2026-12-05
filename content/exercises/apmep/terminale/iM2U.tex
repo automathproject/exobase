@@ -34,12 +34,21 @@ Le point $M'$ est appelé l'image de $M$.
   \question{Déterminer sous forme algébrique l'affixe du point I$'$ image de I.
 
 Vérifier que I$'$ appartient à ($\mathcal{C}$).}
+  \reponse{\emph{Données :} A, B, I d'affixes $1$, $5$, $3+\mathrm{i}$ ; $(\mathcal C)$ cercle de centre O de rayon 1 ; $\Delta$ médiatrice de [AB] ; (T) tangente à $(\mathcal C)$ en A ; pour $z\neq1$, $z'=\dfrac{z-5}{z-1}$.
+
+On multiplie par le conjugué du dénominateur, $2-\mathrm{i}$ :
+\[z_{\mathrm I'}=\frac{-2+\mathrm{i}}{2+\mathrm{i}}=\frac{(-2+\mathrm{i})(2-\mathrm{i})}{(2+\mathrm{i})(2-\mathrm{i})}=\frac{-3+4\mathrm{i}}{5}=-\frac35+\frac45\mathrm{i}.\]
+$|z_{\mathrm I'}|^2=\dfrac{9}{25}+\dfrac{16}{25}=1$, donc $\mathrm{OI'}=1$ : I$'$ appartient à $(\mathcal C)$.}
   \item
   \begin{enumerate}
     \item
     \question{Justifier que pour tout point $M$ distinct de A et B, on a : O$M' = \dfrac{M\text{B}}{M\text{A}}$.}
+    \reponse{Pour M distinct de A et B :
+\[\mathrm{OM'}=|z'|=\frac{|z-5|}{|z-1|}=\frac{\mathrm{MB}}{\mathrm{MA}}.\]}
     \item
     \question{Justifier que pour tout point $M$ distinct de A et B, on a :\\ $\left(\overrightarrow{\text{OA}},~\overrightarrow{\text{O}M'}\right) = \left(\overrightarrow{M\text{A}},~\overrightarrow{M\text{B}}\right)$.}
+    \reponse{On écrit $z'=\dfrac{5-z}{1-z}=\dfrac{z_{\mathrm B}-z}{z_{\mathrm A}-z}$, donc $\arg z'=\left(\overrightarrow{\mathrm{MA}},\overrightarrow{\mathrm{MB}}\right)$. Or $\arg z'=\left(\overrightarrow{u},\overrightarrow{\mathrm{OM'}}\right)$ et $\overrightarrow{\mathrm{OA}}=\overrightarrow{u}$. Ainsi
+\[\left(\overrightarrow{\mathrm{OA}},\overrightarrow{\mathrm{OM'}}\right)=\left(\overrightarrow{\mathrm{MA}},\overrightarrow{\mathrm{MB}}\right)\ [2\pi].\]}
   \end{enumerate}
 \end{enumerate}
 \texte{\textbf{Partie B}
@@ -54,6 +63,7 @@ Dans la suite de l'exercice, $M$ désigne un point quelconque de ($\Delta$). On 
 \begin{enumerate}
   \item
   \question{Démontrer que $M'$ appartient à ($\mathcal{C}$).}
+  \reponse{$\mathrm M\in\Delta$ signifie $\mathrm{MA}=\mathrm{MB}$. D'après A.2.a, $\mathrm{OM'}=1$ : M$'$ appartient à $(\mathcal C)$.}
   \item
   \texte{On note ($d$) la droite symétrique de la droite (A$M$) par rapport à la tangente (T). ($d$) recoupe ($\mathcal{C}$) en $N$.}
   \begin{enumerate}
@@ -63,8 +73,31 @@ Dans la suite de l'exercice, $M$ désigne un point quelconque de ($\Delta$). On 
 Après avoir justifié que $\left(\overrightarrow{\text{AO}},~\overrightarrow{\text{A}N}\right) = \left(\overrightarrow{\text{A}M},~\overrightarrow{\text{AB}}\right)$	démontrer que 
 
 $\left(\overrightarrow{\text{OA}},~\overrightarrow{\text{O}N}\right) = \left(\overrightarrow{M\text{A}},~\overrightarrow{M\text{B}}\right)$.}
+    \reponse{\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\draw[very thin,gray!30] (-2,-2) grid (6,2); \draw[->] (-2,0)--(6,0); \draw[->] (0,-2)--(0,2); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (A) at (1,0); \coordinate (B) at (5,0); \coordinate (M) at (3,1); \coordinate (N) at (-0.6,0.8);
+\draw (0,0) circle (1); \draw (3,-2)--(3,2) node[right]{$\Delta$}; \draw (1,-2)--(1,2) node[right]{(T)};
+\draw[blue] (A)--(M)--(B)--cycle; \draw[red] (A)--(N)--(0,0);
+\fill (A) circle (1.5pt) node[below right]{A}; \fill (B) circle (1.5pt) node[below]{B}; \fill (M) circle (1.5pt) node[above right]{M}; \fill (N) circle (1.5pt) node[above left]{N = M$'$};
+\end{tikzpicture}
+\end{center}
+
+$\mathrm{MA}=\mathrm{MB}$ : AMB est isocèle en M. A et N sont sur $(\mathcal C)$, donc $\mathrm{OA}=\mathrm{ON}$ : AON est isocèle en O.
+
+La droite (T) est perpendiculaire à (AB) en A. La symétrie d'axe (T) transforme la demi-droite [AB) en la demi-droite [AO), et [AM) en la demi-droite [AN). Une symétrie axiale change les angles orientés en leurs opposés :
+\[\left(\overrightarrow{\mathrm{AO}},\overrightarrow{\mathrm{AN}}\right)=-\left(\overrightarrow{\mathrm{AB}},\overrightarrow{\mathrm{AM}}\right)=\left(\overrightarrow{\mathrm{AM}},\overrightarrow{\mathrm{AB}}\right).\]
+Notons $\alpha$ cet angle, de sorte que $\left(\overrightarrow{\mathrm{AN}},\overrightarrow{\mathrm{AO}}\right)=\left(\overrightarrow{\mathrm{AB}},\overrightarrow{\mathrm{AM}}\right)=-\alpha$. Dans un triangle isocèle, les deux angles orientés à la base sont égaux, et la somme des trois angles orientés (pris dans le même sens de parcours) vaut $\pi$ modulo $2\pi$.
+\begin{itemize}
+\item Dans AON : $\left(\overrightarrow{\mathrm{OA}},\overrightarrow{\mathrm{ON}}\right)+2\times(-\alpha)=\pi$, donc $\left(\overrightarrow{\mathrm{OA}},\overrightarrow{\mathrm{ON}}\right)=\pi+2\alpha$.
+\item Dans AMB : $\left(\overrightarrow{\mathrm{MA}},\overrightarrow{\mathrm{MB}}\right)+2\times(-\alpha)=\pi$, donc $\left(\overrightarrow{\mathrm{MA}},\overrightarrow{\mathrm{MB}}\right)=\pi+2\alpha$.
+\end{itemize}
+Les deux angles sont égaux. (Si M est le milieu de [AB], les triangles sont aplatis, N a pour affixe $-1$ et l'égalité reste vraie.)}
     \item
     \question{En déduire une construction de $M'$.}
+    \reponse{M$'$ et N sont tous deux sur $(\mathcal C)$, et $\left(\overrightarrow{\mathrm{OA}},\overrightarrow{\mathrm{OM'}}\right)=\left(\overrightarrow{\mathrm{MA}},\overrightarrow{\mathrm{MB}}\right)=\left(\overrightarrow{\mathrm{OA}},\overrightarrow{\mathrm{ON}}\right)$. Même module et même argument : $\mathrm M'=\mathrm N$.
+
+\textbf{Construction :} tracer (AM), puis sa symétrique par rapport à (T) ; elle recoupe $(\mathcal C)$ en M$'$.}
   \end{enumerate}
 \end{enumerate}
 }

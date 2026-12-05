@@ -20,17 +20,30 @@ $z_{\text{B}} = - 1 - \text{i}\sqrt{3}$ et $z_{\text{C}} = 2$.}
 \begin{enumerate}
   \item
   \question{Placer ces points sur un dessin.}
+  \reponse{\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[very thin,gray!30] (-5,-2.5) grid (5,4); \draw[->] (-5,0)--(5,0); \draw[->] (0,-2.5)--(0,4); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (A) at (-1,1.732); \coordinate (B) at (-1,-1.732); \coordinate (C) at (2,0); \coordinate (W) at (-2,0); \coordinate (C1) at (2,3.464);
+\draw[blue] (0,0) circle (2); \draw[red] (W) circle (2);
+\draw (A)--(B)--(C)--cycle; \draw[dashed] (A)--(C1);
+\fill (A) circle (1.5pt) node[above left]{A}; \fill (B) circle (1.5pt) node[below left]{B}; \fill (C) circle (1.5pt) node[below right]{C}; \fill (W) circle (1.5pt) node[below left]{$\Omega$}; \fill (C1) circle (1.5pt) node[above right]{C$_1$};
+\node[blue] at (1.6,-1.9) {$\Gamma_1$}; \node[red] at (-3.9,1.4) {$\Gamma_2$};
+\end{tikzpicture}
+\end{center}}
   \item
   \begin{enumerate}
     \item
     \question{Vérifier que : $\dfrac{z_{\text{B}}  - z_{\text{C}} 
 }{z_{\text{A}} - z_{\text{C}} }	= \text{e}^{\text{i}\frac{\pi}{3}}$.}
+    \reponse{\[\frac{z_{\mathrm B}-z_{\mathrm C}}{z_{\mathrm A}-z_{\mathrm C}}=\frac{-3-\mathrm{i}\sqrt3}{-3+\mathrm{i}\sqrt3}=\frac{(-3-\mathrm{i}\sqrt3)^2}{12}=\frac12+\mathrm{i}\frac{\sqrt3}{2}=\mathrm{e}^{\mathrm{i}\pi/3}.\]}
     \item
     \question{En déduire la nature du triangle ABC.}
+    \reponse{$\mathrm{CB}=\mathrm{CA}$ et $\widehat{\mathrm{ACB}}=\frac{\pi}{3}$ : \textbf{ABC est équilatéral}.}
     \item
     \question{Déterminer le centre et le rayon du cercle $\Gamma_1$ circonscrit au triangle ABC.
 
 Tracer le cercle $\Gamma_1$.}
+    \reponse{Les trois affixes ont pour module 2 : $\Gamma_1$ a pour \textbf{centre O et rayon 2}.}
   \end{enumerate}
   \item
   \begin{enumerate}
@@ -40,16 +53,20 @@ d'affixe $z$ qui vérifient
 
 $2(z + \overline{z})~+~z\overline{z}~=~0$
 est un cercle de centre $\Omega$ d'affixe $- 2$. Préciser son rayon. Construire $\Gamma_2$.}
+    \reponse{$z\overline z+2(z+\overline z)=0\iff(z+2)(\overline z+2)=4\iff|z+2|=2$ : \textbf{cercle de centre $\Omega$ d'affixe $-2$ et de rayon 2}.}
     \item
     \question{Vérifier que les points A et B sont éléments de $\Gamma_2$.}
+    \reponse{$|z_{\mathrm A}+2|=|1+\mathrm{i}\sqrt3|=2$ et de même pour B.}
   \end{enumerate}
   \item
   \texte{On appelle $r_1$ la rotation de centre A et d'angle $\dfrac{\pi}{3}$.}
   \begin{enumerate}
     \item
     \question{Quelles sont les images des points A et B par la rotation $r_1$ ?  Construire l'image C$_1$ du point C par la rotation $r_1$ puis calculer son affixe.}
+    \reponse{$r_1(\mathrm A)=\mathrm A$. $r_1(\mathrm B)$ : $z_{\mathrm A}+\mathrm{e}^{\mathrm{i}\pi/3}(-2\mathrm{i}\sqrt3)=2$, c'est \textbf{le point C}. Pour C : $z_{\mathrm C_1}=z_{\mathrm A}+\mathrm{e}^{\mathrm{i}\pi/3}(3-\mathrm{i}\sqrt3)=2+2\sqrt3\,\mathrm{i}$.}
     \item
     \question{Déterminer l'image du cercle $\Gamma_2$ par la rotation $r_1$.}
+    \reponse{L'image de $\Omega$ a pour affixe $z_{\mathrm A}+\mathrm{e}^{\mathrm{i}\pi/3}(-1-\mathrm{i}\sqrt3)=0$. Une rotation conserve les rayons : \textbf{l'image de $\Gamma_2$ est $\Gamma_1$}.}
   \end{enumerate}
   \item
   \texte{Soit $r$ une rotation. Pour tout point $M$ d'affixe 
@@ -62,8 +79,12 @@ $|a| = 1$ et $a \neq 1$.
   \begin{enumerate}
     \item
     \question{Quelle est l'image du point $\Omega$ par $r$ ? En déduire une relation entre $a$ et $b$.}
+    \reponse{\emph{Donnée :} $r$ : $z'=az+b$, $|a|=1$, $a\neq1$, transforme $\Gamma_2$ en $\Gamma_1$.
+
+Le centre a pour image le centre : $r(\Omega)=\mathrm O$, soit $-2a+b=0$, d'où $b=2a$.}
     \item
     \question{Déterminer en fonction de $a$ l'affixe du point $r(\text{C})$, image du point C par la rotation $r$ ;  en déduire que le point $r(\text{C})$ appartient à un cercle fixe que l'on définira. Vérifier que ce cercle passe par C$_1$.}
+    \reponse{$r(\mathrm C)$ a pour affixe $2a+2a=4a$, de module 4 : \textbf{$r(\mathrm C)$ est sur le cercle de centre O et de rayon 4}. Comme $|z_{\mathrm C_1}|=\sqrt{4+12}=4$, ce cercle passe par C$_1$.}
   \end{enumerate}
 \end{enumerate}
 }

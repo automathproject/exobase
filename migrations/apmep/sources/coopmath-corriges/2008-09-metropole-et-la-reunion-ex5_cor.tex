@@ -1,0 +1,48 @@
+% titre: Métropole et La Réunion, septembre 2008 — Exercice 5 (corrigé)
+
+\begingroup
+\emph{Données :} A, B, I d'affixes $1$, $5$, $3+\ii$ ; $(\mathcal C)$ cercle de centre O de rayon 1 ; $\Delta$ médiatrice de [AB] ; (T) tangente à $(\mathcal C)$ en A ; pour $z\neq1$, $z'=\dfrac{z-5}{z-1}$.
+  
+  \medskip
+\textbf{Partie A, question 1}\par\smallskip
+  On multiplie par le conjugué du dénominateur, $2-\ii$ :
+  \[z_{\mathrm I'}=\frac{-2+\ii}{2+\ii}=\frac{(-2+\ii)(2-\ii)}{(2+\ii)(2-\ii)}=\frac{-3+4\ii}{5}=-\frac35+\frac45\ii.\]
+  $|z_{\mathrm I'}|^2=\dfrac{9}{25}+\dfrac{16}{25}=1$, donc $\mathrm{OI'}=1$ : I$'$ appartient à $(\mathcal C)$.
+  
+  \medskip
+\textbf{Question 2}\par\smallskip
+  \textbf{a.} Pour M distinct de A et B :
+  \[\mathrm{OM'}=|z'|=\frac{|z-5|}{|z-1|}=\frac{\mathrm{MB}}{\mathrm{MA}}.\]
+  \textbf{b.} On écrit $z'=\dfrac{5-z}{1-z}=\dfrac{z_{\mathrm B}-z}{z_{\mathrm A}-z}$, donc $\arg z'=\left(\vect{\mathrm{MA}},\vect{\mathrm{MB}}\right)$. Or $\arg z'=\left(\vect u,\vect{\mathrm{OM'}}\right)$ et $\vect{\mathrm{OA}}=\vect u$. Ainsi
+  \[\left(\vect{\mathrm{OA}},\vect{\mathrm{OM'}}\right)=\left(\vect{\mathrm{MA}},\vect{\mathrm{MB}}\right)\ [2\pi].\]
+  
+  \medskip
+\textbf{Partie B, question 1}\par\smallskip
+  $\mathrm M\in\Delta$ signifie $\mathrm{MA}=\mathrm{MB}$. D'après A.2.a, $\mathrm{OM'}=1$ : M$'$ appartient à $(\mathcal C)$.
+  
+  \medskip
+\textbf{Question 2}\par\smallskip
+  \begin{center}
+    \begin{tikzpicture}[scale=1.3]
+      \corrRepere{-2}{6}{-2}{2}
+      \coordinate (A) at (1,0); \coordinate (B) at (5,0); \coordinate (M) at (3,1); \coordinate (N) at (-0.6,0.8);
+      \draw (0,0) circle (1); \draw (3,-2)--(3,2) node[right]{$\Delta$}; \draw (1,-2)--(1,2) node[right]{(T)};
+      \draw[blue] (A)--(M)--(B)--cycle; \draw[red] (A)--(N)--(0,0);
+      \corrPt{A}{A}{below right} \corrPt{B}{B}{below} \corrPt{M}{M}{above right} \corrPt{N}{N = M$'$}{above left}
+    \end{tikzpicture}
+  \end{center}
+  \textbf{a.} $\mathrm{MA}=\mathrm{MB}$ : AMB est isocèle en M. A et N sont sur $(\mathcal C)$, donc $\mathrm{OA}=\mathrm{ON}$ : AON est isocèle en O.
+  
+  La droite (T) est perpendiculaire à (AB) en A. La symétrie d'axe (T) transforme la demi-droite [AB) en la demi-droite [AO), et [AM) en la demi-droite [AN). Une symétrie axiale change les angles orientés en leurs opposés :
+  \[\left(\vect{\mathrm{AO}},\vect{\mathrm{AN}}\right)=-\left(\vect{\mathrm{AB}},\vect{\mathrm{AM}}\right)=\left(\vect{\mathrm{AM}},\vect{\mathrm{AB}}\right).\]
+  Notons $\alpha$ cet angle, de sorte que $\left(\vect{\mathrm{AN}},\vect{\mathrm{AO}}\right)=\left(\vect{\mathrm{AB}},\vect{\mathrm{AM}}\right)=-\alpha$. Dans un triangle isocèle, les deux angles orientés à la base sont égaux, et la somme des trois angles orientés (pris dans le même sens de parcours) vaut $\pi$ modulo $2\pi$.
+  \begin{itemize}
+    \item Dans AON : $\left(\vect{\mathrm{OA}},\vect{\mathrm{ON}}\right)+2\times(-\alpha)=\pi$, donc $\left(\vect{\mathrm{OA}},\vect{\mathrm{ON}}\right)=\pi+2\alpha$.
+    \item Dans AMB : $\left(\vect{\mathrm{MA}},\vect{\mathrm{MB}}\right)+2\times(-\alpha)=\pi$, donc $\left(\vect{\mathrm{MA}},\vect{\mathrm{MB}}\right)=\pi+2\alpha$.
+  \end{itemize}
+  Les deux angles sont égaux. (Si M est le milieu de [AB], les triangles sont aplatis, N a pour affixe $-1$ et l'égalité reste vraie.)
+  
+  \textbf{b.} M$'$ et N sont tous deux sur $(\mathcal C)$, et $\left(\vect{\mathrm{OA}},\vect{\mathrm{OM'}}\right)=\left(\vect{\mathrm{MA}},\vect{\mathrm{MB}}\right)=\left(\vect{\mathrm{OA}},\vect{\mathrm{ON}}\right)$. Même module et même argument : $\mathrm M'=\mathrm N$.
+  
+  \textbf{Construction :} tracer (AM), puis sa symétrique par rapport à (T) ; elle recoupe $(\mathcal C)$ en M$'$.
+\endgroup

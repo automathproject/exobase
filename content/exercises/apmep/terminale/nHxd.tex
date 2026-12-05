@@ -20,15 +20,21 @@ Pour $z$ complexe non nul, on note $z = r \text{e}^{\text{i}\alpha},~ r$ étant 
 \begin{enumerate}
   \item
   \question{Montrer que $z'= (2 - r) \text{e}^{\text{i}\alpha}$.}
+  \reponse{\emph{Données :} pour $z\neq0$, $f$ associe à M le point M$'$ d'affixe $z'=\dfrac{z}{|z|}\left(2-|z|\right)$ ; on note $z=r\mathrm{e}^{\mathrm{i}\alpha}$ avec $r>0$.
+
+$\dfrac{z}{|z|}=\mathrm{e}^{\mathrm{i}\alpha}$, donc $z'=(2-r)\,\mathrm{e}^{\mathrm{i}\alpha}$. (Ce n'est la forme exponentielle de $z'$ que si $r<2$.)}
   \item
   \question{Déterminer l'affixe $a'$ du point A$'$, image par $f$ du point A d'affixe $a = 3$.}
+  \reponse{Pour A : $r=3$, $\alpha=0$, donc $a'=-1$.}
   \item
   \texte{Soit B le point d'affixe $b = -\sqrt{3}+ \text{i}$.}
   \begin{enumerate}
     \item
     \question{Écrire $b$ sous forme exponentielle.}
+    \reponse{$b=-\sqrt3+\mathrm{i}=2\mathrm{e}^{5\mathrm{i}\pi/6}$.}
     \item
     \question{Déterminer l'affixe $b'$ du point B$'$, image du point B par $f$.}
+    \reponse{$r=2$, donc $b'=0$ : $\mathrm B'=\mathrm O$.}
   \end{enumerate}
   \item
   \question{Placer A, B, A$'$ et B$'$ sur la figure..}
@@ -36,23 +42,39 @@ Pour $z$ complexe non nul, on note $z = r \text{e}^{\text{i}\alpha},~ r$ étant 
   \begin{enumerate}
     \item
     \question{Déterminer l'ensemble $E$ des points $M$ du plan privé du point O dont l'image par $f$ est O.}
+    \reponse{$z'=0\iff 2-r=0\iff \mathrm{OM}=2$. E est le \textbf{cercle de centre O et de rayon 2}.}
     \item
     \question{Représenter $E$ sur la figure.}
   \end{enumerate}
   \item
   \question{Montrer que le cercle $\mathcal{C}_{1}$ est l'ensemble des points $M$ du plan distincts de O tels que
 $f(M)=M$.}
+  \reponse{$z'=z\iff(2-r)\mathrm{e}^{\mathrm{i}\alpha}=r\mathrm{e}^{\mathrm{i}\alpha}\iff 2-r=r\iff r=1$. Les points invariants forment le cercle $\mathcal C_1$.}
   \item
   \texte{Pour cette question, $M$ est un point du plan, distinct de O, n' appartenant pas au cercle $\mathcal{C}_{1}$.
 On appelle I le milieu du segment $[MM']$ où $M'$ est l'image de $M$ par $f$.}
   \begin{enumerate}
     \item
     \question{Montrer que I appartient à $\mathcal{C}_{1}$.}
+    \reponse{\[z_{\mathrm I}=\frac{z+z'}{2}=\frac{r+(2-r)}{2}\,\mathrm{e}^{\mathrm{i}\alpha}=\mathrm{e}^{\mathrm{i}\alpha}.\]
+Donc $\mathrm{OI}=1$ : $\mathrm I\in\mathcal C_1$ ; et $\arg z_{\mathrm I}=\alpha=\arg z$ : $\mathrm I\in[\mathrm{OM})$.}
     \item
     \question{Montrer que I appartient à la demi-droite [O$M$).}
+    \reponse{Voir la réponse à la question précédente.}
     \item
     \question{Sur la figure donnée en annexe est placé un point nommé $M_{1}$.
 Construire le point $M_{1}'$, image par $f$ du point $M_{1}$.}
+    \reponse{\textbf{Construction :} I est l'intersection de $[\mathrm{OM_1})$ avec $\mathcal C_1$ ; $\mathrm M_1'$ est le symétrique de $\mathrm M_1$ par rapport à I.
+\begin{center}
+\begin{tikzpicture}[scale=1.8]
+\draw[very thin,gray!30] (-2,-2) grid (4,2); \draw[->] (-2,0)--(4,0); \draw[->] (0,-2)--(0,2); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (M) at (0.6,1.5); \coordinate (I) at (0.371,0.928); \coordinate (N) at (0.143,0.357);
+\draw (0,0) circle (1); \draw[blue,dashed] (0,0) circle (2); \draw[red] (0,0)--(M);
+\fill (M) circle (1.5pt) node[right]{M$_1$}; \fill (I) circle (1.5pt) node[right]{I}; \fill (N) circle (1.5pt) node[right]{M$_1'$};
+\fill (3,0) circle (1.5pt) node[above]{A}; \fill (-1,0) circle (1.5pt) node[above left]{A$'$}; \fill (-1.732,1) circle (1.5pt) node[above left]{B};
+\node at (-0.95,-0.75) {$\mathcal C_1$}; \node[blue] at (1.7,-1.4) {E};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
 \end{enumerate}
 \texte{\begin{center}

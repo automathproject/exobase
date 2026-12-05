@@ -34,6 +34,11 @@ Soient $z_{1}$ et $z_{2}$ deux nombres complexes non nuls.}
 \question{Démontrer les relations :
 
 \[\left|z_{1}z_{2}\right|  = \left|z_{1}\right|\left|z_{2}\right|~\text{et arg}\left(z_{1}z_{2}\right) = \text{arg}\left(z_{1}) + \text{arg}(z_{2}\right)~\text{à}~2\pi~\text{près}\]}
+\reponse{Soient $z_1$, $z_2$ non nuls. D'après i., on écrit $z_k=r_k(\cos\theta_k+\mathrm{i}\sin\theta_k)$ avec $r_k=|z_k|>0$. On développe le produit en utilisant $\mathrm{i}^2=-1$ :
+\[z_1z_2=r_1r_2\big[(\cos\theta_1\cos\theta_2-\sin\theta_1\sin\theta_2)+\mathrm{i}(\sin\theta_1\cos\theta_2+\cos\theta_1\sin\theta_2)\big].\]
+Les formules d'addition ii. donnent
+\[z_1z_2=r_1r_2\big[\cos(\theta_1+\theta_2)+\mathrm{i}\sin(\theta_1+\theta_2)\big].\]
+Comme $r_1r_2>0$, le résultat i., lu dans l'autre sens, donne $|z_1z_2|=|z_1|\,|z_2|$ et $\arg(z_1z_2)=\arg z_1+\arg z_2\ [2\pi]$.}
 \texte{\textbf{Partie B.}
 
  Pour chaque proposition, indiquer si elle est vraie ou fausse et proposer une démonstration pour la réponse indiquée. Dans le cas d'une proposition fausse, la démonstration consistera à fournir un contre-exemple. Une réponse sans démonstration ne rapporte pas de point.
@@ -41,11 +46,18 @@ On rappelle que si $z$ est un nombre complexe, $\overline{z}$ désigne le conjug
 \begin{enumerate}
   \item
   \question{Si $z = - \dfrac{1}{2} + \dfrac{1}{2}\text{i}$, alors $z^4$ est un nombre réel.}
+  \reponse{\textbf{Méthode.} Une proposition vraie se démontre dans le cas général ; une proposition fausse se réfute par un seul contre-exemple.
+
+$z=-\frac12+\frac12\mathrm{i}$ a pour module $\frac{\sqrt2}{2}$ et pour argument $\frac{3\pi}{4}$. Donc
+\[z^4=\left(\frac{\sqrt2}{2}\right)^4\mathrm{e}^{3\mathrm{i}\pi}=-\frac14\in\R.\]}
   \item
   \question{Si $z + \overline{z} = 0$, alors $z = 0$.}
+  \reponse{Contre-exemple : $z=\mathrm{i}$ vérifie $z+\overline z=\mathrm{i}-\mathrm{i}=0$ et $z\neq0$. En réalité, $z+\overline z=2\,\mathrm{Re}(z)$ : l'égalité signifie que $z$ est imaginaire pur.}
   \item
   \question{Si $z + \dfrac{1}{z} = 0$, alors $z = \text{i}$ ou $z = - \text{i}$.}
+  \reponse{L'écriture suppose $z\neq0$. Alors $z+\dfrac1z=0\iff z^2+1=0\iff z=\mathrm{i}$ ou $z=-\mathrm{i}$.}
   \item
   \question{Si $|z| = 1$ et si $|z + z'| = 1$, alors $z' = 0$.}
+  \reponse{Contre-exemple : $z=1$ et $z'=-2$. Alors $|z|=1$, $|z+z'|=|-1|=1$, mais $z'\neq0$.}
 \end{enumerate}
 }

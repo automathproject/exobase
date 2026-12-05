@@ -19,16 +19,26 @@ On réalisera une figure que l'on complétera au fur et à mesure des questions.
 \begin{enumerate}
   \item
   \question{Résoudre dans l'ensemble $\C$ des nombres complexes l'équation  $\dfrac{z - 4}{z}	= \text{i}$. Écrire la solution sous forme algébrique.}
+  \reponse{Pour $z\neq0$ :
+\[\frac{z-4}{z}=\mathrm{i}\iff z-4=\mathrm{i} z\iff z(1-\mathrm{i})=4\iff z=\frac{4(1+\mathrm{i})}{2}=2+2\mathrm{i}.\]}
   \item
   \question{Résoudre dans $\C$ l'équation $z2 - 2z + 4 = 0$. Écrire les solutions sous forme exponentielle.}
+  \reponse{\emph{Équation :} $z^2-2z+4=0$. $\Delta=4-16=-12$ : les solutions sont $1+\mathrm{i}\sqrt3$ et $1-\mathrm{i}\sqrt3$, de module 2 :
+\[1\pm\mathrm{i}\sqrt3=2\mathrm{e}^{\pm\mathrm{i}\pi/3}.\]}
   \item
   \texte{Soient A, B, A$'$ et D les points du plan complexe d'affixes respectives :
 
 \[ a = 2, \qquad  b = 4, \qquad a' = 2\text{i}\quad  \text{et} \quad d = 2 + 2\text{i}.\]}
   \question{Quelle est la nature du triangle ODB ?}
+  \reponse{\emph{Données :} A, B, A$'$, D d'affixes $2$, $4$, $2\mathrm{i}$, $2+2\mathrm{i}$.
+
+$\mathrm{OD}=|2+2\mathrm{i}|=2\sqrt2$, $\mathrm{DB}=|2-2\mathrm{i}|=2\sqrt2$, $\mathrm{OB}=4$, et $\mathrm{OD}^2+\mathrm{DB}^2=16=\mathrm{OB}^2$ : \textbf{ODB est rectangle isocèle en D}.}
   \item
   \texte{Soient E et F les points d'affixes respectives $e = 1 - \text{i}\sqrt{3}$ et $f =  1 + \text{i}\sqrt{3}$.}
   \question{Quelle est la nature du quadrilatère OEAF?}
+  \reponse{\emph{Données :} E et F d'affixes $1-\mathrm{i}\sqrt3$ et $1+\mathrm{i}\sqrt3$.
+
+$\mathrm{OE}=\mathrm{OF}=2$, $\mathrm{AE}=|-1-\mathrm{i}\sqrt3|=2$, $\mathrm{AF}=2$ : les quatre côtés sont égaux, \textbf{OEAF est un losange}. Ce n'est pas un carré, ses diagonales mesurant $\mathrm{OA}=2$ et $\mathrm{EF}=2\sqrt3$.}
   \item
   \texte{Soit $\mathcal{C}$ le cercle de centre A et de rayon 2. Soit $\mathcal{C}'$ le cercle de centre A$'$ et de rayon 2.
 Soit $r$ la rotation de centre O et d'angle $+ \dfrac{\pi}{2}$}
@@ -36,13 +46,33 @@ Soit $r$ la rotation de centre O et d'angle $+ \dfrac{\pi}{2}$}
     \item
     \texte{On désigne par E$'$ l'image par la rotation $r$ du point E.}
     \question{Calculer l'affixe $e'$ du point E$'$.}
+    \reponse{\emph{Données :} $\mathcal C$ et $\mathcal C'$ cercles de rayon 2, de centres A et A$'$.
+\textbf{Hors programme actuel.} Rotation de centre O et d'angle $\frac{\pi}{2}$ : $z'=\mathrm{e}^{\mathrm{i}\pi/2}z=\mathrm{i} z$.
+
+$e'=\mathrm{i}(1-\mathrm{i}\sqrt3)=\sqrt3+\mathrm{i}$.}
     \item
     \question{Démontrer que le point E$'$ est un point du cercle $\mathcal{C}'$.}
+    \reponse{$\mathrm{A'E'}=|e'-2\mathrm{i}|=|\sqrt3-\mathrm{i}|=\sqrt{3+1}=2$ : $\mathrm E'\in\mathcal C'$.}
     \item
     \question{Vérifier que : $e - d = \left(\sqrt{3} + 2\right) \left(e' - d\right)$. En déduire que les points E, E$'$ et D sont alignés.}
+    \reponse{$e-d=-1-\mathrm{i}(2+\sqrt3)$ et $e'-d=(\sqrt3-2)-\mathrm{i}$. Comme $(\sqrt3+2)(\sqrt3-2)=3-4=-1$ :
+\[(\sqrt3+2)(e'-d)=-1-\mathrm{i}(\sqrt3+2)=e-d.\]
+Ainsi $\overrightarrow{\mathrm{DE}}=(\sqrt3+2)\,\overrightarrow{\mathrm{DE'}}$ : les vecteurs sont colinéaires, \textbf{E, E$'$ et D sont alignés}.}
   \end{enumerate}
   \item
   \texte{Soit D$'$ l'image du point D par la rotation $r$.}
   \question{Démontrer que le triangle EE$'$D$'$ est rectangle.}
+  \reponse{D$'$ et E$'$ sont les images de D et E par un quart de tour : la droite $(\mathrm{E'D'})$, image de (ED), lui est perpendiculaire. Or E$'$ est sur (ED), donc $(\mathrm{ED})=(\mathrm{EE'})$. Ainsi $(\mathrm{E'D'})\perp(\mathrm{EE'})$ : \textbf{EE$'$D$'$ est rectangle en E$'$}.
+
+\emph{Contrôle :} $d'=\mathrm{i} d=-2+2\mathrm{i}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[very thin,gray!30] (-3,-2) grid (5,5); \draw[->] (-3,0)--(5,0); \draw[->] (0,-2)--(0,5); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (E) at (1,-1.732); \coordinate (F) at (1,1.732); \coordinate (G) at (1.732,1); \coordinate (D) at (2,2); \coordinate (H) at (-2,2);
+\draw (2,0) circle (2); \draw (0,2) circle (2);
+\draw (0,0)--(D)--(4,0); \draw[blue] (0,0)--(E)--(2,0)--(F)--cycle; \draw[red] (E)--(D) (G)--(H)--(E);
+\fill (2,0) circle (1.5pt) node[below]{A}; \fill (4,0) circle (1.5pt) node[below]{B}; \fill (0,2) circle (1.5pt) node[left]{A$'$}; \fill (D) circle (1.5pt) node[above]{D}; \fill (E) circle (1.5pt) node[below]{E}; \fill (F) circle (1.5pt) node[above left]{F}; \fill (G) circle (1.5pt) node[right]{E$'$}; \fill (H) circle (1.5pt) node[above]{D$'$};
+\end{tikzpicture}
+\end{center}}
 \end{enumerate}
 }

@@ -21,17 +21,26 @@ On considère le point A d'affixe $z_{\text{A}} =  2 + \text{i}$ et le cercle ($
   \begin{enumerate}
     \item
     \question{Déterminer les affixes des points d'intersection de ($\Gamma$) et de l'axe $\left(\text{O}~;~\overrightarrow{u}\right)$.}
+    \reponse{\emph{Données :} A d'affixe $2+\mathrm{i}$ ; $\Gamma$ cercle de centre A et de rayon $\sqrt2$.
+
+Un point de l'axe $(\mathrm O;\overrightarrow{u})$ a une affixe réelle $x$. Il est sur $\Gamma$ si $|x-2-\mathrm{i}|^2=2$, soit $(x-2)^2=1$ : les affixes cherchées sont $1$ et $3$.}
     \item
     \texte{On désigne par B et C les points d'affixes respectives $z_{\text{B}} = 1$ et $z_{\text{C}} = 3$.}
     \question{Déterminer l'affixe $z_{\text{D}}$ du point D diamétralement opposé au point B sur le cercle ($\Gamma$).}
+    \reponse{\emph{Données :} B et C d'affixes 1 et 3. D est diamétralement opposé à B : A est le milieu de [BD], donc $z_{\mathrm D}=2z_{\mathrm A}-z_{\mathrm B}=3+2\mathrm{i}$.}
   \end{enumerate}
   \item
   \texte{Soit M le point d'affixe $\dfrac{3}{5} + \dfrac{6}{5}\text{i}$.}
   \begin{enumerate}
     \item
     \question{Calculer le nombre complexe $\dfrac{z_{\text{D}} - z_{\text{M}}}{z_{\text{B}} - z_{\text{M}}}$.}
+    \reponse{\emph{Donnée :} M d'affixe $\frac35+\frac65\mathrm{i}$.
+
+$z_{\mathrm D}-z_{\mathrm M}=\frac{12}{5}+\frac45\mathrm{i}$ et $z_{\mathrm B}-z_{\mathrm M}=\frac25-\frac65\mathrm{i}$. Donc
+\[\frac{z_{\mathrm D}-z_{\mathrm M}}{z_{\mathrm B}-z_{\mathrm M}}=\frac{12+4\mathrm{i}}{2-6\mathrm{i}}=\frac{(12+4\mathrm{i})(2+6\mathrm{i})}{40}=\frac{80\mathrm{i}}{40}=2\mathrm{i}.\]}
     \item
     \question{Interpréter géométriquement un argument du nombre $\dfrac{z_{\text{D}} - z_{\text{M}}}{z_{\text{B}} - z_{\text{M}}}$	; en déduire que le point M appartient au cercle ($\Gamma$).}
+    \reponse{Un argument de ce quotient est une mesure de $\left(\overrightarrow{\mathrm{MB}},\overrightarrow{\mathrm{MD}}\right)$, ici $\frac{\pi}{2}$. Le triangle BMD est rectangle en M : M est sur le cercle de diamètre [BD], c'est-à-dire sur $\Gamma$.}
   \end{enumerate}
   \item
   \texte{On note ($\Gamma'$) le cercle de diamètre [AB].
@@ -40,16 +49,36 @@ La droite (BM) recoupe le cercle ($\Gamma'$) en un point N.}
   \begin{enumerate}
     \item
     \question{Montrer que les droites (DM) et (AN) sont parallèles.}
+    \reponse{N est sur le cercle $\Gamma'$ de diamètre [AB] : $(\mathrm{AN})\perp(\mathrm{BN})$, c'est-à-dire $(\mathrm{AN})\perp(\mathrm{BM})$. De plus $(\mathrm{DM})\perp(\mathrm{BM})$. Deux droites perpendiculaires à une même troisième sont parallèles : $(\mathrm{DM})\parallel(\mathrm{AN})$.}
     \item
     \question{Déterminer l'affixe du point N.}
+    \reponse{Dans le triangle BDM, la droite passant par le milieu A de [BD] et parallèle à (DM) coupe [BM] en son milieu. N est donc le milieu de [BM] :
+\[z_{\mathrm N}=\frac{1+z_{\mathrm M}}{2}=\frac45+\frac35\mathrm{i}.\]}
   \end{enumerate}
   \item
   \texte{On désigne par M$'$ l'image du point M par la rotation de centre B et d'angle $- \dfrac{\pi}{2}$.}
   \begin{enumerate}
     \item
     \question{Déterminer l'affixe du point M$'$.}
+    \reponse{\textbf{Hors programme actuel.} Rotation de centre B (affixe 1) et d'angle $-\frac{\pi}{2}$ : $z'-1=-\mathrm{i}\,(z-1)$.
+
+$z_{\mathrm M'}-1=-\mathrm{i}\left(-\dfrac25+\dfrac65\mathrm{i}\right)=\dfrac65+\dfrac25\mathrm{i}$, donc $z_{\mathrm M'}=\dfrac{11}{5}+\dfrac25\mathrm{i}$.}
     \item
     \question{Montrer que le point M$'$ appartient au cercle ($\Gamma'$).}
+    \reponse{Le centre $\Omega'$ de $\Gamma'$ est le milieu de [AB], d'affixe $\frac32+\frac12\mathrm{i}$ ; son rayon vaut $\frac{\mathrm{AB}}{2}=\frac{\sqrt2}{2}$. Or
+\[\Omega'\mathrm M'^2=\left(\frac{7}{10}\right)^2+\left(-\frac{1}{10}\right)^2=\frac{50}{100}=\frac12.\]
+Donc $\mathrm M'\in\Gamma'$.
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\draw[very thin,gray!30] (0,-1) grid (4,3); \draw[->] (0,0)--(4,0); \draw[->] (0,-1)--(0,3); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (A) at (2,1); \coordinate (B) at (1,0); \coordinate (C) at (3,0); \coordinate (D) at (3,2);
+\coordinate (M) at (0.6,1.2); \coordinate (N) at (0.8,0.6); \coordinate (P) at (2.2,0.4);
+\draw (A) circle (1.414); \draw[blue] (1.5,0.5) circle (0.707);
+\draw (B)--(M)--(D)--cycle; \draw[red] (A)--(N); \draw[dashed] (B)--(P);
+\fill (A) circle (1.5pt) node[above]{A}; \fill (B) circle (1.5pt) node[below]{B}; \fill (C) circle (1.5pt) node[below right]{C}; \fill (D) circle (1.5pt) node[above right]{D};
+\fill (M) circle (1.5pt) node[left]{M}; \fill (N) circle (1.5pt) node[left]{N}; \fill (P) circle (1.5pt) node[right]{M$'$};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
 \end{enumerate}
 }

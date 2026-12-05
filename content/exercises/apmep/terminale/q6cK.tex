@@ -17,17 +17,24 @@
   \question{Résoudre, dans l'ensemble des nombres complexes, l'équation: 
 \[z^2 + 4z + 8 =  0.\]
  On donnera les solutions sous forme algébrique, puis sous forme trigonométrique.}
+  \reponse{\emph{Équation :} $z^2+4z+8=0$. $\Delta=16-32=-16$, d'où les solutions $-2+2\mathrm{i}$ et $-2-2\mathrm{i}$. Leur module est $\sqrt8=2\sqrt2$ :
+\[-2\pm2\mathrm{i}=2\sqrt2\left(\cos\frac{3\pi}{4}\pm\mathrm{i}\sin\frac{3\pi}{4}\right).\]}
   \item
   \texte{On note A et B les points du plan d'affixes respectives : $a = 2 -  2\text{i}$ et $b = -a$.}
   \question{Placer ces points sur un graphique qui sera complété au fil de l'exercice.}
+  \reponse{\emph{Données :} $a=2-2\mathrm{i}$, $b=-a=-2+2\mathrm{i}$.
+\textbf{Hors programme actuel.} Rotation d'angle $\frac{\pi}{2}$ et de centre d'affixe $\omega$ : $z'-\omega=\mathrm{i}\,(z-\omega)$.}
   \begin{enumerate}
     \item
     \question{Déterminer l'affixe $c$ du point C, image du point B par la rotation de centre O et d'angle $\dfrac{\pi}{2}.$}
+    \reponse{$c=\mathrm{i} b=\mathrm{i}(-2+2\mathrm{i})=-2-2\mathrm{i}$.}
     \item
     \question{On note D l'image de C par la rotation de centre A et d'angle $\dfrac{\pi}{2}$ ; démontrer que l'affixe $d$
 	du point D est $d =2 - 6\text{i}$.}
+    \reponse{$d-a=\mathrm{i}\,(c-a)=\mathrm{i}\times(-4)=-4\mathrm{i}$, donc $d=a-4\mathrm{i}=2-6\mathrm{i}$.}
     \item
     \question{Placer les points C et D sur le graphique Quelle est la nature du quadrilatère ABCD ?}
+    \reponse{$b-a=-4+4\mathrm{i}$ et $c-d=-4+4\mathrm{i}$ : $\overrightarrow{\mathrm{AB}}=\overrightarrow{\mathrm{DC}}$, donc \textbf{ABCD est un parallélogramme}. Ce n'est ni un losange ($\mathrm{AB}=4\sqrt2$, $\mathrm{BC}=4$) ni un rectangle (le quotient $\frac{c-b}{a-b}$ n'est pas imaginaire pur).}
   \end{enumerate}
   \item
   \texte{$\alpha$ étant un nombre réel non nul, on désigne par $G_{\alpha}$, le barycentre du système :
@@ -35,10 +42,18 @@
   \begin{enumerate}
     \item
     \question{Exprimer le vecteur $\overrightarrow{\text{C}G_{\alpha}}$ en fonction du vecteur $\overrightarrow{\text{BA}}.$}
+    \reponse{\textbf{Hors programme actuel.} Définition à fournir : pour $\alpha\neq0$, $G_\alpha$ est l'unique point tel que
+\[\overrightarrow{G_\alpha\mathrm A}-\overrightarrow{G_\alpha\mathrm B}+\alpha\,\overrightarrow{G_\alpha\mathrm C}=\overrightarrow{0}.\]
+Alors, pour tout point M : $\overrightarrow{\mathrm{MA}}-\overrightarrow{\mathrm{MB}}+\alpha\overrightarrow{\mathrm{MC}}=\alpha\,\overrightarrow{\mathrm MG_\alpha}$.
+
+Par Chasles, $\overrightarrow{G_\alpha\mathrm A}-\overrightarrow{G_\alpha\mathrm B}=\overrightarrow{\mathrm{BA}}$. La définition donne $\overrightarrow{\mathrm{BA}}+\alpha\,\overrightarrow{G_\alpha\mathrm C}=\overrightarrow{0}$, d'où
+\[\overrightarrow{\mathrm CG_\alpha}=\frac1\alpha\,\overrightarrow{\mathrm{BA}}.\]}
     \item
     \question{En déduire l'ensemble des points $G_{\alpha}$ lorsque $\alpha$ décrit l'ensemble des réels non nuls. Construire cet ensemble.}
+    \reponse{Lorsque $\alpha$ décrit $\R^*$, le réel $\frac1\alpha$ décrit aussi $\R^*$. L'ensemble est \textbf{la parallèle à (AB) passant par C, privée du point C}. Son équation est $y=-x-4$.}
     \item
     \question{Pour quelle valeur de $\alpha$ a-t-on $G_{\alpha} =$ D ?}
+    \reponse{$d-c=4-4\mathrm{i}=a-b$ : $\overrightarrow{\mathrm{CD}}=\overrightarrow{\mathrm{BA}}$, donc $\frac1\alpha=1$ et $\boxed{\alpha=1}$.}
   \end{enumerate}
   \item
   \texte{On suppose dans cette question que $\alpha =  2$.
@@ -47,5 +62,14 @@
 sera prise en compte dans l'évaluation.}}
   \question{Déterminer et construire l'ensemble des points $M$ du plan tels que : 
 	\[\left\|\overrightarrow{M\text{A}} - \overrightarrow{M\text{B}} + 2\overrightarrow{M\text{C}}\right\| = 4\sqrt{2}.\]}
+  \reponse{Pour $\alpha=2$ : $z_{G_2}=c+\frac12(a-b)=-2-2\mathrm{i}+2-2\mathrm{i}=-4\mathrm{i}$. La somme vectorielle vaut $2\,\overrightarrow{\mathrm MG_2}$. La condition s'écrit $2\,\mathrm MG_2=4\sqrt2$, soit $\mathrm MG_2=2\sqrt2$ : \textbf{cercle de centre $G_2$ et de rayon $2\sqrt2$}. Comme $G_2\mathrm C=|-2+2\mathrm{i}|=2\sqrt2$, ce cercle passe par C.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\draw[very thin,gray!30] (-4,-7) grid (4,3); \draw[->] (-4,0)--(4,0); \draw[->] (0,-7)--(0,3); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (A) at (2,-2); \coordinate (B) at (-2,2); \coordinate (C) at (-2,-2); \coordinate (D) at (2,-6); \coordinate (G) at (0,-4);
+\draw (A)--(B)--(C)--(D)--cycle; \draw[red,dashed] (-4,0)--(3,-7); \draw[blue] (G) circle (2.828);
+\fill (A) circle (1.5pt) node[right]{A}; \fill (B) circle (1.5pt) node[above]{B}; \fill (C) circle (1.5pt) node[left]{C}; \fill (D) circle (1.5pt) node[right]{D}; \fill (G) circle (1.5pt) node[right]{$G_2$};
+\end{tikzpicture}
+\end{center}}
 \end{enumerate}
 }

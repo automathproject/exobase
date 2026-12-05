@@ -19,21 +19,46 @@
   \begin{enumerate}
     \item
     \question{Sois B le point d'affixe $b = 4 + \text{i}\sqrt{3}$. Déterminer la forme algébrique et la forme exponentielle de l'affixe $b'$ de B$'$.}
+    \reponse{\emph{Données :} A d'affixe 1 ; pour $z\neq1$, $f$ associe à M le point M$'$ d'affixe $z'=\dfrac{1}{z-1}$.
+
+Avec $b=4+\mathrm{i}\sqrt3$, on multiplie par la quantité conjuguée :
+\[b'=\frac{1}{3+\mathrm{i}\sqrt3}=\frac{3-\mathrm{i}\sqrt3}{9+3}=\frac14-\mathrm{i}\frac{\sqrt3}{12}.\]
+Pour la forme exponentielle : $|3+\mathrm{i}\sqrt3|=2\sqrt3$, $\cos\theta=\frac{\sqrt3}{2}$, $\sin\theta=\frac12$, donc $3+\mathrm{i}\sqrt3=2\sqrt3\,\mathrm{e}^{\mathrm{i}\pi/6}$ et
+\[b'=\frac{1}{2\sqrt3}\,\mathrm{e}^{-\mathrm{i}\pi/6}=\frac{\sqrt3}{6}\,\mathrm{e}^{-\mathrm{i}\pi/6}.\]}
     \item
     \question{Déterminer les affixes des points ayant pour image par $f$ leur symétrique par rapport à O.}
+    \reponse{Le symétrique de M par rapport à O a pour affixe $-z$. Pour $z\neq1$ :
+\[\frac{1}{z-1}=-z\iff1=-z^2+z\iff z^2-z+1=0.\]
+$\Delta=-3$ : les affixes cherchées sont $\dfrac{1+\mathrm{i}\sqrt3}{2}$ et $\dfrac{1-\mathrm{i}\sqrt3}{2}$.}
   \end{enumerate}
   \item
   \begin{enumerate}
     \item
     \question{Exprimer $\left|z'\right|$ et arg $\left(z'\right)$ en fonction de $|z - 1|$ et arg $(z - 1)$.}
+    \reponse{\[|z'|=\frac{1}{|z-1|},\qquad\arg z'=-\arg(z-1)\ [2\pi].\]}
     \item
     \texte{Soit $\mathcal{C}$ le cercle de  centre A et de rayon $r$. On suppose que $M$ est un
 point de $\mathcal{C}$.}
     \question{Déterminer $\left| z' \right|$.
 En déduire que $M'$ appartient à un cercle $\mathcal{C}'$ dont on précisera le centre et le rayon.}
+    \reponse{Si $\mathrm M\in\mathcal C$ (centre A, rayon $r$), alors $|z-1|=r$, donc $|z'|=\dfrac1r$, c'est-à-dire $\mathrm{OM'}=\dfrac1r$. M$'$ appartient au \textbf{cercle $\mathcal C'$ de centre O et de rayon $\dfrac1r$}.}
     \item
     \question{Placer un point $M$ quelconque sur le cercle de centre A et de rayon $\dfrac{1}{2}$
 et construìre son image $M'$. (On laissera les traits de construction,)}
+    \reponse{Pour $r=\frac12$ : $\mathrm{OM'}=2$ et $\left(\overrightarrow{u},\overrightarrow{\mathrm{OM'}}\right)=-\left(\overrightarrow{u},\overrightarrow{\mathrm{AM}}\right)$. \textbf{Construction :}
+\begin{enumerate}
+\item placer le symétrique M$_1$ de M par rapport à l'axe des réels : $(\overrightarrow{u},\overrightarrow{\mathrm{AM_1}})=-(\overrightarrow{u},\overrightarrow{\mathrm{AM}})$ ;
+\item tracer la demi-droite d'origine O, parallèle à $[\mathrm{AM_1})$ et de même sens ;
+\item elle coupe le cercle de centre O et de rayon 2 en M$'$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\draw[very thin,gray!30] (-1,-2) grid (3,2); \draw[->] (-1,0)--(3,0); \draw[->] (0,-2)--(0,2); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (A) at (1,0); \coordinate (M) at ($(A)+(60:0.5)$); \coordinate (N) at ($(A)+(-60:0.5)$); \coordinate (P) at (-60:2);
+\draw (A) circle (0.5); \draw[blue] (0,0) circle (2); \draw[dashed] (M)--(N)--(A); \draw[red] (0,0)--(P);
+\fill (A) circle (1.5pt) node[above left]{A}; \fill (M) circle (1.5pt) node[above right]{M}; \fill (N) circle (1.5pt) node[right]{M$_1$}; \fill (P) circle (1.5pt) node[below right]{M$'$};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
 \end{enumerate}
 }

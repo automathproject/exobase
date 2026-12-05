@@ -19,8 +19,10 @@ $b = 1 - \text{i}$ et $c =  1 + \text{i}$.}
   \begin{enumerate}
     \item
     \question{Placer les points A, B et C sur une figure.}
+    \reponse{Voir la figure à la fin du corrigé.}
     \item
     \question{Calculer $\dfrac{c - a}{b - a}$. En déduire que le triangle ABC est rectangle isocèle.}
+    \reponse{$\dfrac{c-a}{b-a}=\dfrac{-1+\mathrm{i}}{-1-\mathrm{i}}=-\mathrm{i}$ : \textbf{ABC est rectangle isocèle en A}.}
   \end{enumerate}
   \item
   \begin{enumerate}
@@ -29,10 +31,12 @@ $b = 1 - \text{i}$ et $c =  1 + \text{i}$.}
 $r$(B) = C.}
     \question{Déterminer l'angle de $r$ et calculer l'affixe $d$ du point D = 
 $r$(C).}
+    \reponse{$r$ de centre A envoie B sur C : son angle est $-\frac{\pi}{2}$. Alors $d-2=-\mathrm{i}\,(c-2)=1+\mathrm{i}$, soit $d=3+\mathrm{i}$.}
     \item
     \texte{Soit $\Gamma$ le cercle de diamètre [BC].}
     \question{Déterminer et construire l'image $\Gamma '$  du cercle $\Gamma$ par la 
 rotation $r$.}
+    \reponse{$\Gamma$ a pour centre le point d'affixe 1 et pour rayon 1. Son centre a pour image le point d'affixe $2-\mathrm{i}\,(1-2)=2+\mathrm{i}$ : \textbf{$\Gamma'$ est le cercle de centre d'affixe $2+\mathrm{i}$ et de rayon 1}.}
   \end{enumerate}
   \item
   \texte{Soit $M$ un point de $\Gamma$ d'affixe $z$, distinct de 
@@ -42,14 +46,28 @@ C et $M'$ d'affixe $z'$ son image par $r$.}
     \question{Montrer qu'il existe un réel $\theta$ appartenant à 
 $\left[0~;~\dfrac{\pi}{2}\right[ \cup \left]\dfrac{\pi}{2}~;~2\pi\right[$
 tel que $z = 1 + \text{e}^{\text{i}\theta}$.}
+    \reponse{$|z-1|=1$, donc $z=1+\mathrm{e}^{\mathrm{i}\theta}$ ; $z\neq c=1+\mathrm{i}$ impose $\theta\neq\frac{\pi}{2}$.}
     \item
     \question{Exprimer $z'$ en fonction de $\theta$.}
+    \reponse{$z'=2-\mathrm{i}\,(z-2)=2+\mathrm{i}-\mathrm{i}\,\mathrm{e}^{\mathrm{i}\theta}$.}
     \item
     \question{Montrer que	$\dfrac{z' - c}{z - c}$	est un réel. En déduire que 
 les points C, $M$ et $M'$ sont alignés.}
+    \reponse{$z'-c=1-\mathrm{i}\,\mathrm{e}^{\mathrm{i}\theta}=1+\mathrm{e}^{\mathrm{i}(\theta-\pi/2)}$ et $z-c=\mathrm{e}^{\mathrm{i}\theta}+\mathrm{e}^{-\mathrm{i}\pi/2}$. En factorisant par l'angle moitié :
+\[z'-c=2\cos\left(\tfrac\theta2-\tfrac\pi4\right)\mathrm{e}^{\mathrm{i}(\theta/2-\pi/4)},\qquad z-c=2\cos\left(\tfrac\theta2+\tfrac\pi4\right)\mathrm{e}^{\mathrm{i}(\theta/2-\pi/4)}.\]
+Le quotient $\dfrac{z'-c}{z-c}=\dfrac{\cos(\theta/2-\pi/4)}{\cos(\theta/2+\pi/4)}$ est \textbf{réel} : C, M, M$'$ sont alignés.}
     \item
     \question{Placer sur la figure le point M d'affixe $1+ 
 \text{e}^{\text{i}\frac{2\pi}{3}}$ et construire son image M$'$ par $r$.}
+    \reponse{Pour M d'affixe $1+\mathrm{e}^{2\mathrm{i}\pi/3}$, \textbf{M$'$ est le second point d'intersection de (CM) avec $\Gamma'$}.
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\draw[very thin,gray!30] (-1,-2) grid (4,3); \draw[->] (-1,0)--(4,0); \draw[->] (0,-2)--(0,3); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\coordinate (A) at (2,0); \coordinate (B) at (1,-1); \coordinate (C) at (1,1); \coordinate (M) at (0.5,0.866); \coordinate (N) at (2.866,1.5);
+\draw (1,0) circle (1); \draw[blue] (2,1) circle (1); \draw (A)--(B)--(C)--cycle; \draw[red] (M)--(N);
+\fill (A) circle (1.5pt) node[below right]{A}; \fill (B) circle (1.5pt) node[below]{B}; \fill (C) circle (1.5pt) node[above]{C}; \fill (M) circle (1.5pt) node[above left]{M}; \fill (N) circle (1.5pt) node[above right]{M$'$}; \fill (3,1) circle (1.5pt) node[right]{D};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
 \end{enumerate}
 }

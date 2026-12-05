@@ -27,26 +27,53 @@ Soit $C'$ l'image de A par la rotation de centre B et d'angle $\dfrac{\pi}{3}$.}
 \begin{enumerate}
   \item
   \question{Placer les points A, B, C, $A',~B'$ et $C'$ dans le repère donné.}
+  \reponse{\emph{Données :} $\mathrm j=\mathrm{e}^{2\mathrm{i}\pi/3}$ ; A, B, C d'affixes $a=8$, $b=6\mathrm j$, $c=8\mathrm j^2$ ; A$'$, B$'$, C$'$ images respectives de B, C, A par les rotations d'angle $\frac{\pi}{3}$ et de centres C, A, B.
+\textbf{Hors programme actuel.} Rotation de centre $\Omega$ et d'angle $\frac{\pi}{3}$ : $z'-\omega=\left(\frac12+\mathrm{i}\frac{\sqrt3}{2}\right)(z-\omega)$.
+Formes algébriques : $b=-3+3\sqrt3\,\mathrm{i}$ et $c=-4-4\sqrt3\,\mathrm{i}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.22]
+\draw[->] (-16,0)--(11,0); \draw[->] (0,-16)--(0,14);
+\coordinate (A) at (8,0); \coordinate (B) at (-3,5.196); \coordinate (C) at (-4,-6.928);
+\coordinate (D) at (-14,0); \coordinate (E) at (8,-13.856); \coordinate (F) at (7,12.124);
+\draw (A)--(B)--(C)--cycle; \draw[dashed,red] (A)--(D) (B)--(E) (C)--(F);
+\fill (A) circle (1.5pt) node[below right]{A}; \fill (B) circle (1.5pt) node[above left]{B}; \fill (C) circle (1.5pt) node[below left]{C}; \fill (D) circle (1.5pt) node[above]{A$'$}; \fill (E) circle (1.5pt) node[right]{B$'$}; \fill (F) circle (1.5pt) node[right]{C$'$};
+\node[above left] at (0,0) {O};
+\end{tikzpicture}
+\end{center}}
   \item
   \texte{On appelle $a',~ b'$ et $c'$ les affixes respectives des points $A',~ B'$ et $C'$.}
   \begin{enumerate}
     \item
     \question{Calculer$a'$. On vérifiera que $a'$ est un nombre réel.}
+    \reponse{$b-c=1+7\sqrt3\,\mathrm{i}$, donc
+\[\left(\frac12+\mathrm{i}\frac{\sqrt3}{2}\right)(b-c)=\frac{1-21+\mathrm{i}\,(\sqrt3+7\sqrt3)}{2}=-10+4\sqrt3\,\mathrm{i}.\]
+D'où $a'=c-10+4\sqrt3\,\mathrm{i}=-14$ : \textbf{$a'$ est réel}.}
     \item
     \question{Montrer que $b' = 16\text{e}^{-\text{i}\frac{\Pi}{3}}$.
 
 En déduire que O est un point de la droite (B$B'$).}
+    \reponse{$c-a=-12-4\sqrt3\,\mathrm{i}$, donc
+\[b'-a=\left(\frac12+\mathrm{i}\frac{\sqrt3}{2}\right)(c-a)=-8\sqrt3\,\mathrm{i},\qquad b'=8-8\sqrt3\,\mathrm{i}=16\,\mathrm{e}^{-\mathrm{i}\pi/3}.\]
+$\arg b=\dfrac{2\pi}{3}$ et $\arg b'=-\dfrac{\pi}{3}$ diffèrent de $\pi$ : B, O, B$'$ sont alignés. \textbf{O appartient à (BB$'$).}}
     \item
     \texte{On admet que $c' = 7 + 7\text{i}\sqrt{3}$.}
     \question{Montrer que les droites (A$A'$), (B$B'$) et (C$C'$) sont concourantes en O.}
+    \reponse{\begin{itemize}
+\item $a$ et $a'$ sont réels : A, O, A$'$ sont sur l'axe des réels, O $\in$ (AA$'$).
+\item $c'=7+7\sqrt3\,\mathrm{i}$ a pour argument $\dfrac{\pi}{3}$, et $c$ a pour argument $-\dfrac{2\pi}{3}$ : O $\in$ (CC$'$).
+\end{itemize}
+\textbf{Les droites (AA$'$), (BB$'$), (CC$'$) sont concourantes en O.}}
   \end{enumerate}
   \item
   \texte{On se propose désormais de montrer que la distance $M\text{A} + M\text{B} + M\text{C}$ est minimale lorsque $M$ = O.}
   \begin{enumerate}
     \item
     \question{Calculer la distance OA + OB + OC.}
+    \reponse{$\mathrm{OA}+\mathrm{OB}+\mathrm{OC}=8+6+8=22$.}
     \item
     \question{Montrer que $\text{j}^3 = 1$ et que ~$1 + \text{j} + \text{j}^2 = 0$.}
+    \reponse{$\mathrm j^3=\mathrm{e}^{2\mathrm{i}\pi}=1$. Puis $(\mathrm j-1)(1+\mathrm j+\mathrm j^2)=\mathrm j^3-1=0$ ; comme $\mathrm j\neq1$ : $1+\mathrm j+\mathrm j^2=0$.}
     \item
     \texte{On considère un point $M$ quelconque d'affixe $z$ du plan complexe.
 
@@ -54,11 +81,16 @@ On rappelle que $a = 8,~b = 6\text{j}$ et $c = 8\text{j}^2$.}
     \question{Déduire des questions précédentes les égalités suivantes :
 
 \[ \left|(a - z) + (b - z)\text{j}^2 + (c - z)\text{j}\right| = \left|a + b\text{j}^2 + c\text{j}\right| = 22. \]}
+    \reponse{\[(a-z)+(b-z)\mathrm j^2+(c-z)\mathrm j=a+b\mathrm j^2+c\mathrm j-z\,(1+\mathrm j^2+\mathrm j)=a+b\mathrm j^2+c\mathrm j.\]
+Or $b\mathrm j^2=6\mathrm j^3=6$ et $c\mathrm j=8\mathrm j^3=8$. La somme vaut $8+6+8=22$ : les deux modules sont égaux à 22.}
     \item
     \texte{On admet que, quels que soient les nombres complexes $z,~z'$ et $z''$ : 
 
 \[\left|z + z' + z''\right| \leqslant |z| + \left|z'\right| + \left|z''\right|.  \]}
     \question{Montrer que $M\text{A} + M\text{B} + M\text{C}$ est minimale lorsque $M$ = O.}
+    \reponse{On applique l'inégalité triangulaire, avec $|\mathrm j|=|\mathrm j^2|=1$ :
+\[22\leqslant|a-z|+|(b-z)\mathrm j^2|+|(c-z)\mathrm j|=\mathrm{MA}+\mathrm{MB}+\mathrm{MC}.\]
+Pour tout M, la somme est au moins 22, et elle vaut 22 en O : \textbf{$\mathrm{MA}+\mathrm{MB}+\mathrm{MC}$ est minimale lorsque $\mathrm M=\mathrm O$}.}
   \end{enumerate}
 \end{enumerate}
 }

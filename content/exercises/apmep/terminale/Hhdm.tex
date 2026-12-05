@@ -15,22 +15,57 @@
 \begin{enumerate}
   \item
   \question{Déterminer l'ensemble des points invariants par $f$.}
+  \reponse{\emph{Données :} pour $z\neq0$, $f$ associe à M d'affixe $z$ le point M$'$ d'affixe $z'=\dfrac{4}{\overline z}$ ; J a pour affixe 1.
+
+Un point est invariant lorsque $z'=z$. Comme $z\neq0$ :
+\[\frac{4}{\overline z}=z\iff z\overline z=4\iff|z|^2=4\iff|z|=2,\]
+la dernière équivalence venant de ce qu'un module est positif. Les points invariants forment \textbf{le cercle de centre O et de rayon 2}.}
   \item
   \question{Déterminer l'ensemble des points dont l'image par l'application $f$ est le point J d'affixe 1.}
+  \reponse{On cherche $z$ tel que $z'=1$ :
+\[\frac{4}{\overline z}=1\iff\overline z=4\iff z=4.\]
+\textbf{Seul le point d'affixe 4} a pour image J.}
   \item
   \texte{Soit $\alpha$ un nombre complexe non nul.}
   \question{Démontrer que le point $A$ d'affixe $\alpha$ admet un antécédent unique par $f$, dont on précisera l'affixe.}
+  \reponse{Soit $\alpha\neq0$. Chercher un antécédent de A, c'est résoudre $\dfrac{4}{\overline z}=\alpha$ :
+\[\frac{4}{\overline z}=\alpha\iff\overline z=\frac4\alpha\iff z=\overline{\left(\frac4\alpha\right)}=\frac{4}{\overline\alpha}.\]
+L'équation a une seule solution, non nulle : A admet \textbf{un unique antécédent}, d'affixe $\dfrac{4}{\overline\alpha}$.}
   \item
   \begin{enumerate}
     \item
     \question{Donner une mesure de l'angle $\left(\overrightarrow{\text{O}M},~\overrightarrow{\text{O}M'}\right)$.	Interpréter géométriquement ce résultat.}
+    \reponse{4 est un réel positif, d'argument nul, et $\arg\overline z=-\arg z$. Donc
+\[\arg z'=\arg4-\arg\overline z=\arg z\ [2\pi],\qquad\left(\overrightarrow{\mathrm{OM}},\overrightarrow{\mathrm{OM'}}\right)=0\ [2\pi].\]
+\textbf{M$'$ est sur la demi-droite [OM).}}
     \item
     \question{Exprimer $\left |z'\right|$ en fonction de $\left |z\right|$. Si $r$ désigne un réel strictement positif, en déduire l'image par $f$ du cercle de centre O et de rayon $r$.}
+    \reponse{$|z'|=\dfrac{4}{|\overline z|}=\dfrac{4}{|z|}$. Si M est sur le cercle de centre O de rayon $r$, alors $\mathrm{OM'}=\dfrac4r$. Lorsque M parcourt tout ce cercle, l'argument prend toutes les valeurs : l'image est \textbf{le cercle de centre O et de rayon $\dfrac4r$, en entier}.}
     \item
     \question{Choisir un point $P$ du plan complexe non situé sur les axes de coordonnées et tel que O$P$ = 3, et construire géométriquement son image $P'$ par $f$.}
+    \reponse{Pour $\mathrm{OP}=3$ : P$'$ est sur [OP) avec $\mathrm{OP'}=\dfrac43$. \textbf{Construction à la règle et au compas :}
+\begin{enumerate}
+\item sur une demi-droite auxiliaire issue de O, reporter trois longueurs égales ; on obtient les points $\mathrm T_1,\mathrm T_2,\mathrm T_3$ ;
+\item sur [OP), placer Q tel que $\mathrm{OQ}=4$ ;
+\item la parallèle à $(\mathrm T_3\mathrm Q)$ passant par $\mathrm T_1$ coupe [OP) en P$'$ (théorème de Thalès).
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\draw[very thin,gray!30] (-2,-1) grid (4,3); \draw[->] (-2,0)--(4,0); \draw[->] (0,-1)--(0,3); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw (50:2) arc (50:20:2); \draw[blue] (0,0)--(35:3);
+\fill (35:3) circle (1.5pt) node[above right]{P}; \fill (35:1.333) circle (1.5pt) node[above]{P$'$}; \fill (1,0) circle (1.5pt) node[above right]{J};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
   \item
   \texte{On considère le cercle $\mathcal{C}_{1}$, de centre J et de rayon 1.}
   \question{Montrer que l'image par $f$ de tout point de $\mathcal{C}_{1}$ ,distinct de O, appartient à la droite $D$ d'équation $x = 2$.}
+  \reponse{\emph{Donnée :} $\mathcal C_1$ cercle de centre J et de rayon 1.
+
+\textbf{Idée :} montrer que la partie réelle de $z'$ vaut 2, avec $\mathrm{Re}(z')=\dfrac{z'+\overline{z'}}{2}$. Pour M sur $\mathcal C_1$, distinct de O :
+\[|z-1|^2=1\iff(z-1)(\overline z-1)=1\iff z\overline z=z+\overline z.\]
+Alors
+\[z'+\overline{z'}=\frac{4}{\overline z}+\frac4z=\frac{4(z+\overline z)}{z\overline z}=4.\]
+Donc $\mathrm{Re}(z')=2$ : \textbf{M$'$ appartient à la droite $D$ d'équation $x=2$}.}
 \end{enumerate}
 }

@@ -1,0 +1,34 @@
+% titre: Asie, 21 juin 2011 — Exercice 2 (corrigé)
+
+\begingroup
+\textbf{Données :} $a=-2$, $b=5\ii$, $c=4$.
+	\par\medskip\textbf{Question 1}\par\smallskip
+	\begin{horsprog}Rotation de centre A et d'angle $\frac\pi2$ : $z'+2=\e^{\ii\pi/2}(z+2)$.\end{horsprog}
+	$z'=\ii z-2+2\ii$. J est l'image de B : $z_{\mathrm J}=\ii\times5\ii-2+2\ii=-7+2\ii$.
+	\par\medskip\textbf{Question 2}\par\smallskip
+	$z_{\mathrm K}-z_{\mathrm B}=-2-11\ii$ et $z_{\mathrm C}-z_{\mathrm J}=11-2\ii=\ii(-2-11\ii)$. Donc $\dfrac{z_{\mathrm C}-z_{\mathrm J}}{z_{\mathrm K}-z_{\mathrm B}}=\ii$ : $(\mathrm{BK})\perp(\mathrm{JC})$ et $\mathrm{BK}=\mathrm{JC}=\sqrt{125}=5\sqrt5$.
+	\par\medskip\textbf{Question 3}\par\smallskip
+	\textbf{a.} Le centre d'un carré est le milieu de ses diagonales. S est le milieu de [BJ] et T celui de [CK] :
+	\[s=-\frac72+\frac72\ii,\qquad t=1-3\ii.\]
+	\textbf{b.} BUC est rectangle isocèle en U et, d'après l'orientation de la figure (carré extérieur), $\left(\vect{\mathrm{UB}},\vect{\mathrm{UC}}\right)=+\frac\pi2$. Donc $c-u=\ii(b-u)$, d'où $u(\ii-1)=\ii b-c$ et
+	\[u=\frac{c-\ii b}{1-\ii}=\frac{9}{1-\ii}=\frac92+\frac92\ii.\]
+	\textbf{c.} $u-a=\dfrac{13}{2}+\dfrac92\ii$ et $t-s=\dfrac92-\dfrac{13}{2}\ii$, donc $u-a=\ii(t-s)$ et $(\mathrm{AU})\perp(\mathrm{ST})$. La droite (AU) passe par le sommet U et est perpendiculaire à (ST) : \textbf{c'est la hauteur issue de U du triangle STU}.
+	\par\medskip\textbf{Question 4}\par\smallskip
+	\[\frac{u-a}{c-z_{\mathrm J}}=\frac{13+9\ii}{2(11-2\ii)}=\frac{(13+9\ii)(11+2\ii)}{2\times125}=\frac{1+\ii}{2},\qquad\left(\vect{\mathrm{JC}},\vect{\mathrm{AU}}\right)=\frac\pi4\ [2\pi].\]
+	\par\medskip\textbf{Question 5}\par\smallskip
+	\textbf{a.} $v-a=1{,}248+0{,}864\ii=0{,}192\times(6{,}5+4{,}5\ii)=0{,}192\,(u-a)$. Donc $\vect{\mathrm{AV}}$ et $\vect{\mathrm{AU}}$ sont colinéaires : A, V, U sont alignés.
+	
+	\textbf{b.} $v-z_{\mathrm J}=0{,}568\,(c-z_{\mathrm J})$ et $v-b=0{,}376\,(z_{\mathrm K}-b)$ : V est sur les segments [JC] et [BK]. Ainsi $\vect{\mathrm{VC}}$ est de même sens que $\vect{\mathrm{JC}}$, et $\vect{\mathrm{VU}}$ de même sens que $\vect{\mathrm{AU}}$, d'où $\left(\vect{\mathrm{VC}},\vect{\mathrm{VU}}\right)=\frac\pi4$. De plus $\left(\vect{\mathrm{VB}},\vect{\mathrm{VC}}\right)=-\frac\pi2$ (question 2). Donc $\left(\vect{\mathrm{VB}},\vect{\mathrm{VU}}\right)=-\frac\pi4$ : \textbf{(AU) est la bissectrice de l'angle $\widehat{\mathrm{BVC}}$.}
+	\begin{center}
+		\begin{tikzpicture}[scale=0.45]
+			\coordinate (A) at (-2,0); \coordinate (B) at (0,5); \coordinate (C) at (4,0);
+			\coordinate (J) at (-7,2); \coordinate (I) at (-5,7); \coordinate (K) at (-2,-6); \coordinate (L) at (4,-6);
+			\coordinate (M) at (9,4); \coordinate (N) at (5,9);
+			\coordinate (S) at (-3.5,3.5); \coordinate (T) at (1,-3); \coordinate (U) at (4.5,4.5);
+			\draw (A)--(B)--(C)--cycle (A)--(B)--(I)--(J)--cycle (A)--(K)--(L)--(C) (B)--(N)--(M)--(C);
+			\draw[blue] (B)--(K) (J)--(C); \draw[red] (A)--(U); \draw[dashed] (S)--(T)--(U)--cycle;
+			\foreach \p/\pos in {A/left,B/above,C/right,I/above,J/left,K/below,L/below,M/right,N/above,S/left,T/below,U/above right} {\corrPt{\p}{\p}{\pos}}
+			\corrPt{-0.752,0.864}{V}{above left}
+		\end{tikzpicture}
+	\end{center}
+\endgroup

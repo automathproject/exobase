@@ -18,20 +18,41 @@ On prendra 1~cm pour unité graphique. Les questions suivantes sont indépendant
   \item
   \question{Résoudre, dans l'ensemble $\C$ des nombres complexes, l'équation :
 \[ \overline{z} - 3\text{i}z - 3+ 6\text{i} = 0,~~\overline{z}~ \text{étant le conjugué de}~ z.\]}
+  \reponse{\emph{Équation :} $\overline z-3\mathrm{i} z-3+6\mathrm{i}=0$. Avec $z=x+\mathrm{i} y$ :
+\[(x+3y-3)+\mathrm{i}(-3x-y+6)=0.\]
+Les deux parties sont nulles : $y=6-3x$, puis $x+18-9x-3=0$, soit $x=\dfrac{15}{8}$ et $y=\dfrac38$.
+\[\boxed{z=\frac{15}{8}+\frac38\mathrm{i}}.\]}
   \item
   \texte{On considère le point A d'affixe $4 - 2\text{i}$.}
   \question{Déterminer la forme algébrique de l'affixe du point B tel que OAB soit un triangle équilatéral de sens direct.}
+  \reponse{\emph{Donnée :} A d'affixe $4-2\mathrm{i}$. OAB équilatéral direct signifie $\mathrm{OB}=\mathrm{OA}$ et $\left(\overrightarrow{\mathrm{OA}},\overrightarrow{\mathrm{OB}}\right)=\frac{\pi}{3}$ :
+\[z_{\mathrm B}=\mathrm{e}^{\mathrm{i}\pi/3}z_{\mathrm A}=\left(\frac12+\mathrm{i}\frac{\sqrt3}{2}\right)(4-2\mathrm{i})=(2+\sqrt3)+\mathrm{i}(2\sqrt3-1).\]}
   \item
   \texte{Soit D le point d'affixe 2i.}
   \begin{enumerate}
     \item
     \question{Représenter l'ensemble (E) des points $M$ d'affixe $z$ différente de 2i tels que :
 \[\text{arg}(z - 2\text{i}) = \dfrac{\pi}{4} + k \times 2\pi (k \in \Z).\]}
+    \reponse{\emph{Donnée :} D d'affixe $2\mathrm{i}$.
+
+$\arg(z-2\mathrm{i})=\left(\overrightarrow{u},\overrightarrow{\mathrm{DM}}\right)=\dfrac{\pi}{4}$ : (E) est la \textbf{demi-droite d'origine D, privée de D}, d'équation $y=x+2$ avec $x>0$.}
     \item
     \question{Représenter l'ensemble (F) des points $M$ d'affixe $z$ tels que $z =  2\text{i} + 2 \text{e}^{\text{i}\theta},~\theta$ appartenant à  $\R$.}
+    \reponse{$|z-2\mathrm{i}|=2$ et $\theta$ décrit $\R$ : (F) est le \textbf{cercle de centre D et de rayon 2}.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[very thin,gray!30] (-3,-1) grid (3,5); \draw[->] (-3,0)--(3,0); \draw[->] (0,-1)--(0,5); \draw[->,very thick] (0,0)--(1,0) node[midway,below]{$\overrightarrow{u}$}; \draw[->,very thick] (0,0)--(0,1) node[midway,left]{$\overrightarrow{v}$}; \node[below left] at (0,0) {O};
+\draw[blue] (0,2) circle (2); \draw[red,thick] (0,2)--(3,5) node[right]{(E)};
+\node[blue] at (-2.4,3.2) {(F)};
+\fill (0,2) circle (1.5pt) node[left]{D};
+\end{tikzpicture}
+\end{center}}
   \end{enumerate}
   \item
   \question{À tout point $M$ d'affixe $z \neq - 2$, on associe le point $M'$ d'affixe $z'$ telle que : $z' = \dfrac{z - 1}{\overline{z} + 2}$.
 Déterminer l'ensemble des points $M$ d'affixe $z$ différente de $-2$ tels que $\left| z'\right| = 1$.}
+  \reponse{Pour $z\neq-2$ :
+\[|z'|=1\iff|z-1|=|\overline z+2|=|\overline{z+2}|=|z+2|.\]
+Avec G d'affixe 1 et K d'affixe $-2$ : $\mathrm{MG}=\mathrm{MK}$. L'ensemble est \textbf{la médiatrice de [GK]}, d'équation $x=-\frac12$.}
 \end{enumerate}
 }
