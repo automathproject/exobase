@@ -1,0 +1,40 @@
+% Source : Lycée Louis-le-Grand, MPSI 2 (2026-2027), feuille d'exercices 3 (« Ensembles et logique »), exercice 3.6
+\uuid{gJS4}
+\titre{Équations ensemblistes X ∪ A = B, X ∩ A = B, X ∖ A = B}
+\auteur{MPSI 2 Louis-le-Grand}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Ensemble}
+\theme{équation ensembliste, réunion, intersection, complémentaire}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{2}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.b}
+
+\contenu{
+\texte{On considère un ensemble $E$ et deux parties $A$ et $B$ de $E$.}
+\begin{enumerate}
+  \item \question{Résoudre l'équation suivante, en l'inconnue $X\in\mathscr{P}(E)$ : $X\cup A=B$.}
+  \reponse{Si $X$ est solution $A\subset A\cup X\subset B$.
+
+  Si $A\not\subset B$, alors l'équation n'admet aucune solution.
+
+  Supposons maintenant que $A\subset B$.
+  Alors $X\cup A=B\Longleftrightarrow B\setminus A\subset X\subset B$.}
+  \item \question{En déduire les solutions de l'équation $X\cap A=B$.}
+  \reponse{On va se ramener à la première question :
+  $X\cap A=B\Longleftrightarrow\overline{B}=\overline{X}\cup\overline{A}$.
+
+  Si $\overline{A}\not\subset\overline{B}$, i.e $B\not\subset A$, l'équation n'a pas de solution.
+
+  Si $B\subset A$, $X\cap A=B\Longleftrightarrow\overline{B}\setminus\overline{A}\subset\overline{X}\subset\overline{B}$, or $\overline{B}\setminus\overline{A}=\overline{B}\cap\overline{\overline{A}}=\overline{B}\cap A$, donc
+  $X\cap A=B\Longleftrightarrow B\subset X\subset B\cup\overline{A}$.}
+  \item \question{En déduire les solutions de l'équation $X\setminus A=B$.}
+  \reponse{$X\setminus A=X\cap\overline{A}$, donc on est ramené à la question précédente.
+
+  Si $B\not\subset\overline{A}$ (i.e $A\cap B\neq\varnothing$) alors l'équation n'a pas de solution.
+
+  Si $A\cap B=\varnothing$, $X\setminus A=B\Longleftrightarrow B\subset X\subset B\cup A$.}
+\end{enumerate}
+}

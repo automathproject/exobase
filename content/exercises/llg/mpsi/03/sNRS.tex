@@ -1,0 +1,71 @@
+% Source : Lycée Louis-le-Grand, MPSI 2 (2026-2027), feuille d'exercices 3 (« Ensembles et logique »), exercice 3.12
+\uuid{sNRS}
+\titre{Deux tautologies propositionnelles}
+\auteur{MPSI 2 Louis-le-Grand}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Logique}
+\theme{tautologie, implication, équivalence, table de vérité}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{1}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a}
+
+\contenu{
+\question{Montrer de deux manières différentes que les formules propositionnelles suivantes sont des tautologies.
+\[ \neg A\Longrightarrow(\neg B\Longleftrightarrow(B\Longrightarrow A)), \]
+\[ (A\Longrightarrow B)\Longrightarrow(((A\Longrightarrow C)\Longrightarrow B)\Longrightarrow B). \]}
+\reponse{On dispose même de trois manières de démontrer que ces formules propositionnelles sont des tautologies.
+
+$\diamond$ Une première méthode que l'on ne développera pas consiste à construire des tables de vérité.
+
+$\diamond$ Une seconde méthode consiste à raisonner comme on en a l'habitude :
+
+Supposons que $\neg A$ et montrons que $\neg B\Longleftrightarrow(B\Longrightarrow A)$.
+
+Pour cela, supposons d'abord $\neg B$. Alors $B$ est fausse, donc $B\Longrightarrow A$ est vraie. Ainsi, on a montré que $\neg B\Longrightarrow(B\Longrightarrow A))$.
+
+Pour établir l'implication réciproque, supposons que $B\Longrightarrow A$. Par hypothèse, $A$ est fausse, or $B\Longrightarrow A$, donc $B$ est fausse par contraposée.
+
+Ceci démontre que $(B\Longrightarrow A)\Longrightarrow\neg B$.
+
+Ainsi, on a prouvé que $\neg A\Longrightarrow(\neg B\Longleftrightarrow(B\Longrightarrow A))$.
+
+Pour la seconde formule propositionnelle, supposons que $A\Longrightarrow B$.
+
+Supposons que $(A\Longrightarrow C)\Longrightarrow B$.
+
+Si $A$ est vraie, alors on a $B$.
+
+Si $A$ est fausse, alors $A\Longrightarrow C$ est vraie, donc on a aussi $B$.
+
+Dans tous les cas, $B$ est vraie, donc on a montré que $((A\Longrightarrow C)\Longrightarrow B)\Longrightarrow B$, sous l'hypothèse que $A\Longrightarrow B$.
+
+On a bien montré que $(A\Longrightarrow B)\Longrightarrow(((A\Longrightarrow C)\Longrightarrow B)\Longrightarrow B)$.
+
+$\diamond$ Troisième méthode par succession d'équivalences logiques.
+\begin{align*}
+[\neg A\Longrightarrow(\neg B\Longleftrightarrow(B\Longrightarrow A))]&\equiv A\vee(\neg B\Longleftrightarrow(B\Longrightarrow A))\\
+&\equiv A\vee[(\neg B\Longrightarrow(B\Longrightarrow A))\wedge((B\Longrightarrow A)\Longrightarrow\neg B)]\\
+&\equiv A\vee[(B\vee(\neg B\vee A))\wedge((B\wedge\neg A)\vee\neg B)],
+\end{align*}
+Or $(B\vee(\neg B\vee A))\equiv(B\vee\neg B)\vee A\equiv 1$, donc
+\[ [\neg A\Longrightarrow(\neg B\Longleftrightarrow(B\Longrightarrow A))]\equiv[A\vee((B\wedge\neg A)\vee\neg B)]\equiv(B\wedge\neg A)\vee\neg(B\wedge\neg A)\equiv 1, \]
+donc $\neg A\Longrightarrow(\neg B\Longleftrightarrow(B\Longrightarrow A))$ est bien une tautologie. De même,
+en notant $P=(A\Longrightarrow B)\Longrightarrow(((A\Longrightarrow C)\Longrightarrow B)\Longrightarrow B)$,
+\begin{align*}
+P&\equiv\neg(A\Longrightarrow B)\vee[((A\Longrightarrow C)\Longrightarrow B)\Longrightarrow B]\\
+&\equiv(A\wedge\neg B)\vee(\neg((A\Longrightarrow C)\Longrightarrow B)\vee B)\\
+&\equiv(A\wedge\neg B)\vee(((A\Longrightarrow C)\wedge\neg B)\vee B),
+\end{align*}
+or par distributivité,
+\[ (((A\Longrightarrow C)\wedge\neg B)\vee B)\equiv((A\Longrightarrow C)\vee B)\wedge(\neg B\vee B)\equiv((A\Longrightarrow C)\vee B), \]
+donc
+\begin{align*}
+P&\equiv(A\wedge\neg B)\vee((A\Longrightarrow C)\vee B)\\
+&\equiv(A\wedge\neg B)\vee((\neg A\vee C)\vee B)\\
+&\equiv(A\vee\neg A\vee C\vee B)\wedge(\neg B\vee\neg A\vee C\vee B)\\
+&\equiv 1.
+\end{align*}}
+}

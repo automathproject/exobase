@@ -1,0 +1,45 @@
+% Source : Lycée Louis-le-Grand, MPSI 2 (2026-2027), feuille d'exercices 3 (« Ensembles et logique »), exercice 3.11
+\uuid{p9Hr}
+\titre{Intersections de réunions indexées par des parties de cardinal k}
+\auteur{MPSI 2 Louis-le-Grand}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Ensemble}
+\theme{réunion, intersection, cardinal, lois de morgan}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{3}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.b, mpsi-mp2i.denombrement.a}
+
+\contenu{
+\texte{Soit $n\in\N^*$ et $X_1,\ldots,X_n$ des ensembles.
+
+Soit $k\in\N$. On note $P_k$ l'ensemble des parties de cardinal $k$ de $\{1,\ldots,n\}$.}
+\begin{enumerate}
+  \item \question{Si $k\leq\frac{n+1}{2}$, montrer que
+  \[ \bigcap_{H\in P_k}\bigcup_{i\in H}X_i\subset\bigcup_{H\in P_k}\bigcap_{i\in H}X_i. \]}
+  \reponse{Notons $E$ la réunion des ensembles $X_1,\ldots,X_n$. Soit $x\in E$.
+
+  Posons $N(x)=\{i\in\N_n\ /\ x\in X_i\}$ et notons $n(x)$ le cardinal de $N(x)$, c'est-à-dire le nombre de $i\in\N_n$ tels que $X_i$ contient $x$.
+
+  Posons également $A=\displaystyle\bigcap_{H\in P_k}\bigcup_{i\in H}X_i$ et $B=\displaystyle\bigcup_{H\in P_k}\bigcap_{i\in H}X_i$.
+  \begin{align*}
+  x\in B&\Longleftrightarrow\exists H\in P_k,\ \forall i\in H,\ x\in X_i\\
+  &\Longleftrightarrow\exists H\in P_k,\ H\subset N(x)\\
+  &\Longleftrightarrow n(x)\geq k.
+  \end{align*}
+  En effet, $N(x)$ contient une partie $H$ de cardinal $k$ si et seulement si son cardinal $n(x)$ est supérieur à $k$. Ainsi, le critère d'appartenance à $B$ est simple.
+
+  Mais d'après les règles de Morgan, $\overline{A}=\displaystyle\bigcup_{H\in P_k}\bigcap_{i\in H}\overline{X_i}$, donc en remplaçant $X_i$ par $\overline{X_i}$ dans ce qui précède, on obtient que $x\in A\Longleftrightarrow m(x)\geq k$,
+  où $m(x)$ est le cardinal de $M(x)=\{i\in\N_n\ /\ x\in\overline{X_i}\}$.
+
+  Or, pour tout $i\in\N_n$, $i\in M(x)\Longleftrightarrow\neg(x\in X_i)\Longleftrightarrow i\notin N(x)$, donc $M(x)=\N_n\setminus N(x)$, puis $m(x)=n-n(x)$. Ainsi, $x\in\overline{A}\Longleftrightarrow n-n(x)\geq k\Longleftrightarrow n(x)\leq n-k$. Finalement, le critère d'appartenance à $A$ est également simple :
+  $x\in A\Longleftrightarrow n(x)>n-k\Longleftrightarrow n(x)\geq n-k+1$.
+
+  Supposons que $k\leq\frac{n+1}{2}$. Alors $2k\leq n+1$, donc $n-k+1\geq k$. Alors pour tout $x\in E$, $x\in A\Longleftrightarrow n(x)\geq n-k+1\Longrightarrow n(x)\geq k\Longrightarrow x\in B$, donc $A\subset B$.}
+  \item \question{Si $k\geq\frac{n+1}{2}$, montrer que
+  \[ \bigcup_{H\in P_k}\bigcap_{i\in H}X_i\subset\bigcap_{H\in P_k}\bigcup_{i\in H}X_i. \]}
+  \reponse{De même, lorsque $k\geq\frac{n+1}{2}$, $n-k+1\leq k$ et on en déduit que $B\subset A$.}
+\end{enumerate}
+}

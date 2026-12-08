@@ -1,0 +1,33 @@
+% Source : Lycée Louis-le-Grand, MPSI 2 (2026-2027), feuille d'exercices 2 (« Dérivation et intégration »), exercice 2.21
+\uuid{3Rdp}
+\titre{Limites de In = ∫ xⁿ tan x et de n·In}
+\auteur{MPSI 2 Louis-le-Grand}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégration par parties}
+\theme{suite d'intégrales, intégration par parties, limite, encadrement}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.c, mpsi-mp2i.primitives-equations-differentielles.a}
+
+\contenu{
+\question{Pour tout $n\in\N$, on pose $\displaystyle I_n=\int_0^1 x^n\tan(x)\,dx$.
+Calculer les limites de $(I_n)_{n\in\N}$ et de $(nI_n)_{n\in\N}$ lorsque $n$ tend vers $+\infty$.}
+\reponse{[Si la recherche de la limite de $(nI_n)_{n\in\N}$ est pertinente, c'est sans doute que la limite de $I_n$ est nulle.]
+
+$\diamond$ \[ 0\leq I_n\leq\int_0^1 x^n\tan(1)\,dx=\frac{\tan(1)}{n+1}\underset{n\to+\infty}{\longrightarrow}0, \]
+donc $\boxed{I_n\underset{n\to+\infty}{\longrightarrow}0}$.
+
+$\diamond$ [L'intégration par parties permet de remplacer l'intégrale en $x^n$ par une intégrale en $\frac{x^{n+1}}{n+1}$ qui est négligeable devant la première.]
+
+Intégrons par parties :
+\[ I_n=\left[\frac{x^{n+1}}{n+1}\tan(x)\right]_0^1-\int_0^1\frac{x^{n+1}}{n+1}(1+\tan^2(x))\,dx, \]
+donc $(n+1)I_n=\tan(1)-\int_0^1 x^{n+1}(1+\tan^2(x))\,dx$.
+
+Mais
+\[ 0\leq\int_0^1 x^{n+1}(1+\tan^2(x))\,dx\leq\int_0^1 x^{n+1}(1+\tan^2(1))\,dx=\frac{1+\tan^2(1)}{n+1}\underset{n\to+\infty}{\longrightarrow}0, \]
+donc d'après le principe des gendarmes, $(n+1)I_n\underset{n\to+\infty}{\longrightarrow}\tan(1)$, or $nI_n=(n+1)I_n-I_n$
+et $I_n\underset{n\to+\infty}{\longrightarrow}0$, donc $\boxed{nI_n\underset{n\to+\infty}{\longrightarrow}\tan(1)}$.}
+}

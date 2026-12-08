@@ -1,0 +1,40 @@
+% Source : Lycée Louis-le-Grand, MPSI 2 (2026-2027), feuille d'exercices 3 (« Ensembles et logique »), exercice 3.29
+\uuid{uLac}
+\titre{Justification de la construction des suites par récurrence}
+\auteur{MPSI 2 Louis-le-Grand}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Récurrence}
+\theme{suite récurrente, intersection, axiome du choix, bon ordre}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{3}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a, mpsi-mp2i.raisonnement-vocabulaire-ensembliste.b, mpsi-mp2i.raisonnement-vocabulaire-ensembliste.c}
+
+\contenu{
+\texte{Soit $E$ un ensemble, $a\in E$ et $f$ une application de $E$ dans $E$.
+
+Pour valider le principe de construction d'une suite par récurrence, on souhaite montrer qu'il existe une unique suite $(u_n)_{n\in\N}$ d'éléments de $E$ telle que $u_0=a$ et pour tout $n\in\N$, $u_{n+1}=f(u_n)$.}
+\begin{enumerate}
+  \item \question{Montrer l'unicité.}
+  \item \question{On note $A$ l'ensemble des parties $u$ de $\N\times E$ telles que
+  \begin{itemize}
+    \item $(0,a)\in u$ et
+    \item $\forall(n,x)\in u,\ (n+1,f(x))\in u$.
+  \end{itemize}
+  Montrer que l'on peut définir $v=\displaystyle\bigcap_{u\in A}u$.
+
+  Montrer que, pour tout $n\in\N$, il existe un unique $x\in E$ tel que $(n,x)\in v$.
+
+  Conclure.}
+  \item \question{Les suites récurrentes sont souvent construites selon une méthode plus complexe que précédemment : on considère toujours un ensemble $E$ et un élément $a$ de $E$ mais on part maintenant d'une suite de fonctions $(f_n)_{n\in\N}$ telle que pour tout $n\in\N$, $f_n$ est une application de $E^{n+1}$ dans $E$.
+
+  Montrer qu'il existe une unique suite $(u_n)$ d'éléments de $E$ telle que $u_0=a$ et, pour tout $n\in\N$, $u_{n+1}=f_n(u_0,\ldots,u_n)$.}
+  \item \question{Il est fréquent que la fonction $f_n$ de la question précédente ne soit pas unique : on considère toujours un ensemble $E$ et un élément $a$ de $E$ mais on part maintenant d'une suite de fonctions $(F_n)_{n\in\N}$ telle que pour tout $n\in\N$, $F_n$ est une application de $E^{n+1}$ dans $\mathscr{P}(E)\setminus\{\varnothing\}$.
+
+  En supposant l'axiome du choix, montrer qu'il existe au moins une suite $(u_n)$ d'éléments de $E$ telle que $u_0=a$ et, pour tout $n\in\N$, $u_{n+1}\in F_n(u_0,\ldots,u_n)$.
+
+  On pourra pour cela utiliser le théorème de Zermelo selon lequel l'axiome du choix est équivalent au fait que tout ensemble peut être muni d'un bon ordre.}
+\end{enumerate}
+}

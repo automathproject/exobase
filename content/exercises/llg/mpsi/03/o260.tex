@@ -1,0 +1,58 @@
+% Source : Lycée Louis-le-Grand, MPSI 2 (2026-2027), feuille d'exercices 3 (« Ensembles et logique »), exercice 3.16
+\uuid{o260}
+\titre{Qui prend un dessert ? Énigme logique}
+\auteur{MPSI 2 Louis-le-Grand}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Logique}
+\theme{énigme, connecteurs logiques, table de vérité, ou exclusif}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{2}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a}
+
+\contenu{
+\question{Alice, Bruno et Camille sont au restaurant.
+\begin{itemize}
+  \item Si Alice ne prend pas de dessert, Bruno non plus ;
+  \item parmi Alice et Camille, exactement une personne prend un dessert ;
+  \item si Camille prend un dessert, Bruno aussi ;
+  \item Bruno ou Camille prennent un dessert.
+\end{itemize}
+Déterminer, parmi Alice, Bruno et Camille, ceux qui prennent un dessert.}
+\reponse{Notons $A$ l'assertion « Alice prend un dessert ». De même, notons $B$ l'assertion « Bruno prend un dessert » et $C$ l'assertion « Camille prend un dessert ».
+
+Les hypothèses de l'énoncé s'écrivent, en notant $\overline{A}$ la négation de $A$ et en notant $\oplus$ le « ou exclusif » : $\overline{A}\Longrightarrow\overline{B}$, $A\oplus C$, $C\Longrightarrow B$ et $B\vee C$.
+
+$\diamond$ Première méthode par table de vérité :
+\[ \begin{array}{|c|c|c|c|c|c|c|}
+\hline
+A & B & C & \overline{A}\Longrightarrow\overline{B} & A\oplus C & C\Longrightarrow B & B\vee C\\
+\hline\hline
+1 & 1 & 1 & 1 & 0 & 1 & 1\\ \hline
+1 & 1 & 0 & 1 & 1 & 1 & 1\\ \hline
+1 & 0 & 1 & 1 & 0 & 0 & 1\\ \hline
+1 & 0 & 0 & 1 & 1 & 1 & 0\\ \hline
+0 & 1 & 1 & 0 & 1 & 1 & 1\\ \hline
+0 & 1 & 0 & 0 & 0 & 1 & 1\\ \hline
+0 & 0 & 1 & 1 & 1 & 0 & 1\\ \hline
+0 & 0 & 0 & 1 & 0 & 1 & 0\\ \hline
+\end{array} \]
+Seule la deuxième ligne valide les 4 hypothèses, donc Alice et Bruno prennent un dessert, mais pas Camille.
+
+$\diamond$ Par le raisonnement usuel :
+
+$[\overline{A}\Longrightarrow\overline{B}]\equiv(A\vee\overline{B})$ et $(C\Longrightarrow B)\equiv(\overline{C}\vee B)$, donc les hypothèses sont : $A\vee\overline{B}$, $A\oplus C$, $\overline{C}\vee B$ et $B\vee C$.
+
+Si $B$ est faux, comme $\overline{C}\vee B$, on a $\overline{C}$. Alors $B\vee C$ est fausse, ce qui est en contradiction avec les hypothèses, donc $B$ est vrai. Or $A\vee\overline{B}$, donc $A$ est vrai, or $A\oplus C$, donc $C$ est faux.
+
+$\diamond$ Par équivalences logiques.
+
+Par hypothèse, on a $P=(A\vee\overline{B})\wedge(A\oplus C)\wedge(\overline{C}\vee B)\wedge(B\vee C)$.
+\[ P\equiv(A\vee\overline{B})\wedge((A\wedge\overline{C})\vee(\overline{A}\wedge C))\wedge(\overline{C}\vee B)\wedge(B\vee C). \]
+Or par factorisation de $B$, $[(\overline{C}\vee B)\wedge(B\vee C)]\equiv B\vee(C\wedge\overline{C})\equiv B$, donc
+\[ P\equiv B\wedge(A\vee\overline{B})\wedge((A\wedge\overline{C})\vee(\overline{A}\wedge C)), \]
+mais par distributivité, $[B\wedge(A\vee\overline{B})]=(B\wedge A)\vee(B\wedge\overline{B})=(B\wedge A)$, donc
+\[ P\equiv B\wedge A\wedge((A\wedge\overline{C})\vee(\overline{A}\wedge C))\equiv B\wedge A\wedge\overline{C}. \]}
+}

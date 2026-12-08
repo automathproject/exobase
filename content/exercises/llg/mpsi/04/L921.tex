@@ -1,0 +1,72 @@
+% Source : Lycée Louis-le-Grand, MPSI 2 (2026-2027), feuille d'exercices 4 (« Relations binaires »), exercice 4.13
+\uuid{L921}
+\titre{Existence et unicité de l'écriture factorielle}
+\auteur{MPSI 2 Louis-le-Grand}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Divisibilité, division euclidienne}
+\theme{écriture factorielle, factorielle, récurrence forte, division euclidienne}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{2}
+\cpge{mpsi-mp2i.arithmetique-entiers.a, mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a}
+
+\contenu{
+\texte{On dit que l'égalité $\displaystyle n=\sum_{k=1}^{p}k!x_k$ est une écriture factorielle de $n$ si et seulement si
+\begin{itemize}
+  \item $p\in\N$,
+  \item $x_1,\dots,x_p\in\N$,
+  \item $\forall k\in\{1,\dots,p\},\ 0\leq x_k\leq k$,
+  \item et $x_p\neq 0$.
+\end{itemize}}
+\question{Montrer que tout entier naturel possède une unique écriture factorielle.}
+\reponse{\textit{Existence :}
+
+Pour $n\in\N$, on note $R(n)$ l'assertion selon laquelle l'entier $n$ admet une écriture factorielle.
+
+Pour $n=0$, on prend $p=0$, en convenant qu'une somme vide est nulle. Ceci montre $R(0)$.
+
+Pour $n\geq 0$, on suppose $R(k)$ pour tout $k\in\{0,\dots,n\}$. Montrons $R(n+1)$.
+
+$\{m\in\N\,/\,m!\leq n+1\}$ est non vide et majoré par $n+1$, donc il admet un maximum noté $p$. Ainsi, $p!\leq n+1<(p+1)!$.
+
+Effectuons la division euclidienne de $n+1$ par $p!$ : il existe $x_p,h\in\N$ tels que $n+1=p!x_p+h$ avec $0\leq h<p!$.
+
+Alors $p!x_p\leq n+1<(p+1)!$, donc $x_p\leq p$.
+
+De plus $h<p!\leq n+1$, donc $h\leq n$. On peut donc utiliser $R(h)$ : il existe $q\in\N$, $x_1,\dots,x_q\in\N$ avec $0\leq x_k\leq k$ et $x_q\neq 0$ (si $q\neq 0$) tels que
+\[ h=\sum_{k=1}^{q}k!x_k. \]
+$q!\leq q!x_q\leq h<p!$, donc $q<p$. Or $n+1=h+p!x_p$, d'où $R(n+1)$.
+
+On a donc montré l'existence.
+
+\textit{Unicité :}
+
+\textit{Lemme :} Pour tout $p\in\N$ et $x_1,\dots,x_p\in\N$ avec $0\leq x_k\leq k$,
+\[ \sum_{k=1}^{p}k!x_k\leq(p+1)!-1, \]
+avec égalité si et seulement si pour tout $k$, $x_k=k$.
+
+\textit{Démonstration du lemme :}
+\[ \sum_{k=1}^{p}k!x_k\leq\sum_{k=1}^{p}k!k=\sum_{k=1}^{p}k!(k+1-1)=\sum_{k=1}^{p}\left((k+1)!-k!\right). \]
+La dernière somme est télescopique, donc $\displaystyle\sum_{k=1}^{p}k!x_k\leq(p+1)!-1$. De plus, s'il existe $k\in\N_p$ tel que $x_k<k$, alors cette inégalité est stricte. Réciproquement, lorsque pour tout $k\in\N_p$, $x_k=k$, on a bien montré que
+\[ \sum_{k=1}^{p}k!x_k=\sum_{k=1}^{p}k!((k+1)-k)=(p+1)!-1. \]
+
+\textit{Première méthode :} Une démonstration directe :
+
+Soit $n\in\N$. On suppose que $n$ possède deux écritures factorielles :
+\[ n=\sum_{k=1}^{p}x_kk!=\sum_{h=1}^{q}h!y_h. \]
+Si $q<p$, alors d'après le lemme, $\displaystyle n=\sum_{h=1}^{q}h!y_h<(q+1)!\leq p!\leq n$, ce qui est faux. On raisonne de même si $p<q$, donc $p=q$.
+
+On peut écrire que $n=p!x_p+r$ avec $\displaystyle r=\sum_{k=1}^{p-1}x_kk!$. D'après le lemme, $0\leq r<p!$, donc cette écriture est la division euclidienne de $n$ par $p!$. Mais c'est aussi le cas de l'écriture $n=p!y_p+r'$ avec $\displaystyle r'=\sum_{k=1}^{p-1}y_kk!$, donc d'après l'unicité de la division euclidienne, $x_p=y_p$ et
+\[ \sum_{k=1}^{p-1}x_kk!=\sum_{k=1}^{p-1}y_kk!. \]
+On conclut en inscrivant ce raisonnement dans une récurrence forte sur $n$.
+
+\textit{Seconde méthode :} Par un argument combinatoire : pour tout $n\in\N$, notons
+\[ A_n=\{(x_1,\dots,x_p)\,/\,1\leq p<n,\forall k\in\{1,\dots,p\},\ 0\leq x_k\leq k,x_p\neq 0\} \]
+et
+\[ \varphi_n:\begin{array}{rcl} A_n & \longrightarrow & \llbracket 1,n!-1\rrbracket \\ (x_1,\dots,x_p) & \longmapsto & \displaystyle\sum_{k=1}^{p}k!x_k \end{array}. \]
+$\varphi_n$ est bien à valeurs dans $\llbracket 1,n!-1\rrbracket$ d'après le lemme, elle est surjective d'après la démonstration de l'existence. L'unicité correspond à l'injectivité de $\varphi_n$, ce que l'on peut démontrer en prouvant que $\#A_n=\#\llbracket 1,n!-1\rrbracket=n!-1$.
+
+Or $\displaystyle\#A_n=\sum_{p=1}^{n-1}p!p=n!-1$ d'après le cas d'égalité du lemme.}
+}

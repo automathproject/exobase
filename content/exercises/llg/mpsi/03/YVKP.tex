@@ -1,0 +1,38 @@
+% Source : Lycée Louis-le-Grand, MPSI 2 (2026-2027), feuille d'exercices 3 (« Ensembles et logique »), exercice 3.17
+\uuid{YVKP}
+\titre{Barre de Sheffer}
+\auteur{MPSI 2 Louis-le-Grand}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Logique}
+\theme{barre de sheffer, connecteurs logiques, lois de morgan}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{2}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a}
+
+\contenu{
+\texte{Dans cet énoncé, la négation d'une formule propositionnelle $P$ sera notée indifféremment $\neg P$ ou $\overline{P}$.}
+\begin{enumerate}
+  \item \question{La barre de Scheffer, notée « $|$ », est le connecteur logique défini par :
+
+  Pour toute formule propositionnelle $P$ et $Q$, $(P|Q)$ est logiquement équivalente à $(\overline{P}\vee\overline{Q})$.
+
+  Montrer que l'on peut dire que la barre de Scheffer est le connecteur logique « est incompatible avec ».}
+  \reponse{Soit $P$ et $Q$ deux formules propositionnelles. On dit que $P$ est incompatible avec $Q$ si et seulement si $P$ et $Q$ ne sont pas vraies en même temps, donc si et seulement si $\neg(P\wedge Q)$, c'est-à-dire si et seulement si $(P\mid Q)$ d'après une loi de Morgan.}
+  \item \question{Exprimer les connecteurs $\neg$, $\wedge$, $\vee$, et $\Longrightarrow$ en utilisant uniquement la barre de Scheffer.}
+  \reponse{On notera « $\equiv$ » l'équivalence logique : « $P\equiv Q$ » signifie donc que, pour toute distribution de valeurs de vérité, « $P\Longleftrightarrow Q$ ».
+
+  $\diamond$ $(P|P)\equiv(\overline{P}\vee\overline{P})\equiv\neg P$.
+
+  $\diamond$ $(\overline{P}|\overline{Q})\equiv(P\vee Q)$, donc $(P\vee Q)\equiv((P|P)|(Q|Q))$.
+
+  $\diamond$ $(P\wedge Q)\equiv\overline{\overline{P}\vee\overline{Q}}$, or $\neg$ et $\vee$ s'expriment uniquement en fonction de la barre de Scheffer, donc c'est encore le cas pour $\wedge$.
+
+  Plus précisément, $(P\wedge Q)\equiv\overline{(P|Q)}\equiv((P|Q)|(P|Q))$,
+
+  $\diamond$ $(P\Longrightarrow Q)\equiv\overline{P\wedge\overline{Q}}$ donc $\Longrightarrow$ s'exprime uniquement en fonction de la barre de Scheffer. Plus précisément,
+  \[ (P\Longrightarrow Q)\equiv\overline{(P\wedge\overline{Q})}\equiv\overline{P}\vee\overline{\overline{Q}}\equiv(P|\overline{Q})\equiv(P|(Q|Q)). \]}
+\end{enumerate}
+}

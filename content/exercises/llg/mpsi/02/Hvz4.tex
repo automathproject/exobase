@@ -1,0 +1,56 @@
+% Source : Lycée Louis-le-Grand, MPSI 2 (2026-2027), feuille d'exercices 2 (« Dérivation et intégration »), exercice 2.31
+\uuid{Hvz4}
+\titre{Minimum de (∫f)(∫1/f) pour f continue ne s'annulant pas}
+\auteur{MPSI 2 Louis-le-Grand}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{inégalité de cauchy-schwarz, intégrale, minimum, valeurs intermédiaires}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{3}
+\cpge{mpsi-mp2i.integration.c, mpsi-mp2i.limites-continuite.c}
+
+\contenu{
+\texte{$a$ et $b$ sont deux réels tels que $a<b$. On note $F$ l'ensemble des applications continues
+de $[a,b]$ dans $\R$ qui ne s'annulent en aucun point. Pour tout $f\in F$, on pose
+\[ P_f=\left(\int_a^b f(t)\,dt\right)\left(\int_a^b\frac{dt}{f(t)}\right). \]}
+\begin{enumerate}
+  \item \question{Déterminer le minimum de $P_f$ lorsque $f$ décrit $F$ et préciser pour quels éléments
+  de $F$ ce minimum est atteint.}
+  \reponse{[Si $f$ est strictement positive, l'inégalité de Cauchy-Schwarz montre que
+  \[ \left(\int_a^b f(t)\,dt\right)\left(\int_a^b\frac{dt}{f(t)}\right)\geq\left(\int_a^b 1\,dt\right)^2. \]]
+
+  Soit $f\in F$. $f$ est continue et elle ne s'annule en aucun réel de $[a,b]$, donc, d'après le
+  théorème des valeurs intermédiaires, $f$ conserve un signe constant sur $[a,b]$. Ainsi, il
+  existe $\varepsilon\in\{-1,1\}$ tel que, pour tout $x\in[a,b]$, $f(x)=\varepsilon|f(x)|$.
+  \[ P_f=\left(\int_a^b\varepsilon|f(t)|\,dt\right)\left(\int_a^b\frac{dt}{\varepsilon|f(t)|}\right)=P_{|f|}. \]
+  D'après l'inégalité de Cauchy-Schwarz,
+  \begin{align*}
+  (b-a)^2 &= \left(\int_a^b 1\,dt\right)^2\\
+  &= \left(\int_a^b\frac{\sqrt{|f(t)|}}{\sqrt{|f(t)|}}\,dt\right)^2\\
+  &\leq \left(\int_a^b|f(t)|\,dt\right)\left(\int_a^b\frac{dt}{|f(t)|}\right)\\
+  &= P_{|f|},
+  \end{align*}
+  et il y a égalité si et seulement si les applications $t\longmapsto\sqrt{|f(t)|}$ et $t\longmapsto\frac{1}{\sqrt{|f(t)|}}$ sont
+  colinéaires, c'est-à-dire si et seulement s'il existe $\lambda\in\R^*$ tel que, pour tout $t\in[a,b]$,
+  $|f(t)|=\lambda$.
+
+  Ceci prouve que $\min_{f\in F}P_f$ existe, qu'il est égal à $(b-a)^2$, et que l'ensemble des éléments
+  de $F$ en lesquels ce minimum est atteint est l'ensemble des applications constantes non
+  nulles.}
+  \item \question{Montrer que $\{P_f\ /\ f\in F\}$ n'est pas majoré.}
+  \reponse{Soit $n\in\N^*$.
+
+  Notons $f_n$ l'application de $[a,b]$ dans $\R$ définie par les conditions suivantes :
+  pour tout $t\in\left[a,a+\frac{b-a}{4}\right]$, $f_n(t)=\frac{1}{n}$, pour tout $t\in\left[a+\frac{3}{4}(b-a),b\right]$, $f_n(t)=n$, et le
+  graphe de $f_n$ sur $\left[a+\frac{b-a}{4},a+\frac{3}{4}(b-a)\right]$ est un segment de droite joignant le point de
+  coordonnées $(a+\frac{b-a}{4},\frac{1}{n})$ au point de coordonnées $(a+\frac{3}{4}(b-a),n)$.
+
+  $f_n$ ne s'annule en aucun point de $[a,b]$ et elle est continue, donc $f_n\in F$.
+  \[ \int_a^b f_n(t)\,dt\geq\int_{a+\frac{3}{4}(b-a)}^b n\,dt=n\frac{b-a}{4}\quad\text{et}\quad\int_a^b\frac{dt}{f_n(t)}\geq\int_a^{a+\frac{b-a}{4}}\frac{dt}{f_n(t)}=n\frac{b-a}{4}, \]
+  donc $P_{f_n}\geq\left(\frac{n(b-a)}{4}\right)^2\underset{n\to+\infty}{\longrightarrow}+\infty$, or $\{P_f\ /\ f\in F\}$ contient $\{P_{f_n}\ /\ n\in\N^*\}$, donc il
+  n'est pas majoré.}
+\end{enumerate}
+}

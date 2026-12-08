@@ -1,0 +1,35 @@
+% Source : Lycée Louis-le-Grand, MPSI 2 (2026-2027), feuille d'exercices 3 (« Ensembles et logique »), exercice 3.35
+\uuid{aMU9}
+\titre{Aperçu du premier théorème d'incomplétude de Gödel}
+\auteur{MPSI 2 Louis-le-Grand}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Logique}
+\theme{théorème de gödel, incomplétude, autoréférence, raisonnement par l'absurde}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{3}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a}
+
+\contenu{
+\texte{Cet exercice donne un aperçu de la démonstration d'un des théorèmes d'incomplétude de Gödel : « Pour toute théorie mathématique $T$, non contradictoire et contenant la théorie des entiers naturels, il existe une assertion, énonçable dans le cadre de la théorie $T$, qui est vraie mais qui n'est pas démontrable dans le cadre de la théorie $T$ ».
+
+Supposons que l'on a numéroté toutes les assertions (vraies ou fausses) énonçables dans le cadre de la théorie $T$ : $A_1,A_2,\ldots,A_n,\ldots$ On se limite donc au cas où l'ensemble des assertions énonçables dans le cadre de la théorie $T$ est dénombrable. Ce n'est pas très restrictif, car si l'alphabet utilisé pour écrire ces énoncés est fini, pour tout $\ell\in\N$, l'ensemble des énoncés formant une phrase de longueur inférieure à $\ell$ est fini, donc l'ensemble de tous les énoncés est bien dénombrable.
+
+Supposons par ailleurs que l'on a numéroté certaines parties de $\N$, appelées parties répertoriées et notées $P_1,P_2,\ldots,P_n,\ldots$
+
+On dit que $n$ est remarquable lorsque $n\in P_n$. $T$ contient la théorie des entiers, donc, pour tout $n\in\N$, la propriété « $n\in P_n$ » est un énoncé de $T$ : ainsi, il existe $m$ tel que $A_m$ est l'assertion « $n$ est remarquable ». On dira alors que $m$ est le conjugué de $n$.
+
+Pour conserver la simplicité de l'argument, nous éludons certaines difficultés, relatives au formalisme définissant ce qu'est une théorie $T$. De plus, nous admettons qu'il est possible de choisir les parties répertoriées de sorte que :
+\begin{enumerate}
+  \item Les numéros des assertions démontrables dans le cadre de la théorie $T$ forment une partie répertoriée.
+  \item Si $X$ est une partie répertoriée, alors $\N\setminus X$ est aussi répertoriée.
+  \item Pour toute partie répertoriée $X$, il existe une partie répertoriée $Y$ dont les éléments sont exactement les entiers dont le conjugué est dans $X$.
+\end{enumerate}
+Considérons alors la partie $X$ constituée des numéros des assertions non démontrables. C'est une partie répertoriée d'après (1) et (2). On peut donc lui associer, d'après (3), une partie répertoriée $Y$ dont les éléments sont les entiers dont le conjugué est dans $X$. On note $n$ le numéro de $Y$ (de sorte que $Y=P_n$) et l'on désigne par $m$ le conjugué de $n$ (de sorte que $A_m$ est l'assertion : « $n$ est remarquable »).}
+\begin{enumerate}
+  \item \question{Démontrer que $n$ est remarquable. \emph{Raisonner par l'absurde et utiliser le fait que $T$ n'est pas contradictoire, c'est-à-dire que toutes les assertions démontrables dans le cadre de la théorie $T$ sont vraies.}}
+  \item \question{En déduire que $A_m$ est une assertion vraie mais non démontrable dans le cadre de la théorie $T$.}
+\end{enumerate}
+}

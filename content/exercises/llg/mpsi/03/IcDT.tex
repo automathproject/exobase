@@ -1,0 +1,68 @@
+% Source : Lycée Louis-le-Grand, MPSI 2 (2026-2027), feuille d'exercices 3 (« Ensembles et logique »), exercice 3.10
+\uuid{IcDT}
+\titre{Axiome de fondation et construction de N}
+\auteur{MPSI 2 Louis-le-Grand}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Ensemble}
+\theme{axiome de fondation, axiomes de peano, successeur, théorie des ensembles}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{3}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.b, mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a}
+
+\contenu{
+\texte{On se place dans le cadre de la théorie des ensembles, pour laquelle tout objet mathématique est un ensemble.}
+\begin{enumerate}
+  \item \question{On admet l'axiome suivant :
+
+  \emph{Axiome de fondation :} Pour tout ensemble $x$ non vide, il existe $y\in x$ tel que $y\cap x=\varnothing$.
+
+  Montrer que, pour tout $n\in\N^*$, il n'existe aucune suite d'ensembles $x_1,\ldots,x_n$ tels que $x_1\in x_2\in\cdots\in x_n\in x_1$.}
+  \reponse{On raisonne par l'absurde en supposant qu'il existe $n\in\N^*$ et $n$ ensembles $x_1,\ldots,x_n$ tels que $x_1\in x_2\in\cdots\in x_n\in x_1$.
+
+  Posons $x=\{x_1,\ldots,x_n\}$. Soit $y\in x$. Il existe $i\in\N_n$ tel que $y=x_i$. Alors, en convenant que $x_0=x_n$, on a $x_{i-1}\in x_i=y$, donc $x_{i-1}\in y\cap x$ ce qui prouve que $y\cap x\neq\varnothing$, pour tout $y\in x$. Or $x$ est non vide, donc ceci contredit l'axiome de fondation, ce qui permet de conclure.
+
+  \textbf{Remarque :} On peut aller un peu plus loin pour comprendre ce que signifie l'axiome de fondation : s'il existe une suite $(x_n)_{n\in\N}$ d'ensembles tels que, pour tout $n\in\N$, $x_{n+1}\in x_n$, alors en posant $x=\{x_n\ /\ n\in\N\}$, on montre que pour tout $y\in x$, $y\cap x\neq\varnothing$, donc l'axiome de fondation est faux.
+
+  Réciproquement, si l'on suppose faux l'axiome de fondation, il existe un ensemble $x$ non vide tel que, pour tout $y\in x$, $y\cap x\neq\varnothing$.
+
+  $x$ étant non vide, il existe $x_0\in x$. Alors $x_0\cap x\neq\varnothing$, donc il existe $x_1\in x_0\cap x$.
+
+  $x_1\in x$, donc il existe $x_2\in x_1\cap x$.
+
+  À l'aide du principe de récurrence, on en déduit l'existence d'une suite $(x_n)_{n\in\N}$, tel que pour tout $n\in\N$, $x_{n+1}\in x_n$.
+
+  Ainsi l'axiome de fondation équivaut à l'inexistence d'une suite $(x_n)_{n\in\N}$ d'ensembles qui est « décroissante » pour la relation d'appartenance. C'est pourquoi cet axiome s'appelle l'axiome de « fondation », par analogie avec le fait qu'un ordre est dit bien fondé si et seulement si il n'admet aucune suite infinie strictement décroissante.}
+  \item \question{Posons $0=\varnothing$.
+
+  Pour tout ensemble $a$, notons $s(a)=a\cup\{a\}$.
+
+  On dira qu'un ensemble $a$ est clos par successeur si et seulement si $\forall x\in a,\ s(x)\in a$.
+
+  On admet l'\emph{axiome de l'infini :} il existe un ensemble $M$ dont $0$ est un élément et qui est clos par successeur.
+
+  On note $N$ l'intersection des parties de $M$ contenant $0$ et closes par successeur.
+
+  Montrer que $N$ satisfait les axiomes de Peano que l'on rappelle :
+  \begin{itemize}
+    \item $N$ est muni d'un élément particulier noté $0$ et d'une application « successeur », notée $s$ de $N$ dans $N$.
+    \item $0$ n'est le successeur d'aucun élément de $N$ : $\forall n\in N,\ s(n)\neq 0$.
+    \item $s$ est une application injective : $\forall n,m\in N,\ s(n)=s(m)\Longrightarrow n=m$.
+    \item Pour toute partie $F$ de $N$, si $0\in F$ et $s(F)\subset F$ (i.e $\forall n\in N$, $n\in F\Longrightarrow s(n)\in F$), alors $F=N$.
+  \end{itemize}}
+  \reponse{Notons $\mathcal{N}=\{A\in\mathscr{P}(M)\ /\ (0\in A)\wedge(s(A)\subset A)\}$ : $\mathcal{N}$ est l'ensemble des parties de $M$ contenant $0$ et closes par successeur. L'énoncé propose de poser $N=\displaystyle\bigcap_{A\in\mathcal{N}}A$.
+
+  $M$ contient $0$ et $M$ est clos par successeur, donc $\mathcal{N}\neq\varnothing$, donc l'intersection précédente est bien définie et l'égalité $N=\displaystyle\bigcap_{A\in\mathcal{N}}A$ définit bien l'ensemble $N$. Montrons qu'il vérifie les axiomes de Peano.
+  \begin{itemize}
+    \item Pour tout $A\in\mathcal{N}$, $0\in A$, donc $0\in N$.
+    Pour tout $x\in N$, $x$ est un ensemble donc $s(x)$ est défini.
+    \item Soit $n\in\N$. $s(n)=n\cup\{n\}$, donc $n\in s(n)$, donc $s(n)\neq\varnothing$. Ainsi, $s(n)\neq 0$.
+    \item Soit $F$ une partie de $N$ telle que $0\in F$ et $s(F)\subset F$. Alors $F\in\mathcal{N}$, or $N=\displaystyle\bigcap_{A\in\mathcal{N}}A$, donc $N\subset F$. Or $F\subset N$, donc $F=N$.
+    \item Soit $n,m\in N$ tels que $s(n)=s(m)$. Supposons que $n\neq m$.
+    $n\in\{n\}\subset\{n\}\cup n=s(n)$, donc $n\in s(m)=m\cup\{m\}$, mais $n\neq m$, donc $n\in m$.
+    De même, on montre que $m\in n$, donc $n\in m\in n$, or c'est impossible d'après la première question. On en déduit que $n=m$, ce qui conclut.
+  \end{itemize}}
+\end{enumerate}
+}

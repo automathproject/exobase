@@ -1,0 +1,38 @@
+% Source : Lycée Louis-le-Grand, MPSI 2 (2026-2027), feuille d'exercices 3 (« Ensembles et logique »), exercice 3.7
+\uuid{3DXr}
+\titre{Équations ensemblistes avec singletons et paires}
+\auteur{MPSI 2 Louis-le-Grand}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Ensemble}
+\theme{appartenance, inclusion, singleton, paire}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{2}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.b}
+
+\contenu{
+\texte{On admet ici que, pour tout ensemble $x$, $x\notin x$.}
+\begin{enumerate}
+  \item \question{Soit $b$ un ensemble. Résoudre l'équation $(E)$ : $\{a\}\in\{a,b\}$.}
+  \reponse{$\{a\}\in\{a,b\}\Longleftrightarrow[\{a\}=a\text{ ou }\{a\}=b]$, mais si $a=\{a\}$, sachant que $a\in\{a\}$, $a\in a$, ce qui est faux, donc $\{a\}\in\{a,b\}\Longleftrightarrow\{a\}=b$.
+
+  Lorsque $b$ n'est pas un singleton, $(E)$ n'a donc aucune solution.
+
+  Lorsque $b$ est le singleton $\{c\}$, alors $c$ est l'unique solution de $(E)$.
+
+  Ainsi, en général, $\{a\}\notin\{a,b\}$, alors que $a\in\{a,b\}$ et $\{a\}\subset\{a,b\}$.}
+  \item \question{De même, résoudre les équations $a\subset\{a\}$ et $a\subset\{a,b\}$, où l'inconnue $a$ est un ensemble.}
+  \reponse{$\diamond$ $a\subset\{a\}\Longleftrightarrow a\in\mathscr{P}(\{a\})\Longleftrightarrow a\in\{\varnothing,\{a\}\}$,
+  or $a=\{a\}\Longrightarrow a\in a$ ce qui est faux, donc $a\subset\{a\}\Longleftrightarrow a=\varnothing$.
+
+  Ainsi, en général, $a\not\subset\{a\}$, alors que $a\in\{a\}$.
+
+  $\diamond$ $a\subset\{a,b\}\Longleftrightarrow a\in\mathscr{P}(\{a,b\})\Longleftrightarrow a\in\{\varnothing,\{a\},\{b\},\{a,b\}\}$,
+  or $a=\{a\}\Longrightarrow a\in a$ et $a=\{a,b\}\Longrightarrow a\in a$, ce qui est faux, donc
+  $a\subset\{a,b\}\Longleftrightarrow(a=\varnothing)\vee(a=\{b\})$.
+
+  Ainsi, l'ensemble des solutions de cette équation est $\{\varnothing,\{b\}\}$.}
+\end{enumerate}
+}

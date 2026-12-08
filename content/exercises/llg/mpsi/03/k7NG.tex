@@ -1,0 +1,66 @@
+% Source : Lycée Louis-le-Grand, MPSI 2 (2026-2027), feuille d'exercices 3 (« Ensembles et logique »), exercice 3.9
+\uuid{k7NG}
+\titre{Sous-monoïdes et sous-monoïde engendré par une partie}
+\auteur{MPSI 2 Louis-le-Grand}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Autre}
+\theme{monoïde, loi interne, intersection, partie engendrée}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{3}
+\cpge{mpsi-mp2i.structures-algebriques.a, mpsi-mp2i.raisonnement-vocabulaire-ensembliste.b}
+
+\contenu{
+\texte{Si $A$ est un ensemble muni d'une loi interne $*$, c'est-à-dire d'une application
+\[ \begin{array}{rcl} A\times A&\longrightarrow&A\\ (x,y)&\longmapsto&x*y \end{array}, \]
+on dit que $(A,*)$ est un monoïde si et seulement si
+\begin{itemize}
+  \item $\forall x,y,z\in A,\ x*(y*z)=(x*y)*z$
+  \item et s'il existe $e\in A$ tel que $\forall x\in A,\ x*e=e*x=x$. Dans ce cas, on dit que $e$ est l'élément neutre de $A$.
+\end{itemize}
+On considère un monoïde $(G,*)$ dont l'élément neutre est noté $e$.}
+\begin{enumerate}
+  \item \question{Si $H$ est une partie de $G$, à quelle condition $H$ est-il un monoïde pour la restriction de « $*$ » à $H$, dont l'élément neutre est aussi $e$ ? Dans ce cas, on dit que $H$ est un sous-monoïde de $G$.}
+  \reponse{Supposons que $H$ est solution. Alors nécessairement, pour tout $x,y\in H$, on a $x*y\in H$ et $e\in H$.
+
+  Réciproquement, si $e\in H$ et si pour tout $x,y\in H$, on a $x*y\in H$, alors la loi $*$ est correctement définie sur $H$ et on a clairement :
+  \begin{itemize}
+    \item $\forall x,y,z\in H,\ x*(y*z)=(x*y)*z$
+    \item et $\forall x\in H,\ x*e=e*x=x$,
+  \end{itemize}
+  donc $(H,*)$ satisfait les conditions attendues.}
+  \item \question{Soit $I$ un ensemble non vide quelconque et $(H_i)_{i\in I}$ une famille de sous-monoïdes de $G$. Montrer que $\displaystyle\bigcap_{i\in I}H_i$ est aussi un sous-monoïde de $G$.}
+  \reponse{Pour tout $i\in I$, $H_i$ est un sous-monoïde, donc $e\in H_i$. Ainsi, $e\in\displaystyle\bigcap_{i\in I}H_i$.
+
+  Soit $x,y\in\displaystyle\bigcap_{i\in I}H_i$. Soit $i\in I$. Alors $x,y\in H_i$, or $H_i$ est un sous-monoïde, donc $x*y\in H_i$, pour tout $i\in I$. Ceci montre que $x*y\in\displaystyle\bigcap_{i\in I}H_i$.
+
+  En conclusion, on a montré que $\displaystyle\bigcap_{i\in I}H_i$ est un sous-monoïde.
+
+  De la même façon, lorsque $\mathcal{M}$ est un ensemble non vide de sous-monoïdes de $G$, on montre que $\displaystyle\bigcap_{M\in\mathcal{M}}M$ est un sous-monoïde de $G$.}
+  \item \question{Soit $B$ une partie quelconque de $G$. Montrer qu'on peut définir le plus petit sous-monoïde de $G$ contenant $B$, que l'on notera $M(B)$.}
+  \reponse{Notons $\mathcal{M}$ l'ensemble des sous-monoïdes de $G$ contenant $B$. $G\in\mathcal{M}$, donc $\mathcal{M}$ est non vide. On peut donc poser $H=\displaystyle\bigcap_{X\in\mathcal{M}}X$.
+
+  D'après la seconde question, $H$ est un sous-monoïde et par construction, il contient $B$. En effet, si $x\in B$, pour tout $X\in\mathcal{M}$, $x\in B\subset X$, donc $x\in X$, ce qui prouve bien que $x\in\displaystyle\bigcap_{X\in\mathcal{M}}X=H$.
+
+  De plus, si $Y$ est un sous-monoïde contenant $B$, alors $Y\in\mathcal{M}$, donc $H=\displaystyle\bigcap_{X\in\mathcal{M}}X\subset Y$.
+
+  Ainsi, au sens de l'inclusion, $H$ est bien le plus petit sous-monoïde de $G$ contenant $B$. On dit que c'est le sous-monoïde de $G$ engendré par $B$.}
+  \item \question{Montrer que $M(B)=\{x_1*\cdots*x_n\ /\ n\in\N,\ x_1,\ldots,x_n\in B\}$, en convenant que $x_1*\cdots*x_n=e$ lorsque $n=0$.}
+  \reponse{D'après la convention de l'énoncé, $e\in M(B)$.
+
+  Soit $x,y\in M(B)$. Il existe $n,m\in\N$ et $x_1,\ldots,x_{n+m}\in B$ tels que $x=x_1*\cdots*x_n$ et $y=x_{n+1}*\cdots*x_{n+m}$, donc par associativité, $x*y=x_1*\cdots*x_{n+m}$, ce qui prouve que $x*y\in M(B)$.
+
+  On a prouvé que $M(B)$ est un sous-monoïde de $G$.
+
+  Il est clair que pour tout $x_1\in B$, $x_1\in M(B)$, donc $B\subset M(B)$.
+
+  Soit maintenant $N$ un sous-monoïde de $G$ contenant $B$.
+  Par récurrence sur $n$, on montre que, pour tout $n\in\N$, pour tout $x_1,\ldots,x_n\in B$, $x_1*\cdots*x_n\in N$, car $e\in N$ (ce qui prouve la propriété pour $n=0$) et car $N$ est stable par $*$. Ainsi, $M(B)\subset N$.
+
+  On a donc prouvé que $M(B)$ est le plus petit sous-monoïde de $G$ contenant $B$.
+
+  \emph{Remarque :} La question 4 fournit une seconde preuve pour la question 3.}
+\end{enumerate}
+}

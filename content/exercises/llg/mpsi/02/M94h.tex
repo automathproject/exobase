@@ -1,0 +1,40 @@
+% Source : Lycée Louis-le-Grand, MPSI 2 (2026-2027), feuille d'exercices 2 (« Dérivation et intégration »), exercice 2.25
+\uuid{M94h}
+\titre{Inégalité de Young et bornitude de ab/(aᵖ + b^q)}
+\auteur{MPSI 2 Louis-le-Grand}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Fonctions convexes}
+\theme{inégalité de young, concavité, logarithme, exposants conjugués}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{2}
+\cpge{mpsi-mp2i.convexite.a, mpsi-mp2i.calcul-algebrique-trigonometrie.c}
+
+\contenu{
+\begin{enumerate}
+  \item \question{Soit $p,q\in\R_+^*$ tels que $\frac{1}{p}+\frac{1}{q}=1$.
+  Montrer que, pour tout $a,b\in\R_+$, $ab\leq\dfrac{a^p}{p}+\dfrac{b^q}{q}$ (inégalité de Young).}
+  \reponse{Soit $a,b\in\R_+$. Si $a=0$ ou $b=0$, l'inégalité à montrer est évidente. Supposons maintenant que $a,b\in\R_+^*$. Posons $x=a^p$ et $y=b^q$. Alors, d'après l'inégalité
+  arithmético-géométrique, $x^{\frac{1}{p}}y^{\frac{1}{q}}\leq\frac{1}{p}x+\frac{1}{q}y$ (se déduit de la concavité du logarithme),
+  donc $ab\leq\dfrac{a^p}{p}+\dfrac{a^q}{q}$.}
+  \item \question{Déterminer les couples $(p,q)\in]1,+\infty[^2$ tels que
+  \[ \left\{\frac{ab}{a^p+b^q}\ /\ a,b\in\R_+^*\right\} \]
+  est borné.}
+  \reponse{Soit $p,q\in]1,+\infty[^2$.
+
+  Supposons que $\frac{1}{p}+\frac{1}{q}>1$. Pour tout $a\in\R_+^*$, en prenant $b=a^{\frac{p}{q}}$, on obtient que
+  \[ \frac{ab}{a^p+b^q}=\frac{a^{1+\frac{p}{q}}}{2a^p}=\frac{1}{2}a^{p(\frac{1}{p}+\frac{1}{q}-1)}, \]
+  or $p(\frac{1}{p}+\frac{1}{q}-1)>0$, donc $\frac{ab}{a^p+b^q}\underset{a\to+\infty}{\longrightarrow}+\infty$ et l'ensemble de l'énoncé n'est pas majoré.
+
+  De même, lorsque $\frac{1}{p}+\frac{1}{q}<1$, $p(\frac{1}{p}+\frac{1}{q}-1)<0$, donc toujours avec $b=a^{\frac{p}{q}}$,
+  $\frac{ab}{a^p+b^q}\underset{a\to0}{\longrightarrow}+\infty$ et l'ensemble de l'énoncé n'est toujours pas majoré.
+
+  Supposons maintenant que $\frac{1}{p}+\frac{1}{q}=1$. Soit $a,b\in\R_+^*$. Alors d'après la première question,
+  \[ \frac{ab}{a^p+b^q}\leq\frac{ab}{\frac{a^p}{p}+\frac{b^q}{q}}\leq1, \]
+  donc l'ensemble de l'énoncé est majoré par 1 et minoré par 0, donc il est borné.
+
+  En conclusion, l'ensemble est borné si et seulement si $\frac{1}{p}+\frac{1}{q}=1$.}
+\end{enumerate}
+}

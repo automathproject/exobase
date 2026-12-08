@@ -1,0 +1,35 @@
+% Source : Lycée Louis-le-Grand, MPSI 2 (2026-2027), feuille d'exercices 2 (« Dérivation et intégration »), exercice 2.28
+\uuid{eVIn}
+\titre{Lemme de Gronwall}
+\auteur{MPSI 2 Louis-le-Grand}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{lemme de gronwall, primitive, inégalité intégrale}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{3}
+\cpge{mpsi-mp2i.integration.e}
+
+\contenu{
+\texte{Lemme de Gronwall :}
+\question{Soit $f:\R_+\longrightarrow\R_+$ continue, telle qu'il existe $k\in\R_+$ pour lequel :
+\[ \forall x\in\R_+^*\quad f(x)\leq k\int_0^x f(t)\,dt. \]
+Montrez que $f$ est nulle.}
+\reponse{$f$ étant continue, on peut poser $F(t)=\int_0^t f(u)\,du$. $F$ est alors de classe $C^1$ sur $\R_+$ et
+l'inégalité de l'énoncé s'écrit : $F'(x)\leq kF(x)$, pour tout $x>0$.
+
+$F$ et $F'$ étant continue en 0, $F'(x)\underset{x\to0}{\longrightarrow}F'(0)$ et $F(x)\underset{x\to0}{\longrightarrow}F(0)$, or les inégalités (au
+sens large) sont stables par passage à la limite, donc $F'(0)\leq kF(0)$, si bien que, pour
+tout $x\in\R_+$, $F'(x)\leq kF(x)$.
+
+Pour tout $t\in\R_+$, posons $g(t)=F(t)e^{-kt}$. $g$ est aussi de classe $C^1$ et
+$g'(t)=e^{-kt}(F'(t)-kF(t))$, donc pour tout $t\geq0$, $g'(t)\leq0$.
+
+Ainsi, $g$ est décroissante, or $g(0)=0$, donc, pour tout $t\in\R_+$, $g(t)\leq0$.
+
+Mais par hypothèse, $f$ est à valeurs dans $\R_+$, donc pour tout $x\in\R_+$,
+$F(x)=\int_0^x f(u)\,du\geq0$, puis $g(x)\geq0$. Ainsi $g$ est identiquement nulle, donc $F$ est
+identiquement nulle, puis $f=F'=0$.}
+}

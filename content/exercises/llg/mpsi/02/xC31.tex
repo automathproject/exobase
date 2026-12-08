@@ -1,0 +1,26 @@
+% Source : Lycée Louis-le-Grand, MPSI 2 (2026-2027), feuille d'exercices 2 (« Dérivation et intégration »), exercice 2.23
+\uuid{xC31}
+\titre{Limite en 0 de ∫ sin t / t² entre x et 3x}
+\auteur{MPSI 2 Louis-le-Grand}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{limite, encadrement, intégrale fonction de ses bornes}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.c, mpsi-mp2i.limites-continuite.a}
+
+\contenu{
+\question{Calculer la limite lorsque $x$ tend vers 0 de $\displaystyle\int_x^{3x}\frac{\sin t}{t^2}\,dt$.}
+\reponse{La fonction $x\longmapsto\int_x^{3x}\frac{\sin t}{t^2}\,dt$ étant paire, on peut imposer $x>0$ pour calculer la limite.
+
+Soit $x>0$. La fonction $f : t\longmapsto\frac{\sin t}{t}$ étant continue sur le compact $[x,3x]$, il existe
+$c_x,d_x\in[x,3x]$ tels que, pour tout $t\in[x,3x]$, $f(c_x)\leq f(t)\leq f(d_x)$.
+
+La fonction $g : t\longmapsto\frac{1}{t}$ étant positive sur $[x,3x]$, on a
+\[ f(c_x)\int_x^{3x}g(t)\,dt\leq\int_x^{3x}f(t)g(t)\,dt\leq f(d_x)\int_x^{3x}g(t)\,dt. \]
+Ici, $\int_x^{3x}g(t)\,dt=\ln 3$ et par composition des limites, $f(c_x)\underset{x\to0}{\longrightarrow}1$ et $f(d_x)\underset{x\to0}{\longrightarrow}1$, donc
+d'après le principe des gendarmes, $\displaystyle\int_x^{3x}\frac{\sin t}{t^2}\,dt\underset{x\to0}{\longrightarrow}\ln 3$.}
+}

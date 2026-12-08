@@ -1,0 +1,53 @@
+% Source : Lycée Louis-le-Grand, MPSI 2 (2026-2027), feuille d'exercices 3 (« Ensembles et logique »), exercice 3.15
+\uuid{YXwQ}
+\titre{Suites réelles : traduction avec des quantificateurs}
+\auteur{MPSI 2 Louis-le-Grand}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Logique}
+\theme{quantificateurs, suites, majorant, stationnaire}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{1}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a, mpsi-mp2i.nombres-reels-suites.c}
+
+\contenu{
+\texte{Soit $(u_n)_{n\in\N}$ une suite de nombres réels.}
+\begin{enumerate}
+  \item \question{Écrire, à l'aide de quantificateurs les assertions suivantes :
+  \begin{enumerate}
+    \item la suite $(u_n)_{n\in\N}$ est majorée par $M\in\R$ ;
+    \item la suite $(u_n)_{n\in\N}$ est majorée ;
+    \item la suite $(u_n)_{n\in\N}$ n'est pas majorée ;
+    \item la suite $(u_n)_{n\in\N}$ est strictement décroissante ;
+    \item la suite $(u_n)_{n\in\N}$ est stationnaire (c'est-à-dire constante à partir d'un certain rang) ;
+    \item la suite $(u_n)_{n\in\N}$ est périodique à partir d'un certain rang.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item $(u_n)$ est majorée par $M$ si et seulement si
+    $\forall n\in\N,\ u_n\leq M$ ;
+    \item $(u_n)$ est majorée si et seulement si
+    $\exists M\in\R_+,\ \forall n\in\N,\ u_n\leq M$ ;
+    \item Il suffit de nier la phrase précédente, donc $(u_n)$ n'est pas majorée si et seulement si : $\forall M\in\R_+,\ \exists n\in\N,\ u_n>M$ ;
+    \item $(u_n)_{n\in\N}$ est strictement décroissante si et seulement si
+    $\forall n,m\in\N,\ (n<m\Longrightarrow u_n>u_m)$ ;
+    \item la suite $(u_n)_{n\in\N}$ est stationnaire si et seulement si
+    $\exists N\in\N,\ \forall n\geq N,\ u_n=u_{n+1}$ ;
+    \item la suite $(u_n)_{n\in\N}$ est périodique à partir d'un certain rang si et seulement si
+    $\exists T\in\N^*,\ \exists N\in\N,\ \forall n\geq N,\ u_{n+T}=u_n$ ;
+  \end{enumerate}}
+  \item \question{Inversement, traduire en langage « clair » les assertions suivantes :
+  \begin{enumerate}
+    \item $\forall n\in\N,\ \exists p\geq n,\ u_p=0$ ;
+    \item $\exists n\in\N,\ \exists p\geq n,\ u_p<u_n$ ;
+    \item $\forall n\in\N,\ \exists p\geq n,\ u_p\neq u_n$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item $\forall n\in\N,\ \exists p\geq n,\ u_p=0$ signifie que l'ensemble $\{n\in\N\ /\ u_n=0\}$ est une partie de $\N$ non majorée, donc que c'est un ensemble de cardinal infini. Cette phrase signifie donc que la suite $(u_n)$ possède une infinité de 0.
+    \item $\exists n\in\N,\ \exists p\geq n,\ u_p<u_n$ est le contraire de la phrase
+    $\forall n\in\N,\ \forall p\geq n,\ u_p\geq u_n$, donc signifie que la suite $(u_n)$ n'est pas croissante.
+    \item $\forall n\in\N,\ \exists p\geq n,\ u_p\neq u_n$ signifie que la suite $(u_n)$ n'est pas stationnaire.
+  \end{enumerate}}
+\end{enumerate}
+}

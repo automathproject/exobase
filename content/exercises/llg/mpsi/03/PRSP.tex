@@ -1,0 +1,66 @@
+% Source : Lycée Louis-le-Grand, MPSI 2 (2026-2027), feuille d'exercices 3 (« Ensembles et logique »), exercice 3.8
+\uuid{PRSP}
+\titre{Différence symétrique : associativité et parité}
+\auteur{MPSI 2 Louis-le-Grand}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Ensemble}
+\theme{différence symétrique, associativité, fonction indicatrice, parité}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{2}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.b}
+
+\contenu{
+\texte{Soit $E$ un ensemble non vide. Pour toutes parties $A$ et $B$ de $E$, on appelle différence symétrique de $A$ et $B$ la partie de $E$ notée $A\Delta B$ définie par
+\[ A\Delta B=(A\cap\overline{B})\cup(\overline{A}\cap B)=(A\cup B)\setminus(A\cap B). \]}
+\begin{enumerate}
+  \item \question{Justifier l'égalité affirmée par la définition ci-dessus.}
+  \item \question{Montrer que l'opération $\Delta$ est commutative et associative.}
+  \reponse{Soit $A,B,C\in\mathscr{P}(E)$.
+
+  $\diamond$ \emph{Première méthode : par table de vérité.}
+
+  On fixe $x\in E$. On construit un tableau de vérité, dont chacune des 8 lignes indique les 8 possibilités de valeurs de vérité des 3 assertions $x\in A$, $x\in B$ et $x\in C$, puis les valeurs de vérité des assertions $x\in(A\Delta B)$, $x\in B\Delta C$, et enfin $x\in(A\Delta B)\Delta C$ et $x\in A\Delta(B\Delta C)$. On vérifie que les deux dernières colonnes du tableau sont identiques, ce qui prouve que $x\in(A\Delta B)\Delta C\Longleftrightarrow x\in A\Delta(B\Delta C)$, donc que $A\Delta(B\Delta C)=(A\Delta B)\Delta C$.
+  Ceci démontre bien l'associativité.
+
+  $\diamond$ \emph{Deuxième méthode : par calcul sur les ensembles.}
+
+  $A\Delta(B\Delta C)=A\Delta((B\cap\overline{C})\cup(\overline{B}\cap C))$, donc
+  \begin{align*}
+  A\Delta(B\Delta C)&=[A\cap((\overline{B}\cup C)\cap(B\cup\overline{C})]\cup[\overline{A}\cap((B\cap\overline{C})\cup(\overline{B}\cap C))]\\
+  &=[A\cap[(\overline{B}\cap\overline{C})\cup(B\cap C)]]\cup[(\overline{A}\cap B\cap\overline{C})\cup(\overline{A}\cap\overline{B}\cap C)]\\
+  &=(A\cap\overline{B}\cap\overline{C})\cup(A\cap B\cap C)\cup(\overline{A}\cap B\cap\overline{C})\cup(\overline{A}\cap\overline{B}\cap C).
+  \end{align*}
+  Cette expression ne dépend pas de l'ordre de $A,B,C$, elle est symétrique en $A,B,C$, donc $A\Delta(B\Delta C)=C\Delta(A\Delta B)=(A\Delta B)\Delta C$, d'où l'associativité.
+
+  $\diamond$ \emph{Troisième méthode : avec les fonctions indicatrices.}
+
+  Pour tout $D\subset E$, on appelle indicatrice de $D$, et on note $1_D$, l'application de $E$ dans $\{0,1\}$ définie par : pour tout $x\in D$, $1_D(x)=1$ et pour tout $x\in E\setminus D$, $1_D(x)=0$.
+
+  On sait ou on redémontre que, $1_{A\cap B}=1_A.1_B$ et $1_{A\cup B}=1_A+1_B-1_A.1_B$,
+  donc
+  \[ 1_{A\Delta B}=1_{A\cap\overline{B}}+1_{\overline{A}\cap B}=1_A(1-1_B)+1_B(1-1_A)=1_A+1_B-2.1_A.1_B. \]
+  Alors, $1_{A\Delta(B\Delta C)}=1_A+1_{B\Delta C}-2.1_A.1_{B\Delta C}$, puis
+  \[ 1_{A\Delta(B\Delta C)}=1_A+(1_B+1_C-2\,1_B.1_C)-2.1_A.(1_B+1_C-2\,1_B.1_C), \]
+  donc
+  \[ 1_{A\Delta(B\Delta C)}=1_A+1_B+1_C-2(1_A.1_B+1_B.1_C+1_C.1_A)+4.1_A.1_B.1_C. \]
+  Dans cette expression, l'ordre de $A,B,C$ n'importe pas (elle est symétrique en $(A,B,C)$), donc on peut conclure comme lors de la seconde méthode.
+
+  $\diamond$ \emph{Dernière méthode : mais c'est bien sûr !}
+
+  On reprend la troisième méthode, mais on raisonne modulo 2 :
+
+  Pour tout $x\in E$, on vérifie que $1_{A\Delta B}(x)=1_Ax+1_Bx-2.1_A(x)1_B(x)$, par exemple en étudiant les 4 cas selon que $x$ est ou non dans $A$ ou dans $B$. Ainsi, modulo 2, pour tout $x\in E$, $1_{A\Delta B}(x)\equiv 1_A(x)+1_B(x)\ [2]$.
+
+  Soit $x\in E$. On en déduit que $1_{A\Delta(B\Delta C)}(x)\equiv 1_A(x)+1_B(x)+1_C(x)\ [2]$, donc que $x\in A\Delta(B\Delta C)$ si et seulement si $1_A(x)+1_B(x)+1_C(x)$ est impair. Cette dernière condition ne dépend pas de l'ordre de $A,B,C$, donc on peut conclure comme lors de la seconde méthode.}
+  \item \question{Soit $n\in\N$ avec $n\geq 2$. Soit $A_1,\ldots,A_n$ des parties de $E$.
+  Montrer que $x\in A_1\Delta A_2\Delta\cdots\Delta A_n$ si et seulement si le cardinal de $\{i\in\{1,\ldots,n\}/x\in A_i\}$ est impair.}
+  \reponse{$\Delta$ étant associative, d'après le cours (à venir \ldots), la quantité $A_1\Delta A_2\Delta\cdots\Delta A_n$ ne dépend pas de la façon dont elle est parenthésée.
+
+  Soit $x\in E$. En utilisant la dernière méthode de la question précédente, on montre par récurrence sur $k$ que, pour tout $k\in\N_n$,
+  \[ 1_{A_1\Delta A_2\Delta\cdots\Delta A_k}(x)\equiv\sum_{i=1}^{k}1_{A_i}(x)\ [2], \]
+  donc $x\in A_1\Delta A_2\Delta\cdots\Delta A_n$ si et seulement si $\displaystyle\sum_{i=1}^{n}1_{A_i}(x)$ est impaire. Or chaque terme de cette somme vaut 0 ou 1, donc cette somme est égale au nombre de ses termes égaux à 1, c'est-à-dire au nombre de $i\in\N_n$ tel que $x\in A_i$. On a bien montré que $x\in A_1\Delta A_2\Delta\cdots\Delta A_n$ si et seulement si le cardinal de $\{i\in\{1,\ldots,n\}/x\in A_i\}$ est impair.}
+\end{enumerate}
+}

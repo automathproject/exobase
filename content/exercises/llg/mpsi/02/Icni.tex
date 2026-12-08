@@ -1,0 +1,34 @@
+% Source : Lycée Louis-le-Grand, MPSI 2 (2026-2027), feuille d'exercices 2 (« Dérivation et intégration »), exercice 2.24
+\uuid{Icni}
+\titre{Calcul de ∫ x / sin x entre π/3 et 2π/3}
+\auteur{MPSI 2 Louis-le-Grand}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Changement de variables}
+\theme{changement de variable, intégration par parties, arctangente, logarithme}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{2}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, mpsi-mp2i.integration.e}
+
+\contenu{
+\texte{On souhaite calculer $\displaystyle I=\int_{\frac{\pi}{3}}^{\frac{2\pi}{3}}\frac{x}{\sin x}\,dx$.}
+\begin{enumerate}
+  \item \question{Transformer $I$ en posant d'abord $u=\frac{x}{2}$, puis $t=\tan u$.}
+  \reponse{Avec $u=\frac{x}{2}$,
+  \[ I=\int_{\frac{\pi}{6}}^{\frac{\pi}{3}}\frac{2u}{\sin(2u)}2\,du=2\int_{\frac{\pi}{6}}^{\frac{\pi}{3}}u\frac{1}{\sin u\cos u}\,du=2\int_{\frac{\pi}{6}}^{\frac{\pi}{3}}u\frac{1}{\tan u\cos^2 u}\,du. \]
+  Ainsi,
+  \[ I=2\int_{\frac{\pi}{6}}^{\frac{\pi}{3}}u\frac{d}{du}(\tan u)\frac{1}{\tan u}\,du, \]
+  donc si l'on pose maintenant $t=\tan u$ ($\tan$ est bien de classe $C^1$),
+  \[ I=2\int_{\frac{1}{\sqrt{3}}}^{\sqrt{3}}\arctan t\frac{dt}{t}. \]}
+  \item \question{Soit $\alpha>0$. En posant $x=\frac{1}{t}$, calculer $\displaystyle\int_{\frac{1}{\alpha}}^{\alpha}\frac{\ln t}{1+t^2}\,dt$.}
+  \reponse{En posant $x=\frac{1}{t}$,
+  \[ K=\int_{\frac{1}{\alpha}}^{\alpha}\frac{\ln t}{1+t^2}\,dt=\int_{\alpha}^{\frac{1}{\alpha}}\frac{-\ln x}{1+\frac{1}{x^2}}\left(-\frac{dx}{x^2}\right)=\int_{\alpha}^{\frac{1}{\alpha}}\frac{\ln x}{1+x^2}\,dx=-K, \]
+  donc $K=0$.}
+  \item \question{Achever le calcul de $I$.}
+  \reponse{Par intégration par parties,
+  \[ I=\left[2\arctan t\ln t\right]_{\frac{1}{\sqrt{3}}}^{\sqrt{3}}-2\int_{\frac{1}{\sqrt{3}}}^{\sqrt{3}}\frac{\ln t}{1+t^2}\,dt, \]
+  donc d'après la question précédente, $I=2\frac{\pi}{3}\ln\sqrt{3}+2\frac{\pi}{6}\ln\sqrt{3}=\frac{\pi}{2}\ln 3$.}
+\end{enumerate}
+}

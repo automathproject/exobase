@@ -1,0 +1,51 @@
+% Source : Lycée Louis-le-Grand, MPSI 2 (2026-2027), feuille d'exercices 2 (« Dérivation et intégration »), exercice 2.19
+\uuid{TWjV}
+\titre{Calculs de primitives variées}
+\auteur{MPSI 2 Louis-le-Grand}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Primitives}
+\theme{primitives, forme u'/u, changement de variable}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{2}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a}
+
+\contenu{
+\texte{Calculer les primitives des fonctions suivantes :}
+\begin{enumerate}
+  \item \question{$f(x)=\dfrac{\sqrt{\sqrt{x}+1}}{\sqrt{x}}$.}
+  \reponse{$f$ est définie et continue sur $\R_+^*$. Si l'on pose $u(x)=\sqrt{x}+1$, $f(x)=2u'(x)\sqrt{u(x)}$,
+  donc
+  \[ \int f(x)\,dx=\frac{4}{3}(u(x))^{\frac{3}{2}}+k=\frac{4}{3}(\sqrt{x}+1)^{\frac{3}{2}}+k,\quad x\in\R_+^*. \]}
+  \item \question{$g(x)=\dfrac{\cos x}{\sqrt{2+\sin x}}$.}
+  \reponse{$g$ est définie et continue sur $\R$. Si l'on pose $u(x)=2+\sin x$, $g(x)=u'(x)[u(x)]^{-\frac{1}{2}}$,
+  donc $\int g(x)\,dx=2[u(x)]^{\frac{1}{2}}=2\sqrt{2+\sin x}+k$.}
+  \item \question{$h(x)=\dfrac{(\ln x)^2}{x}$.}
+  \reponse{$h$ est définie et continue sur $\R_+^*$. Si l'on pose $u(x)=\ln x$, alors $h(x)=u'(x)u^2(x)$,
+  donc $\int h(x)\,dx=\frac{1}{3}u^3(x)+k=\frac{1}{3}\ln^3(x)+k$.}
+  \item \question{$i(x)=\dfrac{1}{x\ln x\ln(\ln x)}$.}
+  \reponse{$i$ est définie et continue sur $]1,+\infty[\setminus\{e\}$. On recherche donc les primitives de $i$ sur
+  $]1,e[$ ou bien sur $]e,+\infty[$. Si l'on pose $u(x)=\ln(\ln x)$, $u'(x)=\frac{1}{x\ln x}$, donc $i(x)=\frac{u'(x)}{u(x)}$,
+  puis $\int i(x)\,dx=\ln|u(x)|+k=\ln|\ln(\ln x)|+k$.}
+  \item \question{$j(x)=\dfrac{1}{x+\sqrt{x}}$.}
+  \reponse{$j$ est définie et continue sur $\R_+^*$. Si l'on pose $u(x)=\sqrt{x}+1$, $u'(x)=\frac{1}{2\sqrt{x}}$, donc
+  $j(x)=2\frac{u'(x)}{u(x)}$ puis $\int j(x)\,dx=2\ln(1+\sqrt{x})+k$.}
+  \item \question{$k(x)=\operatorname{th}x$.}
+  \reponse{$k$ est définie et continue sur $\R$. Si l'on pose $u(x)=\operatorname{ch}x$, alors $k(x)=\frac{u'(x)}{u(x)}$, donc
+  $\int k(x)\,dx=\ln(\operatorname{ch}x)+c$.}
+  \item \question{$\ell(x)=\dfrac{x^3}{1+x^2}$.}
+  \reponse{$\ell$ est définie et continue sur $\R$. $\ell(x)=x\frac{x^2+1-1}{x^2+1}=x-\frac{x}{1+x^2}$,
+  donc $\int\ell(x)\,dx=\frac{x^2}{2}-\frac{1}{2}\ln(1+x^2)+k$.}
+  \item \question{$m(x)=\dfrac{1}{\sqrt{x}+\sqrt{x-1}}$.}
+  \reponse{$m$ est définie et continue sur $[1,+\infty[$. $m(x)=\sqrt{x}-\sqrt{x-1}$,
+  donc $\int m(x)\,dx=\frac{2}{3}(x^{\frac{3}{2}}-(x-1)^{\frac{3}{2}})+k$.}
+  \item \question{$n(x)=\tan^2 x$.}
+  \reponse{$n$ est définie et continue sur tout sous-intervalle $I$ de $\R\setminus(\frac{\pi}{2}+\pi\Z)$.
+  $n(x)=(1+\tan^2 x)-1$, donc $\int n(x)\,dx=\tan x-x+k$.}
+  \item \question{$p(x)=(1+\tan x)^2$.}
+  \reponse{$p$ est définie et continue sur tout sous-intervalle $I$ de $\R\setminus(\frac{\pi}{2}+\pi\Z)$.
+  $p(x)=1+\tan^2 x+2\tan x$, donc $\int p(x)\,dx=\tan x-2\ln|\cos x|+k$.}
+\end{enumerate}
+}

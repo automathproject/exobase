@@ -1,0 +1,79 @@
+% Source : Lycée Louis-le-Grand, MPSI 2 (2026-2027), feuille d'exercices 9 (« Les complexes »), exercice 9.23
+\uuid{f3xI}
+\titre{Polygone dont on connaît les milieux des côtés}
+\auteur{MPSI 2 Louis-le-Grand}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Géométrie}
+\theme{milieux, symétrie centrale, composée de rotations, translation}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{3}
+\cpge{mpsi-mp2i.nombres-complexes.h}
+
+\contenu{
+\texte{Soient $n\geq 3$ et $I_1,I_2,\ldots,I_n$ des points distincts du plan. On s'intéresse à l'assertion $A_n$ : « il existe un $n$-uplet $(M_1,M_2,\ldots,M_n)$ de points du plan tels que $I_1$ est le milieu de $[M_1,M_2]$, $I_2$ est le milieu de $[M_2,M_3]$, \ldots, $I_{n-1}$ est le milieu de $[M_{n-1},M_n]$ et $I_n$ est le milieu de $[M_n,M_1]$ ».}
+\begin{enumerate}
+  \item \question{Démontrer que si $A_4$ est vraie alors $I_1I_2I_3I_4$ est un parallélogramme.}
+  \reponse{Sur une figure, on voit qu'il s'agit de montrer que $\overrightarrow{I_1I_4}=\overrightarrow{I_2I_3}$, soit en passant aux affixes, que $z_{I_4}-z_{I_1}=z_{I_3}-z_{I_2}$.
+
+  Or
+  \[ z_{I_4}-z_{I_1}=\frac{z_{M_1}+z_{M_4}}{2}-\frac{z_{M_1}+z_{M_2}}{2}=\frac{z_{M_4}-z_{M_2}}{2} \]
+  et
+  \[ z_{I_3}-z_{I_2}=\frac{z_{M_4}+z_{M_3}}{2}-\frac{z_{M_3}+z_{M_2}}{2}=\frac{z_{M_4}-z_{M_2}}{2}. \]}
+  \item \question{\begin{enumerate}
+    \item Soient $r_{a,\alpha}$ la rotation de centre $a\in\C$ et d'angle $\alpha\in\R$ et $r_{b,\beta}$ la rotation de centre $b\in\C$ et d'angle $\beta\in\R$.
+
+    Si $\alpha+\beta\equiv 0\ [2\pi]$, montrer que $r_{a,\alpha}\circ r_{b,\beta}$ est une translation. Sinon, montrer que $r_{a,\alpha}\circ r_{b,\beta}$ est une rotation d'angle $\alpha+\beta$.
+    \item Déterminer, en fonction de $n$, le nombre de solutions $(M_1,M_2,\ldots,M_n)$ du problème $A_n$ et indiquer comment on peut les construire.
+  \end{enumerate}}
+  \reponse{a) En passant aux affixes, on a $r_{b,\beta}(z)=e^{i\beta}(z-b)+b$, donc
+  \[ r_{a,\alpha}\circ r_{b,\beta}(z)=e^{i\alpha}(e^{i\beta}(z-b)+b-a)+a=e^{i(\alpha+\beta)}z+c, \]
+  où $c=be^{i\alpha}(1-e^{i\beta})+a(1-e^{i\alpha})$.
+
+  Lorsque $\alpha+\beta\equiv 0\ [2\pi]$, $r_{a,\alpha}\circ r_{b,\beta}(z)=z+c$, donc c'est la translation de vecteur $c$.
+
+  Dans l'autre cas, il existe $z_0$ tel que $r_{a,\alpha}\circ r_{b,\beta}(z_0)=z_0$, car $e^{i(\alpha+\beta)}\neq 1$.
+
+  Alors, $r_{a,\alpha}\circ r_{b,\beta}(z)-z_0=e^{i(\alpha+\beta)}(z-z_0)$, donc $r_{a,\alpha}\circ r_{b,\beta}$ est une rotation d'angle $\alpha+\beta$ et de centre $z_0$.
+
+  b) $\diamond$ Soit $i\in\N_n$. Notons $s_i$ la symétrie centrale par rapport au point $I_i$. On a $s_i=r_{I_i,\pi}$.
+
+  Alors, pour tout points $A$ et $B$ du plan, $I_i$ est le milieu de $(A,B)$ si et seulement si $B=s_i(A)$.
+
+  Soit $(M_1,\ldots,M_n)$ un $n$-uplet de points du plan. On en déduit que ce $n$-uplet est solution du problème $A_n$ si et seulement si $(C)$ : $\forall i\in\N_n,\ M_{i+1}=s_i(M_i)$, où l'on a posé $M_{n+1}=M_1$.
+
+  Si la condition $(C)$ est réalisée, on montre par récurrence que, pour tout $i\in\N_n$, $M_{i+1}=s_is_{i-1}\cdots s_1(M_1)$. La réciproque étant évidente, on a
+  \[ (C)\iff[(\forall i\in\N_{n-1},\ M_{i+1}=s_is_{i-1}\cdots s_1(M_1))\text{ et }(M_1=s_ns_{n-1}\cdots s_1(M_1))]. \]
+  Notons $s=s_n\circ s_{n-1}\circ\cdots\circ s_1$. Alors, d'après la dernière équivalence, $(C)$ est réalisée si et seulement si $s(M_1)=M_1$ et dans ce cas, les autres points sont déterminés par l'affirmation $\forall i\in\N_{n-1},\ M_{i+1}=s_is_{i-1}\cdots s_1(M_1)$.
+
+  Ainsi, le nombre de solutions $(M_1,\ldots,M_n)$ du problème $A_n$ est égal au nombre de points fixes de $s$.
+
+  $\diamond$ \textit{Premier cas :} Supposons que $n$ est impair.
+
+  Alors d'après la question a), $s$ est une rotation d'angle $\pi$. Ainsi, $s$ possède un unique centre $\Omega$, qui est l'unique point fixe de $s$. Ainsi, il existe un unique $n$-uplet solution : on a nécessairement $M_1=\Omega$ et pour tout $j\in\{1,\ldots,n\}$, $M_{j+1}=s_j(M_j)$. Pour le construire, il suffit de savoir construire $\Omega$. On peut partir d'un point $M$ quelconque et construire $s(M)$. Alors $\Omega$ est le milieu de $[M,s(M)]$.
+
+  $\diamond$ \textit{Second cas :} Supposons maintenant que $n$ est pair. D'après la question a), $s$ est une translation selon un certain vecteur que l'on notera $c$.
+
+  Si $c\neq 0$, alors $s$ n'admet aucun point fixe donc dans ce cas, aucun $n$-uplet $(M_1,M_2,\ldots,M_n)$ n'est solution.
+
+  Si $c=0$, $s=\Id_{\C}$, et dans ce cas, on peut prendre $M_1$ quelconque : il y a alors une infinité de solutions.
+
+  Pour savoir dans lequel des cas on est, il suffit de partir d'un point quelconque $M$ du plan et de lui appliquer $s$. On est dans le premier sous-cas si et seulement si $M\neq s(M)$.
+
+  On peut être plus précis en calculant $c$ en fonction des points $(I_i)_{1\leq i\leq n}$.
+
+  Soit $i\in\N_n$. En identifiant points et complexes, $s_i$ est l'application $z\longmapsto-(z-I_i)+I_i=-z+2I_i$, de $\C$ dans $\C$, donc pour tout $z\in\C$,
+  \[ s_{i+1}s_i(z)=-(-z+2I_i)+2I_{i+1}=z+2(I_{i+1}-I_i). \]
+  C'est la translation de vecteur $\overrightarrow{I_iI_{i+1}}$.
+
+  Or $s=(s_{2m}s_{2m-1})(s_{2m-2}s_{2m-3})\cdots(s_2s_1)$, donc
+  \[ c=\sum_{i=1}^{m}2(I_{2i}-I_{2i-1}). \]
+  Ainsi,
+  \[ c=0\iff\sum_{i=1}^{m}I_{2i}=\sum_{i=1}^{m}I_{2i-1}. \]
+  Ceci démontre qu'il y a une infinité de solutions si et seulement si l'isobarycentre des points $(I_{2i})_{1\leq i\leq m}$ est égal à l'isobarycentre des points $(I_{2i-1})_{1\leq i\leq m}$.
+
+  On retrouve bien le résultat de la question 1, car pour $n=4$, la condition sur les isobarycentres s'écrit $(D)$ : $I_2+I_4=I_1+I_3$, or $(D)\iff I_4-I_1=I_3-I_2\iff\overrightarrow{I_1I_4}=\overrightarrow{I_2I_3}$.}
+\end{enumerate}
+}
