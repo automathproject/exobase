@@ -48,13 +48,28 @@ T\cap B=\{(x,y)\mid x\ge0,\ y\ge0,\ x+y\le2\},
 le triangle plein de sommets $O$, $(2,0)$ et $(0,2)$.
 \begin{center}
 \begin{tikzpicture}
-\begin{axis}[axis lines=middle, axis equal image, width=6.5cm,
+\begin{axis}[axis lines=middle, set layers, axis equal image, width=6.5cm,
   xmin=-2.5, xmax=4, ymin=-2.5, ymax=3.5, xtick={-2,...,3}, ytick={-2,...,3},
   grid=major, grid style={gray!25}, tick label style={font=\scriptsize},
   xlabel={$x$}, ylabel={$y$}]
-\fill[blue, fill opacity=0.12] (axis cs:-10,9) -- (axis cs:10,-11) -- (axis cs:10,-8) -- (axis cs:-10,12) -- cycle;
-\fill[red, fill opacity=0.2] (axis cs:0,0) -- (axis cs:3,0) -- (axis cs:0,2) -- cycle;
-\fill[red!60!black, fill opacity=0.3] (axis cs:0,0) -- (axis cs:2,0) -- (axis cs:0,2) -- cycle;
+\begin{pgfonlayer}{axis background}
+\begin{scope}
+\clip (rel axis cs:0,0) rectangle (rel axis cs:1,1);
+\fill[blue!12] (axis cs:-10,9) -- (axis cs:10,-11) -- (axis cs:10,-8) -- (axis cs:-10,12) -- cycle;
+\end{scope}
+\end{pgfonlayer}
+\begin{pgfonlayer}{axis background}
+\begin{scope}
+\clip (rel axis cs:0,0) rectangle (rel axis cs:1,1);
+\fill[red!25] (axis cs:0,0) -- (axis cs:3,0) -- (axis cs:0,2) -- cycle;
+\end{scope}
+\end{pgfonlayer}
+\begin{pgfonlayer}{axis background}
+\begin{scope}
+\clip (rel axis cs:0,0) rectangle (rel axis cs:1,1);
+\fill[red!50] (axis cs:0,0) -- (axis cs:2,0) -- (axis cs:0,2) -- cycle;
+\end{scope}
+\end{pgfonlayer}
 \addplot[blue!70!black, thick, domain=-3.5:4] {-x-1};
 \addplot[blue!70!black, thick, domain=-1.5:4] {-x+2};
 \draw[red!70!black, thick] (axis cs:0,0) -- (axis cs:3,0) -- (axis cs:0,2) -- cycle;

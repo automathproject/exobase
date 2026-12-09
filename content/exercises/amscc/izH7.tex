@@ -30,14 +30,12 @@ D_3&=\{(x,y)\in\R^2\mid 1\le x^2+y^2\le4\ \text{et}\ y\ge0\}.
 La condition $x^2+y^2\le25$ retient le disque fermé de centre $O$ et de rayon $5$ ; la condition $x\ge3$ retient les points situés à droite de la droite $x=3$. On garde la partie commune, bords compris. Pour $x=3$, l'équation $9+y^2=25$ donne $y=\pm4$ : les frontières se coupent en $(3,4)$ et $(3,-4)$.
 \begin{center}
 \begin{tikzpicture}
-\begin{axis}[axis lines=middle, axis equal image, width=5.2cm,
+\begin{axis}[axis lines=middle, set layers, axis equal image, width=5.2cm,
   xmin=-5.8, xmax=5.8, ymin=-5.8, ymax=5.8, xtick={-4,-2,2,4}, ytick={-4,-2,2,4},
   grid=major, grid style={gray!25}, tick label style={font=\tiny},
   title={$D_1$}, title style={font=\small}]
-\begin{scope}
-\clip (axis cs:3,-10) rectangle (axis cs:10,10);
-\fill[blue, fill opacity=0.15] (axis cs:0,0) circle[radius=5];
-\end{scope}
+% Segment de disque : arc de -53,13° à 53,13° (cos = 3/5), fermé par la corde x = 3.
+\addplot[on layer=axis background, draw=none, fill=blue!15, domain=-53.13:53.13, samples=60] ({5*cos(x)}, {5*sin(x)}) -- cycle;
 \draw[blue!70!black, thick] (axis cs:0,0) circle[radius=5];
 \addplot[red!70!black, thick] coordinates {(3,-5.8) (3,5.8)};
 \addplot[only marks, mark=*, mark size=1.2pt] coordinates {(3,4) (3,-4)};
@@ -61,11 +59,11 @@ soit aux points $(-1,0)$ et $(2,3)$.
 Si $(x,y)\in D_2$, alors $x^2-1\le y\le x+1$, donc $x^2-1\le x+1$, c'est-à-dire $(x+1)(x-2)\le0$, soit $-1\le x\le2$. La condition $-1\le x\le2$ est donc automatique, ce qui donne l'égalité demandée. Le domaine $D_2$ est la région comprise entre la parabole et la droite pour $-1\le x\le2$ ; il est borné. Contrôle : $(0,0)$ vérifie $-1\le0\le1$, il est bien dans $D_2$.
 \begin{center}
 \begin{tikzpicture}
-\begin{axis}[axis lines=middle, axis equal image, width=5.2cm,
+\begin{axis}[axis lines=middle, set layers, axis equal image, width=5.2cm,
   xmin=-2.3, xmax=3.3, ymin=-1.5, ymax=4.1, xtick={-2,...,3}, ytick={-1,...,4},
   grid=major, grid style={gray!25}, tick label style={font=\tiny},
   title={$D_2$}, title style={font=\small}]
-\addplot[draw=none, fill=blue, fill opacity=0.15, domain=-1:2, samples=60] {x^2-1} -- (axis cs:-1,0) -- cycle;
+\addplot[on layer=axis background, draw=none, fill=blue!15, domain=-1:2, samples=60] {x^2-1} -- (axis cs:-1,0) -- cycle;
 \addplot[blue!70!black, thick, domain=-2.2:2.25, samples=60] {x^2-1};
 \addplot[red!70!black, thick, domain=-2.3:3] {x+1};
 \addplot[only marks, mark=*, mark size=1.2pt] coordinates {(-1,0) (2,3)};
@@ -79,13 +77,21 @@ Si $(x,y)\in D_2$, alors $x^2-1\le y\le x+1$, donc $x^2-1\le x+1$, c'est-à-dire
 La condition $1\le x^2+y^2\le4$ retient la couronne comprise entre les cercles de centre $O$ et de rayons $1$ et $2$, cercles compris ; la condition $y\ge0$ retient le demi-plan supérieur. $D_3$ est la demi-couronne supérieure, bords compris.
 \begin{center}
 \begin{tikzpicture}
-\begin{axis}[axis lines=middle, axis equal image, width=5.2cm,
+\begin{axis}[axis lines=middle, set layers, axis equal image, width=5.2cm,
   xmin=-2.6, xmax=2.6, ymin=-1.2, ymax=2.6, xtick={-2,...,2}, ytick={-1,...,2},
   grid=major, grid style={gray!25}, tick label style={font=\tiny},
   title={$D_3$}, title style={font=\small}]
+\begin{pgfonlayer}{axis background}
+\begin{scope}
+\clip (rel axis cs:0,0) rectangle (rel axis cs:1,1);
 \begin{scope}
 \clip (axis cs:-10,0) rectangle (axis cs:10,10);
-\fill[blue, fill opacity=0.15, even odd rule] (axis cs:0,0) circle[radius=2] (axis cs:0,0) circle[radius=1];
+\fill[blue!15, even odd rule] (axis cs:0,0) circle[radius=2] (axis cs:0,0) circle[radius=1];
+\end{scope}
+\end{scope}
+\end{pgfonlayer}
+\begin{scope}
+\clip (axis cs:-10,0) rectangle (axis cs:10,10);
 \draw[blue!70!black, thick] (axis cs:0,0) circle[radius=2] (axis cs:0,0) circle[radius=1];
 \end{scope}
 \draw[blue!70!black, thick] (axis cs:-2,0) -- (axis cs:-1,0) (axis cs:1,0) -- (axis cs:2,0);

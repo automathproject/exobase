@@ -28,11 +28,11 @@ D=\{(x,y)\in\R^2\mid 0\le x\le1\ \text{et}\ x^2\le y\le\sqrt x\}.
 Pour $0\le x\le1$, on a $x^2=x\cdot x\le x$ et $x=\sqrt x\cdot\sqrt x\le\sqrt x$, donc $x^2\le x\le\sqrt x$. Les deux courbes se rejoignent en $(0,0)$ et en $(1,1)$. Le domaine $D$ est la région comprise entre la parabole $y=x^2$, en dessous, et la courbe $y=\sqrt x$, au-dessus, pour $0\le x\le1$, bords compris.
 \begin{center}
 \begin{tikzpicture}
-\begin{axis}[axis lines=middle, axis equal image, width=5.5cm,
+\begin{axis}[axis lines=middle, set layers, axis equal image, width=5.5cm,
   xmin=-0.15, xmax=1.3, ymin=-0.15, ymax=1.3, xtick={0.5,1}, ytick={0.5,1},
   grid=major, grid style={gray!25}, tick label style={font=\scriptsize},
   xlabel={$x$}, ylabel={$y$}]
-\addplot[draw=none, fill=blue, fill opacity=0.15, domain=0:2, samples=161] ({x<=1 ? x : 2-x}, {x<=1 ? x^2 : sqrt(2-x)}) -- cycle;
+\addplot[on layer=axis background, draw=none, fill=blue!15, domain=0:2, samples=161] ({x<=1 ? x : 2-x}, {x<=1 ? x^2 : sqrt(2-x)}) -- cycle;
 \addplot[blue!70!black, thick, domain=0:1.1, samples=80] {x^2};
 \node[blue!70!black, font=\scriptsize, right] at (axis cs:0.82,0.55) {$y=x^2$};
 \addplot[red!70!black, thick, domain=0:1.2, samples=120] {sqrt(x)};

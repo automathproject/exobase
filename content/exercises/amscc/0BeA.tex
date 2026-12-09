@@ -40,16 +40,31 @@ Les points cherchés vérifient $x^2+y^2=25$ et $(x-8)^2+y^2=25$. Par différenc
 La zone surveillée par les deux radars est $Z_1\cap Z_2$ (conditions reliées par « et ») : c'est la lentille comprise entre les deux cercles, de sommets $(4,3)$ et $(4,-3)$, en foncé sur la figure (la droite rouge est la route de la question 4). La zone surveillée par au moins un radar est $Z_1\cup Z_2$ (« ou ») : c'est la réunion des deux disques, en clair et en foncé.
 \begin{center}
 \begin{tikzpicture}
-\begin{axis}[axis lines=middle, axis equal image, width=8cm,
+\begin{axis}[axis lines=middle, set layers, axis equal image, width=8cm,
   xmin=-6, xmax=14, ymin=-6, ymax=6, xtick={-4,-2,...,12}, ytick={-4,-2,...,4},
   grid=major, grid style={gray!25}, tick label style={font=\scriptsize},
   xlabel={$x$}, ylabel={$y$}]
-\fill[blue, fill opacity=0.12] (axis cs:0,0) circle[radius=5];
-\fill[blue, fill opacity=0.12] (axis cs:8,0) circle[radius=5];
+\begin{pgfonlayer}{axis background}
+\begin{scope}
+\clip (rel axis cs:0,0) rectangle (rel axis cs:1,1);
+\fill[blue!12] (axis cs:0,0) circle[radius=5];
+\end{scope}
+\end{pgfonlayer}
+\begin{pgfonlayer}{axis background}
+\begin{scope}
+\clip (rel axis cs:0,0) rectangle (rel axis cs:1,1);
+\fill[blue!12] (axis cs:8,0) circle[radius=5];
+\end{scope}
+\end{pgfonlayer}
+\begin{pgfonlayer}{axis background}
+\begin{scope}
+\clip (rel axis cs:0,0) rectangle (rel axis cs:1,1);
 \begin{scope}
 \clip (axis cs:0,0) circle[radius=5];
-\fill[blue, fill opacity=0.35] (axis cs:8,0) circle[radius=5];
+\fill[blue!40] (axis cs:8,0) circle[radius=5];
 \end{scope}
+\end{scope}
+\end{pgfonlayer}
 \draw[blue!70!black, thick] (axis cs:0,0) circle[radius=5] (axis cs:8,0) circle[radius=5];
 \addplot[red!70!black, thick] coordinates {(-6,4) (14,4)} node[pos=1, above left] {\scriptsize route $y=4$};
 \addplot[only marks, mark=*, mark size=1.3pt] coordinates {(0,0) (8,0) (4,3) (4,-3)};
