@@ -1,0 +1,69 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 1, travail en autonomie.
+\uuid{dzCn}
+\titre{Une bande et un triangle}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-09}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Courbes et domaines du plan}
+\sousChapitre{Domaines définis par des inéquations}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{demi-plans, intersection, bande, triangle}
+% Durée estimée : 20 min
+
+\contenu{
+
+\texte{
+Le plan est muni d'un repère orthonormé. On considère les ensembles
+\[
+B=\{(x,y)\in\R^2\mid -1\le x+y\le2\},\qquad
+T=\{(x,y)\in\R^2\mid x\ge0,\ y\ge0,\ 2x+3y\le6\}.
+\]
+}
+
+\begin{enumerate}
+\item \question{Représenter $B$.}
+\indication{L'encadrement $-1\le x+y\le2$ équivaut à deux inéquations : $x+y\ge-1$ et $x+y\le2$.}
+\reponse{
+$B$ est l'intersection des demi-plans $y\ge-x-1$ et $y\le-x+2$. C'est la bande comprise entre les deux droites parallèles $y=-x-1$ et $y=-x+2$, frontières incluses (voir la figure de la question 3).
+}
+
+\item \question{Représenter $T$ et donner les coordonnées de ses sommets. Les points $(1,1)$ et $(2,1)$ appartiennent-ils à $T$ ?}
+\reponse{
+Les conditions $x\ge0$ et $y\ge0$ retiennent le premier quadrant ; $2x+3y\le6$ retient le côté de la droite $2x+3y=6$ qui contient $O$. Cette droite coupe les axes en $(3,0)$ et $(0,2)$. Ainsi $T$ est le triangle plein de sommets $O=(0,0)$, $(3,0)$ et $(0,2)$, bords compris.
+
+$(1,1)\in T$ car $2+3=5\le6$. En revanche $(2,1)\notin T$ car $4+3=7>6$.
+}
+
+\item \question{Le triangle $T$ est-il contenu dans la bande $B$ ? Montrer que $T\cap B$ est le triangle de sommets $O$, $(2,0)$ et $(0,2)$.}
+\indication{Tester les sommets de $T$. Pour la seconde partie, remarquer que si $x\ge0$ et $y\ge0$, alors $2x+3y\le3(x+y)$.}
+\reponse{
+Le sommet $(3,0)$ de $T$ vérifie $x+y=3>2$ : il n'est pas dans $B$, donc $T\not\subset B$.
+
+Soit $(x,y)$ avec $x\ge0$ et $y\ge0$. La condition $x+y\ge-1$ est alors automatique. Si de plus $x+y\le2$, on a $2x+3y\le3x+3y=3(x+y)\le6$ : la condition $2x+3y\le6$ est automatique elle aussi. Ainsi
+\[
+T\cap B=\{(x,y)\mid x\ge0,\ y\ge0,\ x+y\le2\},
+\]
+le triangle plein de sommets $O$, $(2,0)$ et $(0,2)$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, axis equal image, width=6.5cm,
+  xmin=-2.5, xmax=4, ymin=-2.5, ymax=3.5, xtick={-2,...,3}, ytick={-2,...,3},
+  grid=major, grid style={gray!25}, tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$}]
+\fill[blue, fill opacity=0.12] (axis cs:-10,9) -- (axis cs:10,-11) -- (axis cs:10,-8) -- (axis cs:-10,12) -- cycle;
+\fill[red, fill opacity=0.2] (axis cs:0,0) -- (axis cs:3,0) -- (axis cs:0,2) -- cycle;
+\fill[red!60!black, fill opacity=0.3] (axis cs:0,0) -- (axis cs:2,0) -- (axis cs:0,2) -- cycle;
+\addplot[blue!70!black, thick, domain=-3.5:4] {-x-1};
+\addplot[blue!70!black, thick, domain=-1.5:4] {-x+2};
+\draw[red!70!black, thick] (axis cs:0,0) -- (axis cs:3,0) -- (axis cs:0,2) -- cycle;
+\node[font=\small, blue!70!black] at (axis cs:-1.6,2.6) {$B$};
+\node[font=\small, red!70!black] at (axis cs:2.6,0.6) {$T$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+La bande $B$ est en bleu, le triangle $T$ en rouge clair, et $T\cap B$ en plus foncé.
+}
+\end{enumerate}
+}

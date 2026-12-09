@@ -1,0 +1,76 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 1, approfondissement (prépare le chapitre 2).
+\uuid{6ZBC}
+\titre{Un domaine entre deux courbes, avant le calcul d'aire}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-09}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Courbes et domaines du plan}
+\sousChapitre{Domaines définis par des inéquations}
+\organisation{AMSCC}
+\difficulte{3}
+\theme{domaine entre deux courbes, description en x et en y, symétrie, encadrement d'une aire}
+% Durée estimée : 30 min
+
+\contenu{
+
+\texte{
+Le plan est muni d'un repère orthonormé. On considère le domaine
+\[
+D=\{(x,y)\in\R^2\mid 0\le x\le1\ \text{et}\ x^2\le y\le\sqrt x\}.
+\]
+}
+
+\begin{enumerate}
+\item \question{Montrer que $x^2\le\sqrt x$ pour tout $x\in[0,1]$, puis représenter $D$.}
+\indication{Pour $0\le x\le1$, comparer $x^2$ et $\sqrt x$ à $x$.}
+\reponse{
+Pour $0\le x\le1$, on a $x^2=x\cdot x\le x$ et $x=\sqrt x\cdot\sqrt x\le\sqrt x$, donc $x^2\le x\le\sqrt x$. Les deux courbes se rejoignent en $(0,0)$ et en $(1,1)$. Le domaine $D$ est la région comprise entre la parabole $y=x^2$, en dessous, et la courbe $y=\sqrt x$, au-dessus, pour $0\le x\le1$, bords compris.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, axis equal image, width=5.5cm,
+  xmin=-0.15, xmax=1.3, ymin=-0.15, ymax=1.3, xtick={0.5,1}, ytick={0.5,1},
+  grid=major, grid style={gray!25}, tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$}]
+\addplot[draw=none, fill=blue, fill opacity=0.15, domain=0:2, samples=161] ({x<=1 ? x : 2-x}, {x<=1 ? x^2 : sqrt(2-x)}) -- cycle;
+\addplot[blue!70!black, thick, domain=0:1.1, samples=80] {x^2};
+\node[blue!70!black, font=\scriptsize, right] at (axis cs:0.82,0.55) {$y=x^2$};
+\addplot[red!70!black, thick, domain=0:1.2, samples=120] {sqrt(x)};
+\node[red!70!black, font=\scriptsize, right] at (axis cs:0.03,0.97) {$y=\sqrt x$};
+\addplot[gray, dashed, domain=0:1.2] {x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+}
+
+\item \question{Montrer que
+\[
+D=\{(x,y)\in\R^2\mid 0\le y\le1\ \text{et}\ y^2\le x\le\sqrt y\}.
+\]}
+\indication{Pour des nombres positifs $a$ et $b$, on a $a\le\sqrt b\iff a^2\le b$. Vérifier les deux inclusions.}
+\reponse{
+Soit $(x,y)\in D$. Alors $y\ge x^2\ge0$ et $y\le\sqrt x\le1$, donc $0\le y\le1$. Comme $x$ et $y$ sont positifs, $y\le\sqrt x\iff y^2\le x$ et $x^2\le y\iff x\le\sqrt y$. Donc $y^2\le x\le\sqrt y$.
+
+Réciproquement, soit $(x,y)$ tel que $0\le y\le1$ et $y^2\le x\le\sqrt y$. Alors $x\ge y^2\ge0$ et $x\le\sqrt y\le1$, donc $0\le x\le1$. Les mêmes équivalences donnent $x^2\le y$ et $y\le\sqrt x$. Donc $(x,y)\in D$.
+}
+
+\item \question{En déduire que $D$ est symétrique par rapport à la droite d'équation $y=x$.}
+\indication{La symétrie par rapport à la droite $y=x$ envoie le point $(x,y)$ sur le point $(y,x)$.}
+\reponse{
+La symétrie par rapport à la droite $y=x$ échange les coordonnées : $(x,y)\mapsto(y,x)$. D'après la question 2, $(x,y)\in D$ si et seulement si $0\le y\le1$ et $y^2\le x\le\sqrt y$, c'est-à-dire, par définition de $D$ appliquée au point $(y,x)$, si et seulement si $(y,x)\in D$. Le domaine $D$ est donc globalement invariant par cette symétrie (voir la droite en pointillés sur la figure).
+}
+
+\item \question{Montrer que $x^2\ge2x-1$ pour tout réel $x$. En déduire que $D$ est contenu dans le carré $[0,1]^2$ privé de deux triangles que l'on précisera, puis que l'aire de $D$ est au plus $\frac12$.}
+\indication{$x^2-2x+1=(x-1)^2$. Utiliser ensuite la symétrie de la question 3.}
+\reponse{
+On a $x^2-(2x-1)=(x-1)^2\ge0$. Si $(x,y)\in D$, alors $y\ge x^2\ge2x-1$ ; par symétrie, $x\ge2y-1$. De plus $D\subset[0,1]^2$. Le domaine $D$ est donc contenu dans le carré $[0,1]^2$ privé
+\begin{itemize}
+\item du triangle où $y<2x-1$, de sommets $\left(\frac12,0\right)$, $(1,0)$ et $(1,1)$ ;
+\item de son symétrique, où $x<2y-1$, de sommets $\left(0,\frac12\right)$, $(0,1)$ et $(1,1)$.
+\end{itemize}
+Chaque triangle a pour aire $\frac12\times\frac12\times1=\frac14$. L'aire de $D$ est donc au plus $1-2\times\frac14=\frac12$.
+
+Le chapitre sur l'intégration permettra de calculer exactement cette aire : on trouvera $\displaystyle\int_0^1\left(\sqrt x-x^2\right)\,\mathrm{d}x=\frac23-\frac13=\frac13$, ce qui est bien inférieur à $\frac12$.
+}
+\end{enumerate}
+}

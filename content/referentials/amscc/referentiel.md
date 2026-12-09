@@ -163,6 +163,13 @@ restent dans le module **Probabilité** lorsqu'ils sont étudiés pour eux-même
 - Calcul approché d'intégrale
 - Autre
 
+### Courbes et domaines du plan
+
+- Droites et demi-plans
+- Cercles et disques
+- Paraboles
+- Domaines définis par des inéquations
+
 ### Suite
 
 - Suite définie par une relation de récurrence

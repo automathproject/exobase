@@ -1,0 +1,75 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 1, séance 2.
+\uuid{75EZ}
+\titre{Cercle, point ou ensemble vide ?}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-09}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Courbes et domaines du plan}
+\sousChapitre{Cercles et disques}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{compléter les carrés, cercle, disque, centre, rayon}
+% Durée estimée : 15 min
+
+\contenu{
+
+\texte{Le plan est muni d'un repère orthonormé.}
+
+\begin{enumerate}
+\item \question{Pour chacune des équations suivantes, déterminer l'ensemble des points $(x,y)$ qui la vérifient : cercle (dont on donnera le centre et le rayon), point ou ensemble vide.
+\begin{align*}
+&\text{a) } x^2+y^2-2x+4y-4=0 ; && \text{b) } x^2+y^2+6x=0 ;\\
+&\text{c) } x^2+y^2-2x+2y+2=0 ; && \text{d) } x^2+y^2+4y+5=0.
+\end{align*}}
+\indication{Compléter les carrés : $x^2+\alpha x=\left(x+\frac\alpha2\right)^2-\frac{\alpha^2}4$. On obtient une équation $(x-h)^2+(y-k)^2=c$ ; discuter selon le signe de $c$.}
+\reponse{
+\begin{enumerate}
+\item[a)] $x^2-2x=(x-1)^2-1$ et $y^2+4y=(y+2)^2-4$. L'équation devient $(x-1)^2+(y+2)^2-1-4-4=0$, soit
+\[
+(x-1)^2+(y+2)^2=9.
+\]
+C'est le cercle de centre $(1,-2)$ et de rayon $3$.
+\item[b)] $x^2+6x=(x+3)^2-9$, d'où $(x+3)^2+y^2=9$ : cercle de centre $(-3,0)$ et de rayon $3$. Il passe par l'origine.
+\item[c)] $(x-1)^2-1+(y+1)^2-1+2=0$, soit $(x-1)^2+(y+1)^2=0$. Une somme de deux carrés est nulle si et seulement si chacun est nul : l'ensemble est réduit au point $(1,-1)$.
+\item[d)] $x^2+(y+2)^2-4+5=0$, soit $x^2+(y+2)^2=-1$. Une somme de carrés ne peut pas être strictement négative : l'ensemble est vide.
+\end{enumerate}
+}
+
+\item \question{Représenter les ensembles
+\[
+E=\{(x,y)\mid x^2+y^2-2x+4y-4\le0\}\qquad\text{et}\qquad F=\{(x,y)\mid x^2+y^2+6x>0\}.
+\]}
+\indication{Les regroupements de la question 1 se font de la même façon dans une inéquation, sans en changer le sens.}
+\reponse{
+D'après a), $E=\{(x,y)\mid (x-1)^2+(y+2)^2\le9\}$ : c'est le disque fermé de centre $(1,-2)$ et de rayon $3$, cercle compris.
+
+D'après b), $F=\{(x,y)\mid (x+3)^2+y^2>9\}$ : c'est l'extérieur strict du cercle de centre $(-3,0)$ et de rayon $3$, cercle exclu.
+\begin{center}
+\begin{tabular}{cc}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, axis equal image, width=5.2cm,
+  xmin=-2.8, xmax=4.8, ymin=-5.8, ymax=1.8, xtick={-2,...,4}, ytick={-5,...,1}, xticklabels={$-2$,,,$1$,,$3$,}, yticklabels={$-5$,,$-3$,,$-1$,,$1$},
+  grid=major, grid style={gray!25}, tick label style={font=\tiny},
+  title={$E$}, title style={font=\small}]
+\fill[blue, fill opacity=0.15] (axis cs:1,-2) circle[radius=3];
+\draw[blue!70!black, thick] (axis cs:1,-2) circle[radius=3];
+\addplot[only marks, mark=*, mark size=1.3pt] coordinates {(1,-2)};
+\end{axis}
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, axis equal image, width=5.2cm,
+  xmin=-7.3, xmax=1.8, ymin=-4.5, ymax=4.5, xtick={-6,...,1}, ytick={-4,...,4}, xticklabels={$-6$,,,$-3$,,,,$1$}, yticklabels={$-4$,,$-2$,,,,$2$,,$4$},
+  grid=major, grid style={gray!25}, tick label style={font=\tiny},
+  title={$F$}, title style={font=\small}]
+\fill[blue, fill opacity=0.15, even odd rule] (axis cs:-20,-20) rectangle (axis cs:20,20) (axis cs:-3,0) circle[radius=3];
+\draw[blue!70!black, thick, dashed] (axis cs:-3,0) circle[radius=3];
+\addplot[only marks, mark=*, mark size=1.3pt] coordinates {(-3,0)};
+\end{axis}
+\end{tikzpicture}
+\end{tabular}
+\end{center}
+}
+\end{enumerate}
+}

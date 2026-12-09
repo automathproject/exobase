@@ -1,0 +1,84 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 1, séance 2.
+\uuid{vmgP}
+\titre{Du dessin aux inéquations}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-09}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Courbes et domaines du plan}
+\sousChapitre{Domaines définis par des inéquations}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{lecture graphique, système d'inéquations, frontière incluse ou exclue}
+% Durée estimée : 10 min
+
+\contenu{
+
+\texte{
+Le plan est muni d'un repère orthonormé. Chaque domaine grisé ci-dessous est délimité par des droites, une parabole d'équation $y=ax^2$ ou un cercle centré à l'origine. Une frontière en trait plein est incluse dans le domaine, une frontière en pointillés en est exclue.
+\begin{center}
+\begin{tabular}{ccc}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, axis equal image, width=4.6cm,
+  xmin=-1.5, xmax=4.8, ymin=-1.5, ymax=3.2, xtick={-1,...,4}, ytick={-1,...,3},
+  grid=major, grid style={gray!25}, tick label style={font=\tiny},
+  title={Domaine $\Delta_1$}, title style={font=\small}]
+\fill[black, fill opacity=0.2] (axis cs:0,0) -- (axis cs:4,0) -- (axis cs:0,2) -- cycle;
+\draw[thick] (axis cs:0,0) -- (axis cs:4,0) -- (axis cs:0,2) -- cycle;
+\end{axis}
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, axis equal image, width=4.6cm,
+  xmin=-3, xmax=3, ymin=-1, ymax=5, xtick={-2,...,2}, ytick={1,...,4},
+  grid=major, grid style={gray!25}, tick label style={font=\tiny},
+  title={Domaine $\Delta_2$}, title style={font=\small}]
+\addplot[draw=none, fill=black, fill opacity=0.2, domain=-2:2, samples=60] {x^2} -- cycle;
+\addplot[thick, domain=-2.2:2.2, samples=60] {x^2};
+\addplot[thick] coordinates {(-3,4) (3,4)};
+\end{axis}
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, axis equal image, width=4.6cm,
+  xmin=-2.8, xmax=2.8, ymin=-2.8, ymax=2.8, xtick={-2,...,2}, ytick={-2,...,2},
+  grid=major, grid style={gray!25}, tick label style={font=\tiny},
+  title={Domaine $\Delta_3$}, title style={font=\small}]
+\begin{scope}
+\clip (axis cs:-10,-10) -- (axis cs:10,10) -- (axis cs:-10,10) -- cycle;
+\fill[black, fill opacity=0.2] (axis cs:0,0) circle[radius=2];
+\end{scope}
+\draw[thick, dashed] (axis cs:0,0) circle[radius=2];
+\addplot[thick, domain=-1.414:1.414] {x};
+\end{axis}
+\end{tikzpicture}
+\end{tabular}
+\end{center}
+}
+
+\begin{enumerate}
+\item \question{Écrire chacun des domaines $\Delta_1$, $\Delta_2$, $\Delta_3$ comme l'ensemble des points $(x,y)$ qui vérifient un système d'inéquations.}
+\indication{Lire sur la figure l'équation de chaque frontière (points à coordonnées entières), puis choisir le sens de chaque inégalité à l'aide d'un point du domaine. Le type de trait indique s'il faut une inégalité large ou stricte.}
+\reponse{
+\begin{itemize}
+\item $\Delta_1$ : les frontières sont les deux axes et la droite passant par $(4,0)$ et $(0,2)$, de coefficient directeur $-\frac12$, d'équation $y=-\frac x2+2$, soit $x+2y=4$. Le point $(1,1)$ est dans le domaine et vérifie $1+2=3\le4$. Toutes les frontières sont incluses :
+\[
+\Delta_1=\{(x,y)\mid x\ge0,\ y\ge0,\ x+2y\le4\}.
+\]
+\item $\Delta_2$ : la parabole passe par $(2,4)$, donc $4=a\times4$ et $a=1$ : c'est $y=x^2$. Le domaine est au-dessus de la parabole et sous la droite horizontale $y=4$, frontières incluses :
+\[
+\Delta_2=\{(x,y)\mid x^2\le y\le4\}.
+\]
+\item $\Delta_3$ : le cercle de centre $O$ passe par $(2,0)$, de rayon $2$, et il est en pointillés ; la droite est $y=x$, en trait plein. Le point $(-1,1)$ est dans le domaine : $1+1<4$ et $1\ge-1$. Donc
+\[
+\Delta_3=\{(x,y)\mid x^2+y^2<4,\ y\ge x\}.
+\]
+\end{itemize}
+}
+
+\item \question{Le point $(0,2)$ appartient-il à $\Delta_3$ ? Et le point $(0,1)$ ?}
+\reponse{
+$(0,2)$ est sur le cercle : $0+4<4$ est faux, il n'appartient pas à $\Delta_3$. Pour $(0,1)$ : $0+1<4$ et $1\ge0$, il appartient à $\Delta_3$.
+}
+\end{enumerate}
+}

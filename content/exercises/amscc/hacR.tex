@@ -1,0 +1,87 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 1, séance 1.
+\uuid{hacR}
+\titre{Choisir le bon côté d'une droite}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-09}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Courbes et domaines du plan}
+\sousChapitre{Droites et demi-plans}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{demi-plan, inéquation, point test, frontière incluse ou exclue}
+% Durée estimée : 15 min
+
+\contenu{
+
+\texte{Le plan est muni d'un repère orthonormé.}
+
+\begin{enumerate}
+\item \question{Représenter chacun des ensembles suivants. On tracera la frontière en trait plein si elle est incluse, en pointillés sinon.
+\[
+\text{a) } 2x+y\le3 ;\qquad
+\text{b) } x-2y<4 ;\qquad
+\text{c) } y\ge2x ;\qquad
+\text{d) } x>2.
+\]}
+\indication{Tracer la droite frontière, puis tester un point qui n'est pas sur elle, souvent l'origine. Pour c), l'origine est sur la frontière : prendre un autre point. Pour b), attention au sens de l'inégalité si l'on isole $y$.}
+\reponse{
+\begin{enumerate}
+\item[a)] Frontière $y=-2x+3$, incluse. Le point $O$ vérifie $0\le3$ : on garde le demi-plan qui contient $O$, c'est-à-dire le côté situé sous la droite.
+\item[b)] $x-2y<4\iff -2y<4-x\iff y>\dfrac x2-2$ : on divise par $-2<0$, le sens s'inverse. On garde le côté situé au-dessus de la droite $y=\frac x2-2$, frontière exclue. Contrôle : $O$ vérifie $0<4$, et il est bien au-dessus de la droite.
+\item[c)] Frontière $y=2x$, incluse, qui passe par $O$. On teste $(1,0)$ : $0\ge2$ est faux. On garde donc le côté qui ne contient pas $(1,0)$, situé au-dessus de la droite.
+\item[d)] Frontière verticale $x=2$, exclue. On garde les points situés à droite de cette droite.
+\end{enumerate}
+\begin{center}
+\begin{tabular}{cc}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, axis equal image, width=5cm,
+  xmin=-3, xmax=4, ymin=-3, ymax=4, xtick={-2,...,3}, ytick={-2,...,3}, xticklabels={$-2$,,,$1$,$2$,$3$}, yticklabels={$-2$,,,$1$,$2$,$3$},
+  grid=major, grid style={gray!25}, tick label style={font=\tiny},
+  title={a) $2x+y\le3$}, title style={font=\small}]
+\fill[blue, fill opacity=0.15] (axis cs:-10,23) -- (axis cs:10,-17) -- (axis cs:10,-20) -- (axis cs:-10,-20) -- cycle;
+\addplot[blue!70!black, thick, domain=-0.5:3] {3-2*x};
+\end{axis}
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, axis equal image, width=5cm,
+  xmin=-3, xmax=4, ymin=-3, ymax=4, xtick={-2,...,3}, ytick={-2,...,3}, xticklabels={$-2$,,,$1$,$2$,$3$}, yticklabels={$-2$,,,$1$,$2$,$3$},
+  grid=major, grid style={gray!25}, tick label style={font=\tiny},
+  title={b) $x-2y<4$}, title style={font=\small}]
+\fill[blue, fill opacity=0.15] (axis cs:-10,-7) -- (axis cs:10,3) -- (axis cs:10,20) -- (axis cs:-10,20) -- cycle;
+\addplot[blue!70!black, thick, dashed, domain=-2:4] {x/2-2};
+\end{axis}
+\end{tikzpicture}
+\\
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, axis equal image, width=5cm,
+  xmin=-3, xmax=4, ymin=-3, ymax=4, xtick={-2,...,3}, ytick={-2,...,3}, xticklabels={$-2$,,,$1$,$2$,$3$}, yticklabels={$-2$,,,$1$,$2$,$3$},
+  grid=major, grid style={gray!25}, tick label style={font=\tiny},
+  title={c) $y\ge2x$}, title style={font=\small}]
+\fill[blue, fill opacity=0.15] (axis cs:-10,-20) -- (axis cs:10,20) -- (axis cs:-10,20) -- cycle;
+\addplot[blue!70!black, thick, domain=-1.5:2] {2*x};
+\addplot[only marks, mark=x, mark size=2.5pt] coordinates {(1,0)};
+\end{axis}
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, axis equal image, width=5cm,
+  xmin=-3, xmax=4, ymin=-3, ymax=4, xtick={-2,...,3}, ytick={-2,...,3}, xticklabels={$-2$,,,$1$,$2$,$3$}, yticklabels={$-2$,,,$1$,$2$,$3$},
+  grid=major, grid style={gray!25}, tick label style={font=\tiny},
+  title={d) $x>2$}, title style={font=\small}]
+\fill[blue, fill opacity=0.15] (axis cs:2,-20) -- (axis cs:10,-20) -- (axis cs:10,20) -- (axis cs:2,20) -- cycle;
+\addplot[blue!70!black, thick, dashed] coordinates {(2,-3) (2,4)};
+\end{axis}
+\end{tikzpicture}
+\end{tabular}
+\end{center}
+}
+
+\item \question{Montrer qu'aucun point du plan ne vérifie à la fois les inéquations a), c) et d).}
+\indication{Supposer qu'un point $(x,y)$ les vérifie toutes les trois, et encadrer $y$ de deux façons à l'aide de $x>2$.}
+\reponse{
+Supposons que $(x,y)$ vérifie $2x+y\le3$, $y\ge2x$ et $x>2$. D'une part, $y\ge2x>4$. D'autre part, $y\le3-2x<3-4=-1$. On aurait à la fois $y>4$ et $y<-1$, ce qui est impossible. Aucun point ne vérifie donc les trois inéquations : l'intersection des trois demi-plans est vide, ce que confirment les figures.
+}
+\end{enumerate}
+}

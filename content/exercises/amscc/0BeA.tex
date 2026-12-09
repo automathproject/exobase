@@ -1,0 +1,73 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 1, travail en autonomie.
+\uuid{0BeA}
+\titre{Zone couverte par deux radars}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-09}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Courbes et domaines du plan}
+\sousChapitre{Cercles et disques}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{disque, intersection et réunion, intersection de deux cercles, modélisation}
+% Durée estimée : 25 min
+
+\contenu{
+
+\texte{
+Le plan est muni d'un repère orthonormé dont l'unité est le kilomètre. Deux radars sont installés en $R_1=(0,0)$ et en $R_2=(8,0)$ ; chacun détecte tout véhicule situé à une distance inférieure ou égale à $5$~km. On note $Z_1$ et $Z_2$ les zones surveillées par chacun des radars.
+}
+
+\begin{enumerate}
+\item \question{Décrire $Z_1$ et $Z_2$ par des inéquations.}
+\indication{La distance de $M=(x,y)$ à $\Omega=(h,k)$ vaut $\sqrt{(x-h)^2+(y-k)^2}$.}
+\reponse{
+$M=(x,y)$ est à distance au plus $5$ de $R_1$ si et seulement si $x^2+y^2\le25$, et de $R_2$ si et seulement si $(x-8)^2+y^2\le25$. Ainsi
+\[
+Z_1=\{(x,y)\mid x^2+y^2\le25\},\qquad Z_2=\{(x,y)\mid (x-8)^2+y^2\le25\}.
+\]
+Ce sont deux disques fermés de rayon $5$.
+}
+
+\item \question{Déterminer les points d'intersection des deux cercles frontières.}
+\indication{Soustraire les deux équations : les termes $x^2$ et $y^2$ disparaissent.}
+\reponse{
+Les points cherchés vérifient $x^2+y^2=25$ et $(x-8)^2+y^2=25$. Par différence, $x^2-(x-8)^2=0$, soit $16x-64=0$ et $x=4$. Alors $y^2=25-16=9$, d'où $y=3$ ou $y=-3$. Les cercles se coupent en $(4,3)$ et $(4,-3)$.
+}
+
+\item \question{Représenter la zone surveillée par les deux radars à la fois, puis la zone surveillée par au moins un radar. Écrire ces zones à l'aide de $Z_1$ et $Z_2$.}
+\reponse{
+La zone surveillée par les deux radars est $Z_1\cap Z_2$ (conditions reliées par « et ») : c'est la lentille comprise entre les deux cercles, de sommets $(4,3)$ et $(4,-3)$, en foncé sur la figure (la droite rouge est la route de la question 4). La zone surveillée par au moins un radar est $Z_1\cup Z_2$ (« ou ») : c'est la réunion des deux disques, en clair et en foncé.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, axis equal image, width=8cm,
+  xmin=-6, xmax=14, ymin=-6, ymax=6, xtick={-4,-2,...,12}, ytick={-4,-2,...,4},
+  grid=major, grid style={gray!25}, tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$}]
+\fill[blue, fill opacity=0.12] (axis cs:0,0) circle[radius=5];
+\fill[blue, fill opacity=0.12] (axis cs:8,0) circle[radius=5];
+\begin{scope}
+\clip (axis cs:0,0) circle[radius=5];
+\fill[blue, fill opacity=0.35] (axis cs:8,0) circle[radius=5];
+\end{scope}
+\draw[blue!70!black, thick] (axis cs:0,0) circle[radius=5] (axis cs:8,0) circle[radius=5];
+\addplot[red!70!black, thick] coordinates {(-6,4) (14,4)} node[pos=1, above left] {\scriptsize route $y=4$};
+\addplot[only marks, mark=*, mark size=1.3pt] coordinates {(0,0) (8,0) (4,3) (4,-3)};
+\node[font=\scriptsize, above left] at (axis cs:0,0) {$R_1$};
+\node[font=\scriptsize, above right] at (axis cs:8,0) {$R_2$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+}
+
+\item \question{Un convoi circule sur la route rectiligne d'équation $y=4$. Pour quelles positions est-il détecté par au moins un radar ? Existe-t-il une portion de route surveillée par les deux radars ?}
+\indication{Remplacer $y=4$ dans les inéquations de la question 1.}
+\reponse{
+Sur la route, $y=4$. Le convoi est dans $Z_1$ si $x^2+16\le25$, soit $x^2\le9$, c'est-à-dire $-3\le x\le3$ ; il est dans $Z_2$ si $(x-8)^2\le9$, c'est-à-dire $5\le x\le11$. Il est détecté par au moins un radar lorsque
+\[
+x\in[-3,3]\cup[5,11].
+\]
+Les deux intervalles sont disjoints : aucune portion de cette route n'est surveillée par les deux radars, et le tronçon $3<x<5$ n'est surveillé par aucun. C'est cohérent avec la figure : la lentille $Z_1\cap Z_2$ ne dépasse pas l'ordonnée $3$.
+}
+\end{enumerate}
+}
