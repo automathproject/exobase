@@ -1,0 +1,47 @@
+% Reprise de l'exercice Exo7 n° 2085 (bodin) : positivité stricte et point fixe ; la première question, démontrée dans le poly CAUCHY, est remplacée par une application et une question finale est ajoutée. Rédigée pour le TD 2 CAUCHY.
+\uuid{flGE}
+\titre{Intégrale nulle et point fixe}
+%\exo7id{2085}
+\auteur{bodin}
+\datecreate{2026-12-10}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Propriétés de l'intégrale}
+\organisation{exo7}
+\difficulte{3}
+\theme{positivité stricte, théorème des valeurs intermédiaires, point fixe, fonction auxiliaire}
+% Durée estimée : 30 min
+
+\contenu{
+
+\texte{
+On rappelle la propriété de positivité stricte : si $g$ est continue et positive sur $[a,b]$, avec $a<b$, et si $\displaystyle\int_a^bg(x)\,dx=0$, alors $g$ est nulle sur $[a,b]$.
+}
+
+\begin{enumerate}
+\item \question{Soit $f$ continue sur $[a,b]$ telle que $\displaystyle\int_a^bf(x)^2\,dx=0$. Montrer que $f$ est nulle sur $[a,b]$.}
+\reponse{La fonction $f^2$ est continue et positive sur $[a,b]$, d'intégrale nulle : d'après la positivité stricte, $f(x)^2=0$, donc $f(x)=0$, pour tout $x\in[a,b]$.}
+
+\item \question{Soit $f$ continue sur $[a,b]$ telle que $\displaystyle\int_a^bf(x)\,dx=0$. Montrer qu'il existe $c\in[a,b]$ tel que $f(c)=0$.}
+\indication{Distinguer le cas où $f$ garde un signe constant de celui où elle change de signe.}
+\reponse{
+Si $f$ est positive sur $[a,b]$, la positivité stricte montre qu'elle est nulle, et tout point $c$ convient. Si $f$ est négative, on applique le même argument à $-f$. Sinon, $f$ prend une valeur strictement positive et une valeur strictement négative ; comme elle est continue sur l'intervalle $[a,b]$, le théorème des valeurs intermédiaires fournit $c$ tel que $f(c)=0$.
+}
+
+\item \question{Soit $f$ continue sur $[0,1]$ telle que $\displaystyle\int_0^1f(x)\,dx=\frac12$. Montrer qu'il existe $d\in[0,1]$ tel que $f(d)=d$.}
+\indication{Appliquer la question précédente à $g(x)=f(x)-x$.}
+\reponse{
+Posons $g(x)=f(x)-x$. La fonction $g$ est continue et, par linéarité,
+\[
+\int_0^1g(x)\,dx=\int_0^1f(x)\,dx-\int_0^1x\,dx=\frac12-\frac12=0.
+\]
+D'après la question 2, il existe $d\in[0,1]$ tel que $g(d)=0$, c'est-à-dire $f(d)=d$.
+}
+
+\item \question{Soit $f$ continue sur $[0,1]$ telle que $\displaystyle\int_0^1f(x)\,dx=\frac13$. Montrer que la courbe de $f$ coupe la parabole d'équation $y=x^2$ en au moins un point d'abscisse comprise entre $0$ et $1$.}
+\reponse{
+La fonction $h(x)=f(x)-x^2$ est continue sur $[0,1]$ et $\displaystyle\int_0^1h(x)\,dx=\frac13-\frac13=0$. D'après la question 2, il existe $d\in[0,1]$ tel que $h(d)=0$, soit $f(d)=d^2$ : le point $(d,d^2)$ appartient aux deux courbes.
+}
+\end{enumerate}
+}

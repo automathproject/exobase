@@ -1,0 +1,66 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 2, séance 6 (entraînement au calcul, méthodes données seulement en indication).
+\uuid{4d7X}
+\titre{Entraînement au calcul d'intégrales}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-10}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégration par parties}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{intégration par parties, changement de variable, décomposition d'une fraction rationnelle}
+% Durée estimée : 40 min
+
+\contenu{
+
+\texte{
+Calculer les intégrales suivantes. Pour chacune, commencer par choisir la méthode.
+}
+
+\begin{enumerate}
+\item \question{$J_1=\displaystyle\int_0^1x\,\mathrm{e}^{2x}\,dx$.}
+\indication{Intégrer par parties, en posant $u(x)=x$ et $v'(x)=\mathrm{e}^{2x}$, donc $v(x)=\frac12\mathrm{e}^{2x}$.}
+\reponse{
+Avec $u(x)=x$ et $v(x)=\frac12\mathrm{e}^{2x}$, on a $u'(x)=1$ et
+\[
+J_1=\left[\frac x2\,\mathrm{e}^{2x}\right]_0^1-\int_0^1\frac12\,\mathrm{e}^{2x}\,dx
+=\frac{\mathrm{e}^2}2-\left[\frac14\,\mathrm{e}^{2x}\right]_0^1
+=\frac{\mathrm{e}^2}2-\frac{\mathrm{e}^2-1}4=\frac{\mathrm{e}^2+1}4.
+\]
+}
+
+\item \question{$J_2=\displaystyle\int_1^{\mathrm{e}}x^2\ln x\,dx$.}
+\indication{Intégrer par parties, en dérivant le logarithme : $u(x)=\ln x$ et $v'(x)=x^2$.}
+\reponse{
+Avec $u(x)=\ln x$ et $v(x)=\frac{x^3}3$, on a $u'(x)=\frac1x$ et
+\[
+J_2=\left[\frac{x^3}3\ln x\right]_1^{\mathrm{e}}-\int_1^{\mathrm{e}}\frac{x^2}3\,dx
+=\frac{\mathrm{e}^3}3-\left[\frac{x^3}9\right]_1^{\mathrm{e}}
+=\frac{\mathrm{e}^3}3-\frac{\mathrm{e}^3-1}9=\frac{2\mathrm{e}^3+1}9.
+\]
+}
+
+\item \question{$J_3=\displaystyle\int_0^{\pi/4}\tan x\,dx$.}
+\indication{Écrire $\tan x=\dfrac{\sin x}{\cos x}$, puis effectuer le changement de variable $u=\cos x$, pour lequel $du=-\sin x\,dx$.}
+\reponse{
+On écrit $\tan x=\frac{\sin x}{\cos x}$. Avec $u=\cos x$, on a $du=-\sin x\,dx$ ; quand $x$ va de $0$ à $\frac\pi4$, $u$ va de $1$ à $\frac{\sqrt2}2$. Ainsi
+\[
+J_3=\int_1^{\sqrt2/2}\frac{-du}u=\bigl[-\ln u\bigr]_1^{\sqrt2/2}=-\ln\frac{\sqrt2}2=\ln\sqrt2=\frac{\ln2}2.
+\]
+}
+
+\item \question{$J_4=\displaystyle\int_2^3\frac{dx}{x^2-1}$.}
+\indication{Décomposer la fraction rationnelle : chercher $a$ et $b$ tels que $\dfrac1{x^2-1}=\dfrac a{x-1}+\dfrac b{x+1}$.}
+\reponse{
+On a $x^2-1=(x-1)(x+1)$. L'égalité $1=a(x+1)+b(x-1)$ donne, pour $x=1$, $a=\frac12$ et, pour $x=-1$, $b=-\frac12$. Ainsi
+\[
+\frac1{x^2-1}=\frac12\left(\frac1{x-1}-\frac1{x+1}\right).
+\]
+Sur $[2,3]$, $x-1$ et $x+1$ sont strictement positifs, donc
+\[
+J_4=\frac12\Bigl[\ln(x-1)-\ln(x+1)\Bigr]_2^3=\frac12\bigl((\ln2-\ln4)-(\ln1-\ln3)\bigr)=\frac12\ln\frac32.
+\]
+}
+\end{enumerate}
+}

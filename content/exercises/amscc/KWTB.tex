@@ -1,0 +1,101 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 2, séance 4.
+\uuid{KWTB}
+\titre{Lire une intégrale comme une aire}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-10}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Propriétés de l'intégrale}
+\organisation{AMSCC}
+\difficulte{1}
+\theme{aire algébrique, aire géométrique, valeur absolue, demi-disque, linéarité, relation de Chasles}
+% Durée estimée : 25 min
+
+\contenu{
+
+\texte{
+Dans cet exercice, on calcule les intégrales sans chercher de primitive : on les interprète comme des aires algébriques, ou l'on utilise les propriétés de l'intégrale.
+}
+
+\begin{enumerate}
+\item \question{Calculer $\displaystyle\int_{-1}^{3}(x-1)\,dx$. Calculer aussi l'aire géométrique du domaine compris entre la droite d'équation $y=x-1$, l'axe des abscisses et les droites d'équations $x=-1$ et $x=3$. Pourquoi ces deux nombres sont-ils différents ?}
+\indication{Tracer la droite : le domaine est formé de deux triangles, l'un sous l'axe, l'autre au-dessus.}
+\reponse{
+La droite coupe l'axe des abscisses en $x=1$. Sur $[-1,1]$, le domaine est un triangle rectangle situé sous l'axe, de côtés $2$ et $2$ : son aire vaut $2$ et il compte pour $-2$. Sur $[1,3]$, c'est un triangle de même aire situé au-dessus de l'axe, qui compte pour $+2$. Ainsi
+\[
+\int_{-1}^{3}(x-1)\,dx=-2+2=0,
+\]
+alors que l'aire géométrique vaut $2+2=4$. L'intégrale est une aire \emph{algébrique} : les parties situées sous l'axe sont comptées négativement.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, set layers, axis equal image, width=5.5cm,
+  xmin=-1.6, xmax=3.6, ymin=-2.6, ymax=2.6, xtick={-1,1,2,3}, ytick={-2,-1,1,2},
+  grid=major, grid style={gray!25}, tick label style={font=\tiny},
+  ]
+\addplot[on layer=axis background, draw=none, fill=red!25] coordinates {(-1,0) (-1,-2) (1,0)} -- cycle;
+\addplot[on layer=axis background, draw=none, fill=blue!15] coordinates {(1,0) (3,0) (3,2)} -- cycle;
+\addplot[blue!70!black, thick, domain=-1.5:3.5] {x-1};
+\draw[black!60] (axis cs:-1,0) -- (axis cs:-1,-2) (axis cs:3,0) -- (axis cs:3,2);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+En rouge, la partie comptée négativement ; en bleu, la partie comptée positivement.
+
+}
+
+\item \question{Calculer $\displaystyle\int_0^4|x-2|\,dx$.}
+\reponse{
+La courbe de $x\mapsto|x-2|$ est formée de deux demi-droites qui se rejoignent en $(2,0)$. Le domaine situé sous la courbe, entre $x=0$ et $x=4$, est formé de deux triangles de côtés $2$ et $2$, situés au-dessus de l'axe. Donc
+\[
+\int_0^4|x-2|\,dx=2+2=4.
+\]
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, set layers, axis equal image, width=5.5cm,
+  xmin=-0.6, xmax=4.6, ymin=-0.6, ymax=2.6, xtick={1,2,3,4}, ytick={1,2},
+  grid=major, grid style={gray!25}, tick label style={font=\tiny},
+  ]
+\addplot[on layer=axis background, draw=none, fill=blue!15] coordinates {(0,0) (0,2) (2,0) (4,2) (4,0)} -- cycle;
+\addplot[blue!70!black, thick, domain=-0.5:4.5, samples=3] {abs(x-2)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+}
+
+\item \question{Calculer $\displaystyle\int_{-2}^{2}\sqrt{4-x^2}\,dx$, puis $\displaystyle\int_{0}^{2}\sqrt{4-x^2}\,dx$.}
+\indication{Pour $y\ge0$, l'égalité $y=\sqrt{4-x^2}$ équivaut à $x^2+y^2=4$ (chapitre 1).}
+\reponse{
+Pour $y\ge0$, on a $y=\sqrt{4-x^2}$ si et seulement si $x^2+y^2=4$. La courbe est donc le demi-cercle supérieur de centre $O$ et de rayon $2$, et l'intégrale est l'aire du demi-disque correspondant :
+\[
+\int_{-2}^{2}\sqrt{4-x^2}\,dx=\frac{\pi\times2^2}2=2\pi.
+\]
+De $0$ à $2$, on obtient un quart de disque : $\displaystyle\int_0^2\sqrt{4-x^2}\,dx=\pi$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, set layers, axis equal image, width=5.5cm,
+  xmin=-2.6, xmax=2.6, ymin=-0.6, ymax=2.6, xtick={-2,-1,1,2}, ytick={1},
+  grid=major, grid style={gray!25}, tick label style={font=\tiny},
+  ]
+\addplot[on layer=axis background, draw=none, fill=blue!15, domain=0:180, samples=60] ({2*cos(x)}, {2*sin(x)}) -- cycle;
+\addplot[blue!70!black, thick, domain=0:180, samples=60] ({2*cos(x)}, {2*sin(x)});
+\end{axis}
+\end{tikzpicture}
+\end{center}
+}
+
+\item \question{Soient $f$ et $g$ deux fonctions continues sur $[0,5]$ telles que
+\[
+\int_0^2f(x)\,dx=3,\qquad\int_0^5f(x)\,dx=7,\qquad\int_0^2g(x)\,dx=-1.
+\]
+Calculer $\displaystyle\int_2^5f(x)\,dx$, $\displaystyle\int_5^2f(x)\,dx$, $\displaystyle\int_0^2\bigl(2f(x)-3g(x)\bigr)\,dx$ et $\displaystyle\int_0^2\bigl(f(x)+1\bigr)\,dx$.}
+\reponse{
+\begin{itemize}
+\item Relation de Chasles : $\displaystyle\int_0^5f=\int_0^2f+\int_2^5f$, donc $\displaystyle\int_2^5f(x)\,dx=7-3=4$.
+\item En échangeant les bornes : $\displaystyle\int_5^2f(x)\,dx=-4$.
+\item Linéarité : $\displaystyle\int_0^2\bigl(2f(x)-3g(x)\bigr)\,dx=2\times3-3\times(-1)=9$.
+\item Linéarité et intégrale d'une constante : $\displaystyle\int_0^2\bigl(f(x)+1\bigr)\,dx=3+1\times(2-0)=5$.
+\end{itemize}
+}
+\end{enumerate}
+}

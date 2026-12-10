@@ -155,6 +155,8 @@ restent dans le module **Probabilité** lorsqu'ils sont étudiés pour eux-même
 
 ### Calcul d'intégrales
 
+- Fonctions en escalier et sommes de Darboux
+- Propriétés de l'intégrale
 - Primitives
 - Intégration par parties
 - Changement de variables

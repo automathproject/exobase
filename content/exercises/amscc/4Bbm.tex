@@ -1,0 +1,67 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 2, travail en autonomie (entraînement au calcul, un peu plus exigeant que 4d7X).
+\uuid{4Bbm}
+\titre{Calculs d'intégrales en plusieurs étapes}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-10}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Changement de variables}
+\organisation{AMSCC}
+\difficulte{3}
+\theme{double intégration par parties, arc tangente, changement de variable, division de polynômes}
+% Durée estimée : 50 min
+
+\contenu{
+
+\texte{
+Calculer les intégrales suivantes. Chacune demande d'enchaîner deux étapes.
+}
+
+\begin{enumerate}
+\item \question{$K_1=\displaystyle\int_0^1x^2\,\mathrm{e}^x\,dx$.}
+\indication{Intégrer deux fois par parties : une première intégration par parties, en dérivant $x^2$, ramène au calcul de $\displaystyle\int_0^1x\,\mathrm{e}^x\,dx$, déjà vu en cours.}
+\reponse{
+Avec $u(x)=x^2$ et $v'(x)=\mathrm{e}^x$ :
+\[
+K_1=\bigl[x^2\mathrm{e}^x\bigr]_0^1-2\int_0^1x\,\mathrm{e}^x\,dx=\mathrm{e}-2\int_0^1x\,\mathrm{e}^x\,dx.
+\]
+Une seconde intégration par parties donne $\displaystyle\int_0^1x\,\mathrm{e}^x\,dx=\bigl[x\mathrm{e}^x\bigr]_0^1-\int_0^1\mathrm{e}^x\,dx=\mathrm{e}-(\mathrm{e}-1)=1$. Donc $K_1=\mathrm{e}-2$.
+
+Vérification : la dérivée de $x\mapsto\mathrm{e}^x(x^2-2x+2)$ est $\mathrm{e}^x(x^2-2x+2+2x-2)=x^2\mathrm{e}^x$, et $\bigl[\mathrm{e}^x(x^2-2x+2)\bigr]_0^1=\mathrm{e}-2$.
+}
+
+\item \question{$K_2=\displaystyle\int_0^1\arctan x\,dx$.}
+\indication{Intégrer par parties, en posant $u(x)=\arctan x$ et $v'(x)=1$ ; l'intégrale restante est de la forme $\dfrac{u'}u$.}
+\reponse{
+Avec $u(x)=\arctan x$, $u'(x)=\frac1{1+x^2}$, et $v(x)=x$ :
+\[
+K_2=\bigl[x\arctan x\bigr]_0^1-\int_0^1\frac x{1+x^2}\,dx
+=\frac\pi4-\left[\frac12\ln(1+x^2)\right]_0^1=\frac\pi4-\frac{\ln2}2.
+\]
+}
+
+\item \question{$K_3=\displaystyle\int_1^4\frac{dx}{x+\sqrt x}$.}
+\indication{Effectuer le changement de variable $t=\sqrt x$ : on a alors $x=t^2$ et $dx=2t\,dt$. Simplifier ensuite par $t$.}
+\reponse{
+Avec $t=\sqrt x$, on a $x=t^2$ et $dx=2t\,dt$ ; quand $x$ va de $1$ à $4$, $t$ va de $1$ à $2$. Ainsi
+\[
+K_3=\int_1^2\frac{2t}{t^2+t}\,dt=\int_1^2\frac2{t+1}\,dt=2\bigl[\ln(t+1)\bigr]_1^2=2\ln\frac32.
+\]
+}
+
+\item \question{$K_4=\displaystyle\int_0^1\frac{x^3}{x+1}\,dx$.}
+\indication{Effectuer une division : vérifier que $(x+1)(x^2-x+1)=x^3+1$, et en déduire une écriture de $\dfrac{x^3}{x+1}$ comme un polynôme plus une fraction simple.}
+\reponse{
+Comme $(x+1)(x^2-x+1)=x^3+1$, on a $x^3=(x+1)(x^2-x+1)-1$, donc
+\[
+\frac{x^3}{x+1}=x^2-x+1-\frac1{x+1}.
+\]
+Ainsi
+\[
+K_4=\left[\frac{x^3}3-\frac{x^2}2+x-\ln(x+1)\right]_0^1=\frac13-\frac12+1-\ln2=\frac56-\ln2.
+\]
+Le résultat $K_4\approx0{,}14$ est bien positif, comme la fonction intégrée sur $[0,1]$.
+}
+\end{enumerate}
+}

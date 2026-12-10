@@ -1,0 +1,66 @@
+% Reprise de l'exercice Exo7 n° 6864 (bodin) : primitives par intégration par parties, rédigée pour le TD 2 CAUCHY.
+\uuid{zi4p}
+\titre{Primitives par intégration par parties}
+%\exo7id{6864}
+\auteur{bodin}
+\datecreate{2026-12-10}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégration par parties}
+\organisation{exo7}
+\difficulte{2}
+\theme{intégration par parties, primitives, logarithme, arc tangente, double intégration par parties}
+% Durée estimée : 35 min
+
+\contenu{
+
+\texte{
+Déterminer les primitives suivantes par intégration par parties, en précisant l'intervalle de validité.
+}
+
+\begin{enumerate}
+\item \question{$\displaystyle\int x^2\ln x\,dx$.}
+\indication{Dériver le logarithme : $u(x)=\ln x$, $v'(x)=x^2$.}
+\reponse{
+Sur $]0,+\infty[$, avec $u(x)=\ln x$ et $v'(x)=x^2$, on a $u'(x)=\frac1x$ et $v(x)=\frac{x^3}3$ :
+\[
+\int x^2\ln x\,dx=\frac{x^3}3\ln x-\int\frac{x^2}3\,dx=\frac{x^3}3\ln x-\frac{x^3}9+C.
+\]
+}
+
+\item \question{$\displaystyle\int(\ln x)^2\,dx$, en utilisant la primitive de $\ln x$ vue en cours.}
+\reponse{
+Sur $]0,+\infty[$, avec $u(x)=(\ln x)^2$ et $v'(x)=1$, on a $u'(x)=\frac{2\ln x}x$ et $v(x)=x$ :
+\[
+\int(\ln x)^2\,dx=x(\ln x)^2-2\int\ln x\,dx=x(\ln x)^2-2x\ln x+2x+C,
+\]
+car $\displaystyle\int\ln x\,dx=x\ln x-x+C$.
+}
+
+\item \question{$\displaystyle\int x\arctan x\,dx$.}
+\indication{Prendre $u(x)=\arctan x$ et, pour primitive de $v'(x)=x$, la fonction $v(x)=\dfrac{x^2+1}2$.}
+\reponse{
+Sur $\mathbb{R}$, avec $u(x)=\arctan x$, $u'(x)=\frac1{1+x^2}$, et $v(x)=\frac{x^2+1}2$ (une primitive de $x$, choisie pour simplifier) :
+\[
+\int x\arctan x\,dx=\frac{x^2+1}2\arctan x-\int\frac12\,dx=\frac{x^2+1}2\arctan x-\frac x2+C.
+\]
+}
+
+\item \question{$\displaystyle\int\mathrm{e}^x\cos x\,dx$.}
+\indication{Intégrer deux fois par parties, en dérivant à chaque fois la fonction trigonométrique ; on retrouve l'intégrale de départ.}
+\reponse{
+Sur $\mathbb{R}$, deux intégrations par parties, en intégrant l'exponentielle, donnent
+\[
+\int\mathrm{e}^x\cos x\,dx=\mathrm{e}^x\cos x+\int\mathrm{e}^x\sin x\,dx,
+\qquad
+\int\mathrm{e}^x\sin x\,dx=\mathrm{e}^x\sin x-\int\mathrm{e}^x\cos x\,dx.
+\]
+En reportant la seconde égalité dans la première, $2\displaystyle\int\mathrm{e}^x\cos x\,dx=\mathrm{e}^x(\cos x+\sin x)$, d'où
+\[
+\int\mathrm{e}^x\cos x\,dx=\frac{\mathrm{e}^x(\cos x+\sin x)}2+C.
+\]
+On vérifie en dérivant : $\frac12\mathrm{e}^x(\cos x+\sin x)+\frac12\mathrm{e}^x(-\sin x+\cos x)=\mathrm{e}^x\cos x$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,109 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 2, séance 3.
+\uuid{Xcwu}
+\titre{Encadrer une aire par des rectangles}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-10}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Fonctions en escalier et sommes de Darboux}
+\organisation{AMSCC}
+\difficulte{1}
+\theme{sommes de Darboux, aire sous une courbe, rectangles, encadrement, précision}
+% Durée estimée : 25 min
+
+\contenu{
+
+\texte{
+On veut estimer l'aire $I=\displaystyle\int_0^2(4-x^2)\,dx$ du domaine situé sous la parabole d'équation $y=4-x^2$, entre $x=0$ et $x=2$. On note $f(x)=4-x^2$.
+
+On découpe $[0,2]$ en $n$ bandes verticales de même largeur. Dans chaque bande, on trace deux rectangles : le plus haut possible \emph{sous} la courbe, et le plus bas possible \emph{au-dessus} de la courbe. On note $L_n$ la somme des aires des rectangles du dessous et $U_n$ celle des rectangles du dessus : ce sont les sommes de Darboux inférieure et supérieure. L'aire cherchée est comprise entre les deux : $L_n\le I\le U_n$.
+}
+
+\begin{enumerate}
+\item \question{Calculer $f(0)$, $f\left(\frac12\right)$, $f(1)$, $f\left(\frac32\right)$ et $f(2)$. La fonction $f$ est décroissante sur $[0,2]$ : dans une bande, à quel bord se trouve la hauteur du rectangle du dessous ? celle du rectangle du dessus ?}
+\reponse{
+On trouve
+\[
+f(0)=4,\quad f\left(\tfrac12\right)=\tfrac{15}4,\quad f(1)=3,\quad f\left(\tfrac32\right)=\tfrac74,\quad f(2)=0.
+\]
+Comme $f$ décroît, la courbe est plus basse au bord droit de chaque bande et plus haute au bord gauche. Le rectangle du dessous a pour hauteur la valeur de $f$ au bord \emph{droit} ; celui du dessus, la valeur de $f$ au bord \emph{gauche}.
+}
+
+\item \question{On prend $n=2$ bandes, $[0,1]$ et $[1,2]$. Faire la figure, calculer $L_2$ et $U_2$ et en déduire un encadrement de $I$.}
+\reponse{
+Chaque bande a pour largeur $1$. Les rectangles du dessous ont pour hauteurs $f(1)=3$ et $f(2)=0$ ; ceux du dessus, $f(0)=4$ et $f(1)=3$. Donc
+\[
+L_2=1\times3+1\times0=3,\qquad U_2=1\times4+1\times3=7,\qquad\text{d'où}\quad 3\le I\le7.
+\]
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, set layers, width=6.5cm, height=5.5cm,
+  xmin=-0.3, xmax=2.5, ymin=-0.4, ymax=4.6, xtick={1,2}, ytick={1,2,3,4},
+  xticklabels={$1$,$2$},
+  grid=major, grid style={gray!25}, tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$}]
+\begin{pgfonlayer}{axis background}
+\fill[blue!12] (axis cs:0,0) rectangle (axis cs:1,4);
+\fill[blue!12] (axis cs:1,0) rectangle (axis cs:2,3);
+\fill[blue!40] (axis cs:0,0) rectangle (axis cs:1,3);
+\end{pgfonlayer}
+\draw[blue!60!black] (axis cs:0,0) rectangle (axis cs:1,4);
+\draw[blue!60!black] (axis cs:1,0) rectangle (axis cs:2,3);
+\addplot[black, thick, domain=0:2, samples=50] {4-x^2};
+\node[font=\small, anchor=west] at (axis cs:1.35,3.7) {$y=4-x^2$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+En foncé, les rectangles du dessous ($L_2$) ; les rectangles du dessus ($U_2$) comprennent en plus les parties claires.
+}
+
+\item \question{Même question avec $n=4$ bandes de largeur $\frac12$. L'encadrement est-il meilleur ?}
+\reponse{
+Les hauteurs du dessous sont $\frac{15}4$, $3$, $\frac74$, $0$ ; celles du dessus, $4$, $\frac{15}4$, $3$, $\frac74$. Avec une largeur $\frac12$,
+\[
+L_4=\frac12\left(\frac{15}4+3+\frac74+0\right)=\frac{17}4=4{,}25,
+\qquad
+U_4=\frac12\left(4+\frac{15}4+3+\frac74\right)=\frac{25}4=6{,}25.
+\]
+Ainsi $4{,}25\le I\le6{,}25$ : l'écart entre les deux sommes passe de $4$ à $2$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, set layers, width=6.5cm, height=5.5cm,
+  xmin=-0.3, xmax=2.5, ymin=-0.4, ymax=4.6, xtick={0.5,1,1.5,2}, ytick={1,2,3,4},
+  xticklabels={$\frac12$,$1$,$\frac32$,$2$},
+  grid=major, grid style={gray!25}, tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$}]
+\begin{pgfonlayer}{axis background}
+\fill[blue!12] (axis cs:0,0) rectangle (axis cs:0.5,4);
+\fill[blue!12] (axis cs:0.5,0) rectangle (axis cs:1,3.75);
+\fill[blue!12] (axis cs:1,0) rectangle (axis cs:1.5,3);
+\fill[blue!12] (axis cs:1.5,0) rectangle (axis cs:2,1.75);
+\fill[blue!40] (axis cs:0,0) rectangle (axis cs:0.5,3.75);
+\fill[blue!40] (axis cs:0.5,0) rectangle (axis cs:1,3);
+\fill[blue!40] (axis cs:1,0) rectangle (axis cs:1.5,1.75);
+\end{pgfonlayer}
+\draw[blue!60!black] (axis cs:0,0) rectangle (axis cs:0.5,4);
+\draw[blue!60!black] (axis cs:0.5,0) rectangle (axis cs:1,3.75);
+\draw[blue!60!black] (axis cs:1,0) rectangle (axis cs:1.5,3);
+\draw[blue!60!black] (axis cs:1.5,0) rectangle (axis cs:2,1.75);
+\addplot[black, thick, domain=0:2, samples=50] {4-x^2};
+\node[font=\small, anchor=west] at (axis cs:1.35,3.7) {$y=4-x^2$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+}
+
+\item \question{Sur la figure de la question 3, l'écart $U_4-L_4$ est l'aire des parties claires. Les faire glisser horizontalement jusqu'à la première bande : elles s'empilent en une seule colonne. Quelles sont la largeur et la hauteur de cette colonne ? Retrouver $U_4-L_4$.}
+\reponse{
+Les parties claires ont la largeur d'une bande, $\frac12$, et pour hauteurs $4-\frac{15}4=\frac14$, $\frac{15}4-3=\frac34$, $3-\frac74=\frac54$ et $\frac74-0=\frac74$. Empilées, elles vont de $f(2)=0$ jusqu'à $f(0)=4$ sans trou ni chevauchement : la colonne a pour largeur $\frac12$ et pour hauteur $\frac14+\frac34+\frac54+\frac74=4$. Donc $U_4-L_4=\frac12\times4=2$, ce que l'on avait trouvé.
+}
+
+\item \question{Avec $n$ bandes, la même colonne a pour largeur $\frac2n$ et toujours pour hauteur $4$. Combien de bandes faut-il pour connaître $I$ à $0{,}1$ près ?}
+\reponse{
+L'écart vaut $U_n-L_n=\frac2n\times4=\frac8n$. Il est inférieur ou égal à $0{,}1$ dès que $n\ge80$ : avec $80$ bandes, $L_{80}$ est une valeur approchée de $I$ à $0{,}1$ près.
+
+En prenant assez de bandes, on peut rendre l'écart aussi petit que l'on veut : c'est ce qui garantit que l'aire $I$ est bien définie. On la calculera à la séance 5 avec une primitive : $I=\left[4x-\frac{x^3}3\right]_0^2=\frac{16}3\approx5{,}33$, qui est bien compris entre $4{,}25$ et $6{,}25$.
+}
+\end{enumerate}
+}

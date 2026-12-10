@@ -1,0 +1,125 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 2, séance 5. Inspiré de l'exercice Exo7 n° 2091 (bodin, vrai ou faux sur F(x) = intégrale de 0 à x), réécrit en choix multiples avec la borne 1.
+\uuid{iWRb}
+\titre{Une fonction définie par une intégrale}
+\auteur{Maxime Nguyen}
+\organisation{AMSCC}
+\datecreate{2026-12-10}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Primitives}
+\difficulte{2}
+\theme{théorème fondamental de l'analyse, primitive, borne d'intégration, parité, périodicité, convexité}
+\serie{ordonnee}
+
+\contenu{
+\texte{
+Dans toutes les questions, $f$ désigne une fonction continue sur $\Rr$ et $F$ la fonction définie sur $\Rr$ par
+\[ F(x)=\int_1^x f(t)\,dt. \]
+Une affirmation est juste lorsqu'elle est vérifiée par toute fonction $f$ continue qui satisfait les hypothèses de la question.
+}
+
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+La fonction $F$ est :
+\begin{answers}
+\bad{la dérivée de $f$}
+\bad{une primitive quelconque de $f$}
+\good{la primitive de $f$ qui s'annule en $1$}
+\bad{la primitive de $f$ qui s'annule en $0$}
+\end{answers}
+\begin{explanations}
+D'après le théorème fondamental de l'analyse, $F$ est dérivable et $F'=f$ : c'est une primitive de $f$. Elle vérifie $F(1)=\int_1^1f(t)\,dt=0$. En revanche, $F(0)=-\int_0^1f(t)\,dt$ n'est pas nul en général.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+Pour $f(x)=2x$, on a $F(x)=$
+\begin{answers}
+\bad{$x^2$}
+\bad{$x^2+C$, avec $C\in\Rr$}
+\good{$x^2-1$}
+\bad{$x^2+1$}
+\end{answers}
+\begin{explanations}
+$F(x)=\left[t^2\right]_1^x=x^2-1$. On vérifie que $F(1)=0$ et $F'(x)=2x$. La fonction $x\mapsto x^2$ est bien une primitive de $f$, mais elle vaut $1$ en $1$ ; quant à $x^2+C$, c'est la famille de toutes les primitives, et non la fonction $F$.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{onetoall}
+\qkeeporder
+On suppose $f$ positive sur $\Rr$. Alors (plusieurs réponses possibles) :
+\begin{answers}
+\bad{$F$ est positive sur $\Rr$}
+\good{$F$ est croissante sur $\Rr$}
+\bad{$F(x)\geq0$ pour tout $x\geq0$}
+\good{$F(x)\geq0$ pour tout $x\geq1$}
+\end{answers}
+\begin{explanations}
+Comme $F'=f\geq0$, la fonction $F$ est croissante sur $\Rr$. Pour $x\geq1$, les bornes sont dans le bon ordre et $f$ est positive, donc $F(x)\geq0$. En revanche, pour $f=1$, on a $F(x)=x-1$, qui est strictement négatif pour $x<1$, en particulier $F(0)=-1$.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+On suppose $f$ croissante sur $\Rr$. Alors :
+\begin{answers}
+\bad{$F$ est croissante sur $\Rr$}
+\bad{$F$ est positive sur $\Rr$}
+\bad{on ne peut rien dire de $F$}
+\good{$F$ est convexe sur $\Rr$}
+\end{answers}
+\begin{explanations}
+La dérivée $F'=f$ est croissante, donc $F$ est convexe. C'est le sens de variation de $f$ qui donne la convexité de $F$ ; le sens de variation de $F$ dépend du signe de $f$. Pour $f(x)=x$, on a $F(x)=\frac{x^2-1}{2}$ : elle est décroissante sur $]-\infty,0]$ et négative sur $]-1,1[$.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+On suppose $f$ paire. Alors $F$ est :
+\begin{answers}
+\bad{paire}
+\bad{impaire}
+\good{ni paire ni impaire en général}
+\end{answers}
+\begin{explanations}
+Pour $f=1$, qui est paire, $F(x)=x-1$ n'est ni paire ni impaire. En général, $F(x)=\int_0^xf(t)\,dt-\int_0^1f(t)\,dt$ : le premier terme est une fonction impaire lorsque $f$ est paire, et le second est une constante. La fonction $F$ n'est donc impaire que si $\int_0^1f(t)\,dt=0$. Avec la borne $0$ au lieu de $1$, $F$ serait toujours impaire.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+On prend $f(x)=1+\cos x$, qui est périodique de période $2\pi$. Alors :
+\begin{answers}
+\bad{$F$ est périodique de période $2\pi$}
+\bad{$F$ est bornée sur $\Rr$}
+\good{$F(x+2\pi)=F(x)+2\pi$ pour tout réel $x$}
+\bad{$F(2\pi)=F(0)$}
+\end{answers}
+\begin{explanations}
+$F(x)=\left[t+\sin t\right]_1^x=x+\sin x-1-\sin 1$. Comme $\sin(x+2\pi)=\sin x$, on obtient $F(x+2\pi)=F(x)+2\pi$. La fonction $F$ augmente de $2\pi$ à chaque période : elle n'est ni périodique ni bornée, et $F(2\pi)-F(0)=2\pi$. Une primitive d'une fonction périodique n'est donc pas périodique en général.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+On pose $G(x)=\int_1^{x^2}f(t)\,dt$. Alors $G'(x)=$
+\begin{answers}
+\bad{$f(x^2)$}
+\bad{$f(2x)$}
+\bad{$2x\,f(x)$}
+\good{$2x\,f(x^2)$}
+\end{answers}
+\begin{explanations}
+On a $G(x)=F(x^2)$. Par dérivation d'une composée, $G'(x)=2x\,F'(x^2)=2x\,f(x^2)$. La borne fixe $1$ ne joue aucun rôle dans la dérivée.
+\end{explanations}
+\end{question}
+}

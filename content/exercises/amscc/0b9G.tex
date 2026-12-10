@@ -1,0 +1,80 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 2, séance 4.
+\uuid{0b9G}
+\titre{Estimer une intégrale que l'on ne sait pas calculer}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-10}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Propriétés de l'intégrale}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{comparaison, encadrement, valeur approchée, exponentielle, courbe en cloche}
+% Durée estimée : 30 min
+
+\contenu{
+
+\texte{
+La courbe d'équation $y=\mathrm{e}^{-x^2}$ est la « courbe en cloche » que l'on retrouve en probabilités avec la loi normale. La fonction $x\mapsto\mathrm{e}^{-x^2}$ n'a pas de primitive qui s'exprime avec les fonctions usuelles : on ne peut donc pas calculer
+\[
+I=\int_0^1\mathrm{e}^{-x^2}\,dx
+\]
+avec une primitive. L'objectif de l'exercice est d'en obtenir une valeur approchée à $0{,}05$ près, uniquement en comparant $\mathrm{e}^{-x^2}$ à des fonctions plus simples.
+}
+
+\begin{enumerate}
+\item \question{Un premier encadrement. Montrer que, pour tout $x\in[0,1]$, $\mathrm{e}^{-1}\le\mathrm{e}^{-x^2}\le1$. En déduire que $\dfrac1{\mathrm{e}}\le I\le1$. Cet encadrement permet-il d'atteindre l'objectif ?}
+\reponse{
+Pour $x\in[0,1]$, on a $0\le x^2\le1$, donc $-1\le-x^2\le0$. La fonction exponentielle étant croissante, $\mathrm{e}^{-1}\le\mathrm{e}^{-x^2}\le\mathrm{e}^0=1$. Par l'encadrement du cours, avec un intervalle de longueur $1$,
+\[
+\frac1{\mathrm{e}}\le I\le1,\qquad\text{soit environ}\quad 0{,}37\le I\le1.
+\]
+L'encadrement a une largeur d'environ $0{,}63$ : il est bien trop grossier. Il faut comparer $\mathrm{e}^{-x^2}$ à des fonctions plus proches d'elle que des constantes.
+}
+
+\item \question{Une meilleure minoration. On admet que $\mathrm{e}^{-u}\ge1-u$ pour tout réel $u$. En déduire que $I\ge\dfrac23$.}
+\indication{Appliquer l'inégalité avec $u=x^2$, puis intégrer : $\displaystyle\int_0^1x^2\,dx=\frac13$.}
+\reponse{
+Avec $u=x^2$, on obtient $\mathrm{e}^{-x^2}\ge1-x^2$ pour tout $x\in[0,1]$. Par comparaison et linéarité,
+\[
+I\ge\int_0^1(1-x^2)\,dx=1-\frac13=\frac23.
+\]
+}
+
+\item \question{Une meilleure majoration. On admet que $\mathrm{e}^{-u}\le1-u+\dfrac{u^2}2$ pour tout réel $u\ge0$. En déduire que $I\le\dfrac{23}{30}$.}
+\indication{Appliquer l'inégalité avec $u=x^2$ ; on a $\displaystyle\int_0^1x^4\,dx=\frac15$.}
+\reponse{
+Avec $u=x^2\ge0$, on obtient $\mathrm{e}^{-x^2}\le1-x^2+\dfrac{x^4}2$ pour tout $x\in[0,1]$. Par comparaison et linéarité,
+\[
+I\le\int_0^1\left(1-x^2+\frac{x^4}2\right)dx=1-\frac13+\frac1{10}=\frac{30-10+3}{30}=\frac{23}{30}.
+\]
+}
+
+\item \question{Conclure : donner une valeur approchée de $I$ à $0{,}05$ près. Représenter sur un même dessin les courbes de $y=1-x^2$, $y=\mathrm{e}^{-x^2}$ et $y=1-x^2+\frac{x^4}2$ sur $[0,1]$.}
+\indication{Si $a\le I\le b$, le milieu $\frac{a+b}2$ est à une distance au plus $\frac{b-a}2$ de $I$.}
+\reponse{
+On a obtenu $\dfrac23\le I\le\dfrac{23}{30}$, c'est-à-dire $\dfrac{20}{30}\le I\le\dfrac{23}{30}$, soit environ $0{,}667\le I\le0{,}767$. La largeur de l'encadrement est $\dfrac3{30}=0{,}1$. Le milieu
+\[
+\frac12\left(\frac{20}{30}+\frac{23}{30}\right)=\frac{43}{60}\approx0{,}72
+\]
+est donc une valeur approchée de $I$ à $0{,}05$ près. Une calculatrice donne $I\approx0{,}747$, ce qui est cohérent.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, width=8cm, height=6cm,
+  xmin=-0.1, xmax=1.15, ymin=-0.08, ymax=1.15, xtick={0.5,1}, ytick={0.5,1},
+  grid=major, grid style={gray!25}, tick label style={font=\scriptsize},
+  xlabel={$x$}, ylabel={$y$},
+  legend pos=south west, legend style={font=\scriptsize, draw=gray!50}]
+\addplot[blue!70!black, thick, domain=0:1, samples=50] {exp(-x^2)};
+\addlegendentry{$y=\mathrm{e}^{-x^2}$}
+\addplot[red!70!black, thick, dashed, domain=0:1, samples=50] {1-x^2};
+\addlegendentry{$y=1-x^2$}
+\addplot[green!45!black, thick, densely dotted, domain=0:1, samples=50] {1-x^2+x^4/2};
+\addlegendentry{$y=1-x^2+\frac{x^4}2$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+La courbe en cloche est coincée entre les deux autres : les aires sous ces courbes encadrent $I$.
+}
+\end{enumerate}
+}

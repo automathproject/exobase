@@ -1,0 +1,59 @@
+% Reprise de l'exercice Exo7 n° 2097 (bodin) : suite d'intégrales et somme 1 - 1/2 + 1/3 - ..., calcul de I_0 et formule de télescopage ajoutés, rédigée pour le TD 2 CAUCHY.
+\uuid{1Z1R}
+\titre{Une suite d'intégrales qui donne ln 2}
+%\exo7id{2097}
+\auteur{bodin}
+\datecreate{2026-12-10}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Propriétés de l'intégrale}
+\organisation{exo7}
+\difficulte{3}
+\theme{suite d'intégrales, comparaison, limite, relation de récurrence, somme alternée, télescopage}
+% Durée estimée : 35 min
+
+\contenu{
+
+\texte{
+Pour tout entier $n\ge0$, on pose $I_n=\displaystyle\int_0^1\frac{x^n}{1+x}\,dx$.
+}
+
+\begin{enumerate}
+\item \question{Calculer $I_0$.}
+\reponse{$I_0=\displaystyle\int_0^1\frac{dx}{1+x}=\bigl[\ln(1+x)\bigr]_0^1=\ln2$.}
+
+\item \question{En majorant la fonction intégrée, montrer que $0\le I_n\le\dfrac1{n+1}$. En déduire la limite de $(I_n)$.}
+\indication{Pour $x\in[0,1]$, on a $1+x\ge1$.}
+\reponse{
+Pour $x\in[0,1]$, on a $x^n\ge0$ et $1+x\ge1$, donc $0\le\dfrac{x^n}{1+x}\le x^n$. Par comparaison,
+\[
+0\le I_n\le\int_0^1x^n\,dx=\left[\frac{x^{n+1}}{n+1}\right]_0^1=\frac1{n+1}.
+\]
+Par encadrement, $I_n$ tend vers $0$ lorsque $n$ tend vers $+\infty$.
+}
+
+\item \question{Calculer $I_n+I_{n+1}$.}
+\reponse{
+Par linéarité,
+\[
+I_n+I_{n+1}=\int_0^1\frac{x^n+x^{n+1}}{1+x}\,dx=\int_0^1\frac{x^n(1+x)}{1+x}\,dx=\int_0^1x^n\,dx=\frac1{n+1}.
+\]
+}
+
+\item \question{Pour $n\ge1$, on pose $S_n=\displaystyle\sum_{k=1}^n\frac{(-1)^{k+1}}k=1-\frac12+\frac13-\cdots+\frac{(-1)^{n+1}}n$. Montrer que $S_n=I_0+(-1)^{n+1}I_n$, puis déterminer la limite de $(S_n)$.}
+\indication{D'après la question précédente, $\dfrac1k=I_{k-1}+I_k$. Écrire les premiers termes de la somme pour voir les simplifications.}
+\reponse{
+D'après la question 3, $\frac1k=I_{k-1}+I_k$ pour tout $k\ge1$, donc
+\[
+S_n=(I_0+I_1)-(I_1+I_2)+(I_2+I_3)-\cdots+(-1)^{n+1}(I_{n-1}+I_n).
+\]
+Chaque $I_k$ avec $1\le k\le n-1$ apparaît deux fois, avec des signes opposés : il ne reste que $S_n=I_0+(-1)^{n+1}I_n$.
+
+Comme $|(-1)^{n+1}I_n|=I_n\to0$, on obtient
+\[
+\lim_{n\to+\infty}S_n=I_0=\ln2,\qquad\text{soit}\qquad 1-\frac12+\frac13-\frac14+\cdots=\ln2.
+\]
+}
+\end{enumerate}
+}
