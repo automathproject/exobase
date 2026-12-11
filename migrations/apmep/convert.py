@@ -731,11 +731,12 @@ def insert_figures(t, missing):
     return re.sub(r"\\FIGPLACEHOLDER\{([^}]*)\}", rep, t)
 
 # ---------------------------------------------------------------- merges
-# Exercices de spécialité 2016 découpés entre deux fichiers MathALÉA (une partie en arithmétique,
+# Exercices de spécialité découpés entre deux fichiers MathALÉA (une partie en arithmétique,
 # l'autre en matrices) : ils sont réunis en un seul exercice, sous l'UUID de la première partie.
 MERGE = {
     ("arithmetique_2016.tex", "Antilles-Guyane 20 juin 2016"): ("matrices_2016.tex", "Antilles-Guyane 20 juin 2016", "Exercice 4 de spécialité"),
     ("arithmetique_2016.tex", "Polynésie 10 juin 2016"): ("matrices_2016.tex", "Polynésie 10 juin 2016", "Exercice 4 de spécialité, propositions 1 à 5"),
+    ("arithmetique.tex", "Nouvelle-Calédonie"): ("matrices.tex", "Nouvelle-Calédonie", "Exercice 4 de spécialité, affirmations 1 à 5"),
 }
 
 def merged(f, s):
@@ -752,6 +753,7 @@ SHARED = {"Amérique du Nord, 28 mai 2019", "Polynésie, 19 juin 2019", "Asie, 2
           "Métropole -- La Réunion, 21 juin 2019", "Amérique du Sud, 8 novembre 2019"}
 MONTHS = {"janv": "janvier", "fev": "février", "mars": "mars", "avr": "avril", "mai": "mai", "juin": "juin",
           "juil": "juillet", "sept": "septembre", "oct": "octobre", "nov": "novembre", "dec": "décembre"}
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 
 def lieu(s):
     t = re.sub(r"\s+", " ", s["title"].replace("--", "–")).strip()
@@ -759,6 +761,10 @@ def lieu(s):
         u = s["urls"].get("sujet") or s["urls"].get("corrige") or ""
         m = re.search(r"_(janv|fev|mars|avr|mai|juin|juil|sept|oct|nov|dec)[a-z]*_?(\d{4})", u, re.I)
         if m: t += f", {MONTHS[m.group(1).lower()]} {m.group(2)}"
+        else:  # date en chiffres : S_Caledonie_2_12_2020
+            m = re.search(r"_(\d{1,2})_(\d{1,2})_(\d{4})(?=[_.])", u)
+            if m and 1 <= int(m.group(2)) <= 12:
+                t += f", {int(m.group(1))} {MOIS[int(m.group(2)) - 1]} {m.group(3)}"
     return t
 
 KEYS = {

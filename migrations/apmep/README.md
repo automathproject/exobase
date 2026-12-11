@@ -18,7 +18,7 @@ sujet est dans `content/provenance/apmep.json`.
 - `pstricks/` : figures d'origine, extraites des sujets. `tikz/` : leur
   version TikZ, redessinée et comparée à l'original, insérée telle quelle dans
   l'exercice (OpenYourMath compile les `tikzpicture` en SVG).
-- `qcm/` : les 31 sujets « vrai ou faux » ou QCM, publiés en qcm sous l'UUID du
+- `qcm/` : les 30 sujets « vrai ou faux » ou QCM, publiés en qcm sous l'UUID du
   sujet. `qcm/sujets.json` en donne la liste.
 - `sources/BacSComplexes2012.tex` : recueil APMEP d'énoncés sans corrigé (voir plus bas).
 - `tikzcheck.py` : compile une figure de `tikz/` avec le préambule d'OpenYourMath.
@@ -39,7 +39,7 @@ python3 tools/validate/check_qcm_sources.py content/qcm/apmep
 ## Sujets « vrai ou faux » publiés en QCM
 
 Un sujet où chaque question est une affirmation à déclarer vraie ou fausse se
-joue mieux en QCM qu'en exercice. Pour les 31 sujets de `qcm/sujets.json`,
+joue mieux en QCM qu'en exercice. Pour les 30 sujets de `qcm/sujets.json`,
 `--write` n'écrit pas l'exercice (et retire celui qui existait) ; il copie le
 qcm de `qcm/`, qui garde l'UUID et le titre du sujet :
 
@@ -75,9 +75,13 @@ Les chemins vers MathALÉA et OpenYourMath sont écrits en dur en tête des scri
 - Plus généralement, un sujet recopié mot pour mot dans un second fichier est
   ignoré la seconde fois (sept sujets 2015-2016) : l'ordre de `FILES` dans
   `parse.py` décide du fichier retenu, donc du chapitre.
-- `MERGE` réunit les exercices de spécialité 2016 que MathALÉA découpe entre
-  `arithmetique_2016.tex` et `matrices_2016.tex` : Antilles-Guyane 20 juin
-  (parties A et B, 5Pi2) et Polynésie 10 juin (propositions 1 à 5, etvv).
+- `MERGE` réunit les exercices de spécialité que MathALÉA découpe entre un
+  fichier d'arithmétique et un fichier de matrices : Antilles-Guyane 20 juin 2016
+  (parties A et B, 5Pi2), Polynésie 10 juin 2016 (propositions 1 à 5, etvv) et
+  Nouvelle-Calédonie 2 décembre 2020 (affirmations 1 à 5, 2yKp, qui absorbe
+  l'ancien qcm lua8).
+- Un sujet sans date dans MathALÉA prend celle de son URL APMEP, que le mois y
+  soit écrit en lettres (`_sept_2020`) ou en chiffres (`_2_12_2020`).
 
 ## Lots
 
