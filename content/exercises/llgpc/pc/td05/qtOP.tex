@@ -1,0 +1,99 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 05 (« Formes linéaires »), exercice B (inspiré du sujet écrit X 1999)
+\uuid{qtOP}
+\titre{Quadrature par interpolation de Lagrange}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse numérique}
+\chapitre{Interpolation polynomiale}
+\sousChapitre{Interpolation polynomiale}
+\theme{forme linéaire, base duale, polynômes de Lagrange, méthode de quadrature, inégalité de Taylor-Lagrange}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.complements-espaces-vectoriels.e, psi.complements-espaces-vectoriels.e, pcsi.applications-lineaires.f, pcsi.integration.e}
+
+\contenu{
+\texte{(\emph{inspiré sujet écrit X 1999})
+
+On note $E_n$ l'espace vectoriel des fonctions polynomiales réelles de degré $\leq n$.
+
+On considère la forme linéaire $L$ définie sur $E_n$ par $\forall P\in E_n$, $\phi(P)=\int_{-1}^1P(x)\,dx$.
+
+On considère des nombres réels $(x_i)_{0\leq i\leq n}$ tels que $-1\leq x_0<x_1<\dots<x_n\leq 1$.
+
+On note $Q_0,\dots,Q_n$ les polynômes de Lagrange associés aux réels $x_0,x_1,\dots,x_n$.}
+\begin{enumerate}
+  \item \question{Pour tout $0\leq i\leq n$, on considère $\varphi_i:E_n\to\R\quad P\longmapsto P(x_i)$.
+
+  Montrer que $(\varphi_0,\dots,\varphi_n)$ est une base de l'ev $\mathcal{L}(E_n,\R)$ des formes linéaires sur $E_n$.}
+  \reponse{\emph{Première preuve} :
+
+  Comme $\dim\mathcal{L}(E_n,\R)=\dim E_n=n+1$, il suffit de prouver que $(\varphi_0,\dots,\varphi_n)$ est libre.
+
+  Supposons $\sum_{i=1}^n\lambda_i\varphi_i=0$.
+
+  En prenant les polynôme de Lagrange $Q_0,\dots,Q_n$, on a $\lambda_j=(\sum_{i=1}^n\lambda_i\varphi_i)\,(Q_j)=0$.
+
+  \emph{Seconde preuve} :
+
+  La matrice de $\varphi_i$ dans la base $\mathcal{B}=(1,X;\dots;X^n)$ est la matrice ligne $L_i=(1\ x_i\ x_i^2\ \dots\ x_i^n)$.
+
+  La matrice de van der Monde $(x_i^{j-1})_{1\leq j\leq n,0\leq j\leq n}$ est inversible
+
+  Donc la famille $(L_0,\dots,L_n)$ est une base de l'espace des matrices lignes.
+
+  Donc $(\varphi_0,\dots,\varphi_n)$ est une base (car l'application qui à $\varphi$ associe $L$ est un isomorphisme).}
+  \item \question{Montrer qu'il existe une unique famille $(\lambda_0,\dots,\lambda_n)\in\R^{n+1}$ telle que
+  \[ \forall P\in E_n,\quad\phi(P)=\sum_{i=0}^n\lambda_iP(x_i) \]
+  On pourra proposer \emph{deux preuves}, l'une utilisant 1), et l'autre avec les polynômes de Lagrange.}
+  \reponse{\emph{Première preuve} : Les polynômes de Lagrange forment une base de $E_n$, et on a $P(x)=\sum_{i=0}^nP(x_i)Q_i(x)$.
+
+  Donc, par linéarité de $P$, $\phi(P)=\sum_{i=0}^n\lambda_iP(x_i)$, avec $\lambda_i=\phi(P_i)$. D'où l'existence.
+
+  Réciproquement, supposons $\phi(P)=\sum_{i=0}^n\lambda_iP(x_i)$. En prenant $P=P_i$, on retrouve $\lambda_i=L(P_i)$. D'où l'unicité.
+
+  \emph{Seconde preuve} : On utilise 1) : $(\varphi_0,\dots,\varphi_n)$ est une base de l'espace des formes linéaires sur $E_n$.
+
+  Ainsi la forme linéaire $\phi$ se décompose de façon unique comme combinaison linéaire des $\varphi_i$.}
+  \item \texte{On suppose que $x_{n-i}=-x_i$ pour tout $\in\{0,1,\dots,n\}$.}
+  \question{\begin{enumerate}
+    \item Montrer que $\lambda_{n-i}=\lambda_i$.
+    \item En déduire que si $n$ est pair, toute fonction polynomiale $P\in E_{n+1}$ vérifie $\int_{-1}^1P(x)\,dx=\sum_{i=0}^n\lambda_iP(x_i)$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Considérons $\psi(P)=\sum_{i=0}^n\lambda_{n-i}P(x_i)$, et on va montrer que $\phi(P)=\psi(P)$, ce qui par unicité de la représentation, permet d'en déduire $\lambda_{n-i}=\lambda_i$.
+
+    On a $\psi(P)=\sum_{i=0}^n\lambda_{n-i}P(x_i)=\sum_{i=0}^n\lambda_iP(x_{n-i})=\sum_{i=0}^n\lambda_iP(-x_i)=\sum_{i=0}^n\lambda_iQ(x_i)$, où $Q(x)=P(-x)$.
+
+    On a donc $\psi(P)=\phi(Q)=\int_{-1}^1Q(x)dx$. Or, $\int_{-1}^1Q(x)dx=\int_{-1}^1P(x)dx$. D'où le résultat.
+    \item On veut montrer que $\int_{-1}^1P(x)\,dx=\sum_{i=0}^n\lambda_iP(x_i)$ est vraie pour tout $P\in E_{n+1}$.
+
+    La propriété est vraie pour tout $P\in E_n$.
+
+    Donc, par linéarité des deux membres, il suffit de vérifier la linéarité pour $P(x)=x^{n+1}$.
+
+    Or, on a $\int_{-1}^1x^{n+1}\,dx=0$, car $n$ est impair.
+
+    Donc il suffit de vérifier que pour $P(x)=x^{n+1}$, on a $\sum_{i=0}^n\lambda_iP(x_i)=0$.
+
+    Or, $P$ est impair,
+    \[ \sum_{i=0}^n\lambda_iP(x_i)=\sum_{i=0}^n\lambda_{n-i}P(x_{n-i})=\sum_{i=0}^n\lambda_{n-i}P(-x_i)=-\sum_{i=0}^n\lambda_{n-i}P(x_i)=-\sum_{i=0}^n\lambda_iP(x_i). \]
+  \end{enumerate}}
+  \item \question{\emph{Question supplémentaire}. Soit $f$ une fonction réelle de classe $C^{n+1}$ sur l'intervalle $[-1,1]$.
+
+  On pose $M_{n+1}=\sup_{x\in[-1,1]}\left|f^{(n+1)}(x)\right|$, où $f^{(n+1)}$ désigne la dérivée $(n+1)$-ième de $f$.
+
+  Déterminer des réels positifs $\alpha$ et $\beta$ indépendants de $f$ tels que
+  \[ \left|\int_{-1}^1f(x)\,dx-\sum_{i=0}^n\lambda_if(x_i)\right|\leq M_{n+1}\left(\alpha+\beta\sum_{i=0}^n|\lambda_i|\right) \]}
+  \reponse{On note $P_n$ le polynôme de Taylor d'ordre $n$ de $f$ en $0$. Par l'inégalité de Taylor-Lagrange, on a
+  \[ f(x)=P_n(x)+R_n(x),\ \text{ avec }|R_n(x)|\leq\frac{|x|^{n+1}}{(n+1)!}M_{n+1}\ \text{ pour tout }x\in[-1,1] \]
+  Par 3), on a $\int_{-1}^1P_n(x)\,dx=\sum_{i=0}^n\lambda_iP_n(x_i)$, car $\deg P_n\leq n$.
+
+  Donc $\left|\int_{-1}^1f(x)\,dx-\sum_{i=0}^n\lambda_if(x_i)\right|=\left|\int_{-1}^1R_n(x)\,dx-\sum_{i=0}^n\lambda_iR_n(x_i)\right|$.
+
+  Il suffit ensuite de majorer via l'inégalité triangulaire :
+
+  On obtient $\left|\int_{-1}^1R_n(x)\,dx-\sum_{i=0}^n\lambda_iR_n(x_i)\right|\leq M_{n+1}\,(\alpha+\beta\sum_{i=0}^n|\lambda_i|)$, avec
+  \[ \alpha=\int_{-1}^1\frac{|x|^{n+1}}{(n+1)!}\,dx=\frac{2}{(n+2)!}\ \text{ et }\ \beta=\max_{0\leq i\leq n}\frac{|x_i|^{n+1}}{(n+1)!} \]}
+\end{enumerate}
+}
