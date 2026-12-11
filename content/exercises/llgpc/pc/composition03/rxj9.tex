@@ -1,0 +1,31 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Composition 03, exercice B
+\uuid{rxj9}
+\titre{Lemme de Lebesgue pour une fonction C¹ intégrable sur [0, +∞[}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégrale impropre}
+\theme{lemme de Riemann-Lebesgue, intégration par parties, fonction intégrable, exponentielle complexe}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.integration.d, psi.integration.d}
+
+\contenu{
+\texte{Soit $f:[0,+\infty[\,\to\C$ une application de classe $C^1$ et intégrable.}
+\question{Montrer que $\lim_{\lambda\to+\infty}\int_0^{+\infty}f(\theta)\ e^{i\lambda\theta}\,d\theta=0$.}
+\reponse{La propriété est connue sur le segment $[0,a]$ : on fixe $a\geq 0$.
+
+Par intégration par parties, on a $\forall\lambda>0$, $\int_0^af(\theta)\ e^{i\lambda\theta}\,d\theta=\dfrac{1}{i\lambda}\left[f(\theta)\ e^{i\lambda\theta}\right]_0^a-\dfrac{1}{i\lambda}\int_0^af'(\theta)\ e^{i\lambda\theta}\,d\theta$.
+
+D'où par inégalités triangulaires, $\forall\lambda>0$, $\left|\int_0^af(\theta)\ e^{i\lambda\theta}\,d\theta\right|\leq\dfrac{K}{\lambda}$, où $K=|f(0)|+|f(a)|+\int_0^a|f'(\theta)|\,d\theta$.
+
+Soit $\varepsilon>0$. Il existe $a$ tel que $\int_a^{+\infty}|f(\theta)|\,d\theta\leq\varepsilon$. Alors $\forall\lambda\in\R$, $\left|\int_a^{+\infty}f(\theta)\ e^{i\lambda\theta}\,d\theta\right|\leq\varepsilon$.
+
+\emph{Remarque} : Il est essentiel que la propriété soit uniforme en $\lambda$, c'est-à-dire vraie pour tout $\lambda$.
+
+Or, pour $\lambda\geq\lambda_0>0$ assez grand, $\left|\int_0^af(\theta)\ e^{i\lambda\theta}\,d\theta\right|\leq\varepsilon$, car $\lim_{\lambda\to+\infty}\int_0^af(\theta)\ e^{i\lambda\theta}\,d\theta=0$.
+
+Donc pour $\lambda\geq\lambda_0$, $\left|\int_0^{+\infty}f(\theta)\ e^{i\lambda\theta}\,d\theta\right|\leq 2\varepsilon$. Ainsi, $\lim_{\lambda\to+\infty}\int_0^{+\infty}f(\theta)\ e^{i\lambda\theta}\,d\theta=0$.}
+}

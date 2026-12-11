@@ -1,0 +1,32 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Composition 03, exercice A
+\uuid{DFRr}
+\titre{Convergence de l'intégrale semi-convergente ∫₀^{+∞} ln t exp(it²) dt}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégrale impropre}
+\theme{intégrale semi-convergente, changement de variable, intégration par parties, exponentielle complexe}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.integration.c, pc.integration.d, psi.integration.c, psi.integration.d}
+
+\contenu{
+\question{Démontrer la convergence de l'intégrale $\int_0^{+\infty}\ln(t)\ \exp(it^2)\,dt$.}
+\reponse{L'intégrale est impropre en $0^+$ en $+\infty$.
+
+En $0^+$, on a $\ln(t)\exp(it^2)=O_{+\infty}\left(\dfrac{1}{\sqrt{t}}\right)$, donc $t\longmapsto\ln(t)\exp(it^2)$ est intégrable sur $]0,1]$.
+
+Il reste donc à prouver l'existence de $\lim_{x\to+\infty}\int_1^x\ln(t)\exp(it^2)\,dt$.
+
+On effectue le changement de variable $t=\sqrt{u}$, qui définit bien une fonction $C^1$ de $[1,+\infty[$ sur $[1,+\infty[$.
+
+On obtient $\int_1^x\ln(t)\exp(it^2)\,dt=\int_1^{x^2}\varphi(u)\exp(iu)\,du$, où $\varphi(u)=\dfrac{1}{2\sqrt{u}}\ln(\sqrt{u})=\dfrac{1}{4}\dfrac{\ln(u)}{\sqrt{u}}$.
+
+On a $\lim_{u\to+\infty}\varphi(u)=0$, donc par IPP, $\int_1^{x^2}\varphi(u)\exp(iu)\,du=-i\int_1^{x^2}\varphi'(u)\exp(iu)\,du$.
+
+Or, $\varphi'(u)=\dfrac{1}{4}\dfrac{1-\frac{1}{2}\ln(u)}{u^{3/2}}$. Donc $\varphi'(u)\exp(iu)=O_{+\infty}\left(\dfrac{1}{u^{5/4}}\right)$.
+
+Comme $\dfrac{5}{4}>1$, $u\longmapsto\varphi'(u)\exp(iu)$ est intégrable sur $[1,+\infty[$, ce qui permet de conclure.}
+}

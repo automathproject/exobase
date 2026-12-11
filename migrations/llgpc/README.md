@@ -76,11 +76,13 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
 | TD 11 « Probabilités » | `td11` | 4 | 4 | 1 |
 | TD 12 « Probabilités » | `td12` | 3 | 3 | 0 |
 | Composition 02 (3 exercices longs : Gevrey, Euler-MacLaurin, Legendre-Fenchel) | `composition02` | 3 | 3 | 0 |
+| Composition 03 (bêta d'Euler, transformation d'Euler, deux exercices courts) | `composition03` | 4 | 4 | 0 |
 
 ### Restants, dans l'ordre prévu
 
-1. Compositions 01 et 03 (`../compositions/composition%200N.pdf` + `c.pdf` ;
-   le corrigé de la 01 a été reçu tronqué le 11 décembre, à retélécharger),
+1. Composition 01 (`../compositions/composition%2001.pdf` + `composition%2001c.pdf` ;
+   le corrigé a été reçu tronqué le 11 décembre, à retélécharger ; énoncé
+   déjà transcrit en brouillon, à reprendre),
    Révisions 1 (Galton-Watson) et 2 (développements eulériens).
 2. Opus 01 à 17, bis compris (`../opus/`) : 01 logique, 02 récurrence,
    03 combinatoire, 03 bis systèmes de numération, 04 racines des polynômes,

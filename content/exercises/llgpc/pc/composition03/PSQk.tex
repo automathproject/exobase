@@ -1,0 +1,109 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Composition 03, exercice premier problème (extrait de Centrale MP 2015)
+\uuid{PSQk}
+\titre{Fonction bêta d'Euler et relation avec la fonction Γ}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Intégration}
+\sousChapitre{Intégrale de Riemann dépendant d'un paramètre}
+\theme{fonction gamma, fonction bêta, intégrale à paramètre, théorème de convergence dominée, changement de variable}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.integration.c, pc.integration.d, pc.integration.f, psi.integration.c, psi.integration.d, psi.integration.f}
+
+\contenu{
+\texte{(extrait de Centrale MP 2015)}
+\begin{enumerate}
+  \item \texte{\textbf{A. La fonction $\Gamma$}}
+  \question{\begin{enumerate}
+    \item (A.1) a) Soient $x>0$ et $n\in\N$. Montrer que $t\longmapsto(\ln t)^nt^{x-1}e^{-t}$ est intégrable sur $]0,+\infty[$.
+
+    On note $\Gamma$ la fonction définie sur $\R_+^*$ par $\Gamma(x)=\int_0^{+\infty}t^{x-1}e^{-t}\,dt$.
+
+    b) Montrer que $\Gamma$ est de classe $C^\infty$.
+
+    Pour la suite, on rappelle (propriété supposée connue ici) que $\forall x>0$, $\Gamma(x+1)=x\Gamma(x)$.
+    \item (A.2) Soient $x>0$ et $\alpha>0$. Donner la valeur de $\int_0^{+\infty}t^{x-1}e^{-\alpha t}\,dt$ en fonction de $\Gamma(x)$ et $\alpha^x$.
+  \end{enumerate}}
+  \reponse{(\emph{corrigé abrégé})
+  \begin{enumerate}
+    \item (A.1) a) Considérons la fonction $f:t\longmapsto(\ln t)^nt^{x-1}e^{-t}$.
+
+    $f$ est intégrable sur $]0,1]$ car en $t=0$, $f(t)\sim(\ln t)^nt^{x-1}=O(t^{\varepsilon-1})$, avec $\varepsilon=\dfrac{1}{2}x>0$.
+
+    $f$ est intégrable sur $[1,+\infty[$ car $f(t)=O_{+\infty}\left(\dfrac{1}{t^2}\right)$.
+
+    b) Posons $g(x,t)=t^{x-1}e^{-t}$. Pour tout $t$, l'application $x\longmapsto g(x,t)$ de classe $C^\infty$ et $\dfrac{\partial^ng}{\partial x^n}(x,t)=(\ln t)^nt^{x-1}e^{-t}$.
+
+    Pour tout $n\in\N$ et pour tout $x>0$, l'application $t\longmapsto\dfrac{\partial^ng}{\partial x^n}(x,t)$ est par a) intégrable sur $]0,+\infty[$.
+
+    De plus, pour tout $n\in\N^*$ et pour tout segment $[a,b]\subset\,]0,+\infty[$,
+    \[ \forall t>0,\ \left|\frac{\partial^ng}{\partial x^n}(x,t)\right|\leq\varphi_n(t),\ \text{ où }\varphi_n(t)=\begin{cases} |\ln t|^n\,t^{a-1}e^{-t}\text{ si }t\in\,]0,1]\\ (\ln t)^nt^{b-1}e^{-t}\text{ si }t>1 \end{cases} \]
+    Par a), $\varphi_n$ est intégrable sur $]0,1]$ et sur $[1,+\infty[$, donc sur $]0,+\infty[$.
+
+    On en déduit que $\Gamma:x\longmapsto\int_0^{+\infty}g(x,t)\,dt$ est de classe $C^\infty$.
+    \item (A.2) Avec le changement de variable $u=\alpha t$, $\int_0^{+\infty}t^{x-1}e^{-\alpha t}\,dt=\dfrac{1}{\alpha^n}\int_0^{+\infty}u^{x-1}e^{-u}\,du=\dfrac{\Gamma(x)}{\alpha^n}$.
+  \end{enumerate}}
+  \item \texte{\textbf{B. Équation fonctionnelle de la fonction $\beta$}
+
+  Pour $x>0$ et $y>0$, on pose $\beta(x,y)=\int_0^1t^{x-1}(1-t)^{y-1}\,dt$.}
+  \question{\begin{enumerate}
+    \item (B.1) Justifier l'existence de $\beta(x,y)$ pour tous réels $x>0$ et $y>0$.
+    \item (B.2) Montrer que $\beta(x,y)=\beta(y,x)$ pour tous réels $x>0$ et $y>0$.
+    \item (B.3) Soient $x>0$ et $y>0$. Établir que $\beta(x+1,y)=\dfrac{x}{x+y}\beta(x,y)$.
+    \item (B.4) En déduire que pour $x>0$ et $y>0$, $\beta(x+1,y+1)=\dfrac{xy}{(x+y)(x+y+1)}\beta(x,y)$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item (B.1) Il suffit de donner des équivalents en $0$ et en $1$ permettant de comparer avec les intégrales de Riemann.
+    \item (B.2) On utilise le changement de variable $t=1-u$.
+    \item (B.3) Une IPP permet de relier $\beta(x+1,y)$ et $\beta(x,y+1)$, relation où la valeur de la somme des deux arguments est conservée. Des IPP ne peuvent pas suffire. Il faut donc trouver un argument \emph{supplémentaire}.
+
+    L'idée est de noter que $t+(1-t)=1$, ce qui permet d'obtenir $\beta(x,y)=\beta(x+1,y)+\beta(x,y+1)$.
+    \item (B.4) Il suffit d'appliquer deux fois la relation du 3).
+  \end{enumerate}}
+  \item \texte{\textbf{C. Relation entre la fonction $\beta$ et la fonction $\Gamma$}
+
+  On veut montrer que pour $x>0$ et $y>0$, $\beta(x,y)=\dfrac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)}$, relation qui sera notée $(\mathcal{R})$.}
+  \question{\begin{enumerate}
+    \item (C.1) Expliquer pourquoi il suffit de prouver la relation pour $x>1$ et $y>1$.
+
+    Dans toute la suite, on suppose $x>1$ et $y>1$.
+    \item (C.2) En utilisant le changement de variable $t=\dfrac{u}{1+u}$, montrer que $\beta(x,y)=\int_0^{+\infty}\dfrac{u^{x-1}}{(1+u)^{x+y}}\,du$.
+    \item (C.3) On note $F_{x,y}$ la primitive sur $]0,+\infty[$ de $t\longmapsto e^{-t}t^{x+y-1}$ qui s'annule en $0$.
+
+    On pose $G(a)=\int_0^{+\infty}\dfrac{u^{x-1}}{(1+u)^{x+y}}F_{x,y}((1+u)a)\,du$.
+
+    Montrer que $G$ est définie et continue sur $[0,+\infty[$.
+    \item (C.4) Montrer que $\lim_{a\to+\infty}G(a)=\Gamma(x+y)\beta(x,y)$.
+    \item (C.5) Montrer que $G$ de classe $C^1$ sur $]0,+\infty[$.
+    \item (C.6) Pour $a>0$, exprimer $G'(a)$ en fonction de $\Gamma(x)$, $e^{-a}$ et $a^{y-1}$.
+    \item (C.7) Déduire de ce qui précède la relation $(\mathcal{R})$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item (C.1) Il faut bien préciser l'argument qui utilise les relations fonctionnelles sur $\beta$ et sur $\Gamma$.
+    \item (C.2) On utilise le changement de variable $\varphi:t=\dfrac{u}{1+u}=1-\dfrac{1}{1+u}$.
+
+    $\varphi$ est une bijection de classe $C^1$ de $]0,+\infty[$ sur $]0,1[$, ce qui permet de conclure.
+    \item (C.3) Il faut utiliser le théorème de continuité des intégrales paramétrées.
+
+    On peut poser $g(u,a)=\dfrac{u^{x-1}}{(1+u)^{x+y}}F_{x,y}((1+u)a)$, fonction continue en $a$, et on a la domination :
+
+    $\forall a\in[0,+\infty[$, $\forall u\in\,]0,+\infty[$, $|g(u,a)|\leq\dfrac{u^{x-1}}{(1+u)^{x+y}}\,\Gamma(x+y)=\varphi(u)$ indépendant de $a$.
+
+    Et $\varphi$ est intégrable sur $]0,+\infty[$ directement par la relation obtenue au C.2).
+    \item (C.4) On applique le théorème de convergence dominée (avec la même fonction de domination $\varphi$ qu'à la question précédente). En toute rigueur, on doit considérer une suite arbitraire $(a_n)_{n\in\N}$ tendant vers $+\infty$, et déduire du th de convergence dominée que $\lim_{n\to+\infty}G(a_n)=\Gamma(x+y)\int_0^{+\infty}\varphi(u)\,du=\Gamma(x+y)\beta(x,y)$.
+    \item (C.5) Il faut utiliser le théorème de dérivation des intégrales paramétrées.
+
+    Avec les notations de 3), on a $a\longmapsto g(u,a)$ de classe $C^1$, et $\frac{\partial g}{\partial a}(u,a)=u^{x-1}a^{x+y-1}e^{-(1+u)a}$.
+
+    On doit se placer sur un segment $[\alpha,\beta]\subset\,]0,+\infty[$.
+
+    On a $\forall a\in[\alpha,\beta]$, $\forall u\in\,]0,+\infty[$, $0\leq\left|\frac{\partial g}{\partial a}(u,a)\right|\leq u^{x-1}\beta^{x+y-1}e^{-(1+u)\alpha}=\psi(u)$ car $x+y\geq 1$.
+
+    Et $\psi$ est intégrable sur $]0,+\infty[$ car $\alpha>0$.
+    \item (C.6) Par C.5), $G'(a)=a^ye^{-a}\int_0^{+\infty}(ua)^{x-1}e^{-ua}\,du=e^{-a}a^{y-1}\Gamma(x)$ par A.2) ou le changement de variable $v=ua$.
+    \item (C.7) On a $G(0)=0$, donc $\Gamma(x+y)\beta(x,y)=\lim_{a\to+\infty}G(a)=\int_0^{+\infty}G'(a)\,da=\int_0^{+\infty}e^{-a}a^{y-1}\Gamma(x)\,da=\Gamma(x)\Gamma(y)$.
+  \end{enumerate}}
+\end{enumerate}
+}

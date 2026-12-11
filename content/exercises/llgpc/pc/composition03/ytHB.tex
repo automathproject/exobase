@@ -1,0 +1,153 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Composition 03, exercice second problème (début X MP 2011)
+\uuid{ytHB}
+\titre{Transformation d'Euler et accélération de la convergence}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Série numérique}
+\sousChapitre{Séries alternées}
+\theme{transformation d'Euler, différences finies, série alternée, suite complètement monotone, accélération de la convergence, ln 2}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.series-numeriques, psi.series-numeriques.a, pcsi.derivabilite.c, pcsi.derivabilite.d}
+
+\contenu{
+\texte{(\emph{début X MP 2011})
+
+On note $E$ le $\R$-espace vectoriel des fonctions définies de $[0,+\infty[$ dans $\R$ et de classe $C^\infty$.
+
+On définit l'endomorphisme $\Delta:E\to E$ qui à toute fonction $f$ associe la fonction $\Delta f$ définie par
+\[ \left(\Delta f\right)(x)=f(x+1)-f(x) \]
+On définit l'endomorphisme $\Delta^p$ par $\Delta^0=\mathrm{Id}$ et $\Delta^{p+1}=\Delta\circ\Delta^p$.
+
+\textbf{Partie I. Transformation d'Euler}
+
+Soit $f\in E$. On suppose qu'il existe $\boxed{S=\sum_{n=0}^{+\infty}(-1)^nf(n)}$.}
+\begin{enumerate}
+  \item \question{Montrer que
+  \[ S=\frac{1}{2}f(0)-\frac{1}{2}\sum_{n=0}^{+\infty}(-1)^n(\Delta f)(n) \]}
+  \reponse{On a $\dfrac{1}{2}\sum_{k=0}^n(-1)^k(\Delta f)(k)=\dfrac{1}{2}\sum_{k=0}^n(-1)^k(f(k+1)-f(k))=-\dfrac{1}{2}\sum_{k=0}^n(-1)^{k+1}f(k+1)-\dfrac{1}{2}\sum_{k=0}^n(-1)^kf(k)$.
+
+  Donc $\dfrac{1}{2}u_0+\dfrac{1}{2}\sum_{k=0}^n(-1)^n(\Delta f)(n)=\sum_{k=0}^n(-1)^kf(k)+\dfrac{1}{2}(-1)^{n+1}f(n+1)$.
+
+  Comme $S$ existe, $\lim_{n\to+\infty}f(n)=0$, le terme de droite converge donc vers $S=\sum_{n=0}^{+\infty}(-1)^nf(n)$.
+
+  Donc $\sum(-1)^n(\Delta f)(n)$ converge et $\dfrac{1}{2}u_0+\dfrac{1}{2}\sum_{n=0}^{+\infty}(-1)^n(\Delta f)(n)=S$.}
+  \item \question{Montrer que pour tout entier $p\in\N^*$,
+  \[ S=\frac{1}{2}\left(\sum_{k=0}^{p-1}\frac{(-1)^k}{2^k}(\Delta^kf)(0)\right)+\frac{(-1)^p}{2^p}\sum_{n=0}^{+\infty}(-1)^n(\Delta^pf)(n) \]}
+  \reponse{On procède par récurrence sur $p$.
+
+  À chaque étape, on applique 1) à la suite de terme général $(-1)^p(\Delta^pf)(n)$, qui vérifie bien les hypothèses (puisque par hypothèse de récurrence, la série converge).
+
+  Donc on a : $\sum_{n=0}^{+\infty}(-1)^n(\Delta^pu)_n=\dfrac{1}{2}(\Delta^pu)_0+\dfrac{1}{2}\sum_{n=0}^{+\infty}(-1)^n(\Delta^{p+1}u)_n$.
+
+  Ce qui permet de déduire la formule au rang $(p+1)$ de la formule au rang $p$.}
+  \item \question{Pour $m\in\N^*$, on pose $R_m=\sum_{n=m}^{+\infty}\dfrac{(-1)^n}{n}$. Déduire de la question 1 que $R_m=\dfrac{(-1)^m}{2m}+O(\dfrac{1}{m^2})$.}
+  \reponse{On applique la question 1) à la fonction $f(x)=\dfrac{(-1)^m}{x+m}$, autrement dit à la suite $f(n)=\dfrac{(-1)^m}{n+m}$.
+
+  La suite $(f(n))_{n\in\N}$ décroît et converge vers $0$, donc la série $\sum_{n=0}^{+\infty}(-1)^nf(n)$ converge par le CSSA.
+
+  Par 1), on a $\sum_{n=m}^{+\infty}(-1)^nf(n)=\dfrac{1}{2}f(0)+\dfrac{(-1)}{2}\sum_{n=0}^{+\infty}(-1)^ng(n)$, où $g(n)=(\Delta f)(n)=\dfrac{-1}{(n+m)(n+m+1)}$.
+
+  La série $\sum_{n=0}^{+\infty}(-1)^ng(n)$ vérifie elle aussi le critère spécial des séries alternées.
+
+  Donc $\left|\sum_{n=0}^{+\infty}(-1)^ng(n)\right|\leq g(0)\leq\dfrac{1}{m(m+1)}$.
+
+  On en déduit que $(-1)^mR_m=\sum_{n=0}^{+\infty}(-1)^nf(n)=\dfrac{1}{2m}+O(\dfrac{1}{m^2})$, d'où le résultat.}
+  \item \texte{\textbf{Partie II. Suites et fonctions complètement monotones}
+
+  Soit $f\in E$.
+
+  On dit que la suite $(f(n))_{n\in\N}$ est complètement monotone ssi $\forall p\in\N$, $\forall n\in\N$, $\boxed{(-1)^p(\Delta^pf)(n)\geq 0}$.
+
+  (\emph{Remarque} : Cette définition est valide car les $(\Delta^pf)(n)$ s'espriment en fonction des $f(k)$, avec $k\in\N$).
+
+  On dit que la fonction $f$ est complètement monotone ssi pour tout $p\in\N$, la fonction $(-1)^pf^{(p)}$ est positive.
+
+  On pose $g=\Delta f$, c'est-à-dire $g:[0,+\infty[\,\to\R\quad x\longmapsto f(x+1)-f(x)$.}
+  \question{\begin{enumerate}
+    \item Montrer que si la fonction $f$ est complètement monotone, la fonction $-g$ est complètement monotone.
+    \item Montrer que si la fonction $f$ est complètement monotone, la suite $(f(n))_{n\in\N}$ est complètement monotone.
+
+    \emph{Indication} : Utiliser la question 4a.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Par le TAF. $g^{(p)}(x)=f^{(p)}(x+1)-f^{(p)}(x)=f^{(p+1)}(y_x)$, où $y_x\in[x,x+1]$.
+
+    Donc $g^{(p)}$ est du signe de $(-1)^{p+1}$. D'où le résultat.
+    \item On montre par récurrence sur $p\in\N$ la propriété :
+
+    $\mathcal{Q}(p)$ : Pour toute fonction $f$ complètement monotone et pour tout $n\in\N$, $(\Delta^pf)(n)$ est du signe de $(-1)^p$.
+
+    La propriété $\mathcal{Q}(0)$ est immédiate pour $p=0$, car $(\Delta^0f)(n)=f(n)\geq 0$.
+
+    Soit $p\in\N$. Supposons la propriété $\mathcal{Q}(p)$ vraie.
+
+    On applique l'hypothèse de récurrence à $(-g)$, donc $\Delta^p(-g)(n)$ est du signe de $(-1)^p$.
+
+    Donc $(\Delta^{p+1}f)(n)=(\Delta^pg)(n)$ est du signe de $(-1)^{p+1}$.
+
+    \emph{Autre preuve} : Par récurrence sur $p$, la fonction $(-1)^p\Delta^pf$ est complètement monotone.
+
+    Compte tenu de la définition, on en déduit directement que $(-1)^p\Delta^pf(n)\geq 0$ pour tout $n\in\N$.
+  \end{enumerate}}
+  \item \question{Soient $\beta\geq 0$ et $b\in\,]0,1[$. Montrer que les suites $\left(\dfrac{1}{(1+n)^\beta}\right)_{n\in\N}$ et $(b^n)_{n\in\N}$ sont complètement monotones.}
+  \reponse{On remarque que $b^n=e^{-\lambda n}$, avec $\lambda=-\ln b<0$.
+
+  Par 4)c), il suffit de prouver que les fonctions $f:x\longmapsto\dfrac{1}{(1+x)^\beta}$ et $g:x\longmapsto e^{-\lambda x}$ sont absolument monotones.
+
+  Or, pour tout $x\geq 0$, $(-1)^pf^{(p)}(x)=\dfrac{\beta(\beta+1)\dots(\beta+p-1)}{(1+x)^{\beta+p}}\geq 0$ et $(-1)^pf^{(p)}(x)=\lambda^pe^{-\lambda x}\geq 0$. D'où le résultat.
+
+  \emph{Autre preuve} : Pour $u_n=b^n$, on peut aussi vérifier directement que $\Delta u=(b-1)u$, donc $\Delta^pu=(-1)^p(1-b)^pu$.}
+  \item \texte{\textbf{Partie III. Transformation d'Euler appliquée aux suites complètement monotones}
+
+  Soit $f\in E$ une fonction complètement monotone.}
+  \question{Montrer que pour tout $p\in\N$, la fonction $\Delta^pf$ est bornée sur $[0,+\infty[$ et que $\sup|\Delta^pf|\leq f(0)$.}
+  \reponse{\emph{Lemme} : Supposons $g$ de signe constant et bornée. Alors $\sup|\Delta g|\leq\sup|g|$.
+
+  En effet, $\Delta g(x)=g(x+1)-g(x)$. Comme $g(x+1)$ et $g(x)$ sont de même signe, on a $|\Delta g(x)|\leq\max(|g(x)|,|g(x+1)|)$.
+
+  Donc $\sup|\Delta g|\leq\sup|g|$.
+
+  Comme ici les $(-1)^p\Delta^pf$ sont complètement monotones, on a $\sup|\Delta^pf|\leq\sup\left|\Delta^{p-1}f\right|\dots\leq\sup|f|$.
+
+  Comme $f$ est décroissante positive, on a $\sup|f|=f(0)$. D'où le résultat.}
+  \item \texte{On suppose désormais qu'on a de plus $\lim_{n\to+\infty}f(n)=0$.}
+  \question{\begin{enumerate}
+    \item Montrer que
+    \[ \sum_{n=0}^{+\infty}(-1)^nf(n)=\frac{1}{2}f(0)-\frac{1}{4}\Delta f(0)+\dots+\frac{(-1)^{p-1}}{2^p}\Delta^{p-1}f(0)+R_p\ ,\ \text{ avec }|R_p|\leq\frac{1}{2^p}\left|\Delta^pf(0)\right| \]
+    \item En déduire
+    \[ \sum_{n=0}^{+\infty}(-1)^nf(n)=\sum_{p=0}^{+\infty}\frac{(-1)^p}{2^{p+1}}\ \Delta^pf(0) \]
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item La suite $(f(n))_{n\in\N}$ décroît et $\lim_{n\to+\infty}f(n)=0$.
+
+    Par le critère des séries alternées, $S=\sum_{n=0}^{+\infty}(-1)^nf(n)$ existe.
+
+    Par 2), $S=\dfrac{1}{2}\left(\sum_{k=0}^{p-1}\dfrac{(-1)^k}{2^k}(\Delta^ku)_0\right)+R_p$, avec $R_p=\dfrac{1}{2^p}\sum_{n=0}^{+\infty}(-1)^n(\Delta^pf(n))=\dfrac{1}{2^p}\sum_{n=0}^{+\infty}(-1)^n(-1)^p\Delta^pf(n)$.
+
+    La suite $((-1)^p\Delta^pf(n))_{n\in\N}$ est complètement monotone.
+
+    Donc $\sum_{n=0}^{+\infty}(-1)^n(-1)^p\Delta^pf(n)$ vérifie aussi le critère des séries alternées.
+
+    Donc $R_p\leq\dfrac{1}{2^p}(-1)^p\Delta^pf(0)=\dfrac{1}{2^p}\left|\Delta^pf(0)\right|$ (premier terme de la série).
+    \item Or, par 6), on a $|\Delta^pf(0)|\leq f(0)$. D'où $\lim_{p\to+\infty}R_p=0$, ce qui donne le résultat.
+  \end{enumerate}}
+  \item \question{On sait que $\ln 2$ est la somme de la série harmonique alternée. Montrer que
+  \[ \ln 2=\sum_{p=0}^{+\infty}\frac{1}{2^{p+1}(p+1)} \]}
+  \reponse{Considérons $f(x)=\dfrac{1}{1+x}$. On a vu au 5) que la fonction $f$ est complètement monotone.
+
+  On a de plus $\lim_{n\to+\infty}f(n)=0$. On sait que $\ln 2=\sum_{n=0}^{+\infty}\dfrac{(-1)^n}{n+1}$.
+
+  On vérifie par récurrence sur $p$ que $\Delta^p(f)(x)=\dfrac{p!}{(1+x)(2+x)\dots(p+x)(p+1+x)}$, donc $\Delta^p(f)(0)=\dfrac{1}{p+1}$.
+
+  On conclut en appliquant 7)b) à la fonction $f$ : On obtient bien $\ln 2=\sum_{p=0}^{+\infty}\dfrac{1}{2^{p+1}(p+1)}$.
+
+  \emph{Remarque} : Une méthode directe pour obtenir cette formule consiste à utiliser
+  \[ \ln(1+x)=\sum_{p=0}^{+\infty}\frac{(-1)^p}{p+1}x^p,\ \text{ avec }x=-\frac{1}{2},\ \text{ et conclure sachant que }\ln 2=-\ln\left(\frac{1}{2}\right)=-\ln\left(1-\frac{1}{2}\right) \]
+  \emph{Remarque} : On peut ainsi calculer $\ln 2$ à $10^{-10}$ près en prenant $p=30$ seulement.
+
+  Le calcul direct de $\ln 2=\sum_{n=0}^{+\infty}\frac{(-1)^n}{n}$ à $10^{-10}$ près demanderait $10^{10}$ sommes \dots}
+\end{enumerate}
+}
