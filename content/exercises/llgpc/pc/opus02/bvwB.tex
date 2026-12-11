@@ -1,0 +1,197 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 02 (« Principe de récurrence »), exercice 1
+\uuid{bvwB}
+\titre{Principe de récurrence : raisonnements et suites définies par récurrence}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Récurrence}
+\theme{récurrence, récurrence forte, bon ordre, endomorphisme nilpotent, fonction absolument monotone, intégrales de Wallis, suites récurrentes}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pcsi.raisonnement-vocabulaire-ensembliste.a, pcsi.raisonnement-vocabulaire-ensembliste.c, pcsi.derivabilite.d, pcsi.espaces-vectoriels.c, pcsi.integration.b, pcsi.nombres-reels-suites.g}
+
+\contenu{
+\texte{\textbf{Propriété fondamentale de $\N$ :} Les deux principes de $\N$ sont équivalents:
+
+- \textbf{Propriété de bon ordre} : Toute partie non vide de $\N$ admet un plus petit élément
+
+- \textbf{Schéma de récurrence} : Si $[\mathcal{P}(0)$ et $\forall n\in\N,\mathcal{P}(n)\Rightarrow\mathcal{P}(n+1)]$, alors $\forall n\in\N$, $\mathcal{P}(n)$
+
+Montrons par exemple que la propriété de bon ordre implique le schéma de récurrence.
+
+Supposons $\mathcal{P}(0)$ et $\forall n\in\N,\mathcal{P}(n)\Rightarrow\mathcal{P}(n+1)$.
+
+Supposons par l'absurde qu'il existe $n\in\N$ tel que $\mathcal{P}(n)$ est faux.
+
+Il existe donc $m=\min A$ où $A=\{n\in\N\mid\mathcal{P}(n)\text{ est faux}\}$ partie non vide de $\N$.
+
+On a nécessairement $m\geq 1$, car $\mathcal{P}(0)$ est vrai.
+
+Ainsi, $m-1\in\N$. Comme $m-1\notin A$, alors $\mathcal{P}(m-1)$ est vrai.
+
+Or, on a $\mathcal{P}(m-1)\Rightarrow\mathcal{P}(m)$. Ce qui contredit $\mathcal{P}(m)$ faux (car $m\in A$). D'où une contradiction.
+
+\textbf{Raisonnements par récurrence}}
+\begin{enumerate}
+  \item \question{\emph{Les deux questions sont indépendantes}.
+  \begin{enumerate}
+    \item Soit $f:\R\to\R$ périodique de période $T$. Montrer que $\forall n\in\Z$, $\forall x\in\R$, $f(x+nT)=f(x)$.
+    \item Soient $u\in GL(E)$ et $x\in E$ tels que $u^2(x)\in\Vect(x,u(x))$.
+
+    Montrer que $\forall n\in\Z$, $u^n(x)\in\Vect(x,u(x))$.
+
+    \emph{Indication} : Montrer la propriété pour $n\in\N$. Puis pour $n\in\Z^-$, se ramener au cas où $n\in\N$.
+
+    \emph{Remarque} : En fait, il y a une preuve plus directe en utilisant $F=\Vect(x,u(x))$ et $u(F)=F$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On a $f(x+T)=f(x)$, donc par récurrence sur $n\in\N$, on a $f(x+nT)=f(x)$.
+
+    On a alors $f(y)=f(y-nT)$, en prenant $x=y-nT$.
+
+    Donc $\forall n\in\Z$, $\forall x\in\R$, $f(x+nT)=f(x)$.
+    \item - Il existe $(\alpha,\beta)$ $u^2(x)=\alpha u(x)+\beta x$, d'où $u^{n+2}(x)=\alpha u^{n+1}(x)+\beta u^n(x)$.
+
+    Par \textbf{récurrence d'ordre 2} sur $n\in\N$, on en déduit $\forall n\in\N$, $u^n(x)\in F$.
+
+    - Si $\beta\neq 0$, on a $u^{-1}(x)=\dfrac{1}{\beta}u(x)-\dfrac{\alpha}{\beta}x\in\Vect(x,u(x))$, et ainsi $u^{-n-1}(x)=\alpha u^{-n+1}(x)+\beta u^{-n}(x)$.
+
+    Par récurrence d'ordre 2 sur $n\in\N$, on en déduit $\forall n\in\N$, $u^{-n}(x)\in F$.
+
+    Si $\beta=0$ et $\alpha\neq 0$, on a $u^{-1}(x)=\dfrac{1}{\alpha}x$, donc la propriété est immédiate.
+
+    Comme $u$ est bijective, on ne peut pas avoir $\alpha=\beta=0$ que dans le cas $x=0$, qui est immédiat.
+
+    \textbf{Méthode plus élégante} : Posons $F=\Vect(x,u(x))$. Par hypothèse, on a $u(F)\subset F$.
+
+    Donc $\forall n\in\N$, $u^n(F)\subset F$ par \textbf{récurrence} immédiate.
+
+    Comme $u$ est bijective, $u(F)=F$, donc $u^{-1}(F)=F$, et $\forall n\in\N$, $u^{-n}(F)\subset F$. D'où $\forall n\in\Z$, $u(F)=F$.
+  \end{enumerate}}
+  \item \question{Montrer que tout entier $n\geq 1$ est produit de nombres premiers.
+
+  \emph{Remarque} : De même, tout polynôme non nul de $K[X]$ est produit de polynômes irréductibles.}
+  \reponse{On raisonne par récurrence forte sur $n\in\N^*$. L'entier $1$ est produit de $0$ nombres premiers.
+
+  Supposons $n\geq 2$ et que la propriété est vraie pour tout entier naturel $k\in\llbracket 1,n-1\rrbracket$.
+
+  Si $n$ est premier, la propriété est immédiate.
+
+  Sinon, $n=ab$, avec $1<a\leq b<n$, et on conclut en appliquant l'hyp de récurrence à $a$ et à $b$.}
+  \item \question{On considère $f(x)=\arctan(x)$. Montrer que pour tout $n\in\N^*$, $\lim_{x\to+\infty}f^{(n)}(x)=0$.
+
+  \textbf{Important : Utiliser une propriété plus forte qui, elle, se prouve par récurrence.}
+
+  \emph{Remarque} : De façon analogue, pour prouver que $\forall n\in\N$, $\forall x\in[0,\frac{\pi}{2}[$, $\tan^{(n)}(x)\geq 0$, on montre par récurrence sur $n$ que $\tan^{(n)}=P_n(\tan)$, où $P_n$ est un polynôme à coefficients (entiers) positifs.}
+  \reponse{On prouve par récurrence sur $n\in\N^*$ que $f^{(n)}(x)=\dfrac{P_n(x)}{(1+x^2)^n}$, avec $\deg P_n\leq n-1$.
+
+  On a en effet $P_{n+1}(x)=(1+x^2)P_n'(x)-2nxP_n(x)$.
+
+  On en déduit a fortiori que pour tout $n\in\N^*$, $\lim_{x\to+\infty}f^{(n)}(x)=0$.
+
+  \emph{Important} : On utilise une propriété plus forte qui, elle, se prouve par récurrence.
+
+  \textbf{Rappel} : On a $\left(\dfrac{1}{g^\alpha}\right)'=\dfrac{-\alpha g'}{g^{\alpha+1}}$, donc $\left(\dfrac{f}{g^\alpha}\right)'=\left(f\times\dfrac{1}{g^\alpha}\right)'=\dfrac{f'}{g^\alpha}-\alpha\dfrac{g'}{g^{\alpha+1}}=\dfrac{f'g-\alpha fg'}{g^{\alpha+1}}$.
+
+  \textbf{Remarque :} On peut en déduire (par Rolle) que $f^{(n)}$, donc $P_n$ admettent au moins $(n-1)$ racines réelles, et par degré, $P_n$ \textbf{est donc scindé à racines simples sur} $\R$.}
+  \item \question{Soient $u\in\mathcal{L}(E)$, où $E$ est un $K$-espace vectoriel. Soit $n\in\N^*$.
+
+  On suppose $u^n=0$ (endomorphisme nul) et $x\in E$ tel que $u^{n-1}(x)\neq\overrightarrow{0}$. Montrer que $(x,u(x),\dots,u^{n-1}(x))$ est libre.
+
+  On proposera \textbf{deux rédactions possibles} :
+  \begin{enumerate}
+    \item On suppose $\sum_{k=0}^{n-1}\lambda_ku^k(x)=0$.
+
+    Montrer que $\lambda_k=0$ par récurrence forte (et en composant par $u^{n-1-k}$).
+    \item Raisonner par l'absurde les $\lambda_k$ non tous nuls et à considérer $p=\min\{k\mid\lambda_k\neq 0\}$.
+  \end{enumerate}}
+  \reponse{On suppose $\sum_{k=0}^{n-1}\lambda_ku^k(x)=\overrightarrow{0}$. On veut prouver que tous les $\lambda_k$ sont nuls.
+  \begin{enumerate}
+    \item On raisonne par \textbf{récurrence forte} (limitée) sur $k\in\llbracket 0,n-1\rrbracket$.
+
+    En composant par $u^{n-1}$, on obtient $\lambda_0u^{n-1}(x)+\overrightarrow{0}=\overrightarrow{0}$, donc $\lambda_0=0$ car $u^{n-1}(x)\neq\overrightarrow{0}$.
+
+    Supposons $1\leq k<n-1$ et $\lambda_0=\lambda_1=\dots=\lambda_{k-1}=0$.
+
+    En composant par $u^{n-1-k}$, on obtient $\lambda_ku^{n-1}(x)+\overrightarrow{0}=\overrightarrow{0}$, car $u^n=0$.
+
+    Comme $u^{n-1}(x)\neq\overrightarrow{0}$, alors $\lambda_k=0$. Par récurrence forte, on a donc bien $\forall k$, $\lambda_k=0$.
+    \item On raisonne \textbf{par l'absurde et on utilise la propriété de bon ordre.}
+
+    On suppose par l'absurde les $\lambda_k$ non tous nuls.
+
+    Il existe alors $p=\min\{k\in\llbracket 0,n-1\rrbracket\mid\lambda_k\neq 0\}$, car cet ensemble n'est pas vide.
+
+    En composant par $u^{n-1-p}$, on obtient $\lambda_pu^{p-1}(x)=\overrightarrow{0}$, ce qui est absurde.
+  \end{enumerate}}
+  \item \question{\begin{enumerate}
+    \item Soit $y:\R\to\R$ une solution d'une équation différentielle : $y'=f(y)$, avec $f:\R\to\R$.
+
+    On suppose $f$ de classe $C^p$ (resp. $C^\infty$) Montrer que $y$ est de classe $C^{p+1}$ (resp. $C^\infty$).
+    \item On dit que $f:\R\to\R$ est absolument monotone ssi $f$ est $C^\infty$ et $\forall n\in\N$, $f^{(n)}\geq 0$.
+
+    Montrer que si $f$ est absolument monotone, alors $F=e^f$ l'est aussi.
+
+    \emph{Indication} : Exploiter le fait que $F$ vérifie l'équation différentielle $F'=f'\times F$.
+    \item ($\bigstar$) Montrer que si $f$ et $g$ sont absolument monotones, alors $F=g\circ f$ l'est aussi.
+
+    \emph{Indication} : Utiliser : $F'=f'\times(g'\circ f)$. Appliquer l'hyp de rec à $f$ et $g'$ (et non pas à $f$ et $g$).
+
+    Autrement dit, on prouve par récurrence : $\mathcal{P}(n):\forall(f,g)$, ($f$ et $g$ sont $C^n$) $\Rightarrow$ ($g\circ f$ est $C^n$).
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On montre par récurrence sur $k\leq p+1$ que $y$ de classe $C^k$. On a bien $y$ de classe $C^0$.
+
+    Si $y$ est $C^k$, où $k\leq p$, alors $y'$ est $C^k$, c'est-à-dire $y$ de classe $C^{k+1}$.
+    \item On a $F'=f'\times F$.
+
+    Par la formule de Leibniz, on a donc $F^{(n+1)}=\sum_{k=0}^n\binom{n}{k}f^{(n-k+1)}F^{(k)}$.
+
+    Par récurrence forte, on obtient donc $F^{(k)}\geq 0$ pour tout $k\in\N$.
+    \item On a $F'=f'\times(g'\circ f)$.
+
+    On montre par récurrence forte la propriété $(E_n)$ : Si $u$ et $v$ absolument monotones, alors $(u\circ v)^{(n)}\geq 0$.
+
+    La propriété est immédiate pour $n=0$. Supposons la propriété vraie au rang $n$.
+
+    On a $F^{(n+1)}=\sum_{k=0}^n\binom{n}{k}f^{(n-k+1)}\,(g'\circ f)^{(k)}$.
+
+    Par hypothèse de forte appliquée à $f$ et $g'$, on a $(g'\circ f)^{(k)}\geq 0$. Donc $F^{(n+1)}\geq 0$.
+  \end{enumerate}}
+  \item \texte{\textbf{Exemples de suites définies par récurrence}}
+  \question{\begin{enumerate}
+    \item On considère $c_0=1$ et $\forall n\in\N^*$, $c_n=\dfrac{2n-1}{2n}c_{n-1}$. Montrer que $c_n=\dfrac{(2n)!}{2^{2n}(n!)^2}=\dfrac{1}{4^n}\binom{2n}{n}$.
+    \item \emph{Intégrales de Wallis} : On considère $W_n=\int_0^{\pi/2}(\cos t)^n\,dt$.
+
+    Montrer que $W_{n+2}=\dfrac{n+1}{n+2}W_n$. En déduire une expression de $W_n$ à l'aide de factorielles.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On a $c_n=\dfrac{2n-1}{2n}\,\dfrac{2n-3}{2n-2}\,\dfrac{2n-5}{2n-4}\dots\dfrac{1}{2}c_0=\dfrac{(2n)!/2^n(n!)}{2^n(n!)}=\dfrac{(2n)!}{2^{2n}(n!)^2}=\dfrac{1}{4^n}\binom{2n}{n}$.
+    \item Par IPP, on a $W_{n+2}=\left[(\cos t)^{n-1}(\sin t)\right]_0^{\pi/2}+(n-1)\int_0^{\pi/2}(\cos t)^{n-2}(\sin t)^2\,dt$.
+
+    Donc $W_{n+2}=(n-1)(W_n-W_{n+2})$, donc $W_{n+2}=\frac{n+1}{n+2}W_n$.
+
+    Donc $W_{2m}=\dfrac{1}{4^n}\binom{2n}{n}W_0=\dfrac{1}{4^{2m}}\binom{2m}{m}\dfrac{\pi}{2}$ et $W_{2m+1}=\dfrac{1}{2m+1}\,\dfrac{4^{2m}(m!)^2}{(2m)!}W_1=\dfrac{1}{2m+1}\,\dfrac{4^{2m}}{\binom{2m}{m}}$.
+  \end{enumerate}}
+  \item \question{\begin{enumerate}
+    \item On considère $(x_n)_{n\in\N}$ vérifiant $x_{n+1}=ax_n+b$, avec $|a|<1$. Calculer $x_n$ et $\lim_{n\to+\infty}x_n$.
+    \item On considère $(u_n)_{n\in\N}$ définie par $u_0=1$ et $u_{n+1}=\sum_{k=0}^nu_k$. Calculer $u_n$.
+    \item On considère $(v_n)_{n\in\N^*}$ définie par $v_1=1$ et $\forall n\geq 2$, $v_n=1+v_{\lfloor n/2\rfloor}$. Calculer $v_n$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On a $(x_{n+1}-c)=a(x_n-c)$, avec $c=\frac{1}{1-a}$ point fixe de $h:x\longmapsto ax+b$.
+
+    Donc $x_n=c+a^n(x_0-c)$, donc $\lim_{n\to+\infty}x_n=c$.
+    \item Pour $n\geq 1$, $u_{n+1}=u_n+\sum_{k=0}^{n-1}u_k=2u_n$. D'où $u_0=u_1=1$ et $\forall n\in\N$, $u_n=2^{n-1}$.
+    \item La division euclidienne par $2$ s'écrit : $n=2\left\lfloor\dfrac{n}{2}\right\rfloor+r$, avec $r\in\{0,1\}$.
+
+    $v_n$ est le nombre de chiffres dans la décomposition de $n$ en base $2$.
+
+    Ainsi, $2^{v(n)-1}\leq n<2^{v(n)}$, c'est-à-dire $v(n)-1\leq\log n<v(n)$, c'est-à-dire $v(n)=1+\lfloor\log n\rfloor$.
+
+    \emph{Variante} : $2^{v(n)-1}<n+1\leq 2^{v(n)}$, donc $v(n)=\lceil\log(n+1)\rceil$.
+  \end{enumerate}}
+\end{enumerate}
+}

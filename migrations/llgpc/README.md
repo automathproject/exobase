@@ -79,11 +79,11 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
 | Composition 02 (3 exercices longs : Gevrey, Euler-MacLaurin, Legendre-Fenchel) | `composition02` | 3 | 3 | 0 |
 | Composition 03 (bêta d'Euler, transformation d'Euler, deux exercices courts) | `composition03` | 4 | 4 | 0 |
 | Opus 01 « Notions de logique » (un exercice à 14 questions) | `opus01` | 1 | 1 | 1 |
+| Opus 02 « Principe de récurrence » (un exercice à 7 questions) | `opus02` | 1 | 1 | 0 |
 
 ### Restants, dans l'ordre prévu
 
-1. Opus 02 à 17, bis compris (`../opus/`) : 02 récurrence,
-   03 combinatoire, 03 bis systèmes de numération, 04 racines des polynômes,
+1. Opus 03 à 17, bis compris (`../opus/`) : 03 combinatoire, 03 bis systèmes de numération, 04 racines des polynômes,
    04 bis dérivation discrète, 05 transformation d'Abel, 05 bis convexes
    (lien sans libellé), 06 intégrales paramétrées, 06 bis intégrale de
    Dirichlet, 07 algèbre linéaire, 08 matrices compagnons, 09 polynômes
@@ -120,8 +120,10 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
   `06_matrices_c.pdf`).
 - Révision 3 « lois de Poisson » = sujet Mines PC (`../compositions/revision%2003.pdf`).
 - Résumé de cours `../rev_26/cours_probas.pdf` (pas des exercices).
-- Doublons de liens à comparer au moment du lot Opus :
-  `opus/opus_02_recurrence.pdf` (sans `../`), `opus_10_matrices%20compagnons.pdf`
+- Doublon de lien `opus/opus_02_recurrence.pdf` (sans `../`) : erreur 404,
+  ignoré (l'Opus 02 est pris par le lien `../opus/`).
+- Doublons de liens à comparer au moment des Opus 10 et 11 :
+  `opus_10_matrices%20compagnons.pdf`
   et `opus_11_polynomes%20orthogonaux.pdf` (anciennes numérotations des Opus 08
   et 09 ?), lien sans libellé `04_bis_norme_convexe.pdf` (erreur 404).
 - Pages d'actualité (planning, interrogation de la semaine).
