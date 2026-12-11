@@ -1,0 +1,140 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 12 (« Permutation de l'ordre des termes dans une série »), exercice 1
+\uuid{xk45}
+\titre{Permutation de l'ordre des termes dans une série : harmonique alternée, séries positives, théorème de Riemann}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Série numérique}
+\sousChapitre{Séries alternées}
+\theme{série harmonique alternée, réarrangement, constante d'Euler, comparaison série-intégrale, permutation de N, série à termes positifs, série absolument convergente, série semi-convergente, théorème de réarrangement de Riemann}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.series-numeriques, pc.familles-sommables, psi.series-numeriques.a, psi.denombrables-familles-sommables, pcsi.series-numeriques.b, pcsi.series-numeriques.c}
+
+\contenu{
+\begin{enumerate}
+  \item \texte{\textbf{Partie A. Un exemple de permutation dans une série semi-convergente}
+
+  On pose $S_n=1-\dfrac{1}{2}+\dfrac{1}{3}-\dfrac{1}{4}+\dots+\dfrac{1}{2n-1}-\dfrac{1}{2n}$ (somme de la série harmonique alternée).
+
+  On rappelle que $\lim_{n\to+\infty}S_n=\ln 2$ (preuve par l'inégalité de Taylor-Lagrange)}
+  \question{On pose
+  \[ T_n=\sum_{k=1}^n\left(\frac{1}{4k-3}+\frac{1}{4k-1}-\frac{1}{2k}\right)=1+\frac{1}{3}-\frac{1}{2}+\frac{1}{5}+\frac{1}{7}-\frac{1}{4}+\dots+\frac{1}{4n-3}+\frac{1}{4n-1}-\frac{1}{2n}\dots \]
+  \begin{enumerate}
+    \item Démontrer que la suite $(T_n)_{n\in\N}$ converge.
+    \item Montrer que $T_n-S_n=\sum_{k=n}^{2n-1}\dfrac{1}{2k+1}$. En déduire avec soin que $\lim_{n\to+\infty}T_n=\dfrac{3}{2}\ln 2$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item $T_n=\sum_{k=1}^na_k$, avec $a_k=\dfrac{1}{4k-3}+\dfrac{1}{4k-1}-\dfrac{1}{2k}=O\left(\dfrac{1}{k^2}\right)$, donc $\sum a_k$ converge, donc $(T_n)_{n\in\N}$ converge.
+    \item $T_n-S_n=\dfrac{1}{2n+1}+\dfrac{1}{2n+3}+\dots+\dfrac{1}{4n-1}=\sum_{k=n}^{2n-1}\dfrac{1}{2k+1}$.
+
+    Or, $\int_{n+1}^{2n+1}\dfrac{dt}{2t+1}\leq\sum_{k=n}^{2n-1}\dfrac{1}{2k+1}\leq\int_n^{2n}\dfrac{dt}{2t+1}$, d'où $\dfrac{1}{2}\ln\left(\dfrac{4n+3}{2n+3}\right)\leq S_n-T_n\leq\dfrac{1}{2}\ln\left(\dfrac{4n+1}{2n+1}\right)$.
+
+    Donc $\lim_{n\to+\infty}(T_n-S_n)=\frac{1}{2}\ln 2$. On en déduit $\lim_{n\to+\infty}T_n=\frac{3}{2}\ln 2$.
+  \end{enumerate}}
+  \item \question{On pose $u_n=1+\dfrac{1}{2}+\dfrac{1}{3}+\dfrac{1}{4}+\dots+\dfrac{1}{n}$, $A_n=\dfrac{1}{2}+\dfrac{1}{4}+\dfrac{1}{6}+\dots+\dfrac{1}{2n}$ et $B_n=1+\dfrac{1}{3}+\dfrac{1}{5}+\dots+\dfrac{1}{2n-1}$.
+
+  On sait qu'il existe $\gamma=\lim_{n\to+\infty}(u_n-\ln n)$. On a ainsi $u_n=\ln n+\gamma+\mathfrak{o}\left(1\right)$.
+  \begin{enumerate}
+    \item Exprimer $A_n$ et $B_n$ en fonction de $u_n$ et de $u_{2n}$.
+    \item Exprimer $S_n$ en fonction de $u_{2n}$ et de $u_n$. Retrouver ainsi la valeur de $\lim_{n\to+\infty}S_n$.
+    \item En procédant de façon analogue, retrouver la valeur de $\lim_{n\to+\infty}T_n$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item $a_n=\frac{1}{2}u_n$ et $b_n=(u_{2n}-\frac{1}{2}u_n)$.
+    \item $S_n=b_n-a_n=(u_{2n}-\frac{1}{2}u_n)-\frac{1}{2}u_n=\ln(2n)+\gamma+\mathfrak{o}\left(1\right)-\ln n-\gamma+\mathfrak{o}\left(1\right)=\ln 2+\mathfrak{o}\left(1\right)$.
+    \item $T_n=b_{2n}-a_n=(u_{4n}-\frac{1}{2}u_{2n})-\frac{1}{2}u_n=\ln(4)-\frac{1}{2}\ln(2)+\mathfrak{o}\left(1\right)=\frac{3}{2}\ln(2)+\mathfrak{o}\left(1\right)$.
+  \end{enumerate}}
+  \item \texte{\textbf{Partie B. Permutations de l'ordre des termes dans les séries à termes positifs}}
+  \question{Soit $\sigma$ une permutation de $\N$, c'est-à-dire $\sigma:\N\to\N$ bijection. Montrer que $\lim_{n\to+\infty}\sigma(n)=+\infty$.}
+  \indication{Soit $p\in\N$. Expliciter $n_0$ tel que $\forall n\geq n_0$, $\sigma(n)\geq p$. Utiliser les $\sigma^{-1}(k)$, avec $k<p$.}
+  \reponse{Soit $p\in\N$. Il s'agit de prouver que pour $n>n_0$ choisi assez grand, on a $\sigma(n)\geq p$.
+
+  Or, pour $n\notin\{\sigma^{-1}(1),\sigma^{-1}(2),\dots,\sigma^{-1}(p-1)\}$, on a $\sigma(n)\geq p$. Donc on peut prendre $n_0=1+\max_{1\leq k<p}\sigma^{-1}(k)$.}
+  \item \question{Soit $\sum a_n$ une série convergente à termes positifs. On pose $S_n=\sum_{k=0}^na_k$ et $L=\lim_{n\to+\infty}S_n=\sum_{n=0}^{+\infty}a_n$.
+
+  On considère une permutation $\sigma$ de $\N$. On pose $T_n=\sum_{k=0}^na_{\sigma(k)}$.
+  \begin{enumerate}
+    \item Montrer que pour tout $p\in\N$, on a $T_n\geq S_p$ pour $n$ assez grand.
+    \item En déduire que $\lim_{n\to+\infty}T_n=\lim_{n\to+\infty}S_n$.
+  \end{enumerate}
+  Ainsi, pour une série à termes positifs, la somme ne dépend pas de l'ordre dans lequel on énumère les éléments.}
+  \reponse{\begin{enumerate}
+    \item Pour $n$ assez grand, $T_n$ contient tous les termes $a_k$, pour $1\leq k\leq p$ : cf l'argument utilisé au 3).
+
+    Les autres termes sont positifs, donc $T_n\geq S_p$ pour tout $n\geq\max_{1\leq k\leq n}\sigma^{-1}(k)$.
+
+    D'autre part, on a $T_n\leq S_m$, où $m=\max_{1\leq k\leq n}\sigma(k)$, donc $\leq L$, car $L$ est la somme d'une série à termes positifs.
+    \item Pour un $p$ assez grand, $S_p\geq L-\varepsilon$.
+
+    Par a), on a donc pour tout $n$ assez grand, $T_n\geq S_p\geq L-\varepsilon$. Donc $\lim_{n\to+\infty}T_n=L$.
+
+    \emph{Variante} : Il existe $L'=\lim_{n\to+\infty}T_n\leq L=\lim_{n\to+\infty}S_n$, car $(T_n)_{n\in\N}$ suite croissante et majorée par $L$.
+
+    Par a), on a $T_n\geq S_p$ pour tout $n$ assez grand, donc $L'\geq S_p$ par passage à la limite $n\to+\infty$.
+
+    Puis, en faisant tendre $p$ vers $+\infty$, on obtient $L'\geq L$. Donc $L=L'$.
+  \end{enumerate}}
+  \item \question{En adaptant la preuve précédente, montrer que pour toute série $\sum a_n$ absolument convergente, et pour toute permutation $\sigma$ de $\N$, la série $\sum a_{\sigma(n)}$ converge et on a : $\sum_{n=0}^{+\infty}a_{\sigma(n)}=\sum_{n=0}^{+\infty}a_n$.}
+  \reponse{Soit $p\in\N$. Pour $n\geq n_0$ assez grand, $T_n$ contient tous les termes $a_k$, pour $1\leq k\leq p$.
+
+  Donc $\forall n\geq n_0$, $|T_n-S_p|\leq\sum_{k=p+1}^{+\infty}|a_k|$, en considérant les autres termes de $T_n$.
+
+  On en déduit que $|T_n-L|\leq 2\sum_{k=p+1}^{+\infty}|a_k|$.
+
+  Or, pour tout $\varepsilon>0$, on peut trouver $p$ tel que le reste $\sum_{k=p+1}^{+\infty}|a_k|\leq\frac{1}{2}\varepsilon$, et donc $|T_n-L|\leq\varepsilon$.
+
+  Donc $\lim_{n\to+\infty}T_n=L$.
+
+  \emph{Autre méthode} : On écrit $a_n=a_n^+-a_n^-$, où $a_n^+=a_n$ si $a_n\geq 0$ et $0$ sinon.
+
+  Les séries $\sum a_n^+$ et $\sum a_n^-$ sont absolument convergentes. On poeut donc leur appliquer 4).
+
+  Or, pour toute permutation $\sigma$, on a $\sum_{k=0}^na_{\sigma(k)}=\sum_{k=0}^na_{\sigma(k)}^+-\sum_{k=0}^na_{\sigma(k)}^-$.
+
+  Donc $\sum_{n=0}^{+\infty}a_{\sigma(n)}=\sum_{n=0}^{+\infty}a_{\sigma(n)}^+-\sum_{n=0}^{+\infty}a_{\sigma(n)}^+=\sum_{n=0}^{+\infty}a_{\sigma(n)}^+-\sum_{n=0}^{+\infty}a_n^+=\sum_{n=0}^{+\infty}a_n^+-\sum_{n=0}^{+\infty}a_n$.}
+  \item \texte{\textbf{Partie C. Permutations de l'ordre des termes dans les séries semi-convergentes ($\bigstar$)}}
+  \question{Soit une suite $(u_n)_{n\in\N}$ réelle positive telle que $\sum_{n=0}^{+\infty}u_n=+\infty$ et $\lim_{n\to+\infty}u_n=0$.
+
+  Soit $x\in\R$. On construit par récurrence forte $\varepsilon_n\in\{-1,1\}$ défini de la façon suivante : On prend $\varepsilon_0=0$ ; pour $n\in\N^*$, on compare $x$ et $S_{n-1}=\sum_{k=0}^{n-1}\varepsilon_ka_k$ : $\begin{cases}\text{si }S_{n-1}\leq x\text{, on pose }\varepsilon_n=+1\\\text{sinon, on pose }\varepsilon_n=-1.\end{cases}$
+  \begin{enumerate}
+    \item Montrer que la suite $(\varepsilon_n)_{n\in\N}$ change de signe une infinité de fois : $\forall p\in\N$, $\exists n>p$, $\varepsilon_{n-1}\varepsilon_n<0$.
+    \item En déduire que la série $\sum\varepsilon_nu_n$ converge vers le réel $x$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Supposons par l'absurde qu'il existe $p\in\N$ tel que $\varepsilon(n)=+1$ pour tout $n\geq p$.
+
+    Alors $\lim_{n\to+\infty}(S_n-S_p)=\lim_{n\to+\infty}\sum_{k=p+1}^n\frac{1}{k}=+\infty$, donc $(S_n)_{n\in\N}$ tend vers $+\infty$.
+
+    Pour $n$ assez grand, on a $S_{n-1}>x$, donc $\varepsilon_n=-1$, d'où une contradiction.
+
+    Par un raisonnement analogue, la suite $(\varepsilon_n)_{n\in\N}$ ne peut être constante de valeur $-1$ à partir d'un certain rang.
+    \item Lorsque $\varepsilon_{n-1}=+1$ et $\varepsilon_n=-1$, alors on a $S_{n-1}\leq x\leq S_n$.
+
+    De même, lorsque $\varepsilon_{n-1}=-1$ et $\varepsilon_n=+1$, alors on a $S_n\leq x\leq S_{n-1}$.
+
+    On note $J$ l'ensemble (infini) des entiers $n\in\N$ tels que $\varepsilon_{n-1}\varepsilon_n=-1$.
+
+    Par convention, on considère que $0\in J$.
+
+    Il résulte des inégalités précédentes que pour tout $n\in J$, $|S_n-x|\leq a_n$.
+
+    Soit $n\in\N$. Il existe deux éléments consécutifs $m$ et $p$ de $J$ tels que $n\in[m+1,p]$.
+
+    On a alors $|S_n-x|\leq\max(|S_p-x|,|S_m-x|)\leq\max(a_p,a_m)$.
+
+    Comme $J$ est infini, $m$ tend vers $+\infty$ lorsque $n$ tend vers $+\infty$, donc par pincement, $\lim_{n\to+\infty}S_n=x$.
+  \end{enumerate}}
+  \item \question{Soit un réel $x$. On prend $\forall n\in\N^*$, $a_n=\dfrac{(-1)^n}{n}$.
+
+  En adaptant le raisonnement précédent, montrer qu'il existe une permutation $\sigma$ de $\N^*$ telle que $x=\sum_{n=1}^{+\infty}a_{\sigma(n)}$.
+
+  \emph{Remarque culturelle} : De façon générale, pour toute série $\sum a_n$ semi-convergente et tout réel $x$, il existe une permuation $\sigma$ telle que $\sum_{n=0}^{+\infty}a_{\sigma(n)}=x$. On peut aussi trouver une permutation $\sigma$ telle que $\lim_{n\to+\infty}\sum_{k=0}^na_{\sigma(k)}=+\infty$.}
+  \reponse{Il s'agit de choisir à chaque étape soit le premier terme $\frac{1}{2n-1}$ non encore sélectionné soit le premier terme $\frac{-1}{2n}$ non encore sélectionné.
+
+  A chaque étape, on prend un nouveau terme $\frac{1}{2n-1}$ lorsque $S_n\leq x$, et un nouveau terme $\frac{-1}{2n}$ sinon.
+
+  On vérifie de façon analogue au 6) que la série ainsi construite comprend \emph{tous} les termes $\frac{(-1)^n}{n}$ et converge vers $x$.}
+\end{enumerate}
+}
