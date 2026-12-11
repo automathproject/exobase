@@ -91,11 +91,12 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
 | Opus 07 « Algèbre linéaire » (exercices A à F en un seul exercice à 18 questions) | `opus07` | 1 | 1 | 1 |
 | Opus 08 « Matrices compagnons et endomorphismes cycliques » (un exercice à 5 questions) | `opus08` | 1 | 1 | 1 |
 | Opus 09 « Polynômes orthogonaux » (un exercice à 5 questions) | `opus09` | 1 | 1 | 1 |
+| Opus 10 « Matrices symétriques réelles » (un exercice à 6 questions) | `opus10` | 1 | 1 | 1 |
 
 ### Restants, dans l'ordre prévu
 
-1. Opus 10 à 17, bis compris (`../opus/`) :
-   10 matrices symétriques, 11 réduction des endomorphismes
+1. Opus 11 à 17, bis compris (`../opus/`) :
+   11 réduction des endomorphismes
    réels, 12 permutations de termes, 13 Stone-Weierstrass + Ehrenfest,
    14 fonction caractéristique et théorème de Lévy, 14 bis espérance
    conditionnelle (`opus_14_Wald`), 14 bis probas (`opus_14_bis_probas.pdf`,
@@ -119,6 +120,10 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
   (`../compositions/revision%2001.pdf`, `revision%2001c.pdf`,
   `revision%2002.pdf`, `revision%2002c.pdf`) : erreur 404 le 11 décembre
   2026. À réessayer.
+
+- « Opus 10 bis : adjoint d'un endomorphisme + corrigé » : simple texte sur
+  devoirs.html (12 décembre 2026), sans lien vers un PDF. À importer s'il est
+  publié.
 
 ### Exclus
 

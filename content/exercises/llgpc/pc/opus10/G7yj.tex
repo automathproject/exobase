@@ -1,0 +1,141 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 10 (« Matrices symétriques réelles »), exercice 1
+\uuid{G7yj}
+\titre{Matrices symétriques réelles : norme de Frobenius, racine carrée, réduction simultanée, décomposition polaire}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Endomorphisme particulier}
+\sousChapitre{Endomorphisme auto-adjoint}
+\theme{norme euclidienne tr(AᵀA), matrices orthogonales, théorème spectral, matrices symétriques positives, racine carrée symétrique positive, unicité, réduction simultanée, décomposition polaire, décomposition en valeurs singulières}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.endomorphismes-euclidiens.b, pc.endomorphismes-euclidiens.d, psi.endomorphismes-euclidien.b, psi.endomorphismes-euclidien.f, pc.complements-espaces-vectoriels.c, psi.complements-espaces-vectoriels.c}
+
+\contenu{
+\begin{enumerate}
+  \item \question{Pour $A\in\mathcal{M}_n(\R)$, on considère la norme euclidienne $N(A)=\sqrt{\operatorname{tr}(A^TA)}=\sqrt{\sum_{i=1}^n\sum_{j=1}^n(a_{ij})^2}$.
+  \begin{enumerate}
+    \item Soit $A\in\mathcal{M}_n(\R)$. Montrer que pour toutes matrices orthogonales $U$ et $V\in O_n(\R)$, on a $N(UAV)=N(A)$.
+    \item Soit $u\in\mathcal{L}(E)$, où $E$ espace euclidien. Soient $\mathcal{B}=(e_1,\dots,e_n)$ et $\mathcal{B}'=(f_1,\dots,f_n)$ des BON de $E$.
+
+    On pose $A=\operatorname{Mat}_{\mathcal{B}}u$. Montrer que $\operatorname{tr}(A^TA)$ ne dépend pas du choix de $\mathcal{B}$, et on le note $\Delta(u)$.
+
+    Montrer que $\sum_{i=1}^n\sum_{j=1}^n\left\langle f_i,u(e_j)\right\rangle^2=\Delta(u)$. En particulier, la somme ne dépend pas du choix de $\mathcal{B}$ et $\mathcal{B}'$.
+  \end{enumerate}}
+  \reponse{Pour toute matrice $A\in\mathcal{M}_n(\R)$, on considère $N(A)=\operatorname{tr}(A^TA)=\sum_{i=1}^n\sum_{j=1}^n(a_{ij})^2$.
+  \begin{enumerate}
+    \item $N(UAV)^2=\operatorname{tr}(V^TA^TU^TUAV)=\operatorname{tr}(V^TA^TAV)=\operatorname{tr}(A^TAVV^T)=\operatorname{tr}(A^TA)=N(A)^2$.
+    \item Si $A'=\operatorname{Mat}_{\mathcal{B}'}u$, alors $A'=U^TAU$, où $U=P_{\mathcal{B}}^{\mathcal{B}'}\in O_n(\R)$, donc par a), $N(A')=N(A)$.
+
+    On a $\delta=\sum_{i=1}^n\sum_{j=1}^n\left\langle f_i,u(e_j)\right\rangle^2=\sum_{j=1}^n\left(\sum_{i=1}^n\left\langle f_i,u(e_j)\right\rangle^2\right)=\sum_{j=1}^n\|u(e_j)\|^2=\sum_{j=1}^n\|A_j\|^2=\operatorname{tr}(A^TA)$.
+
+    \emph{Variante} : $\delta=\operatorname{tr}(B^TB)$, où $B=(\left\langle f_i,u(e_j)\right\rangle)_{1\leq i\leq n,1\leq j\leq n}=U^TA$, où $U=\operatorname{Mat}_{\mathcal{B}}\mathcal{B}'=P_{\mathcal{B}}^{\mathcal{B}'}$.
+
+    Par a), $N(B)=N(U^TA)=N(A)$, donc $\delta=\Delta(u)$.
+  \end{enumerate}}
+  \item \question{On suppose $A\in S_n(\R)$ symétrique, de valeurs propres $\lambda_1,..,\lambda_n$.
+
+  Montrer que $\sum_{i=1}^n\sum_{j=1}^n(a_{ij})^2=\sum_{i=1}^n(\lambda_i)^2$.}
+  \reponse{\emph{Première preuve} : Il existe $U\in O_n(\R)$ telle que $UAU^T=D=\mathrm{Diag}(\lambda_1,\dots,\lambda_n)$.
+
+  Par 1), on a donc $N(UAV)^2=N(D)^2=\sum_{i=1}^n(\lambda_i)^2$.
+
+  \emph{Seconde preuve} : On a $\sum_{i=1}^n\sum_{j=1}^n(a_{ij})^2=\operatorname{tr}(A^TA)=\operatorname{tr}(A^2)$.
+
+  Comme $A$ est semblable à $\mathrm{Diag}(\lambda_1,\dots,\lambda_n)$, alors $A^2$ est semblable à $\mathrm{Diag}(\lambda_1^2,\dots,\lambda_n^2)$. D'où le résultat.}
+  \item \question{Soit $M\in S_n(\R)$ de rang $r$. On note $\lambda_1,\dots,\lambda_r$ les valeurs propres non nulles de $M$.
+
+  Montrer qu'il existe une famille orthonormée $(Z_1,\dots,Z_r)$ de $\R^n$ telle que $M=\sum_{j=1}^r\lambda_jZ_jZ_j^T$.}
+  \reponse{Par le th spectral, il existe $U\in O_n(\R)$ telle que $M=UDU^T$, avec $D=\mathrm{Diag}(\lambda_1,\dots,\lambda_r,0,\dots,0)$.
+
+  On a $D=\sum_{j=1}^r\lambda_jE_{jj}=\sum_{j=1}^r\lambda_jE_jE_j^\perp$, donc $M=\sum_{j=1}^r\lambda_jUE_jE_j^\perp U^T=\sum_{j=1}^r\lambda_jZ_jZ_j^T$, avec $Z_j=UE_j$.
+
+  Comme $U\in O_n(\R)$, alors $(Z_1,\dots,Z_r)$ est orthonormée (comme image par $U$ d'une famille orthonormée)}
+  \item \question{\emph{Racine carrée symétrique positive d'une matrice symétrique positive.}
+  \begin{enumerate}
+    \item Soit $M\in S_n^+(\R)$ une matrice symétrique positive
+
+    Montrer qu'il existe une matrice symétrique positive $S$ telle que $S^2=M$.
+    \item On suppose ici $M\in\in S_n^{++}(\R)$ et $A\in S_n(\R)$. Montrer que $MA$ et $AM$ sont diagonalisables.
+    \item ($\bigstar$) Soit $M\in S_n^+(\R)$ une matrice symétrique positive, et $S\in S_n^+(\R)$ telle que $S^2=M$.
+
+    Montrer que $S$ et $M$ commutent. En déduire que $S$ est unique.
+  \end{enumerate}}
+  \indication{c) Se ramener au cas où $M=\lambda I_n$ en utilisant $SM=MS$.}
+  \reponse{\begin{enumerate}
+    \item On sait qu'il existe $U\in O_n(\R)$ telle que $M=UDU^{-1}=UDU^T$, avec $D=\mathrm{Diag}(\lambda_1,\dots,\lambda_n)$.
+
+    On prend $D_{1/2}=\mathrm{Diag}(\sqrt{\lambda_1},\dots,\sqrt{\lambda_1})$ et $S=UD_{1/2}U^{-1}=UD_{1/2}U^T$
+
+    Comme $C$ est diagonale à valeurs propres $>0$, la matrice $S=UD_{1/2}U^T$ est symétrique définie positive.
+
+    Et on a bien $S^2=U(D_{1/2})^2U^{-1}=UDU^{-1}=M$.
+    \item $M\in S_n^{++}(\R)$. On a ainsi $M=S^2$, avec $S\in S_n^{++}(\R)$.
+
+    $MA$ est semblable à $SAS$ qui est symétrique donc diagonalisable. Donc $MA$ diagonalisable.
+    \item \emph{Cas particulier} : Supposons $S^2=\lambda I_n$, avec $\lambda\geq 0$. b) $S$ est à valeurs propres dans $\{-\sqrt{\lambda},\sqrt{\lambda}\}$.
+
+    Comme $S$ symétrique positive, $S$ admet $\sqrt{\lambda}$ comme unique valeur propre. Comme $S$ diagonalisable, $S=\sqrt{\lambda}\,\mathrm{Id}$.
+
+    \emph{Cas général} : Supposons $S^2=M$. Alors $AM=S^3=MS$, donc $M$ et $S$ commutent.
+
+    Donc les sev propres $E_\lambda$ de $M$ sont stables par $S$. Sur chaque $E_\lambda$, on est ramené à la situation du b).
+
+    D'où l'unique solution $S$ est définie par $S_{|E_\lambda}=\sqrt{\lambda}\,\mathrm{Id}_{|E_\lambda}$ pout toute valeur propre $\lambda$ de $S$.
+  \end{enumerate}}
+  \item \question{Soient $M\in S_n^{++}(\R)$ et $N\in S_n(\R)$.
+  \begin{enumerate}
+    \item Montrer qu'il existe $A\in GL_n(\R)$ telle que $A^TMA=I_n$.
+
+    \emph{Remarque} : Les $A_j$ forment en fait une base orthonormée pour le produit scalaire $\left\langle X,Y\right\rangle=X^TMY=(X\mid MY)$.
+    \item ($\bigstar$) Montrer qu'il existe $P\in GL_n(\R)$ telle que $P^TMP=I_n$ et $P^TNP=D$, où $D$ est diagonale.
+  \end{enumerate}}
+  \indication{b) Considérer $P=AU$, avec $U\in O_n(\R)$ bien choisie.}
+  \reponse{\begin{enumerate}
+    \item (\emph{Remarque} : Immédiat si on sait que $M=B^TB$, avec $B\in GL_n(\R)$. On prend $A=B^{-1}$).
+
+    Il existe $U\in O_n(\R)$ telle que $U^TMU=D$, avec $D=\mathrm{Diag}(\lambda_1,\dots,\lambda_n)$, avec $\lambda_j>0$.
+
+    On prend $A=U{D_{1/2}}^{-1}$, où $D_{1/2}=\mathrm{Diag}(\sqrt{\lambda_1},\dots,\sqrt{\lambda_n})$. On a alors $U^TMU={D_{1/2}}^{-1}\,D\,{D_{1/2}}^{-1}=I_n$.
+
+    \emph{Variante} : On considère le ps $\left\langle X,Y\right\rangle=X^TMY=(X\mid MY)$.
+
+    Par le th spectral, il existe une BON $A=(A_1,\dots,A_n)$ orthonormée pour $\langle\ ,\ \rangle$.
+
+    On a donc $\forall(i,j)$, $A_i^TMA_j=\delta_{ij}$, c'est-à-dire $A^TMA=I_n$.
+    \item La matrice $S=A^TNA$ est symétrique, donc il existe $U\in O_n(\R)$ telle que $U^TSU=D$ diagonale.
+
+    Avec $P=AU$, on a donc d'une part $P^TNP=D$ et d'autre part $P^TMP=U^TU=I_n$.
+  \end{enumerate}}
+  \item \question{\emph{Décomposition polaire d'une matrice.} On note $S_n^{++}(\R)$ l'ensemble des matrices symétriques définies positives.
+
+  Soit $M\in S_n^{++}(\R)$ une matrice symétrique définie positive de valeurs propres $\lambda_1,\dots,\lambda_n$.
+  \begin{enumerate}
+    \item Soit $A\in GL_n(\R)$. En utilisant 4), montrer qu'il existe $S\in S_n^{++}(\R)$ telle que $S^2=A^TA$.
+    \item En déduire qu'il existe $S\in S_n^{++}(\R)$ et $U\in O_n(\R)$ telles que $A=US$.
+
+    \emph{Indication} : Noter que si $(U,S)$ convient, alors on a nécessairement $A^TA=S^2$. D'où l'idée de choisir $S\in S_n^{++}(\R)$ telle que $S^2=A^TA$, puis de montrer que $U=AS^{-1}$ est une matrice orthogonale.
+    \item Montrer qu'il existe $S\in S_n^{++}(\R)$ et $U\in O_n(\R)$ telles que $A=SU$.
+
+    \emph{Terminologie} : \emph{La décomposition $A=SU$ est appelée décomposition polaire} (par analogie avec $\rho e^{i\theta}$).
+    \item \emph{Décomposition en valeurs singulières.} Montrer que toute matrice $A\in GL_n(\R)$ s'écrit sous la forme $A=UDV$, où $U$ et $V$ orthogonales et $D$ diagonale à coefficients réels positifs.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On a $A^TA\in S_n(\R)$, et $\forall X\neq 0$, $\left\langle X,AA^TX\right\rangle=\|AX\|^2>0$, car $AX\neq 0$.
+    \item On sait que $A^TA$ est définie positive, donc par 4), il existe $S\in S_n^{++}(\R)$ telle que $S^2=A^TA$.
+
+    Posons $U=AS^{-1}$. On a $U^TU=(S^{-1})^TA^TAS^{-1}=(S^{-1})^TS^2S^{-1}$.
+
+    Or, comme $S$ est symétrique, il en est de même de $S^{-1}$. En effet, $(S^{-1})^T=(S^T)^{-1}=S^{-1}$.
+
+    Donc $U^TU=(S^{-1})S^2S^{-1}=I_n$. D'où $U\in O_n(\R)$, et on a bien $A=US$.
+    \item On a $A^T\in GL_n(\R)$. Par b), $A^T$ s'écrit $SU$, donc $A=U^{-1}S$, d'où le résultat, car $U^{-1}\in O_n(\R)$.
+    \item Par c), $A=US$, avec $S$ symétrique réelle (positive) et $U\in O_n(\R)$.
+
+    Par le th spectral, $S=V^TDV$ avec $D$ diagonale et $V$ orthogonale.
+
+    Donc on obtient $A=WDV$, avec $W=UV^T\in O_n(\R)$ comme produit de matrices orthogonales.
+  \end{enumerate}}
+\end{enumerate}
+}
