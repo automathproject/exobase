@@ -1,0 +1,30 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 01 (« Inégalités »), exercice A (début du sujet Centrale 2024)
+\uuid{New5}
+\titre{Inégalité triangulaire pour un produit de facteurs 1 + zₖ}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Autre}
+\theme{module, produit, inégalité triangulaire, récurrence}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pcsi.nombres-complexes.b, pcsi.calcul-algebrique-trigonometrie.a}
+
+\contenu{
+\texte{(\emph{début sujet Centrale 2024}) Soient des nombres complexes $z_1,\dots,z_n$.}
+\question{Montrer que $|\prod_{k=1}^n(1+z_k)-1|\leq\prod_{k=1}^n(1+|z_k|)-1$.}
+\reponse{\emph{Première preuve} : Par récurrence sur $n$. On pose $A_n=\prod_{k=1}^n(1+z_k)-1$.
+
+On a $(1+z_{n+1})A_n=\prod_{k=1}^{n+1}(1+z_k)-(1+z_{n+1})=A_{n+1}-z_{n+1}$.
+
+Donc
+\[ |A_{n+1}|\leq(1+|z_{n+1}|)\,|A_n|+|z_{n+1}|\leq\prod_{k=1}^{n+1}(1+|z_k|)-1-|z_{n+1}|+|z_{n+1}|=\prod_{k=1}^{n+1}(1+|z_k|)-1. \]
+
+\emph{Seconde preuve} : $\prod_{k=1}^n(1+z_k)-1$ est une somme de termes de la forme $\prod_{i\in I}z_i$.
+
+Et $\prod_{k=1}^n(1+|z_k|)-1$ est la même somme, mais en remplaçant $\prod_{i\in I}z_i$ par $\prod_{i\in I}|z_i|$.
+
+Or, on a $\left|\prod_{i\in I}z_i\right|\leq\prod_{i\in I}|z_i|$. Donc par inégalité triangulaire, $|\prod_{k=1}^n(1+z_k)-1|\leq\prod_{k=1}^n(1+|z_k|)-1$.}
+}

@@ -1,0 +1,37 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 01 (« Inégalités »), exercice E
+\uuid{PBsb}
+\titre{Irrationalité de e}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Propriétés de R}
+\sousChapitre{Les rationnels}
+\theme{irrationalité, nombre e, inégalité de Taylor-Lagrange, partie entière}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pcsi.integration.e, pcsi.raisonnement-vocabulaire-ensembliste.c}
+
+\contenu{
+\begin{enumerate}
+  \item \question{On considère $e=\sum_{n=0}^{+\infty}\dfrac{1}{n!}$. Montrer que pour tout $n\in\N$, il existe un entier $A_n$ tel que
+  \[ A_n<n!e\leq A_n+\frac{e}{n+1}. \]
+
+  \emph{Remarque} : On rappelle aussi l'inégalité de Taylor-Lagrange :
+  \[ \left|f(x)-\sum_{k=0}^n f^{(k)}(0)\frac{x^k}{k!}\right|\leq\frac{|x|^{n+1}}{(n+1)!}\sup_{(0,x]}\left|f^{(n+1)}\right|. \]}
+  \reponse{On applique l'inégalité de Taylor-Lagrange à la fonction $\exp$ sur $[0,1]$.
+
+  On a donc $0<e-\sum_{k=0}^n\dfrac{1}{k!}\leq\dfrac{1^{n+1}}{(n+1)!}\sup_{[0,1]}\exp^{(n+1)}=\dfrac{e}{(n+1)!}$.
+
+  (\emph{Variante} :
+  \[ e-\sum_{k=0}^n\frac{1}{k!}=\sum_{k=n+1}^{+\infty}\frac{1}{k!}=\frac{1}{(n+1)!}\left(\frac{1}{n+2}+\frac{1}{(n+2)(n+3)}+\dots\right)\leq\frac{e}{(n+1)!}.) \]
+
+  Or, $\sum_{k=0}^n\dfrac{1}{k!}=\dfrac{A_n}{n!}$ où $A_n=\sum_{k=0}^n\dfrac{n!}{k!}$ est un entier naturel.
+
+  On a donc bien $\dfrac{A_n}{n!}<e\leq\dfrac{A_n}{n!}+\dfrac{e}{(n+1)!}$, c'est-à-dire $A_n<n!e\leq A_n+\dfrac{e}{n+1}$.}
+  \item \question{En déduire que $e$ est irrationnel.}
+  \reponse{Supposons par l'absurde $e=\dfrac{p}{q}$. Pour $n\geq q$, on a donc $n!e\in\N$.
+
+  Et pour $n$ assez grand, on a en plus $\dfrac{e}{n+1}<1$. Par 1), $A_n<n!e<A_n+1$, ce qui contredit $n!e$ entier.}
+\end{enumerate}
+}

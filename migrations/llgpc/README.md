@@ -1,0 +1,103 @@
+# Source llgpc : devoirs de la PC*3 du lycée Louis-le-Grand
+
+Devoirs de mathématiques de la PC*3 du lycée Louis-le-Grand, année 2026-2027,
+publiés sur <https://le-meilleur-des-mondes.lescigales.org/devoirs/devoirs.html>
+(page en ISO-8859-1) : TD hebdomadaires avec corrigé, compositions, révisions,
+« Opus » (problèmes longs), feuilles d'été et TD d'oraux ; les sujets d'oraux
+« pour amateurs » sont sur
+<https://le-meilleur-des-mondes.lescigales.org/devoirs/devoirs_bis.html>.
+Niveau PC, valable en grande partie pour la PSI.
+
+## Transcription (conversion commencée le 11 décembre 2026)
+
+Les sources LaTeX ne sont pas publiées (PDF compilés par pdfTeX). Comme pour
+la source `llg`, les PDF sont rendus en images (130 dpi, 260-300 dpi pour les
+passages délicats) et transcrits exercice par exercice au format
+`content/FORMAT.md`, en relisant chaque formule sur l'image ; le texte de
+`pdftotext` ne sert qu'aux mots.
+
+- Un dossier par document : `content/exercises/llgpc/pc/<document>/<uuid>.tex`
+  (`td01` à `td12`, puis `composition01`, `revision01`, `opus01`, `ete2026`,
+  `oraux01`…). Un TD est découpé en un fichier par exercice (A, B, C…) ; un
+  Opus ou un problème long reste un seul exercice à plusieurs questions, avec
+  son préambule en `\texte{}`.
+- Première ligne de chaque fichier :
+  `% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), <document> (« titre »), exercice <n>`,
+  avec l'origine quand l'enseignant la donne (« début du sujet Centrale 2024 »).
+- Énoncés recopiés tels quels. Seules retouches : accents sur les capitales,
+  orthographe évidente, `\circ`, questions « 1) », « a) » en `enumerate`,
+  longues formules en formule affichée `\[ \]`. `\left( … \right)` est gardé.
+  Les coquilles de sens sont conservées et listées dans `manifeste.json`.
+- Corrigé publié par l'enseignant (fichier `_c.pdf` ou `c.pdf`) : en
+  `\reponse` sous chaque question correspondante ; indications : en
+  `\indication`. Aucune solution n'est rédigée ailleurs.
+- Pas de niveau de difficulté dans les documents : `\difficulte{}` est vide,
+  sauf pour les exercices « supplémentaires (★) » des TD, en `\difficulte{3}`.
+- `\auteur{PC*3 Louis-le-Grand}` (l'enseignant n'est pas nommé sur le site),
+  `\organisation{Lycée Louis-le-Grand}`, `\niveau{L2}`,
+  `\datecreate{2026-12-12}`.
+- `\cpge{}` : nœuds du programme PC, plus le nœud PSI correspondant quand la
+  notion figure aussi au programme PSI. Les exercices de révision qui ne
+  portent que sur des notions de première année (TD 01 notamment) sont
+  rattachés au programme PCSI, faute de nœud PC pertinent ; c'est signalé dans
+  le manifeste. Les notions hors programme sont rattachées au nœud le plus
+  proche et signalées. Rattachements faits à la main, sans outil d'IA.
+
+Les PDF ne sont pas versionnés : ils sont téléchargés dans `sources/raw/llgpc/`,
+que le `.gitignore` local de ce dossier exclut entièrement. Le site limite le
+débit (erreurs 429) : télécharger un PDF à la fois, avec une pause d'une minute.
+
+`manifeste.json` donne pour chaque exercice son document, son numéro dans le
+document, son titre, sa rubrique (titre de l'exercice dans le TD), la présence
+d'un corrigé ou d'indications et les remarques de transcription ;
+`content/provenance/llgpc.json` donne les adresses des PDF. Les deux fichiers
+sont produits par `maj_manifeste.py` (voir son en-tête) à partir des
+exercices, de la table `DOCUMENTS` du script et d'un fichier de lot donnant
+rubriques et remarques.
+
+Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc/<document>`.
+
+## Avancement
+
+### Faits
+
+| Document | Dossier | Exercices | Corrigés | Indications |
+| --- | --- | --- | --- | --- |
+| TD 01 « Inégalités » | `td01` | 6 | 5 | 0 |
+
+### Restants, dans l'ordre prévu
+
+1. TD 02 à TD 12 (`devoirs/NN_*.pdf` + `_c.pdf`).
+2. Compositions 01 à 03 (`../compositions/composition%200N.pdf` + `c.pdf`),
+   Révisions 1 (Galton-Watson) et 2 (développements eulériens).
+3. Opus 01 à 17, bis compris (`../opus/`) : 01 logique, 02 récurrence,
+   03 combinatoire, 03 bis systèmes de numération, 04 racines des polynômes,
+   04 bis dérivation discrète, 05 transformation d'Abel, 05 bis convexes
+   (lien sans libellé), 06 intégrales paramétrées, 06 bis intégrale de
+   Dirichlet, 07 algèbre linéaire, 08 matrices compagnons, 09 polynômes
+   orthogonaux, 10 matrices symétriques, 11 réduction des endomorphismes
+   réels, 12 permutations de termes, 13 Stone-Weierstrass + Ehrenfest,
+   14 fonction caractéristique et théorème de Lévy, 14 bis espérance
+   conditionnelle (`opus_14_Wald`), 14 bis probas (`opus_14_bis_probas.pdf`,
+   lien sans libellé), 15 théorème d'Abel, 16 théorème de Poincaré,
+   17 fonctions harmoniques.
+4. Été 2026 (`../ete/00_ete2026_exemples.pdf` + corrigé,
+   `../ete/00_ete2026.pdf` + indications), interrogation 12
+   (`../interros2025-2026/interro12.pdf` + corrigé), TD oraux 00 à 08
+   (`../devoirs_oraux/`, sans corrigé).
+5. Oraux séries 01 à 29 de `devoirs_bis.html` (`oraux/oral_NN_*.pdf` +
+   corrigés).
+
+### Exclus
+
+- Composition 04 = sujet Mines PSI 2017 (`../concours/mines_PSI_2017.pdf` et
+  corrigé) : sujet de concours recopié.
+- Devoir 1 = partie I du sujet de l'X 2014 (son lien pointe d'ailleurs vers
+  `06_matrices_c.pdf`).
+- Révision 3 « lois de Poisson » = sujet Mines PC (`../compositions/revision%2003.pdf`).
+- Résumé de cours `../rev_26/cours_probas.pdf` (pas des exercices).
+- Doublons de liens à comparer au moment du lot Opus :
+  `opus/opus_02_recurrence.pdf` (sans `../`), `opus_10_matrices%20compagnons.pdf`
+  et `opus_11_polynomes%20orthogonaux.pdf` (anciennes numérotations des Opus 08
+  et 09 ?), lien sans libellé `04_bis_norme_convexe.pdf` (erreur 404).
+- Pages d'actualité (planning, interrogation de la semaine).

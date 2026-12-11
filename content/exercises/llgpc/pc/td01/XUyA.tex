@@ -1,0 +1,33 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 01 (« Inégalités »), exercice D
+\uuid{XUyA}
+\titre{Fonction orthogonale à toutes les fonctions C¹ nulles en 0 et 1}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{intégrale, fonction continue positive, intégration par parties, équation différentielle}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pcsi.integration.b, pcsi.techniques-calcul-primitives.b}
+
+\contenu{
+\texte{On note $E$ le $\R$-espace vectoriel des fonctions $g$ de classe $C^1$ sur $[0,1]$ vérifiant $g(0)=g(1)=0$.}
+\begin{enumerate}
+  \item \question{Soit $f:[0,1]\to\R$ continue et $n\in\N$. On suppose que $\forall g\in E$, $\int_0^1 f(t)g(t)\,dt=0$.
+
+  Montrer que $f$ est identiquement nulle.}
+  \reponse{Supposons par l'absurde $f$ non nulle. Quitte à considérer $-f$, on peut supposer qu'il existe $x_0\in[0,1]$ tel que $f(x_0)>0$. Par continuité, il existe alors un intervalle $[a,b]\subset[0,1]$ d'intérieur non vide (c'est-à-dire $a<b$) tel que $\forall x\in[a,b]$, $f(x)>0$.
+
+  Il existe une fonction $g$ de classe $C^1$ strictement positive sur $[a,b]$ et nulle en dehors de $[a,b]$. On peut prendre $g(x)=(x-a)^2(b-x)^2$ si $x\in[a,b]$, et $0$ sinon.
+
+  On a alors $\int_0^1 f(t)g(t)\,dt=\int_a^b f(t)g(t)\,dt>0$, ce qui contredit l'hypothèse.}
+  \item \question{Soit $f:[0,1]\to\R$ de classe $C^1$. On suppose que $\forall g\in E$, $\int_0^1 f(t)(g'(t)+g(t))\,dt=0$.
+
+  Montrer qu'il existe $\lambda\in\R$ telle que $\forall x\in[0,1]$, $f(x)=\lambda\exp(x)$.}
+  \reponse{Par IPP, on a $\forall g\in E$, $\int_0^1 f(t)g'(t)\,dt=-\int_0^1 f'(t)g(t)\,dt$, donc $\forall g\in E$, $\int_0^1(f(t)-f'(t))g(t)\,dt=0$.
+
+  Par \textbf{1)}, $f=f'$, donc il existe $\lambda\in\R$ telle que $\forall x\in[0,1]$, $f(x)=\lambda\exp(x)$.}
+\end{enumerate}
+}
