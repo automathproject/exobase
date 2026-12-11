@@ -1,0 +1,196 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 06 (« Intégrales dépendant d'un paramètre »), exercice 1
+\uuid{wyIn}
+\titre{Intégrales dépendant d'un paramètre : convergence dominée, Dirichlet, Frullani, ∫ sin t/(x + t), ∫ u/(eᵘ − 1)}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégrale impropre}
+\theme{théorème de convergence dominée, continuité et dérivation sous l'intégrale, transformée de Laplace, intégrale de Dirichlet, intégrale de Frullani, intégrale semi-convergente, intégration terme à terme, ζ(2)}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.integration.c, pc.integration.d, pc.integration.e, pc.integration.f, psi.integration.c, psi.integration.d, psi.integration.e, psi.integration.f}
+
+\contenu{
+\begin{enumerate}
+  \item \texte{\textbf{Exercice A. Exemples d'utilisations du théorème de convergence dominée}
+
+  On pose $\forall x\geq 0$, $f(x)=\int_0^{+\infty}\dfrac{e^{-u}}{\sqrt{u+x}}\,du$ et $\forall x>0$, $L(x)=\int_0^{+\infty}\dfrac{e^{-tx}}{\sqrt{1+t}}\,dt$ (transformée de Laplace)}
+  \question{\begin{enumerate}
+    \item Montrer que $f$ est continue sur $[0,+\infty[$.
+    \item Montrer que $f(x)\sim\dfrac{1}{\sqrt{x}}$ lorsque $x$ tend vers $+\infty$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On considère $h:]0,+\infty[\times]0,+\infty[\to\R$ définie par $h(x,u)=\dfrac{e^{-u}}{\sqrt{u+x}}$.
+
+    L'application $h$ est continue, et donc a fortiori :
+
+    - Pour tout $x\geq 0$, l'application $h:u\to h(x,u)$ est continue par morceaux sur $]0,+\infty[$.
+
+    - Pour tout $u>0$, l'application $h:x\to h(x,u)$ est continue sur $]0,+\infty[$.
+
+    D'autre part, l'hypothèse de domination (uniforme en $x$) est vérifiée :
+
+    - Pour tout $x\geq 0$, on a : $\forall u>0$, $\dfrac{e^{-u}}{\sqrt{u+x}}\leq\dfrac{e^{-u}}{\sqrt{u}}=\varphi(u)$, et $\varphi$ est intégrable sur $]0,+\infty[$.
+
+    En effet, $\varphi(u)\sim\dfrac{1}{\sqrt{u}}$ en $u=0^+$ et $\varphi(u)\leq e^{-u}$ pour $u$ assez grand. Donc $f$ est continue sur $[0,+\infty[$.
+    \item On a $\forall x>0$, $f(x)=\dfrac{1}{\sqrt{x}}J(x)$, où $J(x)=\int_0^{+\infty}\dfrac{e^{-u}}{\sqrt{1+\frac{u}{x}}}\,du$ lorsque $x$ tend vers $+\infty$.
+
+    On a $\forall x>0$, $\forall u>0$, $\dfrac{e^{-u}}{\sqrt{1+\frac{u}{x}}}\leq e^{-u}=\psi(u)$, et $\psi$ est intégrable sur $]0,+\infty[$.
+
+    En appliquant le théorème de convergence dominée, on a pour toute suite $(x_n)_{n\in\N}$ tendant vers $+\infty$ :
+    \[ \lim_{n\to+\infty}J(x_n)=\int_0^{+\infty}\frac{e^{-u}}{\sqrt{1+0}}\,du=\int_0^{+\infty}e^{-u}\,du=1 \]
+    Donc, par caractérisation séquentielle, on obtient $\lim_{x\to+\infty}J(x)=1$, c'est-à-dire $f(x)\sim_{+\infty}\dfrac{1}{\sqrt{x}}$.
+  \end{enumerate}}
+  \item \question{On donne $f(0)=\Gamma\left(\dfrac{1}{2}\right)=\sqrt{\pi}$. Déterminer un équivalent de $L(x)$ en $x=0^+$ et en $x=+\infty$.}
+  \reponse{Soit $x>0$. L'idée est d'utiliser le changement de variable $u=tx$.
+
+  On a alors $L(x)=\dfrac{1}{x}\int_0^{+\infty}\dfrac{e^{-u}}{\sqrt{1+\frac{u}{x}}}\,du=\dfrac{1}{x}J(x)$. On déduit de 1) b) que $L(x)\sim_{+\infty}\dfrac{1}{x}$.
+
+  Mais on a aussi $L(x)=\dfrac{1}{\sqrt{x}}\int_0^{+\infty}\dfrac{e^{-u}}{\sqrt{x+u}}\,du=\dfrac{1}{\sqrt{x}}f(x)$.
+
+  D'autre part, on sait par 1) a) que $f$ est continue en $0$. Comme $f(0)=\sqrt{\pi}$, alors $f(x)\sim\sqrt{\pi}=f(0)$ en $x=0$.
+
+  On en conclut que $L(x)\sim\sqrt{\dfrac{\pi}{x}}$ en $x=0^+$.}
+  \item \texte{\textbf{Exercice B. Calcul de l'intégrale de Dirichlet.} On pose $f(x)=\int_0^{+\infty}\dfrac{1-\cos t}{t^2}\,e^{-xt}\,dt$.}
+  \question{Justifier que $\sup_{t>0}\left(\dfrac{1-\cos t}{t}\right)\leq 1$ et que $\sup_{t>0}\left(\dfrac{1-\cos t}{t^2}\right)=\dfrac{1}{2}$.}
+  \reponse{- On applique l'inégalité des accroissement finis : $\forall t\geq 0$, $1-\cos t\leq t\,\sup(|\cos'|)=t$.
+
+  Ainsi $\forall t>0$, $\left(\dfrac{1-\cos t}{t}\right)\leq 1$. Donc $\sup_{t>0}\left(\dfrac{1-\cos t}{t}\right)$ existe et est $\leq 1$.
+
+  - On applique l'inégalité de Taylor-Lagrange à l'ordre 2 : $\forall t\geq 0$, $1-\cos t\leq\frac{1}{2}t^2\,\sup(|\cos''|)=\frac{1}{2}t^2$.
+
+  Ainsi $\forall t>0$, $\left(\dfrac{1-\cos t}{t^2}\right)\leq\dfrac{1}{2}$. Comme $\lim_{t\to 0}\left(\dfrac{1-\cos t}{t^2}\right)=\dfrac{1}{2}$, alors $\dfrac{1}{2}$ est la borne sup.
+
+  \emph{Remarque} : Toute fonction continue sur $]0,+\infty[$ et convergeant en $0^+$ et en $+\infty$ est nécessairement bornée. D'où on retrouve l'existence des bornes sup.}
+  \item \question{Montrer que $f$ est définie et continue sur $[0,+\infty[$.}
+  \reponse{On pose $\forall x\in[0,+\infty[\times]0,+\infty[$, $g(x,t)=\dfrac{1-\cos t}{t^2}\,e^{-xt}$.
+
+  - Pour tout $t>0$, l'application $x\longmapsto g(x,t)$ est continue.
+
+  - On a $1-\cos t\sim\frac{1}{2}t^2$ en $t=0$ et $1-\cos t=O_{+\infty}(1)$. Donc $g(x,t)\sim_{t=0}\frac{1}{2}$ et $g(x,t)=O_{t=+\infty}(e^{-xt})$.
+
+  Pour tout $x\geq 0$, $t\longmapsto g(x,t)$ est intégrable sur $]0,+\infty[$.
+
+  - Propriété de domination : $\forall x\in[0,+\infty[$, $|g(x,t)|\leq\varphi(t)=\frac{1-\cos t}{t^2}$ qui est intégrable sur $]0,+\infty[$.
+
+  On en déduit que $f$ est continue sur $[0,+\infty[$.}
+  \item \question{Montrer que $f$ est de classe $C^2$ sur $]0,+\infty[$, et que $\forall x>0$, $f''(x)=\dfrac{1}{x}-\dfrac{x}{1+x^2}$.}
+  \reponse{- Pour tout $t>0$, l'application $x\longmapsto g(x,t)$ est de classe $C^\infty$, et
+  \[ \frac{\partial g}{\partial x}(x,t)=-\frac{1-\cos t}{t}\,e^{-xt}\quad\text{et}\quad\frac{\partial^2g}{\partial x^2}(x,t)=(1-\cos t)\,e^{-xt} \]
+  - Pour tout $x>0$, $t\longmapsto\frac{\partial g}{\partial x}(x,t)$ et $t\longmapsto\frac{\partial^2g}{\partial x^2}(x,t)$ sont intégrables sur $]0,+\infty[$.
+
+  - Propriété de domination : Pour $a>0$, on a $\forall x\in[a,+\infty[$,
+  \[ \left|\frac{\partial^2g}{\partial x^2}(x,t)\right|\leq\varphi(t)=2e^{-at}\text{, et }\varphi\text{ est bien intégrable sur }]0,+\infty[ \]
+  On en déduit que $f$ est de classe $C^2$ sur $[0,+\infty[$, et que $\forall x>0$, $f''(x)=\int_0^{+\infty}(1-\cos t)e^{-xt}$.
+
+  Or, $\int_0^{+\infty}(1-e^{it})e^{-xt}\,dt=\dfrac{1}{x}-\dfrac{1}{x-i}$, donc $f''(x)=\mathrm{Re}\left(\dfrac{1}{x}-\dfrac{1}{x-i}\right)=\dfrac{1}{x}-\dfrac{x}{1+x^2}$.}
+  \item \question{Montrer que $f$ et $f'$ convergent vers $0$ en $+\infty$.}
+  \reponse{On pourrait utiliser la convergence dominée. Mais une majoration directe convient et on conclut par pincement :
+
+  $|f(x)|\leq\int_0^{+\infty}\dfrac{1}{2}e^{-xt}\,dt=\dfrac{1}{2x}$ et $|f'(x)|\leq\int_0^{+\infty}e^{-xt}\,dt\leq\dfrac{1}{x}$.}
+  \item \question{Déterminer les primitives sur $]0,+\infty[$ des fonctions $x\longmapsto\ln x$ et $x\longmapsto\ln(x^2+1)$.
+
+  On en déduit (\emph{admis ici}) que $\forall x>0$, $f(x)=x\ln x-\dfrac{1}{2}x\ln(x^2+1)-\arctan x+\dfrac{\pi}{2}$.}
+  \reponse{$\int\ln x=x\ln x-x+K$ et $\int\ln(x^2+1)\,dx=x\ln(x^2+1)-2\int\dfrac{x^2}{x^2+1}\,dx$.
+
+  Comme $\dfrac{x^2}{x^2+1}=1-\dfrac{1}{x^2+1}$, on obtient $\int\ln(x^2+1)\,dx=x\ln(x^2+1)-2x+2\arctan x+K$.}
+  \item \question{Déduire des questions précédentes que $\int_0^{+\infty}\dfrac{1-\cos t}{t^2}\,dt=\dfrac{\pi}{2}$.}
+  \reponse{On sait par 1) que $f$ est continue en $0$.
+
+  Par la formule admise au 4), on obtient donc $f(0)=\lim_{x\to 0}f(x)=\dfrac{\pi}{2}$.}
+  \item \texte{\textbf{Exercice C}
+
+  Pour $x$ et $y>0$, on pose $I(x,y)=\int_0^{+\infty}\dfrac{e^{-yt}-e^{-xt}}{t}\,dt$.}
+  \question{Justifier l'existence de $I(x,y)$.}
+  \reponse{Soient $x$ et $y>0$. Posons $g:]0,+\infty[\to\R$ $t\longmapsto\dfrac{e^{-yt}-e^{-xt}}{t}$.
+
+  Lorsque $t$ tend vers $0^+$, on a $e^{-yt}-e^{-xt}=(x-y)t+\mathfrak{o}\left(t\right)$, donc $g(t)=(x-y)+\mathfrak{o}\left(1\right)$.
+
+  Lorsque $t$ tend vers $+\infty$, $e^{-yt}$ et $e^{-xt}$ sont en $O_{+\infty}\left(\dfrac{1}{t^2}\right)$. Donc $g$ est intégrable et $I(x,y)$ existe.}
+  \item \question{Démontrer que $\dfrac{\partial I}{\partial x}(x,y)=\dfrac{1}{x}$ et en déduire $I(x,y)=\ln\left(\dfrac{x}{y}\right)$.}
+  \reponse{Pour calculer $I(x,y)$, on utilise (en le justifiant) : $\dfrac{\partial I}{\partial x}(x,y)=\int_0^{+\infty}e^{-xt}\,dt=\dfrac{1}{x}$.
+
+  En effet, fixons $y$, et considérons $f(x,t)=\dfrac{e^{-yt}-e^{-xt}}{t}$. On a $\dfrac{\partial f}{\partial x}(x,t)=e^{-xt}$.
+
+  Pour tout $\alpha>0$, on a $\forall x\in[\alpha,+\infty[$, $\forall t>0$, $|f(x,t)|\leq e^{-\alpha t}=\varphi(t)$.
+
+  L'application $\varphi:t\longmapsto e^{-\alpha t}$ est intégrable sur $]0,+\infty[$.
+
+  Donc l'hypothèse de domination (uniforme) est vérifiée sur tout intervalle $[\alpha,+\infty[$, avec $\alpha>0$.
+
+  On en déduit que $x\longmapsto I(x,y)$ est de classe $C^1$, et que $\dfrac{\partial I}{\partial x}(x,y)=\int_0^{+\infty}\dfrac{\partial f}{\partial x}(x,t)\,dt=\int_0^{+\infty}e^{-xt}\,dt=\dfrac{1}{x}$.
+
+  On en déduit que $I(x,y)=\ln x+K(y)$, où $K(y)$ est une constante par rapport à $x$ (puisqu'on intègre à $y$ fixé).
+
+  Or, on a par ailleurs $I(x,x)=0$ pour tout $x>0$, donc $K(x)=-\ln x$. On en conclut que $I(x,y)=\ln(x)-\ln(y)$.}
+  \item \texte{\textbf{Exercice D}
+
+  On considère $\forall x>0$, $f(x)=\int_0^{+\infty}\dfrac{\sin(t)}{x+t}\,dt$.}
+  \question{Montrer que $f$ est définie et continue sur $]0,+\infty[$.}
+  \reponse{\textbf{Les intégrales sont semi-convergentes, donc on ne peut pas utiliser le th de cv dominée}
+
+  L'idée est de se ramener par IPP à des intégrales absolument convergentes.
+
+  On a $\int_0^A\dfrac{\sin t}{x+t}\,dt=\left[\dfrac{1-\cos t}{x+t}\right]_0^{+\infty}+\int_0^A\dfrac{1-\cos t}{(x+t)^2}\,dt$. Donc $f(x)=\int_0^{+\infty}\dfrac{1-\cos t}{(x+t)^2}\,dt$.
+
+  D'où l'existence de $f(x)$, et la continuité se déduit du th de continuité des intégrales paramétrées :
+
+  En particulier, la propriété de domination est : $0\leq\dfrac{1-\cos t}{(x+t)^2}\leq\varphi(t)=\dfrac{1-\cos t}{t^2}$ intégrable sur $]0,+\infty[$.}
+  \item \question{Montrer que $\lim_{x\to 0}f(x)=\int_0^{+\infty}\dfrac{\sin(t)}{t}\,dt$ et que $\lim_{x\to+\infty}f(x)=0$.}
+  \reponse{On applique en $0$ et en $+\infty$ le th de cv dominée pour un paramètre continu à $f(x)=\int_0^{+\infty}\dfrac{1-\cos t}{(x+t)^2}\,dt$.
+
+  On utilise la domination par le fonction intégrable $\varphi$ définie au 1).
+
+  \textbf{Autre méthode} (moins générale que la preuve précédente)
+
+  On a $\forall x>0$, $f(x)=\int_0^{+\infty}\dfrac{\sin t}{x+t}\,dt=\int_x^{+\infty}\dfrac{\sin(u-x)}{u}\,du=\int_x^{+\infty}\dfrac{\sin(u)\cos(x)-\cos(u)\sin(x)}{u}\,du$.
+
+  Donc $\forall x>0$, $f(x)=\cos(x)\int_x^{+\infty}\dfrac{\sin(u)}{u}\,du-\sin(x)\int_x^{+\infty}\dfrac{\cos(u)}{u}\,du$.
+
+  La fonction $x\longmapsto\int_x^{+\infty}\dfrac{\sin(u)}{u}\,du$ est continue sur $[0,+\infty[$ (et même $C^1$), comme primitive de la fonction continue $u\longmapsto\dfrac{\sin(u)}{u}$ prolongée par continuité en $0$. Et elle converge vers $0$ en $+\infty$.
+
+  Et la fonction $x\longmapsto\int_x^{+\infty}\dfrac{\cos(u)}{u}\,du$ est continue sur $]0,+\infty[$, et converge vers $0$ en $+\infty$.
+
+  La seule propriété délicate à prouver est $\lim_{x\to 0,x>0}\sin(x)\int_x^{+\infty}\dfrac{\cos(u)}{u}\,du=0$.
+
+  Or, par IPP, $\left|\int_x^1\dfrac{\cos(u)}{u}\,du\right|\leq\int_x^1\dfrac{du}{u}=-\ln x$, donc $\sin(x)\int_x^{+\infty}\dfrac{\cos(u)}{u}\,du=O(x\ln x)$, d'où le résultat.}
+  \item \texte{\textbf{Exercice E}}
+  \question{Pour $x\geq 0$ et $n\in\N^*$, on pose $f_n(x)=\dfrac{1}{1+x+\dots+x^{n-1}}$. Montrer que $\lim_{n\to+\infty}f_n(x)=\begin{cases}1-x\text{ si }x\in[0,1]\\0\text{ si }x>1\end{cases}$}
+  \reponse{On a $f_n(x)=\dfrac{x-1}{x^n-1}$ si $x\neq 1$, et $f(1)=n$. Donc $\lim_{n\to+\infty}f_n(x)=\begin{cases}1-x\text{ si }x\in[0,1]\\0\text{ si }x>1\end{cases}$}
+  \item \question{On pose $I_n=\int_0^1\dfrac{dx}{1+x+x^2+\dots+x^n}$ et $J_n=\int_1^{+\infty}\dfrac{dx}{1+x+x^2+\dots+x^{n-1}}$.
+
+  Déterminer $\lim_{n\to+\infty}I_n$ et $\lim_{n\to+\infty}J_n$.}
+  \reponse{\begin{enumerate}
+    \item Pour $I_n$, on utilise la domination : $0\leq f_n(x)\leq 1=\varphi(x)$, avec $\varphi$ intégrable sur $[0,1]$.
+
+    Donc $\lim_{n\to+\infty}I_n=\int_0^1(1-x)\,dx=\frac{1}{2}$.
+    \item Pour $J_n$, on utilise la domination : $\forall n\geq 3$, $0\leq f_n(x)\leq\frac{1}{1+x+x^2}=\varphi(x)$, avec $\varphi$ intégrable sur $[1,+\infty[$.
+
+    Donc $\lim_{n\to+\infty}J_n=\int_1^{+\infty}0\,dx=0$.
+  \end{enumerate}}
+  \item \question{\begin{enumerate}
+    \item ($\bigstar$) En utilisant le changement de variable $x=1+\dfrac{u}{n}$, montrer que $J_n\sim\dfrac{\lambda}{n^2}$, où $\lambda=\int_0^{+\infty}\dfrac{u}{e^u-1}\,du$.
+    \item Calculer $\lambda$. On rappelle que $\sum_{n=1}^{+\infty}\dfrac{1}{n^2}=\dfrac{\pi^2}{6}$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item En utilisant le changement de variable $x=1+\dfrac{u}{n}$, on a $J_n=\dfrac{1}{n}\int_0^{+\infty}\dfrac{u}{(1+\frac{u}{n})^n-1}du$.
+
+    On pose $K_n=\int_0^{+\infty}g_n(u)\,du$, avec $\forall n\in\N^*$, $\forall u\in[0,+\infty[$, $g_n(u)=\dfrac{u}{(1+\frac{u}{n})^n-1}$.
+
+    On a $\forall u\in]0,+\infty[$, $\lim_{n\to+\infty}g_n(u)=\dfrac{u}{e^u-1}$.
+
+    La difficulté est de trouver une fonction de domination :
+
+    On utilise $(1+\frac{u}{n})^n-1=n(\frac{u}{n})+\frac{n(n-1)}{2}(\frac{u}{n})^2+\frac{n(n-1)(n-2)}{6}(\frac{u}{n})^3\geq u+\frac{1}{12}u^3$ pour $n$ assez grand.
+
+    Or, $\varphi(u)=\dfrac{u}{u+\frac{1}{12}u^3}=\dfrac{1}{1+\frac{1}{12}u^2}$ et $\varphi$ est intégrable sur $[0,+\infty[$.
+
+    la foncton de domination $g_n(u)\leq\frac{n(n-1)}{2}(\frac{u}{n})^2$. Donc $\lim_{n\to+\infty}K_n=\lambda$, avec $\lambda=\int_0^{+\infty}\dfrac{u}{e^u-1}\,du$.
+    \item On a $\dfrac{u}{e^u-1}=ue^{-u}\sum_{n=0}^{+\infty}e^{-nu}=\sum_{n=1}^{+\infty}ue^{-nu}$. On a $\forall n\in\N^*$, $\int_0^{+\infty}ue^{-nu}\,du=\dfrac{1}{n^2}$. Et $\sum\dfrac{1}{n^2}$ converge.
+
+    On obtient alors par le théorème ITT, $\int_0^{+\infty}\dfrac{u}{e^u-1}\,du=\sum_{n=1}^{+\infty}\int_0^{+\infty}ue^{-nu}\,du=\sum_{n=1}^{+\infty}\dfrac{1}{n^2}=\dfrac{\pi^2}{6}$.
+  \end{enumerate}}
+\end{enumerate}
+}
