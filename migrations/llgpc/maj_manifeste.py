@@ -53,6 +53,7 @@ DOCUMENTS = {
     "opus05bis": ("Opus 05 bis", "Fonctions convexes", "opus/opus_05_bis_convexes.pdf", None, "sans corrigé"),
     "opus06": ("Opus 06", "Intégrales dépendant d'un paramètre", "opus/opus_06_integrales%20parametres.pdf", "opus/opus_06_integrales%20parametres_c.pdf", "corrigé"),
     "opus06bis": ("Opus 06 bis", "Intégrales de Dirichlet", "opus/opus_06_bis_integrale%20Dirichlet.pdf", None, "corrigé dans le document"),
+    "opus07": ("Opus 07", "Algèbre linéaire", "opus/opus_07_algebre%20lineaire.pdf", "opus/opus_07_algebre%20lineaire_c.pdf", "corrigé"),
     "revision02": ("Révision 2", "Développements eulériens", "compositions/revision%2002.pdf", "compositions/revision%2002c.pdf", "corrigé"),
 }
 

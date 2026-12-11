@@ -1,0 +1,256 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 07 (« Algèbre linéaire »), exercice 1
+\uuid{4ahW}
+\titre{Algèbre linéaire : factorisation, rg u = rg u², homothéties, Fitting, Dunford, Cayley-Hamilton}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme, polynôme annulateur}
+\sousChapitre{Polynôme caractéristique, théorème de Cayley-Hamilton}
+\theme{lemmes de factorisation, théorème du rang, image et noyau supplémentaires, homothéties, endomorphismes commutant avec tous, décomposition de Fitting, décomposition de Dunford, théorème de Cayley-Hamilton, matrice compagnon, sous-espaces stables}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pcsi.applications-lineaires.d, pcsi.applications-lineaires.b, pcsi.matrices-applications-lineaires.c, pc.complements-espaces-vectoriels.b, pc.reduction.b, pc.reduction.e, psi.complements-espaces-vectoriels.b, psi.reduction-endomorphismes.b, psi.reduction-endomorphismes.e}
+
+\contenu{
+\begin{enumerate}
+  \item \texte{\textbf{Exercice A. Lemmes de factorisation}
+
+  Soient $u\in\mathcal{L}(E,F)$, $v\in\mathcal{L}(F,G)$ et $w\in\mathcal{L}(E,G)$ en dim finie (ou infinie).}
+  \question{\begin{enumerate}
+    \item Montrer que $\Ker u\subset\Ker w$ ssi $\exists v\in\mathcal{L}(F,G)$, $w=v\circ u$.
+    \item On se place ici en dimension finie. On suppose $\Ker u\subset\Ker w$.
+
+    Montrer qu'il existe des bases $\mathcal{B}$, $\mathcal{C}$ et $\mathcal{D}$ de $E$, $F$ et $G$ telles que
+    \[ \operatorname{Mat}_{\mathcal{B},\mathcal{C}}u=\left(\begin{array}{c|c} M & O\\ \hline O & O\end{array}\right)\quad\text{et}\quad\operatorname{Mat}_{\mathcal{B},\mathcal{D}}w=\left(\begin{array}{c|c} A & O\end{array}\right)\text{, où }M\text{ est carrée inversible} \]
+    En déduire une nouvelle preuve de l'existence de $v$ telle que $w=v\circ u$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Supposons $\exists v$, $w=v\circ u$. Alors $\Ker u\subset\Ker w$.
+
+    Réciproquement, supposons $\Ker u\subset\Ker w$.
+
+    Soit $S$ un supplémentaire de $\Ker u$ dans $E$. On a $S\oplus\Ker u=E$.
+
+    On sait que $\widehat{u}:S\to\operatorname{Im} u$ $x\longmapsto u(x)$ est un isomorphisme.
+
+    On considère alors $v$ définie par $\forall x\in\operatorname{Im} u$, $v(x)=(\widehat{u})^{-1}(x)\in E$.
+
+    On choisit $v$ arbitrairement sur un supplémentaire de $\operatorname{Im} u$. Ce qui définit $v$ complètement.
+
+    On a bien $w=v\circ u$.
+
+    \emph{Variante} : Soit $(e_1,\dots,e_r)$ une base d'un supplémentaire de $\Ker u$ dans $E$.
+
+    Alors $(u(e_1),\dots,u(e_r))$ est une base de $\operatorname{Im} u$, qu'on complète en une base $(u(e_1),\dots,u(e_r),f_{r+1},\dots,f_n)$ de $F$.
+
+    On définit $v$ par $v(u(e_j))=e_j$ si $j\in\llbracket 1,r\rrbracket$ et $v(f_j)$ choisi arbitrairement pour $j\in\llbracket r+1,n\rrbracket$.
+    \item On considère une base $\mathcal{B}=(e_1,\dots,e_r,\dots,e_p)$ adaptée à $E=S\oplus\Ker u$, une base $\mathcal{C}$ adaptée à $F=\operatorname{Im} u\oplus T$, et une base arbitraire $\mathcal{D}$ de $G$.
+
+    On a alors $\operatorname{Mat}_{\mathcal{B},\mathcal{C}}u=\left(\begin{array}{c|c} M & O\\ \hline O & O\end{array}\right)$ et $\operatorname{Mat}_{\mathcal{B},\mathcal{D}}w=\left(\begin{array}{c|c} A & O\end{array}\right)$, où $M$ est carrée inversible.
+
+    On a $\left(\begin{array}{c|c} AM^{-1} & *\end{array}\right)\left(\begin{array}{c|c} M & O\\ \hline O & O\end{array}\right)=\left(\begin{array}{c|c} A & O\end{array}\right)$, donc on définit $v$ par $\operatorname{Mat}_{\mathcal{C},\mathcal{D}}v=\left(\begin{array}{c|c} AM^{-1} & *\end{array}\right)$.
+  \end{enumerate}}
+  \item \question{Montrer que $\operatorname{Im} w\subset\operatorname{Im} v$ ssi $\exists u\in\mathcal{L}(F,G)$, $w=v\circ u$.}
+  \reponse{Supposons $\exists u$, $w=v\circ u$. Alors $\operatorname{Im} w\subset\operatorname{Im} v$.
+
+  Réciproquement, supposons $\operatorname{Im} w\subset\operatorname{Im} v$.
+
+  On considère $(e_j)_{j\in I}$ une base de $E$.
+
+  Pour tout $j$, on a $w(e_j)\in\operatorname{Im} w\subset\operatorname{Im} v.$, donc il existe $f_j$ tel que $v(f_j)=w(e_j)$.
+
+  On définit $u$ linéaire par $u(e_j)=f_j$ pour tout $J$.
+
+  On a bien $w(e_j)=(v\circ u)\,(e_j)$ pour les $e\{j\}$ donc par linéarité, $w=v\circ u$.}
+  \item \texte{\textbf{Exercice B}}
+  \question{Soit $u\in\mathcal{L}(E)$, où $E$ un ev de dimension finie.
+  \begin{enumerate}
+    \item Montrer que pour tout sev de $E$, on a $\dim u(F)=\dim F-\dim(F\cap\Ker u)$.
+    \item Montrer que $\operatorname{rg} u=\operatorname{rg}(u^2)$ ssi $\operatorname{Im} u\oplus\Ker u=E$.
+  \end{enumerate}}
+  \indication{a) Appliquer le théorème du rang à $v:F\to E$ $x\longmapsto u(x)$, restriction à $F$ de l'application linéaire $u$.}
+  \reponse{\begin{enumerate}
+    \item On considère $v:F\to E$ $x\longmapsto u(x)$. On a $\operatorname{Im} v=u(F)$ et $\Ker v=F\cap\Ker u$.
+
+    On conclut avec le théorème du rang : $\dim\operatorname{Im} v=\dim F-\dim\Ker v$.
+    \item On a $\operatorname{Im} u^2=u(\operatorname{Im} u)$. Par a) appliqué à $F=\operatorname{Im} u$, on a donc $\operatorname{rg}(u^2)=\operatorname{rg}(u)-\dim(\operatorname{Im} u\cap\Ker u)$.
+
+    Donc $\operatorname{rg} u=\operatorname{rg}(u^2)$ ssi $\dim(\operatorname{Im} u\cap\Ker u)=0$, c'est-à-dire ssi $(\Ker u)\oplus(\operatorname{Im} u)$.
+  \end{enumerate}}
+  \item \question{Soit $A\in\mathcal{M}_n(K)$.
+
+  Montrer que $\operatorname{rg} A=\operatorname{rg}(A^2)$ ssi $A$ est semblable à une matrice $\left(\begin{array}{c|c} B & O\\ \hline O & O\end{array}\right)$ où $B\in GL_r(K)$ est inversible.}
+  \indication{Pour $A\in\mathcal{M}_n(K)$ vérifiant $\operatorname{rg} A=\operatorname{rg}(A^2)$, on notera $u$ l'endomorphisme associé à $A$.}
+  \reponse{($\Rightarrow$) Supposons $\operatorname{rg} A=\operatorname{rg}(A^2)$. Notons $u:E\to E$ l'endomorphisme associé à $A$, avec $E=K^n$.
+
+  Alors $\operatorname{rg} u=\operatorname{rg}(u^2)$. Donc par 1) b), on a $(\Ker u)\oplus(\operatorname{Im} u)$.
+
+  Par le théorème du rang, on a $\dim(\Ker u)+\dim(\operatorname{Im} u)=\dim E$, donc $E=\operatorname{Im} u\oplus\Ker u$.
+
+  On choisit une base $\mathcal{B}=\mathcal{B}_1\cup\mathcal{B}_2$ adaptée à $E=\operatorname{Im} u\oplus\Ker u$.
+
+  Alors la matrice de $u$ dans la base $\mathcal{B}$ est de la forme $A'=\left(\begin{array}{c|c} B & O\\ \hline O & O\end{array}\right)$, avec $B\in\mathcal{M}_r(K)$ et $r=\operatorname{rg} u$.
+
+  D'autre part, la restriction de l'endomorphisme $u$ à $\operatorname{Im} u$ est un isomorphisme dont $B$ est la matrice dans la base $\mathcal{B}_1$.
+
+  On en conclut que $B$ est inversible. Comme $A$ et $A'$ représentent $u$, alors $A$ et $A'$ sont semblables.
+
+  ($\Leftarrow$) Supposons $A$ semblable à $A'=\left(\begin{array}{c|c} B & O\\ \hline O & O\end{array}\right)$, où $B\in GL_r(K)$ est inversible. On a $(A')^2=\left(\begin{array}{c|c} B^2 & O\\ \hline O & O\end{array}\right)$.
+
+  Comme $B$ est inversible, alors $B^2$ aussi, et $\operatorname{rg} B^2=r=\operatorname{rg} B$.
+
+  On en conclut que $\operatorname{rg} u^2=\operatorname{rg}(A')^2=\operatorname{rg}(B^2)=\operatorname{rg}(B)=\operatorname{rg}(A')=\operatorname{rg}(u)$.}
+  \item \texte{\textbf{Exercice C. Caractérisation des homothéties vectorielles}}
+  \question{Soit $u\in\mathcal{L}(E)$. On dit que $x\in E$ est un vecteur propre de $u$ de valeur propre $\lambda$ ssi $x\neq 0$ et $u(x)=\lambda x$.
+  \begin{enumerate}
+    \item Soient $x$ et $y$ deux vecteurs propres associés à des valeurs propres $\lambda$ et $\mu$ distinctes, c'est-à-dire $\lambda\neq\mu$.
+
+    Montrer que la famille $(x,y)$ est libre et que le vecteur $z=x+y$ n'est pas un vecteur propre de $u$.
+    \item Soit $u\in\mathcal{L}(E)$ tel que tout vecteur non nul de $E$ est vecteur propre de $u$.
+
+    Montrer que $u$ est une homothétie (c'est-à-dire qu'il existe $\lambda\in K$ tel que $u=\lambda\,\mathrm{Id}$).
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Supposons par l'absurde qu'il existe $\alpha\in K$ tel que $u(z)=\alpha z$. Alors $\lambda x+\mu y=\alpha x+\alpha y$.
+
+    Comme on sait par le cours que $(x,y)$ est libre, alors on obtiendrait $\lambda=\alpha=\mu$, ce qui contredit $\lambda\neq\mu$.
+    \item Supposons que tout vecteur non nul est vecteur propre : pour tout $x\neq 0$, il existe $\lambda_x$ tel que $u(x)=\lambda_xx$.
+
+    Par a), $\lambda_x$ ne dépend pas de $x$. Donc $u(x)=\lambda\,\mathrm{Id}$. (\emph{Remarque} : Réciproque immédiate).
+  \end{enumerate}}
+  \item \question{\begin{enumerate}
+    \item Soit $x\in E$ non nul. Expliciter un endomorphisme $v$ tel que $\operatorname{Im} v=Kx$.
+    \item \emph{Rappel} : Lorsque $u$ et $v$ commutent (c'est-à-dire $u\circ v=v\circ u$), alors $\operatorname{Im} v$ est stable par $u$.
+
+    Montrer que les seuls endomorphismes commutant avec tout endomorphisme sont les homothéties.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On considère la projection $v$ sur $Kx$ parallèlement à supplémentaire $S$ de $Kx$ dans $E$.
+    \item Supposons que $u$ commute avec tout endomorphisme. Considérons $x\in E$ non nul, et $v$ tel que $\operatorname{Im} v=Kx$ (cf a)). On a $u\circ v=v\circ u$ donc $\operatorname{Im} v=Kx$ est stable par $u$.
+
+    Donc $x$ est un vecteur propre de $u$. Par 1)b), $u$ est une homothétie.
+  \end{enumerate}}
+  \item \question{On propose une autre preuve de 2) b), valable en dimension finie.
+
+  Soit $A\in\mathcal{M}_n(K)$ commutant avec toute matrice. En utilisant $AE_{ij}=E_{ij}A$, montrer que $A=\lambda I_n$.}
+  \reponse{On a $A=\sum_{(k,l)}a_{kl}E_{kl}$. Comme $AE_{ij}=E_{ij}A$, alors $\sum_{k=1}^na_{ki}E_{kj}=\sum_{l=1}^na_{jl}E_{il}$.
+
+  D'où a fortiroi $a_{ii}=a_{jj}$ et $\forall k\neq i$, $a_{ki}=0$. Comme $(i,j)$ arbitraire, $A=\lambda I_n$.}
+  \item \texte{\textbf{Exercice D. Décomposition de Fitting}
+
+  Soit $u$ un endomorphisme d'un $K$-espace vectoriel $E$ de dimension $n$.
+
+  On pose $\forall n\in\N$, $I_k=\operatorname{Im}(u^k)$ et $N_k=\Ker(u^k)$.}
+  \question{Soit $v$ un endomorphisme commutant avec $u$. Montrer que $\operatorname{Im} v$ est stable par $u$.
+
+  En déduire que les $I_k$ sont stables par $u$.}
+  \reponse{Pour tout $y=v(x)\in\operatorname{Im} v$, on a $u(y)=v(u(x))\in\operatorname{Im} v$, donc $\operatorname{Im} v$ est stable par $u$.
+
+  Sachant que $u^k$ commute avec $u$, on en déduit que les $I_k$ sont stables par $u$.}
+  \item \question{Montrer que $(I_k)_{k\in\N}$ est décroissante (pour l'inclusion) et que $(N_k)_{n\in\N}$ est croissante (pour l'inclusion).}
+  \reponse{On a $u^{k+1}=u^k\circ u$, donc $\operatorname{Im}(u^{k+1})\subset\operatorname{Im}(u^k)$. \emph{Remarque} : De façon générale, $\operatorname{Im}(v\circ u)\subset\operatorname{Im} v$.
+
+  De même, on a $u^{k+1}=u\circ u^k$, donc $\Ker(u^k)\subset\Ker(u^{k+1})$. \emph{Remarque} : De façon générale, $\Ker(u\circ v)\subset\Ker v$.}
+  \item \question{Justifier l'existence d'un plus petit entier naturel $p\leq n$ tel que $I_p=I_{p+1}$.}
+  \reponse{La suite $(\dim I_k)_{0\leq k\leq n}$ est une suite d'entiers naturels décroissante, et on a $\dim I_0=n$.
+
+  Il existe donc $p\in\{0,1,\dots,n\}$ tel que $\dim I_p=\dim I_{p+1}$.
+
+  En effet, sinon, on aurait $\forall k\in\{0,1,\dots,n\}$, $\dim I_{k+1}\leq(\dim I_k)-1$, d'où $\dim I_n<n-n=0$, ce qui est absurde.
+
+  Comme $\dim I_p=\dim I_{p+1}$ et $I_{p+1}\subset I_p$, alors $I_{p+1}=I_p$.
+
+  En choisissant la plus petite valeur $p$ possible, on obtient le plus petit entier naturel $p\leq n$ tel que $I_p=I_{p+1}$.}
+  \item \question{Montrer que la restriction de $u$ à $I_p$ est un automorphisme ($=$ bijectif).}
+  \reponse{On a toujours $I_{k+1}=u(I_k)$, donc $u(I_p)=I_p$, donc la restriction de $u$ à $I_p$ est surjective (et bijective : dim finie).}
+  \item \question{Montrer que $\forall k\geq p$, $I_k=I_p$. En déduire que $I_p\oplus N_p=E$.}
+  \reponse{Par récurrence, on a $\forall k\in\N$, $u^k(I_p)=I_p$, c'est-à-dire $\forall k\geq p$, $I_k=I_p$.
+
+  En particulier, $I_{2p}=I_p$, c'est-à-dire $u^p(I_p)=I_p$.
+
+  Donc la restriction de $u^p$ à $I_p$ est un automorphisme. Donc $I_p\cap N_p=\{0\}$.
+
+  Or, par le th du rang, on a $\dim I_p+\dim N_p=\dim E$. On en déduit que $I_p\oplus N_p=E$.}
+  \item \question{En déduire l'existence d'une base $\mathcal{B}$ de $E$ telle que $\operatorname{Mat}_{\mathcal{B}}u=\left(\begin{array}{c|c} A & O\\ \hline O & N\end{array}\right)$, où $A$ inversible et $N$ nilpotente.
+
+  \emph{Remarque culturelle} : On sait que $\operatorname{rg}(u\circ v)=\operatorname{rg}(v)-\dim(\operatorname{Im} v\cap\Ker u)$.
+
+  On en déduit en prenant $v=u^k$ que $\dim(I_{k+1})=\dim(I_k)-\dim(I_k\cap\Ker u)$.
+
+  Ainsi, la suite $(\dim(I_k))_{k\in\N}$ est décroissante, mais l'écart $\dim(I_k)-\dim(I_{k+1})$ est lui-même décroissant.}
+  \reponse{On choisit une base $\mathcal{B}=\mathcal{B}_1\cup\mathcal{B}_2$ adaptée à $I_p\oplus N_p=E$.
+
+  Les sous-espaces vectoriels $I_p$ et $N_p$ sont stables par $u$ (car $u^p$ commute avec $u$).
+
+  La restriction de $u$ à $I_p$ est bijective donc sa matrice $A$ dans la base $\mathcal{B}_1$ est inversible.
+
+  La restriction de $u$ à $N_p$ est nilpotente (car $\forall x\in N_p$, $u^p(x)=0$), donc sa matrice $N$ dans la base $\mathcal{B}_2$ est nilpotente.
+
+  On conclut en sachant que $\operatorname{Mat}_{\mathcal{B}}u=\left(\begin{array}{c|c} A & O\\ \hline O & N\end{array}\right)$.}
+  \item \texte{\textbf{Exercice E. Décomposition de Dunford}
+
+  On suppose ici connue la décomposition de Fitting.}
+  \question{On considère $A\in\mathcal{M}_n(K)$ dont le polynôme caractéristique $\chi_A$ est scindé.
+
+  On pose $\chi_A(X)=(X-\lambda_1)^{m_1}\dots(X-\lambda_r)^{m_r}$, où les $\lambda_j$, avec $1\leq j\leq r$, sont deux à deux distincts.
+
+  Montrer que $A$ est semblable à une matrice diagonale par blocs de la forme
+  \[ \begin{pmatrix} M_1 & & & \\ & M_2 & & \\ & & \ddots & \\ & & & M_r\end{pmatrix}, \]
+  les blocs $M_j$ étant de la forme $M_j=\lambda_jI_{m_j}+N_j$, où $I_{m_j}$ désigne la matrice identité et où $N_j$ est nilpotente.}
+  \indication{Considérer la matrice $B=A-\lambda_1I_n$ et raisonner par récurrence.}
+  \reponse{On applique la décomposition de Fitting à la matrice $A-\lambda_1I_n$.
+
+  La matrice $A-\lambda_1I_n$ est semblable à $\left(\begin{array}{c|c} N_1 & O\\ \hline O & M\end{array}\right)$, avec $N_1$ nilpotente et $M$ inversible, c'est-à-dire $0\notin\mathrm{Sp}(M)$.
+
+  Donc $A$ est semblable à $\left(\begin{array}{c|c} \lambda_1I_d+N_1 & O\\ \hline O & B\end{array}\right)$, avec $N_1$ nilpotente et $\lambda_1\notin\mathrm{Sp}(B)$.
+
+  Comme $\chi_A(x)=(X-\lambda_1)^d\chi_M(x)$ et et $\lambda_1\notin\mathrm{Sp}(B)$, alors $d=m_1$ et $\chi_B(x)=(X-\lambda_2)^{m_2}\dots(X-\lambda_{r-1})^{m_{r-1}}$.
+
+  Par hypothèse de récurrence simple sur le nombre $r$ de valeurs propres distinctes, $B$ est semblable à une matrice diagonale par blocs, où les $(r-1)$ blocs sont de la forme $\lambda_jI_{m_j}+N_j$, où $N_j$ est nilpotente et $2\leq j\leq r$.
+
+  On conclut en utilisant le résultat suivant :
+
+  si $B$ est semblable à $B'=Q^{-1}BQ$, alors $\left(\begin{array}{c|c} M_1 & O\\ \hline O & B\end{array}\right)$ est semblable à $\left(\begin{array}{c|c} M_1 & O\\ \hline O & B'\end{array}\right)$ via $P=\left(\begin{array}{c|c} I & O\\ \hline O & Q\end{array}\right)$.
+
+  \emph{Remarque} : On peut aussi raisonner par récurrence forte sur $n$.
+
+  \emph{Remarque culturelle} : On en déduit que toute matrice $A\in\mathcal{M}_n(\C)$ s'écrit sous la forme $A=D+N$, où $D$ est diagonalisable et où $N$ nilpotente telles que $DN=ND$. On peut aussi prouver que cette décomposition est unique.}
+  \item \question{Démontrer le théorème de Cayley-Hamilton ; Le polynôme caractéristique est annulateur.}
+  \reponse{Commençons par prouver le théorème de Cayley-Hamilton pour toute matrice de la forme $M=\lambda I_m+N$, où $N\in\mathcal{M}_m(K)$ est nilpotente. On a $\chi_M(x)=(x-\lambda)^m$.
+
+  Or, on sait que $N^m=O_m$, donc $(M-\lambda I_m)^m=O_m$, c'est-à-dire $\chi_M(M)=O_m$.
+
+  Par 1),le cas général se ramène à une matrice $M$ diagonale par blocs $M_1,\dots,M_r$.
+
+  On a alors $\chi_A(x)=\prod_{k=1}^r(x-\lambda_k)^{m_k}$, et comme $(M_k-\lambda I)^{m_k}=O$, alors $\chi_A(A)=O$ (chaque bloc s'annule).}
+  \item \texte{\textbf{Exercice F. Preuve directe du théorème de Cayley-Hamilton}
+
+  Soient un $K$-ev $E$ de dimension $n$ et un endomorphisme $u\in\mathcal{L}(E)$.}
+  \question{Soit $F$ un sev de $E$ stable par $u$. On note $v:F\to F$ $x\longmapsto u(x)$ l'endomorphisme restriction de $u$ à $F$.
+
+  Montrer que le polynôme caractéristique $\chi_v$ de $v$ divise le polynôme caractéristique de $u$.}
+  \item \question{On fixe désormais $x\in E$. Montrer qu'il existe un plus petit entier $p\in\N$ tel que $(x,u(x),\dots,u^p(x))$ est liée.
+
+  Montrer que $F=\Vect(x,u(x),\dots,u^{p-1}(x))$ est stable par $u$ et que $\mathcal{B}=(x,u(x),\dots,u^{p-1}(x))$ est une base de $F$.}
+  \reponse{Par dimension, la famille $(x,u(x),\dots,u^n(x))$ est liée.
+
+  Donc il existe un plus petit entier naturel $p\leq n$ tel que $(x,u(x),\dots,u^p(x))$ est liée.
+
+  Alors $(x,u(x),\dots,u^{p-1}(x))$ est libre, donc $u^p(x)\in\Vect(x,u(x),\dots,u^{p-1}(x))$ : en effet, un des vecteurs de la famille $(x,u(x),\dots,u^p(x))$ est combinaison linéaire des précédents, et c'est donc nécessairement $u^p(x)$.
+
+  Le sev $F$ est donc stable car $u(F)=\Vect(u(x),\dots,u^p(x))\subset F$ et que $u^p(x)\in\Vect(x,u(x),\dots,u^{p-1}(x))$.
+
+  Comme $\mathcal{B}$ est libre, $\mathcal{B}$ est une base de $F=\Vect(\mathcal{B})$.}
+  \item \question{Soit $(a_0,a_1,\dots,a_{n-1})\in K^n$. On considère la matrice
+  \[ M=\begin{pmatrix} 0 & 0 & \cdots & 0 & a_0\\ 1 & 0 & \ddots & \vdots & a_1\\ 0 & \ddots & \ddots & 0 & \vdots\\ \vdots & \ddots & 1 & 0 & a_{p-2}\\ 0 & \cdots & 0 & 1 & a_{p-1}\end{pmatrix}\in\mathcal{M}_p(K). \]
+  On \emph{admet} que $\chi_M(X)=X^p-\sum_{j=0}^{p-1}a_jX^j$. En utilisant les notations de 1) et 2), montrer que $\chi_u(u)(x)=\overrightarrow{0}$.}
+  \reponse{On considère $v$ la restriction de $u$ à $F=\Vect(x,u(x),\dots,u^{p-1}(x))$.
+
+  La matrice de $v$ dans la base $\mathcal{B}$ est la matrice compagnon $M$, où $u^p(x)=\sum_{k=0}^{n-1}a_ku^k(x)$.
+
+  On sait que $\chi_v(X)=X^n-\sum_{j=0}^{n-1}a_jX^j$. Donc $\chi_v(u)(x)=\overrightarrow{0}$.
+
+  Or, par a), $\chi_v$ divise $\chi_u$, c'est-à-dire $\chi_u(X)=Q(X)\chi_v(X)$. Donc $\chi_u(u)=Q(u)\circ\chi_v(u)$, donc $\chi_u(u)(x)=\overrightarrow{0}$.}
+\end{enumerate}
+}
