@@ -1,0 +1,135 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 03 (« Combinatoire et dénombrement »), exercice 1
+\uuid{b9A5}
+\titre{Combinatoire et dénombrement : cardinaux usuels et six exemples}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Cardinal}
+\theme{bijection, partition, principe des bergers, arrangements, combinaisons, combinaisons avec répétition, crosse de hockey, surjections, partitions en paires, compositions d'un entier, suite de Fibonacci}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pcsi.denombrement.a, pcsi.denombrement.b, pcsi.probabilites-variables-aleatoires.b, pcsi.nombres-reels-suites.g}
+
+\contenu{
+\texte{\textbf{1) Méthodes de dénombrement}
+
+Pour déterminer le cardinal d'un ensemble fini, il y a plusieurs outils complémentaires :
+
+- on explicite une \textbf{bijection} avec un ensemble dont on connait le cardinal.
+
+- on \textbf{partitionne} l'ensemble en des parties dont on connaît le cardinal.
+
+- principe des bergers : par exemple, pour compter les parties de cardinal $p$, on dénombre les $p$-uplets injectifs puis on divise ce nombre par $p!$
+
+\textbf{2) Cardinaux usuels}
+
+a) \textbf{Cardinal d'un produit cartésien :} $\operatorname{card}(E_1\times\dots\times E_p)=\operatorname{card}(E_1)\times\operatorname{card}(E_2)\times\dots\operatorname{card}(E_p)$
+
+- Le nombre de $p$-uplets $(x_1,\dots,x_p)$ de $\llbracket 1,n\rrbracket$ vaut $n^p$ : il y a $n$ choix pour chaque $x_k$.
+
+C'est aussi le nombre d'applications $f$ de $\llbracket 1,p\rrbracket$ dans $\llbracket 1,n\rrbracket$ vaut $n^p$ : on considère $(f(1),\dots,f(p))$.
+
+- Le nombre de parties d'un ensemble $E$ de cardinal $n$ vaut $2^n$ : on considère la fonction caractéristique.
+
+- Le nombre de tirages ordonnés avec remise de $p$ boules numérotées dans une urne de $n$ boules vaut $n^p$.
+
+- Le nombre de placements de $p$ boules numérotées dans $n$ boîtes vaut $n^p$.
+
+b) \textbf{Arrangements} $A_{p,n}=n(n-1)\dots(n-p+1)=\dfrac{n!}{(n-p)!}$
+
+- Le nombre de $p$-uplets injectifs $(x_1,\dots,x_p)$ de $\llbracket 1,n\rrbracket$ vaut $n(n-1)\dots(n-p+1)$
+
+- C'est le nombre de tirages ordonnés sans remise de $p$ boules numérotées dans une urne contenant $n$ boules.
+
+- Le nombre de \textbf{permutations} de $\llbracket 1,n\rrbracket$ vaut $n!$
+
+- Le nombre de numérotations des éléments d'un ensemble de cardinal $n$ vaut $n!$
+
+d) \textbf{Combinaisons} $\binom{n}{p}$
+
+- Le nombre de parties de cardinal $p$ dans un ensemble $E$ de cardinal $n$ vaut $\binom{n}{p}=\dfrac{n(n-1)\dots(n-p+1)}{p!}$.
+
+- Le nombre de façons de choisir $p$ entiers distincts dans $\llbracket 1,n\rrbracket$ vaut $\binom{n}{p}$.
+
+En effet, il y a une unique numérotation strictement croissante d'une partie de $\N$.
+
+C'est donc aussi le nombre de $p$ uplets $(x_1,\dots,x_p)$ de $\llbracket 1,n\rrbracket$ vérifiant $x_1<\dots<x_p$.
+
+Le nombre d'applications strictement croissantes de $\llbracket 1,p\rrbracket$ dans $\llbracket 1,n\rrbracket$ est donc aussi $\binom{n}{p}$.
+
+- C'est le nombre de tirages simultanés de $p$ boules numérotées dans une urne contenant $n$ boules
+
+- C'est le nombre de tirages non ordonnés et sans remise de $p$ boules numérotées dans une urne contenant $n$ boules
+
+- C'est le nombre de $n$-uplets $(x_1,\dots,x_n)\in\{0,1\}$ vérifiant $x_1+\dots+x_n=p$ : on associe $A=\{i\in\llbracket 1,n\rrbracket\mid x_i=1\}$.
+
+e) \textbf{Combinaisons} $\binom{n+p-1}{n-1}=\binom{n+p-1}{p}$
+
+- C'est le nombre de $n$-uplets $(x_1,\dots,x_n)\in\N^p$ vérifiant $x_1+\dots+x_n=p$.
+
+On considère en effet $A=\{x_1+1,x_1+x_2+2,\dots,x_1+x_2+\dots+x_{n-1}+(n-1)\}\subset\llbracket 1,p+n-1\rrbracket$.
+
+- C'est le nombre de placements de $p$ boules indiscernables dans $n$ boîtes : $x_k$ est le cardinal de la $k$-ième boîte.
+
+- C'est aussi le nombre de tirages non ordonnés et avec remise de $p$ boules dans une urne contenant $n$ boules : $x_k$ est le nombre de fois où la boule de numéro $k$ a été choisie.
+
+- Le nombre de $p$-uplets $(y_1,y_2,\dots,y_p)$ de $\llbracket 1,n\rrbracket$ vérifiant $y_1\leq\dots\leq y_p$ vaut $\binom{n+p-1}{p}$.
+
+On considère en effet $A=\{y_1,y_2+1,\dots,y_{p-1}+(p-1)\}\subset\llbracket 1,p+n-1\rrbracket$ et est de cardinal $p$.
+
+Donc c'est aussi le nombre d'applications croissantes de $\llbracket 1,p\rrbracket$ dans $\llbracket 1,n\rrbracket$.
+
+\textbf{3) Exemples}}
+\begin{enumerate}
+  \item \question{Preuve combinatoire de la formule de « la crosse de hockey » : $\sum_{k=p}^n\binom{k}{p}=\binom{n+1}{p+1}$.
+
+  Prouver la formule en considérant $j=\max A$, où $A$ est une partie de cardinal $(p+1)$ dans $\llbracket 1,n+1\rrbracket$.}
+  \reponse{Il y a $\binom{j-1}{p}$ partie de cardinal $(p+1)$ et $\llbracket 1,n+1\rrbracket$ telle que $j=\max A$.
+
+  D'autre part, on a $p+1\leq j\leq n+1$. Donc, par partition, $\binom{n+1}{p+1}=\sum_{j=p+1}^{n+1}\binom{k}{p}=\sum_{k=p}^n\binom{k}{p}$.}
+  \item \question{\begin{enumerate}
+    \item Déterminer le nombre de surjections de $\llbracket 1,n+1\rrbracket$ dans $\llbracket 1,n\rrbracket$.
+    \item On place aléatoirement $n+1$ boules dans $n$ urnes. Calculer la probabilité qu'aucune urne ne soit vide.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On choisit l'unique élément de $\llbracket 1,n\rrbracket$ admettant deux antécédents, puis les deux antécédents et la bijection entre les éléments restants. Donc on obtient $n\times\binom{n+1}{2}\times(n-1)!=\binom{n+1}{2}\,n!$
+    \item La probabilité est donc $\binom{n+1}{2}\,n!\,/\,n^{n+1}$.
+  \end{enumerate}}
+  \item \question{Soient $A$ et $B$ deux parties de $E=\llbracket 1,p\rrbracket$.
+
+  Déterminer la probabilité $p$ pour que $A\cap B=\emptyset$, et la probabilité $q$ pour que $A\subset B$.}
+  \reponse{Le nombre de couples $(A,B)$ tels que $A\cap B=\emptyset$ vaut $\sum_A2^{n-\operatorname{card}A}=\sum_{k=0}^n\binom{n}{k}2^{n-k}=3^n$.
+
+  \emph{Variante} : On code $(A,B)$ par $(\varepsilon_k)_{1\leq k\leq n}\in\{0,1,2\}^n$, avec $\varepsilon_k=0,1,2$ selon que $k\in A$, $k\in B\setminus A$ et $k\notin B$.
+
+  Le nombre de couples $(A,B)$ vaut $4^n$. Donc $p=(3/4)^n$. On a $q=p$ car $A\subset B$ ssi $A\cap(E\setminus B)=\emptyset$.}
+  \item \question{Calculer le nombre $d_m$ de façons de partionner $\llbracket 1,2m\rrbracket$ éléments en un ensemble de $m$ paires.}
+  \reponse{On compte le nombre de partitions ordonnées, puis on divise par $m!$
+
+  Il s'agit donc de $\dfrac{1}{m!}\binom{n}{2}\binom{n-2}{2}\binom{n-4}{2}\dots\binom{2}{2}=\dfrac{(2m)!}{2^mm!}$.
+
+  Autre méthode : On classe les paires selon la valeur du plus petit de leur élément.
+
+  Par exemple, la première paire est celle contenant $1$. Il y a $(2m-1)$ choix pourson associé.
+
+  On en déduit alors que $d_m=(2m-1)d_{m-1}$, d'où $d_m=(2m-1)(2m-3)\dots=1\times 3\times 5\times\dots\times(2m-1)$.}
+  \item \question{Soit $n\in\N$. On considère les décompositions $n=a_1+\dots+a_r$, avec $r\in\N$ et $(a_1,\dots,a_r)\in(\N^*)^r$.
+
+  On a $c_0=1$. Montrer que pour $n\in\N^*$, le nombre de décompositions vaut $c_n=2^{n-1}$.}
+  \reponse{En associant à chaque décomposition $n=a_1+\dots+a_r$ l'ensemble $\{a_1,a_1+a_2,\dots,a_1+\dots+a_{r-1}\}$, on obtient une bijection de l'ensemble des décompositions sur l'ensemble des parties de $\llbracket 1,n-1\rrbracket$.
+
+  La bijection réciproque associé à $X=\{x_1,\dots,x_p\}$ la décomposition $n=x_1+(x_2-x_1)+\dots+(n-x_p)$.}
+  \item \question{Calculer $a_n$ le nombre de parties de $\llbracket 1,n\rrbracket$ ne contenant pas deux éléments consécutifs.}
+  \reponse{On note $E_n$ l'ensemble des parties de $\llbracket 1,n\rrbracket$ ne contenant pas deux éléments consécutifs.
+
+  On a $E_n=E_n'\sqcup E_n''$ en distinguant les parties qui contiennent $n$ et celles qui ne contiennent pas $n$.
+
+  $E_n'$ est l'ensemble des parties de la forme $A\sqcup\{n\}$, où $A\in E_{n-2}$. Et on a $E_n''=E_{n-1}$.
+
+  D'où $a_n=a_{n-1}+a_{n-2}$. On a $a_0=1$ et $a_1=2$. On obtient $a_n=\alpha\varphi^n+\beta(-1/\varphi)^n$, où $\varphi=\frac{1}{2}(1+\sqrt{5})$.
+
+  Comme $\lim_{n\to+\infty}a_n=+\infty$, alors $\alpha>0$ et ainsi $a_n\sim\alpha\varphi^n$.}
+\end{enumerate}
+}
