@@ -1,0 +1,196 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 13 (« Probabilités »), exercice 1
+\uuid{w4tZ}
+\titre{Matrices stochastiques et modèle d'Ehrenfest ; polynômes de Bernstein et théorème de Weierstrass}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Probabilité et statistique}
+\chapitre{Probabilité discrète}
+\sousChapitre{Variable aléatoire discrète}
+\theme{matrices stochastiques, valeurs propres de module au plus 1, modèle d'Ehrenfest, loi stationnaire, probabilités totales, convergence en probabilité, inégalité de Bienaymé-Tchebychev, polynômes de Bernstein, convergence uniforme, théorème de Weierstrass}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.probabilites-lois-usuelles.c, pc.esperance-variance.a, pc.esperance-variance.b, pc.esperance-variance.d, pc.reduction.a, pc.reduction.c, pc.suites-series-fonctions.a, psi.probabilites-lois-usuelles.c, psi.esperance-variance.a, psi.esperance-variance.b, psi.esperance-variance.d, psi.reduction-endomorphismes.a, psi.reduction-endomorphismes.c, psi.suites-series-fonctions.a}
+
+\contenu{
+\begin{enumerate}
+  \item \texte{\textbf{Exercice A. Matrices stochastiques et modèle d'Ehrenfest}
+
+  On note $\Delta$ l'ensemble des vecteurs $X=(x_1,\dots,x_n)\in\R^n$ tels que $\sum_{i=1}^nx_i=1$. On note $\Omega=(1,1,\dots,1)$.
+
+  On dit qu'une matrice $A\in\mathcal{M}_n(\R)$ est \textbf{stochastique} ssi $\begin{cases}\text{les coefficients sont positifs, c'est-à-dire }\forall(i,j)\text{, }a_{ij}\geq 0\\A\Omega=\Omega\text{, c'est-à-dire ssi }\forall i\text{, }\sum_{j=1}^na_{ij}=1.\end{cases}$}
+  \question{\begin{enumerate}
+    \item Montrer que dans $\mathcal{M}_n(\R)$, un produit de deux matrices stochastiques est stochastique.
+    \item Montrer que si $A\in\mathcal{M}_n(\R)$ est stochastique, il en est de même des puissances $A^k$, pour tout $k\in\N$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Soient $A$ et $B$ deux matrices stochastique. Posons $C=AB$.
+
+    On a $c_{ik}=\sum_{j=1}^na_{ij}b_{jk}\geq 0$ et $C\Omega=A(B\Omega)=A\Omega=\Omega$. Donc $C$ est bien stochastique.
+    \item La matrice $A^0=I_n$ est stochastique. On conclut par récurrence immédiate sur $k$, en utilisant a) et $A^{k+1}=A^kA$.
+  \end{enumerate}}
+  \item \question{\begin{enumerate}
+    \item Soit $A\in\mathcal{M}_n(\R)$ une matrice stochastique.
+
+    Montrer que toute valeur propre $\lambda\in\C$ de $A$ est de module $\leq 1$, c'est-à-dire vérifie $|\lambda|\leq 1$.
+
+    \emph{Indication} : Considérer $X$ vecteur propre non nul, et la $p$-ième ligne de $AX=\lambda X$, où $|x_p|=\max_{1\leq i\leq p}(|x_i|)$.
+    \item On suppose de plus $a_{ii}>0$ pour tout $1\leq i\leq n$. Montrer que $1$ est la seule valeur propre de $A$ de module $1$.
+
+    \emph{Indication} : Considérer à nouveau $p$ tel que $|x_p|=\max_{1\leq i\leq p}(|x_i|)$. Et justifier que $|\lambda-a_{pp}|\leq\sum_{j\neq p}a_{pj}$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Soit $X=(x_1,x_2,\dots,x_n)$ un vecteur propre de $A$ de valeur propre $\lambda$.
+
+    On a donc $\forall i\in\{1,2,\dots,n\}$, $\sum_{j=1}^na_{ij}x_j=\lambda x_i$.
+
+    Considérons $p$ tel que $|x_p|=\max_{1\leq i\leq n}|x_i|$. Comme $X$ n'est pas nul, alors $|x_p|>0$.
+
+    On a donc $|\lambda|\,|x_p|=\left|\sum_{j=1}^na_{pj}x_j\right|\leq\sum_{j=1}^na_{pj}\,|x_j|\leq\sum_{j=1}^na_{pj}\,|x_p|=|x_p|$. Comme $|x_p|>0$, alors $|\lambda|\leq 1$.
+    \item On reprend les notations précédentes. On a $(\lambda-a_{pp})x_p=\sum_{j\neq p}a_{pj}x_j$.
+
+    On reprend les notations précédentes. On a donc $|\lambda-a_{pp}|\leq\sum_{j\neq p}a_{pj}\dfrac{|x_j|}{|x_p|}\leq\sum_{j\neq p}a_{pj}$.
+
+    Si $|\lambda-a_{pp}|<\sum_{j\neq p}a_{pj}$, alors $|\lambda|<a_{pp}+\sum_{j\neq p}a_{pj}=\sum_{j=1}^na_{pj}=1$, donc $|\lambda|<1$.
+
+    Supposons $|\lambda|=1$. On a alors nécessairement $|\lambda-a_{pp}|=|\lambda|-a_{pp}$, donc $\lambda$ réel positif. Donc $\lambda=1$.
+
+    \emph{Remarque} : Géométriquement, $\lambda$ appartient au cercle de centre $a_{pp}$ et de rayon $(1-a_{pp})$, qui est inclus dans le disque unité, et ne rencontre le cercle unité qu'en le point $1$.
+  \end{enumerate}}
+  \item \question{\emph{Modèle d'Ehrenfest} : Il s'agit d'un modèle utilisé dans l'étude des mouvements des molécules :
+
+  On suppose que $M$ molécules sont contenues dans deux urnes.
+
+  On note $N_0$ la variable aléatoire donnant le nombre de molécules contenues dans la première urne.
+
+  A chaque unité de temps, UNE molécule est choisie au hasard et elle est changée d'urne avec une probabilité $\frac{1}{2}$.
+
+  On désigne par $N_k$ le nombre de molécules contenues dans la première urne après $k$ unités de temps.
+
+  On considère $X_k=(P(N_k=i))_{0\leq i\leq M}$ le vecteur de $\R^{M+1}$ donnant la loi de $N_k$.
+
+  On considérera la matrice
+  \[ B=\begin{pmatrix} \frac{1}{2} & \frac{1}{2M} & 0 & 0 & 0\\ \frac{M}{2M} & \frac{1}{2} & \frac{2}{2M} & 0 & 0\\ 0 & \frac{M-1}{2M} & \frac{1}{2} & \ddots & 0\\ 0 & 0 & \ddots & \frac{1}{2} & \frac{M}{2M}\\ 0 & 0 & 0 & \frac{1}{2M} & \frac{1}{2}\end{pmatrix}\text{ d'ordre }M+1. \]
+  \begin{enumerate}
+    \item Exprimer, en justifiant votre réponse, $P(N_{k+1}=i)$ en fonction des $P(N_k=j)$. On en déduit $X_{k+1}=BX_k$.
+    \item Montrer que $E(N_{k+1})=\dfrac{1}{2}+\left(1-\dfrac{1}{M}\right)E(N_k)$. En déduire la limite de $E(N_k)$ lorsque $k$ tend vers $+\infty$.
+    \item La matrice $B^T$ est une matrice stochastique et vérifie les propriétés du 2).
+
+    \emph{On admet pour la suite} que le polynôme caractéristique de $B$ est scindé à racines simples dans $\C[X]$.
+
+    On considère le vecteur $Z$ défini par $\forall i\in\{0,1,\dots,M\}$, $z_i=2^{-M}\binom{M}{i}$.
+
+    Justifier que $Z$ est l'unique vecteur appartenant à $\Delta$ et vérifiant $BZ=Z$.
+    \item Montrer que, quelle que soit la valeur de $X_0$, on a : $\lim_{k\to+\infty}X_k=Z$. Retrouver le résultat du b).
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On a $\forall i\in\{1,\dots,M-1\}$, $P(N_{k+1}=i)=\sum_{j=0}^MP(N_{k+1}=i\mid N_k=j)P(N_k=j)$.
+
+    Or, $P(N_{k+1}=i\mid N_k=j)=\dfrac{1}{2}$ si $j=i$, $\dfrac{1}{2}\dfrac{(i+1)}{M}$ si $j=i+1$ et $i<M$, $\dfrac{1}{2}\dfrac{M-(i-1)}{M}$ si $j=i-1$ et $i>0$.
+
+    Enfin, $P(N_{k+1}=i\mid N_k=j)=0$ si $j\notin\{i-1,i,i+1\}$.
+    \item On a $E(N_{k+1})=\sum_{i=0}^MiP(N_{k+1}=i)=$
+    \begin{align*}
+    &=\frac{1}{2}\sum_{i=0}^MiP(N_k=i)+\frac{1}{2}\sum_{i=0}^{M-1}\frac{i(i+1)}{M}\,P(N_k=i+1)+\frac{1}{2}\sum_{i=1}^M\frac{1}{2}\frac{i(M-(i-1))}{M}\,P(N_k=i-1)\\
+    &=\frac{1}{2}\sum_{i=0}^MiP(N_k=i)+\frac{1}{2}\sum_{i=0}^M\frac{i(i-1)}{M}\,P(N_k=i)+\frac{1}{2}\sum_{i=0}^M\frac{(i+1)(M-i)}{M}\,P(N_k=i)\\
+    &=\frac{1}{2}\sum_{i=0}^MP(N_k=i)\left(i+\frac{i(i-1)}{M}+\frac{(i+1)(M-i)}{M}\right)=\sum_{i=0}^MP(N_k=i)\left(\left(1-\frac{1}{M}\right)i+\frac{1}{2}\right).
+    \end{align*}
+    On en déduit que $E(N_{k+1})=\left(1-\dfrac{1}{M}\right)E(N_k)+\dfrac{1}{2}$.
+
+    L'application $z\longmapsto\left(1-\dfrac{1}{M}\right)z+\dfrac{1}{2}$ est l'homothétie de centre $\dfrac{M}{2}$ et de rapport $\left(1-\dfrac{1}{M}\right)$, lequel $\in[0,1[$.
+
+    Donc $\lim_{k\to+\infty}E(N_k)=\dfrac{M}{2}$.
+    \item Comme $B$ et $A={}^tB$ ont même polynôme caractéristique et que $A$ est stochastique à diagonale strictement positive, les valeurs propres de $B$ sont de module $\leq 1$, et $1$ est la seule valeur propre de module $1$.
+
+    On admet que le polynôme caractéristique de $B$ est scindé à racines simples, donc $B$ est diagonalisable et les sev propres sont des droites vectorielles. De plus, toute droite rencontre $\Delta$ en au plus un point. Donc il existe au plus un vecteur $Z\in\Delta$ invariant par $B$. Or, avec $z_i=2^{-M}\binom{M}{i}$, on a bien $z_i=\frac{1}{2}z_i+z_{i-1}\times\frac{M-i+1}{2M}+z_{i+1}\times\frac{i+1}{2M}$ et $\sum_{i=0}^Mz_i=1$.
+
+    En effet, on a d'une part $\binom{M}{i-1}\frac{M-i+1}{M}+\binom{M}{i-1}\frac{i+1}{M}=\binom{M-1}{i-1}+\binom{M-1}{i}=\binom{M}{i}$ et d'autre part $\sum_{i=0}^M\binom{M}{i}=2^M$.
+
+    D'où l'existence et l'unicité de $Z$.
+    \item On considère une base $(Z,Z_1,\dots,Z_M)$ composée de vecteurs propres de $B$.
+
+    On considère $X_0=\alpha_0Z+\sum_{i=1}^M\alpha_iZ_i$. Donc $X_k=B^kX_0=\alpha_0Z+\sum_{i=1}^M\alpha_i\lambda_i^kZ_i$.
+
+    Comme tous les $\lambda_i$, avec $1\leq i\leq M$, sont de module $<1$, on a $\lim_{k\to+\infty}(\lambda_i)^k=0$. Donc $\lim_{k\to+\infty}X_k=\alpha_0Z$.
+
+    De plus, la somme des coefficients des $X_k$ est constante de valeur $1$ (il s'agit de probabilités). Donc il en est de même de $\lim_{k\to+\infty}X_k$, donc $\alpha_0=1$ (car $Z\in\Delta$).
+  \end{enumerate}}
+  \item \texte{\textbf{Exercice B. Polynômes de Bernstein et théorème de Stone-Weierstrass}}
+  \question{\begin{enumerate}
+    \item Soit $Y:\Omega\to\R^+$ une v.a. bornée à valeurs positives. Montrer que $E(Y)\leq\varepsilon+P(Y>\varepsilon)\sup(Y)$.
+    \item Soient $\mu\in\R$ et $f:I\to\R$ une fonction continue et \emph{bornée}. Soit $(X_n)_{n\in\N}$ une suite de variables aléatoires sur $\Omega$ à valeurs dans $I$ convergeant en probabilité vers la fonction constante $\mu$, c'est-à-dire
+    \[ \forall\alpha>0,\quad\lim_{n\to+\infty}P(|X_n-\mu|>\alpha)=0 \]
+    Montrer que $(f(X_n))_{n\in\N}$ converge en probabilité vers la fonction constante $f(\mu)$, c'est-à-dire
+    \[ \forall\varepsilon>0,\quad\lim_{n\to+\infty}P(|f(X_n)-f(\mu)|>\varepsilon)=0 \]
+    Et déduire de a) que $\lim_{n\to+\infty}E(f(X_n))=f(\mu)$.
+
+    \emph{Indication} : Appliquer a) à $Y_n=|f(X_n)-f(\mu)|$. Noter que $\sup(Y_n)\leq 2\sup|f|$ et que $\lim_{n\to+\infty}P(Y_n>\varepsilon)=0$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item En effet, $Y=Y.1_{Y\leq\varepsilon}+Y.1_{Y>\varepsilon}$, donc $E(Y)\leq\varepsilon P(Y\leq\varepsilon)+P(Y>\varepsilon)\sup(Y)\leq\varepsilon+P(Y>\varepsilon)\sup(Y)$.
+    \item Soit $\varepsilon>0$. Par continuité de $f$ en $\mu$, il existe $\alpha>0$ tel que $\forall x\in I$, $|x-\mu|\leq\alpha\Rightarrow|f(x)-f(\mu)|\leq\varepsilon$.
+
+    Donc $P(|X_n-\mu|\leq\alpha)\leq P(|f(X_n)-f(\mu)|\leq\varepsilon)$.
+
+    Et $P(|f(X_n)-f(\mu)|>\varepsilon)\leq P(|X_n-\mu|>\alpha)\to 0$ lorsque $n$ tend vers $+\infty$.
+
+    Ainsi, en posant $|f(X_n)-f(\mu)|$, on a donc $\forall\varepsilon>0$, $\lim_{n\to+\infty}P(Y_n>\varepsilon)=0$.
+
+    Posons $M=\sup|f|$. Par a), on a : $E(Y_n)\leq\varepsilon+2M\,P(Y_n>\varepsilon)$.
+
+    Or, on sait que $\lim_{n\to+\infty}P(Y_n>\varepsilon)=0$. Donc $E(Y_n)\leq 2\varepsilon$ pour $n$ assez grand.
+
+    On en déduit $\lim_{n\to+\infty}E(Y_n)=0$.
+
+    Comme $|E(f(X_n)-f(\mu))|\leq E(Y_n)$, alors $\lim_{n\to+\infty}E(f(X_n)=E(f(\mu))=f(\mu)$.
+  \end{enumerate}}
+  \item \question{\textbf{Dans la suite,} pour tout $n\in\N^*$, on considère une v.a. $X_n$ à valeurs dans $[0,1]$ telle que
+  \[ \forall k\in\{0,1,2,\dots,n\},\quad P\left(X_n=\frac{k}{n}\right)=\binom{n}{k}t^k(1-t)^{n-k} \]
+  Autrement dit, $X_n$ suit une loi binomiale $\mathcal{B}(n,t)$ à valeurs dans $\left\{\dfrac{k}{n},\ k\in\{0,1,2,\dots,n\}\right\}$.
+
+  On a ainsi $\forall n\in\N^*$, $E(X_n)=t$ et $V(X_n)=\dfrac{t(1-t)}{n}$.
+
+  On pose $P_n(t)=E(f(X_n))=\sum_{k=0}^n\binom{n}{k}t^k(1-t)^{n-k}f\left(\dfrac{k}{n}\right)$.
+
+  Soient $f:[0,1]\to\R$ continue et $t\in[0,1]$. On propose ici de prouver la convergence simple.
+  \begin{enumerate}
+    \item Montrer que $\forall n\in\N^*$, $P(|X_n-t|>\alpha)\leq\dfrac{t(1-t)}{\alpha^2n}$. En particulier, on a : $\lim_{n\to+\infty}P(|X_n-t|>\alpha)=0$.
+    \item Montrer que $\lim_{n\to+\infty}P_n(t)=f(t)$.
+  \end{enumerate}}
+  \reponse{On a $X_n=\dfrac{1}{n}S_n$, où $S_n$ suit une loi binomiale $\mathcal{B}(n,t)$ à valeurs dans $\llbracket 0,n\rrbracket$.
+
+  Donc $E(X_n)=\dfrac{1}{n}E(S_n)=t$ et $V(S_n)=\dfrac{1}{n^2}V(S_n)=\dfrac{nt(1-t)}{n^2}=\dfrac{t(1-t)}{n}$.
+  \begin{enumerate}
+    \item Par Bienaymé-Tchebychev, on a donc $P(|X_n-t|>\alpha)\leq\dfrac{t(1-t)}{n\sigma^2}$.
+    \item On a $P_n(t)=E(f(X_n))$.
+
+    La suite $(X_n)_{n\in\N}$ converge en probabilité vers la fonction constante $t$.
+
+    L'application $f:[0,1]\to\R$ est continue et bornée sur le segment $[0,1]$.
+
+    On peut donc appliquer 1). On a ainsi $\lim_{n\to+\infty}E(f(X_n))=f(t)$, c'est-à-dire $\lim_{n\to+\infty}P_n(t)=f(t)$.
+  \end{enumerate}}
+  \item \question{On propose de prouver la convergence uniforme dans le cas où $f$ est lipschitzienne de rapport $L$.
+  \begin{enumerate}
+    \item Montrer que $|E(f(X_n))-f(t)|\leq L\,E(|X_n-t|)\leq L\,\sqrt{V(X_n)}\leq\dfrac{L}{\sqrt{4n}}$.
+    \item En déduire que $\lim_{n\to+\infty}\sup_{t\in[0,1]}|P_n(t)-f(t)|=0$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item $|E(f(X_n))-f(t)|=|E(f(X_n)-f(t)))|\leq E(|f(X_n)-f(t)|)\leq E(L\,|X_n-t|)\leq L\,E(|X_n-t|)$.
+
+    Par Cauchy-Schwarz, $E(|X_n-t|)\leq\sqrt{V(X_n)}=\sqrt{\dfrac{t(1-t)}{n}}\leq\dfrac{1}{\sqrt{4n}}$, car $\forall t\in[0,1]$, $t(1-t)\leq\dfrac{1}{4}$.
+    \item On a $P_n(t)-f(t)=E(f(X_n))-f(t)$, donc par a), $\sup_{t\in[0,1]}|P_n(t)-f(t)|\leq\frac{1}{2\sqrt{n}}\to 0$ lorsque $n\to+\infty$.
+  \end{enumerate}}
+  \item \question{Soit $g:[a,b]\to\R$ lipschitzienne de rapport $M$.
+
+  Montrer qu'il existe une suite $(Q_n)_{n\in\N}$ de fonctions polynômes convergeant uniformément vers $g$ sur $[a,b]$, c'est-à-dire telle que $\lim_{n\to+\infty}\sup_{u\in[a,b]}|Q_n(u)-g(u)|=0$.}
+  \indication{Appliquer 3) à une fonction $f:[0,1]\to\R$ $t\longmapsto g(\alpha+\beta t)$, où $\alpha$ et $\beta$ sont judicieusement choisies.}
+  \reponse{On considère $f:[0,1]\to\R$ définie par $f(t)=g(a+t(b-a))$.
+
+  Par 3), il existe une suite $(P_n)_{n\in\N}$ de polynômes telle que $\lim_{n\to+\infty}\sup_{t\in[0,1]}|f(t)-P_n(t)|=0$.
+
+  On considère alors $Q_n(x)=P_n(\frac{x-a}{b-a})$, c'est-à-dire $Q_n(x)=\sum_{k=0}^ng(a+\frac{k}{n}(b-a))\binom{n}{k}(\frac{x-a}{b-a})^k(\frac{b-x}{b-a})^{n-k}$.
+
+  On a $P_n(t)=Q_n(a+t(b-a))$. On conclut avec $\sup_{t\in[0,1]}|f(t)-P_n(t)|=\sup_{x\in[a,b]}|g(x)-Q_n(x)|$.}
+\end{enumerate}
+}

@@ -59,6 +59,7 @@ DOCUMENTS = {
     "opus10": ("Opus 10", "Matrices symétriques réelles", "opus/opus_10_matrices%20symetriques.pdf", "opus/opus_10_matrices%20symetriques_c.pdf", "corrigé"),
     "opus11": ("Opus 11", "Réduction des matrices réelles", "opus/opus_11_reduction%20reel.pdf", "opus/opus_11_reduction%20reel_c.pdf", "corrigé"),
     "opus12": ("Opus 12", "Permutation de l'ordre des termes dans une série", "opus/opus_12_series%20permut.pdf", "opus/opus_12_series%20permut_c.pdf", "corrigé"),
+    "opus13": ("Opus 13", "Probabilités (Ehrenfest, Stone-Weierstrass)", "opus/opus_13_probas.pdf", "opus/opus_13_probas_c.pdf", "corrigé"),
     "revision02": ("Révision 2", "Développements eulériens", "compositions/revision%2002.pdf", "compositions/revision%2002c.pdf", "corrigé"),
 }
 
