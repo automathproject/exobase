@@ -1,0 +1,132 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 05 (« Intégrations par parties et transformations d'Abel »), exercice 1
+\uuid{Cywd}
+\titre{Intégrations par parties et transformation d'Abel : intégrales et séries semi-convergentes}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Série numérique}
+\sousChapitre{Autre}
+\theme{intégration par parties, intégrale semi-convergente, fonction périodique de moyenne nulle, transformation d'Abel, règle d'Abel, série trigonométrique, espérance et restes d'une série}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.integration.b, pc.integration.d, pc.series-numeriques, pc.esperance-variance.a, psi.integration.b, psi.integration.d, psi.series-numeriques.a, psi.esperance-variance.a}
+
+\contenu{
+\texte{\emph{Rappel} : $f$ intégrable sur $[a,+\infty[$ ssi $\int_a^{+\infty}|f(t)|\,dt<+\infty$. Dans ce cas, $\int_a^{+\infty}f(t)\,dt$ est (absolument) convergente.
+
+\emph{Avertissement (selon le principe de précaution afin de prévénir une erreur fréquente et fatale)} : On ne peut pas prouver la convergence d'une intégrale par une simple majoration de $\left|\int_a^xg(t)\,dt\right|$ : en effet, la primitive $G:x\longmapsto\int_a^xg(t)\,dt$ peut être majorée sur $[a,+\infty[$ sans converger en $+\infty$ !!! (mais, si $g$ est positive, $G$ croît et converge ssi $G$ est majorée).}
+\begin{enumerate}
+  \item \texte{\textbf{Intégration par parties}
+
+  Soient $f$ et $g:[a,+\infty[\to\R$ continues. On pose $F(x)=\int_a^xf(t)\,dt$.}
+  \question{On suppose $\begin{cases}F\text{ bornée}\\g\text{ de classe }C^1\text{, décroissante et convergeant vers }0\text{ en }+\infty\text{ (et donc positive)}\end{cases}$
+  \begin{enumerate}
+    \item Montrer que $g'$ est intégrable sur $[a,+\infty[$.. En déduire que $Fg'$ est intégrable sur $[a,+\infty[$.
+    \item Montrer que $\int_a^{+\infty}f(t)g(t)\,dt$ existe, c'est-à-dire qu'il existe $\lim_{x\to+\infty}\int_a^xf(t)g(t)\,dt$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item $g'$ est intégrable car $\int_a^x|g'|=\int_a^x(-g')=g(a)-g(x)$ qui converge en $+\infty$).
+
+    Comme $F$ est bornée, alors $Fg'=O(|g'|)$, donc $Fg'$ est intégrable.
+    \item On prend $F(x)=\int_a^xf(t)\,dt$. En intégrant par parties, $\int_a^xf(t)g(t)\,dt=[F(t)g(t)]_a^x-\int_a^xF(t)g'(t)\,dt$.
+
+    On a $\lim_{x\to+\infty}[F(t)g(t)]_a^x=0$. D'autre part, $Fg'$ est intégrable, donc il existe a fortiori $\lim_{x\to+\infty}\int_a^xF(t)g'(t)\,dt$.
+
+    On en déduit qu'il existe $\lim_{n\to+\infty}\int_a^xf(t)g(t)\,dt$.
+  \end{enumerate}}
+  \item \question{Montrer que l'hypothèse $F$ bornée est vérifiée notamment dans les deux cas suivants :
+  \begin{enumerate}
+    \item $f$ est intégrable sur $[a,+\infty[$, c'est-à-dire $\int_a^{+\infty}|f(t)|\,dt<+\infty$.
+    \item $f$ est périodique de période $T$ et de moyenne nulle (on montrera d'abord que $F$ est $T$-périodique).
+
+    \emph{Rappel} : La valeur moyenne de $f$ est la valeur moyenne de $f$ sur tout segment $[x,x+T]$, c'est-à-dire $\frac{1}{T}\int_x^{x+T}f(t)\,dt$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Comme $f$ est intégrable, alors $F$ converge en $+\infty$ (car $x\longmapsto\int_a^xF'$ converge), donc $F$ est bornée.
+
+    En effet, toute fonction continue sur $[a,+\infty[$ et convergente en $+\infty$ est bornée.
+
+    \emph{Autre preuve} : Avec $F(x)=\int_a^xf$, on a : $|F(x)|=\left|\int_a^xf\right|\leq\int_a^x|f|\leq\int_a^{+\infty}|f|$.
+    \item On a $F(x+T)-F(x)=\int_x^{x+T}f(t)\,dt=\int_0^Tf(t)\,dt=0$. Donc $F$ est $T$-périodique donc bornée.
+
+    En effet, toute fonction continue sur $[a,+\infty[$ et $T$-périodique est bornée (et atteint ses bornes).
+  \end{enumerate}}
+  \item \question{Justifier que pour tout $\alpha>0$, l'intégrale $\int_\pi^{+\infty}\dfrac{\sin t}{t^\alpha}\,dt$ existe.}
+  \reponse{On applique a) avec $g(t)=t^{-\alpha}$ et $f(t)=\sin t$.}
+  \item \question{($\bigstar$) On suppose $f$ est périodique de période $T$. Montrer que $\int_1^{+\infty}\dfrac{f(t)}{t}\,dt$ existe ssi $f$ est de moyenne nulle.}
+  \indication{Poser $f(t)=m+g(t)$, où $m=\frac{1}{T}\int_0^Tf(t)\,dt$. Ainsi, $g$ est $T$-périodique de moyenne nulle. Utiliser 2) b).}
+  \reponse{Toute fonction périodique $f$ de moyenne $m$ s'écrit $f(x)=m+f_0(x)$, où $f_0$ est $T$-périodique de moyenne nulle.
+
+  On a $\int_1^x\dfrac{f(t)}{t}\,dt=\int_1^x\dfrac{m}{t}\,dt+\int_1^x\dfrac{f_0(t)}{t}\,dt$.
+
+  Il résulte de 1) et 2) b) que $x\longmapsto\int_1^x\dfrac{f_0(t)}{t}\,dt$ converge (on prend ici $g(t)=\dfrac{1}{t}$).
+
+  Donc $x\longmapsto\int_1^x\dfrac{f(t)}{t}\,dt$ converge ssi $x\longmapsto\int_1^x\dfrac{m}{t}\,dt$ converge, donc ssi $m=0$.}
+  \item \texte{\textbf{Transformation d'Abel}
+
+  \emph{La transformation d'Abel est aux sommes ce que l'intégration par parties est aux intégrales.}
+
+  Soient $(a_n)_{n\in\N}$ et $(u_n)_{n\in\N}$ deux suites de nombres complexes. On pose $\forall n\in\N$, $A_n=\sum_{k=0}^na_k$.}
+  \question{Montrer que, pour tout $n\in\N$, $\sum_{k=0}^na_ku_k=u_nA_n-\sum_{k=0}^{n-1}A_k(u_{k+1}-u_k)$.}
+  \indication{La preuve la plus élégante consiste à partir du terme $\sum_{k=0}^na_ku_k$ et de l'écrire sous la forme :
+  \[ \sum_{k=0}^na_ku_k=\sum_{k=0}^n(A_k-A_{k-1})u_k=\sum_{k=0}^nA_ku_k-\sum_{k=0}^nA_{k-1}u_k=\dots \]}
+  \reponse{On pose $A_{-1}=0$. L'idée naturelle est d'exprimer les $a_k$ en fonction des $A_k$. On a donc :
+  \[ \sum_{k=0}^na_ku_k=\sum_{k=0}^n(A_k-A_{k-1})u_k=\sum_{k=0}^nA_ku_k-\sum_{k=0}^nA_{k-1}u_k=\sum_{k=0}^nA_ku_k-\sum_{k=0}^{n-1}A_ku_{k+1}. \]
+  Donc on obtient $\sum_{k=0}^na_ku_k=u_nA_n+\sum_{k=0}^{n-1}A_ku_k-\sum_{k=0}^{n-1}A_ku_{k+1}=u_nA_n-\sum_{k=0}^{n-1}A_k(u_{k+1}-u_k)$.
+
+  \emph{Autre méthode} (moins élégante) : On peut aussi raisonner par récurrence (puisque la formule est donnée).
+
+  En effet, posons $w_n=u_nA_n-\sum_{k=0}^{n-1}A_k(u_{k+1}-u_k)$. On a $w_0=a_0u_0$.
+
+  Et on a $w_{n+1}-w_n=(u_{n+1}A_{n+1}-u_nA_n)-A_n(u_{n+1}-u_n)=u_{n+1}(A_{n+1}-A_n)=u_{n+1}v_{n+1}$. D'où le résultat.}
+  \item \question{\emph{Régle d'Abel.}
+
+  On suppose que $(A_n)_{n\in\N}$ est bornée et que $(u_n)_{n\in\N}$ est réelle, \emph{décroissante et convergeant vers 0.}
+
+  En utilisant 5), montrer que la série $\sum a_nu_n$ converge.}
+  \indication{Justifier que $\sum A_k(u_{k+1}-u_k)$ converge absolument.}
+  \reponse{On a $A_k(u_{k+1}-u_k)=O(u_{k+1}-u_k)$, et la série à termes positifs $\sum(u_{k+1}-u_k)$ converge (car $(u_n)_{n\in\N}$ converge).
+
+  Donc la série $\sum A_k(u_{k+1}-u_k)$ converge absolument.
+
+  D'autre part, $\lim_{n\to+\infty}A_nu_n=0$, car $(A_n)_{n\in\N}$ est bornée et que $(u_n)_{n\in\N}$ converge vers $0$.
+
+  Donc $\lim_{n\to+\infty}\left(u_nA_n-\sum_{k=0}^{n-1}A_k(u_{k+1}-u_k)\right)=\sum_{k=0}^{+\infty}A_k(u_{k+1}-u_k)$.
+
+  Donc il existe $\lim_{n\to+\infty}\sum_{k=0}^na_ku_k$, et on a $\sum_{k=0}^{+\infty}a_ku_k=\sum_{k=0}^{+\infty}A_k(u_{k+1}-u_k)$.}
+  \item \question{Soient $\theta\in\R\setminus 2\pi\Z$ et $\alpha>0$. Montrer que la série $\sum\dfrac{e^{in\theta}}{n^\alpha}$ converge.
+
+  \emph{Remarque} : Le cas est connu lorsque $\theta=\pi$, puisqu'il s'agit de la série de Riemann alternée $\sum\dfrac{(-1)^n}{n^\alpha}$.
+
+  \emph{Remarque} : En revanche, si $\theta=0$ modulo $2\pi$, la série converge ssi $\alpha>1$.}
+  \reponse{Soient $\theta\in\R\setminus 2\pi\Z$ et $\alpha>0$. On applique 2) avec $u_n=n^{-\alpha}$ et $a_n=e^{in\theta}$ (pour $n\geq 1$).
+
+  La suite $(u_n)_{n\in\N}$ est bien décroissante et converge vers $0$. Il reste à prouver que $(A_n)_{n\in\N}$ est bornée.
+
+  Or, on a $|A_n|=\left|\sum_{k=1}^ne^{ik\theta}\right|=\dfrac{\left|1-e^{in\theta}\right|}{\left|1-e^{i\theta}\right|}\leq\dfrac{2}{\left|1-e^{i\theta}\right|}$. Donc $(A_n)_{n\in\N}$ est bornée.}
+  \item \question{Espérance d'une v.a. à valeurs sur $\N$. Soit $(a_n)_{n\in\N}$ une suite de réels \emph{positifs} telle que $\sum a_n$ converge.
+
+  On pose $R_n=\sum_{k=n+1}^{+\infty}a_k$.
+
+  Montrer que $\sum R_n$ converge ssi $\sum na_n$ converge, et que dans ce cas, $\sum_{n=0}^{+\infty}na_n=\sum_{n=0}^{+\infty}R_n$.}
+  \indication{Montrer (par un calcul direct) que $\sum_{k=0}^nka_k=\sum_{k=0}^{n-1}R_k-nR_n$, et comparer $nR_n$ et $\sum_{k=n+1}^{+\infty}ka_k$.}
+  \reponse{L'idée est de faire une transformation d'Abel (avec $R_n=L-A_n$ et $u_n=1$). On peut refaire le calcul direct :
+
+  On a $\sum_{k=0}^nka_k=\sum_{k=1}^nk(R_{k-1}-R_k)=\sum_{k=0}^{n-1}(k+1)R_k-\sum_{k=1}^nkR_k=\sum_{k=0}^{n-1}R_k-nR_n$.
+
+  Ainsi, on a $\sum_{k=0}^nka_k=\sum_{k=0}^{n-1}R_k-nR_n$ \quad $(*)$
+
+  - Supposons que $\sum na_n$ converge.
+
+  On a $nR_n=\sum_{k=n+1}^{+\infty}na_k\leq\sum_{k=n+1}^{+\infty}ka_k$ qui tend vers $0$ comme reste de la série $\sum na_n$.
+
+  Donc $\lim_{n\to+\infty}nR_n=0$, et on en déduit (par $(*)$) que $\sum R_n$ converge et que $\sum_{n=0}^{+\infty}na_n=\sum_{n=0}^{+\infty}R_n$.
+
+  - Supposons que $\sum R_n$ converge. Alors $\sum_{k=0}^nka_k\leq\sum_{k=0}^{n-1}R_k\leq\sum_{k=0}^{+\infty}R_k$.
+
+  Comme les $ka_k$ sont positifs, on en déduit que $\sum na_n$ converge. On peut alors appliquer ce qui précède et conclure.
+
+  \emph{Variante} : $(R_n)_{n\in\N}$ est décroissante, donc $R_n=\mathfrak{o}\left(\frac{1}{n}\right)$ : cf cours. On en conclut que $\sum_{n=0}^{+\infty}na_n=\sum_{n=0}^{+\infty}R_n$.}
+\end{enumerate}
+}
