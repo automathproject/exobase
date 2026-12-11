@@ -96,13 +96,12 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
 | Opus 12 « Permutation de l'ordre des termes dans une série » (un exercice à 7 questions) | `opus12` | 1 | 1 | 1 |
 | Opus 13 « Probabilités » (Ehrenfest + Bernstein/Stone-Weierstrass, un exercice à 7 questions) | `opus13` | 1 | 1 | 1 |
 | Opus 14 « Fonction caractéristique et théorème de Lévy » (un exercice à 6 questions) | `opus14` | 1 | 1 | 0 |
+| Opus 14 bis « Espérance conditionnelle et formule de Wald » (un exercice à 5 questions) | `opus14bis` | 1 | 1 | 0 |
 
 ### Restants, dans l'ordre prévu
 
-1. Opus 14 bis à 17 (`../opus/`) :
-   14 bis espérance
-   conditionnelle (`opus_14_Wald`), 14 bis probas (`opus_14_bis_probas.pdf`,
-   lien sans libellé), 15 théorème d'Abel, 16 théorème de Poincaré,
+1. Opus 15 à 17 (`../opus/`) :
+   15 théorème d'Abel, 16 théorème de Poincaré,
    17 fonctions harmoniques.
 2. Été 2026 (`../ete/00_ete2026_exemples.pdf` + corrigé,
    `../ete/00_ete2026.pdf` + indications), interrogation 12
@@ -142,4 +141,8 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
   Opus 08 et 09) : erreur 404 le 12 décembre 2026, donc rien à comparer ; les
   Opus 08 et 09 sont pris par leurs liens à libellé. Lien sans libellé
   `04_bis_norme_convexe.pdf` : erreur 404.
+- Lien sans libellé `../opus/opus_14_bis_probas.pdf` (« Opus n°14 bis.
+  Probabilités ») : mêmes énoncés que l'Opus 13 (Bernstein/Stone-Weierstrass
+  et Ehrenfest, dans l'ordre inverse, sans corrigé) ; ancienne version,
+  doublon non importé.
 - Pages d'actualité (planning, interrogation de la semaine).
