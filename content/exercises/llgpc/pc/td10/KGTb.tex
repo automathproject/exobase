@@ -1,0 +1,46 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 10 (« Espaces euclidiens »), exercice 1
+\uuid{KGTb}
+\titre{Produit scalaire canonique sur Mₙ(ℝ)}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Espace euclidien, espace normé}
+\sousChapitre{Produit scalaire, norme}
+\theme{produit scalaire, trace, norme sous-multiplicative, inégalité de Cauchy-Schwarz, projection orthogonale, matrices symétriques}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pcsi.espaces-prehilbertiens.a, pcsi.espaces-prehilbertiens.e, psi.espaces-prehilbertiens.a, psi.espaces-prehilbertiens.d}
+
+\contenu{
+\texte{\emph{Produit scalaire canonique sur $\mathcal{M}_n(\R)$}.
+
+On munit $\R^n$ du psc $(X\mid Y)=X^TY=\sum_{j=1}^nx_jy_j$ et on note $\|X\|$ la norme associée.}
+\begin{enumerate}
+  \item \question{Montrer brièvement que $\langle A,B\rangle=\operatorname{tr}(A^TB)$ définit un produit scalaire sur $\mathcal{M}_n(\R)$.
+
+  (\emph{Indication} : Reconnaître le produit scalaire canonique). On note désormais $N(A)$ la norme associée.
+
+  Exprimer $N(A)^2$ en fonction des coefficients $a_{ij}$, et en fonction des $\|A_j\|^2$.}
+  \reponse{$\langle A,B\rangle=\sum_{1\leq i\leq n,1\leq j\leq n}a_{ij}b_{ij}$ est le psc dans $\mathcal{M}_n(\R)=\R^{(n^2)}$. Et $N(A)^2=\sum_{i=1}^n\sum_{j=1}^na_{ij}^2=\sum_{j=1}^n\|A_j\|^2$.}
+  \item \question{Montrer que $\forall X\in\R^n$, $\left\|A^TX\right\|\leq N(A)\,\|X\|$ et $\|AX\|\leq N(A)\,\|X\|$.}
+  \reponse{$\left\|A^TX\right\|^2=\sum_{j=1}^n(A_j\mid X)^2\leq\sum_{j=1}^n\|A_j\|^2\,\|X\|^2=N(A)^2\,\|X\|^2$.
+
+  Comme $N(A)=N(A^T)$, on a aussi $\forall X\in\R^n$, $\|AX\|\leq N(A)\,\|X\|$.}
+  \item \question{Montrer que $N(AB)\leq N(A)N(B)$.}
+  \reponse{Les colonnes de $AB$ sont les $AB_j$, donc par b), $N(AB)^2=\sum_{j=1}^n\|AB_j\|^2\leq\sum_{j=1}^nN(A)^2\,\|B_j\|^2=N(A)^2N(B)^2$.
+
+  \emph{Preuve directe} (via Cauchy-Schwarz) : $N(AB)^2=\sum_{i=1}^n\sum_{k=1}^n\left(\sum_{j=1}^na_{ij}b_{jk}\right)^2$.
+  \[ \left(\sum_{j=1}^na_{ij}b_{jk}\right)^2\leq\left(\sum_{j=1}^na_{ij}^2\right)\left(\sum_{l=1}^nb_{lk}^2\right),\ \text{ donc }N(AB)^2\leq\left(\sum_{i=1}^n\sum_{j=1}^na_{ij}^2\right)\left(\sum_{k=1}^n\sum_{l=1}^nb_{lk}^2\right)=N(A)^2N(B)^2. \]}
+  \item \question{Soit $A\in\mathcal{M}_n(\R)$. On sait que $\mathcal{M}_n(\R)=S_n(\R)\oplus\mathcal{A}_n(\R)$ (cf matrices symétriques et anti-symétriques).
+
+  Montrer que $S_n(\R)$ et $\mathcal{A}_n(\R)$ sont orthogonaux. En déduire $S\in\mathcal{S}_n(\R)$ symétrique minimisant $N(A-S)$.}
+  \reponse{Montrons que $\mathcal{S}_n(\R)$ et $\mathcal{A}_n(\R)$ sont orthogonaux. Soient $(S,R)\in\mathcal{S}_n(\R)\times\mathcal{A}_n(\R)$.
+
+  Alors $(R\mid S)=\operatorname{tr}(R^TS)=-\operatorname{tr}(RS)=-\operatorname{tr}(SR)=-\operatorname{tr}(S^TR)=-(R\mid S)$, donc $(R\mid S)=0$.
+
+  On sait $A=S+R$, avec $S=\frac{1}{2}(A+A^T)\in\mathcal{S}_n(\R)$ et $R=\frac{1}{2}(A-A^T)\in\mathcal{A}_n(\R)$.
+
+  Par Pythagore, $N(A-S)$ est minimale lorsque $S$ est le projeté orthogonal de $A$ sur $S_n(\R)$, donc pour $S=\frac{1}{2}(A+A^T)$.}
+\end{enumerate}
+}

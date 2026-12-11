@@ -1,0 +1,34 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 10 (« Espaces euclidiens »), exercice 2
+\uuid{Omjm}
+\titre{Matrices orthogonales à coefficients entiers}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Endomorphisme particulier}
+\sousChapitre{Endomorphisme orthogonal}
+\theme{matrice orthogonale, coefficients entiers, permutation, dénombrement, groupe spécial orthogonal}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.endomorphismes-euclidiens.b, psi.endomorphismes-euclidien.b, pcsi.denombrement.b}
+
+\contenu{
+\texte{Une matrice est orthogonale ssi les vecteurs colonnes forment une BON de $\R^n$ (muni du psc).}
+\begin{enumerate}
+  \item \question{Montrer que le nombre de matrices de $O_n(\R)$ qui sont à coefficients entiers est $2^n\,n!$}
+  \indication{Soit $A\in O_n(\R)\cap\mathcal{M}_n(\Z)$. Montrer que les colonnes de $A$ sont, au signe près, les vecteurs de la base canonique : $A=(\varepsilon_1E_{\sigma(1)},\dots,\varepsilon_nE_{\sigma(n)})$, avec $\sigma\in S_n$ (permutation) et $(\varepsilon_1,\dots,\varepsilon_n)\in\{-1,1\}^n$.}
+  \reponse{Soit $A\in O_n(\R)\cap\mathcal{M}_n(\Z)$. Chaque colonne $A_j$ est de norme $1$, c'est-à-dire $\sum_{i=1}^n(a_{ij})^2=1$.
+
+  Comme les coefficients $(a_{ij})^2$ sont des entiers, ils sont tous nuls à l'exception d'un seul qui vaut $1$. Donc il existe $\varepsilon_j\in\{-1,1\}$ et $\sigma(j)\in\{1,2,\dots,n\}$ tels que $A_j=\varepsilon_jE_{\sigma(j)}$.
+
+  Comme $A$ est inversible, les $\sigma(j)$ sont deux à deux distincts, donc $\sigma$ est une permutation de $\{1,2,\dots,n\}$.
+
+  Réciproquement, toute matrice $A=(\varepsilon_1E_{\sigma(1)},\dots,\varepsilon_1E_{\sigma(1)})$ convient.
+
+  Il y a $2^n$ choix pour $(\varepsilon_1,\dots,\varepsilon_n)$ et $n!$ pour $\sigma$, donc $2^n\,n!$ choix pour $A$.}
+  \item \question{Déterminer le nombre de matrices de $SO_n(\R)$ qui sont à coefficients entiers.}
+  \reponse{On impose de plus la condition $\det A=1$, ce qui revient à exprimer $\varepsilon_n$ en fonction des autres $\varepsilon_j$ et de $\sigma$.
+
+  On obtient donc $2^{n-1}\,n!$ choix pour $A\in SO_n(\R)\cap\mathcal{M}_n(\Z)$.}
+\end{enumerate}
+}

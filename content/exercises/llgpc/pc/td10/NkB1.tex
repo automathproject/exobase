@@ -1,0 +1,35 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 10 (« Espaces euclidiens »), exercice 3
+\uuid{NkB1}
+\titre{Somme des coefficients d'une matrice orthogonale : |s| ≤ n}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Endomorphisme particulier}
+\sousChapitre{Endomorphisme orthogonal}
+\theme{matrice orthogonale, inégalité de Cauchy-Schwarz, théorème de Pythagore, somme des coefficients}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.endomorphismes-euclidiens.b, psi.endomorphismes-euclidien.b, pcsi.espaces-prehilbertiens.b}
+
+\contenu{
+\texte{Soit $A\in O_n(\R)$ une matrice orthogonale. On note $A_1,\dots,A_n$ les colonnes de $A$.
+
+On pose $s=\sum_{i=1}^n\sum_{j=1}^na_{ij}$.}
+\begin{enumerate}
+  \item \question{Montrer que $\left\|\sum_{j=1}^nA_j\right\|=\sqrt{n}$.}
+  \reponse{Les $A_j$ sont orthogonaux, donc par Pythagore, $\left\|\sum_{j=1}^nA_j\right\|^2=\sum_{j=1}^n\|A_j\|^2=n$.}
+  \item \question{En interprétant $s$ par un produit scalaire, en déduire $|s|\leq n$.}
+  \reponse{On a d'autre part $s=\left(\sum_{j=1}^nA_j\mid Z\right)$, où $Z=(1,1,\dots,1)$.
+
+  Donc par Cauchy-Schwarz, $|s|\leq\left\|\sum_{j=1}^nA_j\right\|\,\|Z\|=\sqrt{n}\sqrt{n}=n$.
+
+  \emph{Remarque} : On peut aussi appliquer Cauchy-Schwarz dans $\R^n$ :
+
+  On pose $(s_1,\dots,s_n)$ les coefficients de $\sum_{j=1}^nA_j$. On a alors $|s|\leq|s_1|+\dots+|s_n|\leq\sqrt{n}\sqrt{s_1^2+\dots+s_n^2}=n$.
+
+  \emph{Remarque anecdotique} : En revanche, on a seulement $\sum_{i=1}^n\sum_{j=1}^n|a_{ij}|\leq n\sqrt{n}$.
+
+  En effet, par Cauchy-Schwarz dans $\R^{(n^2)}$, $\sum_{i=1}^n\sum_{j=1}^n|a_{ij}|\leq\sqrt{\sum_{i=1}^n\sum_{j=1}^na_{ij}^2}\sqrt{\sum_{i=1}^n\sum_{j=1}^na_{ij}^2}=n\sqrt{n}$.}
+\end{enumerate}
+}

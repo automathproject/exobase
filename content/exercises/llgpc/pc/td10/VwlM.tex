@@ -1,0 +1,41 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 10 (« Espaces euclidiens »), exercice 4
+\uuid{VwlM}
+\titre{Décomposition QR (Iwasawa) et inégalité d'Hadamard}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Espace euclidien, espace normé}
+\sousChapitre{Orthonormalisation}
+\theme{décomposition QR, procédé de Gram-Schmidt, matrice orthogonale, matrice triangulaire, inégalité d'Hadamard}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pcsi.espaces-prehilbertiens.d, psi.espaces-prehilbertiens.c, pc.endomorphismes-euclidiens.b, psi.endomorphismes-euclidien.b}
+
+\contenu{
+\texte{\emph{Décomposition dite d'Iwasawa (ou $QR$) : version matricielle du procédé de Gram-Schmidt}.}
+\begin{enumerate}
+  \item \question{Soit $(A_1,\dots,A_n)$ une base de vecteurs de $\R^n$.
+
+  Montrer qu'il existe une base orthonormée $(U_1,\dots,U_n)$ de $\R^n$ telle que $\forall j$, $A_j\in\Vect(U_1,\dots,U_j)$.}
+  \reponse{On applique le procédé d'orthonormalisation de Gram-Schmidt à $(A_1,\dots,A_n)$.
+
+  On obtient une base orthonormée $(U_1,\dots,U_n)$ de $\R^n$ telle que $\forall j$, $\Vect(U_1,\dots,U_j)=\Vect(A_1,\dots,A_j)$.}
+  \item \question{Soit $A\in GL_n(\R)$.
+
+  Montrer qu'il existe $U$ matrice orthogonale et $T$ triangulaire supérieure telles que $\boxed{A=UT}$.}
+  \reponse{La matrice $U=(U_1,\dots,U_n)$ définie au b) est orthogonale. De plus, on a $A_j=\sum_{i=1}^jt_{ij}U_i$.
+
+  Donc $A=UT$, où $T$ est la matrice triangulaire de coefficients $t_{ij}$. \emph{Remarque} : $T=\operatorname{Mat}_{(U_1,\dots,U_n)}(A_1,\dots,A_n)$.}
+  \item \question{Montrer que $|t_{jj}|\leq\|A_j\|$. En déduire l'inégalité d'Hadamard : $|\det A|\leq\|A_1\|\dots\|A_n\|$.}
+  \reponse{On a $A_j=UT_j$, donc $\|A_j\|=\|T_j\|$, et a fortiori, $\|A_j\|\geq|t_{jj}|$.
+
+  On obtient donc $|\det A|=|\det T|=\prod_{j=1}^n|t_{jj}|\leq\prod_{j=1}^n\|A_j\|$.}
+  \item \question{Soit $A\in GL_n(\R)$.
+
+  Montrer qu'il existe $U$ matrice orthogonale et $T$ triangulaire supérieure telles que $\boxed{A=TU}$.}
+  \reponse{On applique c) à la matrice $A^{-1}$. On a donc $A^{-1}=UT$, donc $A=T^{-1}U^{-1}$.
+
+  On a bien $T^{-1}$ triangulaire supérieure et $U^{-1}=U^T$ orthogonale.}
+\end{enumerate}
+}
