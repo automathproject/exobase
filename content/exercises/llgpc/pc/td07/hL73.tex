@@ -1,0 +1,36 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 07 (« Déterminants »), exercice A
+\uuid{hL73}
+\titre{Déterminant caractéristique d'une matrice compagnon (trois méthodes)}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{matrice compagnon, déterminant, développement selon une ligne, pivot de Gauss, polynôme caractéristique}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pcsi.determinants.d, pc.reduction.b, psi.reduction-endomorphismes.b}
+
+\contenu{
+\texte{On considère
+\[ A=\begin{pmatrix} 0&0&\cdots&0&-a_0\\ 1&0&\ddots&\vdots&-a_1\\ 0&\ddots&\ddots&0&\vdots\\ \vdots&\ddots&1&0&-a_{n-2}\\ 0&\cdots&0&1&-a_{n-1} \end{pmatrix}\in\mathcal{M}_n(\C)\ \text{ et }\ P_n(x)=\begin{vmatrix} x&0&\cdots&0&a_0\\ -1&x&\ddots&\vdots&a_1\\ 0&\ddots&\ddots&0&\vdots\\ \vdots&\ddots&-1&x&a_{n-2}\\ 0&\cdots&0&-1&x+a_{n-1} \end{vmatrix}. \]}
+\question{Montrer que $P_n(x)=x^n+\sum_{k=0}^{n-1}a_kx^k$ de trois façons :
+  \begin{enumerate}
+    \item En développant selon la première ligne et par récurrence sur $n$.
+    \item En opérant sur les lignes (méthode du pivot) en supposant $x$ non nul.
+    \item En développant selon la dernière colonne : $P_n(x)=a_0C_0+a_1C_1+\dots+a_{n-2}C_{n-2}+(x+a_{n-1})C_{n-1}$, avec
+    \[ C_k=(-1)^{n-1-k}\left|\begin{array}{cccc|cccc} x&0&0&0&&&&\\ -1&\ddots&0&\vdots&&O&&\\ 0&-1&x&0&&&&\\ 0&0&-1&x&&&&\\ \hline &&&&-1&x&0&0\\ &O&&&0&-1&\ddots&0\\ &&&&0&\ddots&\ddots&x\\ &&&&0&0&0&-1 \end{array}\right|, \]
+    avec des blocs diagonaux d'ordres $k$ et $(n-1-k)$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On a $P_n(x)=xQ_{n-1}(x)-(-1)^{n-1}(-a_0)(-1)^{n-1}=xQ_{n-1}(x)+a_0$.
+
+    Par hypothèse de récurrence, $Q_{n-1}(x)=x^{n-1}+\sum_{k=1}^{n-1}a_kx^{k-1}$, d'où $P_n(x)=x^n+\sum_{k=0}^{n-1}a_kx^k$.
+    \item En retranchant, pour $i=2,3,\dots,n$, à la $i$-ième ligne la précédente multipliée par $\frac{1}{x}$, on obtient
+    \[ P_n(x)=\begin{vmatrix} x&0&\cdots&0&a_0\\ 0&x&\ddots&\vdots&a_1+a_0x^{-1}\\ 0&\ddots&\ddots&0&\vdots\\ \vdots&\ddots&0&x&a_{n-2}+a_{n-3}x^{-1}+\dots+a_0x^{-(n-1)}\\ 0&\cdots&0&0&x+a_{n-1}+a_{n-2}x^{-1}+a_{n-3}x^{-2}+\dots+a_0x^{-n} \end{vmatrix} \]
+    Donc $\forall x\neq 0$, $P_n(x)=x^{n-1}(x+a_{n-1}+a_{n-2}x^{-1}+a_{n-3}x^{-2}+\dots+a_0x^{-n})=x^n+\sum_{k=0}^{n-1}a_kx^k$.
+
+    Deux polynômes qui coïncident sur $\C^*$ sont égaux, donc $P_n(x)=x^n+\sum_{k=0}^{n-1}a_kx^k$.
+  \end{enumerate}}
+}

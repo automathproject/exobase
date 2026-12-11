@@ -1,0 +1,75 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 07 (« Déterminants »), exercice B
+\uuid{KHUP}
+\titre{Déterminants d'oraux : matrice (a_ij + x), Vandermonde et P(i + j), det(M ↦ AMB)}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{déterminant, multilinéarité, déterminant de Vandermonde, différences finies, déterminant d'un endomorphisme}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pcsi.determinants.b, pcsi.determinants.d, pc.complements-espaces-vectoriels.b, psi.complements-espaces-vectoriels.b}
+
+\contenu{
+\begin{enumerate}
+  \item \question{\begin{enumerate}
+    \item Soit une famille $(a_{ij})_{1\leq i\leq n,1\leq j\leq n}$ de réels.
+
+    Pour $x\in\R$, on considère le déterminant $d_n(x)=\det(a_{ij}+x)_{1\leq i\leq n,1\leq j\leq n}$.
+
+    Montrer que $d_n(x)$ est un polynôme en $x$ de degré $\leq 1$ (c'est-à-dire une fonction affine en $x$).
+    \item Soient $a$ et $b\in\R$.
+    \[ \text{Calculer }d_n(x)=\begin{vmatrix} x&x-b&x-b&x-b&x-b\\ x-a&x&x-b&\ddots&x-b\\ x-a&x-a&x&x-b&x-b\\ x-a&\ddots&x-a&\ddots&x-b\\ x-a&x-a&x-a&x-a&x \end{vmatrix}.\ \text{En déduire la valeur de }\Delta=\begin{vmatrix} 0&b&b&b&b\\ a&0&b&\ddots&b\\ a&a&0&b&b\\ a&\ddots&a&\ddots&b\\ a&a&a&a&0 \end{vmatrix}. \]
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On retranche la première colonne aux autres, puis on développe suivant la première colonne.
+
+    \emph{Variante} : On considère le vecteur $F=(1,1,\dots,1)\in K^n$. On a ainsi $d(x)=\det(xF+A_1,xF+A_2,\dots,xF+A_n)$.
+
+    Développer par $n$-linéarité en notant que tous les det contenant au moins deux $F$ sont nuls (il reste $n+1$ termes).
+    \item On a $d(a)=a^n$ et $d(b)=b^n$.
+
+    Par a), on en déduit que si $a\neq b$, $d$ est la fonction affine d'interpolation de $x\longmapsto x^n$ en $a$ et en $b$.
+
+    D'où $d(x)=a^n+\dfrac{b^n-a^n}{b-a}(x-a)$ si $a\neq b$, et par continuité, $d(x)=a^n+na^{n-1}(x-a)$ lorsque $b=a$.
+
+    On note que $\Delta=(-1)^nd(0)$ pour conclure.
+  \end{enumerate}}
+  \item \texte{On pose $W_n=\det(i^{j-1})_{0\leq i\leq n,0\leq j\leq n}=\prod_{0\leq i<j\leq n}(j-i)=\prod_{k=1}^nk!$ le déterminant de Van der Monde.}
+  \question{\begin{enumerate}
+    \item Soient $P_0,\dots,P_n$ des polynômes unitaires.
+
+    On définit $d(P_0,\dots,P_n)=\det((P_j(i))_{0\leq i<n,0\leq j<n})$. Que vaut $d(P_0,\dots,P_n)$ lorsque $\forall j$, $\det P_j=j$ ?
+    \item ($\bigstar$) Soit $P$ un polynôme unitaire de degré $n$. On considère $A=(P(i+j))_{0\leq i\leq n,0\leq j\leq n}$. Calculer $\det A$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item En opérant sur les colonnes, on se ramène au cas où $P_j=X^j$, donc $d_n=W_n$.
+    \item On a $\det A=d(P(X),P(X+1),\dots,P(X+n))$.
+
+    On a $\det A=d(P(X),\Delta P(X),\Delta P(X+1),\dots)=d(P,\Delta P,\Delta^2P,\dots,\Delta^nP)$.
+
+    Le polynôme $\Delta^j(P)$ est de degré $(n-j)$ et de coefficient dominant $\mu_j=\dfrac{n!}{(n-j)!}$.
+
+    On en conclut avec a) que $\det A=(-1)^{n(n+1)/2}\,\mu_0\dots\mu_n\,W_n=(n!)^{n+1}$.
+
+    \emph{Autre approche} : On pose $P(X)=\sum_{k=0}^na_kX^k$. On a $P(i+j)=\sum_{k=0}^n\sum_{l=0}^nb_{kl}\,i^kj^l$, où $b_{kl}=a_{k+l}\binom{k+l}{k}$.
+
+    On a $A=V^TBV$, où $V$ est la matrice de Van der Monde. Et $\det B$ se calcule car $b_{kl}=0$ si $k+l>n$.
+  \end{enumerate}}
+  \item \texte{Soient $A$ et $B\in\mathcal{M}_n(K)$.}
+  \question{\begin{enumerate}
+    \item On considère $u:\mathcal{M}_n(K)\to\mathcal{M}_n(K)\quad M\longmapsto AM$. Montrer que $\det u=(\det A)^n$.
+    \item On considère $f:\mathcal{M}_n(K)\to\mathcal{M}_n(K)\quad M\longmapsto AMB$. Montrer que $\det f=(\det A)^n(\det B)^n$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item En se plaçant dans la base canonique (bien ordonnée), la matrice de $u$ est diagonale par blocs valant $A$.
+
+    D'où $\det u=(\det A)^n$.
+    \item On a $f=u\circ v$, où $v:M\longmapsto MB$.
+
+    Comme au a), on montre que $\det v=(\det B)^n$. Donc $\det f=(\det u)(\det v)$.
+  \end{enumerate}}
+\end{enumerate}
+}
