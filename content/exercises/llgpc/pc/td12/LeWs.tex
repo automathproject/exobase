@@ -1,0 +1,63 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 12 (« Probabilités »), exercice B
+\uuid{LeWs}
+\titre{Espérances conditionnelles et formule de Wald}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Probabilité et statistique}
+\chapitre{Probabilité discrète}
+\sousChapitre{Espérance, variance}
+\theme{espérance conditionnelle, système complet d'événements, formule de Wald, fonction génératrice, somme aléatoire, loi géométrique}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.esperance-variance.a, pc.esperance-variance.c, pc.probabilites-lois-usuelles.c, pc.familles-sommables, psi.esperance-variance.a, psi.esperance-variance.c, psi.probabilites-lois-usuelles.c, psi.denombrables-familles-sommables}
+
+\contenu{
+\begin{enumerate}
+  \item \texte{\textbf{Formule des espérances conditionnelles}
+
+  Soit $X:\Omega\to E=\operatorname{Im}X\subset\R$ une variable aléatoire réelle d'espérance finie.
+
+  Soit $(B)_{n\in\N}$ un système complet d'événements, c'est-à-dire $\Omega=\bigsqcup_{n\in\N}B_n$, avec $P(B_n)>0$.}
+  \question{\begin{enumerate}
+    \item Soit un événement $B$ tel que $P(B)>0$. Justifier que $\sum_{x\in E}|xP(X=x\mid B)|\leq\dfrac{E(|X|)}{P(B)}$.
+
+    \emph{Remarque} : Ainsi, la famille $(xP(X=x\mid B))_{x\in E}$ est sommable.
+
+    On définit « l'espérance de $X$ conditionnée par $B$ » par $E(X\mid B)=\sum_{x\in E}xP(X=x\mid B)$.
+    \item Montrer que
+    \[ \boxed{E(X)=\sum_{n\in\N}E(X\mid B_n)P(B_n)} \]
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item $|xP(X=x\mid B)|=\dfrac{|x|\,P(X=x\mid B)}{P(B)}\leq\dfrac{|x|\,P(X=x)}{P(B)}$.
+
+    Or, $E(|X|)=\sum_{x\in E}|x|\,P(X=x)<+\infty$. D'où $\sum_{x\in E}|x|\,P(X=x\mid B)\leq\dfrac{E(|X|)}{P(B)}$.
+    \item Par définition $E(X)=\sum_{x\in E}xP(X=x)$.
+
+    Par la formule des probabilités totales, on a $P(X=x)=\sum_{n\in\N}P(X=x\mid B_n)P(B_n)$.
+
+    Donc $E(X)=\sum_{x\in E}\sum_{n\in\N}xP(X=x\mid B_n)P(B_n)$.
+
+    La famille double associée est sommable, car la somme des valeurs absolues vaut $E(|X|)$.
+
+    Par Fubini, on a donc $E(X)=\sum_{n\in\N}\left(\sum_{x\in E}xP(X=x\mid B_n)\right)P(B_n)=\sum_{n\in\N}E(X\mid B_n)P(B_n)$.
+  \end{enumerate}}
+  \item \texte{On suppose $S=\sum_{k=1}^NX_k$, avec $X_k$ v.a. de même loi que $X$. On suppose $N$ et les $X_k$ indépendantes.}
+  \question{\begin{enumerate}
+    \item Soit $|z|\leq 1$. Montrer que $G_S(z)=G_N(G_X(z))$. On appliquera 1) avec $B_n=(N=n)$.
+    \item Retrouver A.2).
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On a $G_S(z)=E(z^S)=\sum_{n\in\N}E(z^{X_1+\dots+X_n}\mid N=n)P(N=n)$.
+
+    Par indépendance, on a $E(z^{X_1+\dots+X_n}\mid N=n)=E(z^{X_1+\dots+X_n})=G_X(z)^n$. Donc $G_S(z)=G_N(G_X(z))$.
+    \item On a ici $G_X(t)=q+pz^2$, d'où $G_{N_{n+1}}(z)=G_{N_n}(q+pz^2)$, et $E(N_{n+1})=G'_{N_{n+1}}(1)=2pG'_{N_n}(1)=2pE(N_n)$.
+  \end{enumerate}}
+  \item \question{On note $N$ la longueur de la première séquence de $0$ consécutifs ou de $1$ consécutifs dans un tirage $(X_n)_{n\in\N^*}$ où les $X_n$ sont indépendantes de même loi de Bernoulli $\mathcal{B}(p)$. Calculer $E(N)$.}
+  \reponse{On a $E(N)=E(N\mid X_1=1)P(X_1=1)+E(N\mid X_1=0)P(X_1=0)$.
+
+  On est ramené aux lois géométriques de premier succès de paramètres respectifs $q$ et $p$.
+
+  D'où $E(N)=\dfrac{1}{q}P(X_1=1)+\dfrac{1}{p}P(X_1=0)=\dfrac{p}{q}+\dfrac{q}{p}$.}
+\end{enumerate}
+}

@@ -74,13 +74,13 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
 | TD 09 « Réduction (suite) » | `td09` | 3 | 3 | 0 |
 | TD 10 « Espaces euclidiens » | `td10` | 4 | 4 | 1 |
 | TD 11 « Probabilités » | `td11` | 4 | 4 | 1 |
+| TD 12 « Probabilités » | `td12` | 3 | 3 | 0 |
 
 ### Restants, dans l'ordre prévu
 
-1. TD 12 (`devoirs/NN_*.pdf` + `_c.pdf`).
-2. Compositions 01 à 03 (`../compositions/composition%200N.pdf` + `c.pdf`),
+1. Compositions 01 à 03 (`../compositions/composition%200N.pdf` + `c.pdf`),
    Révisions 1 (Galton-Watson) et 2 (développements eulériens).
-3. Opus 01 à 17, bis compris (`../opus/`) : 01 logique, 02 récurrence,
+2. Opus 01 à 17, bis compris (`../opus/`) : 01 logique, 02 récurrence,
    03 combinatoire, 03 bis systèmes de numération, 04 racines des polynômes,
    04 bis dérivation discrète, 05 transformation d'Abel, 05 bis convexes
    (lien sans libellé), 06 intégrales paramétrées, 06 bis intégrale de
@@ -91,11 +91,11 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
    conditionnelle (`opus_14_Wald`), 14 bis probas (`opus_14_bis_probas.pdf`,
    lien sans libellé), 15 théorème d'Abel, 16 théorème de Poincaré,
    17 fonctions harmoniques.
-4. Été 2026 (`../ete/00_ete2026_exemples.pdf` + corrigé,
+3. Été 2026 (`../ete/00_ete2026_exemples.pdf` + corrigé,
    `../ete/00_ete2026.pdf` + indications), interrogation 12
    (`../interros2025-2026/interro12.pdf` + corrigé), TD oraux 00 à 08
    (`../devoirs_oraux/`, sans corrigé).
-5. Oraux séries 01 à 29 de `devoirs_bis.html` (`oraux/oral_NN_*.pdf` +
+4. Oraux séries 01 à 29 de `devoirs_bis.html` (`oraux/oral_NN_*.pdf` +
    corrigés).
 
 ### Exclus

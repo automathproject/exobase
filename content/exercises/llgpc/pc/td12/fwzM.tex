@@ -1,0 +1,35 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 12 (« Probabilités »), exercice C
+\uuid{fwzM}
+\titre{Le problème du collectionneur}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Probabilité et statistique}
+\chapitre{Probabilité discrète}
+\sousChapitre{Lois de distributions}
+\theme{problème du collectionneur, loi géométrique, espérance, série harmonique, équivalent}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.esperance-variance.a, pc.probabilites-lois-usuelles.d, psi.esperance-variance.a, psi.probabilites-lois-usuelles.d, pcsi.analyse-asymptotique.c}
+
+\contenu{
+\texte{Soit $X$ une v.a. réelle définie sur $(\Omega,\mathcal{T},P)$, à valeurs dans $\N$.
+
+Une marque de gâteaux édite une collection de $m$ autocollants différents, et en offre un au hasard dans chaque paquet de gâteaux. Une personne achète des paquets de gâteaux et fait collection de ces autocollants. On suppose les achats indépendants.
+
+On note $T$ le nombre moyen de paquets de gâteaux à acheter pour compléter la collection.}
+\begin{enumerate}
+  \item \question{On note $T_i$ le nombre de paquets à acheter une fois acquis $i$ autocollants pour obtenir le $(i+1)$-ième autocollant.
+
+  Montrer que $T_i$ suit une loi géométrique. En déduire que $E(T_i)=\dfrac{m}{m-i}$.}
+  \reponse{$T_i$ est le nombre de paquets à acheter une fois acquis $i$ autocollants pour obtenir le $(i+1)$-ième autocollant.
+
+  Chaque paquet a une probabilité $\dfrac{i}{m}$ de contenir un autocollant déjà collectionné, et $1-\dfrac{i}{m}$ de contenir un nouveau.
+
+  Donc $T_i$ suit une loi du premier succès de paramètre $p_i=1-\dfrac{i}{m}=\dfrac{m-i}{m}$.
+
+  On en déduit que $E(T_i)=\dfrac{1}{p_i}=\dfrac{m}{m-i}$, pour $0\leq i<m$.}
+  \item \question{En déduire que $E(T)\sim m\ln m$.}
+  \reponse{Comme $T=T_0+T_1+\dots+T_{m-1}$, alors $E(T)=\sum_{i=0}^{m-1}E(T_i)=m\left(\dfrac{1}{m}+\dfrac{1}{m-1}+\dots+\dfrac{1}{2}+\dfrac{1}{1}\right)\sim m\ln m$.}
+\end{enumerate}
+}
