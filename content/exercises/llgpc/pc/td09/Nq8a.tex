@@ -1,0 +1,58 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 09 (« Réduction (suite) »), exercice A
+\uuid{Nq8a}
+\titre{Diagonalisabilité des racines carrées de matrices diagonalisables}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme, polynôme annulateur}
+\sousChapitre{Polynôme annulateur}
+\theme{polynôme annulateur, racines simples, racine carrée de matrice, diagonalisabilité, noyau}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.reduction.d, psi.reduction-endomorphismes.d}
+
+\contenu{
+\begin{enumerate}
+  \item \question{\begin{enumerate}
+    \item Soient des nombres complexes distincts $\lambda_1,\dots,\lambda_p$.
+
+    Donner une CNS pour que $P(X)=\prod_{k=1}^p(X^2-\lambda_k)$ soit à racines simples sur $\C$.
+    \item (\emph{X}) Soit $A\in GL_n(\C)$. Montrer que si $A^2$ est diagonalisable, alors $A$ est diagonalisable.
+    \item Donner un exemple de matrice $A\in\mathcal{M}_2(\C)$ non diagonalisable telle que $A^2$ est diagonalisable.
+    \item Donner un exemple de matrice $A\in GL_2(\R)$ non diagonalisable telle que $A^2$ est diagonalisable.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item $\lambda\in\C$ admet deux racines carrées distinctes ssi $\lambda\neq 0$.
+
+    D'autre part, si $\lambda\neq\mu$, les racines carrées de $\lambda$ sont naturellement distinctes de celles de $\mu$.
+
+    Donc une CNS est : $\lambda_1,\dots,\lambda_p$ non nuls.
+    \item On pose $\pi(X)=\prod_{\lambda\in\mathrm{Sp}(A^2)}(X-\lambda)=\prod_{k=1}^p(X-\lambda_k)$, où $\mathrm{Sp}(A^2)=\{\lambda_1,\dots,\lambda_p\}$.
+
+    On a donc $\prod_{k=1}^p(A^2-\lambda_k\,I_n)=0$, c'est-à-dire $P(X)=\prod_{k=1}^p(X^2-\lambda_k)$ annule $A$.
+
+    Comme $A$ est inversible, $A^2$ est inversible, donc les $\lambda_k$ sont non nuls.
+
+    Par a), $P(X)$ est scindé à racines simples. Donc $A$ est diagonalisable.
+    \item On peut considérer $A=\begin{pmatrix} 0&1\\ 0&0 \end{pmatrix}$. On a $A$ non diagonalisable et $A^2=O_2$ diagonale.
+    \item On considère $A=\begin{pmatrix} 0&-1\\ 1&0 \end{pmatrix}$ sans valeur propre réelle. Et $A^2=-I_2$ diagonale.
+  \end{enumerate}}
+  \item \question{Soit $A\in GL_n(\C)$.
+
+  Montrer que $A$ est diagonalisable ssi ($A^2$ est diagonalisable et $\Ker A=\Ker A^2$).}
+  \reponse{Supposons $A$ diagonalisable. Alors $A^2$ est diagonalisable et $\Ker A=E_0=\Ker A^2$.
+
+  (on se ramène au cas d'une matrice diagonale).
+
+  Réciproquement, supposons $A$ diagonalisable et $\Ker A=\Ker A^2$.
+
+  $A$ et $A^2$ commutent, donc les sev propres $E_\lambda$ de $A^2$ sont stables par $A$.
+
+  En considérant les restrictions sur les $E_\lambda$, on se ramène donc au cas où $A^2=\lambda I$.
+
+  Lorsque $\lambda\neq 0$, $A$ est diagonalisable (car $X^2-\lambda$ est scindé à racines simples).
+
+  Lorsque $\lambda=0$, $A$ est nulle (donc diagonalisable) car $\Ker A^2=\Ker A$.}
+\end{enumerate}
+}

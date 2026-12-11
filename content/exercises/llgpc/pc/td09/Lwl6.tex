@@ -1,0 +1,37 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 09 (« Réduction (suite) »), exercice B
+\uuid{Lwl6}
+\titre{Équation matricielle A³ + A = B avec B diagonalisable}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme, polynôme annulateur}
+\sousChapitre{Polynôme annulateur}
+\theme{équation matricielle, polynôme annulateur, racines simples, diagonalisabilité, sous-espaces propres stables}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.reduction.d, psi.reduction-endomorphismes.d}
+
+\contenu{
+\texte{Soient $A$ et $B\in\mathcal{M}_n(\R)$ des matrices réelles telles que $A^3+A=B$.}
+\begin{enumerate}
+  \item \question{Montrer que pour tout $\lambda\in\R$, l'équation $x^3+x=\lambda$ admet une unique racine réelle.}
+  \reponse{La fonction $f:x\longmapsto x^3+x$ est une bijection strictement croissante de $\R$ sur $\R$, car $f'(x)=3x^2+1>0$.}
+  \item \question{On suppose $B$ diagonalisable. Montrer que $A$ est diagonalisable dans $\mathcal{M}_n(\C)$.}
+  \reponse{Il résulte de 1) que l'équation $z^3+z=\lambda$ admet trois racines distinctes sur $\C$.
+
+  \emph{Première méthode}
+
+  Notons $\lambda_1,\dots,\lambda_m$ les valeurs propres de $B$. On a $\prod_{j=1}^m(B-\lambda_jI)=O_n$, d'où $\prod_{j=1}^m(A^3+A-\lambda_jI)=O_n$
+
+  Donc $P(X)=\prod_{j=1}^m(X^3+X-\lambda_j)$ est scindé à racines simples et annule $A$.
+
+  \emph{Seconde méthode} :
+
+  $B$ polynôme en $A$, donc $A$ et $B$ commutent et les sev propres de $B$ sont stables par $A$.
+
+  En considérant les restrictions de $A$ aux sev propres $E_\lambda$ de $B$, on se ramène au cas $B=\lambda\,\mathrm{Id}$.
+
+  Donc $X^3+X-\lambda$ annule cette restriction de $A$, et donc elle est diagonalisable. Donc $A$ diagonalisable.}
+\end{enumerate}
+}
