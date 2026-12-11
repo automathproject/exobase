@@ -75,16 +75,13 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
 | TD 10 « Espaces euclidiens » | `td10` | 4 | 4 | 1 |
 | TD 11 « Probabilités » | `td11` | 4 | 4 | 1 |
 | TD 12 « Probabilités » | `td12` | 3 | 3 | 0 |
+| Composition 01 (2 problèmes ; corrigé illisible, voir plus bas) | `composition01` | 2 | 0 | 0 |
 | Composition 02 (3 exercices longs : Gevrey, Euler-MacLaurin, Legendre-Fenchel) | `composition02` | 3 | 3 | 0 |
 | Composition 03 (bêta d'Euler, transformation d'Euler, deux exercices courts) | `composition03` | 4 | 4 | 0 |
 
 ### Restants, dans l'ordre prévu
 
-1. Composition 01 (`../compositions/composition%2001.pdf` + `composition%2001c.pdf` ;
-   le corrigé a été reçu tronqué le 11 décembre, à retélécharger ; énoncé
-   déjà transcrit en brouillon, à reprendre),
-   Révisions 1 (Galton-Watson) et 2 (développements eulériens).
-2. Opus 01 à 17, bis compris (`../opus/`) : 01 logique, 02 récurrence,
+1. Opus 01 à 17, bis compris (`../opus/`) : 01 logique, 02 récurrence,
    03 combinatoire, 03 bis systèmes de numération, 04 racines des polynômes,
    04 bis dérivation discrète, 05 transformation d'Abel, 05 bis convexes
    (lien sans libellé), 06 intégrales paramétrées, 06 bis intégrale de
@@ -95,12 +92,24 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
    conditionnelle (`opus_14_Wald`), 14 bis probas (`opus_14_bis_probas.pdf`,
    lien sans libellé), 15 théorème d'Abel, 16 théorème de Poincaré,
    17 fonctions harmoniques.
-3. Été 2026 (`../ete/00_ete2026_exemples.pdf` + corrigé,
+2. Été 2026 (`../ete/00_ete2026_exemples.pdf` + corrigé,
    `../ete/00_ete2026.pdf` + indications), interrogation 12
    (`../interros2025-2026/interro12.pdf` + corrigé), TD oraux 00 à 08
    (`../devoirs_oraux/`, sans corrigé).
-4. Oraux séries 01 à 29 de `devoirs_bis.html` (`oraux/oral_NN_*.pdf` +
+3. Oraux séries 01 à 29 de `devoirs_bis.html` (`oraux/oral_NN_*.pdf` +
    corrigés).
+
+### En attente (problème côté site)
+
+- Corrigé de la Composition 01 (`../compositions/composition%2001c.pdf`) :
+  le fichier servi est tronqué (14 600 octets, sans table xref ni page
+  lisible ; deux téléchargements identiques le 11 décembre 2026). Les deux
+  problèmes sont importés sans `\reponse` ; à compléter si l'enseignant
+  republie le fichier.
+- Révisions 1 « Galton-Watson » et 2 « développements eulériens »
+  (`../compositions/revision%2001.pdf`, `revision%2001c.pdf`,
+  `revision%2002.pdf`, `revision%2002c.pdf`) : erreur 404 le 11 décembre
+  2026. À réessayer.
 
 ### Exclus
 

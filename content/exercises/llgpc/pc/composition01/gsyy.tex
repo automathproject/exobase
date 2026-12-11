@@ -1,0 +1,51 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Composition 01, exercice problème A (inspiré concours Centrale 2021)
+\uuid{gsyy}
+\titre{Polynômes unitaires minimisant la norme sup sur [−2, 2]}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Autre}
+\theme{polynômes de Tchebychev, norme infinie, polynômes unitaires, interpolation de Lagrange, alternance}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.complements-espaces-vectoriels.e, psi.complements-espaces-vectoriels.e, pcsi.polynomes.c}
+
+\contenu{
+\texte{(\emph{inspiré concours Centrale 2021})}
+\begin{enumerate}
+  \item \question{L'application $\varphi:\C^*\to\C\quad z\longmapsto z+z^{-1}$ est-elle surjective ? Justifier votre réponse.}
+  \item \question{Soit $n\in\N$. Montrer qu'il existe un unique polynôme $Q_n$ \textbf{à coefficients dans} $\Z$ vérifiant
+  \[ \forall z\in\C^*,\qquad Q_n(z+z^{-1})=z^n+z^{-n}. \]
+  Pour $n\geq 1$, préciser le degré de $Q_n$ et noter au passage que $Q_n$ est unitaire.}
+  \indication{Pour l'existence, considérer le produit $(z^n+z^{-n})(z+z^{-1})$.}
+  \item \question{\begin{enumerate}
+    \item Montrer que $Q_n(2\operatorname{ch}x)=2\operatorname{ch}(nx)$ et $Q_n(2\cos x)=2\cos(nx)$ pour tout $x\in\R$.
+    \item Donner sans justification une expression de $Q_n$ en fonction du polynôme de Tchebychev $T_n$.
+
+    On rappelle que $T_n$ est l'unique polynôme vérifiant $\forall x\in\R$, $T_n(\cos x)=\cos(nx)$.
+  \end{enumerate}}
+  \item \texte{Pour tout polynôme réel $P$, on définit $\|P\|_\infty=\sup_{x\in[-2,2]}|P(x)|$.}
+  \question{\begin{enumerate}
+    \item Calculer $\|Q_n\|_\infty$, et montrer qu'il existe $(n+1)$ réels $x_k$ appartenant à $[-2,2]$, avec $0\leq k\leq n$, de sorte que les $x_k$ sont classés par ordre strictement décroissant et vérifient $\forall k\in\llbracket 0,n\rrbracket$, $Q_n(x_k)=(-1)^k\|Q_n\|_\infty$.
+    \item Soit $n\in\N^*$ et $P$ un polynôme unitaire de degré $n$. Montrer que $\|P\|_\infty\geq\|Q_n\|_\infty$.
+
+    \emph{Indication} : Raisonner par l'absurde et considérer les réels $(Q_n-P)(x_k)$.
+  \end{enumerate}}
+  \item \texte{Soit $n\in\N^*$. Pour tout $0\leq k\leq n$, on pose $L_k(X)=\prod_{0\leq j\leq n,\ j\neq k}\dfrac{X-x_j}{x_k-x_j}\in\R_n[X]$.}
+  \question{\begin{enumerate}
+    \item Montrer que pour tout polynôme $R$ de degré $\leq n$, on a : $R(X)=\sum_{k=0}^nR(x_k)L_k(X)$.
+    \item En déduire que pour tout polynôme $R$ de degré $\leq n-1$,
+    \[ \sum_{k=0}^n\frac{R(x_k)}{\prod_{0\leq j\leq n,\ j\neq k}(x_k-x_j)}=0 \]
+    \item Soit $R$ un polynôme de degré $\leq n-1$. On suppose que $\forall k\in\llbracket 0,n\rrbracket$, $(-1)^kR(x_k)\geq 0$.
+
+    Montrer que $R$ est le polynôme nul.
+    \item En déduire avec les notations de 4) que pour tout polynôme $P$ unitaire et de degré $n$, on a
+    \[ \|P\|_\infty\geq\|Q_n\|_\infty,\ \text{ avec égalité ssi }P=Q_n \]
+  \end{enumerate}}
+  \item \question{($\bigstar$) On note $E_n$ l'ensemble des polynômes réels unitaires de degré $n$. Déterminer
+  \[ M_n=\inf_{P\in E_n}\left(\sup_{x\in[\mathbf{0},\mathbf{1}]}|P(x)|\right) \]}
+
+\end{enumerate}
+}

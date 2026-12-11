@@ -1,0 +1,58 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Composition 01, exercice problème B
+\uuid{7aHa}
+\titre{Suite vérifiant une récurrence linéaire à coefficients constants}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suite récurrente linéaire}
+\theme{suite récurrente linéaire, polynôme caractéristique, racines simples, dénombrement, équivalent}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pcsi.polynomes.c, pcsi.polynomes.d, pcsi.dimension-finie.b, pcsi.denombrement.a, pcsi.analyse-asymptotique.c}
+
+\contenu{
+\texte{\textbf{Partie I}
+
+Soit $n\in\N^*$ un entier naturel non nul. On considère le polynôme $\boxed{P_n(X)=X^n-\sum_{k=0}^{n-1}X^k}$.}
+\begin{enumerate}
+  \item \question{\begin{enumerate}
+    \item Montrer que $P_n$ admet une unique racine réelle strictement positive, qu'on note $\rho$.
+
+    \emph{Indication} : Considérer $f:x\longmapsto x^{-n}P_n(x)$ définie sur $]0,+\infty[$.
+    \item Montrer que si $z\in\C$ est racine de $P_n$, alors $z=\rho$ ou $|z|<\rho$.
+  \end{enumerate}}
+  \item \question{\begin{enumerate}
+    \item Justifier que $(X-1)P_n(X)=X^{n+1}-2X^n+1$.
+    \item ($\bigstar$) En exploitant a), montrer que $\boxed{\text{le polynôme }P_n\text{ est à racines simples}}$ sur $\C$.
+  \end{enumerate}}
+  \item \texte{\textbf{Partie II}
+
+  Soit $r\in\N^*$. On note $E_r$ le $\C$-sous-espace vectoriel des suites $(u_n)_{n\in\N}\in\C^\N$ vérifiant
+  \[ \forall n\in\N,\ u_{n+r}=\sum_{k=0}^{r-1}u_{n+k} \]}
+  \question{Déterminer $\dim E_r$.}
+  \item \question{Donner une CNS sur $z$ pour que la suite géométrique $(z^n)_{n\in\N}$ appartienne à $E_r$.}
+  \item \question{On note $z_1,\dots,z_r$ les racines distinctes du polynôme $P_r(X)$ étudié en partie I.
+
+  Soit $(\alpha_1,\dots,\alpha_r)\in\C^r$ tel que $\forall n\in\N$, $\sum_{k=1}^r\alpha_k(z_k)^n=0$. Montrer que tous les $\alpha_k$ sont nuls.}
+  \item \question{En déduire que pour tout $(u_n)_{n\in\N}\in E_r$, il existe $(\alpha_1,\dots,\alpha_r)\in\C^r$ tel que
+  \[ \forall n\in\N,\quad u_n=\sum_{k=1}^r\alpha_k\,{z_k}^n \]}
+  \item \texte{\textbf{Partie III}
+
+  Soit $r\in\N^*$.
+
+  Pour $n\in\N$, on note $\Delta_n$ l'ensemble des $(\varepsilon_1,\dots,\varepsilon_n)\in\{0,1\}^n$ ne contenant pas $r$ chiffres $1$ consécutifs.
+
+  Par exemple, si $r=2$, on a $(1,0,1,0)\in\Delta_4$ mais $(0,1,1,0)\notin\Delta_4$ et $(0,1,1,1)\notin\Delta_4$.}
+  \question{On pose $\boxed{a_n=\card\Delta_n}$. Calculer $a_n$ pour $n<r$.}
+  \item \question{Montrer que $\forall n\in\N$, $a_{n+r}=\sum_{k=0}^{r-1}a_{n+k}$.
+
+  Ainsi, $(a_n)_{n\in\N}\in E_r$ avec les notations de la partie II. On note $z_1=\rho\in\R_+^*$ l'unique racine réelle strictement positive de $P_r(X)$, et $z_2,\dots,z_r$ les autres racines.
+
+  Par 6), il existe $(\alpha_1,\alpha_2,\dots,\alpha_r)\in\C^r$ tel que $\boxed{\forall n\in\N,\ a_n=\sum_{k=1}^r\alpha_k\,{z_k}^n=\alpha\,\rho^n+\sum_{k=2}^r\alpha_k\,{z_k}^n}$.}
+  \item \question{On considère $Q(X)=\dfrac{P_r(X)}{X-\rho}=\sum_{k=0}^{r-1}b_kX^k$. Montrer que tous les réels $b_k$ sont strictement positifs.}
+  \item \question{Montrer que $\forall n\in\N$, $\sum_{k=0}^{r-1}b_ka_{n+k}=\alpha_1\rho^nQ(\rho)$. En déduire $a_n\sim\alpha_1\rho^n$ lorsque $n$ tend vers $+\infty$.}
+
+\end{enumerate}
+}
