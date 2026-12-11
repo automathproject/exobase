@@ -1,0 +1,33 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 04 (« Séries »), exercice 5
+\uuid{mER5}
+\titre{Nature des séries Σuₙ/Sₙ et Σuₙ₊₁/Sₙ, Sₙ somme partielle}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Série numérique}
+\sousChapitre{Série à termes positifs}
+\theme{série à termes positifs, somme partielle, comparaison série-intégrale, divergence grossière}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.series-numeriques, psi.series-numeriques.a, pcsi.series-numeriques.b}
+
+\contenu{
+\texte{Soit $(u_n)_{n\in\N}$ une suite de réels strictement positifs. On pose $\forall n\in\N$, $S_n=\sum_{k=0}^nu_k$.}
+\begin{enumerate}
+  \item \question{On suppose que $\sum u_n$ converge. Justifier (par un argument très simple) que $\sum\dfrac{u_n}{S_n}$ converge.}
+  \reponse{Posons $v_n=\dfrac{u_{n+1}}{S_n}$. On a $\lim_{n\to+\infty}S_n=L>0$, donc $v_n=O(u_{n+1})$ et $\sum v_n$ converge.}
+  \item \question{On suppose que $\sum u_n$ diverge vers $+\infty$. Montrer que $\sum\dfrac{u_{n+1}}{S_n}$ diverge.}
+  \indication{Comparer $\dfrac{u_{n+1}}{S_n}$ avec $\int_{S_n}^{S_{n+1}}\dfrac{dt}{t}$.}
+  \reponse{On a $\lim_{n\to+\infty}S_n=+\infty$. On a $v_n=\dfrac{S_{n+1}-S_n}{S_n}$.
+
+  On a $v_n=\dfrac{u_{n+1}}{S_n}=\dfrac{S_{n+1}-S_n}{S_n}=\int_{S_n}^{S_{n+1}}\dfrac{dt}{S_n}\geq\int_{S_n}^{S_{n+1}}\dfrac{dt}{t}$.
+
+  Donc $\sum_{k=1}^{+\infty}v_n\geq\sum_{n=0}^{+\infty}\int_{S_n}^{S_{n+1}}\dfrac{dt}{t}=\int_{S_0}^{+\infty}\dfrac{dt}{t}=+\infty$. Donc $\sum v_n$ diverge.}
+  \item \question{($\bigstar$) On suppose à nouveau que $\sum u_n$ diverge vers $+\infty$. Montrer que $\sum\dfrac{u_n}{S_n}$ diverge.}
+  \indication{Traiter d'abord le cas où $S_n\sim S_{n+1}$. Dans le cas contraire, montrer que $\sum\dfrac{u_n}{S_n}$ diverge « grossièrement ».}
+  \reponse{Si $S_{n+1}\sim S_n$, alors $\dfrac{u_{n+1}}{S_n}\sim\dfrac{u_{n+1}}{S_{n+1}}$, donc par b), $\sum\dfrac{u_{n+1}}{S_{n+1}}$ diverge, c'est-à-dire $\sum\dfrac{u_n}{S_n}$ diverge.
+
+  Sinon, $\dfrac{u_n}{S_n}=\dfrac{S_n-S_{n-1}}{S_n}=1-\dfrac{S_{n-1}}{S_n}$ ne converge pas vers $0$, donc la série $\sum\dfrac{u_n}{S_n}$ diverge.}
+\end{enumerate}
+}

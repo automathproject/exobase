@@ -66,10 +66,11 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
 | TD 01 « Inégalités » | `td01` | 6 | 5 | 0 |
 | TD 02 « Points fixes » (dont l'interrogation n°3 de 2019-2020, découpée par question) | `td02` | 9 | 4 | 1 |
 | TD 03 « Fonctions intégrables » | `td03` | 7 | 7 | 2 |
+| TD 04 « Séries » | `td04` | 6 | 6 | 2 |
 
 ### Restants, dans l'ordre prévu
 
-1. TD 04 à TD 12 (`devoirs/NN_*.pdf` + `_c.pdf`).
+1. TD 05 à TD 12 (`devoirs/NN_*.pdf` + `_c.pdf`).
 2. Compositions 01 à 03 (`../compositions/composition%200N.pdf` + `c.pdf`),
    Révisions 1 (Galton-Watson) et 2 (développements eulériens).
 3. Opus 01 à 17, bis compris (`../opus/`) : 01 logique, 02 récurrence,

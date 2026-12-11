@@ -1,0 +1,35 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 04 (« Séries »), exercice 6 (ENS)
+\uuid{7sxk}
+\titre{Convergence de la série Σ(−1)^{⌊√n⌋}/n}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Série numérique}
+\sousChapitre{Autre}
+\theme{série alternée, regroupement de termes, partie entière, encadrement}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.series-numeriques, psi.series-numeriques.a}
+
+\contenu{
+\texte{(\emph{ENS})}
+\begin{enumerate}
+  \item \question{On pose $u_p=\sum_{k=p^2}^{(p+1)^2-1}\dfrac{1}{k}$. Montrer (par un encadrement) que $u_p=\dfrac{2}{p}+O\left(\dfrac{1}{p^2}\right)$.}
+  \reponse{On pourrait comparer avec une intégrale, mais un encadrement grossier suffit.
+
+  Il y a $(p+1)^2-p^2=2p+1$ termes dans la somme.
+
+  On a donc $\dfrac{2p+1}{p^2}\leq u_p\leq\dfrac{2p+1}{(p+1)^2}$. Les deux encadrants sont de la forme $\dfrac{2}{p}+O\left(\dfrac{1}{p^2}\right)$.}
+  \item \question{En déduire que $\sum_{n\geq 1}\dfrac{(-1)^{\lfloor\sqrt{n}\rfloor}}{n}$ converge.}
+  \reponse{On a $\lfloor\sqrt{n}\rfloor=p$ ssi $p^2\leq n\leq(p+1)^2-1=p^2+2p$.
+
+  Posons $S_n=\sum_{k=1}^n\dfrac{(-1)^{\lfloor\sqrt{k}\rfloor}}{k}$ et $T_p=\sum_{j=1}^p(-1)^ju_j$.
+
+  Pour $n=(p+1)^2-1$, on a (en regroupant) : $S_n=\sum_{j=1}^p\sum_{k=j^2}^{(j+1)^2-1}\dfrac{(-1)^j}{k}=\sum_{j=1}^p(-1)^ju_j=T_p$.
+
+  Par a), la série $\sum(-1)^pu_p$ cv, comme somme de deux séries cv, car $u_p=\dfrac{2}{p}+O\left(\dfrac{1}{p^2}\right)$.
+
+  Pour tout $n\in\N^*$, $S_n$ est compris entre $T_p$ et $T_{p+1}$, où $p=\lfloor\sqrt{n}\rfloor$. Donc $(S_n)_{n\in\N^*}$ converge.}
+\end{enumerate}
+}
