@@ -39,6 +39,11 @@ DOCUMENTS = {
     "td10": ("TD 10", "Espaces euclidiens", "devoirs/10_euclidiens.pdf", "devoirs/10_euclidiens_c.pdf", "corrigé"),
     "td11": ("TD 11", "Probabilités", "devoirs/11_probas.pdf", "devoirs/11_probas_c.pdf", "corrigé"),
     "td12": ("TD 12", "Probabilités", "devoirs/12_probas2.pdf", "devoirs/12_probas2_c.pdf", "corrigé"),
+    "composition01": ("Composition 01", "Composition n°1", "compositions/composition%2001.pdf", "compositions/composition%2001c.pdf", "corrigé"),
+    "composition02": ("Composition 02", "Composition n°2", "compositions/composition%2002.pdf", "compositions/composition%2002c.pdf", "corrigé"),
+    "composition03": ("Composition 03", "Composition n°3", "compositions/composition%2003.pdf", "compositions/composition%2003c.pdf", "corrigé"),
+    "revision01": ("Révision 1", "Galton-Watson", "compositions/revision%2001.pdf", "compositions/revision%2001c.pdf", "corrigé"),
+    "revision02": ("Révision 2", "Développements eulériens", "compositions/revision%2002.pdf", "compositions/revision%2002c.pdf", "corrigé"),
 }
 
 SOURCE_RE = re.compile(r"^% Source : .*, exercice (.+)$", re.M)

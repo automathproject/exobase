@@ -1,0 +1,182 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Composition 02, exercice C (inspiré de X PC 2026)
+\uuid{AFXC}
+\titre{Transformée de Legendre-Fenchel}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Fonctions convexes}
+\theme{fonction convexe, droite d'appui, dérivées à gauche et à droite, transformée de Legendre-Fenchel, fonction strictement convexe, convergence simple}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pcsi.derivabilite.e, pcsi.nombres-reels-suites.a, pcsi.limites-continuite.c}
+
+\contenu{
+\texte{(\emph{inspiré de X PC 2026})
+
+\textbf{Partie I}
+
+On dit que $f:\R\to\R$ est une fonction convexe ssi
+\[ \forall(x,y)\in\R^2,\quad\forall\lambda\in[0,1],\quad f(\lambda x+(1-\lambda)y)\leq\lambda f(x)+(1-\lambda)f(y) \]
+On en déduit l'inégalité des pentes : pour tous $a<b<c$, on a
+\[ \frac{f(b)-f(a)}{b-a}\leq\frac{f(c)-f(a)}{c-a}\leq\frac{f(c)-f(b)}{c-b} \]
+On sait aussi (\emph{admis ici}) que $f$ admet en tout point une dérivée à gauche et une dérivée à droite.
+
+\emph{Les questions 2) et 3) sont indépendantes.}}
+\begin{enumerate}
+  \item \texte{Soit $f:\R\to\R$ une fonction convexe. Soit $x\in\R$.}
+  \question{\begin{enumerate}
+    \item Montrer que pour tout $h>0$, on a
+    \[ \frac{f(x)-f(x-h)}{h}\leq f_g'(x)\leq f_d'(x)\leq\frac{f(x+h)-f(x)}{h} \]
+    \item On considère un réel $p\in[f_g'(x),f_d'(x)]$. Montrer que $\forall y\in\R$, $f(y)\geq f(x)+p\,(y-x)$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Soit $\varepsilon\in\,]0,h]$.
+
+    Par l'inégalité des pentes, $\dfrac{f(x)-f(x-h)}{h}\leq\dfrac{f(x)-f(x-\varepsilon)}{\varepsilon}\leq\dfrac{f(x+\varepsilon)-f(x)}{\varepsilon}\leq\dfrac{f(x+h)-f(x)}{h}$.
+
+    En faisant tendre $\varepsilon$ vers $0^+$, par passage à la limite des inégalités larges, on obtient
+    \[ \frac{f(x)-f(x-h)}{h}\leq f_g'(x)\leq f_d'(x)\leq\frac{f(x+h)-f(x)}{h}. \]
+    \emph{Remarque} : Si on voulait prouver l'existence des dérivées à gauche et à droite, on utiliserait le th de la limite monotone appliquée aux fonctions pentes.
+    \item Comme $h\geq 0$, on déduit de a) que $\begin{cases} f(x+h)\geq f(x)+hf_d'(x)\geq f(x)+ph\\ f(x-h)\geq f(x)-hf_g'(x)\geq f(x)-ph \end{cases}$
+
+    On conclut en posant $y=x+h$ (si $y\geq x$) ou $y=x-h$ (si $y\leq x$).
+
+    \emph{Terminologie} : On dit que la droite d'équation $y=f(x)+p\,(y-x)$ est une \textbf{droite d'appui de $f$ en $x$.}
+
+    Elle est située sous le graphe de $f$. Lorsque $f$ est dérivable, il s'agit de la tangente de $f$ en $x$.
+  \end{enumerate}}
+  \item \question{\begin{enumerate}
+    \item Soit $(\varphi_t)_{t\in A}$ une famille de fonctions convexes de $\R$ dans $\R$, c'est-à-dire $\varphi_t$ convexe pour tout $t\in A$.
+
+    On suppose que pour tout $x\in\R$, $(\varphi_t(x))_{t\in A}$ est majorée et on pose $g(x)=\sup_{t\in A}\varphi_t(x)$.
+
+    Montrer que $g$ est convexe.
+    \item Soit $f:\R\to\R$ convexe. On considère $\forall t\in\R$, $\varphi_t(x)=f(t)+p_t\,(x-t)$, où $p_t\in[f_g'(t),f_d'(t)]$.
+
+    On pose $\forall x\in\R$, $F(x)=\sup_{t\in\R}\varphi_t(x)$. Montrer que $F=f$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Soient $x\leq y$ et $\lambda\in[0,1]$.
+
+    On a $\varphi_t(\lambda x+(1-\lambda)y)\leq\lambda\varphi_t(x)+(1-\lambda)\varphi_t(y)\leq\lambda f(x)+(1-\lambda)f(y)$, car $\lambda\geq 0$ et $(1-\lambda)\geq 0$.
+
+    Donc $f(\lambda x+(1-\lambda)y)=\varphi_t(\lambda x+(1-\lambda)y)\leq\lambda f(x)+(1-\lambda)f(y)$. Donc $f$ est convexe.
+    \item Par 1) b), on a $\varphi_t(x)\leq f(x)$, donc $F(x)\leq f(x)$. D'autre part, $f(x)=\varphi_x(x)$, donc $F(x)=f(x)$.
+  \end{enumerate}}
+  \item \texte{Soit $(f_n)_{n\in\N}$ une suite de fonctions de $\R$ dans $\R$, convexes et dérivables en tout point.
+
+  On suppose que $(f_n)_{n\in\N}$ converge point par point vers une fonction $f$, c'est-à-dire
+  \[ \forall x\in\R,\ \lim_{n\to+\infty}f_n(x)=f(x) \]}
+  \question{\begin{enumerate}
+    \item La fonction $f$ est-elle nécessairement convexe ? Justifier en une ligne.
+    \item Donner sans justification un exemple où la fonction limite $f$ n'est pas dérivable sur $\R$.
+    \item On suppose que $f$ est dérivable en un point $x\in\R$. Montrer que $\lim_{n\to+\infty}f_n'(x)=f'(x)$.
+
+    \emph{Indication} : Revenir à la définition de la limite.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Par passage à la limite des inégalités larges appliquée à la définition de la convexité de $f_n$, $f$ est convexe.
+    \item On considère $\forall n\in\N^*$, $f_n(x)=\sqrt{\dfrac{1}{n}+x^2}$ convexe et $C^\infty$ qui converge simplement vers $f(x)=|x|$.
+    \item Par 1) a), on a $\forall h>0$, $\forall n\in\N$, $\dfrac{f_n(x)-f_n(x-h)}{h}\leq f_n'(x)\leq\dfrac{f_n(x+h)-f_n(x)}{h}$.
+
+    Soit $\varepsilon>0$. Il existe $h>0$ tel que $f'(x)-\varepsilon\leq\dfrac{f(x)-f(x-h)}{h}\leq\dfrac{f(x+h)-f(x)}{h}\leq f'(x)+\varepsilon$.
+
+    Pour $n$ assez grand, $f_n'(x)\leq\dfrac{f_n(x+h)-f_n(x)}{h}\leq\dfrac{f(x+h)-f(x)}{h}+\varepsilon$.
+
+    Donc pour $n$ assez grand, $f_n'(x)\leq f'(x)+2\varepsilon$.
+
+    De même, pour $n$ assez grand, $f'(x)-2\varepsilon\leq f_n'(x)$. On en déduit que $\lim_{n\to+\infty}f_n'(x)=f'(x)$.
+  \end{enumerate}}
+  \item \texte{\textbf{Partie II}
+
+  Soit $f:\R\to\R$ est une fonction strictement convexe, c'est-à-dire
+  \[ \forall(x,y)\in\R^2,\quad\forall\lambda\in\,]0,1[,\quad x\neq y\Rightarrow f(\lambda x+(1-\lambda)y)\leq\lambda f(x)+(1-\lambda)f(y) \]
+  On suppose de plus que $\lim_{|x|\to+\infty}\dfrac{f(x)}{|x|}=+\infty$.}
+  \question{\begin{enumerate}
+    \item Montrer qu'il existe $a\geq 0$ tel que $\forall x\in\R$, $|x|>a\Rightarrow f(x)>f(0)$.
+    \item Montrer que $f$ est minorée et atteint sa borne inférieure sur $\R$ en un unique point, qu'on note $x^*$.
+    \item Soit $\varepsilon>0$. Montrer qu'il existe $\alpha>0$ tel que $\forall x\in\R$, $|x-x^*|\geq\varepsilon\Rightarrow f(x)\geq f(x^*)+\alpha\,|x-x^*|$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On a en particulier $\lim_{|x|\to+\infty}f(x)=+\infty$, d'où le résultat.
+    \item $f$ est convexe donc continue (car dérivable à droite et à gauche en tout point).
+
+    Par le th des bornes atteintes, $f$ atteint sa borne inférieure sur $[-a,a]$ en un point $x^*$.
+
+    Pour $|x|>a$, on a $f(x)>f(0)\geq f(x^*)$ car $0\in[-a,a]$. Donc $f(x^*)=\inf f$.
+
+    Montrons l'unicité. supposons $f(x^*)=f(x^{**})=\inf f$.
+
+    Alors $f$ est constante par convexité entre $x^*$ et $x^{**}$, et donc par stricte convexité, on a $x^{**}=x^*$.
+    \item On a nécessairement $f(x^*+\varepsilon)>f(x^*)$, car sinon, par convexité, $f$ serait constante sur $[x^*,x^*+\varepsilon]$, ce qui contredit la stricte convexité de $f$.
+
+    Donc la pente $\delta^+$ de $f$ sur $[x^*,x^*+\varepsilon]$ est strictement positive, et $\forall x\geq x^*+\varepsilon$, $f(x)\geq f(x^*+\varepsilon)+\delta^+(x-x^*)$.
+
+    De même, on a $\forall x\leq x^*-\varepsilon$, $f(x)\geq f(x^*-\varepsilon)+\delta^-(x^*-x))$, où $\delta^-$ est la pente $\delta^+$ de $f$ sur $[x^*-\varepsilon,x^*]$
+
+    Donc $\alpha=\min(\delta^+,\delta^-)>0$ convient.
+  \end{enumerate}}
+  \item \question{On considère pour tout $\lambda\in\R$,
+  \[ L(\lambda)=\inf_{x\in\R}\left(f(x)-\lambda x\right) \]
+  Montrer que $L(\lambda)$ est bien défini et qu'il existe un unique réel $x$ tel que $L(\lambda)=f(x)-\lambda x$.
+
+  Dans la suite, on note $x^*(\lambda)$ ce réel.}
+  \reponse{La fonction $\boxed{g_\lambda:x\longmapsto f(x)-\lambda x}$ est strictement convexe, car $f$ est strictement convexe et $x\longmapsto-\lambda x$ est convexe (somme de deux inégalités, dont une est stricte).
+
+  De plus, on a aussi $\lim_{|x|\to+\infty}\dfrac{g_\lambda(x)}{|x|}=+\infty$, car $\lim_{|x|\to+\infty}\dfrac{\lambda x}{|x|}=0$. On peut donc appliquer 4) b).}
+  \item \texte{Soit $x_0\in\R$. On sait par 1) b) qu'il existe $p\in\R$ telle que $\forall x\in\R$, $f(x)\geq f(x_0)+p\,(x-x_0)$.}
+  \question{\begin{enumerate}
+    \item Avec les notations précédentes, montrer qu'on a $L(p)=f(x_0)-px_0$.
+    \item \emph{Transformée inverse}. Montrer que $\forall x\in\R$, $f(x)=\sup_{\lambda\in\R}(L(\lambda)+x\lambda)$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On a $\forall x\in\R$, $f(x)-px\geq f(x_0)-px_0$, donc $L(p)=\inf_{x\in\R}\left(f(x)-px\right)=f(x_0)-px_0$.
+    \item Par définition de $L(\lambda)$, on a $\forall(\lambda,x)\in\R^2$, $L(\lambda)\leq f(x)-\lambda x$, c'est-à-dire $f(x)\leq L(\lambda)+x\lambda$.
+
+    Or, par a), il existe $p\in\R$ tel que $L(p)=f(x_0)-px_0$, c'est-à-dire $f(x_0)=L(p)+px_0$.
+  \end{enumerate}}
+  \item \texte{\emph{On admet (provisoirement) la propriété} :
+
+  Pour tous $\lambda\in\R$ et $\varepsilon>0$, il existe $\beta>0$ tel que $\forall\mu\in\R$, $|\mu-\lambda|\leq\beta\Rightarrow|x^*(\mu)-x^*(\lambda)|\leq\varepsilon$.}
+  \question{\begin{enumerate}
+    \item Qu'en déduit-on quant à l'application $\lambda\longmapsto x^*(\lambda)$ ?
+    \item Montrer que $(\lambda-\mu)\,x^*(\mu)\leq L(\mu)-L(\lambda)\leq(\lambda-\mu)\,x^*(\lambda)$.
+    \item En déduire que $L$ est de classe $C^1$, et que $L'(\lambda)=-x^*(\lambda)$.
+    \item Montrer que $L$ est concave.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Ainsi, $\lambda\longmapsto x^*(\lambda)$ est continue.
+    \item On a $L(\lambda)-L(\mu)=g_\lambda(x^*(\lambda))-g_\mu(x^*(\mu))$.
+
+    Comme $g_\lambda(x^*(\lambda))\leq g_\lambda(x^*(\mu))$, alors $L(\mu)-L(\lambda)\geq g_\mu(x^*(\mu))-g_\lambda(x^*(\mu))=(\lambda-\mu)\,x^*(\mu)$.
+
+    Comme $\lambda$ et $\mu$ jouent un rôle symétrique, on a de même $L(\mu)-L(\lambda)\leq(\mu-\lambda)\,x^*(\lambda)$. D'où le résultat.
+    \item On a donc $\dfrac{L(\lambda)-L(\mu)}{\lambda-\mu}$ compris entre $-x^*(\mu)$ et $-x^*(\lambda)$.
+
+    Par a), $\lim_{\mu\to\lambda}x^*(\mu)=x^*(\lambda)$, donc $\lim_{n\to+\infty}\dfrac{L(\lambda)-L(\mu)}{\lambda-\mu}=-x^*(\lambda)$.
+
+    Donc $L$ est dérivable en $\lambda$, et $L'(\lambda)=x^*(\lambda)$, donc $L$ de classe $C^1$ par continuité de $x^*$.
+    \item Par b), on a $(\lambda-\mu)(x^*(\lambda)-x^*(\mu))\geq 0$, donc $\lambda\longmapsto x^*(\lambda)$ est croissante.
+
+    Comme $L'(\lambda)=-x^*(\lambda)$, alors $L$ est concave.
+  \end{enumerate}}
+  \item \question{On veut prouver la propriété \emph{admise} au 7) : Soient $\lambda\in\R$ et $\varepsilon>0$.
+
+  Montrer qu'il existe $\beta>0$ tel que $\forall\mu\in\R$, $|\mu-\lambda|\leq\beta\Rightarrow|x^*(\mu)-x^*(\lambda)|\leq\varepsilon$.}
+  \reponse{Par 4) c), il existe $\alpha>0$ tel que $\forall x\in\R$, $|x-x^*(\lambda)|>\varepsilon\Rightarrow f(x)>f(x^*(\lambda))+\alpha\,|x-x^*(\lambda)|$.
+
+  Supposons $|x-x^*(\lambda)|>\varepsilon$.
+
+  On a $g_\mu(x)-g_\mu(x^*(\lambda))=g_\lambda(x)-g_\lambda(x^*(\lambda))+(\mu-\lambda)(x-x^*(\lambda))$.
+
+  Donc $g_\mu(x)-g_\mu(x^*(\lambda))>\alpha\,|x-x^*(\lambda)|+(\mu-\lambda)(x-x^*(\lambda))\geq(\alpha-|\mu-\lambda|)\,|x-x^*(\lambda)|$.
+
+  On prend $\beta=\alpha$.
+
+  Ainsi, pour $|\mu-\lambda|\leq\beta$, on a $\forall x$, $|x-x^*(\lambda)|>\varepsilon\Rightarrow g_\mu(x)-g_\mu(x^*(\lambda))>0\Rightarrow x\neq x^*(\mu)$
+
+  Donc pour $|\mu-\lambda|\leq\beta$, on a $|x^*(\mu)-x^*(\lambda)|\leq\varepsilon$.}
+\end{enumerate}
+}
