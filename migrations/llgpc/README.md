@@ -92,12 +92,12 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
 | Opus 08 « Matrices compagnons et endomorphismes cycliques » (un exercice à 5 questions) | `opus08` | 1 | 1 | 1 |
 | Opus 09 « Polynômes orthogonaux » (un exercice à 5 questions) | `opus09` | 1 | 1 | 1 |
 | Opus 10 « Matrices symétriques réelles » (un exercice à 6 questions) | `opus10` | 1 | 1 | 1 |
+| Opus 11 « Réduction des matrices réelles » (parties A à G en un seul exercice à 19 questions ; corrigé jusqu'à la partie F) | `opus11` | 1 | 1 | 0 |
 
 ### Restants, dans l'ordre prévu
 
-1. Opus 11 à 17, bis compris (`../opus/`) :
-   11 réduction des endomorphismes
-   réels, 12 permutations de termes, 13 Stone-Weierstrass + Ehrenfest,
+1. Opus 12 à 17, bis compris (`../opus/`) :
+   12 permutations de termes, 13 Stone-Weierstrass + Ehrenfest,
    14 fonction caractéristique et théorème de Lévy, 14 bis espérance
    conditionnelle (`opus_14_Wald`), 14 bis probas (`opus_14_bis_probas.pdf`,
    lien sans libellé), 15 théorème d'Abel, 16 théorème de Poincaré,

@@ -1,0 +1,191 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 11 (« Réduction des matrices réelles »), exercice 1
+\uuid{J0hY}
+\titre{Réduction des matrices réelles : blocs de similitude, similitude réelle, plans stables, orthogonales, spectral, antisymétriques}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme, polynôme annulateur}
+\sousChapitre{Applications}
+\theme{matrice réelle diagonalisable sur C, vecteurs propres conjugués, blocs de similitude, matrices réelles semblables sur C, u² = −Id, droite ou plan stable, réduction des isométries, théorème spectral, endomorphismes antisymétriques}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.reduction.a, pc.reduction.c, pc.complements-espaces-vectoriels.b, pc.endomorphismes-euclidiens.a, pc.endomorphismes-euclidiens.c, pc.endomorphismes-euclidiens.d, psi.reduction-endomorphismes.a, psi.reduction-endomorphismes.c, psi.complements-espaces-vectoriels.b, psi.endomorphismes-euclidien.a, psi.endomorphismes-euclidien.d, psi.endomorphismes-euclidien.f}
+
+\contenu{
+\begin{enumerate}
+  \item \texte{\textbf{Partie A. Réduction dans $\mathcal{M}_n(\R)$ d'une matrice diagonalisable dans $\mathcal{M}_n(\C)$}
+
+  Soit $A\in\mathcal{M}_n(\R)$ une matrice \emph{sans valeur propre réelle} et \emph{diagonalisable dans} $\mathcal{M}_n(\C)$.}
+  \question{Montrer que $n$ est pair.}
+  \reponse{$A$ n'a pas de racine réelle, donc son polynôme caractéristique est sans racine réelle, donc de degré pair.}
+  \item \question{Montrer qu'il existe une base $(Z_1,\overline{Z_1},Z_2,\overline{Z_2},\dots,Z_p,\overline{Z_p})$ composée de vecteurs propres de $A\in\mathcal{M}_n(\C)$.}
+  \reponse{Les racines de $\chi_A$ sont deux à deux conjuguées, avec multiplicités, et $A$ est diagonalisable (donc dimension des sev propres $=$ ordres de multiplicité), donc $\dim E_\lambda=\dim E_{\overline{\lambda}}$ pour toute valeur propre $\lambda$.
+
+  De plus, $AZ=\lambda Z$ ssi $A\overline{Z}=\overline{\lambda Z}$, et la famille $(Z_1,\dots,Z_p)$ libre ssi la famille des conjugués $(\overline{Z_1},\dots,\overline{Z_p})$ l'est.
+
+  On peut trouver une base de vecteurs propres deux à deux conjugués : il suffit de choisir une base de $E_\lambda$, et de considérer la base des conjugués pour $E_{\overline{\lambda}}$.}
+  \item \question{On pose $\forall k\in\llbracket 1,p\rrbracket$, $Z_k=X_k+iY_k$. Montrer que $(X_1,Y_1,\dots,X_p,Y_p)$ est une base de $\R^n$.}
+  \reponse{On écrit $\sum_{i=1}^p\alpha_kX_k+\sum_{k=1}^p\beta_kY_k=0$. On utilise $X_k=\frac{1}{2}(Z_k+\overline{Z_k})$ et $Y_k=\frac{1}{2i}(Z_k-\overline{Z_k})$.
+
+  \textbf{On se ramène ainsi à une relation entre les $Z_k$ et $\overline{Z_k}$.}
+
+  La famille étant libre, on en déduit $\alpha_k+i\beta_k=0$ et $\alpha_k-i\beta_k=0$, donc $\alpha_k=0$ et $\beta_k=0$.
+
+  Par dimension, on obtient une base de $\R^n$.}
+  \item \question{En déduire que $A\in\mathcal{M}_n(\R)$ est semblable à une matrice diagonale poar blocs, où chacun des $p$ blocs est une matrice de similitude $\left(\begin{array}{c|c} a & -b\\ \hline b & a\end{array}\right)$.
+
+  \emph{Remarque} : On notera $u:\R^n\to\R^n$ $X\longmapsto AX$ l'endomorphisme de $\R^n$ associé à $A\in\mathcal{M}_n(\R)$.}
+  \reponse{On considère l'endomorphisme $a$ associé à $A$, et sa matrice dans la base $\mathcal{B}=(X_1,Y_1,\dots,X_p,Y_p)$.
+
+  En effet, $AZ_k=\lambda_kZ_k$ s'écrit $\begin{cases}AX_k=a_kX_k-b_kY_k\\AY_k=b_kX_k+a_kY_k\end{cases}$, où $\lambda_k=a_k+ib_k$.}
+  \item \texte{\textbf{Partie B. Matrices réelles semblables dans $\mathcal{M}_n(\C)$}
+
+  Soient $A$ et $B\in\mathcal{M}_n(\R)$ deux matrices réelles semblables dans $\mathcal{M}_n(\C)$ :
+
+  Ainsi, il existe $P\in GL_n(\C)$ telle que $P^{-1}AP=B$.}
+  \question{Justifier l'existence de deux matrices réelles $M$ et $N$ telles que $\begin{cases}AM=MB\\AN=NB\\M+iN\text{ inversible (c'est-à-dire }\in GL_n(\C))\end{cases}$}
+  \reponse{Par hypothèse, il existe une matrice $P\in GL_n(\C)$ telle que $P^{-1}AP=B$.
+
+  On a ainsi $AP=PB$. Posons $P=M+iN$, avec $M$ et $N\in\mathcal{M}_n(\R)$.
+
+  En décomposant parties réelles et imaginaires (et sachant $A$ et $B$ réelles), on a $AM=MB$ et $AN=NB$.}
+  \item \question{\begin{enumerate}
+    \item On pose $D(t)=\det(M+tN)$. Justifier que $D$ est un polynôme en $t$.
+
+    Sachant que $D(i)\neq 0$, montrer qu'il existe $t\in\R$ tel que $D(t)\neq 0$.
+    \item En déduire que $A$ et $B$ sont semblables dans $\mathcal{M}_n(\R)$, c'est-à-dire qu'il existe $Q\in GL_n(\R)$ telle que $Q^{-1}AQ=B$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item $D(t)$ est un polynôme en $t$ (car le déterminant est un polynôme en les coefficients).
+
+    Par hypothèse, $P(i)$ n'est pas nul. Donc $P$ n'est pas identiquement nul
+
+    On en déduit que $P$ admet qu'un nombre fini de racines.
+
+    A fortiori, il existe $t\in\R$ tel que $D(t)\neq 0$, c'est-à-dire $M+tN$ est inversible.
+    \item En posant $Q=M+tN$ inversible, on a bien $Q\in GL_n(\R)$ et $AQ=QB$, c'est-à-dire $Q^{-1}AQ=B$.
+  \end{enumerate}}
+  \item \texte{\textbf{Partie C. Réduction sans utiliser $\mathcal{M}_n(\C)$}
+
+  Soient $E$ un $\R$-espace vectoriel de dimension $n\in\N^*$ et $u\in\mathcal{L}(E)$ tel que $u^2+\mathrm{Id}=0$.}
+  \question{Montrer que $n$ est pair.}
+  \reponse{Sinon, le polynôme caractéristique serait de degré impair donc aurait au moins une racine réelle.
+
+  \emph{Autre méthode} : Raisonner matriciellement et se placer dans $\mathcal{M}_n(\C)$.}
+  \item \question{Montrer que si $x\in E=\R^n$ n'est pas nul, alors $(x,u(x))$ est libre et que $\Vect(x,u(x))$ est stable par $u$.}
+  \reponse{Avec $x$ non nul, $(x,u(x))$ est liée ssi $x$ vecteur propre.
+
+  Le plan $\Vect(x,u(x))$ est stable par $u$, car $u(u(x))=-x$.}
+  \item \question{Soit $x\in E$ et $F$ un sev stable par $u$. On suppose que $x\notin F$.
+
+  Montrer que $F$ et $\Vect(x,u(x))$ sont en somme directe.}
+  \reponse{Soit $y\in F\cap\Vect(x,u(x))$. On a donc $y=\alpha x+\beta u(x)$. Alors $u(y)=\alpha u(x)-\beta x\in F$.
+
+  On en déduit que $(\alpha^2+\beta^2)x=\alpha y+\beta u(y)\in F$, donc $(\alpha,\beta)=(0,0)$, c'est-à-dire $y=0$.}
+  \item \question{Montrer qu'il existe une base $\mathcal{B}=(x_1,u(x_1),x_2,u(x_2),\dots,x_p,u(x_p))$ de $E$, et préciser $\operatorname{Mat}_{\mathcal{B}}u$.}
+  \reponse{On construit par récurrence une famille libre $(x_1,u(x_1),x_2,u(x_2),\dots,x_p,u(x_p))$, tant que $2p\leq n$.
+
+  en effet, posons $F=\Vect(x_1,u(x_1),x_2,u(x_2),\dots,x_p,u(x_p))$. Si $F\neq E$, il existe $x_{p+1}\notin F$.
+
+  Par c), on a $F\oplus\Vect(x_{p+1},u(x_{p+1}))$.
+
+  Le procédé s'arrête nécessairement. Donc il existe $p$ tel que $F=E$.
+
+  $\operatorname{Mat}_{\mathcal{B}}u$ est la matrice diagonale par blocs, où chacun des $p$ blocs est la matrice compagnon $\begin{pmatrix}0 & -1\\ 1 & 0\end{pmatrix}$.}
+  \item \texte{\textbf{Partie D. Sev stables}}
+  \question{Montrer que tout endomorphisme réel en dim finie $\geq 1$ admet au moins une droite ou un plan stable.
+
+  On proposera deux preuves :
+  \begin{enumerate}
+    \item En utilisant un vecteur propre $Z$ comme à la question A.2), avec $A=\operatorname{Mat}_{\mathcal{B}}(u)\in\mathcal{M}_n(\R)$.
+    \item En utilisant un facteur irréductible du polynôme caractéristique (polynôme annulateur).
+  \end{enumerate}}
+  \reponse{Si le polynôme caractéristique de $u$ admet une valeur propre réelle, c'est-à-dire $u$ admet au moins une droite stable. Supposons que tel n'est pas le cas.
+  \begin{enumerate}
+    \item Considérons $A=\operatorname{Mat}_{\mathcal{B}}u$ \textbf{la matrice} de $u$ dans une base $\mathcal{B}$ de $E$.
+
+    En considérant $A\in\mathcal{M}_n(\C)$, il existe un vecteur propre $Z=X+iY$ de valeur propre $\lambda=a+ib$ non réelle.
+
+    On a $AZ=\lambda Z$, donc par identification des parties réelles et imaginaires, $\begin{cases}AX=aX-bY\\AY=aY+aX\end{cases}$
+
+    Ainsi, $F=\Vect(X,Y)$ est stable par $A$.
+
+    Comme $Z$ n'est pas nul, $F$ n'est pas réduit à $\{0\}$. Comme $u$ et donc $A$ n'admettent pas de droite stable, alors $F$ n'est pas une droite. Donc $F$ est un plan.
+
+    On note $x$ et $y$ les vecteurs tels que $\operatorname{Mat}_{\mathcal{B}}x=X$ et $\operatorname{Mat}_{\mathcal{B}}y=Y$. Ainsi, $\Vect(x,y)$ est un plan stable par $u$.
+    \item Notons $\chi_u=P_1P_2\dots P_r$ la décomposition de $\chi_u$ en facteurs irréductibles dans $\R[X]$.
+
+    Comme $u$ n'a pas de droite stable, $\chi_u$ n' a pas de racine réelle et les $P_j$ sont irréductibles de degré 2.
+
+    On a donc $P_1(u)\circ\dots\circ P_r(u)=0$. Donc il existe au moins un $j$ tel que $\det P_j(u)=0$.
+
+    Posons $P_j(x)=x^2-ax-b$. Il existe donc un vecteur non nul $x\in\Ker P_j(u)$.
+
+    Alors $F=\Vect(x,u(x))$ est stable par $u$, car $u^2(x)\in F$, et $F$ est un plan car $u(x)\notin\R x$.
+  \end{enumerate}}
+  \item \texte{\textbf{Partie E. Réduction des transformations orthogonales}
+
+  Soient $E$ un espace euclidien et $u\in O(E)$ une transformation orthogonale.}
+  \question{Soit $F$ un sous-espace vectoriel stable par $u$.
+
+  Montrer que la restriction de $u$ à $F$ est une transformation orthogonale et que $F^\perp$ est stable par $u$.}
+  \reponse{cf cours. Noter la nécessité d'utiliser $u(F)=F$.}
+  \item \question{Soit $u\in O(E)$. Pour $\theta\in\R$, on pose $M(\theta)=\begin{pmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{pmatrix}\in O_2^+(\R)$.
+
+  Montrer qu'il existe une BON $\mathcal{B}$ de $E$ telle que $\operatorname{Mat}_{\mathcal{B}}u=\begin{pmatrix}I_p & & & & \\ & -I_q & & & \\ & & M(\theta_1) & & \\ & & & \ddots & \\ & & & & M(\theta_r)\end{pmatrix}$.}
+  \reponse{On vérifie d'abord que les seules valeurs propres réelles de $u$ sont $1$ et $-1$, car $\|u(x)\|=\|x\|$.
+
+  Ensuite, les sev propres $E_1$ et $E_{-1}$ sont en somme directe orthogonale (car $\left\langle u(x),u(y)\right\rangle=\left\langle x,y\right\rangle$).
+
+  Posons $F=E_1\oplus E_{-1}$.Comme $F$ est stable par $E$, $G=F^\perp$ est stable par $u$ et $u_{|G}\in O(G)$.
+
+  On est ainsi ramené à étudier le cas des transformations orthogonales n'admettant pas de valeur propre réelle.
+
+  Par la partie D, il existe un plan stable, puis en appliqaunt l'hypothèse de récurrence sur l'orthogonal, on obtient $G=P_1\oplus P_2\oplus\dots\oplus P_m$ somme directe orthogonale de plans stables par $u$. Les restrictions de $u$ aux $P_j$ sont des trasnformations orthogonales sans valeur propre réelle et donc des rotations. Ce qui permet de conclure en considérant une BON adaptée à $E_1\oplus E_{-1}\oplus P_1\oplus P_2\oplus\dots\oplus P_m$.}
+  \item \question{En déduire que les valeurs propres complexes d'une matrice orthogonales appartiennent à $U$.}
+  \reponse{Soit $A\in O_n(\R)$. L'endomorphisme canoniquement associé à $A$ est une transformation orthogonale de $\R^n$ muni du psc, donc $A$ est semblable à une matrice de la forme obtenue au b).
+
+  Les valeurs propres possibles sont donc $1$, $-1$ et les $e^{i\theta}$ et $e^{-i\theta}$, donc appartiennent à $U$.}
+  \item \texte{\textbf{Partie F. Preuve du théorème spectral}
+
+  Soit $u$ un endomorphisme symétrique d'un espace euclidien $E$, c'est-à-dire vérifiant $\left\langle u(x),y\right\rangle=\left\langle x,u(y)\right\rangle$.}
+  \question{Soit $F$ un sous-espace vectoriel stable par $u$.
+
+  Montrer que la restriction de $u$ à $F$ est symétrique et que $F^\perp$ est stable par $u$.}
+  \item \question{\begin{enumerate}
+    \item Montrer que toute matrice symétrique de $\mathcal{M}_2(\R)$ est diagonalisable dans une BON.
+    \item En déduire le théorème spectral : $u$ est diagonalisable dans une BON.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Considérons $A=\begin{pmatrix}a & b\\ b & c\end{pmatrix}\in S_2(\R)$.
+
+    On a $\chi_A(x)=x^2-(a+c)+ac-b^2=(x-\frac{1}{2}(a+c))^2-\Delta$, où $\Delta=\frac{1}{4}(a-c)^2-b^2$.
+
+    Ainsi, $\chi_A$ admet deux racines réelles $\lambda$ et $\mu$, distinctes sauf si $a=c$ et $b=0$, c'est-à-dire $A$ homothétie.
+
+    Dans le cas où $\lambda\neq\mu$, $A$ est donc diagonalisable et de plus $E_\lambda$ et $E_\mu$ sont orthogonaux.
+
+    Donc $A$ est dans tous les cas orthosemblable à une matrice diagonale.
+    \item On raisonne par récurrence d'ordre 2 sur $n=\dim E$.
+
+    La propriété est immédiate pour $n=1$ et vraie pour $n=2$ d'après a).
+
+    Supposons $n\geq 3$ et soit $u\in S(E)$. Par la partie D, $u$ admet une droite ou un plan $F$ stable par $u$.
+
+    Dans une base orthonormée $\mathcal{B}$ adaptée à $F\oplus F^\perp$, $\operatorname{Mat}_{\mathcal{B}}u=\left(\begin{array}{c|c} M & O\\ \hline O & S\end{array}\right)$, avec $M$ et $S$ symétriques (comme matrices d'endomorphismes symétriques) et où $M$ est d'ordre 1 ou 2.
+
+    Par a), $M$ est orthosemblable à une matrice diagonale. De même pour $S$ par hyp de récurrence.
+
+    On conclut via une matrice de passage orthogonale de la forme $\left(\begin{array}{c|c} U & O\\ \hline O & U\end{array}\right)$, avec $U$ et $V$ orthogonales.
+  \end{enumerate}}
+  \item \texte{\textbf{Partie G. Réduction des endomorphismes antisymétriques}
+
+  Soit $u$ un endomorphisme antisymétrique d'un espace euclidien $E$, c'est-à-dire vérifiant $\left\langle u(x),y\right\rangle=-\left\langle x,u(y)\right\rangle$.
+
+  On vérifie aisément comme au F) que si $F$ est un sous-espace vectoriel stable par $u$, alors la restriction de $u$ à $F$ est antisymétrique et que $F^\perp$ est stable par $u$.}
+  \question{Montrer que si $\lambda$ est une valeur propre de $u$, alors $\lambda=0$.}
+  \item \question{Montrer qu'il existe une BON $\mathcal{B}$ telle que $\operatorname{Mat}_{\mathcal{B}}u=\begin{pmatrix}O_p & & & \\ & A_1 & & \\ & & \ddots & \\ & & & A_q\end{pmatrix}$, où $A_k=\begin{pmatrix}0 & -a_k\\ a_k & 0\end{pmatrix}$.}
+  \item \question{En déduire que les valeurs propres complexes d'une matrice antisymétrique appartiennent à $i\R$.}
+\end{enumerate}
+}
