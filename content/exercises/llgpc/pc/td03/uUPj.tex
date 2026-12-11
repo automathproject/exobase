@@ -1,0 +1,31 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 03 (« Fonctions intégrables »), exercice 7
+\uuid{uUPj}
+\titre{Sommes de Riemann d'une fonction décroissante intégrable sur ]0, 1]}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Somme de Riemann}
+\theme{somme de Riemann, fonction monotone, intégrale généralisée, intégrale de ln(sin)}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pcsi.integration.c, pc.integration.c, psi.integration.c}
+
+\contenu{
+\begin{enumerate}
+  \item \question{Soit $f:\,]0,1]\to\R$ une fonction positive intégrable. On pose $S_n=\dfrac{1}{n}\sum_{k=1}^n f\left(\dfrac{k}{n}\right)$.
+
+  On suppose $f$ décroissante. Montrer que $\lim_{n\to+\infty}S_n=\int_0^1 f(t)\,dt$.}
+  \reponse{On a : $\int_{1/n}^1 f(t)\,dt+\dfrac{1}{n}f(1)\leq S_n\leq\int_0^1 f(t)\,dt$.
+
+  Comme $\lim_{n\to+\infty}\int_{1/n}^1 f(t)\,dt=\int_0^1 f(t)\,dt$, alors par pincement, $\lim_{n\to+\infty}S_n=\int_0^1 f(t)\,dt$.}
+  \item \question{($\bigstar$) On admet $\forall n\in\N^*$, $\prod_{k=1}^{n-1}\sin\left(\dfrac{k\pi}{n}\right)=\dfrac{n}{2^{n-1}}$. Retrouver la valeur de $A=\int_0^{\pi/2}\ln(\sin x)\,dx$.}
+  \reponse{On applique a) à la fonction $g(t)=-\ln\left(\sin\left(\dfrac{\pi}{2}t\right)\right)$ sur $]0,1]$. On a $A=-\dfrac{\pi}{2}\int_0^1 g(t)\,dt$.
+
+  Donc $A=\lim_{n\to+\infty}\dfrac{\pi}{2n}\sum_{k=1}^n\ln\left(\sin\left(\dfrac{k\pi}{2n}\right)\right)$. Or,
+  \[ \prod_{k=1}^{n-1}\sin\left(\frac{k\pi}{2n}\right)=\sqrt{\prod_{k=1}^{2n-1}\sin\left(\frac{k\pi}{n}\right)}=\sqrt{\frac{2n}{2^{2n-1}}}. \]
+
+  Donc $A=\lim_{n\to+\infty}\dfrac{\pi}{2n}\ln\left(\sqrt{\dfrac{2n}{2^{2n-1}}}\right)=-\dfrac{\pi}{2}\ln 2$.}
+\end{enumerate}
+}

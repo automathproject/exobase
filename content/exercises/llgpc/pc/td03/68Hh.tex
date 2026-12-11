@@ -1,0 +1,39 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 03 (« Fonctions intégrables »), exercice 6
+\uuid{68Hh}
+\titre{Fonction positive intégrable sur [0, +∞[ : limite nulle le long d'une suite}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégrale impropre}
+\theme{fonction intégrable, limite en l'infini, fonction lipschitzienne, formule de la moyenne}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.integration.d, psi.integration.d, pc.espaces-vectoriels-normes.f, psi.espaces-vectoriels-normes.f}
+
+\contenu{
+\texte{Soit $f:[0,+\infty[\,\to\R$ continue, positive et intégrable. \emph{Les deux questions sont indépendantes}.}
+\begin{enumerate}
+  \item \question{Montrer qu'il existe $(x_n)_{n\in\N}$ telle que $\lim_{n\to+\infty}x_n=+\infty$ et $\lim_{n\to+\infty}f(x_n)=0$.}
+  \indication{Considérer $\lim_{n\to+\infty}\int_n^{n+1}f(t)\,dt$,
+
+  ou bien noter que pour tout $\varepsilon>0$, on ne peut avoir $f(x)\geq\varepsilon$ pour $x$ assez grand.}
+  \reponse{On a $\lim_{n\to+\infty}\int_n^{n+1}f=0$.
+
+  Or, par la formule de la moyenne, il existe $x_n$ tel que $f(x_n)=\int_n^{n+1}f$. D'où $\lim_{n\to+\infty}f(x_n)=0$ et $\lim_{n\to+\infty}x_n=+\infty$.
+
+  \emph{Autre preuve} : Pour tout $\varepsilon>0$, on ne peut avoir $f(x)\geq\varepsilon$ pour $x$ assez grand.
+
+  Autrement dit, on peut trouver des valeurs de $x$ arbitrairement grandes pour lesquelles $0\leq f(x)<\varepsilon$.
+
+  Ainsi, pour tout $n\in\N$, il existe $x_n$ tel que $x_n\geq n$ et $f(x_n)=\frac{1}{n+1}$ (on prend ici $\varepsilon=\frac{1}{n+1}$).
+
+  On construit ainsi une suite réelle $(x_n)_{n\in\N}$ telle que $\lim_{n\to+\infty}x_n=+\infty$ et $\lim_{n\to+\infty}f(x_n)=0$.}
+  \item \question{($\bigstar$) On suppose $f$ lipschitzienne de rapport $k$. Montrer que $\lim_{x\to+\infty}f(x)=0$.}
+  \reponse{Soit $x\geq 0$. Comme $f$ est $k$-lipschitzienne, on a $\forall t\geq x$, $f(x+h)\geq f(x)-kh$.
+
+  En considérant l'aire du triangle de hauteur $f(x)$ et de base $\left[x,x+\dfrac{f(x)}{k}\right]$, on a
+  \[ \frac{f(x)^2}{2k}\leq\int_x^{x+h}f(t)\,dt\leq\int_x^{+\infty}f(t)\,dt\ \text{ donc par pincement, }\lim_{x\to+\infty}f(x)=0. \]}
+\end{enumerate}
+}

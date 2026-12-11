@@ -1,0 +1,25 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 03 (« Fonctions intégrables »), exercice 4
+\uuid{goEn}
+\titre{Intégrales de ln(sin t) et ln(cos t) sur [0, π/2]}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégrale impropre}
+\theme{intégrale généralisée, changement de variable, intégrales d'Euler, logarithme}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.integration.c, pc.integration.d, psi.integration.c, psi.integration.d}
+
+\contenu{
+\texte{On pose $A=\int_0^{\pi/2}\ln(\sin t)\,dt$, $B=\int_0^{\pi/2}\ln(\cos t)\,dt$ et $C=\int_0^\pi\ln(\sin t)\,dt$.}
+\begin{enumerate}
+  \item \question{Justifier l'existence de $A$.}
+  \reponse{$A$ existe car $\ln(\sin t)=\ln(t+\mathfrak{o}\left((t)\right))=\ln t+\mathfrak{o}\left(1\right)=O(\ln t)$ en $t=0^+$.}
+  \item \question{Montrer que $A=B=\dfrac{1}{2}C$ et que $A+B=\dfrac{1}{2}C-\dfrac{\pi}{2}\ln 2$. En déduire $A,B,C$.}
+  \reponse{$A=B$ par le changement de variable $t=\frac{\pi}{2}-\theta$. Et $C=\int_0^{\pi/2}\ln\sin+\int_{\pi/2}^\pi\ln\sin=2B$.
+  \[ A+B=\int_0^{\pi/2}\ln(\tfrac{1}{2}\sin(2\theta))\,d\theta=\tfrac{1}{2}\int_0^\pi\ln(\tfrac{1}{2}\sin\theta)\,d\theta=\tfrac{1}{2}C-\tfrac{\pi}{2}\ln 2, \]
+  d'où $C=-\pi\ln 2$ et $A=B=-\frac{\pi}{2}\ln 2$.}
+\end{enumerate}
+}
