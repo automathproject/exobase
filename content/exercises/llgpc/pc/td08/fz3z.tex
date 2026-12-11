@@ -1,0 +1,31 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 08 (« Réduction »), exercice B
+\uuid{fz3z}
+\titre{Endomorphismes P ↦ ∫ₓ^{x+1} P et P ↦ nP − (X + 1)P′ de Kₙ[X]}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme, polynôme annulateur}
+\sousChapitre{Diagonalisation}
+\theme{endomorphisme de polynômes, matrice triangulaire, valeur propre, diagonalisabilité}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.reduction.a, pc.reduction.c, psi.reduction-endomorphismes.a, psi.reduction-endomorphismes.c}
+
+\contenu{
+\begin{enumerate}
+  \item \texte{Soit $n\in\N^*$. On considère $u:K_n[X]\to K_n[X]\quad P(X)\longmapsto Q(X)$, où $Q(x)=\int_x^{x+1}P(t)\,dt$.}
+  \question{\begin{enumerate}
+    \item Justifier que $u$ est un endomorphisme.
+    \item Montrer que $1$ est la seule valeur propre de $u$. L'endomorphisme $u$ est-il diagonalisable ?
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On a $u(X^k)=\frac{1}{k+1}((X+1)^{k+1}-X^{k+1})=X^k+\dots$ de degré $k$.
+
+    La linéarité de $u$ est immédiate. Donc pour tout $Q\in K_n[X]$, $u(Q)$ est un polynôme de degré $\leq n$.
+    \item La matrice de $u$ dans la base canonique $(1,X,\dots,X^n)$ est triangulaire supérieure, avec des $1$ sur la diagonale. Donc $1$ est la seule valeur propre de $u$, et pour $n\geq 1$, $u$ n'est pas diagonalisable (car $u\neq\mathrm{Id}$).
+  \end{enumerate}}
+  \item \question{Soit $n\in\N$. Montrer que $u:\R_n[X]\to\R_n[X]$ défini par $u(P)=nP-(X+1)P'$ est diagonalisable.}
+  \reponse{On a $u(X^k)=(n-k)X^k+\dots$ La matrice de $u$ dans la base canonique est donc triangulaire supérieure, avec $(n+1)$ valeurs propres distinctes. Donc $u$ est diagonalisable.}
+\end{enumerate}
+}
