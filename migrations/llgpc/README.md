@@ -89,11 +89,12 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
 | Opus 06 « Intégrales dépendant d'un paramètre » (exercices A à E en un seul exercice à 15 questions) | `opus06` | 1 | 1 | 0 |
 | Opus 06 bis « Intégrales de Dirichlet » (un exercice à 4 questions ; corrigé des questions 1 à 3 dans le même PDF) | `opus06bis` | 1 | 1 | 1 |
 | Opus 07 « Algèbre linéaire » (exercices A à F en un seul exercice à 18 questions) | `opus07` | 1 | 1 | 1 |
+| Opus 08 « Matrices compagnons et endomorphismes cycliques » (un exercice à 5 questions) | `opus08` | 1 | 1 | 1 |
 
 ### Restants, dans l'ordre prévu
 
-1. Opus 08 à 17, bis compris (`../opus/`) :
-   08 matrices compagnons, 09 polynômes
+1. Opus 09 à 17, bis compris (`../opus/`) :
+   09 polynômes
    orthogonaux, 10 matrices symétriques, 11 réduction des endomorphismes
    réels, 12 permutations de termes, 13 Stone-Weierstrass + Ehrenfest,
    14 fonction caractéristique et théorème de Lévy, 14 bis espérance

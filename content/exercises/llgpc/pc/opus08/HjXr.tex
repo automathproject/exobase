@@ -1,0 +1,163 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 08 (« Matrices compagnons et endomorphismes cycliques »), exercice 1
+\uuid{HjXr}
+\titre{Matrices compagnons et endomorphismes cycliques : polynôme caractéristique, Gerschgorin, nilpotentes}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme, polynôme annulateur}
+\sousChapitre{Polynôme caractéristique, théorème de Cayley-Hamilton}
+\theme{matrice compagnon, polynôme caractéristique, développement d'un déterminant, sous-espaces propres de dimension 1, diagonalisabilité, matrices à diagonale dominante, disques de Gerschgorin, localisation des racines, endomorphisme cyclique, matrice nilpotente, perturbation de rang 1}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.reduction.a, pc.reduction.b, pc.reduction.c, psi.reduction-endomorphismes.a, psi.reduction-endomorphismes.b, psi.reduction-endomorphismes.c, pcsi.determinants.c, pcsi.matrices-applications-lineaires.c}
+
+\contenu{
+\texte{Une matrice compagnon est une matrice de la forme
+\[ A=\begin{pmatrix} 0 & 0 & \cdots & 0 & -a_0\\ 1 & 0 & \ddots & \vdots & -a_1\\ 0 & \ddots & \ddots & 0 & \vdots\\ \vdots & \ddots & 1 & 0 & -a_{n-2}\\ 0 & \cdots & 0 & 1 & -a_{n-1}\end{pmatrix}\in\mathcal{M}_n(\C). \]}
+\begin{enumerate}
+  \item \question{\textbf{Polynômes caractéristique}
+
+  On considère $P_n(x)=\det(xI_n-A)$. Montrer que $P_n(x)=x^n+\sum_{k=0}^{n-1}a_kx^k$ de trois façons :
+  \begin{enumerate}
+    \item En développant selon la première ligne et par récurrence sur $n$.
+    \item En développant selon la dernière colonne.
+    \item En opérant sur les lignes (méthode du pivot) en supposant $x$ non nul.
+  \end{enumerate}}
+  \indication{b) Le déterminant s'écrit $a_0C_0+a_1C_1+\dots+a_{n-2}C_{n-2}+(x+a_{n-1})C_{n-1}$, avec
+  \[ C_k=(-1)^{n-1-k}\left|\begin{array}{cccc|cccc} x & 0 & 0 & 0 & & & & \\ -1 & \ddots & 0 & \vdots & & O & & \\ 0 & -1 & x & 0 & & & & \\ 0 & 0 & -1 & x & & & & \\ \hline & & & & -1 & x & 0 & 0\\ & O & & & 0 & -1 & \ddots & 0\\ & & & & 0 & \ddots & \ddots & x\\ & & & & 0 & 0 & 0 & -1\end{array}\right|\text{, avec des blocs d'ordres }k\text{ et }(n-1-k). \]}
+  \reponse{\begin{enumerate}
+    \item On a $P_n(x)=xQ_{n-1}(x)-(-1)^{n-1}(-a_0)(-1)^{n-1}=xQ_{n-1}(x)+a_0$.
+
+    Par hypothèse de récurrence, $Q_{n-1}(x)=x^{n-1}+\sum_{k=1}^{n-1}a_kx^{k-1}$, d'où $P_n(x)=x^n+\sum_{k=0}^{n-1}a_kx^k$.
+    \item[c)] En retranchant, pour $i=2,3,\dots,n$, à la $i$-ième ligne la précédente multipliée par $\frac{1}{x}$, on obtient
+    \[ P_n(x)=\begin{vmatrix} x & 0 & \cdots & 0 & a_0\\ 0 & x & \ddots & \vdots & a_1+a_0x^{-1}\\ 0 & \ddots & \ddots & 0 & \vdots\\ \vdots & \ddots & 0 & x & a_{n-2}+a_{n-3}x^{-1}+\dots+a_0x^{-(n-1)}\\ 0 & \cdots & 0 & 0 & x+a_{n-1}+a_{n-2}x^{-1}+a_{n-3}x^{-2}+\dots+a_0x^{-n}\end{vmatrix} \]
+    Donc $\forall x\neq 0$, $P_n(x)=x^{n-1}(x+a_{n-1}+a_{n-2}x^{-1}+a_{n-3}x^{-2}+\dots+a_0x^{-n})=x^n+\sum_{k=0}^{n-1}a_kx^k$.
+
+    Deux polynômes qui coïncident sur $\C^*$ sont égaux, donc $P_n(x)=x^n+\sum_{k=0}^{n-1}a_kx^k$.
+  \end{enumerate}}
+  \item \question{\textbf{Sous-espaces propres}
+  \begin{enumerate}
+    \item Montrer que les sev propres $E_\lambda=\Ker(A-\lambda I_n)$ sont de dimension $\leq 1$.
+    \item Montrer que $A$ est diagonalisable ssi $P_n$ est scindé à racines simples.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item La sous-matrice de $A-\lambda I_n$obtenue en supprimant la première ligne et la dernière colonne est inversible (triangulaire supérieure). Donc $\operatorname{rg}(A-\lambda I_n)\geq n-1$. Donc $\dim\Ker(A-\lambda I_n)\leq 1$.
+    \item Si $P_n$ est scindé à racines simples, alors $A$ est diagonalisable (et admet $n$ droites propres).
+
+    Réciproquement, supposons que $A$ est diagonalisable.
+
+    Ainsi $\C^n$ est somme des sev propres de $A$. Par a), on en déduit que $A$ admet $n$ droites propres.
+
+    Donc $P_n$ est scindé à racines simples.
+  \end{enumerate}}
+  \item \question{\textbf{Matrices à diagonale dominante}
+  \begin{enumerate}
+    \item Soit $A\in\mathcal{M}_n(\C)$ telle que pour tout $i\in\llbracket 1,n\rrbracket$, $|a_{ii}|>\sum_{1\leq j\leq n\text{ avec }j\neq i}|a_{ij}|$.
+
+    Montrer qu'il n'existe pas de vecteur $X\in K^n$ non nul tel que $AX=0$. En déduire que $A$ est inversible.
+    \item \emph{Disques de Gerschgorin}
+
+    Soit $A\in\mathcal{M}_n(\C)$ et $\lambda$ une valeur propre de $A$. Montrer $\exists i\in\llbracket 1,n\rrbracket$, $|\lambda-a_{ii}|\leq\sum_{j\neq i}|a_{ij}|$.
+    \item \emph{Application aux matrices compagnons}
+
+    Soit $\lambda$ une racine du polynôme $P_n(x)=x^n+\sum_{k=0}^{n-1}a_kx^k$. Montrer que $|\lambda|\leq 1+\max_{0\leq k<n}|a_k|$.
+  \end{enumerate}}
+  \indication{a) On raisonne par l'absurde et on suppose que $X=(x_1,\dots,x_n)\neq(0,\dots,0)$ existe.
+
+  Considérer $p$ tel que $|x_p|=\max_{1\leq i\leq n}|x_i|$. D'où $a_{pp}x_p=-\sum_{j\neq p}a_{pj}x_j$, et conclure à une contradiction.}
+  \reponse{\begin{enumerate}
+    \item Supposons par l'absurde qu'il existe $X$ non nul tel que $AX=0$.
+
+    Posons $|x_p|=\max_{1\leq j\leq n}|x_j|$. Comme $X$ n'est pas nul, alors $|x_p|>0$.
+
+    En considérant la $p$-ième équation de $AX=0$, on a $a_{pp}x_p=\sum_{j\neq p}a_{pj}x_j$.
+
+    Donc $|a_{pp}|\leq\sum_{j\neq p}|a_{pj}|\dfrac{|x_j|}{|x_p|}\leq\sum_{j\neq p}|a_{pj}|$. Ce qui contredit $|a_{pp}|>\sum_{j\neq p}|a_{pj}|$.
+
+    Donc $X\longmapsto AX$ est injectif. Donc par dimension, $A$ est inversible.
+    \item Comme $\lambda\in\mathrm{Sp}(A)$, alors $\lambda\,\mathrm{Id}-A$ n'est pas inversible, donc n'est pas à diagonale dominante.
+
+    Donc il existe $i\in\llbracket 1,n\rrbracket$ tel que $|\lambda-a_{ii}|\leq\sum_{j\neq i}|a_{ij}|$.
+    \item On considère la matrice compagnon $A$ dont le polynôme caractéristique est $P_n$.
+
+    On a donc $\lambda\in\mathrm{Sp}(A)$. Par b), $|\lambda|\leq a_0$ ou $|\lambda|\leq 1+|a_1|$ ou \dots{} ou $|\lambda|\leq 1+|a_{n-2}|$ ou $|\lambda-a_{n-1}|\leq 1$.
+
+    On en déduit que dans tous les cas, on a bien : $|\lambda|\leq 1+\max_{0\leq k<n}|a_k|$.
+  \end{enumerate}}
+  \item \question{\textbf{Endomorphismes cycliques}
+  \begin{enumerate}
+    \item Soit $u\in\mathcal{L}(E)$, où $E$ est un $\C$-espace vectoriel de dimension $n$.
+
+    Montrer que les assertions suivantes sont équivalentes :
+
+    (i) il existe $x\in E$ tel que $(x,u(x),\dots,u^{n-1}(x))$ est une base de $E$.
+
+    (ii) il existe une base $\mathcal{B}$ de $E$ telle que $\operatorname{Mat}_{\mathcal{B}}u$ est une matrice compagnon.
+
+    \emph{Terminologie} : On dit alors que $u$ est cyclique.
+    \item Soient $\lambda_1,\dots,\lambda_n$ des nombres complexes distincts. On pose $P_n(x)=\prod_{k=1}^n(x-\lambda_k)$.
+
+    Montrer que $D=\mathrm{Diag}(\lambda_1,\dots,\lambda_n)$ est semblable à la matrice compagnon de polynôme caractéristique $P_n(x)$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Supposons (i).
+
+    La matrice de $u$ dans la base $(x,u(x),\dots,u^{n-1}(x))$ est une matrice compagnon.
+
+    Supposons que $\operatorname{Mat}_{\mathcal{B}}u$ est une matrice compagnon, où $\mathcal{B}=(e_1,e_2,\dots,e_n)$.
+
+    Alors $\forall j\in\llbracket 1,n-1\rrbracket$, $e_{j+1}=u(e_j)$. Donc $\mathcal{B}=(e_1,u(e_1),\dots,u^{n-1}(e_1))$.
+    \item \emph{Première preuve} : Considérons la matrice compagnon $A$ de polynôme caractéristique $P_n(x)=\prod_{k=1}^n(x-\lambda_k)$.
+
+    Par 2) b), $A$ est diagonalisable et semblable à $\mathrm{Diag}(\lambda_1,\dots,\lambda_n)=D$.
+
+    \emph{Seconde preuve} : Il s'agit de prouver que tout endomorphisme diagonalisable $u\in\mathcal{L}(E)$ sur un $\C$-ev de dimension $n$ admettant $n$ valeurs propres distinctes est cyclique.
+
+    Considérons une base $\mathcal{B}=(e_1,e_2,\dots,e_n)$ de vecteurs propres de $u$, avec $u(x_i)=\lambda_ix_i$.
+
+    Posons $x=e_1+e_2+\dots+e_n$. Alors $u^j(x)=\lambda_1^je_1+\lambda_2^je_2+\dots+\lambda_n^je_n$.
+
+    La matrice de $(x,u(x),\dots,u^{n-1}(x))$ dans la base $\mathcal{B}$ est une matrice de Van der Monde, inversible car les $\lambda_j$ sont distincts. Donc $(x,u(x),\dots,u^{n-1}(x))$ est une base de $E$, et $u$ est cyclique.
+
+    Donc il existe une base où la matrice de $u$ est une matrice compagnon.
+  \end{enumerate}}
+  \item \question{Soit $M\in\mathcal{M}_n(\C)$ une matrice nilpotente d'ordre $n$, c'est-à-dire $M^n=O_n$ et $M^{n-1}\neq O_n$.
+  \begin{enumerate}
+    \item Montrer qu'il existe $X\in\C^n$ tel que $(X,MX,\dots,M^{n-1}X)$ est une base de $\C^n$.
+    \item ($\bigstar\bigstar$) (\emph{oral X}) Soit un polynôme $Q_n(x)=x^n+\sum_{k=0}^{n-1}b_kx^k$ unitaire de degré $n$.
+
+    Montrer qu'il existe $Y\in\C^n$ tel que $Q_n(x)$ est le polynôme caractéristique de $N=M+XY^T$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Considérons $u$ l'endomorphisme de $E=\C^n$ canoniquement associé à $M$.
+
+    Il existe $x\in E$ tel que $u^{n-1}(x)\neq 0$.
+
+    On vérifie aisément que $(u,u(x),\dots,u^{n-1}(x))$ est libre, donc est une base de $E$.
+
+    En effet, supposons par l'absurde qu'il existe $(\alpha_0,\dots,\alpha_{n-1})$ non nul tel que $\sum_{j=0}^{n-1}\alpha_ju^j(x)=0$.
+
+    On considère $k=\min\{j\mid\alpha_j\neq 0\}$.
+
+    En composant par $u^{n-k-1}$, on obtient $\alpha_ku^{n-1}(x)=0$, donc $\alpha_k=0$, d'où une contradiction.
+    \item On considère la matrice de passage $P=(X,MX,\dots,M^{n-1}X)$. On a $M^nX=0$.
+
+    Ainsi, $P^{-1}MP$ est la matrice compagnon $A=\begin{pmatrix} 0 & 0 & \cdots & 0 & 0\\ 1 & 0 & \ddots & & 0\\ 0 & \ddots & \ddots & 0 & \vdots\\ \vdots & \ddots & 1 & 0 & 0\\ 0 & \cdots & 0 & 1 & 0\end{pmatrix}$.
+
+    D'autre part, $P^{-1}XY^TP=(P^{-1}X)\left(Y^TP\right)=E_1Z^T$, où le vecteur $Z$ est défini par $Z^T=Y^TP$.
+
+    Autrement dit, par le changement de base $P$, on se ramène au cas où $X=E_1$.
+
+    Donc $P^{-1}NP=A+E_1Z^T=\begin{pmatrix} z_1 & z_2 & \cdots & z_3 & z_n\\ 1 & 0 & \ddots & \vdots & 0\\ 0 & \ddots & \ddots & 0 & \vdots\\ \vdots & \ddots & 1 & 0 & 0\\ 0 & \cdots & 0 & 1 & 0\end{pmatrix}$, où $Z^T=\begin{pmatrix} z_1 & z_2 & \cdots & z_3 & z_n\end{pmatrix}$.
+
+    La transposée est $\begin{pmatrix} z_1 & 1 & 0 & \cdots & 0\\ z_2 & 0 & \ddots & \vdots & 0\\ z_3 & \vdots & \ddots & 1 & \vdots\\ \vdots & 0 & 0 & 0 & 1\\ z_n & 0 & \cdots & 0 & 0\end{pmatrix}$ qui est semblable à $\begin{pmatrix} 0 & 0 & \cdots & 0 & z_n\\ 1 & 0 & \ddots & \vdots & z_{n-1}\\ 0 & \ddots & \ddots & 0 & \vdots\\ \vdots & \ddots & 1 & 0 & z_2\\ 0 & \cdots & 0 & 1 & z_1\end{pmatrix}$,
+
+    en inversant l'ordre des vecteurs de la base ($e_j\longmapsto e_{n+1-j}$).
+
+    Une matrice et sa transposée ont même polynôme caractéristique, car $(xI_n-A)^T=xI_n-A^T$.
+
+    On conclut donc avec 1) en prenant $z_j=-b_{n-j}$.
+  \end{enumerate}}
+\end{enumerate}
+}
