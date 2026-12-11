@@ -47,6 +47,7 @@ DOCUMENTS = {
     "opus02": ("Opus 02", "Principe de récurrence", "opus/opus_02_recurrence.pdf", "opus/opus_02_recurrence_c.pdf", "corrigé"),
     "opus03": ("Opus 03", "Combinatoire et dénombrement", "opus/opus_03_combinatoire_new.pdf", None, "solutions dans le document"),
     "opus03bis": ("Opus 03 bis", "Systèmes de numération", "opus/opus_03_systeme%20numeration_new.pdf", "opus/opus_03_systeme%20numeration_new_c.pdf", "corrigé"),
+    "opus04": ("Opus 04", "Racines de polynômes", "opus/opus_04_racines%20polynomes.pdf", "opus/opus_04_racines%20polynomes_c.pdf", "corrigé"),
     "revision02": ("Révision 2", "Développements eulériens", "compositions/revision%2002.pdf", "compositions/revision%2002c.pdf", "corrigé"),
 }
 
