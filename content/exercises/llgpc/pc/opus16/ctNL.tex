@@ -1,0 +1,108 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 16 (« Théorème de Poincaré », inspiré d'un concours PC* 2013), exercice 1
+\uuid{ctNL}
+\titre{Théorème de Poincaré : champs de gradients et jacobienne symétrique sur Rⁿ}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Fonction de plusieurs variables}
+\sousChapitre{Dérivée partielle}
+\theme{fonctions de classe C¹ et C², gradient, règle de la chaîne, fonctions à dérivées partielles nulles, fonctions affines, matrice jacobienne, jacobienne antisymétrique, théorème de Schwarz, dérivation sous l'intégrale, potentiel, théorème de Poincaré}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.fonctions-plusieurs-variables.a, pc.fonctions-plusieurs-variables.b, pc.fonctions-plusieurs-variables.c, pc.fonctions-plusieurs-variables.d, pc.integration.f, psi.fonctions-plusieurs-variables.a, psi.fonctions-plusieurs-variables.b, psi.fonctions-plusieurs-variables.c, psi.fonctions-plusieurs-variables.e, psi.integration.f}
+
+\contenu{
+\texte{On note $\cdot$ le produit scalaire canonique dans $\R^n$.}
+\begin{enumerate}
+  \item \question{Soit $f:\R^n\to\R$ $x\longmapsto f(x)$, où $x=(x_1,\dots,x_n)$. On suppose $f$ de classe $C^1$.
+  \begin{enumerate}
+    \item Montrer que $f(x)=f(0)+\int_0^1\nabla f(tx)\cdot x\,dt$.
+    \item Déterminer les fonctions $f$ vérifiant $\dfrac{\partial f}{\partial x_j}(x)=0$ pour tout $j\in\llbracket 1,n\rrbracket$ et $x\in\R^n$.
+    \item On suppose $f$ de classe $C^2$.
+
+    Montrer que $\dfrac{\partial^2f}{\partial x_i\partial x_j}(x)=0$ pour tout $(i,j)\in\llbracket 1,n\rrbracket^2$ et $x\in\R^n$ ssi il existe $v\in\R^n$ tels que
+    \[ \forall x\in\R^n,\ f(x)=v\cdot x+b \]
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item L'application $\varphi:[0,1]\to\R$ $t\longmapsto f(tx)$ est dérivable, et $\varphi'(t)=\nabla f(tx)\cdot x$.
+
+    Comme $\varphi(1)-\varphi(0)=\int_0^1\varphi'(t)\,dt$, alors on obtient $f(x)=f(0)+\int_0^1\nabla f(tx)\cdot x\,dt$.
+    \item Supposons $\dfrac{\partial f}{\partial x_j}(x)=0$ pour tout $j\in\llbracket 1,n\rrbracket$. Alors $\nabla f(x)=\overrightarrow{0}$ pour tout $x$. Par a), $f(x)=f(0)+\int_0^10=f(0)$.
+
+    Réciproquement, toute fonction $f$ constante convient. Les solutions sont donc les solutions constantes.
+    \item Supposons $\dfrac{\partial^2f}{\partial x_i\partial x_j}(x)=0$ pour tout $(i,j)\in\llbracket 1,n\rrbracket^2$ et $x\in\R^n$.
+
+    Par a), les $\dfrac{\partial f}{\partial x_j}$ sont constantes. Donc il existe $v\in\R^n$ tel que $\forall x$, $\nabla f(x)=v$.
+
+    Donc $f(x)=f(0)+\int_0^1v\cdot x\,dt=f(0)+v\cdot x$.
+
+    Réciproquement, toute fonction affine $f:x\longmapsto v\cdot x+b$ convient, puisque $\mathrm{grad}\,f(x)=v$ constante.
+  \end{enumerate}}
+  \item \question{On suppose désormais $f:\R^n\to\R^n$ $x\longmapsto(f_1(x),\dots,f_n(x))$ de classe $C^1$.
+
+  On note $J(x)=\left(\dfrac{\partial f_i}{\partial x_j}(x)\right)_{1\leq i\leq n,1\leq j\leq n}$ la matrice jacobienne et $df(x):h\longmapsto J(x)h$ la différentielle de $f$ en $x$.
+
+  Donner les énoncés équivalents aux propriétés 1) a), b) et c).}
+  \reponse{Les applications $\dfrac{\partial f_i}{\partial x_j}$ sont nulles ssi les $f_i$ sont constantes, c'est-à-dire ssi $f$ est constante.
+
+  Les applications $\dfrac{\partial^2f_k}{\partial x_i\partial x_j}$ sont nulles ssi $f$ est affine (c'est-à-dire $f(x)=Ax+b$, où $A$ matrice constante).
+
+  \emph{Remarque} : Fixons $x$ et posons $\forall t\in[0,1]$, $\varphi(t)=f(tx)$, on a $\varphi(1)=\varphi(0)+\varphi'(0)+\int_0^1(1-t)\varphi''(t)\,dt$.
+
+  Si on suppose toutes les dérivées partielles de $f$ d'ordre 2 nulles, on a $\varphi''(t)=0$.
+
+  Donc $\varphi(1)=\varphi(0)+\varphi'(0)$, c'est-à-dire $f(x)=f(0)+df(0)\cdot x$. Donc $f$ est affine.}
+  \item \question{($\bigstar$) On reprend les notations de b) et on suppose désormais $f$ de classe $C^2$.
+
+  a) On suppose que pour tout $x\in\R^n$, la matrice $J(x)$ est antisymétrique.
+
+  Montrer que $\forall(i,j,k)$, $\dfrac{\partial^2f_k}{\partial x_i\partial x_j}(x)=0$, et en déduire qu'il existe $A\in\mathcal{M}_n(\R)$ antisymétrique et $b\in\R^n$ tels que
+  \[ f(x)=Ax+b \]
+  La réciproque est-elle vraie ?}
+  \reponse{Par hypothèse, on a $\dfrac{\partial f_i}{\partial x_j}(x)=-\dfrac{\partial f_j}{\partial x_i}(x)$ pour tous $(i,j)$ et pour tout $x$.
+
+  Donc $\dfrac{\partial^2f_i}{\partial x_k\partial x_j}(x)=-\dfrac{\partial^2f_j}{\partial x_k\partial x_i}(x)$ pour tous $(i,j,k)$ et pour tout $x$.
+
+  On en déduit (avec Schwarz) que $\dfrac{\partial^2f_k}{\partial x_i\partial x_j}(x)=-\dfrac{\partial^2f_j}{\partial x_i\partial x_k}(x)=\dfrac{\partial^2f_i}{\partial x_j\partial x_k}(x)=-\dfrac{\partial^2f_k}{\partial x_i\partial x_j}$. Donc $\dfrac{\partial^2f_k}{\partial x_i\partial x_j}(x)=0$.
+
+  Il résulte de 2) b) que $f$ est affine de la forme $f(x)=Ax+b$.
+
+  Comme $A=J(x)$, alors $A$ est par hypothèse une matrice antisymétrique.
+
+  La réciproque est vraie, puisque si $f(x)=Ax+b$, alors $J(x)=A$ pour tout $x$.}
+  \item \question{\begin{enumerate}
+    \item On suppose qu'il existe $U:\R^n\to\R$ de classe $C^2$ telle que $\forall i\in\llbracket 1,n\rrbracket$, $f_i(x)=\dfrac{\partial U}{\partial x_i}(x)$, c'est-à-dire
+    \[ f(x)=\nabla U(x) \]
+    Montrer que pour tout $x\in\R^n$,$J(x)$ est symétrique.
+    \item On souhaite prouver la réciproque de a), appelé théorème de Poincaré.
+
+    On suppose donc que pour tout $x\in\R^n$, la matrice $J(x)$ est symétrique.
+
+    Montrer qu'il existe une fonction $U:\R^n\to\R$ de classe $C^2$ telle que $f(x)=\mathrm{grad}\,U(x)$
+
+    \emph{Remarque} : Ainsi, le champ vectoriel $f$ dérive d'un potentiel ssi $\forall(i,j)$, $\dfrac{\partial f_i}{\partial x_j}=\dfrac{\partial f_j}{\partial x_i}$, c'est-à-dire de rotationnel nul.
+  \end{enumerate}}
+  \indication{b) Considérer $U(x)=\int_0^1f(tx)\cdot x\,dt=\sum_{i=1}^nx_i\int_0^1f_i(tx)\,dt$.}
+  \reponse{\begin{enumerate}
+    \item On a $\dfrac{\partial f_i}{\partial x_j}-\dfrac{\partial f_j}{\partial x_i}=0$, car par le théorème de Schwarz $\dfrac{\partial f_i}{\partial x_j}=\dfrac{\partial^2U}{\partial x_j\partial x_i}=\dfrac{\partial^2U}{\partial x_i\partial x_j}=\dfrac{\partial f_j}{\partial x_i}$.
+
+    Donc $J(x)$ est symétrique.
+    \item On suppose $J(x)$ symétrique, c'est-à-dire $\dfrac{\partial f_i}{\partial x_j}(x)=\dfrac{\partial f_j}{\partial x_i}(x)$.
+
+    Considérons $U:\R^n\to\R$ définie par $U(x)=\sum_{i=1}^nx_i\int_0^1f_i(tx)\,dt$. Il s'agit de prouver que $\forall j$ que $f_j(x)=\dfrac{\partial U}{\partial x_j}(x)$.
+
+    On a $\dfrac{\partial U}{\partial x_j}(x)=\int_0^1f_j(tx)\,dt+\sum_{i=1}^nx_i\int_0^1t\,\dfrac{\partial f_i}{\partial x_j}(tx)\,dt$.
+
+    En effet, la dérivée de $x_j\longmapsto f_i(tx)=f_i(tx_1,\dots,tx_n)$ est $t\dfrac{\partial f_i}{\partial x_j}(tx_1,\dots,tx_n)$.
+
+    Et on utilise la dérivée des intégrales à paramètre (dérivation sous la signe $\int$).
+
+    On obtient donc $\dfrac{\partial U}{\partial x_j}(x)=\int_0^1f_j(tx)\,dt+x_i\,\sum_{i=1}^n\int_0^1t\,\dfrac{\partial f_j}{\partial x_i}(tx)\,dt=\int_0^1f_j(tx)\,dt+\int_0^1\sum_{i=1}^nt\,x_i\,\dfrac{\partial f_j}{\partial x_i}(tx)\,dt$.
+
+    On reconnaît dans le terme $\sum_{i=1}^nx_i\,\dfrac{\partial f_j}{\partial x_i}(tx)$ la dérivée $\varphi'(t)$ de l'application $\varphi(t)=f_j(tx)$.
+
+    On obtient donc $\dfrac{\partial U}{\partial x_j}(x)=\int_0^1\varphi(t)\,dt+\int_0^1t\varphi'(t)\,dt=[t\varphi(t)]_0^1=\varphi(1)=f_j(x)$.
+  \end{enumerate}}
+\end{enumerate}
+}

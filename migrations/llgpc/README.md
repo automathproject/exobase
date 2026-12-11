@@ -98,11 +98,11 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
 | Opus 14 « Fonction caractéristique et théorème de Lévy » (un exercice à 6 questions) | `opus14` | 1 | 1 | 0 |
 | Opus 14 bis « Espérance conditionnelle et formule de Wald » (un exercice à 5 questions) | `opus14bis` | 1 | 1 | 0 |
 | Opus 15 « Théorème d'Abel » (un exercice à 11 questions) | `opus15` | 1 | 1 | 1 |
+| Opus 16 « Théorème de Poincaré » (un exercice à 4 questions) | `opus16` | 1 | 1 | 1 |
 
 ### Restants, dans l'ordre prévu
 
-1. Opus 16 et 17 (`../opus/`) :
-   16 théorème de Poincaré,
+1. Opus 17 (`../opus/`) :
    17 fonctions harmoniques.
 2. Été 2026 (`../ete/00_ete2026_exemples.pdf` + corrigé,
    `../ete/00_ete2026.pdf` + indications), interrogation 12
