@@ -85,11 +85,12 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
 | Opus 04 « Racines de polynômes » (un exercice à 13 questions) | `opus04` | 1 | 1 | 0 |
 | Opus 04 bis « Dérivation discrète dans les polynômes » (un exercice à 4 questions ; corrigé dans le même PDF) | `opus04bis` | 1 | 1 | 0 |
 | Opus 05 « Intégrations par parties et transformations d'Abel » (un exercice à 8 questions) | `opus05` | 1 | 1 | 1 |
+| Opus 05 bis « Fonctions convexes » (lien sans libellé ; un exercice à 11 questions, sans corrigé) | `opus05bis` | 1 | 0 | 1 |
 
 ### Restants, dans l'ordre prévu
 
-1. Opus 05 bis à 17, bis compris (`../opus/`) :
-   05 bis convexes (lien sans libellé), 06 intégrales paramétrées, 06 bis intégrale de
+1. Opus 06 à 17, bis compris (`../opus/`) :
+   06 intégrales paramétrées, 06 bis intégrale de
    Dirichlet, 07 algèbre linéaire, 08 matrices compagnons, 09 polynômes
    orthogonaux, 10 matrices symétriques, 11 réduction des endomorphismes
    réels, 12 permutations de termes, 13 Stone-Weierstrass + Ehrenfest,

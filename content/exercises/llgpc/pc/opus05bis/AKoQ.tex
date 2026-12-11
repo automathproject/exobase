@@ -1,0 +1,107 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 05 bis (« Fonctions convexes »), exercice 1
+\uuid{AKoQ}
+\titre{Fonctions convexes : définitions, régularité, inégalités de convexité, Jensen, Hölder, suites convexes}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Fonctions convexes}
+\theme{inégalité des pentes, droite d'interpolation, régularité des fonctions convexes, caractérisation par la dérivée, inégalité de convexité, inégalité de Jensen, inégalité arithmético-géométrique, inégalité de Young, inégalité de Hölder, convexité au sens de Jensen, suites convexes}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pcsi.derivabilite.e, pcsi.derivabilite.c, pcsi.limites-continuite.c, pcsi.integration.b, pc.esperance-variance.a, psi.esperance-variance.a, pc.espaces-vectoriels-normes.a, psi.espaces-vectoriels-normes.a}
+
+\contenu{
+\texte{Soit $f:I\to\R$ une fonction, avec $I$ intervalle de $\R$. Pour $x,y$ dans $I$, on pose $\Delta(x,y)=\dfrac{f(y)-f(x)}{y-x}$.}
+\begin{enumerate}
+  \item \question{\emph{Définitions.} Montrer que les assertions suivantes sont équivalentes :
+
+  (i) $\forall(x,y)\in I^2$, $\forall\lambda\in[0,1]$, $f(\lambda x+(1-\lambda)y)\leq\lambda f(x)+(1-\lambda)f(y)$ : le graphe de $f$ est au-dessous de ses cordes
+
+  (ii) Inégalité des pentes : $\forall(a,b,c)\in I^3$, $a<b<c\Rightarrow\Delta(a,b)\leq\Delta(a,c)\leq\Delta(b,c)$.
+
+  Dans ce cas, on dit que $f$ \emph{est convexe sur} $I$.}
+  \item \question{Soit $f:\R\to\R$ convexe.
+  \begin{enumerate}
+    \item Soient $a<b$. On note $L$ la droite d'interpolation de $f$ en $a$ et $b$.
+
+    Montrer que $\forall x\in[a,b]$, $f(x)\leq L(x)$ et $\forall x\notin[a,b]$, $f(x)\geq L(x)$.
+    \item Montrer que si $f$ est majorée, alors $f$ est constante.
+  \end{enumerate}}
+  \item \question{\emph{Complément culturel.} Régularité d'une fonction convexe. On suppose $f$ convexe sur $I$.
+  \begin{enumerate}
+    \item Soient $\alpha<a<b<\beta$ dans $I$. Montrer que $f$ est lipschitzienne sur $[a,b]$.
+    \item Montrer que $f$ est continue, dérivable à droite et à gauche en tout point $x_0$ intérieur à $I$.
+    \item Donner un exemple de fonction convexe sur $[0,1]$ qui est discontinue en $0$ et en $1$.
+  \end{enumerate}}
+  \item \question{\emph{Caractérisations des fonctions convexes dérivables}
+
+  On suppose $f:I\to\R$ de classe $C^1$. Montrer que les assertions suivantes sont équivalentes :
+
+  (i) $f$ est convexe
+
+  (ii) $f'$ est croissante
+
+  (iii) le graphe de $f$ est au-dessus de ses tangentes, c'est-à-dire $\forall(a,x)\in I^2$, $f(x)\geq f(a)+f'(a)(x-a)$.
+
+  \emph{Remarque} : Ainsi, si $f$ est de classe $C^2$, $f$ est convexe ssi $f''$ est positive.}
+  \item \question{\emph{Inégalité de convexité}
+
+  Soit $f:I\to\R$ une fonction convexe.
+  \begin{enumerate}
+    \item On suppose $a$ un point intérieur de $I$.
+
+    Montrer qu'il existe une droite $L$ telle que $L(a)=f(a)$ et $\forall x\in I$, $L(x)\leq f(x)$.
+    \item Soient $(x_1,\dots,x_n)\in I$ et $(\alpha_1,\dots,\alpha_n)$ une famille de réels positifs non tous nuls.
+
+    On pose $\mu=\dfrac{\alpha_1x_1+\alpha_2x_2+\dots+\alpha_nx_n}{\alpha_1+\alpha_2+\dots+\alpha_n}\in I$.
+
+    Montrer que $f(\mu)\leq\dfrac{\alpha_1f(x_1)+\alpha_2f(x_2)+\dots+\alpha_nf(x_n)}{\alpha_1+\alpha_2+\dots+\alpha_n}$.
+
+    \emph{Remarque} : Une autre preuve consiste à raisonner par récurrence sur $n$ et en utilisant l'associativité du barycentre : si $\mu$ est la valeur moyenne des points pondérés $(x_i,\alpha_i)$, avec $1\leq i\leq n$, alors $\mu$ est le barycentre de $(y,\beta)$ et $(x_n,\alpha_n)$, où $\mu=\sum_{i=1}^{n-1}\alpha_i$.
+
+    On a alors $f(\mu)\leq\dfrac{\beta f(y)+\alpha_nf(x_n)}{\beta+\alpha_n}\leq\dfrac{\alpha_1f(x_1)+\dots+\alpha_nf(x_n)}{\alpha_1+\dots+\alpha_n}$, car $f(y)\leq\dfrac{\alpha_1f(x_1)+\dots+\alpha_{n-1}f(x_{n-1})}{\beta}$.
+  \end{enumerate}}
+  \indication{b) Appliquer a) en prenant $a=\mu$ (en distinguant le cas où $\mu$ est une borne de $I$).}
+  \item \question{\emph{Exemples}
+  \begin{enumerate}
+    \item Montrer : (i) $\forall x\in\R$, $\exp(x)\geq 1+x$ \quad ; (ii) $\forall x>-1$, $\ln(1+x)\leq x$ \quad ; (iii) $\forall x\in\left[0,\dfrac{\pi}{2}\right]$, $\dfrac{2}{\pi}x\leq\sin x\leq x$.
+    \item Soient $x,y,z\in[0,\pi]$ tels que $x+y+z=\pi$. Montrer que $\sin(x)+\sin(y)+\sin(z)\leq\frac{3\sqrt{3}}{2}$.
+    \item Soient des entiers naturels $k$ et $n$ vérifiant $0<k<n$. Montrer que $\ln k\ln(n-k)\leq\left(\ln\left(\frac{1}{2}n\right)\right)^2$.
+  \end{enumerate}}
+  \item \question{\emph{Inégalité de Jensen}
+
+  Soit $f$ convexe sur $I$.
+  \begin{enumerate}
+    \item Soit $g:[0,1]\to I$ continue par morceaux. Montrer que $f\left(\int_0^1g(t)\,dt\right)\leq\int_0^1f(g(t))\,dt$.
+    \item Soit $X$ une variable aléatoire à valeurs dans $I$. Montrer que $f(E(X))\leq E(f(X))$.
+  \end{enumerate}}
+  \item \question{\emph{Inégalité artihmético-géométrique}
+
+  Montrer que pour tous réels positifs $x_1,\dots,x_n$, on a $(x_1x_2\dots x_n)^{1/n}\leq\dfrac{x_1+x_2+\dots+x_n}{n}$.}
+  \item \question{\emph{Inégalité de Hölder}
+
+  Soient $p$ et $q>0$ tels que $\dfrac{1}{p}+\dfrac{1}{q}=1$. C'est par exemple le cas lorsque $p=q=2$.
+  \begin{enumerate}
+    \item Montrer pour tous réels $u$ et $v$ positifs, on a $uv\leq\dfrac{1}{p}u^p+\dfrac{1}{q}v^q$.
+    \item Montrer que pour tous réels $x_1,\dots,x_n,y_1,\dots,y_n$, on a $\sum_{i=1}^n|x_iy_i|\leq\left(\sum_{i=1}^n|x_i|^p\right)^{1/p}\left(\sum_{i=1}^n|y_i|^q\right)^{1/q}$.
+
+    \emph{Remarque} : Avec les cas limites $p=+\infty$ et $q=1$, on retrouve $\left|\sum_{i=1}^nx_iy_i\right|\leq\sup_{1\leq i\leq n}|x_i|\sum_{i=1}^n|y_i|$.
+  \end{enumerate}}
+  \indication{b) On peut supposer $\|x\|_p=\left(\sum_{i=1}^n|x_i|^p\right)^{1/p}>0$ et $\|y\|_p=\left(\sum_{i=1}^n|y_i|^p\right)^{1/p}>0$.
+
+  Appliquer a) aux $u_i=\dfrac{|x_i|}{\|x\|_p}$ et $v_i=\dfrac{|y_i|}{\|y\|_q}$.}
+  \item \question{Soit $f:\R\to\R$ continue et telle que $\forall(x,y)\in\R^2$, $f\left(\dfrac{x+y}{2}\right)\leq\dfrac{f(x)+f(y)}{2}$.
+
+  Montrer que $f$ est convexe.}
+  \item \question{\emph{Complément culturel.} Suites convexes
+
+  Soit $(x_n)_{n\in\N}$ une suite réelle telle que $\forall n\in\N^*$, $2x_n\leq x_{n-1}+x_{n+1}$.
+  \begin{enumerate}
+    \item On suppose $x_n=O(n)$. Montrer qu'il existe $a$ et $b$ tels que $x_n=an+\mathfrak{o}\left(n\right)$.
+    \item On suppose $x_n=O(1)$. Montrer que $(x_n)_{n\in\N}$ converge.
+    \item On suppose $x_0=x_p$. Montrer que $\forall n\in\llbracket 1,p\rrbracket$, $x_n\leq 0$.
+  \end{enumerate}}
+\end{enumerate}
+}
