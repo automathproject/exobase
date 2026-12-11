@@ -1,0 +1,104 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 06 bis (« Intégrales de Dirichlet »), exercice 1
+\uuid{oY3q}
+\titre{Intégrale de Dirichlet ∫ sin t/t = π/2 : trois méthodes par intégrales à paramètre}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégrale impropre}
+\theme{intégrale de Dirichlet, intégrale semi-convergente, intégration par parties, transformée de Laplace, dérivation sous l'intégrale, équation différentielle y'' + y = 1/x, intégration terme à terme, convergence dominée}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.integration.b, pc.integration.c, pc.integration.e, pc.integration.f, psi.integration.b, psi.integration.c, psi.integration.e, psi.integration.f, psi.equations-differentielles}
+
+\contenu{
+\begin{enumerate}
+  \item \question{\begin{enumerate}
+    \item Montrer que $\int_0^{+\infty}\dfrac{\sin t}{t}\,dt$ converge et que $\int_0^{+\infty}\dfrac{\sin t}{t}\,dt=\int_0^{+\infty}\dfrac{1-\cos t}{t^2}\,dt$.
+    \item Montrer que pour $\alpha>0$, $\int_0^{+\infty}\dfrac{\sin t}{t^\alpha}\,dt$ converge.
+    \item Montrer que pour tout $\beta>1$, $\int_0^{+\infty}\sin(t^\beta)\,dt$ converge.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item $\int_\varepsilon^A\dfrac{\sin t}{t}\,dt=\left[\dfrac{1-\cos t}{t}\right]_e^A+\int_e^A\dfrac{1-\cos t}{t^2}\,dt$ qui converge vers l'intégrale abs cv $\int_0^{+\infty}\dfrac{1-\cos t}{t^2}\,dt$.
+    \item Comme au a), on montre que $\int_\varepsilon^A\dfrac{\sin t}{t^\alpha}\,dt$ cv et que $\int_0^{+\infty}\dfrac{\sin t}{t^\alpha}\,dt=\alpha\int_0^{+\infty}\dfrac{1-\cos t}{t^{\alpha+1}}\,dt$.
+    \item Avec $t=u^{1/\beta}$ bijection $C^1$ de $]0,+\infty[$ sur $]0,+\infty[$, $\int_0^{+\infty}\sin(t^\beta)\,dt=\dfrac{1}{\beta}\int_0^{+\infty}\dfrac{\sin u}{u^{1-1/\beta}}\,du$.
+  \end{enumerate}}
+  \item \question{On souhaite montrer que $\int_0^{+\infty}\dfrac{\sin t}{t}\,dt=\dfrac{\pi}{2}$. On pose $\forall x\geq 0$, $L(x)=\int_0^{+\infty}\dfrac{\sin t}{t}\,e^{-tx}\,dt$.
+  \begin{enumerate}
+    \item Montrer que $L$ est continue sur $[0,+\infty[$ et que $L$ est de classe $C^1$ sur $]0,+\infty[$.
+    \item Montrer que $\lim_{x\to+\infty}L(x)=0$.
+    \item Montrer que $L'(x)=-\dfrac{1}{1+x^2}$. En déduire que $\forall x>0$, $L(x)=\arctan\left(\dfrac{1}{x}\right)$.
+    \item Conclure.
+  \end{enumerate}}
+  \indication{a) Montrer que $L(x)=\int_0^{+\infty}\dfrac{\phi(t)}{t^2}\,dt$, où $\phi(t)=\mathrm{Im}\left(\dfrac{e^{(i-x)t}-1}{i-x}\right)$.}
+  \reponse{\begin{enumerate}
+    \item Par une IPP, $L(x)=\int_0^{+\infty}\dfrac{\phi(t)}{t^2}\,dt$, où $\phi(t)=\mathrm{Im}\left(\dfrac{e^{(i-x)t}-1}{i-x}\right)$.
+
+    On a $\phi(0)=0$, $\phi'(0)=\mathrm{Im}(1)=0$ et $\phi''(t)=\mathrm{Im}\left(-(i-x)e^{(i-x)t}\right)$.
+
+    Par l'inégalité de Taylor-Lagrange, on a $|\phi(t)|\leq\dfrac{1}{2}|i-x|=\sqrt{1+x^2}$.
+
+    Soit $a>0$. On a $\forall x\in[0,a]$, $\dfrac{|\phi(t)|}{t^2}\leq\dfrac{\sqrt{1+a^2}}{t^2}$ intégrable sur $]0,+\infty[$. Donc $L$ continue en $0$.
+
+    Montrons que $L$ est de classe $C^1$ sur $]0,+\infty[$. Posons $f(t,x)=\dfrac{\sin t}{t}\,e^{-tx}$.
+
+    Soit $a>0$. On a $\forall x\in[a,+\infty[$, $\left|\dfrac{\partial^2f}{\partial x^2}(t,x)\right|=\left|t\sin(t)\,e^{-tx}\right|\leq te^{-ta}$ intégrable sur $[0,+\infty[$.
+    \item On a $\left|\dfrac{\sin t}{t}\,e^{-tx}\right|\leq e^{-tx}$, donc $|L(x)|\leq\int_0^{+\infty}e^{-tx}\,dt=\dfrac{1}{x}$, donc $\lim_{x\to+\infty}L(x)=0$.
+    \item On a $\forall x>0$, $L'(x)=-\int_0^{+\infty}\sin(t)\,e^{-tx}\,dt=-\mathrm{Im}\left(\int_0^{+\infty}e^{-t(x-i)}\,dt\right)=-\mathrm{Im}\left(\dfrac{1}{x-i}\right)=-\dfrac{1}{1+x^2}$.
+
+    Donc $L(x)=K-\arctan(x)$. Comme $\lim_{n\to+\infty}L=0$, alors $K=\dfrac{\pi}{2}$.
+
+    D'où $\forall x>0$, $L(x)=\dfrac{\pi}{2}-\arctan(x)=\arctan\left(\dfrac{1}{x}\right)$.
+    \item Comme $L$ continue en $0$, $L(0)=\lim_{0^+}L=\dfrac{\pi}{2}$.
+  \end{enumerate}}
+  \item \question{On considère $\forall x\geq 0$, $f(x)=\int_0^{+\infty}\dfrac{\sin t}{x+t}\,dt$.
+  \begin{enumerate}
+    \item Pour $x>0$, mettre $f(x)$ sous la forme $\cos(x)a(x)+\sin(x)b(x)$.
+    \item Montrer que $f$ est continue sur $[0,+\infty[$ et que $\lim_{x\to+\infty}f(x)=0$.
+    \item Montrer que $f$ est de classe $C^2$ sur $]0,+\infty[$ et que $\forall x>0$, $f''(x)+f(x)=\dfrac{1}{x}$.
+    \item On pose $\forall x>0$, $g(x)=\int_0^{+\infty}\dfrac{e^{-tx}}{1+t^2}\,dt$. Montrer que $\forall x>0$, $g''(x)+g(x)=\dfrac{1}{x}$.
+    \item Montrer que $\forall x>0$, $y(x)=f(x)$. En déduire $\int_0^{+\infty}\dfrac{\sin t}{t}\,dt=\dfrac{\pi}{2}$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item $\int_0^{+\infty}\dfrac{\sin t}{x+t}\,dt=\int_x^{+\infty}\dfrac{\sin(t-x)}{t}\,dt=\cos(x)\int_x^{+\infty}\dfrac{\sin(t)}{t}\,dt-\sin(x)\int_x^{+\infty}\dfrac{\cos(t)}{t}\,dt$.
+    \item $\int_0^{+\infty}\dfrac{\sin t}{x+t}\,dt=\int_0^{+\infty}\dfrac{1-\cos t}{(x+t)^2}\,dt$.
+
+    On conclut en utilisant la fonction de domination $\varphi(t)=\dfrac{1-\cos t}{t^2}$. intégrable sur $]0,+\infty[$.
+    \item Posons $f(t,x)=\dfrac{\sin t}{x+t}$. On a $\dfrac{\partial f}{\partial x}(t,x)=-\dfrac{\sin t}{(x+t)^2}$ et $\dfrac{\partial^2f}{\partial x^2}(t,x)=\dfrac{2\sin t}{(x+t)^3}$.
+
+    Par deux IPP, on a $f''(x)=\int_0^{+\infty}\dfrac{2\sin t}{(x+t)^3}\,dt=\left[-\dfrac{\sin t}{(x+t)^2}\right]_0^{+\infty}+\left[-\dfrac{\cos t}{x+t}\right]_0^{+\infty}-\int_0^{+\infty}\dfrac{\sin t}{x+t}\,dt$.
+
+    Donc $\forall x>0$, $f''(x)+f(x)=\dfrac{1}{x}$.
+
+    \emph{Autre méthode} : On utilise a) et on dérivé deux fois avec Leibniz.
+    \item Les théorèmes sur les intégrales paramétrées permettent de prouver que $g$ est continue sur $[0,+\infty[$, de classe $C^2$ sur $]0,+\infty[$, et que $\forall x>0$, $g''(x)=\int_0^{+\infty}\dfrac{t^2e^{-tx}}{1+t^2}\,dt$.
+
+    On a $\forall x>0$, $g''(x)+g(x)=\int_0^{+\infty}e^{-tx}\,dt=\dfrac{1}{x}$.
+    \item $y=(g-f)$ vérifie $(E):y''+y=0$ sur $]0,+\infty[$, donc $y(x)=A\cos(x-\varphi)$.
+
+    D'autre part, $\lim_{+\infty}y=0$, car $\lim_{+\infty}g=\lim_{+\infty}f=0$. D'où $A=0$, et ainsi $\forall x>0$, $f(x)=g(x)$.
+
+    De plus, $g$ est continue en $0$ (par continuité des intégrales paramétrées avec domination par $\varphi(t)=\dfrac{1}{1+t^2}$).
+
+    Comme $f$ est aussi continue en $0$, on obtient bien $f(0)=g(0)=\int_0^{+\infty}\dfrac{1}{1+t^2}\,dt=\dfrac{\pi}{2}$.
+  \end{enumerate}}
+  \item \question{On considère $\forall n\in\N^*$, $I_n=\int_0^{+\infty}\dfrac{\sin u}{n(e^{u/n}-1)}\,du$ et $J_n=n\sum_{k=1}^{+\infty}\dfrac{1}{k^2+n^2}$.
+  \begin{enumerate}
+    \item Montrer que $I_n$ converge et que $I_n=\int_0^{+\infty}\dfrac{\sin u}{e^{u/n}-1}\,du=n\sum_{k=1}^{+\infty}\dfrac{1}{k^2+n^2}$.
+    \item Montrer que $\lim_{n\to+\infty}J_n=\dfrac{\pi}{2}$.
+    \item En déduire $\int_0^{+\infty}\dfrac{\sin u}{u}\,du=\dfrac{\pi}{2}$.
+  \end{enumerate}}
+  \indication{a) La fonction intégrée est prolongeable par continuité en $0$ et est en $O_{+\infty}(1/t^2)$.
+
+  On a $\dfrac{\sin u}{e^{u/n}-1}=\mathrm{Im}\left(\sum_{k=1}^{+\infty}e^{u(-k/n+i)}\right)$ et $\int_0^{+\infty}e^{u(-k/n+i)}\,du=\mathrm{Im}\left(\dfrac{1}{k/n-i}\right)=\dfrac{n^2}{k^2+n^2}$.
+
+  On peut utiliser le th ITT car $\int_0^{+\infty}|\sin u|\,e^{-ku/n}\,du\leq\int_0^{+\infty}u\,e^{-ku/n}\,du=O(1/k^2)$ lorsque $k\to+\infty$.
+
+  b) Utiliser $\int_1^{+\infty}\dfrac{dt}{t^2+n^2}\leq J_n\leq\int_0^{+\infty}\dfrac{dt}{t^2+n^2}$ et $\int_a^{+\infty}\dfrac{dt}{t^2+n^2}=\dfrac{1}{n}\int_{a/n}^{+\infty}\dfrac{du}{u^2+1}\sim_{+\infty}\dfrac{1}{n}\dfrac{\pi}{2}$.
+
+  c) On a bien $\forall u>0$, $\lim_{n\to+\infty}\dfrac{\sin u}{n(e^{u/n}-1)}=\dfrac{\sin u}{u}$.
+
+  Mais comme l'intégrale limite est semi-convergente, on doit faire une IPP (comme au 2)) avant de pouvoir appliquer le th de convergence dominée (qui s'applique à des fonctions intégrables).}
+\end{enumerate}
+}
