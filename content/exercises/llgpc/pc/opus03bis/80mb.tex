@@ -1,0 +1,196 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 03 bis (« Systèmes de numération »), exercice 1
+\uuid{80mb}
+\titre{Systèmes de numération : écriture en base b des entiers et des réels de [0, 1[}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Divisibilité, division euclidienne}
+\theme{écriture en base b, division euclidienne, base mixte, développement dyadique, développement décimal périodique, rationnels, série harmonique alternée}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pcsi.raisonnement-vocabulaire-ensembliste.c, pcsi.nombres-reels-suites.c, pcsi.series-numeriques.a, pcsi.series-numeriques.b, pc.series-numeriques, psi.series-numeriques.a}
+
+\contenu{
+\begin{enumerate}
+  \item \texte{\textbf{Exercice A. Écriture en base 2 (respectivement en base $b$) d'un entier naturel}
+
+  \emph{Prop} : Tout entier $N$ vérifiant $0\leq N<2^p$ s'écrit de façon unique $N=\sum_{k=0}^{p-1}\varepsilon_k\,2^k$, avec $\varepsilon_k\in\{0,1\}$.
+
+  \emph{Preuve} :
+
+  L'\emph{existence} se prouve par récurrence sur $p$ en utilisant la division euclidienne de $N$ par $2$ :
+
+  On a $N=2q+r$, avec $0\leq q<2^{p-1}$ et $r\in\{0,1\}$. On prend $\varepsilon_0=r$.
+
+  On applique l'hypothèse de récurrence à $q$. On a donc $q=\sum_{k=0}^{p-2}\varepsilon_{k+1}\,2^k$. D'où $N=\sum_{k=0}^{p-1}\varepsilon_k\,2^k$.
+
+  L'\emph{unicité} peut se prouver de plusieurs façons :
+
+  - Par un argument de cardinal : l'application $\{0,1\}^p\to\llbracket 0,2^p-1\rrbracket$ $(\varepsilon_0,\dots,\varepsilon_{p-1})\longmapsto\sum_{k=0}^{p-1}\varepsilon_k\,2^k$ est surjective, et donc bijective car $\operatorname{card}\{0,1\}^p=2^p$.
+
+  - Directement : On suppose $\sum_{k=0}^{p-1}\varepsilon_k\,2^k=\sum_{k=0}^{p-1}\varepsilon_k'\,2^k$.
+
+  On montre $\varepsilon_k=\varepsilon_k'$ par récurrence forte sur $k$ en utilisant les égalités modulo $2$.
+
+  \emph{Variante} : On suppose par l'absurde $(\varepsilon_0,\dots,\varepsilon_{p-1})\neq(\varepsilon_0',\dots,\varepsilon_{p-1}')$.
+
+  On considère $m=\max\{k\mid\varepsilon_k\neq 0\}$. On a alors $(\varepsilon_m-\varepsilon_m')\,2^m=\sum_{k=0}^{m-1}(\varepsilon_k'-\varepsilon_k)\,2^k$.
+
+  On a $|\varepsilon_m-\varepsilon_m'|=1$ et $|\varepsilon_k'-\varepsilon_k|\leq 1$, d'où une contradiction, car $2^m>\sum_{k=0}^{m-1}2^k=2^m-1$.
+
+  \textbf{Remarque :} On en déduit alors que tout entier non nul $N$ s'écrit de façon unique sous la forme
+  \[ N=\sum_{k=0}^{p-1}\varepsilon_k\,2^k\text{ , avec }p\in\N^*\text{ et }\varepsilon_k\in\{0,1\}\text{ et }\varepsilon_{p-1}\neq 0\quad\text{(c'est-à-dire }\varepsilon_{p-1}=1) \]
+
+  Pour le prouver, on montre qu'on a nécessairement $2^{p-1}\leq N<2^p$, ce qui définit entièrement $p$.
+
+  On peut alors conclure en utilisant la propriété précédente.}
+  \question{\textbf{Généralisation :} Soit un entier naturel $b\geq 2$. On pose $\llbracket b\rrbracket=\{0,1,\dots,b-1\}$.
+
+  Montrer que tout entier $N$ vérifiant $0\leq N<b^p$, il existe un unique $p$-uplet $(\varepsilon_0,\dots,\varepsilon_{p-1})$ tel que
+  \[ N=\sum_{k=0}^{p-1}\varepsilon_k\,b^k\text{ , avec }\varepsilon_k\in\llbracket b\rrbracket\text{ pour tout }k \]}
+  \reponse{(\emph{existence}) On raisonne par récurrence sur $p$. La propriété est immédiate pour $p=0$ et $1$.
+
+  On considère la division euclidienne de $n$ par $b$ : on a $n=bq+r$, avec $0\leq q<b^{p-1}$ et $0\leq r<b$.
+
+  On applique l'hypothèse de récurrence à $q$. On a donc $q=\sum_{k=0}^{p-2}\varepsilon_k\,b^k$.
+
+  Donc $n=\sum_{k=0}^{p-2}\varepsilon_{k+1}\,b^{k+1}+r=\sum_{k=0}^{p-1}\varepsilon_k\,b^k$, en posant $\varepsilon_0=r$.
+
+  (\emph{unicité}) On peut exploiter l'unicité dans la division euclidienne et procéder par récurrence sur $p$.
+
+  En effet, on a nécessairement $\varepsilon_0=n\bmod b=r$, et $q=\sum_{k=1}^{p-1}\varepsilon_k\,b^{k-1}$.
+
+  Par hypothèse de récurrence appliquée à $q$, l'uplet $(\varepsilon_1,\dots,\varepsilon_{p-1})$ est unique, d'où le résultat.
+
+  \emph{Autre solution} (conseillée) :
+
+  Supposons par l'absurde $N=\sum_{k=0}^{p-1}\varepsilon_k\,b^k=\sum_{k=0}^{p-1}\varepsilon_k'\,b^k$, avec $(\varepsilon_k)_{0\leq k<p}$ et $(\varepsilon_n')_{0\leq k<p}$ distincts.
+
+  Il existe donc $q=\max\{k\in\llbracket 0,p-1\rrbracket\mid\varepsilon_k\neq\varepsilon_k'\}$. Ainsi, $\sum_{k=0}^q(\varepsilon_k-\varepsilon_k')\,b^k=0$.
+
+  On a alors $\left|\varepsilon_q-\varepsilon_q'\right|b^q=\left|\sum_{k=0}^{q-1}(\varepsilon_k-\varepsilon_k')b^k\right|\leq\sum_{k=0}^{q-1}(b-1)b^k=b^q-1$, ce qui contredit $\left|\varepsilon_q-\varepsilon_q'\right|\geq 1$.}
+  \item \question{\textbf{Culturel :} On peut généraliser les décompositions précédentes.
+
+  Considérons une suite d'entiers naturels $(a_n)_{n\geq 1}$ tels que $\forall n\in\N$, $a_n\geq 2$. On pose $B_n=a_1\dots a_n$.
+
+  Soit $p\in\N$. Montrer que tout entier $N\in\llbracket B_p\rrbracket$ s'écrit de façon unique sous la forme
+  \[ N=\sum_{k=0}^{p-1}\varepsilon_k\,B_k,\text{ avec }\varepsilon_k\in\llbracket a_{k+1}\rrbracket\text{ pour tout }k \]
+
+  \emph{Exemple fondamental} :
+
+  Tout entier vérifiant $0\leq N<ab$ s'écrit de façon unique $N=\varepsilon_0+\varepsilon_1a$, avec $0\leq\varepsilon_0<a$ et $0\leq\varepsilon_1<b$.}
+  \reponse{(\emph{existence}) Supposons $N<B_p=a_pB_{p-1}$.
+
+  Par la division euclidienne par $B_{p-1}$, on a $N=M+\varepsilon_{p-1}B_{p-1}$, avec $0\leq M<B_{p-1}$ et $0\leq\varepsilon_{p-1}<a_p$.
+
+  On conclut alors en démontrant la propriété par récurrence sur $p$ et en appliquant l'hyp de rec à $M$.
+
+  (\emph{unicité}) On procède comme au 1).}
+  \item \texte{\textbf{Exercice B. Écriture en base 2 d'un réel $x\in[0,1[$}}
+  \question{Soit $p\in\N$. Calculer $\sum_{n=p+1}^{+\infty}\dfrac{1}{2^n}$.
+
+  \emph{Remarque} : Ainsi, il n'y a pas unicité de l'écriture en base 2 : $0.01111\ldots=\sum_{n=2}^{+\infty}\dfrac{1}{2^n}=\dfrac{1}{2}=0.1000000\ldots$}
+  \reponse{$\sum_{n=p+1}^{+\infty}\dfrac{1}{2^n}=\dfrac{1}{2^{p+1}}\sum_{n=0}^{+\infty}\dfrac{1}{2^n}=\dfrac{1}{2^{p+1}}\dfrac{1}{1-1/2}=\dfrac{1}{2^p}$.}
+  \item \question{Soit $x\in[0,1[$. Montrer qu'il existe une suite $(\varepsilon_n)_{n\in\N^*}$ à valeurs dans $\{0,1\}$ telle que pour tout $n\in\N$,
+  \[ x=\sum_{k=1}^n\frac{\varepsilon_k}{2^k}+\frac{y_n}{2^n}\quad,\quad\text{où }y_n\text{ est un réel vérifiant }0\leq y_n<1 \]}
+  \reponse{\emph{Remarque} : Une idée est de construire $(\varepsilon_1,\dots,\varepsilon_n)$ comme les chiffres de l'écriture en base 2 de l'entier $\lfloor 2^nx\rfloor$. Mais il faudrait alors justifier qu'on retrouve bien les mêmes chiffres lorsqu'on fait varier $n$.
+
+  On procède par récurrence. On veut avoir $y_n=\dfrac{\varepsilon_{n+1}}{2}+\dfrac{y_{n+1}}{2}$ et $\varepsilon_{n+1}\in\{0,1\}$ et $0\leq y_{n+1}<1$.
+
+  On définit donc $y_0=x$, et par récurrence $y_{n+1}$ par : $2y_n=y_{n+1}+\varepsilon_{n+1}$ où $\varepsilon_{n+1}=\lfloor 2y_n\rfloor\in\{0,1\}$.
+
+  On a bien $0\leq y_{n+1}<1$. La propriété $x=\sum_{k=1}^n\dfrac{\varepsilon_k}{2^k}+\dfrac{y_n}{2^n}$ se déduit alors par récurrence immédiate.}
+  \item \question{Avec les notations de 2), montrer que $x=\sum_{n=1}^{+\infty}\dfrac{\varepsilon_n}{2^n}$.
+
+  On note $\Delta$ l'ensemble des suites $(\varepsilon_n)_{n\in\N}$ à valeurs dans $\{0,1\}$ non stationnaire en $1$.}
+  \reponse{Par pincement, on a $\lim_{n\to+\infty}\dfrac{y_n}{2^n}=0$, donc $x=\sum_{n=1}^{+\infty}\dfrac{\varepsilon_n}{2^n}$.}
+  \item \question{Soit $x\in[0,1[$.
+
+  Montrer qu'il existe une unique suite $(\varepsilon_n)_{n\in\N}\in\Delta$ telle que $x=\sum_{n=1}^{+\infty}\dfrac{\varepsilon_n}{2^n}$.
+
+  \textbf{Généralisation :} étant donné un entier $b\geq 2$, tout réel $x\in[0,1[$ s'écrit de façon unique
+  \[ x=\sum_{n=1}^{+\infty}\frac{\varepsilon_n}{b^n} \]
+  où $(\varepsilon_n)_{n\in\N}$ est à valeurs dans $\llbracket b\rrbracket$ et n'est pas stationnaire en $(b-1)$.
+
+  Par exemple, en base 10, on a $0.099999\ldots=0.10000\ldots$}
+  \reponse{(\emph{existence}) Il s'agit de prouver que si la suite $(\varepsilon_n)_{n\in\N^*}$ est stationnaire en $1$, on peut trouver une autre représentation définie par une suite non stationnaire en $1$.
+
+  Supposons que $\varepsilon_n=1$ pour tout $n>p$. Alors $\sum_{n=p+1}^{+\infty}\varepsilon_n=\sum_{n=p+1}^{+\infty}\dfrac{1}{2^n}=\dfrac{1}{2^p}$.
+
+  Il existe nécessairement $p$ tel que $\varepsilon_p=0$, car sinon, $x$ vaudrait $1$.
+
+  Donc il existe $p=\max\{k\in\N\mid\varepsilon_k=0\}$. On a alors $\varepsilon_p=0$ et $\sum_{n=p+1}^{+\infty}\varepsilon_n=\dfrac{1}{2^p}$.
+
+  Donc $x=\sum_{n=0}^{p-1}\dfrac{\varepsilon_p}{2^n}+\dfrac{1}{2^p}$.
+
+  Ainsi, on obtient l'écriture de $x$ avec une suite $(\varepsilon_n)_{n\in\N^*}$ non stationnaire en $1$ (et stationnaire en $0$).
+
+  (\emph{unicité}) Supposons par l'absurde
+  \[ x=\sum_{n=1}^{+\infty}\frac{\varepsilon_n}{2^n}=\sum_{n=1}^{+\infty}\frac{\varepsilon_n'}{2^n} \]
+  où $(\varepsilon_n)_{n\in\N^*}$ et $(\varepsilon_n')_{n\in\N^*}$ sont des suites distinctes à valeurs dans $\{0,1\}$ et non stationnaires en $1$.
+
+  Il existe un plus petit entier $p$ tel que $\varepsilon_p\neq\varepsilon_p'$. Quitte à permuter, on peut supposer $\varepsilon_n=0$ et $\varepsilon_n'=1$.
+
+  On a donc $\sum_{n=p+1}^{+\infty}\dfrac{\varepsilon_n}{2^n}=\dfrac{1}{2^p}+\sum_{n=p+1}^{+\infty}\dfrac{\varepsilon_n'}{2^n}$.
+
+  Comme $(\varepsilon_n)_{n\in\N^*}$ non stationnaire en $1$, alors $\sum_{n=p+1}^{+\infty}\dfrac{\varepsilon_n}{2^n}<\sum_{n=p+1}^{+\infty}\dfrac{1}{2^n}=\dfrac{1}{2^p}$. D'où contradiction.}
+  \item \question{On considère $x=\sum_{n=1}^{+\infty}\dfrac{\varepsilon_n}{10^n}\in[0,1[$, avec $\varepsilon_n\in\{0,1,2,\dots,9\}$.
+
+  Montrer que $x$ est rationnel ssi $(\varepsilon_n)_{n\in\N}$ est périodique à partir d'un certain rang.
+
+  \emph{Indication} : ($\Leftarrow$) Si on suppose $\varepsilon_{n+p}=\varepsilon_n$ pour $n\geq m$, justifier $(10^p-1)x$ est un décimal (donc $\in\Q$).
+
+  - ($\Rightarrow$) ($\bigstar\bigstar$) Soit un rationnel $x=\dfrac{a}{b}$, avec $b\in\N^*$.
+
+  En considérant les $10^k\bmod b$, montrer qu'il existe $m\in\N$ et $p\in\N^*$ tels que $b$ divise $10^{m+p}-10^m$.}
+  \reponse{($\Leftarrow$) Supposons $(\varepsilon_n)_{n\in\N}$ est périodique à partir d'un certain rang, c'est-à-dire $\forall n\geq m$, $\varepsilon_n=\varepsilon_{n+p}$, où $p\in\N^*$.
+
+  Donc $10^px-x$ est un décimal (car les deux développements sont égaux à partir d'un certain rang).
+
+  Donc $x\in\Q$.
+
+  \emph{Autre méthode} : On regroupe les termes d'indices $\geq m$ selon le reste modulo $p$ de sorte à obtenir une somme de sommes géométriques de raison $10^{-p}$ et de valeurs rationnelles.
+
+  ($\Rightarrow$) On suppose $x=\dfrac{a}{b}$ rationnel. Montrons qu'il existe $p\in\N^*$ et $m\in\N$ tels que $b$ divise $10^{p+m}-10^m$.
+
+  En effet, par le principe des tiroirs, il y a au moins deux entiers distincts $m$ et $m+p$ tels que les restes modulo $b$ de $10^{p+m}$ et $10^m$ sont égaux (il y a une infinité d'entiers et un nombre fini de restes).
+
+  On en déduit que $10^{p+m}x-10^mx$ est un entier, ce qui prouve que les deux nombres réels $10^px$ et $x$ ont la même écriture en base 10 à partir du rang $m$, donc $(\varepsilon_n)_{n\in\N}$ est $p$-périodique à partir du rang $m$.}
+  \item \texte{\textbf{Exercice C (compléments)}}
+  \question{Soit $x\in\R$.
+
+  Montrer qu'il existe une suite $(\varepsilon_n)_{n\in\N^*}$ à valeurs dans $\{-1,1\}$ telle que $x=\sum_{n=1}^{+\infty}\varepsilon_n\,\dfrac{1}{n}$.}
+  \reponse{On construit les $\varepsilon_n$ par récurrence forte. Posons $x_n=\sum_{k=1}^n\varepsilon_k\,\dfrac{1}{k}$, avec $x_0=0$.
+
+  On définit alors $\varepsilon_n$ de la façon suivante : $\forall n\in\N^*$, $\varepsilon_n=\begin{cases}-1\text{ si }x_{n-1}>x\\+1\text{ si }x_{n-1}\leq x\end{cases}$
+
+  - De plus, on ne peut pas avoir tous les termes $\varepsilon_n=1$ positifs pour tout $m\in\N$.
+
+  Sinon, on aurait $x_{p+m}=x_p-\sum_{k=1}^m\dfrac{1}{p+k}$.
+
+  Comme la série $\sum\dfrac{1}{n}$ diverge, il existe $m$ assez grand tel que $x_{p+m}<x$. D'où contradiciton.
+
+  - De même, toute suite consécutive de termes négatifs est nécessairement croissante et finie.
+
+  Donc $\varepsilon_n$ change une infinité de fois de signe.
+
+  - Pour chaque entier tel que $\varepsilon_p\varepsilon_{p+1}<0$, on a $x$ compris entre $x_{p-1}$ et $x_p$, et on montre aisément (car la suite $(\frac{1}{n})_{n\in\N}$ est décroissante) que pour tout entier $n\geq p$, $x_n$ est compris entre $x_{p-1}$ et $x_p$.
+
+  Comme $|x_p-x_{p-1}|\leq\dfrac{1}{p}\to 0$ lorsque $p\to+\infty$, alors $\lim_{n\to+\infty}x_n=x$.}
+  \item \question{Soit $(u_n)_{n\in\N}$ strictement positives telles que $\sum u_n$ converge et que
+  \[ \forall n\in\N,\quad u_n\leq\sum_{k=n+1}^{+\infty}u_k \]
+
+  Soit $x\in[0,S]$, où $S=\sum_{n=0}^{+\infty}u_n$.
+
+  Montrer qu'il existe une suite $(\varepsilon_n)_{n\in\N}\in\{0,1\}^\N$ telle que $x=\sum_{n=0}^{+\infty}\varepsilon_nu_n$.}
+  \reponse{On construit les $\varepsilon_n$ par récurrence forte. Posons $x_n=\sum_{k=1}^n\varepsilon_k\,\dfrac{1}{k}$, avec $x_0=0$.
+
+  On définit alors $\varepsilon_n$ de la façon suivante : $\forall n\in\N^*$, $\varepsilon_n=\begin{cases}1\text{ si }x_{n-1}+q^n\leq x\\0\text{ si }x_{n-1}+q^n>x\end{cases}$
+
+  En utilisant $q^n\leq\sum_{k=n+1}^{+\infty}q^k$, on montre alors par récurrence sur $n\in\N$ que $x-\sum_{k=n+1}^{+\infty}q^k\leq x_n\leq x$.
+
+  Par pincement, $\lim_{n\to+\infty}x_n=x$.}
+\end{enumerate}
+}

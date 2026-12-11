@@ -81,10 +81,11 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
 | Opus 01 « Notions de logique » (un exercice à 14 questions) | `opus01` | 1 | 1 | 1 |
 | Opus 02 « Principe de récurrence » (un exercice à 7 questions) | `opus02` | 1 | 1 | 0 |
 | Opus 03 « Combinatoire et dénombrement » (6 exemples ; solutions dans le document, sans corrigé séparé) | `opus03` | 1 | 1 | 0 |
+| Opus 03 bis « Systèmes de numération » (exercices A, B, C en un seul exercice à 9 questions) | `opus03bis` | 1 | 1 | 0 |
 
 ### Restants, dans l'ordre prévu
 
-1. Opus 03 bis à 17, bis compris (`../opus/`) : 03 bis systèmes de numération, 04 racines des polynômes,
+1. Opus 04 à 17, bis compris (`../opus/`) : 04 racines des polynômes,
    04 bis dérivation discrète, 05 transformation d'Abel, 05 bis convexes
    (lien sans libellé), 06 intégrales paramétrées, 06 bis intégrale de
    Dirichlet, 07 algèbre linéaire, 08 matrices compagnons, 09 polynômes
