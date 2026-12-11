@@ -1,0 +1,33 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 02 (« Points fixes »), exercice Complément
+\uuid{2YMM}
+\titre{Équivalent uₙ ∼ αλⁿ près d'un point fixe fortement attractif}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suite définie par une relation de récurrence}
+\theme{point fixe attractif, suite récurrente, équivalent, série télescopique}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pcsi.analyse-asymptotique.c, pc.series-numeriques, psi.series-numeriques.a}
+
+\contenu{
+\texte{On suppose $f$ de classe $C^2$, $f(0)=0$ et $\boxed{f'(0)=\lambda,\text{ avec }0<\lambda<1}$. On a ainsi $f(x)=\lambda x+O(x^2)$.
+
+On montre aisément que pour $u_0>0$ assez petit, on a $\lim_{n\to+\infty}u_n=0^+$.}
+\begin{enumerate}
+  \item \question{Montrer qu'il existe $\mu<1$ tel que $u_n=O(\mu^n)$. En particulier, la série $\sum u_n$ converge.}
+  \reponse{On a $u_{n+1}\sim\lambda u_n$, donc $u_{n+1}\leq\mu u_n$ pour $n\geq p$ assez grand. D'où $u_n=O(\mu^n)$.}
+  \item \question{On pose $v_n=\dfrac{u_n}{\lambda^n}$. Montrer que $\ln v_{n+1}-\ln v_n=O(u_n)$.
+
+  On en déduit (\emph{admis ici}) que la série $\sum(\ln v_{n+1}-\ln v_n)$ converge.}
+  \reponse{On a $\ln v_{n+1}-\ln v_n=\ln\left(\dfrac{v_{n+1}}{v_n}\right)=\ln\left(\dfrac{u_{n+1}}{\lambda u_n}\right)$. Or, $u_{n+1}=\lambda u_n+O(u_n^2)$.
+
+  Donc $\dfrac{u_{n+1}}{\lambda u_n}=1+O(u_n)$, donc $\ln\left(\dfrac{u_{n+1}}{\lambda u_n}\right)=O(u_n)$, car $\ln(1+h)=O(h)$.}
+  \item \question{En déduire qu'il existe $\alpha>0$ tel que $u_n\sim\alpha\,\lambda^n$.}
+  \reponse{Comme la série converge, les sommes partielles convergent, donc il existe $\beta=\lim_{n\to+\infty}\ln v_n$.
+
+  Ainsi, $\lim_{n\to+\infty}v_n=\exp(\beta)=\alpha>0$. Donc $u_n\sim\alpha\,\lambda^n$.}
+\end{enumerate}
+}
