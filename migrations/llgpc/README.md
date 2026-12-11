@@ -83,11 +83,12 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
 | Opus 03 « Combinatoire et dénombrement » (6 exemples ; solutions dans le document, sans corrigé séparé) | `opus03` | 1 | 1 | 0 |
 | Opus 03 bis « Systèmes de numération » (exercices A, B, C en un seul exercice à 9 questions) | `opus03bis` | 1 | 1 | 0 |
 | Opus 04 « Racines de polynômes » (un exercice à 13 questions) | `opus04` | 1 | 1 | 0 |
+| Opus 04 bis « Dérivation discrète dans les polynômes » (un exercice à 4 questions ; corrigé dans le même PDF) | `opus04bis` | 1 | 1 | 0 |
 
 ### Restants, dans l'ordre prévu
 
-1. Opus 04 bis à 17, bis compris (`../opus/`) :
-   04 bis dérivation discrète, 05 transformation d'Abel, 05 bis convexes
+1. Opus 05 à 17, bis compris (`../opus/`) :
+   05 transformation d'Abel, 05 bis convexes
    (lien sans libellé), 06 intégrales paramétrées, 06 bis intégrale de
    Dirichlet, 07 algèbre linéaire, 08 matrices compagnons, 09 polynômes
    orthogonaux, 10 matrices symétriques, 11 réduction des endomorphismes

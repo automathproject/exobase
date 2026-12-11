@@ -1,0 +1,106 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 04 bis (« Dérivation discrète dans les polynômes »), exercice 1
+\uuid{1vXh}
+\titre{Dérivation discrète δ(P) = P(X + 1) − P(X) : sommes de puissances et formule de Taylor discrète}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Autre}
+\theme{opérateur de différence, endomorphisme de R[X], noyau, image, degrés échelonnés, sommes des puissances p-ièmes, binôme pour des endomorphismes qui commutent, polynômes de Hilbert, formule de Taylor discrète}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pcsi.polynomes.a, pcsi.applications-lineaires.b, pcsi.applications-lineaires.e, pcsi.matrices-applications-lineaires.a, pcsi.dimension-finie.a, pcsi.calcul-algebrique-trigonometrie.b}
+
+\contenu{
+\begin{enumerate}
+  \item \question{On considère l'endomorphisme $\delta:\R[X]\to\R[X]$ défini par $\delta(P)(X)=P(X+1)-P(X)$.
+  \begin{enumerate}
+    \item On considère $P(X)=\sum_{j=0}^na_jX^j=a_0+\dots+a_nX^n$, avec $a_n\neq 0$.
+
+    Calculer $\delta(X^j)$. En déduire le degré et le coefficient dominant de $\delta(P)$. Préciser le noyau de $\delta$.
+    \item Pour $n\in\N$, on peut donc définir l'endomorphisme $\delta_n:\R_n[X]\to\R_n[X]$ restriction de $\delta$ à $\R_n[X]$.
+
+    Expliciter la matrice de $\delta_n$ dans la base canonique $\mathcal{B}=(1,X,X^2,\dots,X^n)$ de $\R_n[X]$.
+    \item Soit $Q\in\R[X]$. Montrer qu'il existe $P\in\R[X]$ tel que $P(X+1)-P(X)=Q$.
+    \item Montrer que $P$ est unique si on impose de plus $P(0)=0$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On a $\delta(X^j)=\sum_{i=0}^{j-1}\binom{j}{i}X^i=jX^{j-1}+$ termes de degré $\leq j-2$.
+
+    On en déduit par linéarité que $\delta(P)=na_nX^{n-1}+$ polynôme de degré $\leq n-2$.
+
+    En particulier, $\deg\delta(P)=\deg(P)-1$. Ainsi, $\delta(P)=0$ ssi $\deg P\leq 0$, donc $\Ker\delta=\R_0[X]=\R$.
+    \item La matrice est triangulaire supérieure stricte. Pour $i<j$, son coefficient d'indice $(i,j)$ est $\binom{j}{i}$.
+    \item Il résulte de a) que $(\delta(X^n))_{n\geq 1}$ est une base de polynômes de degrés échelonnés.
+
+    Donc $\delta(\R[X])=\Vect(\delta(X^n))_{n\in\N}=\R[X]$.
+    \item Les solutions de l'équation linéaire $P(X+1)-P(X)=Q$ sont $P_0+\Ker\delta$, où $P_0$ est une solution particulière.
+
+    Comme $\Ker\delta=\R_0[X]$ sev des polynômes constants, il y a unicité si on impose $P(0)$.
+  \end{enumerate}}
+  \item \question{\begin{enumerate}
+    \item Pour tout $p\in\N$, on note $R_p$ le polynôme tel que $R_p(X+1)-R_p(X)=X^p$ et $R_p(0)=0$.
+
+    Préciser le degré et le coefficient dominant de $R_p$.
+    \item On pose $S_p(n)=\sum_{k=1}^nk^p$ la somme des puissances $p$-ième des entiers de $1$ à $n$.
+
+    Par exemple, $S_0(n)=n$, $S_1(n)=\sum_{k=1}^nk=\frac{1}{2}n(n+1)$ et $S_2(n)=\sum_{k=1}^nk^2=\frac{1}{6}n(n+1)(2n+1)$.
+
+    Montrer que $S_p(n)$ est un polynôme en $n$ de degré $(p+1)$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On a $\deg R_p=p$ et le coefficient dominant est $\dfrac{1}{p+1}$.
+    \item Par a), on a $S_p(n)=\sum_{k=1}^nk^p=\sum_{k=1}^n(R_p(k)-R_p(k-1))=R_p(n)-R_p(0)=R_p(n)$.
+
+    Donc $S_p(n)$ est bien un polynôme en $n$ de degré $(p+1)$.
+  \end{enumerate}}
+  \item \question{\begin{enumerate}
+    \item Montrer que $\forall n\in\N$, $\delta^n(P)(X)=\sum_{k=0}^n(-1)^{n-k}\binom{n}{k}P(X+k)$.
+
+    \emph{Suggestion} : Utiliser $\delta=\tau-\mathrm{Id}$, où $\tau$ est l'opérateur de translation $\tau:P(X)\to P(X+1)$.
+
+    \emph{Exemple} : Pour $n=2$, on a $\delta^2(P)=P(X+2)-2P(X+1)+P(X)$.
+    \item Soient $(n,p)\in\N^2$. Montrer que $\sum_{k=0}^n(-1)^{n-k}\binom{n}{k}k^p=\begin{cases}0\text{ si }p<n\\n!\text{ si }p=n\end{cases}$
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On a $\tau^k(P)(X)=P(X+k)$.
+
+    Comme $\tau$ et $\mathrm{Id}$ commutent, alors par le binôme $\delta^n(f)=\sum_{k=0}^n(-1)^{n-k}\binom{n}{k}\tau^k$.
+    \item On prend $f(x)=X^p$. On a $\Delta^n(P)(0)=\sum_{k=0}^n(-1)^{n-k}\binom{n}{k}k^p$.
+
+    Or, si $p<n$, $\Delta^n(P)=0$ (par degré), et si $p<n$, et $\Delta^p(f)=p!$ (degré $+$ coefficient dominant).
+  \end{enumerate}}
+  \item \question{\emph{Formule de Taylor algébrique discrète}
+  \begin{enumerate}
+    \item Justifier qu'il existe une unique suite $(H_n)_{n\in\N}$ telle que $H_0=1$ et $\delta(H_{n+1})=H_n$ et $H_{n+1}(0)=0$.
+
+    \emph{Remarque culturelle} : En fait, on peut montrer que $H_n=\dfrac{1}{n!}X(X-1)\dots(X-n+1)$.
+    \item Montrer que pour tout $P\in\R[X]$, $P(X)=\sum_{n=0}^{+\infty}\delta^n(P)(0)\,H_n(X)$.
+
+    \emph{Remarque} : La somme est finie car $\delta^n(P)$ est nul pour tout entier $n>\deg P$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Par 1) d), la suite $(H_n)_{n\in\N}$ est entièrement définie par récurrence.
+    \item \emph{Première méthode} : Par identification.
+
+    Posons $n=\deg P$. La famille $(H_k)_{0\leq k\leq n}$ est de degrés échelonnés, donc forment une base de $\R_n[X]$.
+
+    Donc il existe $(\lambda_0,\dots,\lambda_n)\in\R^{n+1}$ tels que $P(X)=\sum_{k=0}^n\lambda_kH_k(X)$.
+
+    En itérant $p$ fois par $\delta$, on obtient $\delta^p(P)(0)=\sum_{k=p}^n\lambda_kH_{k-p}(X)$.
+
+    En prenant la valeur en $0$, on obtient $\delta^p(P)(0)=\lambda_pH_0(0)=\lambda_p$.
+
+    \emph{Seconde méthode} : Par récurrence sur $n=\deg P$.
+
+    On applique l'hypothèse de récurrence à $\delta(P)=\sum_{n=0}^{+\infty}\delta^{n+1}(P)(0)\,H_n(X)$.
+
+    Par linéarité de $\delta$, on a donc $\delta(P)=\delta(Q)$, où $Q=\sum_{n=0}^{+\infty}\delta^{n+1}(P)(0)\,H_{n+1}(X)$.
+
+    Donc $P-Q\in\Ker\delta$, donc $P-Q=\lambda$ constante. Comme $Q(0)=0$, alors $\lambda=P(0)$.
+
+    Donc $P=P(0)+Q=\sum_{n=0}^{+\infty}\delta^n(P)(0)\,H_n(X)$.
+  \end{enumerate}}
+\end{enumerate}
+}

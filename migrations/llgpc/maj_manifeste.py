@@ -48,6 +48,9 @@ DOCUMENTS = {
     "opus03": ("Opus 03", "Combinatoire et dénombrement", "opus/opus_03_combinatoire_new.pdf", None, "solutions dans le document"),
     "opus03bis": ("Opus 03 bis", "Systèmes de numération", "opus/opus_03_systeme%20numeration_new.pdf", "opus/opus_03_systeme%20numeration_new_c.pdf", "corrigé"),
     "opus04": ("Opus 04", "Racines de polynômes", "opus/opus_04_racines%20polynomes.pdf", "opus/opus_04_racines%20polynomes_c.pdf", "corrigé"),
+    "opus04bis": ("Opus 04 bis", "Dérivation discrète dans les polynômes", "opus/opus_04_derivation%20discrete.pdf", None, "corrigé dans le document"),
+    "opus05": ("Opus 05", "Intégrations par parties et transformations d'Abel", "opus/opus_05_abel.pdf", "opus/opus_05_abel_c.pdf", "corrigé"),
+    "opus05bis": ("Opus 05 bis", "Fonctions convexes", "opus/opus_05_bis_convexes.pdf", None, "sans corrigé"),
     "revision02": ("Révision 2", "Développements eulériens", "compositions/revision%2002.pdf", "compositions/revision%2002c.pdf", "corrigé"),
 }
 
