@@ -1,0 +1,101 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 09 (« Polynômes orthogonaux »), exercice 1
+\uuid{9I4V}
+\titre{Polynômes orthogonaux : récurrence à trois termes, polynômes de Legendre, racines simples}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Espace euclidien, espace normé}
+\sousChapitre{Orthonormalisation}
+\theme{produit scalaire intégral à poids, base orthogonale de polynômes unitaires, relation de récurrence à trois termes, parité, polynômes de Legendre, intégrations par parties successives, théorème de Rolle, racines simples}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pcsi.espaces-prehilbertiens.a, pcsi.espaces-prehilbertiens.c, pcsi.espaces-prehilbertiens.d, psi.espaces-prehilbertiens.a, psi.espaces-prehilbertiens.b, psi.espaces-prehilbertiens.c, pc.integration.d, psi.integration.d, pcsi.derivabilite.c}
+
+\contenu{
+\begin{enumerate}
+  \item \texte{\textbf{Propriétés générales}. Soit $\omega:]a,b[\to\R$ est une application continue et strictement positive sur $]a,b[$, et telle que les applications $t\longmapsto\omega(t)t^n$ soient intégrables sur $]a,b[$ pour tout $n\in\N$.
+
+  On considère $E=\R[X]$ muni de $(P\mid Q)=\int_a^bP(t)Q(t)\,\omega(t)dt$.}
+  \question{Montrer que $(P,Q)\longmapsto(P\mid Q)$ définit un produit scalaire.}
+  \reponse{$(P,Q)\longmapsto(P\mid Q)$ est bilinéaire, symétrique, positive, et aussi définie : Si $(P\mid P)=0$, alors $P^2\omega$ est identiquement nulle (car $P^2\omega$ est continue, positive et d'intégrale nulle), donc $P$ s'annule sur $[a,b]$ qui est infini, donc $P=0$.}
+  \item \question{Montrer qu'il existe une unique base orthogonale $(B_n)_{n\in\N}$ de $\R[X]$ formée de polynômes unitaires de degrés échelonnés.}
+  \reponse{On a $B_n\in\R_{n-1}[X]^\perp$ et $X^n-B_n\in\R_{n-1}[X]$. On conclut avec $X^n=(X^n-B_n)+B_n$.}
+  \item \question{\begin{enumerate}
+    \item Soit $n\geq 1$. En utilisant $(XP\mid Q)=(P\mid XQ)$, montrer qu'il existe $(\alpha,\beta,\gamma)\in\R^3$ tel que
+    \[ XB_n=\gamma B_{n+1}+\alpha B_n+\beta B_{n-1}. \]
+    \emph{Indication} : Ecrire $XB_n$ dans la base orthogonale de $\R_{n+1}[X].(B_0,B_1,\dots,B_n,B_{n+1})$ et exprimer les coordonnées en fonctions notamment des produits scalaires $(XB_n\mid B_k)$. Puis utiliser le fait que $(B_n\mid XB_k)=0$ pour $k\leq n-2$.
+    \item Justifier que $\gamma=1$. Ainsi, la suite $(B_n)_{n\in\N}$ vérifie une relation de récurrence d'ordre 2 de la forme
+    \[ B_{n+1}=(X-\alpha)B_n-\beta B_{n-1} \]
+    \emph{Remarque} : Ici, $\alpha$ et $\beta$ dépendent en général de $n$.
+    \item On suppose ici de plus $a=-b$ et que $\omega$ est pair. Montrer que $B_n(-X)=(-1)^nB_n(X)$. Montrer que $\alpha=0$.
+
+    \emph{Indication} : Montrer que la suite des $C_n(X)=(-1)^nB_n(-X)$ vérifie les mêmes propriétés que la suite des $B_n$.
+
+    En déduire ensuite que $\alpha B_n=XB_n-B_{n+1}-\beta B_{n-1}$ est un polynôme à la fois pair et impair, donc $\alpha B_n=0$.
+
+    On peut aussi obtenir $\alpha=0$ en montrant que $(XB_n\mid B_n)=0$ : en effet, $X{B_n}^2$ est impair donc $\int_{-b}^bxB_n(x)^2\,dx=0$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On a $XB_n\in\R_{n+1}[X]$, et $(B_0,B_1,\dots,B_n,B_{n+1})$ est une base orthogonale de $\R_{n+1}[X]$.
+
+    Donc $XB_n=\sum_{k=0}^{n+1}\dfrac{(B_k\mid XB_n)}{(B_k\mid B_k)}\,B_k$.
+
+    Or, on a $(B_k\mid XB_n)=(XB_k\mid B_n)=0$, pour tout $k<n-2$, car $\deg(XB_k)\leq n-1$ et $B_n\in\R_{n-1}[X]^\perp$.
+
+    Donc $XB_n\in\Vect(B_{n-1},B_n,B_{n+1})$.
+    \item $\alpha=1$ car $B_{n+1}$ et $XB_n$ sont unitaires de degré $n+1$.
+    \item On pose $C_n(X)=(-1)^nB_n(-X)$.
+
+    On vérifie que $(C_n)_{n\in\N}$ vérifie les mêmes propriétés que $(B_n)_{n\in\N}$ :
+
+    Le polynôme $C_n$ est unitaire, de degré $n$, et les polynômes $C_n$ sont deux à deux orthogonaux, car
+    \[ (C_n\mid C_m)=\int_{-a}^{+a}C_n(x)C_m(x)\,\omega(x)\,dx=(-1)^{n+m}\int_{-a}^{+a}B_n(-x)B_m(-x)\,\omega(-x)\,dx \]
+    Le changement de variable $y=-x$ donne $(C_n\mid C_m)=(-1)^{n+m}\int_{-a}^{+a}B_n(y)B_m(y)\,\omega(y)\,dy=(-1)^{n+m}(B_n\mid B_m)$.
+  \end{enumerate}}
+  \item \texte{\textbf{Polynômes de Legendre.}}
+  \question{On considère sur $\R[X]$ le produit scalaire $(P\mid Q)=\int_{-1}^{+1}P(t)Q(t)\,dt$.
+
+  Pour tout $n\in\N$, on considère $R_n=(X^2-1)^n$ et $L_n=\left[(X^2-1)^n\right]^{(n)}$ (dérivée $n$-ième de $R_n$). On a $\deg L_n=n$.
+  \begin{enumerate}
+    \item Montrer que $\forall P\in\R[X]$ $(L_n\mid P)=(-1)^n(R_n\mid P^{(n)})$. En déduire que $\forall P\in\R_{n-1}[X]$, $(L_n\mid P)=0$.
+    \item Avec les notations de 1), en déduire que $B_n=\dfrac{n!}{(2n)!}L_n$.
+    \item En utilisant le théorème de Rolle, montrer que $L_n$ admet $n$ racines appartenant à $]-1,1[$.
+
+    On en déduit que $L_n$ (et donc $B_n$) est scindé à racines simples.
+  \end{enumerate}
+  \emph{Remarque anecdotique} : En utilisant 3), puis par identification sur les coefficients en $X^n$ et $X^{n-1}$, on peut montrer que la suite $(L_n)_{n\in\N}$ vérifie la relation de récurrence : $L_{n+1}=(4n+2)XL_n-4n^2L_{n-1}$.}
+  \indication{a) Démontrer $(L_n\mid P)=(-1)^n(R_n\mid P^{(n)})$ en utilisant des intégrations par parties successives.
+
+  On justifiera en particulier que $(R_n)^{(k)}(1)=(R_n)^{(k)}(-1)=0$ pour tout $k<n$.}
+  \reponse{\begin{enumerate}
+    \item Soit $P\in\R[X]$.
+
+    On a $(L_n\mid P)=\int_{-1}^1R_n^{(n)}(t)P(t)\,dt=\sum_{k=0}^{n-1}(-1)^k[R_n^{(n-k)}(t)P^{(k)}(t)]_{-1}^{+1}+(-1)^n\int_{-1}^1R_n(t)P^{(n)}(t)\,dt$.
+
+    Or, $1$ et $-1$ sont racines d'ordre $n$ de $R_n$, donc pour tout $j\leq n-1$, $R_n^{(j)}(1)=0$ et $R_n^{(j)}(-1)=0$.
+
+    Donc tous les termes entre crochets sont nuls, et $(L_n\mid P)=(-1)^n\int_{-1}^1R_n(t)P^{(n)}(t)\,dt=(-1)^n(R_n\mid P^{(n)})$.
+    \item Ainsi, $L_n$ est orthogonal à tout polynôme $P$ de degré $<n$, car on a $P^{(n)}=0$.
+
+    Or, $L_n$ est de degré $n$, donc $B_n$ et $L_n$ sont colinéaires.
+
+    Comme le coefficient dominant de $L_n$ est $(2n)(2n-1)\dots(n)=\frac{(2n)!}{n!}$, on obtient donc $B_n=\frac{n!}{(2n)!}L_n$.
+    \item On montre par récurrence sur $j\leq n$, $R_n^{(j)}$ admet au moins $j$ racines sur $]-1,1[$.
+
+    La propriété est immédiate pour $j=0$.
+
+    Supposons vraie au rang $j\leq n-1$. Comme on a aussi $R_n^{(j)}(1)=0$ et $R_n^{(j)}(-1)=0$, alors $R_n^{(j)}$ admet au moins $(j+2)$ racines sur $[-1,1]$, donc par Rolle, $R_n^{(j+1)}$ admet au moins $(j+1)$ racines sur $]-1,1[$.
+
+    On en déduit que $L_n=R_n^{(n)}$ admet au moins $n$ racines sur $]-1,1[$. Comme $\deg L_n=n$, alors ce sont les seules racines de $L_n$ et elles sont simples (et $L_n$ est scindé à racines simples).
+  \end{enumerate}}
+  \item \texte{\textbf{Retour au cas général}}
+  \question{Montrer que $B_n$ est scindé à racines simples sur $]a,b[$.}
+  \indication{On note $x_1,\dots,x_r$ les racines distinctes d'ordre impair sur $]a,b[$. Cconsidérer $P(t)=\prod_{i=1}^r(t-x_i)$.}
+  \reponse{$B_n(t)P(t)$ de signe constant sur $]a,b[$, car ses racines sont toutes d'ordre pair.
+
+  Comme $B_nP$ n'est pas identiquement nul, alors $(B_n\mid P)\neq 0$, donc $r=\deg P\geq n$.
+
+  Ainsi, $B_n$ admet $n$ racines d'ordre impair sur $]a,b[$. Ce sont donc des racines simples et $B_n$ est scindé.}
+\end{enumerate}
+}

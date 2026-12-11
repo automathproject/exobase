@@ -90,12 +90,12 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
 | Opus 06 bis « Intégrales de Dirichlet » (un exercice à 4 questions ; corrigé des questions 1 à 3 dans le même PDF) | `opus06bis` | 1 | 1 | 1 |
 | Opus 07 « Algèbre linéaire » (exercices A à F en un seul exercice à 18 questions) | `opus07` | 1 | 1 | 1 |
 | Opus 08 « Matrices compagnons et endomorphismes cycliques » (un exercice à 5 questions) | `opus08` | 1 | 1 | 1 |
+| Opus 09 « Polynômes orthogonaux » (un exercice à 5 questions) | `opus09` | 1 | 1 | 1 |
 
 ### Restants, dans l'ordre prévu
 
-1. Opus 09 à 17, bis compris (`../opus/`) :
-   09 polynômes
-   orthogonaux, 10 matrices symétriques, 11 réduction des endomorphismes
+1. Opus 10 à 17, bis compris (`../opus/`) :
+   10 matrices symétriques, 11 réduction des endomorphismes
    réels, 12 permutations de termes, 13 Stone-Weierstrass + Ehrenfest,
    14 fonction caractéristique et théorème de Lévy, 14 bis espérance
    conditionnelle (`opus_14_Wald`), 14 bis probas (`opus_14_bis_probas.pdf`,
@@ -130,8 +130,9 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
 - Résumé de cours `../rev_26/cours_probas.pdf` (pas des exercices).
 - Doublon de lien `opus/opus_02_recurrence.pdf` (sans `../`) : erreur 404,
   ignoré (l'Opus 02 est pris par le lien `../opus/`).
-- Doublons de liens à comparer au moment des Opus 10 et 11 :
-  `opus_10_matrices%20compagnons.pdf`
-  et `opus_11_polynomes%20orthogonaux.pdf` (anciennes numérotations des Opus 08
-  et 09 ?), lien sans libellé `04_bis_norme_convexe.pdf` (erreur 404).
+- Doublons de liens sans libellé `../opus/opus_10_matrices%20compagnons.pdf`
+  et `../opus/opus_11_polynomes%20orthogonaux.pdf` (anciennes numérotations des
+  Opus 08 et 09) : erreur 404 le 12 décembre 2026, donc rien à comparer ; les
+  Opus 08 et 09 sont pris par leurs liens à libellé. Lien sans libellé
+  `04_bis_norme_convexe.pdf` : erreur 404.
 - Pages d'actualité (planning, interrogation de la semaine).
