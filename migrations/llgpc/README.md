@@ -68,10 +68,11 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
 | TD 03 « Fonctions intégrables » | `td03` | 7 | 7 | 2 |
 | TD 04 « Séries » | `td04` | 6 | 6 | 2 |
 | TD 05 « Formes linéaires » | `td05` | 2 | 2 | 1 |
+| TD 06 « Matrices » | `td06` | 2 | 2 | 0 |
 
 ### Restants, dans l'ordre prévu
 
-1. TD 06 à TD 12 (`devoirs/NN_*.pdf` + `_c.pdf`).
+1. TD 07 à TD 12 (`devoirs/NN_*.pdf` + `_c.pdf`).
 2. Compositions 01 à 03 (`../compositions/composition%200N.pdf` + `c.pdf`),
    Révisions 1 (Galton-Watson) et 2 (développements eulériens).
 3. Opus 01 à 17, bis compris (`../opus/`) : 01 logique, 02 récurrence,

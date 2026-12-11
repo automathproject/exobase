@@ -1,0 +1,91 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 06 (« Matrices »), exercice B
+\uuid{44ba}
+\titre{Matrices de trace nulle : semblables à une matrice de diagonale nulle}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Changement de base, matrice de passage}
+\theme{trace, matrices semblables, matrices par blocs, homothétie, récurrence, rang}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.complements-espaces-vectoriels.b, pc.complements-espaces-vectoriels.c, psi.complements-espaces-vectoriels.b, psi.complements-espaces-vectoriels.c, pcsi.matrices-applications-lineaires.c}
+
+\contenu{
+\texte{Soit $n\in\N$. Pour $A=(a_{ij})_{1\leq i\leq n,1\leq j\leq n}$, on pose $\operatorname{tr}(A)=\sum_{i=1}^na_{ii}$, appelé trace de $A$.}
+\begin{enumerate}
+  \item \texte{Soient $F$ un $K$-espace vectoriel et $u$ un endomorphisme de $F$.}
+  \question{\begin{enumerate}
+    \item On suppose qu'il existe $x$ et $y$ deux vecteurs non nuls, et $\lambda$ et $\mu$ deux scalaires \textbf{distincts}, tels que $u(x)=\lambda x$ et $u(y)=\mu y$. On considère $z=x+y$. Montrer que $u(z)$ n'est pas colinéaire à $z$.
+    \item On suppose que $u$ n'est pas une homothétie vectorielle.
+
+    En utilisant a), montrer qu'il existe un vecteur $x\in F$ tel que $u(x)$ n'est pas colinéaire à $x$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Comme $\alpha\neq\beta$, et que $x$ et $y$ non nuls, alors $x$ et $y$ ne sont pas colinéaires (en effet, par linéarité de $u$, la restriction de $u$ à la droite $K\overrightarrow{x}$ est l'homothétie de rapport $\alpha$, ce qui contredirait $\beta y\neq\alpha y$).
+
+    \emph{Remarque} : En fait, $(x,y)$ est libre comme famille de vecteurs propres associée à des valeurs propres distinctes).
+
+    Supposons par l'absurde $u(z)$ colinéaire à $z$, c'est-à-dire qu'il existe $\gamma\in K$ tel que $u(z)=\gamma z$. Ce qui s'écrit $\alpha x+\beta y=\gamma(x+y)$. Comme la famille $(x,y)$ est libre, on obtient $\alpha=\gamma=\beta$, ce qui est absurde.
+    \item Supposons par l'absurde que pour tout vecteur $x\in F$, $u(x)$ est colinéaire à $x$, de la forme $\lambda_xx$.
+
+    Comme $u$ n'est pas une homothétie, $\lambda_x$ n'est pas le même pour tout vecteur non nul. On peut donc appliquer a), d'où l'existence d'un vecteur $z$ tel que $u(z)$ n'est pas colinéaire à $z$. D'où une contradiction.
+  \end{enumerate}}
+  \item \question{\begin{enumerate}
+    \item Soit $A$ une matrice de trace nulle, avec $A$ non nulle. On note $u$ l'endomorphisme de $K^n$ associé à $A$.
+
+    Montrer qu'il existe une base $\mathcal{B}$ de $K^n$ telle que $\operatorname{Mat}_{\mathcal{B}}u$ soit de la forme
+    \[ \left(\begin{array}{c|c} 0 & L\\ \hline \begin{matrix}1\\0\\\vdots\\0\end{matrix} & \boxed{\quad A_1\quad} \end{array}\right) \]
+    où $L$ est un vecteur ligne et $A_1$ une matrice carrée d'ordre $(n-1)$.
+    \item Démontrer que toute matrice $A$ de trace nulle est semblable à une matrice de diagonale nulle.
+
+    \emph{Indication} : Utiliser des matrices de passage de la forme $\left(\begin{array}{c|c} 1 & O\\ \hline O & Q \end{array}\right)$.
+    \item Soit $A\in\mathcal{M}_n(\R)$
+
+    Montrer que $A$ est semblable à une matrice dont tous les coefficients diagonaux sont égaux.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Comme $\operatorname{tr}(A)=0$ et que $A$ est non nulle, alors $A$ n'est pas de la forme $\lambda I_n$ (car $\mathcal{F}\oplus\mathcal{H}$).
+
+    Donc $u$ n'est pas une homothétie. Il existe donc par 1) un vecteur $x$ tel que $u(x)$ n'est pas colinéaire à $x$.
+
+    La famille $(x,u(x))$ est libre, donc peut être complétée en une base $\mathcal{B}$ de $E$.
+
+    La première colonne de $\operatorname{Mat}_{\mathcal{B}}u$ contient les coordonnées de $u(x)$ dans la base $\mathcal{B}$. D'où le résultat.
+    \item Soit $A\in T$. On raisonne par récurrence sur $n\geq 1$. Si $n=1$, $A$ est nulle, d'où le résultat.
+
+    Supposons la propriété vraie au rang $n-1$, et $n\geq 2$. La propriété est immédiate si $A$ est non nulle.
+
+    Sinon, $A$ est semblable à une matrice de la forme de celle donnée au a).
+
+    De plus, on a alors $\operatorname{tr}A_1=\operatorname{tr}A=0$. On peut appliquer l'hypothèse de récurrence à $A_1$.
+
+    Donc il existe $Q\in GL_{n-1}(K)$ telle que $Q^{-1}A_1Q$ est à diagonale nulle.
+
+    Considérons $P=\left(\begin{array}{c|c} 1 & O\\ \hline O & Q \end{array}\right)\in GL_n(K)$. On a $P^{-1}=\left(\begin{array}{c|c} 1 & O\\ \hline O & Q^{-1} \end{array}\right)$ et $P^{-1}AP=\left(\begin{array}{c|c} 0 & *\\ \hline * & Q^{-1}A_1Q \end{array}\right)$,
+
+    Donc $P^{-1}AP$ est à diagonale nulle. On en déduit que $A$ est semblable à une matrice de diagonale nulle.
+    \item Il suffit d'appliquer b) à la matrice $B=A-\lambda I_n$, où $\lambda=\frac{1}{n}\operatorname{tr}A$.
+
+    En effet, $\operatorname{tr}B=0$, donc $B$ est semblable à une matrice $M$ de diagonale nulle.
+
+    Et $A$ est donc semblable à $M+\lambda I_p$, dont les coefficients diagonaux valent $\lambda$.
+  \end{enumerate}}
+  \item \question{Soit $M\in\mathcal{M}_n(\R)$ telle que $\operatorname{rg}M=\operatorname{tr}M$.
+
+  Montrer que $M$ est semblable à une matrice de la forme $N=\left(\begin{array}{c|c} A & O\\ \hline B & O \end{array}\right)$, où les coefficients diagonaux de la sous-matrice carrée $A$ valent tous $1$.}
+  \reponse{On considère une base adaptée à $S\oplus\Ker M$.
+
+  Ainsi, $M$ semblable à une matrice de la forme $\left(\begin{array}{c|c} A & O\\ \hline B & O \end{array}\right)$, où $A$ est une matrice d'ordre $r=\operatorname{rg}M$.
+
+  Et la matrice $A$ vérifie donc $\operatorname{tr}A=\operatorname{tr}M=r$.
+
+  Par 4) c), $A$ est semblable à une matrice $Q^{-1}AQ$ ne contenant que des $1$ sur la diagonale.
+
+  Avec $P=\left(\begin{array}{c|c} Q & O\\ \hline O & I_{n-r} \end{array}\right)$, on a
+  \[ P^{-1}MP=\left(\begin{array}{c|c} Q^{-1} & O\\ \hline O & I_n \end{array}\right)\left(\begin{array}{c|c} A & O\\ \hline B & O \end{array}\right)\left(\begin{array}{c|c} Q & O\\ \hline O & I_r \end{array}\right)=\left(\begin{array}{c|c} Q^{-1}AQ & O\\ \hline BQ & O \end{array}\right). \]
+
+  Donc $M$ est semblable à une matrice de la forme $\left(\begin{array}{c|c} Q^{-1}AQ & O\\ \hline * & O \end{array}\right)$, d'où le résultat.}
+\end{enumerate}
+}
