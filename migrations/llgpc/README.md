@@ -73,10 +73,11 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
 | TD 08 « Réduction » | `td08` | 4 | 4 | 0 |
 | TD 09 « Réduction (suite) » | `td09` | 3 | 3 | 0 |
 | TD 10 « Espaces euclidiens » | `td10` | 4 | 4 | 1 |
+| TD 11 « Probabilités » | `td11` | 4 | 4 | 1 |
 
 ### Restants, dans l'ordre prévu
 
-1. TD 11 et TD 12 (`devoirs/NN_*.pdf` + `_c.pdf`).
+1. TD 12 (`devoirs/NN_*.pdf` + `_c.pdf`).
 2. Compositions 01 à 03 (`../compositions/composition%200N.pdf` + `c.pdf`),
    Révisions 1 (Galton-Watson) et 2 (développements eulériens).
 3. Opus 01 à 17, bis compris (`../opus/`) : 01 logique, 02 récurrence,

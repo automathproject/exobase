@@ -1,0 +1,56 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 11 (« Probabilités »), exercice 4
+\uuid{pJGK}
+\titre{Exemple de loi sur ℚ et sa fonction de répartition}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Probabilité et statistique}
+\chapitre{Probabilité discrète}
+\sousChapitre{Variable aléatoire discrète}
+\theme{variable aléatoire discrète, loi sur Q, fonction de répartition, continuité croissante, continuité décroissante, famille sommable}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.probabilites-lois-usuelles.b, pc.probabilites-lois-usuelles.d, pc.familles-sommables, psi.probabilites-lois-usuelles.b, psi.probabilites-lois-usuelles.d, psi.denombrables-familles-sommables}
+
+\contenu{
+\texte{\textbf{Exemple de loi sur $\Q$.}
+
+On sait qu'il existe une bijection $\varphi:\Q\to\N^*$. Pour tout réel $x$, on pose $\Delta(x)=\{r\in\Q\mid r\leq x\}$.
+
+On définit la fonction $f:\R\to\R$ par $f(x)=\sum_{r\in\Delta(x)}\dfrac{1}{2^{\varphi(r)}}$.}
+\begin{enumerate}
+  \item \question{Déterminer la valeur de $s=\sum_{r\in\Q}\dfrac{1}{2^{\varphi(r)}}$.
+
+  On en déduit (\emph{admis}) l'existence d'une variable aléatoire $X:\Omega\to\Q$ telle que $\forall r\in\Q$,
+  \[ P(X=r)=\frac{1}{2^{\varphi(r)}} \]}
+  \reponse{La famille $\left(\dfrac{1}{2^{\varphi(r)}}\right)_{r\in\Q}$ est sommable, car $\varphi(r)$ décrit $\N^*$ et $\sum_{n=1}^{+\infty}\dfrac{1}{2^n}=1$.
+
+  Donc $f$ est bien définie, et $0\leq f(x)\leq 1$ pour tout réel $x$.
+
+  Considérons une v.a. $X:\Omega\to\Q$ telle que $P(X=r)=\dfrac{1}{2^{\varphi(r)}}$.
+
+  \emph{Remarque} : On peut prendre $X:\Q\to\Q$, $r\longmapsto r$ où $\Q$ est muni de la tribu $P(\Q)$ et de la loi $P(\{r\})=\dfrac{1}{2^{\varphi(r)}}$.}
+  \item \question{Exprimer $f(x)$ à l'aide de $X$ et de $x$. Montrer que $f$ est croissante et que $\lim_{n\to+\infty}f(n)=+\infty$.}
+  \reponse{On a $f(x)=P(X\leq x)$.
+
+  Pour $x\geq y$, on a $(X\leq x)\subset(X\leq y)$, donc $P(X\leq x)\leq P(X\leq y)$, c'est-à-dire $f(x)\leq f(y)$.
+
+  (\emph{Variante sans les probas} : On a $\Delta(x)\subset\Delta(y)$, donc $f(x)$ est une sous-somme de $f(y)$).
+
+  Considérons l'événement $A_n:(X\leq n)$. La suite $(A_n)_{n\in\N}$ est croissante et $\bigcup_{n\in\N}A_n=\Omega$.
+
+  Donc par continuité croissante $\lim_{n\to+\infty}P(A_n)=P(\Omega)=1$, c'est-à-dire $\lim_{n\to\infty}f(n)=1$.
+
+  \emph{Remarque} : Comme $f$ est croissante, alors $\lim_{x\to\infty}f(x)$ existe et elle vaut donc aussi $1$.
+
+  (Noter l'importance d'utiliser une intersection \emph{dénombrable} pour pouvoir appliquer le cours).
+
+  \emph{Variante} : On peut aussi déduire $\lim_{n\to\infty}f(n)=1$ de l'exercice 3), avec $S_n=\sum_{r\leq n}\dfrac{1}{2^{\varphi(r)}}$.}
+  \item \question{($\bigstar$) Déterminer les valeurs de $L_0^+=\lim_{n\to+\infty}f\left(\dfrac{1}{n}\right)$ et $L_0^-=\lim_{n\to+\infty}f\left(-\dfrac{1}{n}\right)$.}
+  \reponse{On a $\bigcap_{n\geq 1}(X\leq\frac{1}{n})=(X\leq 0)$, donc par continuité décroissante $L_0^+=P(X\leq 0)=f(0)$.
+
+  Et de même $\bigcup_{n\geq 1}(X\leq-\frac{1}{n})=(X<0)$, donc continuité croissante $L_0^-=P(X<0)=f(0)-2^{-\varphi(0)}$.
+
+  \emph{Remarque} : La fonction $f$ est strictement croissante de $\R$ sur $]0,1[$, est continue en tout irrationnel, et en chaque rationnel $r$ est continue à droite et admet une limite à gauche, avec $\lim_{r^+}f-\lim_{r^-}f=2^{-\varphi(r)}$.}
+\end{enumerate}
+}

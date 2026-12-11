@@ -1,0 +1,29 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 11 (« Probabilités »), exercice 1
+\uuid{BY9o}
+\titre{Minoration P(∩ Āₖ) ≥ 1 − Σ P(Aₖ) et ∏(1 − aₖ) ≥ 1 − Σ aₖ}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Probabilité et statistique}
+\chapitre{Loi, indépendance, loi conditionnelle}
+\sousChapitre{Loi, indépendance, loi conditionnelle}
+\theme{inégalité de Boole, événements indépendants, loi produit, inégalité}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.probabilites-lois-usuelles.b, pc.probabilites-lois-usuelles.e, psi.probabilites-lois-usuelles.b, psi.probabilites-lois-usuelles.e}
+
+\contenu{
+\texte{\textbf{Intersection et réunion d'événements}}
+\begin{enumerate}
+  \item \question{Soient $A_1,\dots,A_n$ des événements d'un univers $\Omega$. Montrer que $P(\overline{A_1}\cap\overline{A_2}\cap\dots\cap\overline{A_n})\geq 1-\sum_{k=1}^nP(A_k)$.}
+  \reponse{$1-P(\overline{A_1}\cap\overline{A_2}\cap\dots\cap\overline{A_n})=P(A_1\cup A_2\cup\dots\cup A_n)\leq\sum_{k=1}^nP(A_k)$.}
+  \item \question{Soient $a_1,\dots,a_n$ des réels appartenant à $[0,1]$. Montrer que $\prod_{k=1}^n(1-a_k)\geq 1-\sum_{k=1}^na_k$.
+
+  \emph{Remarque} : On admettra l'existence d'événements indépendants vérifiant $P(A_k)=a_k$.}
+  \reponse{On pourrait prouver la propriété par récurrence sur $n$. Mais le plus élégant est d'utiliser a) :
+
+  On construit un univers $\Omega$ et des événements mutuellement indépendants $A_k$ tels que $P(A_k)=a_k$.
+
+  Il suffit de prendre $\Omega=\{0,1\}^n$, et on $A_k=\{(x_1,\dots,x_n)\in\Omega\mid x_k=1\}$, et on considère la loi produit sur $\{0,1\}^n$ définie à partir des $n$ lois de Bernoulli $\mathcal{B}(a_k)$ sur $\{0,1\}$. On obtient par a) : $\prod_{k=1}^n(1-a_k)\geq 1-\sum_{k=1}^na_k$.}
+\end{enumerate}
+}

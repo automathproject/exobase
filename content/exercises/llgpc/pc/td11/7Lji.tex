@@ -1,0 +1,50 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 11 (« Probabilités »), exercice 2
+\uuid{7Lji}
+\titre{Probabilité d'obtenir des valeurs fixées lors de tirages avec ou sans remise}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Probabilité et statistique}
+\chapitre{Probabilité discrète}
+\sousChapitre{Probabilité et dénombrement}
+\theme{tirages avec remise, tirages sans remise, urne, probabilité conditionnelle, dénombrement}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.probabilites-lois-usuelles.b, pc.probabilites-lois-usuelles.c, psi.probabilites-lois-usuelles.b, psi.probabilites-lois-usuelles.c, pcsi.denombrement.b}
+
+\contenu{
+\texte{\textbf{Probabilité d'obtenir des valeurs fixées lors d'une série de tirages}
+
+On effectue $p$ tirages dans une urne contenant $n$ boules numérotées de $1$ à $n$.
+
+On utilise les abréviations AR et SR pour signifier « tirages avec remise » et « tirages sans remise ».
+
+Pour $1\leq j\leq p$, on note $Z_j\in\llbracket 1,n\rrbracket$ le numéro de la boule tirée au $j$-ième tirage.
+
+Pour $1\leq i\leq n$, on note $A_i$ l'événement : La boule de numéro $i$ a été tirée.
+
+Autrement dit, $A_i=(Z_1=i)\cup(Z_2=i)\cup\dots\cup(Z_p=i)$.}
+\begin{enumerate}
+  \item \question{Calculer $P(A_i)$ dans les deux cas AR et SR.}
+  \reponse{- Dans le cas AR : Les $Z_j$ sont indépendants, donc $P(\overline{A_i})=P(Z_1\neq i,Z_2\neq i,\dots,Z_p\neq i)=\left(1-\dfrac{1}{n}\right)^p$.
+
+  Donc $P(A_i)=1-\left(1-\dfrac{1}{n}\right)^p$.
+
+  - Dans le cas SR : Les événements $(Z_j=i)$, avec $1\leq j\leq p$, sont disjoints, donc $P(A_i)=\dfrac{p}{n}$.
+
+  \emph{Autre preuve} (en considérant l'univers des parties de cardinal $p$ muni de la loi uniforme) :
+
+  La proportion de parties de cardinal $p$ contenant $1$ vaut $P(A_1)=P(1\in\Delta)=\binom{n-2}{p-1}/\binom{n}{p}=\dfrac{p}{n}$.}
+  \item \question{Dans le cas AR : Calculer $P(\overline{A_1}\cap\overline{A_2})$, et en déduire $P(A_1\cap A_2)$.}
+  \reponse{$P(\overline{A_1}\cap\overline{A_2})=\left(1-\dfrac{2}{n}\right)^p$. Donc
+  \[ P(A_1\cap A_2)=1-P(\overline{A_1})-P(\overline{A_2})+P(\overline{A_1}\cap\overline{A_2})=1-2\left(1-\frac{1}{n}\right)^p+\left(1-\frac{2}{n}\right)^p. \]}
+  \item \question{Dans le cas SR : Calculer $P(A_2\mid A_1)$ et en déduire $P(A_1\cap A_2)$.}
+  \reponse{$P(A_2\mid A_1)=\dfrac{p-1}{n-1}$, donc $P(A_1\cap A_2)=P(A_2\mid A_1)P(A_1)=\dfrac{p-1}{n-1}\dfrac{p}{n}=\dfrac{p(p-1)}{n(n-1)}$.
+
+  \emph{Remarque} : Pour une preuve plus complète, on peut utiliser : $A_1\cap A_2=\bigsqcup_{1\leq j\leq p}(A_2,Z_j=1)$.
+
+  Donc $P(A_1\cap A_2)=\sum_{j=1}^pP(A_2,Z_j=1)=\sum_{j=1}^p\frac{p-1}{n-1}P(Z_j=1)=\frac{p-1}{n-1}P(A_1)=\frac{p(p-1)}{n(n-1)}$.
+
+  \emph{Variante combinatoire} : On obtient $P(A_1\cap A_2)=P(\{1,2\}\subset\Delta)=\dfrac{\binom{n-2}{p-2}}{\binom{n}{p}}=\dfrac{p(p-1)}{n(n-1)}$.}
+\end{enumerate}
+}
