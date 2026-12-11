@@ -62,6 +62,7 @@ DOCUMENTS = {
     "opus13": ("Opus 13", "Probabilités (Ehrenfest, Stone-Weierstrass)", "opus/opus_13_probas.pdf", "opus/opus_13_probas_c.pdf", "corrigé"),
     "opus14": ("Opus 14", "Fonction caractéristique d'une variable aléatoire et théorème de Lévy", "opus/opus_14_levy.pdf", "opus/opus_14_levy_c.pdf", "corrigé"),
     "opus14bis": ("Opus 14 bis", "Espérance conditionnelle et formule de Wald", "opus/opus_14_Wald.pdf", "opus/opus_14_Wald_c.pdf", "corrigé"),
+    "opus15": ("Opus 15", "Théorème d'Abel", "opus/opus_15_th%20Abel.pdf", "opus/opus_15_th_Abel_c.pdf", "corrigé"),
     "revision02": ("Révision 2", "Développements eulériens", "compositions/revision%2002.pdf", "compositions/revision%2002c.pdf", "corrigé"),
 }
 

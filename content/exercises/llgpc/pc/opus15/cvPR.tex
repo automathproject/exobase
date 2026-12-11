@@ -1,0 +1,142 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 15 (« Théorème d'Abel »), exercice 1
+\uuid{cvPR}
+\titre{Théorème d'Abel radial pour les séries entières et comparaison au bord du disque de convergence}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Série entière}
+\sousChapitre{Etude au bord}
+\theme{séries entières de rayon 1, comportement en 1⁻, relations de comparaison, produit de Cauchy, série harmonique, théorème d'Abel, transformation d'Abel, convergence uniforme, théorème de Tauber}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.series-entieres.a, pc.series-entieres.b, pc.suites-series-fonctions.c, pc.series-numeriques, psi.series-entieres.a, psi.series-entieres.b, psi.suites-series-fonctions.c, psi.series-numeriques.a}
+
+\contenu{
+\texte{Soit $\sum a_nx^n$ une série entière réelle de rayon $R=1$. Pour $x\in[0,1[$, on pose $f(x)=\sum_{n=0}^{+\infty}a_nx^n$.}
+\begin{enumerate}
+  \item \texte{\textbf{Partie I. Relations de comparaison dans les séries entières}
+
+  Soit $\sum b_nx^n$ une série entière à coefficients réels \emph{positifs}, de rayon de convergence $R=1$.
+
+  Pour $x\in[0,1[$, on pose $g(x)=\sum_{n=0}^{+\infty}b_nx^n$. On suppose de plus que $\sum_{n=0}^{+\infty}b_n=+\infty$.}
+  \question{Montrer que $\lim_{x\to 1,x<1}g(x)=+\infty$.}
+  \indication{Montrer que $\forall p\in\N$, $\lim_{x\to 1}g(x)\geq\sum_{n=0}^pb_n$.}
+  \reponse{Il existe $L=\lim_{x\to 1}g(x)\in\R\cup\{+\infty\}$ car $g$ rest croissante sur $[0,R[$.
+
+  Pour $p\in\N$, on a $g(x)\geq\sum_{n=0}^pb_nx^n$, donc $L\geq\sum_{n=0}^pb_n$ par passage à la limite des inégalités.
+
+  Comme $p$ est arbitraire et que $\sum_{n=0}^{+\infty}b_n=+\infty$, alors $L=+\infty$.}
+  \item \question{\begin{enumerate}
+    \item Soit $\varepsilon>0$. On suppose qu'il existe $N$ tel que $\forall n>N$, $|a_n|\leq\varepsilon b_n$.
+
+    Montrer que pour tout $x\in[0,1[$, on a $\left|\sum_{n=0}^{+\infty}a_nx^n\right|\leq\sum_{n=0}^N|a_n|+\varepsilon g(x)$.
+    \item On suppose $a_n=\mathfrak{o}\left(b_n\right)$. Montrer que lorsque $x$ tend vers $1^-$, $f(x)=\mathfrak{o}\left(g(x)\right)$.
+    \item On suppose $a_n\sim b_n$. Montrer que lorsque $x$ tend vers $1^-$, $f(x)\sim g(x)$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On a $\left|\sum_{n=0}^{+\infty}a_nx^n\right|\leq\sum_{n=0}^{+\infty}|a_nx^n|\leq\sum_{n=0}^N|a_n|+\leq\sum_{n=N+1}^{+\infty}\varepsilon b_nx^n\leq\sum_{n=0}^N|a_n|+\varepsilon g(x)$, car $b_n\geq 0$.
+    \item soit $\varepsilon>0$. Il existe $N$ vérifiant a). Donc $|f(x)|\leq\sum_{n=0}^N|a_n|+\varepsilon g(x)$.
+
+    Comme $\lim_{x\to 1,x<1}g(x)=+\infty$, alors il existe $\alpha<1$ tel que $\sum_{n=0}^N|a_n|\leq\varepsilon g(x)$ pour $x\in[\alpha,1[$.
+
+    Donc $\forall x\in x\in[\alpha,1[$, $|f(x)|\leq 2\varepsilon g(x)$. Comme $\varepsilon$ est arbitraire, $f(x)=\mathfrak{o}_{x=1}\left(g(x)\right)$.
+    \item On a $(a_n-b_n)=\mathfrak{o}\left(b_n\right)$, donc par b), $f(x)-g(x)=\mathfrak{o}_{x=1}\left(g(x)\right)$ c'est-à-dire $f(x)\sim_{x=1}g(x)$.
+  \end{enumerate}}
+  \item \question{\emph{Exemple. On suppose} $\lim_{n\to+\infty}a_n=L$.
+
+  Montrer que lorsque $x$ tend vers $1^-$, $f(x)=\dfrac{L}{1-x}+\mathfrak{o}\left(\dfrac{1}{1-x}\right)$.}
+  \reponse{On prend $b_n=1$. Les hypothèses requises sont vérifiées.
+
+  On a $a_n-L=\mathfrak{o}\left(1\right)$, on obtient donc par 2) b), $\sum_{n=0}^{+\infty}(a_n-L)x^n=\mathfrak{o}_{x=1}\left(\dfrac{1}{1-x}\right)$.
+
+  On obtient donc $\sum_{n=0}^{+\infty}a_nx^n=\dfrac{L}{1-x}+\mathfrak{o}\left(\dfrac{1}{1-x}\right)$.}
+  \item \question{\emph{Exemple.}
+  \begin{enumerate}
+    \item Déterminer le rayon de convergence $R$ de la série entière $\sum(\ln n)x^n$.
+    \item On pose $A_n=\sum_{k=1}^n\dfrac{1}{k}$. Montrer que $\forall x\in[0,1[$, $\sum_{n=0}^{+\infty}A_nx^n=\dfrac{-\ln(1-x)}{1-x}$.
+    \item On pose $\forall x\in]-1,1[$, $f(x)=\sum_{n=1}^{+\infty}(\ln n)x^n$. Montrer que $f(x)\sim\dfrac{-\ln(1-x)}{1-x}$ quand $x$ tend vers $1^-$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Comme $\dfrac{\ln(n+1)}{\ln n}=\dfrac{\ln n+\mathfrak{o}\left(1\right)}{\ln n}\to 1$, alors $R=1$ par le critère de d'Alembert.
+    \item On a $\forall x\in[0,1[$, $-\ln(1-x)=\sum_{n=0}^{+\infty}\dfrac{1}{n}x^n$ et $\dfrac{1}{1-x}=\sum_{n=0}^{+\infty}x^n$.
+
+    Comme ces séries sont absolument convergentes, on a par le produit de Cauchy, $a_n=\sum_{k=1}^n\dfrac{1}{k}$.
+    \item Comme $t\longmapsto\dfrac{1}{t}$ est décroissante, alors $\int_1^{n+1}\dfrac{1}{t}\,dt\leq\sum_{k=1}^n\dfrac{1}{k}\leq 1+\int_1^n\dfrac{1}{t}\,dt$, donc $0\leq\left(\sum_{k=1}^n\dfrac{1}{k}\right)-\ln n\leq 1$.
+
+    A fortiori, $A_n\sim\ln n$. Comme $\sum\ln n=+\infty$, on peut appliquer le problème I.
+
+    Donc $f(x)\sim\sum_{n=0}^{+\infty}A_nx^n=\dfrac{-\ln(1-x)}{1-x}$.
+  \end{enumerate}}
+  \item \texte{\textbf{Partie II. Théorème d'Abel}
+
+  On suppose que la série $\sum a_n$ converge.
+
+  On pose $\lambda=\sum_{n=0}^{+\infty}a_n$ et $\forall n\in\N$, $A_n=\sum_{k=0}^na_k$ et $R_n=\sum_{k=n+1}^{+\infty}a_k$.}
+  \question{\textbf{A.1)} On suppose dans cette question que $\sum a_n$ est absolument convergente.
+
+  Montrer que $\lim_{x\to 1,x<1}f(x)=\lambda$.}
+  \reponse{On suppose que $\sum|a_n|$ converge. Alors la série de fonctions $\sum a_nx^n$ converge normalement sur $[0,1]$.
+
+  Par le théorème d'interversion des limites, on a $f$ définie et continue sur $[0,1]$.}
+  \item \question{\textbf{A.2)} On suppose dans cette question que $\sum a_n$ est semi-convergente.
+  \begin{enumerate}
+    \item Montrer que pour tout $x\in[0,1[$, $\sum A_nx^n$ converge et que $\sum_{n=0}^{+\infty}A_nx^n=\dfrac{f(x)}{1-x}$.
+    \item Montrer que $\sum_{n=0}^{+\infty}A_nx^n=\dfrac{\lambda}{1-x}+\mathfrak{o}\left(\dfrac{1}{1-x}\right)$ lorsque $x\to 1^-$.
+
+    En déduire le théorème d'Abel : $\lim_{x\to 1,x<1}f(x)=\lambda$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item $A_n=O(1)$, donc le rayon de convergence de $\sum A_nx^n$ est $\geq 1$.
+
+    On peut considérer $\sum A_nx^n$ comme le produit de Cauchy de $\sum x^n$ et de $\sum a_nx^n$.
+
+    Les rayons de convergence des séries entières $\sum x^n$ et de $\sum a_nx^n$ valent $1$.
+
+    Donc le rayon de convergence de $\sum A_nx^n$ est $\geq 1$, et $\sum_{n=0}^{+\infty}A_nx^n=\left(\sum_{n=0}^{+\infty}x^n\right)\left(\sum_{n=0}^{+\infty}a_nx^n\right)=\dfrac{f(x)}{1-x}$.
+    \item On a $A_n=\lambda+\mathfrak{o}\left(1\right)$, donc par la question 3) du problème I que
+
+    Montrer que $\sum_{n=0}^{+\infty}A_nx^n=\dfrac{\lambda}{1-x}+\mathfrak{o}\left(\dfrac{1}{1-x}\right)$ lorsque $x\to 1^-$.
+
+    Par a), on en conclut $f(x)=\lambda+\mathfrak{o}\left(1\right)$ lorsque $x\to 1^-$, d'où le résultat.
+  \end{enumerate}}
+  \item \question{\textbf{B.1)} Montrer que $\forall x\in[0,1]$, $\forall n\in\N$, $\sum_{k=n+1}^{+\infty}a_kx^k=\sum_{k=n+1}^{+\infty}R_k(x^{k+1}-x^k)+R_nx^{n+1}$.}
+  \reponse{La relation est immédiate pour $x=1$, car $\sum_{k=n}^{+\infty}a_k=R_{n-1}$
+
+  Soient $x\in[0,1[$ et $n\in\N$.
+
+  On a $\forall p\geq n$, $\sum_{k=n+1}^pa_kx^k=\sum_{k=n+1}^p(R_{k-1}-R_k)x^k=\sum_{k=n+1}^{p-1}R_k(x^{k+1}-x^k)+R_nx^{n+1}-R_px^p$.
+
+  On a $\lim_{p\to+\infty}R_p=0$ (comme reste), donc a fortiori $\lim_{p\to+\infty}R_px^p=0$.
+
+  En faisant tendre $p$ vers $+\infty$, les séries convergent et $\sum_{k=n+1}^{+\infty}a_kx^k=\sum_{k=n+1}^{+\infty}R_k(x^{k+1}-x^k)+R_nx^{n+1}$.
+
+  \emph{Remarque} :
+
+  $\sum R_k(x^{k+1}-x^k)$ cv absolument, car $(R_k)_{k\in\N}$ est bornée, et pour $x\in[0,1[$, $\sum_{k=0}^{+\infty}\left|x^{k+1}-x^k\right|=\sum_{k=0}^{+\infty}x^k-x^{k+1}=1$.}
+  \item \question{\textbf{B.2)} En déduire que $\forall x\in[0,1]$, $\forall n\in\N$, $\left|\sum_{k=n+1}^{+\infty}a_kx^k\right|\leq 2\sup_{k\geq n}|R_k|$.}
+  \reponse{Soit $n\in\N$. Posons $M_n=\sup_{k\geq n}|R_k|$. Pour $x=1$, $\left|\sum_{k=n+1}^{+\infty}a_kx^k\right|=|R_n|\leq M_n$.
+
+  Pour $x\in[0,1[$, on a $\left|\sum_{k=n+1}^{+\infty}a_kx^k\right|\leq M_n\sum_{k=n+1}^{+\infty}\left|x^{k+1}-x^k\right|+M_nx^{n+1}=M_n(x^{n+1}+x^{n+1})=2M_n$.}
+  \item \question{\textbf{B.3)} En déduire que $\sum a_nx^n$ converge uniformément sur $[0,1]$, et une nouvelle preuve de A.2) b).}
+  \reponse{On a donc $\sup_{x\in[0,1]}\left|\sum_{k=n+1}^{+\infty}a_kx^k\right|\leq 2\sup_{k\geq n}|R_k|.\to 0$ lorsque $n\to+\infty$.
+
+  Donc $\sum a_nx^n$ converge uniformément sur $[0,1]$.
+
+  Donc $x\longmapsto\sum a_nx^n$ est continue sur $[0,1]$, et ainsi on retrouve $\lim_{x\to 1}f(x)=\sum_{n=0}^{+\infty}a_n$.}
+  \item \question{\textbf{C.} Soit $\sum b_nx^n$ une série entière réelle de rayon de convergence $R$, où $0<R<+\infty$.
+
+  Pour $x\in[0,R[$, on pose $g(x)=\sum_{n=0}^{+\infty}b_nx^n$.
+
+  Montrer que si $\sum b_nR^n$ converge, alors $g(x)$ converge vers $\lambda=\sum_{n=0}^{+\infty}b_nR^n$ lorsque $x$ converge vers $R^-$.}
+  \reponse{On applique ce qui précède à $f(x)=g\left(Rx\right)=\sum_{n=0}^{+\infty}a_nx^n$, avec $a_n=b_nR^n$.
+
+  $\sum_{n=0}^{+\infty}a_nx^n$ est bien de rayon de convergence $1$.}
+  \item \question{\textbf{D.} Donner un exemple montrant que la réciproque est fausse.
+
+  \emph{Remarque cuturelle} : Le théorème de Tauber assure que la réciproque est vraie lorsque $a_n=O(\frac{1}{n})$.}
+  \reponse{On prend $\forall x\in]-1,1[$, $f(x)=\dfrac{1}{1+x}=\sum_{n=0}^{+\infty}(-1)^nx^n$.
+
+  $f(x)$ converge vers $\frac{1}{2}$ lorsque $x$ tedn vers $1^-$, mais la série $\sum(-1)^n$ diverge.}
+\end{enumerate}
+}
