@@ -1,0 +1,238 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 01 (« Notions de logique »), exercice 1
+\uuid{dgBR}
+\titre{Notions de logique : quantificateurs, absurde, analyse-synthèse, existence et unicité}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Logique}
+\theme{quantificateurs, négation, majoration uniforme, raisonnement par l'absurde, analyse-synthèse, existence et unicité, irrationalité}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pcsi.raisonnement-vocabulaire-ensembliste.a, pcsi.raisonnement-vocabulaire-ensembliste.d, pcsi.espaces-vectoriels.b, pcsi.limites-continuite.c, pcsi.polynomes.c}
+
+\contenu{
+\begin{enumerate}
+  \item \question{\begin{enumerate}
+    \item Soient $a\in\R$, $\alpha$ et $\varepsilon>0$. Exprimer la négation formelle de $(\mathcal{P}):\forall x\in\R,\ |x-a|\leq\alpha\Rightarrow|f(x)-f(a)|\leq\varepsilon$.
+    \item Soit $A$ une partie de $[0,+\infty[$. Montrer que les assertions suivantes sont équivalentes :
+
+    (i) $\forall\varepsilon>0,\ \exists x\in A,\ x<\varepsilon$
+
+    (ii) $\forall\varepsilon>0,\ \exists x\in A,\ x\leq\varepsilon$\quad Quelle est la propriété ainsi définie ? (utiliser $\inf A$).
+
+    \emph{Remarque} : Ce type de propriétés est très courant en Analyse (majorations, limites, etc \dots).
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item $\exists x\in\R,\ |x-a|\leq\alpha$ et $|f(x)-f(a)|>\varepsilon$.
+    \item i) implique ii) : immédiat. Supposons ii). Soit $\varepsilon>0$. Il existe $x\in A$ tel que $x\leq\frac{1}{2}\varepsilon$. Donc a fortiori $x<\varepsilon$.
+
+    La propriété ainsi définie est : $\inf A=0$, c'est-à-dire $A$ contient des réels arbitrairement petits.
+  \end{enumerate}}
+  \item \question{Soient $a,b,q\in\Z$ et $d\in\Z$. Montrer que les assertions suivantes sont équivalentes :
+
+  (i) l'entier $d$ divise à la fois les entiers $a$ et $b$
+
+  (ii) l'entier $d$ divise à la fois $(a-bq)$ et $b$
+
+  \emph{Important} : Expliquer surtout pourquoi l'implication réciproque (ii) $\Rightarrow$ (i) se déduit directement de l'implication directe, en appliquant l'implication directe à des valeurs $(a',b',q')$ bien choisies.
+
+  \emph{Remarque} : On en déduit $\mathrm{pgcd}(a,b)=\mathrm{pgcd}(a-bq,b)$ : cf principe de l'algorithme d'Euclide.}
+  \reponse{Si $a=da'$ et $b=db'$, alors $a-bq=d(a'-b'q)$, donc $d$ divise à la fois $(a-bq)$.
+
+  La réciproque se déduit en fait de l'implication, en notant que $a=(a-bq)+b(-q)$.
+
+  Autrement dit, on applique le sens direct avec $a'=a-bq$ et $b'=b$ et $q'=-q$.}
+  \item \texte{\textbf{Notion d'uniformité} (plus précisement, notion de \textbf{majoration uniforme} par rapport à un paramètre)
+
+  Soit $(f_n)_{n\in\N}$ une suite de fonctions de $\R$ dans $\R$. On considère les propriétés :
+
+  (i) $\forall n\in\N,\ \exists M\in\R,\ \forall x\in\R,\ f_n(x)\leq M$
+
+  (ii) $\exists M\in\R,\ \forall n\in\N,\ \forall x\in\R,\ f_n(x)\leq M$
+
+  \emph{Terminologie} : Lorsque (ii) est vraie, on dit que la suite $(f_n)_{n\in\N}$ est uniformément bornée.
+
+  \emph{Important} : On ne peut pas permuter deux quantificateurs $\exists$ et $\forall$ sans modifier le sens.
+
+  Dans le cas de (i), la valeur de $M$ peut dépendre du paramètre $n$.}
+  \question{\begin{enumerate}
+    \item Donner un exemple de suite $(f_n)_{n\in\N}$ vérifiant (i) et qui ne vérifie pas (ii).
+    \item Donner un exemple de suite $(f_n)_{n\in\N}$ telle que $(f_n)_{n\in\N}$ vérifie (ii) et $(f_n')_{n\in\N}$ ne vérifie pas (ii).
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On prend $f_n(x)=n\sin(x)$ : chaque fonction $f_n$ est bornée, mais $\sup|f_n|=n$ non majorée en $n$.
+    \item On prend $f_n=\sin(nx)$ : chaque fonction $f_n$ est bornée par $1$, mais $\sup|f_n'|=n$ non majorée en $n$.
+  \end{enumerate}}
+  \item \texte{\textbf{Raisonnements par l'absurde (ou par contraposition)}}
+  \question{Soient $F$ et $G$ deux sev. Montrer que $F\cup G$ est un sev ssi $F\subset G$ ou $G\subset F$.}
+  \reponse{Le sens réciproque est immédiat. Supposons que $F\subsetneq G$ et $G\subsetneq F$. Il existe donc $x\in F\setminus G$ et $y\in G\setminus F$.
+
+  Posons $z=x+y$. Si $z\in F$ et $x\in F$, alors $y=z-x\in F$, ce qui contredit la définition de $y$.
+
+  Ainsi, $z\notin F$. De même, $z\notin G$. On en déduit que $F\cup G$ n'est pas stable par $+$, donc n'est pas un sev.}
+  \item \question{\begin{enumerate}
+    \item Soit un entier $n\geq 2$. Montrer que $2^{1/n}$, qui est racine réelle de $X^n-2$, est irrationnel.
+    \item Par a), $\sqrt{2}$ est irrationnel. Montrer que pour tout rationnel $r\in\Q$, $\sqrt{2}+r$ est irrationnel.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Supposons par l'absurde $r=\frac{a}{b}$ racine rationnelle de $X^n-2$. On peut prendre $\mathrm{pgcd}(a,b)=1$.
+
+    On a donc $a^n=2b^n$. Tout diviseur premier $p$ de $b$ divise $a^n$, donc divise $a$.
+
+    Comme $\mathrm{pgcd}(a,b)=1$, alors $b=1$. Donc $a^n=2$, ce qui absurde si $n\geq 2$.
+    \item On a $\sqrt{2}\notin\Q$. Si $s=\sqrt{2}+r\in\Q$, alors $\sqrt{2}=s-r\in\Q$, d'où une contradiction.
+  \end{enumerate}}
+  \item \texte{\textbf{Raisonnements par condition nécessaire (analyse-synthèse)}}
+  \question{\begin{enumerate}
+    \item Soit $M\in\mathcal{M}_n(K)$. Montrer que $M$ s'écrit de façon unique $M=S+A$, avec $S$ symétrique et $A$ antisymétrique.
+    \item Résoudre dans $\mathcal{M}_n(K)$ l'équation $(E):M+M^T=(\operatorname{tr}M)^2\,I_n$ d'inconnue $M$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Supposons $M=S+A$. Alors $M^T=S-A$, donc $S=\frac{1}{2}(M+M^T)$ et $A=\frac{1}{2}(M-M^T)$.
+
+    Réciproquement, avec $S=\frac{1}{2}(M+M^T)$ et $A=\frac{1}{2}(M-M^T)$, on a $M=S+A$, avec $S$ symétrique et $A$ antisymétrique.
+    \item (\emph{analyse}) Supposons $(E)$, c'est-à-dire $M+M^T=(\operatorname{tr}M)^2\,I_n$.
+
+    En utilisant le décomposition $M=S+A$ du a), on a donc $2S=(\operatorname{tr}S)^2\,I_n$, car $\operatorname{tr}A=0$.
+
+    Donc $S$ est nécessairement de la forme $\lambda I_n$.
+
+    (\emph{synthèse}) Avec $M=\lambda I_n+A$, $M$ vérifie $(E)$ ssi $2\lambda=(n\lambda)^2$, c'est-à-dire ssi $\lambda=0$ ou $\lambda=2n^{-2}$.
+  \end{enumerate}}
+  \item \question{Déterminer les fonctions $y:\R\to\R$ solutions de l'équation différentielle $(E):y'(x)=y(\pi-x)$.}
+  \indication{Utiliser une propriété remarquable de la transformation $s:x\longmapsto\pi-x$.}
+  \reponse{\emph{Remarque} : $s:x\longmapsto\pi-x$ vérifie $s\circ s=\mathrm{Id}$ : $s$ est la symétrie par rapport à $\frac{\pi}{2}$.
+
+  (\emph{analyse}) Supposons $y'(x)=y(\pi-x)$.
+
+  alors $y$ est $C^1$, donc $y'$ est $C^1$, donc $y$ est $C^2$, et $y''(x)=-y'(\pi-x)=y(x)$.
+
+  Donc $y(x)=a\cos x+b\sin x$.
+
+  (\emph{synthèse}) $y(x)=a\cos x+b\sin x$ vérifie $(E)$ ssi $-a\sin x+b\cos x=-a\cos x+b\sin x$.
+
+  Comme $(\cos,\sin)$ est libre, $y$ vérifie $(E)$ ssi $b=-a$.
+
+  Donc les solutions sont les $y(x)=a(\cos x-\sin x)=A\cos(x+\frac{\pi}{4})$, avec $a\in\R$ et $A=a\sqrt{2}$.}
+  \item \texte{\textbf{Notion d'existence et d'unicité}
+
+  \emph{Commentaires} :
+
+  $\blacktriangleleft$ Dans les problèmes théoriques, on est généralement amené à séparer les preuves de l'existence et de l'unicité. Pour prouver l'unicité, on considère deux éléments vérifiant la propriété, et on montre qu'ils sont égaux. Mais dans de nombreux problèmes particuliers, on prouve souvent en même temps l'existence et l'unicité ou bien on explicite un élément qui vérifie la propriété et on prouve que tout élément vérifiant la propriété est nécessairement égal à cet élément.
+
+  $\blacktriangleleft$ Il convient de distinguer deux types de preuve d'existence d'un élément $x$ vérifiant $\mathcal{P}(x)$ :
+
+  - On construit un élément $x$ vérifiant la propriété (souvent la construction est délicate)
+
+  - On prouve une existence formelle : on ne peut pas ne pas avoir existence. Autrement dit, on raisonne par l'absurde en supposant qu'il n'existe aucun élément $x$ vérifiant $\mathcal{P}(x)$.
+
+  Ainsi, on montre par l'absurde (et le principe des tiroirs) qu'il existe au moins un chiffre $\alpha\in\{0,1,\dots,9\}$ apparaissant une infinité de fois dans le développement décimal de $\pi=3.1415926535\dots$, mais on ne sait pas expliciter $\alpha$.}
+  \question{Montrer que pour tout $n\in\N$, il existe un unique couple $(a_n,b_n)\in\Z^2$ tel que $(\sqrt{2}-1)^n=a_n+b_n\sqrt{2}$.}
+  \reponse{(\emph{unicité}) Supposons $a+b\sqrt{2}=c+d\sqrt{2}$, avec $a,b,c,d\in\Z$.
+
+  Alors $a-c=\sqrt{2}(d-b)$. Si on avait $d-b\neq 0$, alors on aurait $\sqrt{2}\in\Q$, ce qui est absurde.
+
+  Donc $d=b$ et $a=c$, c'est-à-dire $(a,b)=(c,d)$.
+
+  (\emph{existence}) Par le binôme, $(\sqrt{2}-1)^n=\sum_{k\text{ pair}}\binom{n}{k}2^{k/2}(-1)^{n-k}+\sqrt{2}\sum_{k\text{ impair}}\binom{n}{k}2^{(k-1)/2}(-1)^{n-k}$.
+
+  Donc $(a_n,b_n)=(\sum_{j=0}^{\lfloor n/2\rfloor}\binom{n}{2j}2^j(-1)^{n-2j},\sum_{j=0}^{\lfloor(n-1)/2\rfloor}\binom{n}{2j+1}2^j(-1)^{n-1-2j})$ convient.
+
+  \emph{Remarque} : Une autre preuve de l'existence consiste à raisonner par récurrence :
+
+  On a $(a_n+b_n\sqrt{2})(\sqrt{2}-1)=(2b_n-a_n)+\sqrt{2}(a_n-b_n)$, donc $(a_{n+1},b_{n+1})=(2b_n-a_n,a_n-b_n)$ convient.}
+  \item \question{On note $U$ l'ensemble des nombres complexes de module $1$.
+
+  Montrer que $h:t\longmapsto\dfrac{1+it}{1-it}$ est une bijection de $\R$ sur $U\setminus\{-1\}$. Expliciter $h^{-1}$.
+
+  \emph{Remarque} : On pourra de plus noter un lien avec des formules de trigo (et la propriété de l'angle au centre).
+
+  \emph{Remarque} : Plus généralement, l'homographie $h:\C\setminus\left\{-\frac{d}{c}\right\}\to\C\setminus\left\{\frac{a}{c}\right\}\quad z\longmapsto\frac{az+b}{cz+d}$ est bijective.}
+  \reponse{L'application $h$ est bien définie car pour tout $t\in\R$, $\left|\dfrac{1+it}{1-it}\right|=1$ et $\dfrac{1+it}{1-it}\neq-1$.
+
+  Pour prouver que $h$ est bijective, on résout $\dfrac{1+it}{1-it}=z$, avec $z=e^{i\theta}\neq-1$.
+
+  On a $\dfrac{1+it}{1-it}=e^{i\theta}\Leftrightarrow 1+it=(1-it)e^{i\theta}\Leftrightarrow t=\dfrac{e^{i\theta}-1}{i(e^{i\theta}+1)}=\dfrac{\sin(\theta/2)}{\cos(\theta/2)}=\tan(\theta/2)$.
+
+  Ainsi, tout $z\in U\setminus\{-1\}$ admet un unique antécédent (dans $\R$) par $h$.
+
+  Donc $h$ est bijective et $h^{-1}(e^{i\theta})=\tan(\theta/2)$.
+
+  \emph{Remarque} : On a $h(t)=\frac{1-t^2}{1+t^2}+i\frac{2t}{1+t^2}$, et $\left(\frac{1-t^2}{1+t^2},\frac{2t}{1+t^2}\right)=(\cos\theta,\sin\theta)$, avec $t=\tan(\theta/2)$.}
+  \item \question{\begin{enumerate}
+    \item Montrer que pour tout $\lambda\in\,]0,e^{-1}]$, il existe un unique réel $x\geq e$ tel que $\ln x=\lambda x$.
+    \item Soit $f:[0,1]\to[0,1]$ continue. Montrer que $f$ admet un point fixe. Que dire si $f$ est $k$-lipschitzienne où $k<1$ ?
+    \item Soit $P(x)=x^n-(a_0+a_1x+a_2x^2+\dots+a_{n-1}x^{n-1})$, où les $a_k$ sont des réels positifs non tous nuls.
+
+    Montrer qu'il existe un unique $\rho\in\,]0,+\infty[$ tel que $P(\rho)=0$.
+
+    \emph{Indication} : On peut étudier $P$ (en procédant par récurrence). \emph{Mais mieux} : Considérer $f:x\longmapsto x^{-n}P(x)$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On étudie la fonction numérique $f:x\longmapsto\frac{\ln x}{x}$ sur $[e,+\infty[$. On a $f'(x)=\frac{1-\ln x}{x^2}$.
+
+    Sur $]e,+\infty[$, $f'<0$, donc $f$ est une bijection décroissante de $[e,+\infty[$ sur $]0,e^{-1}]$.
+    \item On considère $g:x\longmapsto f(x)-x$. Alors $g$ est continue, $g(0)\geq 0$ et $g(1)\leq 0$.
+
+    Donc $g$ admet au moins un zéro, c'est-à-dire $f$ admet au moins un point fixe.
+
+    Si $f$ est contractante (c'est-à-dire $k$-lipschitzienne où $k<1$), alors le point fixe est unique.
+    \item On considérer $f:x\longmapsto x^{-n}P(x)$. L'application $f$ et $P$ ont les mêmes zéros sur $]0,+\infty[$.
+
+    On a $f'(x)=na_0x^{-(n+1)}+(n-1)a_1x^{-n}+(n-2)a_2x^{n-2}+\dots+a_{n-1}x^{-2}>0$.
+
+    Donc $f$ est une bijection de $[0,+\infty[$ sur $[-a_0,+\infty[$, et admet donc un unique zéro sur $]0,+\infty[$.
+  \end{enumerate}}
+  \item \question{Soit $n\in\N$. Montrer qu'il existe un unique polynôme réel $P$ tel que $P(X+1)+P(X)=X^n$.}
+  \reponse{Considérons l'endomorphisme $u:\R_n[X]\to\R_n[X]\quad P\longmapsto P(X+1)+P(X)$.
+
+  $u$ conserve le degré, donc est injectif, et donc $\R_n[X]$ étant de dimension finie, est bijectif.}
+  \item \question{Soit $f:[0,+\infty[\,\to\R$ de classe $C^1$ telle que $f(0)=\lim_{x\to+\infty}f(x)=0$. Montrer qu'il existe $c$ tel que $f'(c)=0$.}
+  \reponse{Supposons par l'absurde que $f'$ ne s'annule pas.
+
+  Comme $f'$ est continue, $f'$ est de signe constant, donc $f$ est strictement monotone sur $[0,+\infty[$.
+
+  Ce qui contredit $f(0)=\lim_{x\to+\infty}f(x)$.
+
+  \emph{Remarque} : On prouve ici l'existence formelle : on ne cherche pas à expliciter la solution.}
+  \item \question{\begin{enumerate}
+    \item Montrer qu'il existe une unique suite de polynômes $(B_n)_{n\in\N}$ vérifiant :
+
+    $B_0=1$ et pour tout $n\in\N^*$, on a : $B_n'=nB_{n-1}$ et $\int_0^1B_n(t)dt=0$.
+    \item Montrer que $B_n(X)=(-1)^nB_n(1-X)$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Il s'agit de prouver que la suite est bien définie par récurrence :
+
+    autrement dit, $B_{n-1}$ étant supposé connu, il s'agit de prouver que $B_n$ est défini de façon unique.
+
+    Or, $B_n'=nB_{n-1}$ définit $B_n$ à une constante $\lambda$ près, et $\lambda$ est entièrement définie par $\int_0^1B_n(t)dt=0$.
+
+    En effet, si $Q$ est une primitive polynomiale de $nB_{n-1}$, alors $B_n=Q+\lambda$, et $\lambda=-\int_0^1Q(t)\,dt$.
+    \item Posons $C_n(X)=(-1)^nB_n(1-X)$.
+
+    Il suffit de prouver que $(C_n)_{n\in\N}$ vérifie la \emph{même} relation de récurrence que $(B_n)_{n\in\N}$.
+
+    Or, on a bien $C_0=B_0=1$ et $C_n'=(-1)^{n-1}B_n'(1-X)=(-1)^{n-1}nB_{n-1}(1-X)=nC_{n-1}$.
+
+    Et $\int_0^1C_n(x)\,dx=(-1)^n\int_0^1B_n(1-x)\,dx=(-1)^n\int_0^1B_n(y)\,dy=0$.
+  \end{enumerate}}
+  \item \texte{\textbf{Reformulation}}
+  \question{($\bigstar$) Caractériser les triplets $(x,y,z)\in\R^3$ tels que $e^{ix}+e^{iy}+e^{iz}=0$.
+
+  \emph{Suggestion géométrique} : Considérer le centre $G$ du triangle formé par les points $A,B,C$ d'affixes $e^{ix},e^{iy},e^{iz}$.}
+  \reponse{\emph{Solution géométrique} : $e^{ix}+e^{iy}+e^{iz}=0$ ssi $\frac{1}{3}(a+b+c)=0$, où $a=e^{ix}$ est l'affixe de $A$.
+
+  Donc $e^{ix}+e^{iy}+e^{iz}=0$ ssi le centre du triangle $ABC$ est $O$ (centre du cercle circonscrit).
+
+  D'où la CNS : médiatrices $=$ médianes, c'est-à-dire $ABC$ équilatéral.
+
+  \emph{Solution algébrique} : $e^{ix}+e^{iy}+e^{iz}=0$ d'où $e^{-ix}+e^{-iy}+e^{-iz}=0$, c'est-à-dire $e^{i(y+z)}+e^{i(x+z)}+e^{i(x+y)}=0$.
+
+  On en déduit que $(X-e^{ix})(X-e^{iy})(X-e^{iz})=X^3-c$, donc $a,b,c$ sont les racines cubiques d'un même nombre complexe de module $1$, donc forment un triangle équilatéral.
+
+  \emph{Solution trigonométrique} : On a $e^{ix}+e^{iy}=2e^{i(x+y)/2}\cos(\frac{1}{2}(x-y))=-e^{iz}$, etc \dots}
+\end{enumerate}
+}

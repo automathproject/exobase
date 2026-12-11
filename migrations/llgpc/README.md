@@ -78,10 +78,11 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
 | Composition 01 (2 problèmes ; corrigé illisible, voir plus bas) | `composition01` | 2 | 0 | 0 |
 | Composition 02 (3 exercices longs : Gevrey, Euler-MacLaurin, Legendre-Fenchel) | `composition02` | 3 | 3 | 0 |
 | Composition 03 (bêta d'Euler, transformation d'Euler, deux exercices courts) | `composition03` | 4 | 4 | 0 |
+| Opus 01 « Notions de logique » (un exercice à 14 questions) | `opus01` | 1 | 1 | 1 |
 
 ### Restants, dans l'ordre prévu
 
-1. Opus 01 à 17, bis compris (`../opus/`) : 01 logique, 02 récurrence,
+1. Opus 02 à 17, bis compris (`../opus/`) : 02 récurrence,
    03 combinatoire, 03 bis systèmes de numération, 04 racines des polynômes,
    04 bis dérivation discrète, 05 transformation d'Abel, 05 bis convexes
    (lien sans libellé), 06 intégrales paramétrées, 06 bis intégrale de

@@ -43,6 +43,8 @@ DOCUMENTS = {
     "composition02": ("Composition 02", "Composition n°2", "compositions/composition%2002.pdf", "compositions/composition%2002c.pdf", "corrigé"),
     "composition03": ("Composition 03", "Composition n°3", "compositions/composition%2003.pdf", "compositions/composition%2003c.pdf", "corrigé"),
     "revision01": ("Révision 1", "Galton-Watson", "compositions/revision%2001.pdf", "compositions/revision%2001c.pdf", "corrigé"),
+    "opus01": ("Opus 01", "Notions de logique", "opus/opus_01_logique.pdf", "opus/opus_01_logique_c.pdf", "corrigé"),
+    "opus02": ("Opus 02", "Principe de récurrence", "opus/opus_02_recurrence.pdf", "opus/opus_02_recurrence_c.pdf", "corrigé"),
     "revision02": ("Révision 2", "Développements eulériens", "compositions/revision%2002.pdf", "compositions/revision%2002c.pdf", "corrigé"),
 }
 
