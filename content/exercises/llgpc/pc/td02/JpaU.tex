@@ -1,15 +1,15 @@
 % Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 02 (« Points fixes »), exercice A
 \uuid{JpaU}
 \titre{Équivalent d'une suite récurrente à convergence lente}
-\auteur{PC*3 Louis-le-Grand}
+\auteur{PC*3 Louis-le-Grand ; Claude (corrections)}
 \datecreate{2026-12-12}
-\niveau{L2}
+\niveau{L1}
 \module{Analyse}
 \chapitre{Suite}
 \sousChapitre{Suite définie par une relation de récurrence}
 \theme{suite récurrente, équivalent, lemme de Cesàro, développement limité}
 \organisation{Lycée Louis-le-Grand}
-\difficulte{}
+\difficulte{3}
 \cpge{pcsi.analyse-asymptotique.d, pcsi.nombres-reels-suites.c}
 
 \contenu{
@@ -18,8 +18,8 @@
 On suppose $0<u_0\leq a$. On vérifie aisément que $\lim_{n\to+\infty}u_n=0^+$.
 
 On suppose de plus $f(x)=x-\lambda x^p+\mathfrak{o}\left(x^p\right)$, avec $p\geq 2$ et $\lambda>0$.}
-\question{Trouver $\alpha\in\R$ et $\mu>0$ telles que $\lim_{n\to+\infty}u_{n+1}^\alpha-u_n^\alpha=\mu$. En déduire que $u_n\sim\left(\dfrac{1}{(p-1)n}\right)^{1/(p-1)}$.}
+\question{Trouver $\alpha\in\R$ et $\mu>0$ telles que $\lim_{n\to+\infty}u_{n+1}^\alpha-u_n^\alpha=\mu$. En déduire que $u_n\sim\left(\dfrac{1}{(p-1)\lambda n}\right)^{1/(p-1)}$.}
 \reponse{On a $u_{n+1}^\alpha=u_n^\alpha(1-\lambda u_n^{p-1}+\mathfrak{o}\left(u_n^{p-1}\right))^\alpha$, d'où $u_{n+1}^\alpha-u_n^\alpha\sim-\alpha\lambda u_n^{p-1}$, d'où on prend $\alpha=-(p-1)$ et $\mu=(p-1)\lambda$.
 
-Donc $\lim_{n\to+\infty}\dfrac{1}{u_{n+1}^{p-1}}-\dfrac{1}{u_{n+1}^p}=\mu$. Par Cesàro, $\lim_{n\to+\infty}\dfrac{1}{n}\dfrac{1}{u_{n+1}^p}=\mu$, donc $x_n\sim\dfrac{1}{(\mu n)^{1/(p-1)}}$ (car $\mu\neq 0$).}
+Donc $\lim_{n\to+\infty}\dfrac{1}{u_{n+1}^{p-1}}-\dfrac{1}{u_n^{p-1}}=\mu$. Par Cesàro, $\lim_{n\to+\infty}\dfrac{1}{n}\dfrac{1}{u_n^{p-1}}=\mu$, donc $u_n\sim\dfrac{1}{(\mu n)^{1/(p-1)}}$ (car $\mu\neq 0$).}
 }

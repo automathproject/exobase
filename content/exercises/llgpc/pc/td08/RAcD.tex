@@ -1,7 +1,7 @@
 % Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 08 (« Réduction »), exercice D
 \uuid{RAcD}
 \titre{Preuve du théorème de Cayley-Hamilton par les sous-espaces cycliques}
-\auteur{PC*3 Louis-le-Grand}
+\auteur{PC*3 Louis-le-Grand ; Claude (corrections)}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Algèbre}
@@ -9,7 +9,7 @@
 \sousChapitre{Polynôme caractéristique, théorème de Cayley-Hamilton}
 \theme{théorème de Cayley-Hamilton, sous-espace stable, sous-espace cyclique, matrice compagnon, polynôme caractéristique}
 \organisation{Lycée Louis-le-Grand}
-\difficulte{}
+\difficulte{2}
 \cpge{pc.reduction.b, pc.complements-espaces-vectoriels.b, pc.complements-espaces-vectoriels.d, psi.reduction-endomorphismes.b, psi.complements-espaces-vectoriels.b, psi.complements-espaces-vectoriels.d}
 
 \contenu{
@@ -32,15 +32,15 @@
   Le sev $F$ est donc stable car $u(F)=\Vect(u(x),\dots,u^p(x))\subset F$ et que $u^p(x)\in\Vect(x,u(x),\dots,u^{p-1}(x))$.
 
   Comme $\mathcal{B}$ est libre, $\mathcal{B}$ est une base de $F=\Vect(\mathcal{B})$.}
-  \item \question{Soit $(a_0,a_1,\dots,a_{n-1})\in K^n$. On considère la matrice compagnon
+  \item \question{Soit $(a_0,a_1,\dots,a_{p-1})\in K^p$. On considère la matrice compagnon
   \[ M=\begin{pmatrix} 0&0&\cdots&0&a_0\\ 1&0&\ddots&\vdots&a_1\\ 0&\ddots&\ddots&0&\vdots\\ \vdots&\ddots&1&0&a_{p-2}\\ 0&\cdots&0&1&a_{p-1} \end{pmatrix}\in\mathcal{M}_p(K). \]
   On \emph{admet} que $\chi_M(X)=X^p-\sum_{j=0}^{p-1}a_jX^j$. En utilisant 1) et 2), montrer que $\boxed{\chi_u(u)(x)=\overrightarrow{0}}$.}
   \reponse{On considère $v$ la restriction de $u$ à $F=\Vect(x,u(x),\dots,u^{p-1}(x))$.
 
-  La matrice de $v$ dans la base $\mathcal{B}$ est la matrice compagnon $M$, où $u^p(x)=\sum_{k=0}^{n-1}a_ku^k(x)$.
+  La matrice de $v$ dans la base $\mathcal{B}$ est la matrice compagnon $M$, où $u^p(x)=\sum_{k=0}^{p-1}a_ku^k(x)$.
 
-  On sait que $\chi_v(X)=X^n-\sum_{j=0}^{n-1}a_jX^j$. Donc $\chi_v(u)(x)=\overrightarrow{0}$.
+  On sait que $\chi_v(X)=X^p-\sum_{j=0}^{p-1}a_jX^j$. Donc $\chi_v(u)(x)=\overrightarrow{0}$.
 
-  Or, par a), $\chi_v$ divise $\chi_u$, c'est-à-dire $\chi_u(X)=Q(X)\chi_v(X)$. Donc $\chi_u(u)=Q(u)\circ\chi_v(u)$, donc $\chi_u(u)(x)=\overrightarrow{0}$.}
+  Or, par 1), $\chi_v$ divise $\chi_u$, c'est-à-dire $\chi_u(X)=Q(X)\chi_v(X)$. Donc $\chi_u(u)=Q(u)\circ\chi_v(u)$, donc $\chi_u(u)(x)=\overrightarrow{0}$.}
 \end{enumerate}
 }

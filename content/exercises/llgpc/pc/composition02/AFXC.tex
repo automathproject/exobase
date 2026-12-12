@@ -1,15 +1,15 @@
 % Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Composition 02, exercice C (inspiré de X PC 2026)
 \uuid{AFXC}
 \titre{Transformée de Legendre-Fenchel}
-\auteur{PC*3 Louis-le-Grand}
+\auteur{PC*3 Louis-le-Grand ; Claude (corrections)}
 \datecreate{2026-12-12}
-\niveau{L2}
+\niveau{L1}
 \module{Analyse}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Fonctions convexes}
 \theme{fonction convexe, droite d'appui, dérivées à gauche et à droite, transformée de Legendre-Fenchel, fonction strictement convexe, convergence simple}
 \organisation{Lycée Louis-le-Grand}
-\difficulte{}
+\difficulte{3}
 \cpge{pcsi.derivabilite.e, pcsi.nombres-reels-suites.a, pcsi.limites-continuite.c}
 
 \contenu{
@@ -60,9 +60,9 @@ On sait aussi (\emph{admis ici}) que $f$ admet en tout point une dérivée à ga
   \reponse{\begin{enumerate}
     \item Soient $x\leq y$ et $\lambda\in[0,1]$.
 
-    On a $\varphi_t(\lambda x+(1-\lambda)y)\leq\lambda\varphi_t(x)+(1-\lambda)\varphi_t(y)\leq\lambda f(x)+(1-\lambda)f(y)$, car $\lambda\geq 0$ et $(1-\lambda)\geq 0$.
+    On a $\varphi_t(\lambda x+(1-\lambda)y)\leq\lambda\varphi_t(x)+(1-\lambda)\varphi_t(y)\leq\lambda g(x)+(1-\lambda)g(y)$, car $\lambda\geq 0$ et $(1-\lambda)\geq 0$.
 
-    Donc $f(\lambda x+(1-\lambda)y)=\varphi_t(\lambda x+(1-\lambda)y)\leq\lambda f(x)+(1-\lambda)f(y)$. Donc $f$ est convexe.
+    Donc, en passant à la borne supérieure sur $t$, $g(\lambda x+(1-\lambda)y)\leq\lambda g(x)+(1-\lambda)g(y)$. Donc $g$ est convexe.
     \item Par 1) b), on a $\varphi_t(x)\leq f(x)$, donc $F(x)\leq f(x)$. D'autre part, $f(x)=\varphi_x(x)$, donc $F(x)=f(x)$.
   \end{enumerate}}
   \item \texte{Soit $(f_n)_{n\in\N}$ une suite de fonctions de $\R$ dans $\R$, convexes et dérivables en tout point.
@@ -92,7 +92,7 @@ On sait aussi (\emph{admis ici}) que $f$ admet en tout point une dérivée à ga
   \item \texte{\textbf{Partie II}
 
   Soit $f:\R\to\R$ est une fonction strictement convexe, c'est-à-dire
-  \[ \forall(x,y)\in\R^2,\quad\forall\lambda\in\,]0,1[,\quad x\neq y\Rightarrow f(\lambda x+(1-\lambda)y)\leq\lambda f(x)+(1-\lambda)f(y) \]
+  \[ \forall(x,y)\in\R^2,\quad\forall\lambda\in\,]0,1[,\quad x\neq y\Rightarrow f(\lambda x+(1-\lambda)y)<\lambda f(x)+(1-\lambda)f(y) \]
   On suppose de plus que $\lim_{|x|\to+\infty}\dfrac{f(x)}{|x|}=+\infty$.}
   \question{\begin{enumerate}
     \item Montrer qu'il existe $a\geq 0$ tel que $\forall x\in\R$, $|x|>a\Rightarrow f(x)>f(0)$.
@@ -114,7 +114,7 @@ On sait aussi (\emph{admis ici}) que $f$ admet en tout point une dérivée à ga
 
     Donc la pente $\delta^+$ de $f$ sur $[x^*,x^*+\varepsilon]$ est strictement positive, et $\forall x\geq x^*+\varepsilon$, $f(x)\geq f(x^*+\varepsilon)+\delta^+(x-x^*)$.
 
-    De même, on a $\forall x\leq x^*-\varepsilon$, $f(x)\geq f(x^*-\varepsilon)+\delta^-(x^*-x))$, où $\delta^-$ est la pente $\delta^+$ de $f$ sur $[x^*-\varepsilon,x^*]$
+    De même, on a $\forall x\leq x^*-\varepsilon$, $f(x)\geq f(x^*-\varepsilon)+\delta^-(x^*-x))$, où $\delta^-$ est l'opposé de la pente de $f$ sur $[x^*-\varepsilon,x^*]$
 
     Donc $\alpha=\min(\delta^+,\delta^-)>0$ convient.
   \end{enumerate}}
@@ -155,9 +155,9 @@ On sait aussi (\emph{admis ici}) que $f$ admet en tout point une dérivée à ga
     Comme $\lambda$ et $\mu$ jouent un rôle symétrique, on a de même $L(\mu)-L(\lambda)\leq(\mu-\lambda)\,x^*(\lambda)$. D'où le résultat.
     \item On a donc $\dfrac{L(\lambda)-L(\mu)}{\lambda-\mu}$ compris entre $-x^*(\mu)$ et $-x^*(\lambda)$.
 
-    Par a), $\lim_{\mu\to\lambda}x^*(\mu)=x^*(\lambda)$, donc $\lim_{n\to+\infty}\dfrac{L(\lambda)-L(\mu)}{\lambda-\mu}=-x^*(\lambda)$.
+    Par a), $\lim_{\mu\to\lambda}x^*(\mu)=x^*(\lambda)$, donc $\lim_{\mu\to\lambda}\dfrac{L(\lambda)-L(\mu)}{\lambda-\mu}=-x^*(\lambda)$.
 
-    Donc $L$ est dérivable en $\lambda$, et $L'(\lambda)=x^*(\lambda)$, donc $L$ de classe $C^1$ par continuité de $x^*$.
+    Donc $L$ est dérivable en $\lambda$, et $L'(\lambda)=-x^*(\lambda)$, donc $L$ de classe $C^1$ par continuité de $x^*$.
     \item Par b), on a $(\lambda-\mu)(x^*(\lambda)-x^*(\mu))\geq 0$, donc $\lambda\longmapsto x^*(\lambda)$ est croissante.
 
     Comme $L'(\lambda)=-x^*(\lambda)$, alors $L$ est concave.

@@ -1,15 +1,15 @@
 % Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 01 (« Notions de logique »), exercice 1
 \uuid{dgBR}
 \titre{Notions de logique : quantificateurs, absurde, analyse-synthèse, existence et unicité}
-\auteur{PC*3 Louis-le-Grand}
+\auteur{PC*3 Louis-le-Grand ; Claude (corrections)}
 \datecreate{2026-12-12}
-\niveau{L2}
+\niveau{L1}
 \module{Algèbre}
 \chapitre{Logique, ensemble, raisonnement}
 \sousChapitre{Logique}
 \theme{quantificateurs, négation, majoration uniforme, raisonnement par l'absurde, analyse-synthèse, existence et unicité, irrationalité}
 \organisation{Lycée Louis-le-Grand}
-\difficulte{}
+\difficulte{2}
 \cpge{pcsi.raisonnement-vocabulaire-ensembliste.a, pcsi.raisonnement-vocabulaire-ensembliste.d, pcsi.espaces-vectoriels.b, pcsi.limites-continuite.c, pcsi.polynomes.c}
 
 \contenu{
@@ -39,7 +39,7 @@
   \emph{Important} : Expliquer surtout pourquoi l'implication réciproque (ii) $\Rightarrow$ (i) se déduit directement de l'implication directe, en appliquant l'implication directe à des valeurs $(a',b',q')$ bien choisies.
 
   \emph{Remarque} : On en déduit $\mathrm{pgcd}(a,b)=\mathrm{pgcd}(a-bq,b)$ : cf principe de l'algorithme d'Euclide.}
-  \reponse{Si $a=da'$ et $b=db'$, alors $a-bq=d(a'-b'q)$, donc $d$ divise à la fois $(a-bq)$.
+  \reponse{Si $a=da'$ et $b=db'$, alors $a-bq=d(a'-b'q)$, donc $d$ divise à la fois $(a-bq)$ et $b$.
 
   La réciproque se déduit en fait de l'implication, en notant que $a=(a-bq)+b(-q)$.
 
@@ -81,7 +81,7 @@
 
     On a donc $a^n=2b^n$. Tout diviseur premier $p$ de $b$ divise $a^n$, donc divise $a$.
 
-    Comme $\mathrm{pgcd}(a,b)=1$, alors $b=1$. Donc $a^n=2$, ce qui absurde si $n\geq 2$.
+    Comme $\mathrm{pgcd}(a,b)=1$, alors $b=1$. Donc $a^n=2$, ce qui est absurde si $n\geq 2$.
     \item On a $\sqrt{2}\notin\Q$. Si $s=\sqrt{2}+r\in\Q$, alors $\sqrt{2}=s-r\in\Q$, d'où une contradiction.
   \end{enumerate}}
   \item \texte{\textbf{Raisonnements par condition nécessaire (analyse-synthèse)}}
@@ -107,7 +107,7 @@
 
   (\emph{analyse}) Supposons $y'(x)=y(\pi-x)$.
 
-  alors $y$ est $C^1$, donc $y'$ est $C^1$, donc $y$ est $C^2$, et $y''(x)=-y'(\pi-x)=y(x)$.
+  alors $y$ est $C^1$, donc $y'$ est $C^1$, donc $y$ est $C^2$, et $y''(x)=-y'(\pi-x)=-y(x)$.
 
   Donc $y(x)=a\cos x+b\sin x$.
 
@@ -181,9 +181,9 @@
     Si $f$ est contractante (c'est-à-dire $k$-lipschitzienne où $k<1$), alors le point fixe est unique.
     \item On considérer $f:x\longmapsto x^{-n}P(x)$. L'application $f$ et $P$ ont les mêmes zéros sur $]0,+\infty[$.
 
-    On a $f'(x)=na_0x^{-(n+1)}+(n-1)a_1x^{-n}+(n-2)a_2x^{n-2}+\dots+a_{n-1}x^{-2}>0$.
+    On a $f'(x)=na_0x^{-(n+1)}+(n-1)a_1x^{-n}+(n-2)a_2x^{-(n-1)}+\dots+a_{n-1}x^{-2}>0$.
 
-    Donc $f$ est une bijection de $[0,+\infty[$ sur $[-a_0,+\infty[$, et admet donc un unique zéro sur $]0,+\infty[$.
+    Donc $f$ est une bijection strictement croissante de $]0,+\infty[$ sur $]-\infty,1[$, et admet donc un unique zéro sur $]0,+\infty[$.
   \end{enumerate}}
   \item \question{Soit $n\in\N$. Montrer qu'il existe un unique polynôme réel $P$ tel que $P(X+1)+P(X)=X^n$.}
   \reponse{Considérons l'endomorphisme $u:\R_n[X]\to\R_n[X]\quad P\longmapsto P(X+1)+P(X)$.

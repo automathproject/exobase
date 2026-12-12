@@ -1,15 +1,15 @@
 % Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 12 (« Probabilités »), exercice B
 \uuid{LeWs}
 \titre{Espérances conditionnelles et formule de Wald}
-\auteur{PC*3 Louis-le-Grand}
+\auteur{PC*3 Louis-le-Grand ; Claude (corrections)}
 \datecreate{2026-12-12}
 \niveau{L2}
-\module{Probabilité et statistique}
+\module{Probabilité}
 \chapitre{Probabilité discrète}
 \sousChapitre{Espérance, variance}
 \theme{espérance conditionnelle, système complet d'événements, formule de Wald, fonction génératrice, somme aléatoire, loi géométrique}
 \organisation{Lycée Louis-le-Grand}
-\difficulte{}
+\difficulte{2}
 \cpge{pc.esperance-variance.a, pc.esperance-variance.c, pc.probabilites-lois-usuelles.c, pc.familles-sommables, psi.esperance-variance.a, psi.esperance-variance.c, psi.probabilites-lois-usuelles.c, psi.denombrables-familles-sommables}
 
 \contenu{
@@ -18,7 +18,7 @@
 
   Soit $X:\Omega\to E=\operatorname{Im}X\subset\R$ une variable aléatoire réelle d'espérance finie.
 
-  Soit $(B)_{n\in\N}$ un système complet d'événements, c'est-à-dire $\Omega=\bigsqcup_{n\in\N}B_n$, avec $P(B_n)>0$.}
+  Soit $(B_n)_{n\in\N}$ un système complet d'événements, c'est-à-dire $\Omega=\bigsqcup_{n\in\N}B_n$, avec $P(B_n)>0$.}
   \question{\begin{enumerate}
     \item Soit un événement $B$ tel que $P(B)>0$. Justifier que $\sum_{x\in E}|xP(X=x\mid B)|\leq\dfrac{E(|X|)}{P(B)}$.
 
@@ -29,7 +29,7 @@
     \[ \boxed{E(X)=\sum_{n\in\N}E(X\mid B_n)P(B_n)} \]
   \end{enumerate}}
   \reponse{\begin{enumerate}
-    \item $|xP(X=x\mid B)|=\dfrac{|x|\,P(X=x\mid B)}{P(B)}\leq\dfrac{|x|\,P(X=x)}{P(B)}$.
+    \item $|xP(X=x\mid B)|=\dfrac{|x|\,P((X=x)\cap B)}{P(B)}\leq\dfrac{|x|\,P(X=x)}{P(B)}$.
 
     Or, $E(|X|)=\sum_{x\in E}|x|\,P(X=x)<+\infty$. D'où $\sum_{x\in E}|x|\,P(X=x\mid B)\leq\dfrac{E(|X|)}{P(B)}$.
     \item Par définition $E(X)=\sum_{x\in E}xP(X=x)$.
@@ -51,7 +51,7 @@
     \item On a $G_S(z)=E(z^S)=\sum_{n\in\N}E(z^{X_1+\dots+X_n}\mid N=n)P(N=n)$.
 
     Par indépendance, on a $E(z^{X_1+\dots+X_n}\mid N=n)=E(z^{X_1+\dots+X_n})=G_X(z)^n$. Donc $G_S(z)=G_N(G_X(z))$.
-    \item On a ici $G_X(t)=q+pz^2$, d'où $G_{N_{n+1}}(z)=G_{N_n}(q+pz^2)$, et $E(N_{n+1})=G'_{N_{n+1}}(1)=2pG'_{N_n}(1)=2pE(N_n)$.
+    \item On a ici $G_X(z)=q+pz^2$, d'où $G_{N_{n+1}}(z)=G_{N_n}(q+pz^2)$, et $E(N_{n+1})=G'_{N_{n+1}}(1)=2pG'_{N_n}(1)=2pE(N_n)$.
   \end{enumerate}}
   \item \question{On note $N$ la longueur de la première séquence de $0$ consécutifs ou de $1$ consécutifs dans un tirage $(X_n)_{n\in\N^*}$ où les $X_n$ sont indépendantes de même loi de Bernoulli $\mathcal{B}(p)$. Calculer $E(N)$.}
   \reponse{On a $E(N)=E(N\mid X_1=1)P(X_1=1)+E(N\mid X_1=0)P(X_1=0)$.

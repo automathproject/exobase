@@ -1,7 +1,7 @@
 % Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 07 (« Déterminants »), exercice A
 \uuid{hL73}
 \titre{Déterminant caractéristique d'une matrice compagnon (trois méthodes)}
-\auteur{PC*3 Louis-le-Grand}
+\auteur{PC*3 Louis-le-Grand ; Claude (corrections)}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Algèbre}
@@ -9,7 +9,7 @@
 \sousChapitre{Calcul de déterminants}
 \theme{matrice compagnon, déterminant, développement selon une ligne, pivot de Gauss, polynôme caractéristique}
 \organisation{Lycée Louis-le-Grand}
-\difficulte{}
+\difficulte{1}
 \cpge{pcsi.determinants.d, pc.reduction.b, psi.reduction-endomorphismes.b}
 
 \contenu{
@@ -28,8 +28,8 @@
 
     Par hypothèse de récurrence, $Q_{n-1}(x)=x^{n-1}+\sum_{k=1}^{n-1}a_kx^{k-1}$, d'où $P_n(x)=x^n+\sum_{k=0}^{n-1}a_kx^k$.
     \item En retranchant, pour $i=2,3,\dots,n$, à la $i$-ième ligne la précédente multipliée par $\frac{1}{x}$, on obtient
-    \[ P_n(x)=\begin{vmatrix} x&0&\cdots&0&a_0\\ 0&x&\ddots&\vdots&a_1+a_0x^{-1}\\ 0&\ddots&\ddots&0&\vdots\\ \vdots&\ddots&0&x&a_{n-2}+a_{n-3}x^{-1}+\dots+a_0x^{-(n-1)}\\ 0&\cdots&0&0&x+a_{n-1}+a_{n-2}x^{-1}+a_{n-3}x^{-2}+\dots+a_0x^{-n} \end{vmatrix} \]
-    Donc $\forall x\neq 0$, $P_n(x)=x^{n-1}(x+a_{n-1}+a_{n-2}x^{-1}+a_{n-3}x^{-2}+\dots+a_0x^{-n})=x^n+\sum_{k=0}^{n-1}a_kx^k$.
+    \[ P_n(x)=\begin{vmatrix} x&0&\cdots&0&a_0\\ 0&x&\ddots&\vdots&a_1+a_0x^{-1}\\ 0&\ddots&\ddots&0&\vdots\\ \vdots&\ddots&0&x&a_{n-2}+a_{n-3}x^{-1}+\dots+a_0x^{-(n-2)}\\ 0&\cdots&0&0&x+a_{n-1}+a_{n-2}x^{-1}+a_{n-3}x^{-2}+\dots+a_0x^{-(n-1)} \end{vmatrix} \]
+    Donc $\forall x\neq 0$, $P_n(x)=x^{n-1}(x+a_{n-1}+a_{n-2}x^{-1}+a_{n-3}x^{-2}+\dots+a_0x^{-(n-1)})=x^n+\sum_{k=0}^{n-1}a_kx^k$.
 
     Deux polynômes qui coïncident sur $\C^*$ sont égaux, donc $P_n(x)=x^n+\sum_{k=0}^{n-1}a_kx^k$.
   \end{enumerate}}

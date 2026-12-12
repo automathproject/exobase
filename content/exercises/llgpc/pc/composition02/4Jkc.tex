@@ -1,7 +1,7 @@
 % Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Composition 02, exercice B
 \uuid{4Jkc}
 \titre{Cas particulier de la formule sommatoire d'Euler-MacLaurin}
-\auteur{PC*3 Louis-le-Grand}
+\auteur{PC*3 Louis-le-Grand ; Claude (corrections)}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Analyse}
@@ -9,7 +9,7 @@
 \sousChapitre{Intégration par parties}
 \theme{formule d'Euler-MacLaurin, polynômes de Bernoulli, intégration par parties, développement asymptotique, comparaison série-intégrale}
 \organisation{Lycée Louis-le-Grand}
-\difficulte{}
+\difficulte{2}
 \cpge{pcsi.integration.d, pcsi.analyse-asymptotique.d, pc.series-numeriques, psi.series-numeriques.a}
 
 \contenu{
@@ -28,7 +28,7 @@
 
     Il existe donc $\lambda\in\R$ tel que $B_n=nA_n+\lambda$.
 
-    $\int_0^1B_n(t)dt=0$ ssi $\lambda=n\int_0^1A_n(t)dt$. Donc $B_n$ est entièrement déterminé par $B_{n-1}$.
+    $\int_0^1B_n(t)dt=0$ ssi $\lambda=-n\int_0^1A_n(t)dt$. Donc $B_n$ est entièrement déterminé par $B_{n-1}$.
 
     Par récurrence, on en déduit qu'il existe une unique suite $(B_n)_{n\in\N}$ vérifiant les propriétés requises.
     \item $B_1=X-\int_0^1t\,dt=X-\frac{1}{2}$ et $B_2=X^2-X-\int_0^1(t^2-t)\,dt=X^2-X+\frac{1}{6}$.
@@ -59,7 +59,7 @@
 
     En sommant les égalités de $k=1$ à $(n-1)$, on obtient :
     \[ \frac{1}{2}\sum_{k=1}^{n-1}(g(k)+g(k+1))=\sum_{k=1}^{n-1}\int_k^{k+1}g(t)dt+\frac{1}{12}(g'(n)-g'(1))-\frac{1}{2}\sum_{k=1}^{n-1}\int_0^1g''(t+k)B_2(t)\,dt \]
-    Comme $\sum_{k=1}^{n-1}\left(g(k)+g(k+1)\right)=\sum_{k=1}^{n-1}g(k)-\dfrac{1}{2}(g(1)+g(n))$, on obtient :
+    Comme $\dfrac{1}{2}\sum_{k=1}^{n-1}\left(g(k)+g(k+1)\right)=\sum_{k=1}^ng(k)-\dfrac{1}{2}(g(1)+g(n))$, on obtient :
     \[ \sum_{k=1}^ng(k)=\int_1^ng(t)\,dt+\frac{1}{2}(g(1)+g(n))+\frac{1}{12}(g'(n)-g'(1))+R_n \]
     avec
     \[ R_n=-\frac{1}{2}\sum_{k=1}^{n-1}\int_0^1g''(t+k)B_2(t)\,dt \]
@@ -67,7 +67,7 @@
 
     Donc
     \[ |R_n|\leq\frac{1}{12}\sum_{k=1}^{n-1}\int_0^1\left|g''(t+k)\right|dt=\frac{1}{12}\sum_{k=1}^{n-1}\int_k^{k+1}\left|g''(t)\right|dt=\frac{1}{12}\int_1^n\left|g''(t)\right|dt. \]
-    \item On prend $g(t)=\sqrt{t}$. On a, par b), $\sum_{k=1}^n\sqrt{k}=\int_1^n\sqrt{t}dt+\dfrac{1}{2}(\sqrt{1}+\sqrt{n})+\dfrac{1}{24}\left(\dfrac{1}{\sqrt{n}}-1\right)+R_n$,
+    \item On prend $g(t)=\sqrt{t}$. On a, par a), $\sum_{k=1}^n\sqrt{k}=\int_1^n\sqrt{t}dt+\dfrac{1}{2}(\sqrt{1}+\sqrt{n})+\dfrac{1}{24}\left(\dfrac{1}{\sqrt{n}}-1\right)+R_n$,
 
     avec $|R_n|\leq\dfrac{1}{12}\int_1^n|g''(t)|\,dt$. On a $g''(t)=\dfrac{-1}{4t^{3/2}}$, donc $\int_1^n|g''(t)|\,dt=-\int_1^ng''(t)\,dt=(g'(1)-g'(n))\leq g'(1)=\dfrac{1}{2}$.
   \end{enumerate}}

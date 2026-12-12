@@ -1,7 +1,7 @@
 % Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 08 (« Réduction »), exercice A
 \uuid{m5ri}
 \titre{Spectre et diagonalisabilité d'une matrice d'ordre 3 à paramètre ε = ±1}
-\auteur{PC*3 Louis-le-Grand}
+\auteur{PC*3 Louis-le-Grand ; Claude (corrections)}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Algèbre}
@@ -9,16 +9,16 @@
 \sousChapitre{Diagonalisation}
 \theme{spectre, polynôme caractéristique, diagonalisabilité, rang, sous-espace propre}
 \organisation{Lycée Louis-le-Grand}
-\difficulte{}
+\difficulte{1}
 \cpge{pc.reduction.b, pc.reduction.c, psi.reduction-endomorphismes.b, psi.reduction-endomorphismes.c}
 
 \contenu{
 \question{Déterminer le spectre de $A=\begin{pmatrix} 1&2&\varepsilon\\ 0&2&0\\ \varepsilon&2&1 \end{pmatrix}$, où $\varepsilon\in\{-1,1\}$. La matrice $A$ est-elle diagonalisable ?}
 \reponse{En développant selon la deuxième ligne, on a :
 \[ \begin{vmatrix} x-1&-2&-\varepsilon\\ 0&x-2&0\\ -\varepsilon&-2&x-1 \end{vmatrix}=(x-2)\begin{vmatrix} x-1&-\varepsilon\\ -\varepsilon&x-1 \end{vmatrix}=(x-2)((x-1)^2-1)=x(x-2)^2. \]
-Donc $\mathrm{Sp}(A)=\{1,2\}$.
+Donc $\mathrm{Sp}(A)=\{0,2\}$.
 
-On a $\operatorname{rg}(A-2I_3)=\begin{pmatrix} -1&2&\varepsilon\\ 0&0&0\\ \varepsilon&2&-1 \end{pmatrix}=\begin{cases} 1\text{ si }\varepsilon=-1\\ 2\text{ si }\varepsilon=1 \end{cases}$, donc $\dim E_2=\begin{cases} 2\text{ si }\varepsilon=-1\\ 1\text{ si }\varepsilon=1 \end{cases}$
+On a $\operatorname{rg}(A-2I_3)=\operatorname{rg}\begin{pmatrix} -1&2&\varepsilon\\ 0&0&0\\ \varepsilon&2&-1 \end{pmatrix}=\begin{cases} 1\text{ si }\varepsilon=-1\\ 2\text{ si }\varepsilon=1 \end{cases}$, donc $\dim E_2=\begin{cases} 2\text{ si }\varepsilon=-1\\ 1\text{ si }\varepsilon=1 \end{cases}$
 
 Donc $A$ est diagonalisable lorsque $\varepsilon=-1$ et $A$ n'est pas diagonalisable lorsque $\varepsilon=1$.}
 }

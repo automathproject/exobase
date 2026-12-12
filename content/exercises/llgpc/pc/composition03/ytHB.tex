@@ -1,7 +1,7 @@
 % Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Composition 03, exercice second problème (début X MP 2011)
 \uuid{ytHB}
 \titre{Transformation d'Euler et accélération de la convergence}
-\auteur{PC*3 Louis-le-Grand}
+\auteur{PC*3 Louis-le-Grand ; Claude (corrections)}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Analyse}
@@ -9,7 +9,7 @@
 \sousChapitre{Séries alternées}
 \theme{transformation d'Euler, différences finies, série alternée, suite complètement monotone, accélération de la convergence, ln 2}
 \organisation{Lycée Louis-le-Grand}
-\difficulte{}
+\difficulte{3}
 \cpge{pc.series-numeriques, psi.series-numeriques.a, pcsi.derivabilite.c, pcsi.derivabilite.d}
 
 \contenu{
@@ -29,11 +29,11 @@ Soit $f\in E$. On suppose qu'il existe $\boxed{S=\sum_{n=0}^{+\infty}(-1)^nf(n)}
   \[ S=\frac{1}{2}f(0)-\frac{1}{2}\sum_{n=0}^{+\infty}(-1)^n(\Delta f)(n) \]}
   \reponse{On a $\dfrac{1}{2}\sum_{k=0}^n(-1)^k(\Delta f)(k)=\dfrac{1}{2}\sum_{k=0}^n(-1)^k(f(k+1)-f(k))=-\dfrac{1}{2}\sum_{k=0}^n(-1)^{k+1}f(k+1)-\dfrac{1}{2}\sum_{k=0}^n(-1)^kf(k)$.
 
-  Donc $\dfrac{1}{2}u_0+\dfrac{1}{2}\sum_{k=0}^n(-1)^n(\Delta f)(n)=\sum_{k=0}^n(-1)^kf(k)+\dfrac{1}{2}(-1)^{n+1}f(n+1)$.
+  Donc $\dfrac{1}{2}f(0)-\dfrac{1}{2}\sum_{k=0}^n(-1)^k(\Delta f)(k)=\sum_{k=0}^n(-1)^kf(k)+\dfrac{1}{2}(-1)^{n+1}f(n+1)$.
 
   Comme $S$ existe, $\lim_{n\to+\infty}f(n)=0$, le terme de droite converge donc vers $S=\sum_{n=0}^{+\infty}(-1)^nf(n)$.
 
-  Donc $\sum(-1)^n(\Delta f)(n)$ converge et $\dfrac{1}{2}u_0+\dfrac{1}{2}\sum_{n=0}^{+\infty}(-1)^n(\Delta f)(n)=S$.}
+  Donc $\sum(-1)^n(\Delta f)(n)$ converge et $\dfrac{1}{2}f(0)-\dfrac{1}{2}\sum_{n=0}^{+\infty}(-1)^n(\Delta f)(n)=S$.}
   \item \question{Montrer que pour tout entier $p\in\N^*$,
   \[ S=\frac{1}{2}\left(\sum_{k=0}^{p-1}\frac{(-1)^k}{2^k}(\Delta^kf)(0)\right)+\frac{(-1)^p}{2^p}\sum_{n=0}^{+\infty}(-1)^n(\Delta^pf)(n) \]}
   \reponse{On procède par récurrence sur $p$.
@@ -44,11 +44,11 @@ Soit $f\in E$. On suppose qu'il existe $\boxed{S=\sum_{n=0}^{+\infty}(-1)^nf(n)}
 
   Ce qui permet de déduire la formule au rang $(p+1)$ de la formule au rang $p$.}
   \item \question{Pour $m\in\N^*$, on pose $R_m=\sum_{n=m}^{+\infty}\dfrac{(-1)^n}{n}$. Déduire de la question 1 que $R_m=\dfrac{(-1)^m}{2m}+O(\dfrac{1}{m^2})$.}
-  \reponse{On applique la question 1) à la fonction $f(x)=\dfrac{(-1)^m}{x+m}$, autrement dit à la suite $f(n)=\dfrac{(-1)^m}{n+m}$.
+  \reponse{On applique la question 1) à la fonction $f(x)=\dfrac{1}{x+m}$, autrement dit à la suite $f(n)=\dfrac{1}{n+m}$.
 
   La suite $(f(n))_{n\in\N}$ décroît et converge vers $0$, donc la série $\sum_{n=0}^{+\infty}(-1)^nf(n)$ converge par le CSSA.
 
-  Par 1), on a $\sum_{n=m}^{+\infty}(-1)^nf(n)=\dfrac{1}{2}f(0)+\dfrac{(-1)}{2}\sum_{n=0}^{+\infty}(-1)^ng(n)$, où $g(n)=(\Delta f)(n)=\dfrac{-1}{(n+m)(n+m+1)}$.
+  Par 1), on a $\sum_{n=0}^{+\infty}(-1)^nf(n)=\dfrac{1}{2}f(0)+\dfrac{(-1)}{2}\sum_{n=0}^{+\infty}(-1)^ng(n)$, où $g(n)=(\Delta f)(n)=\dfrac{-1}{(n+m)(n+m+1)}$.
 
   La série $\sum_{n=0}^{+\infty}(-1)^ng(n)$ vérifie elle aussi le critère spécial des séries alternées.
 
@@ -93,11 +93,11 @@ Soit $f\in E$. On suppose qu'il existe $\boxed{S=\sum_{n=0}^{+\infty}(-1)^nf(n)}
     Compte tenu de la définition, on en déduit directement que $(-1)^p\Delta^pf(n)\geq 0$ pour tout $n\in\N$.
   \end{enumerate}}
   \item \question{Soient $\beta\geq 0$ et $b\in\,]0,1[$. Montrer que les suites $\left(\dfrac{1}{(1+n)^\beta}\right)_{n\in\N}$ et $(b^n)_{n\in\N}$ sont complètement monotones.}
-  \reponse{On remarque que $b^n=e^{-\lambda n}$, avec $\lambda=-\ln b<0$.
+  \reponse{On remarque que $b^n=e^{-\lambda n}$, avec $\lambda=-\ln b>0$.
 
-  Par 4)c), il suffit de prouver que les fonctions $f:x\longmapsto\dfrac{1}{(1+x)^\beta}$ et $g:x\longmapsto e^{-\lambda x}$ sont absolument monotones.
+  Par 4)b), il suffit de prouver que les fonctions $f:x\longmapsto\dfrac{1}{(1+x)^\beta}$ et $g:x\longmapsto e^{-\lambda x}$ sont complètement monotones.
 
-  Or, pour tout $x\geq 0$, $(-1)^pf^{(p)}(x)=\dfrac{\beta(\beta+1)\dots(\beta+p-1)}{(1+x)^{\beta+p}}\geq 0$ et $(-1)^pf^{(p)}(x)=\lambda^pe^{-\lambda x}\geq 0$. D'où le résultat.
+  Or, pour tout $x\geq 0$, $(-1)^pf^{(p)}(x)=\dfrac{\beta(\beta+1)\dots(\beta+p-1)}{(1+x)^{\beta+p}}\geq 0$ et $(-1)^pg^{(p)}(x)=\lambda^pe^{-\lambda x}\geq 0$. D'où le résultat.
 
   \emph{Autre preuve} : Pour $u_n=b^n$, on peut aussi vérifier directement que $\Delta u=(b-1)u$, donc $\Delta^pu=(-1)^p(1-b)^pu$.}
   \item \texte{\textbf{Partie III. Transformation d'Euler appliquée aux suites complètement monotones}
@@ -148,6 +148,6 @@ Soit $f\in E$. On suppose qu'il existe $\boxed{S=\sum_{n=0}^{+\infty}(-1)^nf(n)}
   \[ \ln(1+x)=\sum_{p=0}^{+\infty}\frac{(-1)^p}{p+1}x^p,\ \text{ avec }x=-\frac{1}{2},\ \text{ et conclure sachant que }\ln 2=-\ln\left(\frac{1}{2}\right)=-\ln\left(1-\frac{1}{2}\right) \]
   \emph{Remarque} : On peut ainsi calculer $\ln 2$ à $10^{-10}$ près en prenant $p=30$ seulement.
 
-  Le calcul direct de $\ln 2=\sum_{n=0}^{+\infty}\frac{(-1)^n}{n}$ à $10^{-10}$ près demanderait $10^{10}$ sommes \dots}
+  Le calcul direct de $\ln 2=\sum_{n=0}^{+\infty}\frac{(-1)^n}{n+1}$ à $10^{-10}$ près demanderait $10^{10}$ sommes \dots}
 \end{enumerate}
 }

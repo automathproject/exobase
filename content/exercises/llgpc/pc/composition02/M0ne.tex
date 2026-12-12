@@ -1,7 +1,7 @@
 % Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Composition 02, exercice A (extrait du sujet ENS MP 2016)
 \uuid{M0ne}
 \titre{Classe de Gevrey}
-\auteur{PC*3 Louis-le-Grand}
+\auteur{PC*3 Louis-le-Grand ; Claude (corrections)}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Analyse}
@@ -9,7 +9,7 @@
 \sousChapitre{Autre}
 \theme{classe de Gevrey, formule de Leibniz, dérivées successives, inverse d'une fonction, formule de Stirling}
 \organisation{Lycée Louis-le-Grand}
-\difficulte{}
+\difficulte{3}
 \cpge{pcsi.derivabilite.d, pc.series-numeriques, psi.series-numeriques.a}
 
 \contenu{
@@ -22,20 +22,20 @@ Soit un réel $s\geq 0$. On dit qu'une fonction $f:[0,1]\to\R$ est de la classe 
 On note $G_s$ l'ensemble des fonctions $f:[0,1]\to\R$ de la classe de Gevrey d'ordre $s$.}
 \begin{enumerate}
   \item \question{Soient $s\geq 0$ et des entiers $0\leq k\leq n$. Montrer que $(k!)^s((n-k)!)^s\leq(n!)^s$.}
-  \reponse{Comme $\binom{n}{k}\geq 1$, alors $k!(n-l)!\leq n!$ d'où le résultat en composant par $t\longmapsto t^s$ croissante sur $\R^+$.}
+  \reponse{Comme $\binom{n}{k}\geq 1$, alors $k!(n-k)!\leq n!$ d'où le résultat en composant par $t\longmapsto t^s$ croissante sur $\R^+$.}
   \item \question{\begin{enumerate}
     \item Montrer que $G_s$ est un sous-espace vectoriel (de l'espace des fonctions $C^\infty$ sur $[0,1]$).
     \item Montrer que si $f$ et $g\in G_s$, alors $fg\in G_s$.
   \end{enumerate}}
   \reponse{\begin{enumerate}
-    \item La fonction nulle appartient à $G_s(T)$.
+    \item La fonction nulle appartient à $G_s$.
 
-    Soient $f$ et $g\in G_s(T)$ et $(\lambda,\mu)\in\R^2$. On a $f+g$ de classe $C^\infty$. Il existe $M$, $N$, $R$ et $S>0$ tels que
-    \[ \forall n\in\N,\forall t\in[0,T],\qquad\left|f^{(n)}(t)\right|\leq\frac{M(n!)^s}{R^n}\ \text{ et }\ \left|g^{(n)}(t)\right|\leq\frac{N(n!)^s}{S^n} \]
+    Soient $f$ et $g\in G_s$ et $(\lambda,\mu)\in\R^2$. On a $f+g$ de classe $C^\infty$. Il existe $M$, $N$, $R$ et $S>0$ tels que
+    \[ \forall n\in\N,\forall t\in[0,1],\qquad\left|f^{(n)}(t)\right|\leq\frac{M(n!)^s}{R^n}\ \text{ et }\ \left|g^{(n)}(t)\right|\leq\frac{N(n!)^s}{S^n} \]
     Posons $m=\max(M,N)$ et $r=\min(R,S)$. Posons $F(t)=\lambda f(t)+\mu g(t)$. On a $\left|F^{(n)}(t)\right|\leq\dfrac{m(|\lambda|+|\mu|)(n!)^s}{r^n}$.
     \item Posons $F(t)=f(t)g(t)$. On a $fg$ de classe $C^\infty$, et par Leibniz :
     \[ \left|F^{(n)}(t)\right|\leq\sum_{k=0}^n\binom{n}{k}\left|f^{(k)}(t)g^{(n-k)}(t)\right|\leq MN\sum_{k=0}^n\binom{n}{k}\frac{(k!)^s}{r^k}\frac{((n-k)!)^s}{r^{n-k}}=\frac{MN}{r^n}\sum_{k=0}^n\binom{n}{k}(k!(n-k)!)^s. \]
-    Par 1), $\left|F^{(n)}(t)\right|\leq\dfrac{MN}{r^n}2^n(n!)^s=\dfrac{MN}{(r/2)^n}(n!)^s$. D'où $F\in G_s(T)$.
+    Par 1), $\left|F^{(n)}(t)\right|\leq\dfrac{MN}{r^n}2^n(n!)^s=\dfrac{MN}{(r/2)^n}(n!)^s$. D'où $F\in G_s$.
 
     \emph{Variante} : $\left|F^{(n)}(t)\right|\leq MN(n!)^s\sum_{k=0}^n\binom{n}{k}\dfrac{1}{R^k}\dfrac{1}{S^{n-k}}=\dfrac{MN(n!)^s}{T^n}$, où $\dfrac{1}{T}=\dfrac{1}{R}+\dfrac{1}{S}$.
   \end{enumerate}}
@@ -96,7 +96,7 @@ On note $G_s$ l'ensemble des fonctions $f:[0,1]\to\R$ de la classe de Gevrey d'o
   \reponse{\begin{enumerate}
     \item Par récurrence sur $n$. On prend $P_0(x)=1$ et $\forall n\in\N$, $P_{n+1}(x)=x^2P_n'(x)-2nxP_n(x)+P_n(x)$.
 
-    On note que $\det P_{n+1}\leq 1+\deg P_n$ et $\deg P_0=0$, donc $\deg P_n\leq n$ par récurrence immédiate.
+    On note que $\deg P_{n+1}\leq 1+\deg P_n$ et $\deg P_0=0$, donc $\deg P_n\leq n$ par récurrence immédiate.
     \item $f$ est $C^\infty$ sur $]0,1]$, et par croissances comparées, on a $\forall n\in\N$, $\lim_{x\to 0,x>0}f^{(n)}(x)=0$.
 
     Par applications successives du th de la limite de la dérivée, on montre que $f$ est $C^n$ et $f^{(n)}(0)=0$.
@@ -108,7 +108,7 @@ On note $G_s$ l'ensemble des fonctions $f:[0,1]\to\R$ de la classe de Gevrey d'o
     \item On a $\forall x>0$, $g(x)=\exp(\varphi(x))$, où $\varphi(x)=-\dfrac{1}{x}-2n\ln x$.
 
     L'étude de la fonction $\varphi$ donne $\sup_{]0,1]}\varphi=\varphi\left(\dfrac{1}{2n}\right)=2n\ln(2n)-2n$. Donc $\|g\|_\infty\leq(2n)^{2n}e^{-2n}$.
-    \item On a $\left\|f^{(n)}\right\|_\infty\leq(2n)^{2n}\,\|P_n\|_\infty\leq e^{-2n}\,(2n)^{2n}\,3^n\,(n+1)!=(12)^nn^{2n}e^{-2n}(n+1)!$
+    \item On a $\left\|f^{(n)}\right\|_\infty\leq e^{-2n}(2n)^{2n}\,\|P_n\|_\infty\leq e^{-2n}\,(2n)^{2n}\,3^n\,(n+1)!=(12)^nn^{2n}e^{-2n}(n+1)!$
 
     On a $n^{2n}e^{-2n}(n+1)!\sim n\,\dfrac{(n!)^3}{2\pi n}\sim\dfrac{(n!)^3}{2\pi}$.
 

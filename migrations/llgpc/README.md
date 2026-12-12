@@ -27,15 +27,23 @@ passages délicats) et transcrits exercice par exercice au format
 - Énoncés recopiés tels quels. Seules retouches : accents sur les capitales,
   orthographe évidente, `\circ`, questions « 1) », « a) » en `enumerate`,
   longues formules en formule affichée `\[ \]`. `\left( … \right)` est gardé.
-  Les coquilles de sens sont conservées et listées dans `manifeste.json`.
+  Les coquilles de sens sont listées dans `manifeste.json` (`remarques`) ;
+  les plus importantes ont été corrigées ensuite (voir plus bas).
 - Corrigé publié par l'enseignant (fichier `_c.pdf` ou `c.pdf`) : en
   `\reponse` sous chaque question correspondante ; indications : en
   `\indication`. Aucune solution n'est rédigée ailleurs.
-- Pas de niveau de difficulté dans les documents : `\difficulte{}` est vide,
-  sauf pour les exercices « supplémentaires (★) » des TD, en `\difficulte{3}`.
+- Pas de niveau de difficulté dans les documents : `\difficulte{1|2|3}` est
+  estimé d'après le degré de réflexion demandé (1 : application directe du
+  cours ; 2 : une idée ou une étape non immédiate ; 3 : raisonnement long ou
+  astucieux, problème de composition). Les (★) de l'enseignant en tiennent
+  compte sans fixer seuls la note.
 - `\auteur{PC*3 Louis-le-Grand}` (l'enseignant n'est pas nommé sur le site),
-  `\organisation{Lycée Louis-le-Grand}`, `\niveau{L2}`,
-  `\datecreate{2026-12-12}`.
+  `\organisation{Lycée Louis-le-Grand}`, `\datecreate{2026-12-12}`.
+- `\niveau{L2}` en général ; `\niveau{L1}` pour les révisions dont tout le
+  contenu relève de la première année (rattachement `\cpge` aux seuls nœuds
+  PCSI), avec un chapitre Exo7 de première année (codes 1xx du référentiel
+  `content/referentials/exo7`) ; `\niveau{Terminale}` pour le seul exercice
+  faisable avec le programme de Terminale (TD 01 A, `New5`).
 - `\cpge{}` : nœuds du programme PC, plus le nœud PSI correspondant quand la
   notion figure aussi au programme PSI. Les exercices de révision qui ne
   portent que sur des notions de première année (TD 01 notamment) sont
@@ -56,6 +64,25 @@ exercices, de la table `DOCUMENTS` du script et d'un fichier de lot donnant
 rubriques et remarques.
 
 Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc/<document>`.
+
+## Corrections du 12 décembre 2026
+
+À la demande de l'utilisateur, les coquilles importantes (résultat faux,
+signe, hypothèse ou notation qui rend l'énoncé ou le corrigé faux ou
+inintelligible) ont été corrigées dans les 63 exercices des TD 01 à 12, des
+Compositions 01 à 03 et des Opus 01 et 02 : 118 corrections dans 40
+exercices. Chaque exercice corrigé porte un second auteur,
+`\auteur{PC*3 Louis-le-Grand ; Claude (corrections)}` (le « ; » sépare
+plusieurs auteurs dans `openyourmath-v2/scripts/build-db.js`), et le champ
+`corrections` du manifeste décrit chaque correction. Les coquilles mineures
+(indices muets, renvois sans ambiguïté) restent telles quelles et listées dans
+`remarques` ; une remarque qui dit « conservée » est à lire avec le champ
+`corrections`. Les Opus 03 à 16, transcrits par une autre exécution, ont reçu
+niveau et difficulté mais pas encore de corrections.
+
+Le même jour : module `Probabilité et statistique` remplacé par le module
+canonique `Probabilité` (TD 11 et 12), conformément à
+`content/referentials/amscc/referentiel.md`.
 
 ## Avancement
 

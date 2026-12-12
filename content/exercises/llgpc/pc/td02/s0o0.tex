@@ -1,7 +1,7 @@
 % Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 02 (« Points fixes »), exercice B
 \uuid{s0o0}
 \titre{Points fixes fortement attractifs et fortement répulsifs}
-\auteur{PC*3 Louis-le-Grand}
+\auteur{PC*3 Louis-le-Grand ; Claude (corrections)}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Analyse}
@@ -9,7 +9,7 @@
 \sousChapitre{Suite définie par une relation de récurrence}
 \theme{point fixe, suite récurrente, point attractif, point répulsif, ouvert}
 \organisation{Lycée Louis-le-Grand}
-\difficulte{}
+\difficulte{2}
 \cpge{pcsi.nombres-reels-suites.c, pcsi.derivabilite.c, pc.espaces-vectoriels-normes.d, psi.espaces-vectoriels-normes.d}
 
 \contenu{
@@ -40,10 +40,10 @@ On considère $(u_n)_{n\in\N}$ définie par $u_0\in I$ et $\forall n\in\N$, $u_{
 
     Donc il existe $\varepsilon>0$ tel que $\forall x\in V=[a-\varepsilon,a+\varepsilon]$, $|f(x)-a|\leq k\,|x-a|$.
 
-    \emph{Variante} : Comme $f'$ continue, on a $f'(x)<k$ sur un voisinage $V=[a-\varepsilon,a+\varepsilon]$.
+    \emph{Variante} : Comme $f'$ continue, on a $|f'(x)|<k$ sur un voisinage $V=[a-\varepsilon,a+\varepsilon]$.
 
     Par l'IAF, l'application $f$ est $k$-lipschitzienne sur $V$, et donc a fortiori $|f(x)-a|\leq k\,|x-a|$.
-    \item On a $k\leq 1$. Pour tout $x\in V$, on a $|f(x)-a|\leq k\alpha\leq\alpha$, donc $\boxed{V\text{ est stable par }f}$.
+    \item On a $k\leq 1$. Pour tout $x\in V$, on a $|f(x)-a|\leq k\varepsilon\leq\varepsilon$, donc $\boxed{V\text{ est stable par }f}$.
 
     Si $r_0\leq\varepsilon$, c'est-à-dire $u_0\in V$, alors $\forall n\in\N$, $u_n\in V$, et on a $\forall n\in\N$, $r_{n+1}\leq kr_n$, d'où $\forall n\in\N$, $r_n\leq k^nr_0$.
     \item Soit $x\in\Omega$. On a donc $\lim_{n\to+\infty}u_n(x)=a$. Pour $n$ assez grand, on a $u_n(x)\in\,]a-\varepsilon,a+\varepsilon[$.
@@ -76,7 +76,7 @@ On considère $(u_n)_{n\in\N}$ définie par $u_0\in I$ et $\forall n\in\N$, $u_{
 
     Donc $(u_{2n})_{n\in\N}$ est monotone : si $u_0\leq u_2$, alors $g^{(n)}(u_0)\leq g^{(n)}(u_2)$, c'est-à-dire $u_{2n}\leq u_{2n+2}$.
 
-    De même si $u_0\leq u_2$.
+    De même si $u_0\geq u_2$.
 
     On procède de même avec $(u_{2n+1})_{n\in\N}$, car $u_{2n+1}=g(u_{2n-1})$.
     \item On a $f([0,a[)=\,]a,1]$ et $f(]a,1])=[0,a[$, donc $g([0,a[)=[0,a[$.
@@ -87,7 +87,7 @@ On considère $(u_n)_{n\in\N}$ définie par $u_0\in I$ et $\forall n\in\N$, $u_{
 
     Elle converge vers $L$ vérifiant $0\leq L\leq u_0<a$, donc $L=0$.
 
-    Comme $u_{2n+1}=f(u_{2n})$, alors $(u_{2n})_{n\in\N}$ est croissante et converge vers $f(0)=1$.
+    Comme $u_{2n+1}=f(u_{2n})$, alors $(u_{2n+1})_{n\in\N}$ est croissante et converge vers $f(0)=1$.
   \end{enumerate}}
 \end{enumerate}
 }

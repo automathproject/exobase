@@ -1,7 +1,7 @@
 % Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 07 (« Déterminants »), exercice B
 \uuid{KHUP}
 \titre{Déterminants d'oraux : matrice (a_ij + x), Vandermonde et P(i + j), det(M ↦ AMB)}
-\auteur{PC*3 Louis-le-Grand}
+\auteur{PC*3 Louis-le-Grand ; Claude (corrections)}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Algèbre}
@@ -9,7 +9,7 @@
 \sousChapitre{Calcul de déterminants}
 \theme{déterminant, multilinéarité, déterminant de Vandermonde, différences finies, déterminant d'un endomorphisme}
 \organisation{Lycée Louis-le-Grand}
-\difficulte{}
+\difficulte{2}
 \cpge{pcsi.determinants.b, pcsi.determinants.d, pc.complements-espaces-vectoriels.b, psi.complements-espaces-vectoriels.b}
 
 \contenu{
@@ -37,22 +37,22 @@
 
     On note que $\Delta=(-1)^nd(0)$ pour conclure.
   \end{enumerate}}
-  \item \texte{On pose $W_n=\det(i^{j-1})_{0\leq i\leq n,0\leq j\leq n}=\prod_{0\leq i<j\leq n}(j-i)=\prod_{k=1}^nk!$ le déterminant de Van der Monde.}
+  \item \texte{On pose $W_n=\det(i^j)_{0\leq i\leq n,0\leq j\leq n}=\prod_{0\leq i<j\leq n}(j-i)=\prod_{k=1}^nk!$ le déterminant de Van der Monde.}
   \question{\begin{enumerate}
     \item Soient $P_0,\dots,P_n$ des polynômes unitaires.
 
-    On définit $d(P_0,\dots,P_n)=\det((P_j(i))_{0\leq i<n,0\leq j<n})$. Que vaut $d(P_0,\dots,P_n)$ lorsque $\forall j$, $\det P_j=j$ ?
+    On définit $d(P_0,\dots,P_n)=\det((P_j(i))_{0\leq i\leq n,0\leq j\leq n})$. Que vaut $d(P_0,\dots,P_n)$ lorsque $\forall j$, $\deg P_j=j$ ?
     \item ($\bigstar$) Soit $P$ un polynôme unitaire de degré $n$. On considère $A=(P(i+j))_{0\leq i\leq n,0\leq j\leq n}$. Calculer $\det A$.
   \end{enumerate}}
   \reponse{\begin{enumerate}
-    \item En opérant sur les colonnes, on se ramène au cas où $P_j=X^j$, donc $d_n=W_n$.
+    \item En opérant sur les colonnes, on se ramène au cas où $P_j=X^j$, donc $d(P_0,\dots,P_n)=W_n$.
     \item On a $\det A=d(P(X),P(X+1),\dots,P(X+n))$.
 
     On a $\det A=d(P(X),\Delta P(X),\Delta P(X+1),\dots)=d(P,\Delta P,\Delta^2P,\dots,\Delta^nP)$.
 
     Le polynôme $\Delta^j(P)$ est de degré $(n-j)$ et de coefficient dominant $\mu_j=\dfrac{n!}{(n-j)!}$.
 
-    On en conclut avec a) que $\det A=(-1)^{n(n+1)/2}\,\mu_0\dots\mu_n\,W_n=(n!)^{n+1}$.
+    On en conclut avec a) que $\det A=(-1)^{n(n+1)/2}\,\mu_0\dots\mu_n\,W_n=(-1)^{n(n+1)/2}(n!)^{n+1}$.
 
     \emph{Autre approche} : On pose $P(X)=\sum_{k=0}^na_kX^k$. On a $P(i+j)=\sum_{k=0}^n\sum_{l=0}^nb_{kl}\,i^kj^l$, où $b_{kl}=a_{k+l}\binom{k+l}{k}$.
 

@@ -1,7 +1,7 @@
 % Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 05 (« Formes linéaires »), exercice B (inspiré du sujet écrit X 1999)
 \uuid{qtOP}
 \titre{Quadrature par interpolation de Lagrange}
-\auteur{PC*3 Louis-le-Grand}
+\auteur{PC*3 Louis-le-Grand ; Claude (corrections)}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Analyse numérique}
@@ -9,7 +9,7 @@
 \sousChapitre{Interpolation polynomiale}
 \theme{forme linéaire, base duale, polynômes de Lagrange, méthode de quadrature, inégalité de Taylor-Lagrange}
 \organisation{Lycée Louis-le-Grand}
-\difficulte{}
+\difficulte{2}
 \cpge{pc.complements-espaces-vectoriels.e, psi.complements-espaces-vectoriels.e, pcsi.applications-lineaires.f, pcsi.integration.e}
 
 \contenu{
@@ -17,7 +17,7 @@
 
 On note $E_n$ l'espace vectoriel des fonctions polynomiales réelles de degré $\leq n$.
 
-On considère la forme linéaire $L$ définie sur $E_n$ par $\forall P\in E_n$, $\phi(P)=\int_{-1}^1P(x)\,dx$.
+On considère la forme linéaire $\phi$ définie sur $E_n$ par $\forall P\in E_n$, $\phi(P)=\int_{-1}^1P(x)\,dx$.
 
 On considère des nombres réels $(x_i)_{0\leq i\leq n}$ tels que $-1\leq x_0<x_1<\dots<x_n\leq 1$.
 
@@ -30,9 +30,9 @@ On note $Q_0,\dots,Q_n$ les polynômes de Lagrange associés aux réels $x_0,x_1
 
   Comme $\dim\mathcal{L}(E_n,\R)=\dim E_n=n+1$, il suffit de prouver que $(\varphi_0,\dots,\varphi_n)$ est libre.
 
-  Supposons $\sum_{i=1}^n\lambda_i\varphi_i=0$.
+  Supposons $\sum_{i=0}^n\lambda_i\varphi_i=0$.
 
-  En prenant les polynôme de Lagrange $Q_0,\dots,Q_n$, on a $\lambda_j=(\sum_{i=1}^n\lambda_i\varphi_i)\,(Q_j)=0$.
+  En prenant les polynôme de Lagrange $Q_0,\dots,Q_n$, on a $\lambda_j=(\sum_{i=0}^n\lambda_i\varphi_i)\,(Q_j)=0$.
 
   \emph{Seconde preuve} :
 
@@ -48,14 +48,14 @@ On note $Q_0,\dots,Q_n$ les polynômes de Lagrange associés aux réels $x_0,x_1
   On pourra proposer \emph{deux preuves}, l'une utilisant 1), et l'autre avec les polynômes de Lagrange.}
   \reponse{\emph{Première preuve} : Les polynômes de Lagrange forment une base de $E_n$, et on a $P(x)=\sum_{i=0}^nP(x_i)Q_i(x)$.
 
-  Donc, par linéarité de $P$, $\phi(P)=\sum_{i=0}^n\lambda_iP(x_i)$, avec $\lambda_i=\phi(P_i)$. D'où l'existence.
+  Donc, par linéarité de $P$, $\phi(P)=\sum_{i=0}^n\lambda_iP(x_i)$, avec $\lambda_i=\phi(Q_i)$. D'où l'existence.
 
-  Réciproquement, supposons $\phi(P)=\sum_{i=0}^n\lambda_iP(x_i)$. En prenant $P=P_i$, on retrouve $\lambda_i=L(P_i)$. D'où l'unicité.
+  Réciproquement, supposons $\phi(P)=\sum_{i=0}^n\lambda_iP(x_i)$. En prenant $P=Q_i$, on retrouve $\lambda_i=\phi(Q_i)$. D'où l'unicité.
 
   \emph{Seconde preuve} : On utilise 1) : $(\varphi_0,\dots,\varphi_n)$ est une base de l'espace des formes linéaires sur $E_n$.
 
   Ainsi la forme linéaire $\phi$ se décompose de façon unique comme combinaison linéaire des $\varphi_i$.}
-  \item \texte{On suppose que $x_{n-i}=-x_i$ pour tout $\in\{0,1,\dots,n\}$.}
+  \item \texte{On suppose que $x_{n-i}=-x_i$ pour tout $i\in\{0,1,\dots,n\}$.}
   \question{\begin{enumerate}
     \item Montrer que $\lambda_{n-i}=\lambda_i$.
     \item En déduire que si $n$ est pair, toute fonction polynomiale $P\in E_{n+1}$ vérifie $\int_{-1}^1P(x)\,dx=\sum_{i=0}^n\lambda_iP(x_i)$.
@@ -70,9 +70,9 @@ On note $Q_0,\dots,Q_n$ les polynômes de Lagrange associés aux réels $x_0,x_1
 
     La propriété est vraie pour tout $P\in E_n$.
 
-    Donc, par linéarité des deux membres, il suffit de vérifier la linéarité pour $P(x)=x^{n+1}$.
+    Donc, par linéarité des deux membres, il suffit de vérifier l'égalité pour $P(x)=x^{n+1}$.
 
-    Or, on a $\int_{-1}^1x^{n+1}\,dx=0$, car $n$ est impair.
+    Or, on a $\int_{-1}^1x^{n+1}\,dx=0$, car $n+1$ est impair.
 
     Donc il suffit de vérifier que pour $P(x)=x^{n+1}$, on a $\sum_{i=0}^n\lambda_iP(x_i)=0$.
 

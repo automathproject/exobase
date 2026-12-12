@@ -1,7 +1,7 @@
 % Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 09 (« Réduction (suite) »), exercice C
 \uuid{b6or}
 \titre{Coréduction : AB = (B + Iₙ)A entraîne A nilpotente}
-\auteur{PC*3 Louis-le-Grand}
+\auteur{PC*3 Louis-le-Grand ; Claude (corrections)}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Algèbre}
@@ -9,7 +9,7 @@
 \sousChapitre{Trigonalisation}
 \theme{cotrigonalisation, nilpotence, sous-espace stable, matrices semblables, trace, récurrence forte}
 \organisation{Lycée Louis-le-Grand}
-\difficulte{}
+\difficulte{3}
 \cpge{pc.reduction.e, pc.complements-espaces-vectoriels.b, psi.reduction-endomorphismes.e, psi.complements-espaces-vectoriels.b}
 
 \contenu{
@@ -18,7 +18,7 @@
   \item \question{Montrer que $B$ et $B+I_n$ ne sont pas semblables.}
   \reponse{On a $\operatorname{tr}(B+I_n)=\operatorname{tr}(B)+n$, donc $B$ et $B+I_n$ ne sont pas semblables.
 
-  \emph{Variante} : Si $B$ et $B+I_n$ étaient semblables et en notant $\lambda$ une valeur propre de $B$, alors $\lambda+1$ est valeur propre de $b$, donc les $\lambda+k\in\mathrm{Sp}(B)$ pour tout $k\in\N$, ce qui contredit $\mathrm{Sp}(B)$ fini.}
+  \emph{Variante} : Si $B$ et $B+I_n$ étaient semblables et en notant $\lambda$ une valeur propre de $B$, alors $\lambda+1$ est valeur propre de $B$, donc les $\lambda+k\in\mathrm{Sp}(B)$ pour tout $k\in\N$, ce qui contredit $\mathrm{Sp}(B)$ fini.}
   \item \question{Montrer que le sev $\Ker A$ est non nul et stable par $B$.}
   \reponse{Par 1), $A$ n'est pas inversible, donc $\Ker A$ n'est pas nul.
 
@@ -30,10 +30,10 @@
   En considérant les matrices de $a$ et $b$ dans $\mathcal{B}$, montrer par récurrence que $A$ est nilpotente.}
   \reponse{On a $\operatorname{Mat}_{\mathcal{B}}a$ de la forme $\left(\begin{array}{c|c} O & *\\ \hline O & A' \end{array}\right)$ et $\operatorname{Mat}_{\mathcal{B}}b$ de la forme $\left(\begin{array}{c|c} * & *\\ \hline O & B' \end{array}\right)$.
 
-  Comme $AB=(B+I_n)A$, alors $A'B'=(B'+I_n)A'$. Par hypothèse de récurrence forte sur $n$, $A'$ est nilpotente. Donc $\chi_{A'}(x)=x^r$, où $r=\dim S=\operatorname{rg}A$. Donc $\chi_A(x)=x^n$, et ainsi $A$ est nilpotente.}
+  Comme $AB=(B+I_n)A$, alors $A'B'=(B'+I_r)A'$. Par hypothèse de récurrence forte sur $n$, $A'$ est nilpotente. Donc $\chi_{A'}(x)=x^r$, où $r=\dim S=\operatorname{rg}A$. Donc $\chi_A(x)=x^n$, et ainsi $A$ est nilpotente.}
   \item \question{Montrer aussi que $A$ et $B$ sont cotrigonalisables.}
   \reponse{On applique l'hypothèse de rec à $A'$ et $B'$ : il existe $Q\in GL_r(\C)$ tel que $Q^{-1}A'Q$ et $Q^{-1}B'Q$ sont triangulaires supérieures.
 
-  Avec $P=\left(\begin{array}{c|c} I_r & O\\ \hline O & Q \end{array}\right)$, on a bien $P^{-1}AP$ et $P^{-1}BP$ triangulaires supérieures.}
+  Avec $P=\left(\begin{array}{c|c} I_{n-r} & O\\ \hline O & Q \end{array}\right)$, on a bien $P^{-1}AP$ et $P^{-1}BP$ triangulaires supérieures.}
 \end{enumerate}
 }

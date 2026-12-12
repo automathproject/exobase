@@ -1,7 +1,7 @@
 % Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 03 (« Fonctions intégrables »), exercice 5 (X)
 \uuid{AOVi}
 \titre{Inégalité de Hardy : ∫ (f(x)/x)² ≤ 4 ∫ f′²}
-\auteur{PC*3 Louis-le-Grand}
+\auteur{PC*3 Louis-le-Grand ; Claude (corrections)}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Analyse}
@@ -9,7 +9,7 @@
 \sousChapitre{Intégrale impropre}
 \theme{inégalité de Hardy, fonction de carré intégrable, intégration par parties, inégalité de Cauchy-Schwarz}
 \organisation{Lycée Louis-le-Grand}
-\difficulte{}
+\difficulte{3}
 \cpge{pc.integration.d, psi.integration.d, pcsi.espaces-prehilbertiens.b}
 
 \contenu{
@@ -18,14 +18,14 @@
 \indication{Justifier l'intégrabilité de $\Delta^2$ en $0$. Utiliser IPP + Cauchy-Schwarz pour évaluer $\int_0^x\Delta(t)^2\,dt$.}
 \reponse{On note d'abord que $\Delta$ se prolonge par continuité en $x=0$ par $\Delta(0)=f'(0)$.
 
-On a alors $\int_0^x\Delta(t)^2\,dt=\left[-\dfrac{f(t)^2}{t}\right]_0^x+\int_\varepsilon^x\dfrac{2f(t)f'(t)}{t}\,dt$, d'où $\int_0^x\Delta(t)^2\,dt=-f(x)\Delta(x)+2\int_0^x f(t)\Delta(t)\,dt$.
+On a alors $\int_0^x\Delta(t)^2\,dt=\left[-\dfrac{f(t)^2}{t}\right]_0^x+\int_0^x\dfrac{2f(t)f'(t)}{t}\,dt$, d'où $\int_0^x\Delta(t)^2\,dt=-f(x)\Delta(x)+2\int_0^x f'(t)\Delta(t)\,dt$.
 
-Comme $f(x)\Delta(x)\geq 0$, alors $\int_0^x\Delta(t)^2\,dt\leq 2\int_0^x f(t)\Delta(t)\,dt$.
+Comme $f(x)\Delta(x)\geq 0$, alors $\int_0^x\Delta(t)^2\,dt\leq 2\int_0^x f'(t)\Delta(t)\,dt$.
 
 Par Cauchy-Schwarz, on obtient
-\[ \int_0^x\Delta(t)^2\,dt\leq 2\int_0^x f(t)\Delta(t)\,dt\leq 2\left(\int_0^x\Delta(t)^2\,dt\right)^{1/2}\left(\int_0^{+\infty}f(t)^2\,dt\right)^{1/2} \]
+\[ \int_0^x\Delta(t)^2\,dt\leq 2\int_0^x f'(t)\Delta(t)\,dt\leq 2\left(\int_0^x\Delta(t)^2\,dt\right)^{1/2}\left(\int_0^{+\infty}f'(t)^2\,dt\right)^{1/2} \]
 
-On peut supposer $\Delta$ non nulle. D'où $(\int_0^x\Delta(t)^2\,dt)^{1/2}\leq 2(\int_0^{+\infty}f(t)^2\,dt)^{1/2}$.
+On peut supposer $\Delta$ non nulle. D'où $(\int_0^x\Delta(t)^2\,dt)^{1/2}\leq 2(\int_0^{+\infty}f'(t)^2\,dt)^{1/2}$.
 
-Donc $\Delta^2$ est intégrable, et $\int_0^{+\infty}\Delta(t)^2\,dt\leq 4\int_0^{+\infty}f(t)^2\,dt$.}
+Donc $\Delta^2$ est intégrable, et $\int_0^{+\infty}\Delta(t)^2\,dt\leq 4\int_0^{+\infty}f'(t)^2\,dt$.}
 }

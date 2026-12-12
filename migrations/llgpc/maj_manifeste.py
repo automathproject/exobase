@@ -4,8 +4,9 @@
 Usage :
     python3 migrations/llgpc/maj_manifeste.py [lot.json]
 
-`lot.json` (facultatif) est une liste d'objets {"uuid", "rubrique", "remarques"}
-qui complète ou remplace ces deux champs dans le manifeste. Tout le reste est
+`lot.json` (facultatif) est une liste d'objets {"uuid", "rubrique", "remarques",
+"corrections"} qui complète ou remplace ces champs dans le manifeste
+(« corrections » : coquilles corrigées après transcription, voir le README). Tout le reste est
 relu dans les fichiers d'exercices (titre, numéro dans le document, présence
 d'un corrigé ou d'indications) et dans la table DOCUMENTS ci-dessous (adresses
 des PDF). Les exercices sont triés par document puis par numéro.
@@ -96,6 +97,9 @@ def main() -> None:
     entrees = []
     for fichier in sorted(EXOS.glob("*/*.tex")):
         dossier = fichier.parent.name
+        if dossier not in DOCUMENTS:
+            print(f"ignoré (dossier absent de DOCUMENTS) : {fichier.relative_to(ROOT)}")
+            continue
         texte = fichier.read_text(encoding="utf-8")
         uuid = champ(texte, "uuid")
         m = SOURCE_RE.search(texte)
@@ -112,6 +116,7 @@ def main() -> None:
             "corrige": "\\reponse{" in texte,
             "indications": "\\indication{" in texte,
             "remarques": nouveau.get("remarques", ancien.get("remarques", "")),
+            "corrections": nouveau.get("corrections", ancien.get("corrections", "")),
             "dossier": dossier,
             "fichier": str(fichier.relative_to(ROOT)),
         })

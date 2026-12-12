@@ -1,7 +1,7 @@
 % Source : Lycée Louis-le-Grand, PC*3 (2026-2027), TD 06 (« Matrices »), exercice B
 \uuid{44ba}
 \titre{Matrices de trace nulle : semblables à une matrice de diagonale nulle}
-\auteur{PC*3 Louis-le-Grand}
+\auteur{PC*3 Louis-le-Grand ; Claude (corrections)}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Algèbre}
@@ -9,7 +9,7 @@
 \sousChapitre{Changement de base, matrice de passage}
 \theme{trace, matrices semblables, matrices par blocs, homothétie, récurrence, rang}
 \organisation{Lycée Louis-le-Grand}
-\difficulte{}
+\difficulte{3}
 \cpge{pc.complements-espaces-vectoriels.b, pc.complements-espaces-vectoriels.c, psi.complements-espaces-vectoriels.b, psi.complements-espaces-vectoriels.c, pcsi.matrices-applications-lineaires.c}
 
 \contenu{
@@ -23,11 +23,11 @@
     En utilisant a), montrer qu'il existe un vecteur $x\in F$ tel que $u(x)$ n'est pas colinéaire à $x$.
   \end{enumerate}}
   \reponse{\begin{enumerate}
-    \item Comme $\alpha\neq\beta$, et que $x$ et $y$ non nuls, alors $x$ et $y$ ne sont pas colinéaires (en effet, par linéarité de $u$, la restriction de $u$ à la droite $K\overrightarrow{x}$ est l'homothétie de rapport $\alpha$, ce qui contredirait $\beta y\neq\alpha y$).
+    \item Comme $\lambda\neq\mu$, et que $x$ et $y$ non nuls, alors $x$ et $y$ ne sont pas colinéaires (en effet, par linéarité de $u$, la restriction de $u$ à la droite $K\overrightarrow{x}$ est l'homothétie de rapport $\lambda$, ce qui contredirait $\mu y\neq\lambda y$).
 
     \emph{Remarque} : En fait, $(x,y)$ est libre comme famille de vecteurs propres associée à des valeurs propres distinctes).
 
-    Supposons par l'absurde $u(z)$ colinéaire à $z$, c'est-à-dire qu'il existe $\gamma\in K$ tel que $u(z)=\gamma z$. Ce qui s'écrit $\alpha x+\beta y=\gamma(x+y)$. Comme la famille $(x,y)$ est libre, on obtient $\alpha=\gamma=\beta$, ce qui est absurde.
+    Supposons par l'absurde $u(z)$ colinéaire à $z$, c'est-à-dire qu'il existe $\gamma\in K$ tel que $u(z)=\gamma z$. Ce qui s'écrit $\lambda x+\mu y=\gamma(x+y)$. Comme la famille $(x,y)$ est libre, on obtient $\lambda=\gamma=\mu$, ce qui est absurde.
     \item Supposons par l'absurde que pour tout vecteur $x\in F$, $u(x)$ est colinéaire à $x$, de la forme $\lambda_xx$.
 
     Comme $u$ n'est pas une homothétie, $\lambda_x$ n'est pas le même pour tout vecteur non nul. On peut donc appliquer a), d'où l'existence d'un vecteur $z$ tel que $u(z)$ n'est pas colinéaire à $z$. D'où une contradiction.
@@ -46,16 +46,16 @@
     Montrer que $A$ est semblable à une matrice dont tous les coefficients diagonaux sont égaux.
   \end{enumerate}}
   \reponse{\begin{enumerate}
-    \item Comme $\operatorname{tr}(A)=0$ et que $A$ est non nulle, alors $A$ n'est pas de la forme $\lambda I_n$ (car $\mathcal{F}\oplus\mathcal{H}$).
+    \item Comme $\operatorname{tr}(A)=0$ et que $A$ est non nulle, alors $A$ n'est pas de la forme $\lambda I_n$ (car $\operatorname{tr}(\lambda I_n)=n\lambda$).
 
     Donc $u$ n'est pas une homothétie. Il existe donc par 1) un vecteur $x$ tel que $u(x)$ n'est pas colinéaire à $x$.
 
     La famille $(x,u(x))$ est libre, donc peut être complétée en une base $\mathcal{B}$ de $E$.
 
     La première colonne de $\operatorname{Mat}_{\mathcal{B}}u$ contient les coordonnées de $u(x)$ dans la base $\mathcal{B}$. D'où le résultat.
-    \item Soit $A\in T$. On raisonne par récurrence sur $n\geq 1$. Si $n=1$, $A$ est nulle, d'où le résultat.
+    \item Soit $A$ de trace nulle. On raisonne par récurrence sur $n\geq 1$. Si $n=1$, $A$ est nulle, d'où le résultat.
 
-    Supposons la propriété vraie au rang $n-1$, et $n\geq 2$. La propriété est immédiate si $A$ est non nulle.
+    Supposons la propriété vraie au rang $n-1$, et $n\geq 2$. La propriété est immédiate si $A$ est nulle.
 
     Sinon, $A$ est semblable à une matrice de la forme de celle donnée au a).
 
@@ -70,21 +70,21 @@
 
     En effet, $\operatorname{tr}B=0$, donc $B$ est semblable à une matrice $M$ de diagonale nulle.
 
-    Et $A$ est donc semblable à $M+\lambda I_p$, dont les coefficients diagonaux valent $\lambda$.
+    Et $A$ est donc semblable à $M+\lambda I_n$, dont les coefficients diagonaux valent $\lambda$.
   \end{enumerate}}
   \item \question{Soit $M\in\mathcal{M}_n(\R)$ telle que $\operatorname{rg}M=\operatorname{tr}M$.
 
   Montrer que $M$ est semblable à une matrice de la forme $N=\left(\begin{array}{c|c} A & O\\ \hline B & O \end{array}\right)$, où les coefficients diagonaux de la sous-matrice carrée $A$ valent tous $1$.}
-  \reponse{On considère une base adaptée à $S\oplus\Ker M$.
+  \reponse{On considère un supplémentaire $S$ de $\Ker M$ et une base adaptée à $S\oplus\Ker M$.
 
   Ainsi, $M$ semblable à une matrice de la forme $\left(\begin{array}{c|c} A & O\\ \hline B & O \end{array}\right)$, où $A$ est une matrice d'ordre $r=\operatorname{rg}M$.
 
   Et la matrice $A$ vérifie donc $\operatorname{tr}A=\operatorname{tr}M=r$.
 
-  Par 4) c), $A$ est semblable à une matrice $Q^{-1}AQ$ ne contenant que des $1$ sur la diagonale.
+  Par 2) c), $A$ est semblable à une matrice $Q^{-1}AQ$ ne contenant que des $1$ sur la diagonale.
 
   Avec $P=\left(\begin{array}{c|c} Q & O\\ \hline O & I_{n-r} \end{array}\right)$, on a
-  \[ P^{-1}MP=\left(\begin{array}{c|c} Q^{-1} & O\\ \hline O & I_n \end{array}\right)\left(\begin{array}{c|c} A & O\\ \hline B & O \end{array}\right)\left(\begin{array}{c|c} Q & O\\ \hline O & I_r \end{array}\right)=\left(\begin{array}{c|c} Q^{-1}AQ & O\\ \hline BQ & O \end{array}\right). \]
+  \[ P^{-1}MP=\left(\begin{array}{c|c} Q^{-1} & O\\ \hline O & I_{n-r} \end{array}\right)\left(\begin{array}{c|c} A & O\\ \hline B & O \end{array}\right)\left(\begin{array}{c|c} Q & O\\ \hline O & I_{n-r} \end{array}\right)=\left(\begin{array}{c|c} Q^{-1}AQ & O\\ \hline BQ & O \end{array}\right). \]
 
   Donc $M$ est semblable à une matrice de la forme $\left(\begin{array}{c|c} Q^{-1}AQ & O\\ \hline * & O \end{array}\right)$, d'où le résultat.}
 \end{enumerate}
