@@ -79,10 +79,21 @@ porte le champ IA `\ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-12}`
 `remarques` ; une remarque qui dit « conservée » est à lire avec le champ
 `corrections`. Les Opus 03 à 16, transcrits par une autre exécution, ont été
 corrigés de la même façon le même jour : 130 corrections dans leurs 19
-exercices (au total, 248 corrections dans 59 exercices). Restent en l'état,
-faute d'intention univoque : Opus 03 bis C 2) (corrigé d'une version
-antérieure de l'énoncé), Opus 05 bis 11 a) et c), Opus 06 bis 2 a) (domination
-de φ), Opus 12 1 b) et 5), Opus 13 A 3 b), Opus 16 3) (renvoi « 2) b) »).
+exercices. Les cas d'abord laissés en l'état ont ensuite été corrigés après
+validation de l'utilisateur : Opus 03 bis C 2) (corrigé, écrit pour une
+version antérieure avec uₙ = qⁿ, réécrit pour (uₙ)), Opus 05 bis 11 a)
+(b supprimé) et c) (xₙ ≤ x₀), Opus 06 bis 2 a) (majoration de φ et
+domination réécrites), Opus 12 1 b) (encadrement de Tₙ − Sₙ), 2) et 5),
+Opus 13 A 3 b) (facteur ½), Opus 16 3) (renvoi). Au total, 257 corrections
+dans 59 exercices.
+
+Exercices très modifiés (au moins 8 corrections, ou un raisonnement du
+corrigé réécrit) : Maxime Nguyen, qui a validé les corrections, y est
+co-auteur, `\auteur{PC*3 Louis-le-Grand ; Maxime Nguyen}` (TD 05 B, TD 06 B,
+Composition 03 second problème, Opus 02, 03 bis, 06 bis, 07, 10, 11 et 12).
+Comme seul Maxime Nguyen figure dans `content/authors.json`, openyourmath
+affiche pour ces 10 exercices sa licence CC BY-NC 4.0 ; les autres
+exercices llgpc n'en affichent aucune.
 
 Le même jour : module `Probabilité et statistique` remplacé par le module
 canonique `Probabilité` (TD 11 et 12), conformément à

@@ -1,7 +1,7 @@
 % Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 12 (« Permutation de l'ordre des termes dans une série »), exercice 1
 \uuid{xk45}
 \titre{Permutation de l'ordre des termes dans une série : harmonique alternée, séries positives, théorème de Riemann}
-\auteur{PC*3 Louis-le-Grand}
+\auteur{PC*3 Louis-le-Grand ; Maxime Nguyen}
 \ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-12}
 \datecreate{2026-12-12}
 \niveau{L2}
@@ -30,7 +30,7 @@
     \item $T_n=\sum_{k=1}^na_k$, avec $a_k=\dfrac{1}{4k-3}+\dfrac{1}{4k-1}-\dfrac{1}{2k}=O\left(\dfrac{1}{k^2}\right)$, donc $\sum a_k$ converge, donc $(T_n)_{n\in\N}$ converge.
     \item $T_n-S_n=\dfrac{1}{2n+1}+\dfrac{1}{2n+3}+\dots+\dfrac{1}{4n-1}=\sum_{k=n}^{2n-1}\dfrac{1}{2k+1}$.
 
-    Or, $\int_{n+1}^{2n+1}\dfrac{dt}{2t+1}\leq\sum_{k=n}^{2n-1}\dfrac{1}{2k+1}\leq\int_n^{2n}\dfrac{dt}{2t+1}$, d'où $\dfrac{1}{2}\ln\left(\dfrac{4n+3}{2n+3}\right)\leq S_n-T_n\leq\dfrac{1}{2}\ln\left(\dfrac{4n+1}{2n+1}\right)$.
+    Or, $t\longmapsto\dfrac{1}{2t+1}$ étant décroissante, $\int_n^{2n}\dfrac{dt}{2t+1}\leq\sum_{k=n}^{2n-1}\dfrac{1}{2k+1}\leq\int_{n-1}^{2n-1}\dfrac{dt}{2t+1}$, d'où $\dfrac{1}{2}\ln\left(\dfrac{4n+1}{2n+1}\right)\leq T_n-S_n\leq\dfrac{1}{2}\ln\left(\dfrac{4n-1}{2n-1}\right)$.
 
     Donc $\lim_{n\to+\infty}(T_n-S_n)=\frac{1}{2}\ln 2$. On en déduit $\lim_{n\to+\infty}T_n=\frac{3}{2}\ln 2$.
   \end{enumerate}}
@@ -43,9 +43,9 @@
     \item En procédant de façon analogue, retrouver la valeur de $\lim_{n\to+\infty}T_n$.
   \end{enumerate}}
   \reponse{\begin{enumerate}
-    \item $a_n=\frac{1}{2}u_n$ et $b_n=(u_{2n}-\frac{1}{2}u_n)$.
-    \item $S_n=b_n-a_n=(u_{2n}-\frac{1}{2}u_n)-\frac{1}{2}u_n=\ln(2n)+\gamma+\mathfrak{o}\left(1\right)-\ln n-\gamma+\mathfrak{o}\left(1\right)=\ln 2+\mathfrak{o}\left(1\right)$.
-    \item $T_n=b_{2n}-a_n=(u_{4n}-\frac{1}{2}u_{2n})-\frac{1}{2}u_n=\ln(4)-\frac{1}{2}\ln(2)+\mathfrak{o}\left(1\right)=\frac{3}{2}\ln(2)+\mathfrak{o}\left(1\right)$.
+    \item $A_n=\frac{1}{2}u_n$ et $B_n=u_{2n}-\frac{1}{2}u_n$.
+    \item $S_n=B_n-A_n=(u_{2n}-\frac{1}{2}u_n)-\frac{1}{2}u_n=\ln(2n)+\gamma+\mathfrak{o}\left(1\right)-\ln n-\gamma+\mathfrak{o}\left(1\right)=\ln 2+\mathfrak{o}\left(1\right)$.
+    \item $T_n=B_{2n}-A_n=(u_{4n}-\frac{1}{2}u_{2n})-\frac{1}{2}u_n=\ln(4)-\frac{1}{2}\ln(2)+\mathfrak{o}\left(1\right)=\frac{3}{2}\ln(2)+\mathfrak{o}\left(1\right)$.
   \end{enumerate}}
   \item \texte{\textbf{Partie B. Permutations de l'ordre des termes dans les séries à termes positifs}}
   \question{Soit $\sigma$ une permutation de $\N$, c'est-à-dire $\sigma:\N\to\N$ bijection. Montrer que $\lim_{n\to+\infty}\sigma(n)=+\infty$.}
@@ -94,7 +94,7 @@
 
   Or, pour toute permutation $\sigma$, on a $\sum_{k=0}^na_{\sigma(k)}=\sum_{k=0}^na_{\sigma(k)}^+-\sum_{k=0}^na_{\sigma(k)}^-$.
 
-  Donc $\sum_{n=0}^{+\infty}a_{\sigma(n)}=\sum_{n=0}^{+\infty}a_{\sigma(n)}^+-\sum_{n=0}^{+\infty}a_{\sigma(n)}^+=\sum_{n=0}^{+\infty}a_{\sigma(n)}^+-\sum_{n=0}^{+\infty}a_n^+=\sum_{n=0}^{+\infty}a_n^+-\sum_{n=0}^{+\infty}a_n$.}
+  Donc $\sum_{n=0}^{+\infty}a_{\sigma(n)}=\sum_{n=0}^{+\infty}a_{\sigma(n)}^+-\sum_{n=0}^{+\infty}a_{\sigma(n)}^-=\sum_{n=0}^{+\infty}a_n^+-\sum_{n=0}^{+\infty}a_n^-=\sum_{n=0}^{+\infty}a_n$.}
   \item \texte{\textbf{Partie C. Permutations de l'ordre des termes dans les séries semi-convergentes ($\bigstar$)}}
   \question{Soit une suite $(u_n)_{n\in\N}$ réelle positive telle que $\sum_{n=0}^{+\infty}u_n=+\infty$ et $\lim_{n\to+\infty}u_n=0$.
 

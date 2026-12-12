@@ -1,7 +1,7 @@
 % Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 03 bis (« Systèmes de numération »), exercice 1
 \uuid{80mb}
 \titre{Systèmes de numération : écriture en base b des entiers et des réels de [0, 1[}
-\auteur{PC*3 Louis-le-Grand}
+\auteur{PC*3 Louis-le-Grand ; Maxime Nguyen}
 \ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-12}
 \datecreate{2026-12-12}
 \niveau{L2}
@@ -186,11 +186,11 @@
   Soit $x\in[0,S]$, où $S=\sum_{n=0}^{+\infty}u_n$.
 
   Montrer qu'il existe une suite $(\varepsilon_n)_{n\in\N}\in\{0,1\}^\N$ telle que $x=\sum_{n=0}^{+\infty}\varepsilon_nu_n$.}
-  \reponse{On construit les $\varepsilon_n$ par récurrence forte. Posons $x_n=\sum_{k=1}^n\varepsilon_k\,\dfrac{1}{k}$, avec $x_0=0$.
+  \reponse{On construit les $\varepsilon_n$ par récurrence. Posons $x_n=\sum_{k=0}^n\varepsilon_ku_k$, avec $x_{-1}=0$, et $R_n=\sum_{k=n+1}^{+\infty}u_k$ (donc $R_{-1}=S$).
 
-  On définit alors $\varepsilon_n$ de la façon suivante : $\forall n\in\N^*$, $\varepsilon_n=\begin{cases}1\text{ si }x_{n-1}+q^n\leq x\\0\text{ si }x_{n-1}+q^n>x\end{cases}$
+  On définit alors $\varepsilon_n$ de la façon suivante : $\forall n\in\N$, $\varepsilon_n=\begin{cases}1\text{ si }x_{n-1}+u_n\leq x\\0\text{ si }x_{n-1}+u_n>x\end{cases}$
 
-  En utilisant $q^n\leq\sum_{k=n+1}^{+\infty}q^k$, on montre alors par récurrence sur $n\in\N$ que $x-\sum_{k=n+1}^{+\infty}q^k\leq x_n\leq x$.
+  On montre alors par récurrence sur $n\geq -1$ que $x-R_n\leq x_n\leq x$. C'est vrai pour $n=-1$ car $0\leq x\leq S$. Si $\varepsilon_n=1$, on a $x_n=x_{n-1}+u_n\leq x$ et $x_n\geq x-R_{n-1}+u_n=x-R_n$. Si $\varepsilon_n=0$, on a $x_n=x_{n-1}\leq x$ et $x_n>x-u_n\geq x-R_n$, en utilisant $u_n\leq R_n$.
 
   Par pincement, $\lim_{n\to+\infty}x_n=x$.}
 \end{enumerate}

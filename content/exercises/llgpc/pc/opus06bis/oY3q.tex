@@ -1,7 +1,7 @@
 % Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 06 bis (« Intégrales de Dirichlet »), exercice 1
 \uuid{oY3q}
 \titre{Intégrale de Dirichlet ∫ sin t/t = π/2 : trois méthodes par intégrales à paramètre}
-\auteur{PC*3 Louis-le-Grand}
+\auteur{PC*3 Louis-le-Grand ; Maxime Nguyen}
 \ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-12}
 \datecreate{2026-12-12}
 \niveau{L2}
@@ -36,11 +36,11 @@
   \reponse{\begin{enumerate}
     \item Par une IPP, $L(x)=\int_0^{+\infty}\dfrac{\phi(t)}{t^2}\,dt$, où $\phi(t)=\mathrm{Im}\left(\dfrac{e^{(i-x)t}-1}{i-x}\right)$.
 
-    On a $\phi(0)=0$, $\phi'(0)=\mathrm{Im}(1)=0$ et $\phi''(t)=\mathrm{Im}\left(-(i-x)e^{(i-x)t}\right)$.
+    On a $\phi(0)=0$, $\phi'(0)=\mathrm{Im}(1)=0$ et $\phi''(t)=\mathrm{Im}\left((i-x)e^{(i-x)t}\right)$.
 
-    Par l'inégalité de Taylor-Lagrange, on a $|\phi(t)|\leq\dfrac{1}{2}|i-x|=\sqrt{1+x^2}$.
+    Comme $|e^{(i-x)t}|=e^{-xt}\leq 1$, l'inégalité de Taylor-Lagrange donne $|\phi(t)|\leq\dfrac{t^2}{2}|i-x|=\dfrac{t^2}{2}\sqrt{1+x^2}$. D'autre part, $|\phi(t)|\leq\dfrac{2}{|i-x|}\leq 2$.
 
-    Soit $a>0$. On a $\forall x\in[0,a]$, $\dfrac{|\phi(t)|}{t^2}\leq\dfrac{\sqrt{1+a^2}}{t^2}$ intégrable sur $]0,+\infty[$. Donc $L$ continue en $0$.
+    Soit $a>0$. Pour tout $x\in[0,a]$ et tout $t>0$, $\dfrac{|\phi(t)|}{t^2}\leq\min\left(\dfrac{\sqrt{1+a^2}}{2},\dfrac{2}{t^2}\right)$, fonction de $t$ intégrable sur $]0,+\infty[$ et indépendante de $x$. Par continuité des intégrales à paramètre, $L$ est continue sur $[0,a]$ pour tout $a>0$, donc sur $[0,+\infty[$.
 
     Montrons que $L$ est de classe $C^1$ sur $]0,+\infty[$. Posons $f(t,x)=\dfrac{\sin t}{t}\,e^{-tx}$.
 
