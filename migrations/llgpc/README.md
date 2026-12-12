@@ -91,9 +91,13 @@ Exercices très modifiés (au moins 8 corrections, ou un raisonnement du
 corrigé réécrit) : Maxime Nguyen, qui a validé les corrections, y est
 co-auteur, `\auteur{PC*3 Louis-le-Grand ; Maxime Nguyen}` (TD 05 B, TD 06 B,
 Composition 03 second problème, Opus 02, 03 bis, 06 bis, 07, 10, 11 et 12).
-Comme seul Maxime Nguyen figure dans `content/authors.json`, openyourmath
-affiche pour ces 10 exercices sa licence CC BY-NC 4.0 ; les autres
-exercices llgpc n'en affichent aucune.
+`content/authors.json` a une entrée `llgpc` (« PC*3 Louis-le-Grand »,
+« Tous droits réservés », lien vers la page des devoirs) : les textes sont
+à l'enseignant, qui n'a pas publié de licence. Les exercices de la seule
+classe affichent donc « Tous droits réservés » sur openyourmath ; pour les
+10 exercices co-signés, les deux licences diffèrent et aucune n'est
+affichée (sans cette entrée, ils auraient pris la CC BY-NC 4.0 de Maxime
+Nguyen).
 
 Le même jour : module `Probabilité et statistique` remplacé par le module
 canonique `Probabilité` (TD 11 et 12), conformément à
