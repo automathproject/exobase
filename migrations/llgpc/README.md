@@ -71,9 +71,9 @@ Validation : `python3 tools/check_exercise_sources.py content/exercises/llgpc/pc
 signe, hypothèse ou notation qui rend l'énoncé ou le corrigé faux ou
 inintelligible) ont été corrigées dans les 63 exercices des TD 01 à 12, des
 Compositions 01 à 03 et des Opus 01 et 02 : 118 corrections dans 40
-exercices. Chaque exercice corrigé porte un second auteur,
-`\auteur{PC*3 Louis-le-Grand ; Claude (corrections)}` (le « ; » sépare
-plusieurs auteurs dans `openyourmath-v2/scripts/build-db.js`), et le champ
+exercices. Chaque exercice corrigé garde `\auteur{PC*3 Louis-le-Grand}` et
+porte le champ IA `\ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-12}`
+(format validé dans exobase#4 ; une IA n'est pas un auteur), et le champ
 `corrections` du manifeste décrit chaque correction. Les coquilles mineures
 (indices muets, renvois sans ambiguïté) restent telles quelles et listées dans
 `remarques` ; une remarque qui dit « conservée » est à lire avec le champ

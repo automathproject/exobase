@@ -13,7 +13,7 @@ Chaque fichier commence par une série de commandes de métadonnées avant `\con
 |---|---|---|
 | `\uuid{...}` | Identifiant unique de l'exercice. Le nom du fichier doit correspondre. | `\uuid{0C55}` |
 | `\titre{...}` | Titre court de l'exercice | `\titre{Loi normale}` |
-| `\auteur{...}` | Auteur (peut être vide si inconnu) | `\auteur{Maxime Nguyen}` |
+| `\auteur{...}` | Auteur(s), séparés par « ; » (peut être vide si inconnu) | `\auteur{Maxime Nguyen ; Quentin Liard}` |
 | `\datecreate{...}` | Date de création au format `YYYY-MM-DD` | `\datecreate{2024-12-01}` |
 | `\niveau{...}` | Niveau académique : `Terminale`, `L1`, `L2`, `L3` ou `M1` | `\niveau{L2}` |
 | `\module{...}` | Discipline | `\module{Probabilité et statistique}` |
@@ -28,6 +28,7 @@ Chaque fichier commence par une série de commandes de métadonnées avant `\con
 |---|---|
 | `\theme{...}` | Mots-clés thématiques libres |
 | `\duree{...}` | Durée estimée en minutes |
+| `\ia{...}` | Contribution d'une IA, répétable : `\ia{modèle et version ; rôle ; date}`, par exemple `\ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-05}`. Une IA n'est pas un auteur : elle ne figure ni dans `\auteur{}` ni dans `authors.json` et ne change pas la licence (exobase#4). |
 
 ### Champs spécifiques à exo7
 

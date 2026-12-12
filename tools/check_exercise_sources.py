@@ -28,6 +28,7 @@ TOP_LEVEL_COMMANDS = {
     "sousChapitre",
     "theme",
     "auteur",
+    "ia",
     "organisation",
     "video",
     "datecreate",
