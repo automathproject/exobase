@@ -2,6 +2,7 @@
 \uuid{HjXr}
 \titre{Matrices compagnons et endomorphismes cycliques : polynôme caractéristique, Gerschgorin, nilpotentes}
 \auteur{PC*3 Louis-le-Grand}
+\ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-12}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Algèbre}
@@ -16,7 +17,7 @@
 \texte{Une matrice compagnon est une matrice de la forme
 \[ A=\begin{pmatrix} 0 & 0 & \cdots & 0 & -a_0\\ 1 & 0 & \ddots & \vdots & -a_1\\ 0 & \ddots & \ddots & 0 & \vdots\\ \vdots & \ddots & 1 & 0 & -a_{n-2}\\ 0 & \cdots & 0 & 1 & -a_{n-1}\end{pmatrix}\in\mathcal{M}_n(\C). \]}
 \begin{enumerate}
-  \item \question{\textbf{Polynômes caractéristique}
+  \item \question{\textbf{Polynôme caractéristique}
 
   On considère $P_n(x)=\det(xI_n-A)$. Montrer que $P_n(x)=x^n+\sum_{k=0}^{n-1}a_kx^k$ de trois façons :
   \begin{enumerate}
@@ -71,7 +72,7 @@
 
     Posons $|x_p|=\max_{1\leq j\leq n}|x_j|$. Comme $X$ n'est pas nul, alors $|x_p|>0$.
 
-    En considérant la $p$-ième équation de $AX=0$, on a $a_{pp}x_p=\sum_{j\neq p}a_{pj}x_j$.
+    En considérant la $p$-ième équation de $AX=0$, on a $a_{pp}x_p=-\sum_{j\neq p}a_{pj}x_j$.
 
     Donc $|a_{pp}|\leq\sum_{j\neq p}|a_{pj}|\dfrac{|x_j|}{|x_p|}\leq\sum_{j\neq p}|a_{pj}|$. Ce qui contredit $|a_{pp}|>\sum_{j\neq p}|a_{pj}|$.
 
@@ -81,7 +82,7 @@
     Donc il existe $i\in\llbracket 1,n\rrbracket$ tel que $|\lambda-a_{ii}|\leq\sum_{j\neq i}|a_{ij}|$.
     \item On considère la matrice compagnon $A$ dont le polynôme caractéristique est $P_n$.
 
-    On a donc $\lambda\in\mathrm{Sp}(A)$. Par b), $|\lambda|\leq a_0$ ou $|\lambda|\leq 1+|a_1|$ ou \dots{} ou $|\lambda|\leq 1+|a_{n-2}|$ ou $|\lambda-a_{n-1}|\leq 1$.
+    On a donc $\lambda\in\mathrm{Sp}(A)$. Par b), $|\lambda|\leq|a_0|$ ou $|\lambda|\leq 1+|a_1|$ ou \dots{} ou $|\lambda|\leq 1+|a_{n-2}|$ ou $|\lambda-a_{n-1}|\leq 1$.
 
     On en déduit que dans tous les cas, on a bien : $|\lambda|\leq 1+\max_{0\leq k<n}|a_k|$.
   \end{enumerate}}
@@ -114,7 +115,7 @@
 
     \emph{Seconde preuve} : Il s'agit de prouver que tout endomorphisme diagonalisable $u\in\mathcal{L}(E)$ sur un $\C$-ev de dimension $n$ admettant $n$ valeurs propres distinctes est cyclique.
 
-    Considérons une base $\mathcal{B}=(e_1,e_2,\dots,e_n)$ de vecteurs propres de $u$, avec $u(x_i)=\lambda_ix_i$.
+    Considérons une base $\mathcal{B}=(e_1,e_2,\dots,e_n)$ de vecteurs propres de $u$, avec $u(e_i)=\lambda_ie_i$.
 
     Posons $x=e_1+e_2+\dots+e_n$. Alors $u^j(x)=\lambda_1^je_1+\lambda_2^je_2+\dots+\lambda_n^je_n$.
 
@@ -134,7 +135,7 @@
 
     Il existe $x\in E$ tel que $u^{n-1}(x)\neq 0$.
 
-    On vérifie aisément que $(u,u(x),\dots,u^{n-1}(x))$ est libre, donc est une base de $E$.
+    On vérifie aisément que $(x,u(x),\dots,u^{n-1}(x))$ est libre, donc est une base de $E$.
 
     En effet, supposons par l'absurde qu'il existe $(\alpha_0,\dots,\alpha_{n-1})$ non nul tel que $\sum_{j=0}^{n-1}\alpha_ju^j(x)=0$.
 
@@ -149,7 +150,7 @@
 
     Autrement dit, par le changement de base $P$, on se ramène au cas où $X=E_1$.
 
-    Donc $P^{-1}NP=A+E_1Z^T=\begin{pmatrix} z_1 & z_2 & \cdots & z_3 & z_n\\ 1 & 0 & \ddots & \vdots & 0\\ 0 & \ddots & \ddots & 0 & \vdots\\ \vdots & \ddots & 1 & 0 & 0\\ 0 & \cdots & 0 & 1 & 0\end{pmatrix}$, où $Z^T=\begin{pmatrix} z_1 & z_2 & \cdots & z_3 & z_n\end{pmatrix}$.
+    Donc $P^{-1}NP=A+E_1Z^T=\begin{pmatrix} z_1 & z_2 & \cdots & z_{n-1} & z_n\\ 1 & 0 & \ddots & \vdots & 0\\ 0 & \ddots & \ddots & 0 & \vdots\\ \vdots & \ddots & 1 & 0 & 0\\ 0 & \cdots & 0 & 1 & 0\end{pmatrix}$, où $Z^T=\begin{pmatrix} z_1 & z_2 & \cdots & z_{n-1} & z_n\end{pmatrix}$.
 
     La transposée est $\begin{pmatrix} z_1 & 1 & 0 & \cdots & 0\\ z_2 & 0 & \ddots & \vdots & 0\\ z_3 & \vdots & \ddots & 1 & \vdots\\ \vdots & 0 & 0 & 0 & 1\\ z_n & 0 & \cdots & 0 & 0\end{pmatrix}$ qui est semblable à $\begin{pmatrix} 0 & 0 & \cdots & 0 & z_n\\ 1 & 0 & \ddots & \vdots & z_{n-1}\\ 0 & \ddots & \ddots & 0 & \vdots\\ \vdots & \ddots & 1 & 0 & z_2\\ 0 & \cdots & 0 & 1 & z_1\end{pmatrix}$,
 

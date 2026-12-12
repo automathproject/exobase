@@ -2,6 +2,7 @@
 \uuid{Cywd}
 \titre{Intégrations par parties et transformation d'Abel : intégrales et séries semi-convergentes}
 \auteur{PC*3 Louis-le-Grand}
+\ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-12}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Analyse}
@@ -15,7 +16,7 @@
 \contenu{
 \texte{\emph{Rappel} : $f$ intégrable sur $[a,+\infty[$ ssi $\int_a^{+\infty}|f(t)|\,dt<+\infty$. Dans ce cas, $\int_a^{+\infty}f(t)\,dt$ est (absolument) convergente.
 
-\emph{Avertissement (selon le principe de précaution afin de prévénir une erreur fréquente et fatale)} : On ne peut pas prouver la convergence d'une intégrale par une simple majoration de $\left|\int_a^xg(t)\,dt\right|$ : en effet, la primitive $G:x\longmapsto\int_a^xg(t)\,dt$ peut être majorée sur $[a,+\infty[$ sans converger en $+\infty$ !!! (mais, si $g$ est positive, $G$ croît et converge ssi $G$ est majorée).}
+\emph{Avertissement (selon le principe de précaution afin de prévenir une erreur fréquente et fatale)} : On ne peut pas prouver la convergence d'une intégrale par une simple majoration de $\left|\int_a^xg(t)\,dt\right|$ : en effet, la primitive $G:x\longmapsto\int_a^xg(t)\,dt$ peut être majorée sur $[a,+\infty[$ sans converger en $+\infty$ !!! (mais, si $g$ est positive, $G$ croît et converge ssi $G$ est majorée).}
 \begin{enumerate}
   \item \texte{\textbf{Intégration par parties}
 
@@ -33,7 +34,7 @@
 
     On a $\lim_{x\to+\infty}[F(t)g(t)]_a^x=0$. D'autre part, $Fg'$ est intégrable, donc il existe a fortiori $\lim_{x\to+\infty}\int_a^xF(t)g'(t)\,dt$.
 
-    On en déduit qu'il existe $\lim_{n\to+\infty}\int_a^xf(t)g(t)\,dt$.
+    On en déduit qu'il existe $\lim_{x\to+\infty}\int_a^xf(t)g(t)\,dt$.
   \end{enumerate}}
   \item \question{Montrer que l'hypothèse $F$ bornée est vérifiée notamment dans les deux cas suivants :
   \begin{enumerate}
@@ -53,7 +54,7 @@
     En effet, toute fonction continue sur $[a,+\infty[$ et $T$-périodique est bornée (et atteint ses bornes).
   \end{enumerate}}
   \item \question{Justifier que pour tout $\alpha>0$, l'intégrale $\int_\pi^{+\infty}\dfrac{\sin t}{t^\alpha}\,dt$ existe.}
-  \reponse{On applique a) avec $g(t)=t^{-\alpha}$ et $f(t)=\sin t$.}
+  \reponse{On applique 1) avec $g(t)=t^{-\alpha}$ et $f(t)=\sin t$.}
   \item \question{($\bigstar$) On suppose $f$ est périodique de période $T$. Montrer que $\int_1^{+\infty}\dfrac{f(t)}{t}\,dt$ existe ssi $f$ est de moyenne nulle.}
   \indication{Poser $f(t)=m+g(t)$, où $m=\frac{1}{T}\int_0^Tf(t)\,dt$. Ainsi, $g$ est $T$-périodique de moyenne nulle. Utiliser 2) b).}
   \reponse{Toute fonction périodique $f$ de moyenne $m$ s'écrit $f(x)=m+f_0(x)$, où $f_0$ est $T$-périodique de moyenne nulle.
@@ -79,8 +80,8 @@
 
   En effet, posons $w_n=u_nA_n-\sum_{k=0}^{n-1}A_k(u_{k+1}-u_k)$. On a $w_0=a_0u_0$.
 
-  Et on a $w_{n+1}-w_n=(u_{n+1}A_{n+1}-u_nA_n)-A_n(u_{n+1}-u_n)=u_{n+1}(A_{n+1}-A_n)=u_{n+1}v_{n+1}$. D'où le résultat.}
-  \item \question{\emph{Régle d'Abel.}
+  Et on a $w_{n+1}-w_n=(u_{n+1}A_{n+1}-u_nA_n)-A_n(u_{n+1}-u_n)=u_{n+1}(A_{n+1}-A_n)=u_{n+1}a_{n+1}$. D'où le résultat.}
+  \item \question{\emph{Règle d'Abel.}
 
   On suppose que $(A_n)_{n\in\N}$ est bornée et que $(u_n)_{n\in\N}$ est réelle, \emph{décroissante et convergeant vers 0.}
 
@@ -100,7 +101,7 @@
   \emph{Remarque} : Le cas est connu lorsque $\theta=\pi$, puisqu'il s'agit de la série de Riemann alternée $\sum\dfrac{(-1)^n}{n^\alpha}$.
 
   \emph{Remarque} : En revanche, si $\theta=0$ modulo $2\pi$, la série converge ssi $\alpha>1$.}
-  \reponse{Soient $\theta\in\R\setminus 2\pi\Z$ et $\alpha>0$. On applique 2) avec $u_n=n^{-\alpha}$ et $a_n=e^{in\theta}$ (pour $n\geq 1$).
+  \reponse{Soient $\theta\in\R\setminus 2\pi\Z$ et $\alpha>0$. On applique 6) avec $u_n=n^{-\alpha}$ et $a_n=e^{in\theta}$ (pour $n\geq 1$).
 
   La suite $(u_n)_{n\in\N}$ est bien décroissante et converge vers $0$. Il reste à prouver que $(A_n)_{n\in\N}$ est bornée.
 
@@ -111,7 +112,7 @@
 
   Montrer que $\sum R_n$ converge ssi $\sum na_n$ converge, et que dans ce cas, $\sum_{n=0}^{+\infty}na_n=\sum_{n=0}^{+\infty}R_n$.}
   \indication{Montrer (par un calcul direct) que $\sum_{k=0}^nka_k=\sum_{k=0}^{n-1}R_k-nR_n$, et comparer $nR_n$ et $\sum_{k=n+1}^{+\infty}ka_k$.}
-  \reponse{L'idée est de faire une transformation d'Abel (avec $R_n=L-A_n$ et $u_n=1$). On peut refaire le calcul direct :
+  \reponse{L'idée est de faire une transformation d'Abel (avec $R_n=L-A_n$ et $u_n=n$). On peut refaire le calcul direct :
 
   On a $\sum_{k=0}^nka_k=\sum_{k=1}^nk(R_{k-1}-R_k)=\sum_{k=0}^{n-1}(k+1)R_k-\sum_{k=1}^nkR_k=\sum_{k=0}^{n-1}R_k-nR_n$.
 

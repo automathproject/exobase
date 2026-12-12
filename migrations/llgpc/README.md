@@ -77,8 +77,12 @@ porte le champ IA `\ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-12}`
 `corrections` du manifeste décrit chaque correction. Les coquilles mineures
 (indices muets, renvois sans ambiguïté) restent telles quelles et listées dans
 `remarques` ; une remarque qui dit « conservée » est à lire avec le champ
-`corrections`. Les Opus 03 à 16, transcrits par une autre exécution, ont reçu
-niveau et difficulté mais pas encore de corrections.
+`corrections`. Les Opus 03 à 16, transcrits par une autre exécution, ont été
+corrigés de la même façon le même jour : 130 corrections dans leurs 19
+exercices (au total, 248 corrections dans 59 exercices). Restent en l'état,
+faute d'intention univoque : Opus 03 bis C 2) (corrigé d'une version
+antérieure de l'énoncé), Opus 05 bis 11 a) et c), Opus 06 bis 2 a) (domination
+de φ), Opus 12 1 b) et 5), Opus 13 A 3 b), Opus 16 3) (renvoi « 2) b) »).
 
 Le même jour : module `Probabilité et statistique` remplacé par le module
 canonique `Probabilité` (TD 11 et 12), conformément à

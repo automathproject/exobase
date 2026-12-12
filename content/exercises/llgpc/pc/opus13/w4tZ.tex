@@ -2,6 +2,7 @@
 \uuid{w4tZ}
 \titre{Matrices stochastiques et modèle d'Ehrenfest ; polynômes de Bernstein et théorème de Weierstrass}
 \auteur{PC*3 Louis-le-Grand}
+\ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-12}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Probabilité}
@@ -34,10 +35,10 @@
 
     Montrer que toute valeur propre $\lambda\in\C$ de $A$ est de module $\leq 1$, c'est-à-dire vérifie $|\lambda|\leq 1$.
 
-    \emph{Indication} : Considérer $X$ vecteur propre non nul, et la $p$-ième ligne de $AX=\lambda X$, où $|x_p|=\max_{1\leq i\leq p}(|x_i|)$.
+    \emph{Indication} : Considérer $X$ vecteur propre non nul, et la $p$-ième ligne de $AX=\lambda X$, où $|x_p|=\max_{1\leq i\leq n}(|x_i|)$.
     \item On suppose de plus $a_{ii}>0$ pour tout $1\leq i\leq n$. Montrer que $1$ est la seule valeur propre de $A$ de module $1$.
 
-    \emph{Indication} : Considérer à nouveau $p$ tel que $|x_p|=\max_{1\leq i\leq p}(|x_i|)$. Et justifier que $|\lambda-a_{pp}|\leq\sum_{j\neq p}a_{pj}$.
+    \emph{Indication} : Considérer à nouveau $p$ tel que $|x_p|=\max_{1\leq i\leq n}(|x_i|)$. Et justifier que $|\lambda-a_{pp}|\leq\sum_{j\neq p}a_{pj}$.
   \end{enumerate}}
   \reponse{\begin{enumerate}
     \item Soit $X=(x_1,x_2,\dots,x_n)$ un vecteur propre de $A$ de valeur propre $\lambda$.
@@ -104,7 +105,7 @@
 
     On admet que le polynôme caractéristique de $B$ est scindé à racines simples, donc $B$ est diagonalisable et les sev propres sont des droites vectorielles. De plus, toute droite rencontre $\Delta$ en au plus un point. Donc il existe au plus un vecteur $Z\in\Delta$ invariant par $B$. Or, avec $z_i=2^{-M}\binom{M}{i}$, on a bien $z_i=\frac{1}{2}z_i+z_{i-1}\times\frac{M-i+1}{2M}+z_{i+1}\times\frac{i+1}{2M}$ et $\sum_{i=0}^Mz_i=1$.
 
-    En effet, on a d'une part $\binom{M}{i-1}\frac{M-i+1}{M}+\binom{M}{i-1}\frac{i+1}{M}=\binom{M-1}{i-1}+\binom{M-1}{i}=\binom{M}{i}$ et d'autre part $\sum_{i=0}^M\binom{M}{i}=2^M$.
+    En effet, on a d'une part $\binom{M}{i-1}\frac{M-i+1}{M}+\binom{M}{i+1}\frac{i+1}{M}=\binom{M-1}{i-1}+\binom{M-1}{i}=\binom{M}{i}$ et d'autre part $\sum_{i=0}^M\binom{M}{i}=2^M$.
 
     D'où l'existence et l'unicité de $Z$.
     \item On considère une base $(Z,Z_1,\dots,Z_M)$ composée de vecteurs propres de $B$.
@@ -142,7 +143,7 @@
 
     On en déduit $\lim_{n\to+\infty}E(Y_n)=0$.
 
-    Comme $|E(f(X_n)-f(\mu))|\leq E(Y_n)$, alors $\lim_{n\to+\infty}E(f(X_n)=E(f(\mu))=f(\mu)$.
+    Comme $|E(f(X_n)-f(\mu))|\leq E(Y_n)$, alors $\lim_{n\to+\infty}E(f(X_n))=f(\mu)$.
   \end{enumerate}}
   \item \question{\textbf{Dans la suite,} pour tout $n\in\N^*$, on considère une v.a. $X_n$ à valeurs dans $[0,1]$ telle que
   \[ \forall k\in\{0,1,2,\dots,n\},\quad P\left(X_n=\frac{k}{n}\right)=\binom{n}{k}t^k(1-t)^{n-k} \]
@@ -159,9 +160,9 @@
   \end{enumerate}}
   \reponse{On a $X_n=\dfrac{1}{n}S_n$, où $S_n$ suit une loi binomiale $\mathcal{B}(n,t)$ à valeurs dans $\llbracket 0,n\rrbracket$.
 
-  Donc $E(X_n)=\dfrac{1}{n}E(S_n)=t$ et $V(S_n)=\dfrac{1}{n^2}V(S_n)=\dfrac{nt(1-t)}{n^2}=\dfrac{t(1-t)}{n}$.
+  Donc $E(X_n)=\dfrac{1}{n}E(S_n)=t$ et $V(X_n)=\dfrac{1}{n^2}V(S_n)=\dfrac{nt(1-t)}{n^2}=\dfrac{t(1-t)}{n}$.
   \begin{enumerate}
-    \item Par Bienaymé-Tchebychev, on a donc $P(|X_n-t|>\alpha)\leq\dfrac{t(1-t)}{n\sigma^2}$.
+    \item Par Bienaymé-Tchebychev, on a donc $P(|X_n-t|>\alpha)\leq\dfrac{t(1-t)}{n\alpha^2}$.
     \item On a $P_n(t)=E(f(X_n))$.
 
     La suite $(X_n)_{n\in\N}$ converge en probabilité vers la fonction constante $t$.

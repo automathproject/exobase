@@ -2,6 +2,7 @@
 \uuid{ctNL}
 \titre{Théorème de Poincaré : champs de gradients et jacobienne symétrique sur Rⁿ}
 \auteur{PC*3 Louis-le-Grand}
+\ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-12}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Analyse}
@@ -21,7 +22,7 @@
     \item Déterminer les fonctions $f$ vérifiant $\dfrac{\partial f}{\partial x_j}(x)=0$ pour tout $j\in\llbracket 1,n\rrbracket$ et $x\in\R^n$.
     \item On suppose $f$ de classe $C^2$.
 
-    Montrer que $\dfrac{\partial^2f}{\partial x_i\partial x_j}(x)=0$ pour tout $(i,j)\in\llbracket 1,n\rrbracket^2$ et $x\in\R^n$ ssi il existe $v\in\R^n$ tels que
+    Montrer que $\dfrac{\partial^2f}{\partial x_i\partial x_j}(x)=0$ pour tout $(i,j)\in\llbracket 1,n\rrbracket^2$ et $x\in\R^n$ ssi il existe $v\in\R^n$ et $b\in\R$ tels que
     \[ \forall x\in\R^n,\ f(x)=v\cdot x+b \]
   \end{enumerate}}
   \reponse{\begin{enumerate}
@@ -33,7 +34,7 @@
     Réciproquement, toute fonction $f$ constante convient. Les solutions sont donc les solutions constantes.
     \item Supposons $\dfrac{\partial^2f}{\partial x_i\partial x_j}(x)=0$ pour tout $(i,j)\in\llbracket 1,n\rrbracket^2$ et $x\in\R^n$.
 
-    Par a), les $\dfrac{\partial f}{\partial x_j}$ sont constantes. Donc il existe $v\in\R^n$ tel que $\forall x$, $\nabla f(x)=v$.
+    Par b), les $\dfrac{\partial f}{\partial x_j}$ sont constantes. Donc il existe $v\in\R^n$ tel que $\forall x$, $\nabla f(x)=v$.
 
     Donc $f(x)=f(0)+\int_0^1v\cdot x\,dt=f(0)+v\cdot x$.
 
@@ -53,7 +54,7 @@
   Si on suppose toutes les dérivées partielles de $f$ d'ordre 2 nulles, on a $\varphi''(t)=0$.
 
   Donc $\varphi(1)=\varphi(0)+\varphi'(0)$, c'est-à-dire $f(x)=f(0)+df(0)\cdot x$. Donc $f$ est affine.}
-  \item \question{($\bigstar$) On reprend les notations de b) et on suppose désormais $f$ de classe $C^2$.
+  \item \question{($\bigstar$) On reprend les notations de 2) et on suppose désormais $f$ de classe $C^2$.
 
   a) On suppose que pour tout $x\in\R^n$, la matrice $J(x)$ est antisymétrique.
 
@@ -75,7 +76,7 @@
     \item On suppose qu'il existe $U:\R^n\to\R$ de classe $C^2$ telle que $\forall i\in\llbracket 1,n\rrbracket$, $f_i(x)=\dfrac{\partial U}{\partial x_i}(x)$, c'est-à-dire
     \[ f(x)=\nabla U(x) \]
     Montrer que pour tout $x\in\R^n$,$J(x)$ est symétrique.
-    \item On souhaite prouver la réciproque de a), appelé théorème de Poincaré.
+    \item On souhaite prouver la réciproque de a), appelée théorème de Poincaré.
 
     On suppose donc que pour tout $x\in\R^n$, la matrice $J(x)$ est symétrique.
 
@@ -96,9 +97,9 @@
 
     En effet, la dérivée de $x_j\longmapsto f_i(tx)=f_i(tx_1,\dots,tx_n)$ est $t\dfrac{\partial f_i}{\partial x_j}(tx_1,\dots,tx_n)$.
 
-    Et on utilise la dérivée des intégrales à paramètre (dérivation sous la signe $\int$).
+    Et on utilise la dérivée des intégrales à paramètre (dérivation sous le signe $\int$).
 
-    On obtient donc $\dfrac{\partial U}{\partial x_j}(x)=\int_0^1f_j(tx)\,dt+x_i\,\sum_{i=1}^n\int_0^1t\,\dfrac{\partial f_j}{\partial x_i}(tx)\,dt=\int_0^1f_j(tx)\,dt+\int_0^1\sum_{i=1}^nt\,x_i\,\dfrac{\partial f_j}{\partial x_i}(tx)\,dt$.
+    On obtient donc $\dfrac{\partial U}{\partial x_j}(x)=\int_0^1f_j(tx)\,dt+\sum_{i=1}^nx_i\int_0^1t\,\dfrac{\partial f_j}{\partial x_i}(tx)\,dt=\int_0^1f_j(tx)\,dt+\int_0^1\sum_{i=1}^nt\,x_i\,\dfrac{\partial f_j}{\partial x_i}(tx)\,dt$.
 
     On reconnaît dans le terme $\sum_{i=1}^nx_i\,\dfrac{\partial f_j}{\partial x_i}(tx)$ la dérivée $\varphi'(t)$ de l'application $\varphi(t)=f_j(tx)$.
 

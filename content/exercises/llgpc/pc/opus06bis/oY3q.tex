@@ -2,6 +2,7 @@
 \uuid{oY3q}
 \titre{Intégrale de Dirichlet ∫ sin t/t = π/2 : trois méthodes par intégrales à paramètre}
 \auteur{PC*3 Louis-le-Grand}
+\ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-12}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Analyse}
@@ -20,7 +21,7 @@
     \item Montrer que pour tout $\beta>1$, $\int_0^{+\infty}\sin(t^\beta)\,dt$ converge.
   \end{enumerate}}
   \reponse{\begin{enumerate}
-    \item $\int_\varepsilon^A\dfrac{\sin t}{t}\,dt=\left[\dfrac{1-\cos t}{t}\right]_e^A+\int_e^A\dfrac{1-\cos t}{t^2}\,dt$ qui converge vers l'intégrale abs cv $\int_0^{+\infty}\dfrac{1-\cos t}{t^2}\,dt$.
+    \item $\int_\varepsilon^A\dfrac{\sin t}{t}\,dt=\left[\dfrac{1-\cos t}{t}\right]_\varepsilon^A+\int_\varepsilon^A\dfrac{1-\cos t}{t^2}\,dt$ qui converge vers l'intégrale abs cv $\int_0^{+\infty}\dfrac{1-\cos t}{t^2}\,dt$.
     \item Comme au a), on montre que $\int_\varepsilon^A\dfrac{\sin t}{t^\alpha}\,dt$ cv et que $\int_0^{+\infty}\dfrac{\sin t}{t^\alpha}\,dt=\alpha\int_0^{+\infty}\dfrac{1-\cos t}{t^{\alpha+1}}\,dt$.
     \item Avec $t=u^{1/\beta}$ bijection $C^1$ de $]0,+\infty[$ sur $]0,+\infty[$, $\int_0^{+\infty}\sin(t^\beta)\,dt=\dfrac{1}{\beta}\int_0^{+\infty}\dfrac{\sin u}{u^{1-1/\beta}}\,du$.
   \end{enumerate}}
@@ -47,7 +48,7 @@
     \item On a $\left|\dfrac{\sin t}{t}\,e^{-tx}\right|\leq e^{-tx}$, donc $|L(x)|\leq\int_0^{+\infty}e^{-tx}\,dt=\dfrac{1}{x}$, donc $\lim_{x\to+\infty}L(x)=0$.
     \item On a $\forall x>0$, $L'(x)=-\int_0^{+\infty}\sin(t)\,e^{-tx}\,dt=-\mathrm{Im}\left(\int_0^{+\infty}e^{-t(x-i)}\,dt\right)=-\mathrm{Im}\left(\dfrac{1}{x-i}\right)=-\dfrac{1}{1+x^2}$.
 
-    Donc $L(x)=K-\arctan(x)$. Comme $\lim_{n\to+\infty}L=0$, alors $K=\dfrac{\pi}{2}$.
+    Donc $L(x)=K-\arctan(x)$. Comme $\lim_{x\to+\infty}L(x)=0$, alors $K=\dfrac{\pi}{2}$.
 
     D'où $\forall x>0$, $L(x)=\dfrac{\pi}{2}-\arctan(x)=\arctan\left(\dfrac{1}{x}\right)$.
     \item Comme $L$ continue en $0$, $L(0)=\lim_{0^+}L=\dfrac{\pi}{2}$.
@@ -58,20 +59,20 @@
     \item Montrer que $f$ est continue sur $[0,+\infty[$ et que $\lim_{x\to+\infty}f(x)=0$.
     \item Montrer que $f$ est de classe $C^2$ sur $]0,+\infty[$ et que $\forall x>0$, $f''(x)+f(x)=\dfrac{1}{x}$.
     \item On pose $\forall x>0$, $g(x)=\int_0^{+\infty}\dfrac{e^{-tx}}{1+t^2}\,dt$. Montrer que $\forall x>0$, $g''(x)+g(x)=\dfrac{1}{x}$.
-    \item Montrer que $\forall x>0$, $y(x)=f(x)$. En déduire $\int_0^{+\infty}\dfrac{\sin t}{t}\,dt=\dfrac{\pi}{2}$.
+    \item Montrer que $\forall x>0$, $g(x)=f(x)$. En déduire $\int_0^{+\infty}\dfrac{\sin t}{t}\,dt=\dfrac{\pi}{2}$.
   \end{enumerate}}
   \reponse{\begin{enumerate}
     \item $\int_0^{+\infty}\dfrac{\sin t}{x+t}\,dt=\int_x^{+\infty}\dfrac{\sin(t-x)}{t}\,dt=\cos(x)\int_x^{+\infty}\dfrac{\sin(t)}{t}\,dt-\sin(x)\int_x^{+\infty}\dfrac{\cos(t)}{t}\,dt$.
     \item $\int_0^{+\infty}\dfrac{\sin t}{x+t}\,dt=\int_0^{+\infty}\dfrac{1-\cos t}{(x+t)^2}\,dt$.
 
-    On conclut en utilisant la fonction de domination $\varphi(t)=\dfrac{1-\cos t}{t^2}$. intégrable sur $]0,+\infty[$.
+    On conclut en utilisant la fonction de domination $\varphi(t)=\dfrac{1-\cos t}{t^2}$, intégrable sur $]0,+\infty[$.
     \item Posons $f(t,x)=\dfrac{\sin t}{x+t}$. On a $\dfrac{\partial f}{\partial x}(t,x)=-\dfrac{\sin t}{(x+t)^2}$ et $\dfrac{\partial^2f}{\partial x^2}(t,x)=\dfrac{2\sin t}{(x+t)^3}$.
 
     Par deux IPP, on a $f''(x)=\int_0^{+\infty}\dfrac{2\sin t}{(x+t)^3}\,dt=\left[-\dfrac{\sin t}{(x+t)^2}\right]_0^{+\infty}+\left[-\dfrac{\cos t}{x+t}\right]_0^{+\infty}-\int_0^{+\infty}\dfrac{\sin t}{x+t}\,dt$.
 
     Donc $\forall x>0$, $f''(x)+f(x)=\dfrac{1}{x}$.
 
-    \emph{Autre méthode} : On utilise a) et on dérivé deux fois avec Leibniz.
+    \emph{Autre méthode} : On utilise a) et on dérive deux fois avec Leibniz.
     \item Les théorèmes sur les intégrales paramétrées permettent de prouver que $g$ est continue sur $[0,+\infty[$, de classe $C^2$ sur $]0,+\infty[$, et que $\forall x>0$, $g''(x)=\int_0^{+\infty}\dfrac{t^2e^{-tx}}{1+t^2}\,dt$.
 
     On a $\forall x>0$, $g''(x)+g(x)=\int_0^{+\infty}e^{-tx}\,dt=\dfrac{1}{x}$.

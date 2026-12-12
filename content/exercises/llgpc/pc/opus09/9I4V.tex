@@ -2,6 +2,7 @@
 \uuid{9I4V}
 \titre{Polynômes orthogonaux : récurrence à trois termes, polynômes de Legendre, racines simples}
 \auteur{PC*3 Louis-le-Grand}
+\ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-12}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Algèbre}
@@ -24,7 +25,7 @@
   \item \question{\begin{enumerate}
     \item Soit $n\geq 1$. En utilisant $(XP\mid Q)=(P\mid XQ)$, montrer qu'il existe $(\alpha,\beta,\gamma)\in\R^3$ tel que
     \[ XB_n=\gamma B_{n+1}+\alpha B_n+\beta B_{n-1}. \]
-    \emph{Indication} : Ecrire $XB_n$ dans la base orthogonale de $\R_{n+1}[X].(B_0,B_1,\dots,B_n,B_{n+1})$ et exprimer les coordonnées en fonctions notamment des produits scalaires $(XB_n\mid B_k)$. Puis utiliser le fait que $(B_n\mid XB_k)=0$ pour $k\leq n-2$.
+    \emph{Indication} : Ecrire $XB_n$ dans la base orthogonale de $\R_{n+1}[X]$ : $(B_0,B_1,\dots,B_n,B_{n+1})$ et exprimer les coordonnées en fonction notamment des produits scalaires $(XB_n\mid B_k)$. Puis utiliser le fait que $(B_n\mid XB_k)=0$ pour $k\leq n-2$.
     \item Justifier que $\gamma=1$. Ainsi, la suite $(B_n)_{n\in\N}$ vérifie une relation de récurrence d'ordre 2 de la forme
     \[ B_{n+1}=(X-\alpha)B_n-\beta B_{n-1} \]
     \emph{Remarque} : Ici, $\alpha$ et $\beta$ dépendent en général de $n$.
@@ -41,17 +42,17 @@
 
     Donc $XB_n=\sum_{k=0}^{n+1}\dfrac{(B_k\mid XB_n)}{(B_k\mid B_k)}\,B_k$.
 
-    Or, on a $(B_k\mid XB_n)=(XB_k\mid B_n)=0$, pour tout $k<n-2$, car $\deg(XB_k)\leq n-1$ et $B_n\in\R_{n-1}[X]^\perp$.
+    Or, on a $(B_k\mid XB_n)=(XB_k\mid B_n)=0$, pour tout $k\leq n-2$, car $\deg(XB_k)\leq n-1$ et $B_n\in\R_{n-1}[X]^\perp$.
 
     Donc $XB_n\in\Vect(B_{n-1},B_n,B_{n+1})$.
-    \item $\alpha=1$ car $B_{n+1}$ et $XB_n$ sont unitaires de degré $n+1$.
+    \item $\gamma=1$ car $B_{n+1}$ et $XB_n$ sont unitaires de degré $n+1$.
     \item On pose $C_n(X)=(-1)^nB_n(-X)$.
 
     On vérifie que $(C_n)_{n\in\N}$ vérifie les mêmes propriétés que $(B_n)_{n\in\N}$ :
 
     Le polynôme $C_n$ est unitaire, de degré $n$, et les polynômes $C_n$ sont deux à deux orthogonaux, car
-    \[ (C_n\mid C_m)=\int_{-a}^{+a}C_n(x)C_m(x)\,\omega(x)\,dx=(-1)^{n+m}\int_{-a}^{+a}B_n(-x)B_m(-x)\,\omega(-x)\,dx \]
-    Le changement de variable $y=-x$ donne $(C_n\mid C_m)=(-1)^{n+m}\int_{-a}^{+a}B_n(y)B_m(y)\,\omega(y)\,dy=(-1)^{n+m}(B_n\mid B_m)$.
+    \[ (C_n\mid C_m)=\int_{-b}^{+b}C_n(x)C_m(x)\,\omega(x)\,dx=(-1)^{n+m}\int_{-b}^{+b}B_n(-x)B_m(-x)\,\omega(-x)\,dx \]
+    Le changement de variable $y=-x$ donne $(C_n\mid C_m)=(-1)^{n+m}\int_{-b}^{+b}B_n(y)B_m(y)\,\omega(y)\,dy=(-1)^{n+m}(B_n\mid B_m)$.
   \end{enumerate}}
   \item \texte{\textbf{Polynômes de Legendre.}}
   \question{On considère sur $\R[X]$ le produit scalaire $(P\mid Q)=\int_{-1}^{+1}P(t)Q(t)\,dt$.
@@ -91,7 +92,7 @@
   \end{enumerate}}
   \item \texte{\textbf{Retour au cas général}}
   \question{Montrer que $B_n$ est scindé à racines simples sur $]a,b[$.}
-  \indication{On note $x_1,\dots,x_r$ les racines distinctes d'ordre impair sur $]a,b[$. Cconsidérer $P(t)=\prod_{i=1}^r(t-x_i)$.}
+  \indication{On note $x_1,\dots,x_r$ les racines distinctes d'ordre impair sur $]a,b[$. Considérer $P(t)=\prod_{i=1}^r(t-x_i)$.}
   \reponse{$B_n(t)P(t)$ de signe constant sur $]a,b[$, car ses racines sont toutes d'ordre pair.
 
   Comme $B_nP$ n'est pas identiquement nul, alors $(B_n\mid P)\neq 0$, donc $r=\deg P\geq n$.

@@ -2,6 +2,7 @@
 \uuid{80mb}
 \titre{Systèmes de numération : écriture en base b des entiers et des réels de [0, 1[}
 \auteur{PC*3 Louis-le-Grand}
+\ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-12}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Algèbre}
@@ -36,7 +37,7 @@
 
   \emph{Variante} : On suppose par l'absurde $(\varepsilon_0,\dots,\varepsilon_{p-1})\neq(\varepsilon_0',\dots,\varepsilon_{p-1}')$.
 
-  On considère $m=\max\{k\mid\varepsilon_k\neq 0\}$. On a alors $(\varepsilon_m-\varepsilon_m')\,2^m=\sum_{k=0}^{m-1}(\varepsilon_k'-\varepsilon_k)\,2^k$.
+  On considère $m=\max\{k\mid\varepsilon_k\neq\varepsilon_k'\}$. On a alors $(\varepsilon_m-\varepsilon_m')\,2^m=\sum_{k=0}^{m-1}(\varepsilon_k'-\varepsilon_k)\,2^k$.
 
   On a $|\varepsilon_m-\varepsilon_m'|=1$ et $|\varepsilon_k'-\varepsilon_k|\leq 1$, d'où une contradiction, car $2^m>\sum_{k=0}^{m-1}2^k=2^m-1$.
 
@@ -48,7 +49,7 @@
   On peut alors conclure en utilisant la propriété précédente.}
   \question{\textbf{Généralisation :} Soit un entier naturel $b\geq 2$. On pose $\llbracket b\rrbracket=\{0,1,\dots,b-1\}$.
 
-  Montrer que tout entier $N$ vérifiant $0\leq N<b^p$, il existe un unique $p$-uplet $(\varepsilon_0,\dots,\varepsilon_{p-1})$ tel que
+  Montrer que pour tout entier $N$ vérifiant $0\leq N<b^p$, il existe un unique $p$-uplet $(\varepsilon_0,\dots,\varepsilon_{p-1})$ tel que
   \[ N=\sum_{k=0}^{p-1}\varepsilon_k\,b^k\text{ , avec }\varepsilon_k\in\llbracket b\rrbracket\text{ pour tout }k \]}
   \reponse{(\emph{existence}) On raisonne par récurrence sur $p$. La propriété est immédiate pour $p=0$ et $1$.
 
@@ -66,14 +67,14 @@
 
   \emph{Autre solution} (conseillée) :
 
-  Supposons par l'absurde $N=\sum_{k=0}^{p-1}\varepsilon_k\,b^k=\sum_{k=0}^{p-1}\varepsilon_k'\,b^k$, avec $(\varepsilon_k)_{0\leq k<p}$ et $(\varepsilon_n')_{0\leq k<p}$ distincts.
+  Supposons par l'absurde $N=\sum_{k=0}^{p-1}\varepsilon_k\,b^k=\sum_{k=0}^{p-1}\varepsilon_k'\,b^k$, avec $(\varepsilon_k)_{0\leq k<p}$ et $(\varepsilon_k')_{0\leq k<p}$ distincts.
 
   Il existe donc $q=\max\{k\in\llbracket 0,p-1\rrbracket\mid\varepsilon_k\neq\varepsilon_k'\}$. Ainsi, $\sum_{k=0}^q(\varepsilon_k-\varepsilon_k')\,b^k=0$.
 
   On a alors $\left|\varepsilon_q-\varepsilon_q'\right|b^q=\left|\sum_{k=0}^{q-1}(\varepsilon_k-\varepsilon_k')b^k\right|\leq\sum_{k=0}^{q-1}(b-1)b^k=b^q-1$, ce qui contredit $\left|\varepsilon_q-\varepsilon_q'\right|\geq 1$.}
   \item \question{\textbf{Culturel :} On peut généraliser les décompositions précédentes.
 
-  Considérons une suite d'entiers naturels $(a_n)_{n\geq 1}$ tels que $\forall n\in\N$, $a_n\geq 2$. On pose $B_n=a_1\dots a_n$.
+  Considérons une suite d'entiers naturels $(a_n)_{n\geq 1}$ tels que $\forall n\in\N^*$, $a_n\geq 2$. On pose $B_n=a_1\dots a_n$.
 
   Soit $p\in\N$. Montrer que tout entier $N\in\llbracket B_p\rrbracket$ s'écrit de façon unique sous la forme
   \[ N=\sum_{k=0}^{p-1}\varepsilon_k\,B_k,\text{ avec }\varepsilon_k\in\llbracket a_{k+1}\rrbracket\text{ pour tout }k \]
@@ -121,9 +122,9 @@
 
   Il existe nécessairement $p$ tel que $\varepsilon_p=0$, car sinon, $x$ vaudrait $1$.
 
-  Donc il existe $p=\max\{k\in\N\mid\varepsilon_k=0\}$. On a alors $\varepsilon_p=0$ et $\sum_{n=p+1}^{+\infty}\varepsilon_n=\dfrac{1}{2^p}$.
+  Donc il existe $p=\max\{k\in\N\mid\varepsilon_k=0\}$. On a alors $\varepsilon_p=0$ et $\sum_{n=p+1}^{+\infty}\dfrac{\varepsilon_n}{2^n}=\dfrac{1}{2^p}$.
 
-  Donc $x=\sum_{n=0}^{p-1}\dfrac{\varepsilon_p}{2^n}+\dfrac{1}{2^p}$.
+  Donc $x=\sum_{n=0}^{p-1}\dfrac{\varepsilon_n}{2^n}+\dfrac{1}{2^p}$.
 
   Ainsi, on obtient l'écriture de $x$ avec une suite $(\varepsilon_n)_{n\in\N^*}$ non stationnaire en $1$ (et stationnaire en $0$).
 
@@ -131,7 +132,7 @@
   \[ x=\sum_{n=1}^{+\infty}\frac{\varepsilon_n}{2^n}=\sum_{n=1}^{+\infty}\frac{\varepsilon_n'}{2^n} \]
   où $(\varepsilon_n)_{n\in\N^*}$ et $(\varepsilon_n')_{n\in\N^*}$ sont des suites distinctes à valeurs dans $\{0,1\}$ et non stationnaires en $1$.
 
-  Il existe un plus petit entier $p$ tel que $\varepsilon_p\neq\varepsilon_p'$. Quitte à permuter, on peut supposer $\varepsilon_n=0$ et $\varepsilon_n'=1$.
+  Il existe un plus petit entier $p$ tel que $\varepsilon_p\neq\varepsilon_p'$. Quitte à permuter, on peut supposer $\varepsilon_p=0$ et $\varepsilon_p'=1$.
 
   On a donc $\sum_{n=p+1}^{+\infty}\dfrac{\varepsilon_n}{2^n}=\dfrac{1}{2^p}+\sum_{n=p+1}^{+\infty}\dfrac{\varepsilon_n'}{2^n}$.
 
@@ -168,9 +169,9 @@
 
   - De plus, on ne peut pas avoir tous les termes $\varepsilon_n=1$ positifs pour tout $m\in\N$.
 
-  Sinon, on aurait $x_{p+m}=x_p-\sum_{k=1}^m\dfrac{1}{p+k}$.
+  Sinon, on aurait $x_{p+m}=x_p+\sum_{k=1}^m\dfrac{1}{p+k}$.
 
-  Comme la série $\sum\dfrac{1}{n}$ diverge, il existe $m$ assez grand tel que $x_{p+m}<x$. D'où contradiciton.
+  Comme la série $\sum\dfrac{1}{n}$ diverge, il existe $m$ assez grand tel que $x_{p+m}>x$. D'où contradiction.
 
   - De même, toute suite consécutive de termes négatifs est nécessairement croissante et finie.
 

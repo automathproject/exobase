@@ -2,6 +2,7 @@
 \uuid{h9fg}
 \titre{Fonction caractéristique d'une variable aléatoire à valeurs dans N et théorème de Lévy ; événements rares}
 \auteur{PC*3 Louis-le-Grand}
+\ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-12}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Probabilité}
@@ -87,7 +88,7 @@ On définit sa fonction caractéristique $\phi_X:\R\to\C$ par $\forall t\in\R$, 
 
   Soit $\lambda>0$. On suppose \emph{connue} la propriété suivante : Pour tout $z\in\C$, $\lim_{n\to+\infty}\left(1+\dfrac{z}{n}+\mathfrak{o}\left(\dfrac{1}{n}\right)\right)^n=e^z$.
 
-  Pour $n\in\N^*$, on considère $S_n=X_{1,n}+X_{2,n}\dots+X_{n,n}$ une somme de $n$ variables indépendantes et de même loi.
+  Pour $n\in\N^*$, on considère $S_n=X_{1,n}+X_{2,n}+\dots+X_{n,n}$ une somme de $n$ variables indépendantes et de même loi.
 
   Dans chacun des trois cas suivants, expliciter sans justification la série génératrice $G_{S_n}(z)$ de $S_n$, et montrer que
   \[ \forall k\in\N,\quad\lim_{n\to+\infty}P(S_n=k)=\frac{\lambda^k}{k!}e^{-\lambda} \]
@@ -97,7 +98,7 @@ On définit sa fonction caractéristique $\phi_X:\R\to\C$ par $\forall t\in\R$, 
     \item Pour $n$ assez grand, les $X_{i,n}$ suivent la loi géométrique de paramètre $\left(1-\dfrac{\lambda}{n}\right)$ : $\forall k\in\N$, $P(X_{i,n}\geq k)=\left(\dfrac{\lambda}{n}\right)^k$.
   \end{enumerate}}
   \reponse{\begin{enumerate}
-    \item Pour $n$ assez grand, $G_{S_n}(z)=\left(1-\dfrac{\lambda}{n}+\dfrac{\lambda}{n}z\right)^n=\left(1+\dfrac{\lambda}{n}(z-1)\right)^n$. Donc $\lim_{n\to+\infty}G_n(z)=e^{\lambda(z-1)}$.
+    \item Pour $n$ assez grand, $G_{S_n}(z)=\left(1-\dfrac{\lambda}{n}+\dfrac{\lambda}{n}z\right)^n=\left(1+\dfrac{\lambda}{n}(z-1)\right)^n$. Donc $\lim_{n\to+\infty}G_{S_n}(z)=e^{\lambda(z-1)}$.
 
     En considérant une variable $Y$ qui suit une loi de Poisson $\mathcal{P}(\lambda)$, on a bien $\forall z\in\C$, $\lim_{n\to+\infty}G_{S_n}(z)=G_Y(z)$.
 

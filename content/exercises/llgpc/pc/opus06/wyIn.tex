@@ -2,6 +2,7 @@
 \uuid{wyIn}
 \titre{Intégrales dépendant d'un paramètre : convergence dominée, Dirichlet, Frullani, ∫ sin t/(x + t), ∫ u/(eᵘ − 1)}
 \auteur{PC*3 Louis-le-Grand}
+\ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-12}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Analyse}
@@ -55,7 +56,7 @@
   On en conclut que $L(x)\sim\sqrt{\dfrac{\pi}{x}}$ en $x=0^+$.}
   \item \texte{\textbf{Exercice B. Calcul de l'intégrale de Dirichlet.} On pose $f(x)=\int_0^{+\infty}\dfrac{1-\cos t}{t^2}\,e^{-xt}\,dt$.}
   \question{Justifier que $\sup_{t>0}\left(\dfrac{1-\cos t}{t}\right)\leq 1$ et que $\sup_{t>0}\left(\dfrac{1-\cos t}{t^2}\right)=\dfrac{1}{2}$.}
-  \reponse{- On applique l'inégalité des accroissement finis : $\forall t\geq 0$, $1-\cos t\leq t\,\sup(|\cos'|)=t$.
+  \reponse{- On applique l'inégalité des accroissements finis : $\forall t\geq 0$, $1-\cos t\leq t\,\sup(|\cos'|)=t$.
 
   Ainsi $\forall t>0$, $\left(\dfrac{1-\cos t}{t}\right)\leq 1$. Donc $\sup_{t>0}\left(\dfrac{1-\cos t}{t}\right)$ existe et est $\leq 1$.
 
@@ -83,7 +84,7 @@
 
   - Propriété de domination : Pour $a>0$, on a $\forall x\in[a,+\infty[$,
   \[ \left|\frac{\partial^2g}{\partial x^2}(x,t)\right|\leq\varphi(t)=2e^{-at}\text{, et }\varphi\text{ est bien intégrable sur }]0,+\infty[ \]
-  On en déduit que $f$ est de classe $C^2$ sur $[0,+\infty[$, et que $\forall x>0$, $f''(x)=\int_0^{+\infty}(1-\cos t)e^{-xt}$.
+  On en déduit que $f$ est de classe $C^2$ sur $]0,+\infty[$, et que $\forall x>0$, $f''(x)=\int_0^{+\infty}(1-\cos t)e^{-xt}\,dt$.
 
   Or, $\int_0^{+\infty}(1-e^{it})e^{-xt}\,dt=\dfrac{1}{x}-\dfrac{1}{x-i}$, donc $f''(x)=\mathrm{Re}\left(\dfrac{1}{x}-\dfrac{1}{x-i}\right)=\dfrac{1}{x}-\dfrac{x}{1+x^2}$.}
   \item \question{Montrer que $f$ et $f'$ convergent vers $0$ en $+\infty$.}
@@ -99,7 +100,7 @@
   \item \question{Déduire des questions précédentes que $\int_0^{+\infty}\dfrac{1-\cos t}{t^2}\,dt=\dfrac{\pi}{2}$.}
   \reponse{On sait par 1) que $f$ est continue en $0$.
 
-  Par la formule admise au 4), on obtient donc $f(0)=\lim_{x\to 0}f(x)=\dfrac{\pi}{2}$.}
+  Par la formule admise au 5), on obtient donc $f(0)=\lim_{x\to 0}f(x)=\dfrac{\pi}{2}$.}
   \item \texte{\textbf{Exercice C}
 
   Pour $x$ et $y>0$, on pose $I(x,y)=\int_0^{+\infty}\dfrac{e^{-yt}-e^{-xt}}{t}\,dt$.}
@@ -133,7 +134,7 @@
 
   L'idée est de se ramener par IPP à des intégrales absolument convergentes.
 
-  On a $\int_0^A\dfrac{\sin t}{x+t}\,dt=\left[\dfrac{1-\cos t}{x+t}\right]_0^{+\infty}+\int_0^A\dfrac{1-\cos t}{(x+t)^2}\,dt$. Donc $f(x)=\int_0^{+\infty}\dfrac{1-\cos t}{(x+t)^2}\,dt$.
+  On a $\int_0^A\dfrac{\sin t}{x+t}\,dt=\left[\dfrac{1-\cos t}{x+t}\right]_0^A+\int_0^A\dfrac{1-\cos t}{(x+t)^2}\,dt$. Donc $f(x)=\int_0^{+\infty}\dfrac{1-\cos t}{(x+t)^2}\,dt$.
 
   D'où l'existence de $f(x)$, et la continuité se déduit du th de continuité des intégrales paramétrées :
 
@@ -141,7 +142,7 @@
   \item \question{Montrer que $\lim_{x\to 0}f(x)=\int_0^{+\infty}\dfrac{\sin(t)}{t}\,dt$ et que $\lim_{x\to+\infty}f(x)=0$.}
   \reponse{On applique en $0$ et en $+\infty$ le th de cv dominée pour un paramètre continu à $f(x)=\int_0^{+\infty}\dfrac{1-\cos t}{(x+t)^2}\,dt$.
 
-  On utilise la domination par le fonction intégrable $\varphi$ définie au 1).
+  On utilise la domination par la fonction intégrable $\varphi$ définie au 1).
 
   \textbf{Autre méthode} (moins générale que la preuve précédente)
 
@@ -158,7 +159,7 @@
   Or, par IPP, $\left|\int_x^1\dfrac{\cos(u)}{u}\,du\right|\leq\int_x^1\dfrac{du}{u}=-\ln x$, donc $\sin(x)\int_x^{+\infty}\dfrac{\cos(u)}{u}\,du=O(x\ln x)$, d'où le résultat.}
   \item \texte{\textbf{Exercice E}}
   \question{Pour $x\geq 0$ et $n\in\N^*$, on pose $f_n(x)=\dfrac{1}{1+x+\dots+x^{n-1}}$. Montrer que $\lim_{n\to+\infty}f_n(x)=\begin{cases}1-x\text{ si }x\in[0,1]\\0\text{ si }x>1\end{cases}$}
-  \reponse{On a $f_n(x)=\dfrac{x-1}{x^n-1}$ si $x\neq 1$, et $f(1)=n$. Donc $\lim_{n\to+\infty}f_n(x)=\begin{cases}1-x\text{ si }x\in[0,1]\\0\text{ si }x>1\end{cases}$}
+  \reponse{On a $f_n(x)=\dfrac{x-1}{x^n-1}$ si $x\neq 1$, et $f_n(1)=\dfrac{1}{n}$. Donc $\lim_{n\to+\infty}f_n(x)=\begin{cases}1-x\text{ si }x\in[0,1]\\0\text{ si }x>1\end{cases}$}
   \item \question{On pose $I_n=\int_0^1\dfrac{dx}{1+x+x^2+\dots+x^n}$ et $J_n=\int_1^{+\infty}\dfrac{dx}{1+x+x^2+\dots+x^{n-1}}$.
 
   Déterminer $\lim_{n\to+\infty}I_n$ et $\lim_{n\to+\infty}J_n$.}
@@ -175,7 +176,7 @@
     \item Calculer $\lambda$. On rappelle que $\sum_{n=1}^{+\infty}\dfrac{1}{n^2}=\dfrac{\pi^2}{6}$.
   \end{enumerate}}
   \reponse{\begin{enumerate}
-    \item En utilisant le changement de variable $x=1+\dfrac{u}{n}$, on a $J_n=\dfrac{1}{n}\int_0^{+\infty}\dfrac{u}{(1+\frac{u}{n})^n-1}du$.
+    \item En utilisant le changement de variable $x=1+\dfrac{u}{n}$, on a $J_n=\dfrac{1}{n^2}\int_0^{+\infty}\dfrac{u}{(1+\frac{u}{n})^n-1}du$.
 
     On pose $K_n=\int_0^{+\infty}g_n(u)\,du$, avec $\forall n\in\N^*$, $\forall u\in[0,+\infty[$, $g_n(u)=\dfrac{u}{(1+\frac{u}{n})^n-1}$.
 
@@ -187,7 +188,7 @@
 
     Or, $\varphi(u)=\dfrac{u}{u+\frac{1}{12}u^3}=\dfrac{1}{1+\frac{1}{12}u^2}$ et $\varphi$ est intégrable sur $[0,+\infty[$.
 
-    la foncton de domination $g_n(u)\leq\frac{n(n-1)}{2}(\frac{u}{n})^2$. Donc $\lim_{n\to+\infty}K_n=\lambda$, avec $\lambda=\int_0^{+\infty}\dfrac{u}{e^u-1}\,du$.
+    Ainsi $0\leq g_n(u)\leq\varphi(u)$ : $\varphi$ est une fonction de domination. Donc $\lim_{n\to+\infty}K_n=\lambda$, avec $\lambda=\int_0^{+\infty}\dfrac{u}{e^u-1}\,du$.
     \item On a $\dfrac{u}{e^u-1}=ue^{-u}\sum_{n=0}^{+\infty}e^{-nu}=\sum_{n=1}^{+\infty}ue^{-nu}$. On a $\forall n\in\N^*$, $\int_0^{+\infty}ue^{-nu}\,du=\dfrac{1}{n^2}$. Et $\sum\dfrac{1}{n^2}$ converge.
 
     On obtient alors par le théorème ITT, $\int_0^{+\infty}\dfrac{u}{e^u-1}\,du=\sum_{n=1}^{+\infty}\int_0^{+\infty}ue^{-nu}\,du=\sum_{n=1}^{+\infty}\dfrac{1}{n^2}=\dfrac{\pi^2}{6}$.

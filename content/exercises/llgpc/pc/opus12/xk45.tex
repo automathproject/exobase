@@ -2,6 +2,7 @@
 \uuid{xk45}
 \titre{Permutation de l'ordre des termes dans une série : harmonique alternée, séries positives, théorème de Riemann}
 \auteur{PC*3 Louis-le-Grand}
+\ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-12}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Analyse}
@@ -63,7 +64,7 @@
   \reponse{\begin{enumerate}
     \item Pour $n$ assez grand, $T_n$ contient tous les termes $a_k$, pour $1\leq k\leq p$ : cf l'argument utilisé au 3).
 
-    Les autres termes sont positifs, donc $T_n\geq S_p$ pour tout $n\geq\max_{1\leq k\leq n}\sigma^{-1}(k)$.
+    Les autres termes sont positifs, donc $T_n\geq S_p$ pour tout $n\geq\max_{1\leq k\leq p}\sigma^{-1}(k)$.
 
     D'autre part, on a $T_n\leq S_m$, où $m=\max_{1\leq k\leq n}\sigma(k)$, donc $\leq L$, car $L$ est la somme d'une série à termes positifs.
     \item Pour un $p$ assez grand, $S_p\geq L-\varepsilon$.
@@ -89,7 +90,7 @@
 
   \emph{Autre méthode} : On écrit $a_n=a_n^+-a_n^-$, où $a_n^+=a_n$ si $a_n\geq 0$ et $0$ sinon.
 
-  Les séries $\sum a_n^+$ et $\sum a_n^-$ sont absolument convergentes. On poeut donc leur appliquer 4).
+  Les séries $\sum a_n^+$ et $\sum a_n^-$ sont absolument convergentes. On peut donc leur appliquer 4).
 
   Or, pour toute permutation $\sigma$, on a $\sum_{k=0}^na_{\sigma(k)}=\sum_{k=0}^na_{\sigma(k)}^+-\sum_{k=0}^na_{\sigma(k)}^-$.
 
@@ -97,15 +98,15 @@
   \item \texte{\textbf{Partie C. Permutations de l'ordre des termes dans les séries semi-convergentes ($\bigstar$)}}
   \question{Soit une suite $(u_n)_{n\in\N}$ réelle positive telle que $\sum_{n=0}^{+\infty}u_n=+\infty$ et $\lim_{n\to+\infty}u_n=0$.
 
-  Soit $x\in\R$. On construit par récurrence forte $\varepsilon_n\in\{-1,1\}$ défini de la façon suivante : On prend $\varepsilon_0=0$ ; pour $n\in\N^*$, on compare $x$ et $S_{n-1}=\sum_{k=0}^{n-1}\varepsilon_ka_k$ : $\begin{cases}\text{si }S_{n-1}\leq x\text{, on pose }\varepsilon_n=+1\\\text{sinon, on pose }\varepsilon_n=-1.\end{cases}$
+  Soit $x\in\R$. On construit par récurrence forte $\varepsilon_n\in\{-1,1\}$ défini de la façon suivante : On prend $\varepsilon_0=0$ ; pour $n\in\N^*$, on compare $x$ et $S_{n-1}=\sum_{k=0}^{n-1}\varepsilon_ku_k$ : $\begin{cases}\text{si }S_{n-1}\leq x\text{, on pose }\varepsilon_n=+1\\\text{sinon, on pose }\varepsilon_n=-1.\end{cases}$
   \begin{enumerate}
     \item Montrer que la suite $(\varepsilon_n)_{n\in\N}$ change de signe une infinité de fois : $\forall p\in\N$, $\exists n>p$, $\varepsilon_{n-1}\varepsilon_n<0$.
     \item En déduire que la série $\sum\varepsilon_nu_n$ converge vers le réel $x$.
   \end{enumerate}}
   \reponse{\begin{enumerate}
-    \item Supposons par l'absurde qu'il existe $p\in\N$ tel que $\varepsilon(n)=+1$ pour tout $n\geq p$.
+    \item Supposons par l'absurde qu'il existe $p\in\N$ tel que $\varepsilon_n=+1$ pour tout $n\geq p$.
 
-    Alors $\lim_{n\to+\infty}(S_n-S_p)=\lim_{n\to+\infty}\sum_{k=p+1}^n\frac{1}{k}=+\infty$, donc $(S_n)_{n\in\N}$ tend vers $+\infty$.
+    Alors $\lim_{n\to+\infty}(S_n-S_p)=\lim_{n\to+\infty}\sum_{k=p+1}^nu_k=+\infty$, donc $(S_n)_{n\in\N}$ tend vers $+\infty$.
 
     Pour $n$ assez grand, on a $S_{n-1}>x$, donc $\varepsilon_n=-1$, d'où une contradiction.
 
@@ -118,7 +119,7 @@
 
     Par convention, on considère que $0\in J$.
 
-    Il résulte des inégalités précédentes que pour tout $n\in J$, $|S_n-x|\leq a_n$.
+    Il résulte des inégalités précédentes que pour tout $n\in J$, $|S_n-x|\leq u_n$.
 
     Soit $n\in\N$. Il existe deux éléments consécutifs $m$ et $p$ de $J$ tels que $n\in[m+1,p]$.
 
@@ -130,7 +131,7 @@
 
   En adaptant le raisonnement précédent, montrer qu'il existe une permutation $\sigma$ de $\N^*$ telle que $x=\sum_{n=1}^{+\infty}a_{\sigma(n)}$.
 
-  \emph{Remarque culturelle} : De façon générale, pour toute série $\sum a_n$ semi-convergente et tout réel $x$, il existe une permuation $\sigma$ telle que $\sum_{n=0}^{+\infty}a_{\sigma(n)}=x$. On peut aussi trouver une permutation $\sigma$ telle que $\lim_{n\to+\infty}\sum_{k=0}^na_{\sigma(k)}=+\infty$.}
+  \emph{Remarque culturelle} : De façon générale, pour toute série $\sum a_n$ semi-convergente et tout réel $x$, il existe une permutation $\sigma$ telle que $\sum_{n=0}^{+\infty}a_{\sigma(n)}=x$. On peut aussi trouver une permutation $\sigma$ telle que $\lim_{n\to+\infty}\sum_{k=0}^na_{\sigma(k)}=+\infty$.}
   \reponse{Il s'agit de choisir à chaque étape soit le premier terme $\frac{1}{2n-1}$ non encore sélectionné soit le premier terme $\frac{-1}{2n}$ non encore sélectionné.
 
   A chaque étape, on prend un nouveau terme $\frac{1}{2n-1}$ lorsque $S_n\leq x$, et un nouveau terme $\frac{-1}{2n}$ sinon.

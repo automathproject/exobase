@@ -2,6 +2,7 @@
 \uuid{9bQF}
 \titre{Espérance conditionnelle et formule de Wald : séquences de tirages, division cellulaire, ajouts aléatoires}
 \auteur{PC*3 Louis-le-Grand}
+\ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-12}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Probabilité}
@@ -18,7 +19,7 @@
 
   Soit $X:\Omega\to E\subset\R$ une variable aléatoire réelle d'espérance finie.
 
-  Soit $(B)_{n\in\N}$ un système complet d'événements, c'est-à-dire $\Omega=\bigsqcup_{n\in\N}B_n$, avec $P(B_n)>0$.}
+  Soit $(B_n)_{n\in\N}$ un système complet d'événements, c'est-à-dire $\Omega=\bigsqcup_{n\in\N}B_n$, avec $P(B_n)>0$.}
   \question{\begin{enumerate}
     \item Soit un événement $B$ tel que $P(B)>0$. Justifier que $\sum_{x\in E}|xP(X=x\mid B)|\leq\dfrac{E(|X|)}{P(B)}$.
 
@@ -59,9 +60,9 @@
     \item Pour $n\in\N$, donner $P(N>n\mid X_1=0)$. Que dire de la loi de $N$ sachant $X_1=1$ ?
     \item En déduire $E(N\mid X_1=0)$, et en conclure $E(N)=\dfrac{q}{p}+\dfrac{p}{q}\geq 2$.
   \end{enumerate}
-  \emph{Remarque} : On montre de même $E(M\mid X_1=0)=\dfrac{1}{q}$. D'où $E(N)=\dfrac{q}{q}+\dfrac{p}{p}=2$.}
+  \emph{Remarque} : On montre de même $E(M\mid X_1=0)=\dfrac{1}{q}$. D'où $E(M)=\dfrac{q}{q}+\dfrac{p}{p}=2$.}
   \reponse{\begin{enumerate}
-    \item $P(N\geq n\mid X_1=0)=P(X_1=X_2=\dots=X_{n+1}=0\mid X_1=0)=P(X_2=\dots=X_n=X_{n+1}=0)=q^n$.
+    \item $P(N>n\mid X_1=0)=P(X_1=X_2=\dots=X_{n+1}=0\mid X_1=0)=P(X_2=\dots=X_n=X_{n+1}=0)=q^n$.
 
     Ainsi, la loi de $N$ sachant $X_1=0$ est la loi géométrique de paramètre $p$.
     \item Et $E(N\mid X_1=0)=\dfrac{1}{p}$.
@@ -79,7 +80,7 @@
   On note $Y$ la variable aléatoire définie par $Y=\sum_{i=1}^NX_i$, c'est-à-dire $\forall\omega\in\Omega$, $Y(\omega)=\sum_{i=1}^{N(\omega)}X_i(\omega)$.
   \begin{enumerate}
     \item On pose $\forall t\in[0,1]$, $G_Y(t)=E(t^Y)$. En utilisant 1), montrer que $G_Y(t)=G_N(G_X(t))$.
-    \item On suppose $N$ et $X$ d'espérance finies. Montrer que $Y$ est d'espérance finie, et que $E(Y)=E(N)E(X)$.
+    \item On suppose $N$ et $X$ d'espérances finies. Montrer que $Y$ est d'espérance finie, et que $E(Y)=E(N)E(X)$.
     \item (\emph{Oral Centrale 2022}) On considère 1 cellule. A chaque étape, chaque cellule soit se divise en deux cellules (avec une probabilité $p$) soit meurt. On note $N_n$ le nombre de cellules après $n$ divisions.
 
     On note $G_n$ la série génératrice de $N_n$. Justifier que $\forall t\in[0,1]$, $G_{n+1}(t)=G_n(q+pt^2)$.
@@ -99,7 +100,7 @@
 
     Les variables $2.1_{A_i}$ ont pour série génératrice $G_X(t)=q+pt^2$. Donc $G_{n+1}(t)=G_n(q+pt^2)$.
 
-    On a ici $E(X)=2p$, donc $E(N_n)=(2p)^n$. D'où la CNS : $\lim_{n\to+\infty}E(N_n)=+\infty$ ssi $p\geq\dfrac{1}{2}$.
+    On a ici $E(X)=2p$, donc $E(N_n)=(2p)^n$. D'où la CNS : $\lim_{n\to+\infty}E(N_n)=+\infty$ ssi $p>\dfrac{1}{2}$.
   \end{enumerate}}
   \item \question{\textbf{Exemple : Cardinal d'un ensemble obtenu par ajouts successifs aléatoires}
 

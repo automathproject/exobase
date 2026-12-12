@@ -2,6 +2,7 @@
 \uuid{J0hY}
 \titre{Réduction des matrices réelles : blocs de similitude, similitude réelle, plans stables, orthogonales, spectral, antisymétriques}
 \auteur{PC*3 Louis-le-Grand}
+\ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-12}
 \datecreate{2026-12-12}
 \niveau{L2}
 \module{Algèbre}
@@ -18,7 +19,7 @@
 
   Soit $A\in\mathcal{M}_n(\R)$ une matrice \emph{sans valeur propre réelle} et \emph{diagonalisable dans} $\mathcal{M}_n(\C)$.}
   \question{Montrer que $n$ est pair.}
-  \reponse{$A$ n'a pas de racine réelle, donc son polynôme caractéristique est sans racine réelle, donc de degré pair.}
+  \reponse{$A$ n'a pas de valeur propre réelle, donc son polynôme caractéristique est sans racine réelle, donc de degré pair.}
   \item \question{Montrer qu'il existe une base $(Z_1,\overline{Z_1},Z_2,\overline{Z_2},\dots,Z_p,\overline{Z_p})$ composée de vecteurs propres de $A\in\mathcal{M}_n(\C)$.}
   \reponse{Les racines de $\chi_A$ sont deux à deux conjuguées, avec multiplicités, et $A$ est diagonalisable (donc dimension des sev propres $=$ ordres de multiplicité), donc $\dim E_\lambda=\dim E_{\overline{\lambda}}$ pour toute valeur propre $\lambda$.
 
@@ -33,7 +34,7 @@
   La famille étant libre, on en déduit $\alpha_k+i\beta_k=0$ et $\alpha_k-i\beta_k=0$, donc $\alpha_k=0$ et $\beta_k=0$.
 
   Par dimension, on obtient une base de $\R^n$.}
-  \item \question{En déduire que $A\in\mathcal{M}_n(\R)$ est semblable à une matrice diagonale poar blocs, où chacun des $p$ blocs est une matrice de similitude $\left(\begin{array}{c|c} a & -b\\ \hline b & a\end{array}\right)$.
+  \item \question{En déduire que $A\in\mathcal{M}_n(\R)$ est semblable à une matrice diagonale par blocs, où chacun des $p$ blocs est une matrice de similitude $\left(\begin{array}{c|c} a & -b\\ \hline b & a\end{array}\right)$.
 
   \emph{Remarque} : On notera $u:\R^n\to\R^n$ $X\longmapsto AX$ l'endomorphisme de $\R^n$ associé à $A\in\mathcal{M}_n(\R)$.}
   \reponse{On considère l'endomorphisme $a$ associé à $A$, et sa matrice dans la base $\mathcal{B}=(X_1,Y_1,\dots,X_p,Y_p)$.
@@ -59,9 +60,9 @@
   \reponse{\begin{enumerate}
     \item $D(t)$ est un polynôme en $t$ (car le déterminant est un polynôme en les coefficients).
 
-    Par hypothèse, $P(i)$ n'est pas nul. Donc $P$ n'est pas identiquement nul
+    Par hypothèse, $D(i)$ n'est pas nul. Donc $D$ n'est pas identiquement nul.
 
-    On en déduit que $P$ admet qu'un nombre fini de racines.
+    On en déduit que $D$ n'admet qu'un nombre fini de racines.
 
     A fortiori, il existe $t\in\R$ tel que $D(t)\neq 0$, c'est-à-dire $M+tN$ est inversible.
     \item En posant $Q=M+tN$ inversible, on a bien $Q\in GL_n(\R)$ et $AQ=QB$, c'est-à-dire $Q^{-1}AQ=B$.
@@ -86,9 +87,9 @@
   \item \question{Montrer qu'il existe une base $\mathcal{B}=(x_1,u(x_1),x_2,u(x_2),\dots,x_p,u(x_p))$ de $E$, et préciser $\operatorname{Mat}_{\mathcal{B}}u$.}
   \reponse{On construit par récurrence une famille libre $(x_1,u(x_1),x_2,u(x_2),\dots,x_p,u(x_p))$, tant que $2p\leq n$.
 
-  en effet, posons $F=\Vect(x_1,u(x_1),x_2,u(x_2),\dots,x_p,u(x_p))$. Si $F\neq E$, il existe $x_{p+1}\notin F$.
+  En effet, posons $F=\Vect(x_1,u(x_1),x_2,u(x_2),\dots,x_p,u(x_p))$. Si $F\neq E$, il existe $x_{p+1}\notin F$.
 
-  Par c), on a $F\oplus\Vect(x_{p+1},u(x_{p+1}))$.
+  Par 3), on a $F\oplus\Vect(x_{p+1},u(x_{p+1}))$.
 
   Le procédé s'arrête nécessairement. Donc il existe $p$ tel que $F=E$.
 
@@ -107,7 +108,7 @@
 
     En considérant $A\in\mathcal{M}_n(\C)$, il existe un vecteur propre $Z=X+iY$ de valeur propre $\lambda=a+ib$ non réelle.
 
-    On a $AZ=\lambda Z$, donc par identification des parties réelles et imaginaires, $\begin{cases}AX=aX-bY\\AY=aY+aX\end{cases}$
+    On a $AZ=\lambda Z$, donc par identification des parties réelles et imaginaires, $\begin{cases}AX=aX-bY\\AY=bX+aY\end{cases}$
 
     Ainsi, $F=\Vect(X,Y)$ est stable par $A$.
 
@@ -116,7 +117,7 @@
     On note $x$ et $y$ les vecteurs tels que $\operatorname{Mat}_{\mathcal{B}}x=X$ et $\operatorname{Mat}_{\mathcal{B}}y=Y$. Ainsi, $\Vect(x,y)$ est un plan stable par $u$.
     \item Notons $\chi_u=P_1P_2\dots P_r$ la décomposition de $\chi_u$ en facteurs irréductibles dans $\R[X]$.
 
-    Comme $u$ n'a pas de droite stable, $\chi_u$ n' a pas de racine réelle et les $P_j$ sont irréductibles de degré 2.
+    Comme $u$ n'a pas de droite stable, $\chi_u$ n'a pas de racine réelle et les $P_j$ sont irréductibles de degré 2.
 
     On a donc $P_1(u)\circ\dots\circ P_r(u)=0$. Donc il existe au moins un $j$ tel que $\det P_j(u)=0$.
 
@@ -138,13 +139,13 @@
 
   Ensuite, les sev propres $E_1$ et $E_{-1}$ sont en somme directe orthogonale (car $\left\langle u(x),u(y)\right\rangle=\left\langle x,y\right\rangle$).
 
-  Posons $F=E_1\oplus E_{-1}$.Comme $F$ est stable par $E$, $G=F^\perp$ est stable par $u$ et $u_{|G}\in O(G)$.
+  Posons $F=E_1\oplus E_{-1}$. Comme $F$ est stable par $u$, $G=F^\perp$ est stable par $u$ et $u_{|G}\in O(G)$.
 
   On est ainsi ramené à étudier le cas des transformations orthogonales n'admettant pas de valeur propre réelle.
 
-  Par la partie D, il existe un plan stable, puis en appliqaunt l'hypothèse de récurrence sur l'orthogonal, on obtient $G=P_1\oplus P_2\oplus\dots\oplus P_m$ somme directe orthogonale de plans stables par $u$. Les restrictions de $u$ aux $P_j$ sont des trasnformations orthogonales sans valeur propre réelle et donc des rotations. Ce qui permet de conclure en considérant une BON adaptée à $E_1\oplus E_{-1}\oplus P_1\oplus P_2\oplus\dots\oplus P_m$.}
-  \item \question{En déduire que les valeurs propres complexes d'une matrice orthogonales appartiennent à $U$.}
-  \reponse{Soit $A\in O_n(\R)$. L'endomorphisme canoniquement associé à $A$ est une transformation orthogonale de $\R^n$ muni du psc, donc $A$ est semblable à une matrice de la forme obtenue au b).
+  Par la partie D, il existe un plan stable, puis en appliquant l'hypothèse de récurrence sur l'orthogonal, on obtient $G=P_1\oplus P_2\oplus\dots\oplus P_m$ somme directe orthogonale de plans stables par $u$. Les restrictions de $u$ aux $P_j$ sont des transformations orthogonales sans valeur propre réelle et donc des rotations. Ce qui permet de conclure en considérant une BON adaptée à $E_1\oplus E_{-1}\oplus P_1\oplus P_2\oplus\dots\oplus P_m$.}
+  \item \question{En déduire que les valeurs propres complexes d'une matrice orthogonale appartiennent à $U$.}
+  \reponse{Soit $A\in O_n(\R)$. L'endomorphisme canoniquement associé à $A$ est une transformation orthogonale de $\R^n$ muni du psc, donc $A$ est semblable à une matrice de la forme obtenue au 2).
 
   Les valeurs propres possibles sont donc $1$, $-1$ et les $e^{i\theta}$ et $e^{-i\theta}$, donc appartiennent à $U$.}
   \item \texte{\textbf{Partie F. Preuve du théorème spectral}
@@ -160,7 +161,7 @@
   \reponse{\begin{enumerate}
     \item Considérons $A=\begin{pmatrix}a & b\\ b & c\end{pmatrix}\in S_2(\R)$.
 
-    On a $\chi_A(x)=x^2-(a+c)+ac-b^2=(x-\frac{1}{2}(a+c))^2-\Delta$, où $\Delta=\frac{1}{4}(a-c)^2-b^2$.
+    On a $\chi_A(x)=x^2-(a+c)x+ac-b^2=(x-\frac{1}{2}(a+c))^2-\Delta$, où $\Delta=\frac{1}{4}(a-c)^2+b^2$.
 
     Ainsi, $\chi_A$ admet deux racines réelles $\lambda$ et $\mu$, distinctes sauf si $a=c$ et $b=0$, c'est-à-dire $A$ homothétie.
 
@@ -177,7 +178,7 @@
 
     Par a), $M$ est orthosemblable à une matrice diagonale. De même pour $S$ par hyp de récurrence.
 
-    On conclut via une matrice de passage orthogonale de la forme $\left(\begin{array}{c|c} U & O\\ \hline O & U\end{array}\right)$, avec $U$ et $V$ orthogonales.
+    On conclut via une matrice de passage orthogonale de la forme $\left(\begin{array}{c|c} U & O\\ \hline O & U\end{array}\right)$, avec $U$ orthogonale.
   \end{enumerate}}
   \item \texte{\textbf{Partie G. Réduction des endomorphismes antisymétriques}
 
