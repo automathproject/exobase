@@ -1,0 +1,29 @@
+\uuid{Nl7h}
+\titre{Équilibrer une réaction de combustion}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Système linéaire, rang}
+\theme{système homogène, modélisation}
+\auteur{}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction ; 2026-12-22}
+\difficulte{2}
+
+\contenu{
+\texte{ La combustion complète du propane s'écrit
+$$a\,\mathrm{C_3H_8}+b\,\mathrm{O_2}\longrightarrow c\,\mathrm{CO_2}+d\,\mathrm{H_2O}.$$
+On cherche les coefficients $a,b,c,d$ qui conservent le nombre d'atomes de chaque élément. }
+\begin{enumerate}
+	\item \question{ Traduire la conservation des atomes de carbone, d'hydrogène et d'oxygène par un système linéaire homogène, et donner sa matrice. }
+	\reponse{ Le carbone donne $3a=c$, l'hydrogène $8a=2d$ et l'oxygène $2b=2c+d$, soit
+	$$\left\{\begin{array}{rcl}3a-c & = & 0 \\ 8a-2d & = & 0 \\ 2b-2c-d & = & 0\end{array}\right.\qquad M=\begin{pmatrix}3 & 0 & -1 & 0 \\ 8 & 0 & 0 & -2 \\ 0 & 2 & -2 & -1\end{pmatrix}.$$ }
+	\item \question{ Sans résoudre, justifier que ce système admet une infinité de solutions réelles. }
+	\reponse{ C'est un système homogène de $3$ équations à $4$ inconnues : il a strictement plus d'inconnues que d'équations, donc une infinité de solutions. }
+	\item \question{ Résoudre le système, puis donner les plus petits entiers strictement positifs qui équilibrent la réaction. }
+	\indication{ Prendre $a$ comme paramètre. }
+	\reponse{ On trouve $c=3a$, $d=4a$ et $b=c+\frac d2=5a$, donc $\mathcal{S}=\{(a,5a,3a,4a)\mid a\in\mathbb{R}\}$. Pour $a=1$ :
+	$$\mathrm{C_3H_8}+5\,\mathrm{O_2}\longrightarrow 3\,\mathrm{CO_2}+4\,\mathrm{H_2O}.$$ }
+\end{enumerate}
+}

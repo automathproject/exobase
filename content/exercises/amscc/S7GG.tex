@@ -1,0 +1,34 @@
+\uuid{S7GG}
+\titre{Contrôle de trame par division de polynômes}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Division euclidienne}
+\theme{division euclidienne, détection d'erreurs}
+\auteur{}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction ; 2026-12-22}
+\difficulte{4}
+
+\contenu{
+\texte{ Dans cet exercice, les coefficients sont dans $\mathbb{Z}/2\mathbb{Z}$ : $1+1=0$, donc addition et soustraction coïncident. Une suite de bits représente un polynôme : $1101$ correspond à $X^3+X^2+1$. On utilise le générateur $G(X)=X^3+X+1$. Pour émettre un message $M$ de quatre bits, on calcule le reste $R$ de $X^3M$ dans la division par $G$ et on transmet $T=X^3M+R$. }
+\begin{enumerate}
+	\item \question{ Déterminer la trame transmise pour le message $1110$. }
+	\reponse{ $M=X^3+X^2+X$, donc $X^3M=X^6+X^5+X^4$. La division donne
+	$$X^6+X^5+X^4=(X^3+X+1)(X^3+X^2)+X^2.$$
+	Ainsi $R=X^2$ et $T=X^6+X^5+X^4+X^2$ : on transmet $1110100$. }
+	\item \question{ On reçoit $1110110$. L'erreur est-elle détectée ? }
+	\indication{ Écrire le polynôme reçu sous la forme $T+E$. }
+	\reponse{ Le polynôme reçu est $T+X$. Comme $G$ divise $T$, le reste dans la division par $G$ est celui de $X$, c'est-à-dire $X\neq0$ : l'erreur est détectée. }
+	\item \question{ Montrer que toute erreur portant sur un seul bit est détectée. }
+	\indication{ Établir une identité de Bézout entre $G$ et $X$. }
+	\reponse{ L'erreur est $E=X^k$. Or $G+X(X^2+1)=1$, donc $G$ et $X$ sont premiers entre eux. Si $G$ divisait $X^k$, en appliquant $k$ fois le lemme de Gauss, $G$ diviserait $1$ : c'est impossible. }
+	\item \question{ Calculer les restes de $X,X^2,\ldots,X^6$ dans la division par $G$. En déduire que toute erreur portant sur deux bits d'une trame de sept bits est détectée. }
+	\reponse{ Avec $X^3\equiv X+1$ modulo $G$, les restes sont
+	$$X,\quad X^2,\quad X+1,\quad X^2+X,\quad X^2+X+1,\quad X^2+1.$$
+	Deux bits faux donnent $E=X^i+X^j=X^i(1+X^{j-i})$, avec $1\leq j-i\leq6$. Comme $G$ est premier avec $X^i$, si $G$ divisait $E$, il diviserait $1+X^{j-i}$, et le reste de $X^{j-i}$ serait $1$. Aucun des restes ci-dessus ne vaut $1$ : l'erreur est détectée. }
+	\item \question{ Donner une erreur portant sur trois bits qui n'est pas détectée. }
+	\reponse{ $E=G=X^3+X+1$ porte sur trois bits et est divisible par $G$ : le reste est nul et l'erreur passe inaperçue. }
+\end{enumerate}
+}

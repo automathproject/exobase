@@ -252,6 +252,12 @@ restent dans le module **Probabilité** lorsqu'ils sont étudiés pour eux-même
 
 - Autre
 
+### Arithmétique dans Z
+
+- Divisibilité, division euclidienne
+- Congruences
+- Pgcd, ppcm, algorithme d'Euclide
+
 ---
 
 ## Analyse numérique

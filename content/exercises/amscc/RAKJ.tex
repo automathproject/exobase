@@ -1,0 +1,28 @@
+\uuid{RAKJ}
+\titre{Pgcd et identité de Bézout de deux polynômes}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Division euclidienne}
+\theme{pgcd de polynômes, Bézout}
+\auteur{}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction ; 2026-12-22}
+\difficulte{2}
+
+\contenu{
+\texte{ Soient $A(X)=X^3-2X^2-X+2$ et $B(X)=X^2-4X+3$ dans $\mathbb{R}[X]$. }
+\begin{enumerate}
+	\item \question{ Calculer le pgcd unitaire $D$ de $A$ et $B$ par l'algorithme d'Euclide. }
+	\reponse{ La première division donne $A=(X+2)B+4X-4$. Ensuite $B=(X-1)(X-3)$ est divisible par $4X-4=4(X-1)$ : le reste suivant est nul. Le dernier reste non nul est $4(X-1)$, donc $D=X-1$. }
+	\item \question{ En déduire deux polynômes $U$ et $V$ tels que $AU+BV=D$. }
+	\reponse{ De $4(X-1)=A-(X+2)B$ on tire $X-1=\frac14A-\frac14(X+2)B$ : $U=\frac14$ et $V=-\frac14(X+2)$ conviennent. }
+	\item \question{ Quelles sont les racines communes à $A$ et $B$ ? }
+	\reponse{ Une racine commune annule $AU+BV=X-1$, donc c'est nécessairement $1$ ; et $A(1)=B(1)=0$. L'unique racine commune est $1$. }
+	\item \question{ Montrer que $X^2+1$ et $X+1$ sont premiers entre eux et écrire une identité de Bézout. En déduire la décomposition en éléments simples sur $\mathbb{R}$ de $\dfrac{1}{(X+1)(X^2+1)}$. }
+	\indication{ Diviser $X^2+1$ par $X+1$, puis diviser l'identité obtenue par $(X+1)(X^2+1)$. }
+	\reponse{ $X^2+1=(X+1)(X-1)+2$, donc $\frac12(X^2+1)-\frac12(X-1)(X+1)=1$ : les deux polynômes sont premiers entre eux. En divisant par $(X+1)(X^2+1)$ :
+	$$\frac{1}{(X+1)(X^2+1)}=\frac{1/2}{X+1}-\frac{\frac12(X-1)}{X^2+1}.$$ }
+\end{enumerate}
+}

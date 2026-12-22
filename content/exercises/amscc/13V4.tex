@@ -1,0 +1,30 @@
+\uuid{13V4}
+\titre{Puissances modulo un entier}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Congruences}
+\theme{congruences, exponentiation rapide}
+\auteur{}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction ; 2026-12-22}
+\difficulte{2}
+
+\contenu{
+\begin{enumerate}
+	\item \question{ Déterminer le chiffre des unités de $7^{2026}$. }
+	\indication{ Calculer $7^2$ puis $7^4$ modulo $10$. }
+	\reponse{ $7^2=49\equiv-1\pmod{10}$, donc $7^4\equiv1\pmod{10}$. Comme $2026=4\times506+2$, on a $7^{2026}\equiv7^2\equiv9\pmod{10}$ : le chiffre des unités est $9$. }
+	\item \question{ Calculer le reste de $3^{2026}$ dans la division par $7$. }
+	\indication{ Utiliser le petit théorème de Fermat. }
+	\reponse{ $7$ est premier et ne divise pas $3$, donc $3^6\equiv1\pmod 7$. Comme $2026=6\times337+4$, on a $3^{2026}\equiv3^4=81\equiv4\pmod 7$. }
+	\item \question{ Calculer $6^{27}$ modulo $29$ par exponentiation rapide, en comptant les multiplications. }
+	\indication{ $27=16+8+2+1$. }
+	\reponse{ Par élévations au carré successives, modulo $29$ :
+	$$6^2\equiv7,\quad 6^4\equiv49\equiv20,\quad 6^8\equiv400\equiv23,\quad 6^{16}\equiv529\equiv7.$$
+	Donc $6^{27}\equiv6^{16}\cdot6^8\cdot6^2\cdot6\equiv7\cdot23\cdot7\cdot6$. Or $7\cdot23=161\equiv16$, puis $16\cdot7=112\equiv25$ et $25\cdot6=150\equiv5$. Ainsi $6^{27}\equiv5\pmod{29}$, avec $4+3=7$ multiplications au lieu de $26$. }
+	\item \question{ Retrouver ce résultat en interprétant $6^{27}$ comme l'inverse de $6$ modulo $29$. }
+	\reponse{ $29$ est premier et ne divise pas $6$, donc $6\cdot6^{27}=6^{28}\equiv1\pmod{29}$ : $6^{27}$ est l'inverse de $6$ modulo $29$. Or $6\times5=30\equiv1\pmod{29}$, donc cet inverse est $5$. }
+\end{enumerate}
+}

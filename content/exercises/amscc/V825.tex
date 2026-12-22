@@ -1,0 +1,41 @@
+\uuid{V825}
+\titre{Algorithme d'Euclide et équation diophantienne}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Pgcd, ppcm, algorithme d'Euclide}
+\theme{pgcd, Bézout, lemme de Gauss}
+\auteur{}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction ; 2026-12-22}
+\difficulte{3}
+
+\contenu{
+\begin{enumerate}
+	\item \question{ Calculer $d=\operatorname{pgcd}(2026,714)$ par l'algorithme d'Euclide, puis trouver $u,v\in\mathbb{Z}$ tels que $2026u+714v=d$. }
+	\reponse{ Les divisions successives sont
+	\begin{align*}
+	2026&=2\times714+598, & 714&=1\times598+116, & 598&=5\times116+18,\\
+	116&=6\times18+8, & 18&=2\times8+2, & 8&=4\times2+0,
+	\end{align*}
+	donc $d=2$. En remontant :
+	\begin{align*}
+	2&=18-2\times8=13\times18-2\times116=13\times598-67\times116\\
+	&=80\times598-67\times714=80\times2026-227\times714.
+	\end{align*}
+	On peut prendre $u=80$ et $v=-227$. }
+	\item \question{ L'équation $2026x+714y=7$ a-t-elle des solutions entières ? }
+	\reponse{ Non : pour $x,y\in\mathbb{Z}$, le membre de gauche est pair alors que $7$ est impair. }
+	\item \question{ Résoudre dans $\mathbb{Z}^2$ l'équation $35x+22y=1$, puis l'équation $35x+22y=1000$. }
+	\indication{ Chercher une solution particulière avec l'algorithme d'Euclide, puis utiliser le lemme de Gauss. }
+	\reponse{ $35=22+13$, $22=13+9$, $13=9+4$ et $9=2\times4+1$ ; en remontant, $1=35\times(-5)+22\times8$. Donc $(-5,8)$ est une solution de la première équation.
+
+	Si $(x,y)$ est une autre solution, alors $35(x+5)=22(8-y)$. Comme $22$ et $35$ sont premiers entre eux, le lemme de Gauss donne $22\mid x+5$, donc $x=-5+22k$ puis $y=8-35k$, avec $k\in\mathbb{Z}$. Réciproquement, ces couples conviennent.
+
+	Pour la seconde, $(-5000,8000)$ est une solution particulière et le même raisonnement donne
+	$$\mathcal{S}=\{(-5000+22k,\;8000-35k)\mid k\in\mathbb{Z}\}.$$ }
+	\item \question{ On veut constituer un chargement de $1000$ kg exactement avec des caisses de $35$ kg et de $22$ kg. Combien y a-t-il de possibilités ? }
+	\reponse{ Il faut $-5000+22k\geq0$ et $8000-35k\geq0$, soit $227{,}3\leq k\leq228{,}5$ environ, donc $k=228$. L'unique possibilité est $16$ caisses de $35$ kg et $20$ caisses de $22$ kg. On vérifie que $560+440=1000$. }
+\end{enumerate}
+}

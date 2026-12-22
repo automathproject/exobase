@@ -1,0 +1,31 @@
+\uuid{hUfJ}
+\titre{Une clé de contrôle modulo 97}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Congruences}
+\theme{congruences, détection d'erreurs}
+\auteur{}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction ; 2026-12-22}
+\difficulte{3}
+
+\contenu{
+\texte{ Pour détecter les erreurs de saisie, on ajoute à un identifiant $N$ une clé $K$ à deux chiffres définie par $K=97-r$, où $r$ est le reste de la division euclidienne de $N$ par $97$. À la réception de $(N,K)$, on vérifie que $N+K\equiv0\pmod{97}$. L'entier $97$ est premier. }
+\begin{enumerate}
+	\item \question{ Calculer la clé de l'identifiant $N=123456$. }
+	\reponse{ $123456=97\times1272+72$, donc $r=72$ et $K=25$. }
+	\item \question{ On reçoit $(123546,25)$. L'erreur est-elle détectée ? }
+	\reponse{ $123546+25=(123456+25)+90\equiv90\pmod{97}$. Ce n'est pas $0$ : l'erreur est détectée. }
+	\item \question{ Montrer que la modification d'un seul chiffre de $N$ est toujours détectée. }
+	\indication{ De combien varie $N$ si le chiffre de rang $i$ varie de $\delta$ ? }
+	\reponse{ Si le chiffre de rang $i$ varie de $\delta$, avec $1\leq|\delta|\leq9$, alors $N$ varie de $\delta\,10^i$. L'erreur échappe au contrôle seulement si $97\mid\delta\,10^i$. Or $97$ est premier avec $10$, donc avec $10^i$ ; le lemme de Gauss donnerait $97\mid\delta$, ce qui est impossible. }
+	\item \question{ Montrer que l'échange de deux chiffres voisins distincts de $N$ est toujours détecté. }
+	\reponse{ Si les chiffres $a$ (rang $i+1$) et $b$ (rang $i$) sont échangés, $N$ varie de
+	$$(b-a)10^{i+1}+(a-b)10^i=9(b-a)10^i.$$
+	Comme $97$ est premier avec $9$ et avec $10^i$, il faudrait $97\mid b-a$, avec $1\leq|b-a|\leq9$ : c'est impossible. }
+	\item \question{ Donner une erreur sur $N$ qui n'est pas détectée. }
+	\reponse{ Toute erreur qui ajoute un multiple de $97$ : par exemple, recevoir $123553=123456+97$ avec la clé $25$. }
+\end{enumerate}
+}

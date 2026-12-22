@@ -1,0 +1,33 @@
+\uuid{F6mf}
+\titre{Changement de cap et matrices de rotation}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{calcul matriciel, rotations}
+\auteur{}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction ; 2026-12-22}
+\difficulte{2}
+
+\contenu{
+\texte{ Pour $\theta\in\mathbb{R}$, on pose $R(\theta)=\begin{pmatrix}\cos\theta & -\sin\theta \\ \sin\theta & \cos\theta\end{pmatrix}$. Multiplier un vecteur colonne du plan par $R(\theta)$ revient à le faire tourner d'un angle $\theta$ autour de l'origine. }
+\begin{enumerate}
+	\item \question{ Calculer $R(\alpha)R(\beta)$ pour $\alpha,\beta\in\mathbb{R}$. Ces deux matrices commutent-elles ? }
+	\indication{ Reconnaître les formules d'addition de $\cos(\alpha+\beta)$ et $\sin(\alpha+\beta)$. }
+	\reponse{ On obtient
+	$$R(\alpha)R(\beta)=\begin{pmatrix}\cos\alpha\cos\beta-\sin\alpha\sin\beta & -(\cos\alpha\sin\beta+\sin\alpha\cos\beta) \\ \sin\alpha\cos\beta+\cos\alpha\sin\beta & \cos\alpha\cos\beta-\sin\alpha\sin\beta\end{pmatrix}=R(\alpha+\beta).$$
+	Comme $\alpha+\beta=\beta+\alpha$, on a $R(\alpha)R(\beta)=R(\beta)R(\alpha)$ : ces matrices commutent, ce qui n'est pas le cas en général. }
+	\item \question{ En déduire que $R(\theta)$ est inversible et vérifier que $R(\theta)^{-1}=R(\theta)^\top$. }
+	\reponse{ On a $R(\theta)R(-\theta)=R(-\theta)R(\theta)=R(0)=I_2$, donc $R(\theta)$ est inversible et
+	$$R(\theta)^{-1}=R(-\theta)=\begin{pmatrix}\cos\theta & \sin\theta \\ -\sin\theta & \cos\theta\end{pmatrix}=R(\theta)^\top.$$ }
+	\item \question{ Un engin répète $2026$ fois la même rotation d'angle $\frac{\pi}{6}$. Calculer $R\left(\frac{\pi}{6}\right)^{2026}$. }
+	\indication{ Douze rotations d'angle $\frac{\pi}{6}$ ramènent à la position initiale. }
+	\reponse{ Par récurrence, $R(\theta)^k=R(k\theta)$. Or $12\times\frac{\pi}{6}=2\pi$, donc $R\left(\frac{\pi}{6}\right)^{12}=I_2$. Comme $2026=12\times168+10$ :
+	$$R\left(\tfrac{\pi}{6}\right)^{2026}=R\left(\tfrac{10\pi}{6}\right)=R\left(\tfrac{5\pi}{3}\right)=\begin{pmatrix}\frac12 & \frac{\sqrt3}{2} \\ -\frac{\sqrt3}{2} & \frac12\end{pmatrix}.$$ }
+	\item \question{ Le repère d'un drone a la même origine que celui de la carte, mais il est tourné d'un angle $\frac{\pi}{4}$. Le drone repère une cible en $(3\sqrt2\,,\sqrt2)$ dans son propre repère. Quelles sont les coordonnées de la cible sur la carte ? }
+	\reponse{ Les coordonnées sur la carte s'obtiennent en appliquant $R\left(\frac{\pi}{4}\right)$ :
+	$$\frac{\sqrt2}{2}\begin{pmatrix}1 & -1 \\ 1 & 1\end{pmatrix}\begin{pmatrix}3\sqrt2 \\ \sqrt2\end{pmatrix}=\begin{pmatrix}3-1 \\ 3+1\end{pmatrix}=\begin{pmatrix}2 \\ 4\end{pmatrix}.$$ }
+\end{enumerate}
+}

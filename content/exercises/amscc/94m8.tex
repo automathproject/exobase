@@ -1,0 +1,31 @@
+\uuid{94m8}
+\titre{Un chiffrement RSA miniature}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Congruences}
+\theme{petit théorème de Fermat, chiffrement}
+\auteur{}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction ; 2026-12-22}
+\difficulte{4}
+
+\contenu{
+\texte{ On pose $p=5$, $q=11$ et $n=pq=55$. Un message est un entier $m\in\{0,\ldots,54\}$. On le chiffre par $c\equiv m^3\pmod{55}$. }
+\begin{enumerate}
+	\item \question{ Chiffrer le message $m=9$. }
+	\reponse{ $9^3=729=13\times55+14$, donc $c=14$. }
+	\item \question{ Montrer que $3$ est inversible modulo $(p-1)(q-1)=40$ et déterminer son inverse $d\in\{1,\ldots,39\}$. }
+	\reponse{ $\operatorname{pgcd}(3,40)=1$ et $40=13\times3+1$, donc $3\times(-13)\equiv1\pmod{40}$ et $d=27$. On vérifie que $3\times27=81=2\times40+1$. }
+	\item \question{ Montrer que, pour tout entier $m$, $m^{81}\equiv m\pmod 5$ et $m^{81}\equiv m\pmod{11}$. En déduire que $m^{81}\equiv m\pmod{55}$. }
+	\indication{ Distinguer selon que le nombre premier divise $m$ ou non. }
+	\reponse{ Si $5\mid m$, les deux membres sont nuls modulo $5$. Sinon $m^4\equiv1\pmod 5$ d'après Fermat, et $m^{81}=m\,(m^4)^{20}\equiv m\pmod 5$. De même, si $11\nmid m$, $m^{81}=m\,(m^{10})^8\equiv m\pmod{11}$, et le cas $11\mid m$ est immédiat. Ainsi $5$ et $11$ divisent $m^{81}-m$ ; comme ils sont premiers entre eux, le lemme de Gauss montre que $55$ divise $m^{81}-m$. }
+	\item \question{ En déduire comment retrouver $m$ à partir de $c$, puis déchiffrer $c=14$. }
+	\reponse{ $c^{27}\equiv m^{81}\equiv m\pmod{55}$ : on déchiffre en élevant à la puissance $27$. Modulo $55$ :
+	$$14^2\equiv31,\quad 14^4\equiv26,\quad 14^8\equiv16,\quad 14^{16}\equiv36.$$
+	Comme $27=16+8+2+1$, $14^{27}\equiv36\cdot16\cdot31\cdot14\equiv26\cdot31\cdot14\equiv36\cdot14\equiv9$. On retrouve $m=9$. }
+	\item \question{ Le couple $(55,3)$ est public. Pourquoi ce chiffrement n'est-il pas sûr ici ? }
+	\reponse{ Il suffit de factoriser $55=5\times11$ pour calculer $40$, puis $d=27$. En pratique, on choisit des nombres premiers $p$ et $q$ de plusieurs centaines de chiffres, pour que la factorisation de $n$ soit hors de portée. }
+\end{enumerate}
+}

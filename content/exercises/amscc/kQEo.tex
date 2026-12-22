@@ -1,0 +1,31 @@
+\uuid{kQEo}
+\titre{Déterminant et opérations sur les colonnes}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{propriétés du déterminant}
+\auteur{}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction ; 2026-12-22}
+\difficulte{2}
+
+\contenu{
+\texte{ Soit $A\in\mathcal{M}_3(\mathbb{R})$ une matrice de colonnes $C_1,C_2,C_3$, telle que $\det A=5$. }
+\begin{enumerate}
+	\item \question{ Calculer $\det(2A)$, $\det(A^\top A)$ et $\det(A^{-1})$. }
+	\reponse{ Chacune des trois colonnes est multipliée par $2$ : $\det(2A)=2^3\times5=40$. De plus $\det(A^\top A)=\det(A^\top)\det(A)=25$ et $\det(A^{-1})=\frac15$. }
+	\item \question{ Calculer les déterminants suivants :
+	\begin{align*}
+	\Delta_1&=\det(C_2,\,C_1,\,C_3), & \Delta_2&=\det(C_1+2C_2,\,C_2,\,3C_3),\\
+	\Delta_3&=\det(C_1-C_2,\,C_2-C_3,\,C_3-C_1).
+	\end{align*} }
+	\reponse{ L'échange de deux colonnes change le signe : $\Delta_1=-5$. Ajouter $2C_2$ à $C_1$ ne change rien et l'on factorise $3$ dans la dernière colonne : $\Delta_2=15$. Enfin, la somme des trois colonnes de $\Delta_3$ est nulle : elles sont liées, donc $\Delta_3=0$. }
+	\item \question{ Calculer $\Delta_4=\det(C_1+C_2,\,C_2+C_3,\,C_3+C_1)$. }
+	\indication{ Écrire la matrice sous la forme $AP$, où $P$ est une matrice $3\times3$ à déterminer. }
+	\reponse{ La matrice s'écrit $AP$ avec $P=\begin{pmatrix}1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 1\end{pmatrix}$ et $\det P=2$. Donc $\Delta_4=2\times5=10$. }
+	\item \question{ Soit $T\in\mathcal{M}_3(\mathbb{R})$ telle que $T^\top=-T$. Montrer que $T$ n'est pas inversible. Le résultat reste-t-il vrai dans $\mathcal{M}_2(\mathbb{R})$ ? }
+	\reponse{ $\det T=\det(T^\top)=\det(-T)=(-1)^3\det T=-\det T$, donc $\det T=0$ et $T$ n'est pas inversible. En taille $2$, le facteur vaut $(-1)^2=1$ et l'argument tombe : $\begin{pmatrix}0 & -1 \\ 1 & 0\end{pmatrix}$ est antisymétrique, de déterminant $1$, donc inversible. }
+\end{enumerate}
+}

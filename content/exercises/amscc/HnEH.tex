@@ -1,0 +1,29 @@
+\uuid{HnEH}
+\titre{Matrices symétriques et antisymétriques}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{transposition, matrices symétriques}
+\auteur{}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction ; 2026-12-22}
+\difficulte{2}
+
+\contenu{
+\texte{ Une matrice carrée réelle $M$ est dite symétrique si $M^\top=M$, et antisymétrique si $M^\top=-M$. }
+\begin{enumerate}
+	\item \question{ Soit $A$ une matrice carrée réelle. Montrer que $A+A^\top$ et $AA^\top$ sont symétriques, et que $A-A^\top$ est antisymétrique. }
+	\indication{ Utiliser les règles $(A+B)^\top=A^\top+B^\top$ et $(AB)^\top=B^\top A^\top$. }
+	\reponse{ $(A+A^\top)^\top=A^\top+A$, $(AA^\top)^\top=(A^\top)^\top A^\top=AA^\top$ et $(A-A^\top)^\top=A^\top-A=-(A-A^\top)$. }
+	\item \question{ Que peut-on dire des coefficients diagonaux d'une matrice antisymétrique ? }
+	\reponse{ L'égalité $M^\top=-M$ donne $m_{ii}=-m_{ii}$, donc $m_{ii}=0$ pour tout $i$. }
+	\item \question{ Écrire $A=\begin{pmatrix}2 & 5 & 1 \\ 1 & 0 & 3 \\ 3 & -1 & 4\end{pmatrix}$ comme somme d'une matrice symétrique $S$ et d'une matrice antisymétrique $T$. }
+	\reponse{ On pose $S=\frac12(A+A^\top)$ et $T=\frac12(A-A^\top)$. Alors $S+T=A$ et
+	$$S=\begin{pmatrix}2 & 3 & 2 \\ 3 & 0 & 1 \\ 2 & 1 & 4\end{pmatrix},\qquad T=\begin{pmatrix}0 & 2 & -1 \\ -2 & 0 & 2 \\ 1 & -2 & 0\end{pmatrix}.$$ }
+	\item \question{ Montrer que cette écriture est unique. }
+	\indication{ Partir de $A=S+T$ et calculer $A^\top$ en fonction de $S$ et $T$. }
+	\reponse{ Si $A=S+T$ avec $S$ symétrique et $T$ antisymétrique, alors $A^\top=S-T$. En additionnant puis en soustrayant, $S=\frac12(A+A^\top)$ et $T=\frac12(A-A^\top)$ : il n'y a pas d'autre choix possible. }
+\end{enumerate}
+}

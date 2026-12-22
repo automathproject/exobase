@@ -1,0 +1,28 @@
+\uuid{3Soy}
+\titre{Synchronisation de deux capteurs}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Congruences}
+\theme{congruences simultanées}
+\auteur{}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction ; 2026-12-22}
+\difficulte{3}
+
+\contenu{
+\texte{ Un premier capteur émet toutes les $8$ minutes, en commençant à la minute $3$. Un second émet toutes les $15$ minutes, en commençant à la minute $5$. On cherche les minutes $x$ où ils émettent ensemble. }
+\begin{enumerate}
+	\item \question{ Traduire le problème par deux congruences. }
+	\reponse{ On cherche $x\in\mathbb{N}$ tel que $x\equiv3\pmod 8$ et $x\equiv5\pmod{15}$. }
+	\item \question{ Déterminer toutes les solutions. }
+	\indication{ Écrire $x=3+8k$ et reporter dans la seconde congruence. }
+	\reponse{ Avec $x=3+8k$, la seconde congruence devient $8k\equiv2\pmod{15}$. Comme $8\times2=16\equiv1\pmod{15}$, l'inverse de $8$ est $2$ et $k\equiv4\pmod{15}$. Donc $k=4+15\ell$ et $x=35+120\ell$, avec $\ell\in\mathbb{N}$. On vérifie que $35=8\times4+3=15\times2+5$. }
+	\item \question{ Combien y a-t-il d'émissions simultanées entre les minutes $0$ et $1439$ ? }
+	\reponse{ La condition $35+120\ell\leq1439$ équivaut à $\ell\leq11{,}7$, donc $\ell\in\{0,\ldots,11\}$ : il y en a $12$. }
+	\item \question{ Le second capteur est remplacé par un autre, qui émet toutes les $12$ minutes à partir de la minute $5$. Que se passe-t-il ? }
+	\indication{ Raisonner modulo $4$. }
+	\reponse{ Il faudrait $x\equiv3\pmod 8$ et $x\equiv5\pmod{12}$. Comme $4$ divise $8$ et $12$, on aurait $x\equiv3$ et $x\equiv1\pmod 4$ : c'est impossible, les capteurs n'émettent jamais ensemble. }
+\end{enumerate}
+}

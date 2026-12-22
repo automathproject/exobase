@@ -1,0 +1,31 @@
+\uuid{Sf1c}
+\titre{Formules de Cramer en dimension 3}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Système linéaire, rang}
+\theme{formules de Cramer}
+\auteur{}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction ; 2026-12-22}
+\difficulte{2}
+
+\contenu{
+\begin{enumerate}
+	\item \question{ Résoudre par les formules de Cramer le système
+	$$\left\{\begin{array}{rcl} x+y+z & = & 6 \\ x-y+2z & = & 5 \\ 2x+y-z & = & 1\end{array}\right.$$ }
+	\indication{ Vérifier d'abord que le déterminant du système est non nul. }
+	\reponse{ Le déterminant du système vaut $\begin{vmatrix}1 & 1 & 1 \\ 1 & -1 & 2 \\ 2 & 1 & -1\end{vmatrix}=7\neq0$ : il y a une unique solution. En remplaçant successivement chaque colonne par le second membre :
+	$$\begin{vmatrix}6 & 1 & 1 \\ 5 & -1 & 2 \\ 1 & 1 & -1\end{vmatrix}=7,\quad \begin{vmatrix}1 & 6 & 1 \\ 1 & 5 & 2 \\ 2 & 1 & -1\end{vmatrix}=14,\quad \begin{vmatrix}1 & 1 & 6 \\ 1 & -1 & 5 \\ 2 & 1 & 1\end{vmatrix}=21.$$
+	Donc $\mathcal{S}=\{(1,2,3)\}$, ce que l'on vérifie en remplaçant dans les trois équations. }
+	\item \question{ On remplace la troisième équation par $2x+3z=k$, avec $k\in\mathbb{R}$. Peut-on encore utiliser les formules de Cramer ? Résoudre le système selon la valeur de $k$. }
+	\indication{ Comparer la troisième équation à la somme des deux premières. }
+	\reponse{ La troisième ligne de la matrice est la somme des deux premières : le déterminant est nul et les formules de Cramer ne s'appliquent pas. La somme des deux premières équations donne $2x+3z=11$.
+	\begin{itemize}
+		\item Si $k\neq11$, le système est incompatible : $\mathcal{S}=\varnothing$.
+		\item Si $k=11$, la troisième équation est redondante. On obtient $z=\frac{11-2x}{3}$ et $y=6-x-z=\frac{7-x}{3}$, donc
+		$$\mathcal{S}=\left\{\left(x,\tfrac{7-x}{3},\tfrac{11-2x}{3}\right)\,\middle|\,x\in\mathbb{R}\right\}.$$
+	\end{itemize} }
+\end{enumerate}
+}

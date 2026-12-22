@@ -1,0 +1,27 @@
+\uuid{u23r}
+\titre{Critères de divisibilité et preuve par neuf}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Congruences}
+\theme{congruences, divisibilité}
+\auteur{}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction ; 2026-12-22}
+\difficulte{2}
+
+\contenu{
+\texte{ Soit $N=\sum_{i=0}^k a_i10^i$ un entier naturel, de chiffres $a_k,\ldots,a_1,a_0$ en base dix. }
+\begin{enumerate}
+	\item \question{ Montrer que $N$ est congru à la somme de ses chiffres modulo $9$. }
+	\reponse{ $10\equiv1\pmod 9$, donc $10^i\equiv1\pmod 9$ pour tout $i$, et $N\equiv a_0+a_1+\cdots+a_k\pmod 9$. }
+	\item \question{ Établir un critère analogue modulo $11$. }
+	\indication{ À quoi $10$ est-il congru modulo $11$ ? }
+	\reponse{ $10\equiv-1\pmod{11}$, donc $10^i\equiv(-1)^i\pmod{11}$ et $N\equiv a_0-a_1+a_2-\cdots+(-1)^ka_k\pmod{11}$. }
+	\item \question{ Montrer sans effectuer la division que $7\,294\,518$ est divisible par $99$. }
+	\reponse{ La somme des chiffres vaut $36$, multiple de $9$. La somme alternée vaut $8-1+5-4+9-2+7=22$, multiple de $11$. Donc $N=9m$ et $11\mid 9m$ ; comme $\operatorname{pgcd}(9,11)=1$, le lemme de Gauss donne $11\mid m$, et $99\mid N$. }
+	\item \question{ Un élève affirme que $437\times218=95\,366$. Montrer, en travaillant modulo $9$, que c'est faux. Cette vérification détecte-t-elle toutes les erreurs ? }
+	\reponse{ $437\equiv14\equiv5$ et $218\equiv11\equiv2$, donc le produit est congru à $10\equiv1$ modulo $9$. Or $95\,366\equiv29\equiv2\pmod 9$ : le résultat est faux (le bon est $95\,266$). La vérification ne détecte pas tout : intervertir deux chiffres du résultat, par exemple, ne change pas leur somme. }
+\end{enumerate}
+}
