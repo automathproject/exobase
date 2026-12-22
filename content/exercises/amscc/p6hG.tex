@@ -1,0 +1,54 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 5, travail en autonomie (approfondissement : reste de la série exponentielle majoré par une série géométrique).
+\uuid{p6hG}
+\titre{Calculer e à un millionième près}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Série numérique}
+\sousChapitre{Séries géométriques et exponentielles}
+\organisation{AMSCC}
+\difficulte{3}
+\theme{série exponentielle, reste, majoration par une série géométrique, valeur approchée de e}
+% Durée estimée : 35 min
+
+\contenu{
+
+\texte{
+On admet que $\mathrm{e}=\displaystyle\sum_{n=0}^{+\infty}\frac1{n!}$ et l'on note $E_N=\displaystyle\sum_{n=0}^{N}\frac1{n!}$. Le but de l'exercice est de déterminer combien de termes il faut additionner pour connaître $\mathrm{e}$ à $10^{-6}$ près, en majorant le reste $\mathrm{e}-E_N$ par une série géométrique.
+}
+
+\begin{enumerate}
+\item \question{Soit $N\in\Nn$. Montrer que, pour tout entier $k\geq1$,
+\[
+\frac1{(N+k)!}\le\frac1{(N+1)!}\cdot\frac1{(N+2)^{k-1}}.
+\]}
+\reponse{
+$(N+k)!=(N+1)!\times(N+2)(N+3)\cdots(N+k)$. Le produit $(N+2)\cdots(N+k)$ compte $k-1$ facteurs, tous supérieurs ou égaux à $N+2$ ; il est donc supérieur ou égal à $(N+2)^{k-1}$ (pour $k=1$, il est vide et vaut $1$). On passe aux inverses.
+}
+
+\item \question{En déduire que $0<\mathrm{e}-E_N\le\dfrac1{(N+1)!}\cdot\dfrac{N+2}{N+1}$.}
+\indication{Écrire $\mathrm{e}-E_N=\displaystyle\sum_{k=1}^{+\infty}\frac1{(N+k)!}$ et reconnaître une série géométrique de raison $\frac1{N+2}$.}
+\reponse{
+Le reste est une somme de termes strictement positifs, donc $\mathrm{e}-E_N>0$. D'après la question 1, en passant à la limite dans les sommes finies,
+\[
+\mathrm{e}-E_N=\sum_{k=1}^{+\infty}\frac1{(N+k)!}\le\frac1{(N+1)!}\sum_{k=1}^{+\infty}\left(\frac1{N+2}\right)^{k-1}=\frac1{(N+1)!}\cdot\frac1{1-\frac1{N+2}}=\frac1{(N+1)!}\cdot\frac{N+2}{N+1}.
+\]
+}
+
+\item \question{Combien de termes faut-il additionner pour que $E_N$ approche $\mathrm{e}$ à $10^{-6}$ près ?}
+\indication{$9!=362\,880$ et $10!=3\,628\,800$.}
+\reponse{
+Pour $N=8$ : $\dfrac1{9!}\cdot\dfrac{10}9\approx2{,}8\cdot10^{-6}\times1{,}11\approx3{,}1\cdot10^{-6}$, ce qui ne suffit pas. Pour $N=9$ : $\dfrac1{10!}\cdot\dfrac{11}{10}\approx2{,}8\cdot10^{-7}\times1{,}1\approx3{,}0\cdot10^{-7}<10^{-6}$. Il suffit d'additionner les dix termes d'indices $0$ à $9$.
+}
+
+\item \question{Calculer $E_9$ avec sept décimales et en déduire un encadrement de $\mathrm{e}$.}
+\reponse{
+\begin{align*}
+E_9&\approx1+1+0{,}5+0{,}166\,666\,7+0{,}041\,666\,7+0{,}008\,333\,3\\
+&\quad+0{,}001\,388\,9+0{,}000\,198\,4+0{,}000\,024\,8+0{,}000\,002\,8\approx2{,}718\,281\,5.
+\end{align*}
+Avec la question 3, $2{,}718\,281\,5\le\mathrm{e}\le2{,}718\,281\,8$ (aux arrondis près) : $\mathrm{e}=2{,}718\,281\ldots$ La convergence est très rapide, car $n!$ croît beaucoup plus vite que toute puissance $q^n$.
+}
+\end{enumerate}
+}

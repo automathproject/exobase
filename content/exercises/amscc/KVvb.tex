@@ -1,0 +1,51 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 5, séance 13 (somme géométrique finie, passage à la limite ; doses répétées, sans probabilités).
+\uuid{KVvb}
+\titre{Un traitement pris chaque jour}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Série numérique}
+\sousChapitre{Séries géométriques et exponentielles}
+\organisation{AMSCC}
+\difficulte{1}
+\theme{somme géométrique finie, série géométrique, limite, doses répétées, modélisation}
+% Durée estimée : 30 min
+
+\contenu{
+
+\texte{
+En opération, un militaire prend chaque matin, à la même heure, un comprimé contenant une dose $D$ d'un traitement préventif. En une journée, l'organisme élimine la moitié du principe actif présent. On note $Q_n$ la quantité présente juste après la $n$-ième prise. Le traitement protège lorsque la quantité présente, juste avant chaque prise, dépasse $0{,}9\,D$. Le but de l'exercice est de savoir au bout de combien de jours le traitement protège, et comment raccourcir ce délai.
+}
+
+\begin{enumerate}
+\item \question{Montrer que $Q_n=D\left(1+\dfrac12+\dfrac14+\cdots+\dfrac1{2^{n-1}}\right)$, puis que $Q_n=2D\left(1-\dfrac1{2^n}\right)$.}
+\reponse{
+La dose prise il y a $k$ jours a été divisée par $2^k$. Juste après la $n$-ième prise, il reste la dose du jour, la moitié de celle de la veille, et ainsi de suite jusqu'à la première, prise $n-1$ jours plus tôt :
+\[
+Q_n=D\sum_{k=0}^{n-1}\left(\frac12\right)^k=D\,\frac{1-(1/2)^n}{1-1/2}=2D\left(1-\frac1{2^n}\right).
+\]
+La somme compte $n$ termes, d'indices $0$ à $n-1$.
+}
+
+\item \question{Quelle est la limite de $Q_n$ ? Quelle quantité est présente juste avant la prise suivante, une fois ce régime atteint ?}
+\reponse{
+Comme $\dfrac1{2^n}\to0$, $Q_n\to2D=D\displaystyle\sum_{k=0}^{+\infty}\frac1{2^k}$. Juste avant la prise suivante, il en reste la moitié, soit $D$ : en régime stable, la quantité oscille entre $D$ et $2D$.
+}
+
+\item \question{Juste avant la $(n+1)$-ième prise, la quantité vaut $\dfrac{Q_n}2$. Au bout de combien de jours le traitement protège-t-il ?}
+\reponse{
+$\dfrac{Q_n}2=D\left(1-\dfrac1{2^n}\right)\geq0{,}9\,D\iff\dfrac1{2^n}\le0{,}1\iff2^n\geq10\iff n\geq4$. Le traitement protège à partir du matin du $5^\text{e}$ jour, juste avant la $5^\text{e}$ prise.
+}
+
+\item \question{Pour protéger dès le premier jour, on prescrit une « dose de charge » : $2D$ le premier jour, puis $D$ chaque jour. Calculer les quantités présentes juste après chaque prise.}
+\reponse{
+Après la première prise, il y a $2D$ ; le lendemain matin, il reste $D$, et la prise porte la quantité à $2D$ ; et ainsi de suite. La quantité vaut $2D$ juste après chaque prise et $D$ juste avant : le régime stable est atteint immédiatement.
+}
+
+\item \question{Pour un autre médicament, l'organisme n'élimine que $20\,\%$ du principe actif en une journée. Vers quelle valeur tend la quantité présente juste après chaque prise ?}
+\reponse{
+Il reste chaque jour une fraction $0{,}8$ de la quantité, donc $Q_n=D\displaystyle\sum_{k=0}^{n-1}0{,}8^k\to\frac D{1-0{,}8}=5D$. Un médicament lentement éliminé s'accumule davantage : la quantité finit par atteindre cinq fois la dose quotidienne.
+}
+\end{enumerate}
+}

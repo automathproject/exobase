@@ -1,0 +1,60 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 5, séance 13 (série géométrique, indice de départ, reste ; modélisation d'une suite de rebonds).
+\uuid{Zo69}
+\titre{Une balle qui rebondit}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Série numérique}
+\sousChapitre{Séries géométriques et exponentielles}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{série géométrique, somme géométrique finie, indice de départ, reste, modélisation}
+% Durée estimée : 35 min
+
+\contenu{
+
+\texte{
+On lâche une balle d'une hauteur de $2$ m. À chaque rebond, elle remonte à $64\,\%$ de la hauteur d'où elle vient de tomber : après le $n$-ième rebond, elle atteint la hauteur $h_n=2\times0{,}64^n$ mètres. On néglige les frottements de l'air, et l'on admet qu'une chute libre d'une hauteur $h$ dure $\sqrt{h/5}$ secondes ; la remontée dure autant que la chute. Le but de l'exercice est de savoir si la balle finit par s'arrêter, quelle distance elle parcourt et combien de temps elle rebondit.
+}
+
+\begin{enumerate}
+\item \question{À partir de quel rebond la balle remonte-t-elle à moins de $1$ cm ?}
+\indication{On pourra utiliser $\ln200\approx5{,}30$ et $\ln0{,}64\approx-0{,}446$.}
+\reponse{
+$2\times0{,}64^n<0{,}01\iff0{,}64^n<\dfrac1{200}\iff n\ln0{,}64<-\ln200\iff n>\dfrac{\ln200}{0{,}446}\approx11{,}9$. À partir du $12^\text{e}$ rebond, la balle remonte à moins de $1$ cm.
+}
+
+\item \question{Exprimer la distance parcourue par la balle jusqu'à ce qu'elle retombe au sol après le $N$-ième rebond. En déduire la distance totale parcourue.}
+\reponse{
+La balle tombe de $2$ m, puis, pour chaque rebond $n\geq1$, monte et descend de $h_n$. Jusqu'au retour au sol après le $N$-ième rebond, elle parcourt
+\[
+D_N=2+2\sum_{n=1}^{N}2\times0{,}64^n=2+4\times\frac{0{,}64\,(1-0{,}64^N)}{1-0{,}64}.
+\]
+Comme $0{,}64^N\to0$, la distance totale est
+\[
+D=2+4\sum_{n=1}^{+\infty}0{,}64^n=2+4\times\frac{0{,}64}{0{,}36}=2+\frac{64}9=\frac{82}9\approx9{,}1\ \text{m}.
+\]
+La somme commence à l'indice $1$ : son premier terme est $0{,}64$, d'où le numérateur $0{,}64$.
+}
+
+\item \question{Quelle distance la balle doit-elle encore parcourir après être retombée au sol à la fin du $5^\text{e}$ rebond ?}
+\indication{On pourra utiliser $0{,}64^6\approx0{,}069$.}
+\reponse{
+Il reste les rebonds d'indices $n\geq6$ :
+\[
+4\sum_{n=6}^{+\infty}0{,}64^n=4\times\frac{0{,}64^6}{1-0{,}64}\approx\frac{4\times0{,}069}{0{,}36}\approx0{,}77\ \text{m}.
+\]
+}
+
+\item \question{Montrer que la durée totale du mouvement est finie, égale à $9$ fois la durée de la première chute. Conclure.}
+\indication{Remarquer que $\sqrt{0{,}64}=0{,}8$.}
+\reponse{
+La première chute dure $t_0=\sqrt{2/5}\approx0{,}63$ s. Le $n$-ième rebond (montée et descente) dure $2\sqrt{h_n/5}=2\sqrt{2/5}\times\sqrt{0{,}64^n}=2t_0\times0{,}8^n$. La durée totale est donc
+\[
+T=t_0+2t_0\sum_{n=1}^{+\infty}0{,}8^n=t_0\left(1+2\times\frac{0{,}8}{0{,}2}\right)=9\,t_0\approx5{,}7\ \text{s}.
+\]
+Bien qu'elle rebondisse une infinité de fois dans le modèle, la balle s'immobilise au bout d'environ $5{,}7$ secondes, après avoir parcouru environ $9{,}1$ m : une somme d'une infinité de durées peut être finie.
+}
+\end{enumerate}
+}

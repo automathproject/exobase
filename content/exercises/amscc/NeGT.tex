@@ -1,0 +1,70 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 5, travail en autonomie (approfondissement : somme géométrique finie et série géométrique ; flocon de von Koch).
+% Figure de l'énoncé : F_0, F_1, F_2 (sommets calculés, cercle circonscrit de rayon 1,1 cm). Animation NeGT-flocon dans la réponse de la question 4, image fixe img/tikz/NeGT-tikz-1.tex.
+\uuid{NeGT}
+\titre{Le flocon de von Koch}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Série numérique}
+\sousChapitre{Séries géométriques et exponentielles}
+\organisation{AMSCC}
+\difficulte{3}
+\theme{suite géométrique, série géométrique, indice de départ, périmètre, aire, fractale}
+% Durée estimée : 40 min
+
+\contenu{
+
+\texte{
+On part d'un triangle équilatéral de côté $a$, d'aire $A_0=\dfrac{\sqrt3}4a^2$. À chaque étape, on partage chaque côté de la figure en trois segments égaux et l'on construit, vers l'extérieur, un triangle équilatéral sur le segment du milieu, que l'on efface ensuite. On note $F_n$ la figure obtenue après $n$ étapes ($F_0$ est le triangle). Le but de l'exercice est de montrer que le périmètre de $F_n$ devient aussi grand qu'on veut, alors que son aire reste inférieure à une valeur fixe que l'on calculera. La figure représente les trois premières étapes.
+\begin{center}
+\begin{tikzpicture}[line join=round]
+\filldraw[fill=blue!12, draw=blue!70!black, thick] (0.000,1.100) -- (-0.953,-0.550) -- (0.953,-0.550) -- cycle;
+\node at (0,-1.45) {$F_0$};
+\filldraw[fill=blue!12, draw=blue!70!black, thick] (3.000,1.100) -- (2.682,0.550) -- (2.047,0.550) -- (2.365,-0.000) -- (2.047,-0.550) -- (2.682,-0.550) -- (3.000,-1.100) -- (3.318,-0.550) -- (3.953,-0.550) -- (3.635,-0.000) -- (3.953,0.550) -- (3.318,0.550) -- cycle;
+\node at (3,-1.45) {$F_1$};
+\filldraw[fill=blue!12, draw=blue!70!black, thick] (6.000,1.100) -- (5.894,0.917) -- (5.682,0.917) -- (5.788,0.733) -- (5.682,0.550) -- (5.471,0.550) -- (5.365,0.733) -- (5.259,0.550) -- (5.047,0.550) -- (5.153,0.367) -- (5.047,0.183) -- (5.259,0.183) -- (5.365,-0.000) -- (5.259,-0.183) -- (5.047,-0.183) -- (5.153,-0.367) -- (5.047,-0.550) -- (5.259,-0.550) -- (5.365,-0.733) -- (5.471,-0.550) -- (5.682,-0.550) -- (5.788,-0.733) -- (5.682,-0.917) -- (5.894,-0.917) -- (6.000,-1.100) -- (6.106,-0.917) -- (6.318,-0.917) -- (6.212,-0.733) -- (6.318,-0.550) -- (6.529,-0.550) -- (6.635,-0.733) -- (6.741,-0.550) -- (6.953,-0.550) -- (6.847,-0.367) -- (6.953,-0.183) -- (6.741,-0.183) -- (6.635,-0.000) -- (6.741,0.183) -- (6.953,0.183) -- (6.847,0.367) -- (6.953,0.550) -- (6.741,0.550) -- (6.635,0.733) -- (6.529,0.550) -- (6.318,0.550) -- (6.212,0.733) -- (6.318,0.917) -- (6.106,0.917) -- cycle;
+\node at (6,-1.45) {$F_2$};
+\end{tikzpicture}
+\end{center}
+}
+
+\begin{enumerate}
+\item \question{Combien $F_n$ a-t-elle de côtés, et quelle est leur longueur ? En déduire son périmètre $P_n$, puis sa limite.}
+\reponse{
+Chaque côté est remplacé par $4$ côtés trois fois plus courts. $F_n$ a donc $3\times4^n$ côtés de longueur $\dfrac a{3^n}$, et
+\[
+P_n=3\times4^n\times\frac a{3^n}=3a\left(\frac43\right)^n\xrightarrow[n\to+\infty]{}+\infty,
+\]
+car $\frac43>1$.
+}
+
+\item \question{Au bout de combien d'étapes le périmètre dépasse-t-il $100$ fois celui du triangle de départ ?}
+\indication{On pourra utiliser $\ln100\approx4{,}605$ et $\ln\frac43\approx0{,}288$.}
+\reponse{
+$\left(\frac43\right)^n>100\iff n>\dfrac{\ln100}{\ln(4/3)}\approx\dfrac{4{,}605}{0{,}288}\approx16{,}0$. Le calcul précis donne $\left(\frac43\right)^{16}\approx99{,}8$ : il faut $17$ étapes.
+}
+
+\item \question{À l'étape $k\geq1$, combien de triangles ajoute-t-on, et quelle est l'aire de chacun ? En déduire que
+\[
+A_n=A_0\left(1+\frac13\sum_{k=1}^{n}\left(\frac49\right)^{k-1}\right).
+\]}
+\reponse{
+À l'étape $k$, on ajoute un triangle sur chacun des $3\times4^{k-1}$ côtés de $F_{k-1}$. Son côté vaut $\dfrac a{3^k}$, donc son aire vaut $\dfrac{A_0}{9^k}$, puisque l'aire d'un triangle équilatéral est proportionnelle au carré de son côté. Ainsi
+\[
+A_n=A_0+\sum_{k=1}^n3\times4^{k-1}\times\frac{A_0}{9^k}=A_0\left(1+\frac39\sum_{k=1}^n\frac{4^{k-1}}{9^{k-1}}\right)=A_0\left(1+\frac13\sum_{k=1}^n\left(\frac49\right)^{k-1}\right).
+\]
+}
+
+\item \question{Déterminer la limite de $A_n$ et conclure.}
+\reponse{
+$\displaystyle\sum_{k=1}^{+\infty}\left(\frac49\right)^{k-1}=\frac1{1-4/9}=\frac95$, donc
+\[
+A_n\xrightarrow[n\to+\infty]{}A_0\left(1+\frac13\times\frac95\right)=\frac85A_0.
+\]
+Les aires $A_n$ augmentent et restent inférieures à $\frac85A_0$, alors que le périmètre tend vers $+\infty$ : une courbe de longueur aussi grande qu'on veut peut délimiter une aire bornée. Toutes les figures $F_n$ tiennent d'ailleurs dans le disque circonscrit au premier triangle.
+
+\animation[\exercisespath img/pdf/NeGT-tikz-1]{NeGT-flocon}{Le périmètre du flocon augmente sans limite, alors que son aire reste inférieure à 8/5 de celle du triangle de départ}
+}
+\end{enumerate}
+}

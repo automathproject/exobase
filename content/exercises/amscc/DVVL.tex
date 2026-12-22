@@ -1,0 +1,57 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 5, séance 14 (dérivation terme à terme de la série géométrique : somme de n q^n ; modélisation d'un centre de gravité).
+\uuid{DVVL}
+\titre{Le centre de gravité d'un mât télescopique}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Série numérique}
+\sousChapitre{Séries géométriques et exponentielles}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{série géométrique, dérivation terme à terme, somme de n q^n, centre de gravité, modélisation}
+% Durée estimée : 40 min
+
+\contenu{
+
+\texte{
+Un mât d'antenne télescopique est formé d'éléments de $1$ m de long, déployés les uns au-dessus des autres. Chaque élément est plus fin que le précédent : sa masse est une fraction $q$ de celle de l'élément situé juste en dessous, avec $0<q<1$. On numérote les éléments à partir de $0$ : l'élément $n$ occupe la tranche de hauteur $[n,n+1]$ (en mètres), a pour masse $Mq^n$, et son centre de gravité est à la hauteur $n+\frac12$. La hauteur du centre de gravité d'un mât de $N$ éléments est la moyenne de ces hauteurs, pondérée par les masses :
+\[
+G_N=\frac{\displaystyle\sum_{n=0}^{N-1}\left(n+\frac12\right)q^n}{\displaystyle\sum_{n=0}^{N-1}q^n}.
+\]
+Plus le centre de gravité est bas, plus le mât est stable. Le but de l'exercice est d'obtenir une formule simple qui majore $G_N$, quel que soit le nombre d'éléments.
+}
+
+\begin{enumerate}
+\item \question{Pour $q=\frac12$, calculer $G_4$.}
+\reponse{
+Les masses, en unités de $M$, sont $1$, $\frac12$, $\frac14$, $\frac18$, de somme $\frac{15}8$. Les produits masse $\times$ hauteur valent $\frac12$, $\frac34$, $\frac58$, $\frac7{16}$, de somme $\frac{37}{16}$. Ainsi $G_4=\dfrac{37/16}{15/8}=\dfrac{37}{30}\approx1{,}23$ m.
+}
+
+\item \question{On modélise un mât très long par un nombre infini d'éléments. Montrer que la hauteur de son centre de gravité vaut
+\[
+G_\infty=\frac{\displaystyle\sum_{n=0}^{+\infty}\left(n+\frac12\right)q^n}{\displaystyle\sum_{n=0}^{+\infty}q^n}=\frac q{1-q}+\frac12.
+\]}
+\indication{Utiliser $\displaystyle\sum_{n=1}^{+\infty}nq^n=\frac q{(1-q)^2}$, obtenu en dérivant terme à terme la série géométrique.}
+\reponse{
+Le terme d'indice $0$ de $\sum nq^n$ est nul, donc $\displaystyle\sum_{n=0}^{+\infty}nq^n=\frac q{(1-q)^2}$. Ainsi
+\[
+\sum_{n=0}^{+\infty}\left(n+\frac12\right)q^n=\frac q{(1-q)^2}+\frac12\cdot\frac1{1-q},
+\]
+et, en divisant par $\displaystyle\sum_{n=0}^{+\infty}q^n=\frac1{1-q}$, on obtient $G_\infty=\dfrac q{1-q}+\dfrac12$.
+}
+
+\item \question{Calculer $G_\infty$ pour $q=\frac12$ et pour $q=\frac23$. Interpréter.}
+\reponse{
+Pour $q=\frac12$ : $G_\infty=1+\frac12=1{,}5$ m. Pour $q=\frac23$ : $G_\infty=2+\frac12=2{,}5$ m. Lorsque les éléments s'allègent moins vite d'un élément à l'autre, le centre de gravité monte : le mât est moins stable.
+}
+
+\item \question{Justifier que $G_N$ croît avec $N$ et tend vers $G_\infty$. En déduire que, pour $q=\frac12$, le centre de gravité d'un mât, quel que soit son nombre d'éléments, est à moins de $1{,}5$ m du sol.}
+\indication{Ajouter un élément au sommet revient à faire la moyenne pondérée de $G_N$ et de $N+\frac12$.}
+\reponse{
+Le mât à $N+1$ éléments réunit le mât à $N$ éléments, de centre de gravité $G_N$, et l'élément $N$, de centre $N+\frac12$. Donc $G_{N+1}$ est une moyenne pondérée de $G_N$ et de $N+\frac12$, à coefficients positifs. Comme $G_N\le N$ (tous les centres sont à une hauteur au plus $N-\frac12$), on a $N+\frac12>G_N$, donc $G_{N+1}>G_N$ : ajouter un élément au sommet fait monter le centre de gravité.
+
+Les numérateur et dénominateur de $G_N$ tendent vers les sommes infinies, donc $G_N\to G_\infty$. Une suite croissante est majorée par sa limite : $G_N<G_\infty=1{,}5$ m pour tout $N$. Le modèle infini fournit ainsi un majorant simple, valable pour tous les mâts de ce type.
+}
+\end{enumerate}
+}

@@ -1,0 +1,106 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 5, séance 13. Série qcm sur l'indice de départ, le nombre de termes et la condition |q| < 1 des séries géométriques.
+\uuid{yUtb}
+\titre{Indices et raisons}
+\auteur{Maxime Nguyen}
+\organisation{AMSCC}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Série numérique}
+\sousChapitre{Séries géométriques et exponentielles}
+\difficulte{1}
+\theme{somme géométrique, série géométrique, indice de départ, raison, nombre de termes}
+\serie{ordonnee}
+
+\contenu{
+\texte{
+Chaque question porte sur une somme géométrique, finie ou infinie. On rappelle que, pour $|q|<1$, $\displaystyle\sum_{n=0}^{+\infty}q^n=\frac1{1-q}$.
+}
+
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+Combien de termes la somme $\displaystyle\sum_{n=3}^{10}q^n$ compte-t-elle ?
+\begin{answers}
+\bad{$7$}
+\good{$8$}
+\bad{$10$}
+\bad{$11$}
+\end{answers}
+\begin{explanations}
+Les indices vont de $3$ à $10$ : il y en a $10-3+1=8$. Une somme de l'indice $0$ à l'indice $N$ compte de même $N+1$ termes.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+$\displaystyle\sum_{n=1}^{+\infty}0{,}9^n=$
+\begin{answers}
+\bad{$10$}
+\good{$9$}
+\bad{$\dfrac{1}{0{,}9}$}
+\end{answers}
+\begin{explanations}
+La somme commence à l'indice $1$ : son premier terme est $0{,}9$, et l'on met ce terme en facteur : $\dfrac{0{,}9}{1-0{,}9}=9$. La valeur $10=\dfrac1{1-0{,}9}$ est celle de la somme qui commence à l'indice $0$ ; les deux diffèrent du terme $0{,}9^0=1$.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+$\displaystyle\sum_{n=2}^{+\infty}\left(-\frac13\right)^n=$
+\begin{answers}
+\bad{$\dfrac34$}
+\bad{$\dfrac16$}
+\good{$\dfrac1{12}$}
+\bad{$-\dfrac1{12}$}
+\end{answers}
+\begin{explanations}
+Le premier terme est $\left(-\dfrac13\right)^2=\dfrac19$ et la raison vaut $-\dfrac13$ : la somme vaut $\dfrac{1/9}{1+1/3}=\dfrac{1/9}{4/3}=\dfrac1{12}$. La valeur $\dfrac34$ est celle de la somme depuis l'indice $0$ ; la valeur $\dfrac16$ oublie le signe de la raison au dénominateur.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+$\displaystyle\sum_{n=0}^{+\infty}\frac1{2^{n+1}}=$
+\begin{answers}
+\bad{$2$}
+\good{$1$}
+\bad{$\dfrac12$}
+\end{answers}
+\begin{explanations}
+On met $\dfrac12$ en facteur : $\displaystyle\sum_{n=0}^{+\infty}\frac1{2^{n+1}}=\frac12\sum_{n=0}^{+\infty}\frac1{2^n}=\frac12\times2=1$. C'est aussi $\displaystyle\sum_{n=1}^{+\infty}\frac1{2^n}$ : le décalage d'exposant revient à changer l'indice de départ.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+Que vaut $\displaystyle\sum_{n=0}^{+\infty}1{,}1^n$ ?
+\begin{answers}
+\bad{$\dfrac1{1-1{,}1}=-10$}
+\bad{$10$}
+\good{elle n'a pas de valeur finie : les sommes finies tendent vers $+\infty$}
+\end{answers}
+\begin{explanations}
+La formule $\dfrac1{1-q}$ n'est valable que pour $|q|<1$. Ici $1{,}1^n\geq1$ pour tout $n$, donc la somme des $N+1$ premiers termes dépasse $N+1$ et tend vers $+\infty$. Une somme de termes positifs ne peut d'ailleurs pas valoir $-10$.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{onetoall}
+\qkeeporder
+Pour $-1<x<1$, lesquelles de ces sommes valent $\dfrac1{1-x}$ ? (plusieurs réponses possibles)
+\begin{answers}
+\good{$\displaystyle\sum_{n=0}^{+\infty}x^n$}
+\good{$\displaystyle1+\sum_{n=1}^{+\infty}x^n$}
+\good{$\displaystyle\sum_{n=1}^{+\infty}x^{n-1}$}
+\bad{$\displaystyle\sum_{n=1}^{+\infty}x^n$}
+\end{answers}
+\begin{explanations}
+Les trois premières écritures désignent la même somme $1+x+x^2+\cdots$ : la deuxième isole le terme d'indice $0$, la troisième décale l'indice. La dernière commence à $x$ : elle vaut $\dfrac x{1-x}=\dfrac1{1-x}-1$.
+\end{explanations}
+\end{question}
+}
