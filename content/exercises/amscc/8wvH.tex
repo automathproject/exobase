@@ -1,0 +1,66 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 4, séance 12 (composition de développements limités ; équivalent d'un écart ; intérêts composés).
+\uuid{8wvH}
+\titre{Capitaliser chaque jour ou chaque mois ?}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\organisation{AMSCC}
+\difficulte{3}
+\theme{composition de développements limités, équivalent, exponentielle, intérêts composés}
+% Durée estimée : 40 min
+
+\contenu{
+
+\texte{
+Un capital $C$ est placé pendant un an au taux annuel $r>0$. Si les intérêts sont versés $n$ fois dans l'année, au taux $\dfrac rn$ à chaque fois, le capital final vaut $C\left(1+\dfrac rn\right)^n$. Lorsque $n$ devient grand, on se rapproche d'une capitalisation continue, qui donne $C\,\mathrm{e}^r$. Le but de l'exercice est de mesurer l'écart entre ces deux capitaux, et de décider s'il est intéressant de capitaliser chaque jour plutôt que chaque mois.
+
+On pose $h=\dfrac1n$, de sorte que $\left(1+\dfrac rn\right)^n=\exp\left(\dfrac{\ln(1+rh)}h\right)$ et $h\to0$ lorsque $n\to+\infty$.
+}
+
+\begin{enumerate}
+\item \question{Montrer que, lorsque $h\to0$, $\dfrac{\ln(1+rh)}h=r-\dfrac{r^2}2\,h+h\,\varepsilon_1(h)$, avec $\varepsilon_1(h)\to0$.}
+\reponse{
+Le développement $\ln(1+u)=u-\dfrac{u^2}2+u^2\varepsilon(u)$, avec $u=rh\to0$, donne
+\[
+\ln(1+rh)=rh-\frac{r^2h^2}2+r^2h^2\varepsilon(rh).
+\]
+En divisant par $h\neq0$ : $\dfrac{\ln(1+rh)}h=r-\dfrac{r^2}2h+h\,\varepsilon_1(h)$, avec $\varepsilon_1(h)=r^2\varepsilon(rh)\to0$.
+}
+
+\item \question{En déduire que $\left(1+rh\right)^{1/h}=\mathrm{e}^r\left(1-\dfrac{r^2}2\,h+h\,\varepsilon_2(h)\right)$, avec $\varepsilon_2(h)\to0$.}
+\indication{Écrire $\exp\left(r+v\right)=\mathrm{e}^r\,\mathrm{e}^v$ et utiliser $\mathrm{e}^v=1+v+v\,\varepsilon(v)$ lorsque $v\to0$.}
+\reponse{
+Posons $v(h)=-\dfrac{r^2}2h+h\,\varepsilon_1(h)$, qui tend vers $0$, et dont le quotient par $h$ reste borné. Alors
+\[
+(1+rh)^{1/h}=\mathrm{e}^r\,\mathrm{e}^{v(h)}=\mathrm{e}^r\Bigl(1+v(h)+v(h)\,\varepsilon\bigl(v(h)\bigr)\Bigr).
+\]
+Le terme $v(h)\,\varepsilon\bigl(v(h)\bigr)=h\cdot\dfrac{v(h)}h\,\varepsilon\bigl(v(h)\bigr)$ s'écrit $h\,\varepsilon_3(h)$ avec $\varepsilon_3(h)\to0$. Ainsi
+\[
+(1+rh)^{1/h}=\mathrm{e}^r\left(1-\frac{r^2}2h+h\,\varepsilon_2(h)\right),\qquad \varepsilon_2=\varepsilon_1+\varepsilon_3.
+\]
+}
+
+\item \question{Conclure : $\mathrm{e}^r-\left(1+\dfrac rn\right)^n\sim\dfrac{r^2\,\mathrm{e}^r}{2n}$ lorsque $n\to+\infty$.}
+\reponse{
+D'après la question précédente, avec $h=\dfrac1n$ :
+\[
+\mathrm{e}^r-\left(1+\frac rn\right)^n=\mathrm{e}^r\left(\frac{r^2}{2n}-\frac1n\,\varepsilon_2\!\left(\frac1n\right)\right)=\frac{r^2\,\mathrm{e}^r}{2n}\left(1-\frac2{r^2}\,\varepsilon_2\!\left(\frac1n\right)\right),
+\]
+et le facteur entre parenthèses tend vers $1$ puisque $r\neq0$.
+}
+
+\item \question{On place $10\,000$ € à $5\,\%$. Estimer l'écart avec la capitalisation continue pour une capitalisation mensuelle ($n=12$), puis quotidienne ($n=365$). Est-il intéressant de capitaliser chaque jour plutôt que chaque mois ?}
+\indication{On pourra utiliser $\mathrm{e}^{0{,}05}\approx1{,}05$.}
+\reponse{
+L'écart vaut environ $10\,000\times\dfrac{0{,}05^2\times1{,}05}{2n}=\dfrac{13{,}1}{n}$ euros.
+\begin{itemize}
+\item $n=12$ : environ $\dfrac{13{,}1}{12}\approx1{,}09$ € ;
+\item $n=365$ : environ $\dfrac{13{,}1}{365}\approx0{,}04$ €.
+\end{itemize}
+Passer d'une capitalisation mensuelle à une capitalisation quotidienne rapporte à peine plus d'un euro par an sur $10\,000$ € : la différence est négligeable devant les $513$ € d'intérêts.
+}
+\end{enumerate}
+}

@@ -1,0 +1,59 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 4, séance 12 (intégration d'un développement limité, substitution ; application : limite et position par rapport à la tangente).
+\uuid{YhjV}
+\titre{Le développement limité d'arctan par intégration}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Calculs}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{intégration d'un développement limité, arctangente, substitution, limite, position par rapport à la tangente}
+% Durée estimée : 30 min
+
+\contenu{
+
+\texte{
+La fonction $\arctan$ ne figure pas dans le formulaire du cours. Le but de l'exercice est d'obtenir son développement limité en $0$ en intégrant celui de sa dérivée, puis de l'utiliser pour calculer
+\[
+\lim_{x\to0}\frac{x-\arctan x}{x-\sin x}.
+\]
+On rappelle que $\arctan$ est dérivable sur $\Rr$, avec $\arctan'(x)=\dfrac1{1+x^2}$ et $\arctan0=0$.
+}
+
+\begin{enumerate}
+\item \question{Déterminer le développement limité de $\dfrac1{1+x^2}$ à l'ordre $4$ en $0$.}
+\indication{Partir du développement de $\dfrac1{1-u}$ et remplacer $u$ par $-x^2$.}
+\reponse{
+$\dfrac1{1-u}=1+u+u^2+u^2\varepsilon(u)$ lorsque $u\to0$. Avec $u=-x^2\to0$ :
+\[
+\frac1{1+x^2}=1-x^2+x^4+x^4\varepsilon(-x^2)=1-x^2+x^4+x^4\varepsilon_1(x),
+\]
+où $\varepsilon_1(x)=\varepsilon(-x^2)\to0$ lorsque $x\to0$.
+}
+
+\item \question{En déduire que $\arctan x=x-\dfrac{x^3}3+\dfrac{x^5}5+x^5\varepsilon_2(x)$, avec $\varepsilon_2(x)\to0$.}
+\reponse{
+La fonction $t\mapsto\dfrac1{1+t^2}$ est continue, et $\arctan x=\displaystyle\int_0^x\frac{\mathrm{d}t}{1+t^2}$. Intégrer le développement limité terme à terme donne
+\[
+\arctan x=x-\frac{x^3}3+\frac{x^5}5+x^5\varepsilon_2(x).
+\]
+}
+
+\item \question{Calculer $\displaystyle\lim_{x\to0}\frac{x-\arctan x}{x-\sin x}$.}
+\indication{Développer numérateur et dénominateur jusqu'au premier terme non nul.}
+\reponse{
+D'après la question 2, $x-\arctan x=\dfrac{x^3}3+x^3\varepsilon_3(x)$. Avec $\sin x=x-\dfrac{x^3}6+x^3\varepsilon_4(x)$, on a $x-\sin x=\dfrac{x^3}6-x^3\varepsilon_4(x)$. Pour $x\neq0$ proche de $0$,
+\[
+\frac{x-\arctan x}{x-\sin x}=\frac{\frac13+\varepsilon_3(x)}{\frac16-\varepsilon_4(x)}\xrightarrow[x\to0]{}\frac{1/3}{1/6}=2.
+\]
+Seul l'ordre $3$ du développement d'$\arctan$ sert ici.
+}
+
+\item \question{Préciser la position de la courbe de $\arctan$ par rapport à sa tangente en $0$, au voisinage de $0$.}
+\reponse{
+La tangente en $0$ a pour équation $y=x$. On a $\arctan x-x=x^3\left(-\dfrac13+\varepsilon_5(x)\right)$, où le facteur entre parenthèses est du signe de $-\dfrac13$ près de $0$. Ainsi $\arctan x-x$ est du signe de $-x^3$ : la courbe est sous sa tangente pour $x>0$ et au-dessus pour $x<0$, près de $0$. Elle traverse sa tangente en $0$ : l'origine est un point d'inflexion.
+}
+\end{enumerate}
+}

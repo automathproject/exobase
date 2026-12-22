@@ -1,0 +1,55 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 4, séance 11 (majoration du reste de Taylor pour sinus et cosinus, approximation des petits angles).
+\uuid{BkVu}
+\titre{Jusqu'où remplacer sin par l'angle ?}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Formule de Taylor}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{majoration du reste de Taylor, approximation des petits angles, erreur relative, sinus, cosinus}
+% Durée estimée : 30 min
+
+\contenu{
+
+\texte{
+Pour un angle $\theta$ petit, mesuré en radians, on remplace souvent $\sin\theta$ par $\theta$ et $\cos\theta$ par $1-\dfrac{\theta^2}2$ : c'est le cas pour les oscillations d'un pendule ou en optique. Le but de l'exercice est de déterminer jusqu'à quel angle ces approximations restent précises à $1\,\%$ près.
+}
+
+\begin{enumerate}
+\item \question{Montrer que, pour tout réel $\theta$, $|\sin\theta-\theta|\le\dfrac{|\theta|^3}6$.}
+\indication{Appliquer la majoration du reste de Taylor à l'ordre $2$ en $0$ : le polynôme de Taylor de $\sin$ à l'ordre $2$ est $\theta$.}
+\reponse{
+Les dérivées de $\sin$ en $0$ sont $0$, $1$, $0$ : le polynôme de Taylor à l'ordre $2$ est $\theta$. La dérivée troisième, $-\cos$, est majorée en valeur absolue par $M=1$. La majoration du reste donne
+\[
+|\sin\theta-\theta|=|R_2(\theta)|\le\frac{|\theta|^3}{3!}=\frac{|\theta|^3}6.
+\]
+}
+
+\item \question{En déduire que, pour $0<\theta\le0{,}24$, l'erreur relative $\dfrac{|\sin\theta-\theta|}{\theta}$ est inférieure à $1\,\%$. Convertir $0{,}24$ rad en degrés.}
+\indication{$1$ rad $\approx57{,}3^\circ$.}
+\reponse{
+$\dfrac{|\sin\theta-\theta|}{\theta}\le\dfrac{\theta^2}6\le\dfrac{0{,}24^2}6=\dfrac{0{,}057\,6}6=0{,}009\,6<0{,}01$. Or $0{,}24$ rad $\approx0{,}24\times57{,}3^\circ\approx13{,}8^\circ$ : l'approximation $\sin\theta\approx\theta$ est précise à $1\,\%$ près jusqu'à environ $14^\circ$. C'est l'ordre de grandeur habituellement retenu pour les « petites oscillations » d'un pendule.
+}
+
+\item \question{Montrer que, pour tout réel $\theta$, $\left|\cos\theta-1+\dfrac{\theta^2}2\right|\le\dfrac{\theta^4}{24}$.}
+\reponse{
+Les dérivées de $\cos$ en $0$ sont $1$, $0$, $-1$, $0$ : le polynôme de Taylor à l'ordre $3$ est $1-\dfrac{\theta^2}2$. La dérivée quatrième, $\cos$, est majorée en valeur absolue par $1$, d'où
+\[
+\left|\cos\theta-1+\frac{\theta^2}2\right|=|R_3(\theta)|\le\frac{\theta^4}{4!}=\frac{\theta^4}{24}.
+\]
+}
+
+\item \question{Montrer que, pour $0\le\theta\le0{,}5$ (environ $29^\circ$), l'approximation $\cos\theta\approx1-\dfrac{\theta^2}2$ est précise à $0{,}5\,\%$ près.}
+\indication{Minorer $\cos\theta$ grâce à la question précédente.}
+\reponse{
+D'après la question 3, $\cos\theta\ge1-\dfrac{\theta^2}2-\dfrac{\theta^4}{24}\ge1-0{,}125-0{,}003=0{,}872$ pour $0\le\theta\le0{,}5$. L'erreur relative est donc au plus
+\[
+\frac{\theta^4/24}{\cos\theta}\le\frac{0{,}062\,5/24}{0{,}872}\approx0{,}003<0{,}005.
+\]
+L'approximation du cosinus reste bonne pour des angles plus grands que celle du sinus : l'erreur est d'ordre $4$ au lieu de $3$.
+}
+\end{enumerate}
+}

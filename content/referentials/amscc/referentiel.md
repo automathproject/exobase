@@ -138,6 +138,8 @@ restent dans le module **Probabilité** lorsqu'ils sont étudiés pour eux-même
 
 ### Développement limité
 
+- Équivalents
+- Formule de Taylor
 - Calculs
 - Applications
 

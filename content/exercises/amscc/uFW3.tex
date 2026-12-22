@@ -1,0 +1,63 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 4, séance 11 (Taylor-Young pour retrouver un DL usuel, majoration du reste de Taylor pour une erreur chiffrée).
+\uuid{uFW3}
+\titre{Calculer racine de 101 à la main}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Formule de Taylor}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{formule de Taylor-Young, majoration du reste, valeur approchée, racine carrée}
+% Durée estimée : 35 min
+
+\contenu{
+
+\texte{
+Le but de l'exercice est d'obtenir $\sqrt{101}$ avec six décimales exactes, sans calculatrice et avec une erreur garantie. On note $f(x)=\sqrt{1+x}$ pour $x>-1$, et l'on remarque que $\sqrt{101}=10\sqrt{1{,}01}=10\,f(0{,}01)$.
+}
+
+\begin{enumerate}
+\item \question{Calculer $f(0)$, $f'(0)$ et $f''(0)$. En déduire le développement limité de $f$ à l'ordre $2$ en $0$.}
+\reponse{
+$f'(x)=\dfrac12(1+x)^{-1/2}$ et $f''(x)=-\dfrac14(1+x)^{-3/2}$, donc $f(0)=1$, $f'(0)=\dfrac12$ et $f''(0)=-\dfrac14$. La fonction $f$ est de classe $\mathcal C^2$ près de $0$ ; la formule de Taylor-Young donne
+\[
+\sqrt{1+x}=1+\frac x2-\frac{x^2}8+x^2\varepsilon_2(x),\qquad \varepsilon_2(x)\to0\quad(x\to0).
+\]
+}
+
+\item \question{Pourquoi ce développement limité ne permet-il pas, à lui seul, de garantir la précision de l'approximation $f(0{,}01)\approx1+\dfrac{0{,}01}2-\dfrac{0{,}01^2}8$ ?}
+\reponse{
+Le reste vaut $x^2\varepsilon_2(x)$, où l'on sait seulement que $\varepsilon_2(x)$ tend vers $0$. Rien ne dit quelle est la valeur de $\varepsilon_2(0{,}01)$ : le développement limité décrit une limite, il ne fournit pas d'erreur chiffrée pour une valeur fixée de $x$.
+}
+
+\item \question{Montrer que, pour tout $x\in[0,1]$,
+\[
+\left|\sqrt{1+x}-\left(1+\frac x2-\frac{x^2}8\right)\right|\le\frac{x^3}{16}.
+\]}
+\indication{Appliquer la majoration du reste de Taylor à l'ordre $n=2$ : il faut majorer $|f'''(t)|$ pour $t$ entre $0$ et $x$.}
+\reponse{
+$f'''(t)=\dfrac38(1+t)^{-5/2}$. Pour $t\ge0$, $(1+t)^{-5/2}\le1$, donc $|f'''(t)|\le M=\dfrac38$ entre $0$ et $x$. La majoration du reste de Taylor à l'ordre $2$ donne
+\[
+|R_2(x)|\le\frac{M\,x^3}{3!}=\frac38\cdot\frac{x^3}6=\frac{x^3}{16}.
+\]
+De plus, $f'''>0$, donc le reste intégral $R_2(x)=\dfrac12\displaystyle\int_0^x(x-t)^2f'''(t)\,\mathrm{d}t$ est positif : l'approximation est une valeur par défaut.
+}
+
+\item \question{En déduire une valeur approchée de $\sqrt{101}$ et la précision garantie.}
+\reponse{
+Pour $x=0{,}01$ : $1+0{,}005-0{,}000\,012\,5=1{,}004\,987\,5$, et l'erreur est au plus $\dfrac{10^{-6}}{16}\approx6{,}3\cdot10^{-8}$. En multipliant par $10$,
+\[
+10{,}049\,875\le\sqrt{101}\le10{,}049\,875+6{,}3\cdot10^{-7}.
+\]
+Les six premières décimales sont donc garanties : $\sqrt{101}=10{,}049\,875\ldots$
+}
+
+\item \question{On veut traiter de même $\sqrt{99}=10\,f(-0{,}01)$. Quelle majoration de l'erreur obtient-on ?}
+\indication{On pourra admettre que $(0{,}99)^{-5/2}\le1{,}03$.}
+\reponse{
+Pour $t\in[-0{,}01,0]$, $|f'''(t)|=\dfrac38(1+t)^{-5/2}\le\dfrac38(0{,}99)^{-5/2}\le\dfrac38\times1{,}03<0{,}39$. L'erreur sur $f(-0{,}01)$ est donc au plus $\dfrac{0{,}39\times10^{-6}}{6}<6{,}5\cdot10^{-8}$. Avec $1-0{,}005-0{,}000\,012\,5=0{,}994\,987\,5$, on obtient $\sqrt{99}\approx9{,}949\,875$ à moins de $6{,}5\cdot10^{-7}$ près. Pour $x<0$, le majorant de $|f'''|$ est un peu plus grand, car $(1+t)^{-5/2}$ dépasse $1$.
+}
+\end{enumerate}
+}

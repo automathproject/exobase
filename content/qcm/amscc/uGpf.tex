@@ -1,0 +1,109 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 4, séance 10. Série qcm sur les règles de calcul des restes et des équivalents (notation epsilon du polycopié).
+\uuid{uGpf}
+\titre{Ce que permettent les équivalents}
+\auteur{Maxime Nguyen}
+\organisation{AMSCC}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Équivalents}
+\difficulte{2}
+\theme{fonction de reste, négligeabilité, équivalents, somme d'équivalents, composition}
+\serie{ordonnee}
+
+\contenu{
+\texte{
+Sauf mention contraire, $x$ tend vers $0$, et les fonctions $\varepsilon_1(x)$, $\varepsilon_2(x)$, \ldots{} tendent vers $0$ lorsque $x\to0$. On pourra utiliser les équivalents
+\[
+\mathrm{e}^x-1\sim x,\qquad \ln(1+x)\sim x,\qquad \sin x\sim x,\qquad 1-\cos x\sim\frac{x^2}2.
+\]
+}
+
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+L'expression $x^3+x^2\varepsilon_1(x)$ peut s'écrire :
+\begin{answers}
+\good{$x^2\varepsilon_2(x)$, avec $\varepsilon_2(x)\to0$}
+\bad{$x^3\varepsilon_2(x)$, avec $\varepsilon_2(x)\to0$}
+\bad{$x^3+x^3\varepsilon_2(x)$, avec $\varepsilon_2(x)\to0$}
+\bad{on ne peut pas la simplifier}
+\end{answers}
+\begin{explanations}
+On écrit $x^3=x^2\cdot x$, donc $x^3+x^2\varepsilon_1(x)=x^2\bigl(x+\varepsilon_1(x)\bigr)$, et $\varepsilon_2(x)=x+\varepsilon_1(x)$ tend vers $0$ : le terme $x^3$ est absorbé dans le reste. En revanche, on ne peut pas écrire $x^2\varepsilon_1(x)$ comme un $x^3\varepsilon_2(x)$ : avec $\varepsilon_1(x)=\sqrt{|x|}$, le quotient $\dfrac{x^2\varepsilon_1(x)}{x^3}$ ne tend pas vers $0$.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+On sait que $f(x)=x^2\varepsilon_1(x)$ et $g(x)=x^2\varepsilon_2(x)$. Alors $f(x)-g(x)$ :
+\begin{answers}
+\bad{est nul, car les deux restes sont du même ordre}
+\good{s'écrit $x^2\varepsilon_3(x)$, avec $\varepsilon_3(x)\to0$}
+\bad{s'écrit $x^4\varepsilon_3(x)$, avec $\varepsilon_3(x)\to0$}
+\end{answers}
+\begin{explanations}
+$f(x)-g(x)=x^2\bigl(\varepsilon_1(x)-\varepsilon_2(x)\bigr)$ et $\varepsilon_3=\varepsilon_1-\varepsilon_2$ tend vers $0$. Deux restes de même ordre ne sont pas égaux en général : par exemple $x^3=x^2\cdot x$ et $x^4=x^2\cdot x^2$ sont tous deux de la forme $x^2\varepsilon(x)$, et leur différence n'est pas nulle.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{onetoall}
+\qkeeporder
+Lorsque $x\to0$, quelles affirmations sont vraies ? (plusieurs réponses possibles)
+\begin{answers}
+\good{$\sin x\,\ln(1+x)\sim x^2$}
+\good{$\dfrac{\mathrm{e}^x-1}{\sin x}\to1$}
+\bad{$(\mathrm{e}^x-1)-\sin x\sim x-x$, donc cette différence est nulle}
+\good{$\dfrac{1-\cos x}{x^2}\to\dfrac12$}
+\end{answers}
+\begin{explanations}
+Les équivalents se multiplient et se divisent : $\sin x\,\ln(1+x)\sim x\cdot x$ et $\dfrac{\mathrm{e}^x-1}{\sin x}\sim\dfrac xx=1$. De même $\dfrac{1-\cos x}{x^2}\sim\dfrac{x^2/2}{x^2}=\dfrac12$. En revanche, les équivalents ne se soustraient pas : $(\mathrm{e}^x-1)-\sin x$ n'est pas nul (il vaut environ $5\cdot10^{-3}$ pour $x=0{,}1$). On verra qu'il est équivalent à $\dfrac{x^2}2$, ce qui demande des développements plus précis.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+On a $\mathrm{e}^x\sim1$ et $1+x\sim1$. Que peut-on en déduire sur un équivalent de $\mathrm{e}^x-1-x$ ?
+\begin{answers}
+\bad{$\mathrm{e}^x-1-x\sim0$}
+\bad{$\mathrm{e}^x-1-x\sim x$}
+\good{rien : ces deux équivalents ne sont pas assez précis}
+\end{answers}
+\begin{explanations}
+Les deux quantités ont le même équivalent $1$, et leur différence fait disparaître toute l'information contenue dans ces équivalents. Écrire « $\sim0$ » n'a pas de sens : aucune fonction non nulle n'est équivalente à $0$. Il faut connaître $\mathrm{e}^x$ avec un reste en $x^2\varepsilon(x)$ : $\mathrm{e}^x=1+x+\dfrac{x^2}2+x^2\varepsilon_1(x)$ donne $\mathrm{e}^x-1-x=x^2\left(\dfrac12+\varepsilon_1(x)\right)$, donc $\mathrm{e}^x-1-x\sim\dfrac{x^2}2$.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+Lorsque $x\to0^+$, laquelle de ces quantités est négligeable devant chacune des trois autres ?
+\begin{answers}
+\bad{$\sin x$}
+\bad{$1-\cos x$}
+\good{$x\ln(1+x^2)$}
+\bad{$\sqrt x\,(\mathrm{e}^x-1)$}
+\end{answers}
+\begin{explanations}
+On remplace chaque quantité par un équivalent : $\sin x\sim x$, $1-\cos x\sim\dfrac{x^2}2$, $x\ln(1+x^2)\sim x\cdot x^2=x^3$ et $\sqrt x\,(\mathrm{e}^x-1)\sim x^{3/2}$. Lorsque $x\to0^+$, une puissance plus grande est négligeable devant une puissance plus petite : $x^3$ est négligeable devant $x^2$, $x^{3/2}$ et $x$.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+Lorsque $x\to0^+$, on a $\dfrac1x+1\sim\dfrac1x$. Que dire de $\mathrm{e}^{1/x+1}$ et de $\mathrm{e}^{1/x}$ ?
+\begin{answers}
+\bad{elles sont équivalentes, car leurs exposants le sont}
+\good{leur quotient tend vers $\mathrm{e}$ : elles ne sont pas équivalentes}
+\bad{leur différence tend vers $0$}
+\end{answers}
+\begin{explanations}
+$\dfrac{\mathrm{e}^{1/x+1}}{\mathrm{e}^{1/x}}=\mathrm{e}$ pour tout $x$ : le quotient ne tend pas vers $1$. On ne peut pas composer des équivalents par l'exponentielle : il faudrait que la \emph{différence} des exposants tende vers $0$, ce qui n'est pas le cas ici (elle vaut $1$). Quant à la différence $\mathrm{e}^{1/x}(\mathrm{e}-1)$, elle tend vers $+\infty$.
+\end{explanations}
+\end{question}
+}

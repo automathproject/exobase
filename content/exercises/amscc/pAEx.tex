@@ -1,0 +1,58 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 4, travail en autonomie (approfondissement). Inspiré de l'exercice Exo7 n° 1252 (legall) : encadrement de e^x - x - 1 par le reste intégral, application numérique et cas x < 0 ajoutés.
+\uuid{pAEx}
+\titre{Quand l'équivalent devient un encadrement}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Formule de Taylor}
+\organisation{AMSCC}
+\difficulte{3}
+\theme{formule de Taylor avec reste intégral, encadrement, exponentielle, valeur approchée}
+% Durée estimée : 35 min
+
+\contenu{
+
+\texte{
+On sait que $\mathrm{e}^x-1-x\sim\dfrac{x^2}2$ lorsque $x\to0$. Cet équivalent ne dit pas quelle erreur on commet pour une valeur donnée de $x$. Le but de l'exercice est d'encadrer $\mathrm{e}^x-1-x$ pour tout réel $x$, puis d'en déduire une valeur de $\mathrm{e}^{0{,}1}$ avec une précision garantie.
+}
+
+\begin{enumerate}
+\item \question{Écrire la formule de Taylor avec reste intégral à l'ordre $1$ pour la fonction exponentielle, entre $0$ et $x$.}
+\reponse{
+L'exponentielle est de classe $\mathcal C^2$ et toutes ses dérivées valent $\exp$. À l'ordre $n=1$ :
+\[
+\mathrm{e}^x=1+x+\int_0^x(x-t)\,\mathrm{e}^t\,\mathrm{d}t.
+\]
+}
+
+\item \question{Pour $x\geq0$, montrer que $\dfrac{x^2}2\le\mathrm{e}^x-1-x\le\dfrac{x^2}2\,\mathrm{e}^x$.}
+\reponse{
+Pour $t\in[0,x]$, on a $x-t\geq0$ et $1\le\mathrm{e}^t\le\mathrm{e}^x$. Par croissance de l'intégrale (les bornes sont dans le bon ordre),
+\[
+\int_0^x(x-t)\,\mathrm{d}t\le\int_0^x(x-t)\,\mathrm{e}^t\,\mathrm{d}t\le\mathrm{e}^x\int_0^x(x-t)\,\mathrm{d}t,
+\]
+et $\displaystyle\int_0^x(x-t)\,\mathrm{d}t=\left[xt-\frac{t^2}2\right]_0^x=\frac{x^2}2$.
+}
+
+\item \question{En déduire un encadrement de $\mathrm{e}^{0{,}1}$ d'amplitude inférieure à $10^{-3}$.}
+\reponse{
+Avec $x=0{,}1$ : $0{,}005\le\mathrm{e}^{0{,}1}-1{,}1\le0{,}005\,\mathrm{e}^{0{,}1}$. L'inégalité de gauche donne $\mathrm{e}^{0{,}1}\geq1{,}105$. Celle de droite donne $\mathrm{e}^{0{,}1}(1-0{,}005)\le1{,}1$, soit $\mathrm{e}^{0{,}1}\le\dfrac{1{,}1}{0{,}995}<1{,}105\,6$. Ainsi
+\[
+1{,}105\le\mathrm{e}^{0{,}1}\le1{,}105\,6,
+\]
+encadrement d'amplitude $6\cdot10^{-4}$ (la valeur exacte est $1{,}105\,17\ldots$).
+}
+
+\item \question{Pour $x<0$, montrer que $\dfrac{x^2}2\,\mathrm{e}^x\le\mathrm{e}^x-1-x\le\dfrac{x^2}2$. En déduire que $\mathrm{e}^x>1+x$ pour tout réel $x\neq0$.}
+\indication{Pour $x<0$, écrire $\displaystyle\int_0^x(x-t)\,\mathrm{e}^t\,\mathrm{d}t=\int_x^0(t-x)\,\mathrm{e}^t\,\mathrm{d}t$.}
+\reponse{
+Pour $t\in[x,0]$, on a $t-x\geq0$ et $\mathrm{e}^x\le\mathrm{e}^t\le1$. Comme $\displaystyle\int_x^0(t-x)\,\mathrm{d}t=\frac{x^2}2$, on obtient
+\[
+\frac{x^2}2\,\mathrm{e}^x\le\int_x^0(t-x)\,\mathrm{e}^t\,\mathrm{d}t=\mathrm{e}^x-1-x\le\frac{x^2}2.
+\]
+Dans les deux cas, le minorant $\dfrac{x^2}2\min(1,\mathrm{e}^x)$ est strictement positif pour $x\neq0$ : $\mathrm{e}^x>1+x$. La courbe de l'exponentielle est strictement au-dessus de sa tangente en $0$, sur tout $\Rr$ et pas seulement au voisinage de $0$.
+}
+\end{enumerate}
+}

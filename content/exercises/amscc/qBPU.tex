@@ -1,0 +1,67 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 4, séance 10 (équivalents : produit, quotient, racine ; sans développement limité usuel).
+\uuid{qBPU}
+\titre{La courbure de la Terre et l'horizon}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Équivalents}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{équivalents, produit et quotient d'équivalents, approximation, modélisation, géométrie}
+% Durée estimée : 35 min
+
+\contenu{
+
+\texte{
+On assimile la Terre à une sphère de rayon $R=6\,400$ km. Un guetteur a les yeux à la hauteur $H$ au-dessus d'une mer calme ou d'une plaine. Le but de l'exercice est de déterminer à quelle distance il voit l'horizon, puis quelle hauteur d'un objet lointain est cachée par la courbure de la Terre. On utilisera les équivalents
+\[
+\sqrt{1+u}-1\sim\frac u2\quad\text{et}\quad 1-\cos u\sim\frac{u^2}2\qquad(u\to0).
+\]
+}
+
+\begin{enumerate}
+\item \question{Montrer que la distance en ligne droite entre l'œil du guetteur et l'horizon vaut $d(H)=\sqrt{2RH+H^2}$.}
+\indication{La ligne de visée vers l'horizon est tangente à la Terre : elle est perpendiculaire au rayon qui aboutit au point d'horizon.}
+\reponse{
+Notons $O$ le centre de la Terre, $E$ l'œil et $T$ le point d'horizon. La droite $(ET)$ est tangente à la sphère en $T$, donc le triangle $OTE$ est rectangle en $T$, avec $OT=R$ et $OE=R+H$. Par le théorème de Pythagore,
+\[
+d(H)^2=(R+H)^2-R^2=2RH+H^2,\qquad d(H)=\sqrt{2RH+H^2}.
+\]
+}
+
+\item \question{Montrer que $d(H)\sim\sqrt{2RH}$ lorsque $H\to0$. Calculer cette approximation pour un guetteur debout ($H=2$ m) et pour un poste d'observation ($H=20$ m).}
+\reponse{
+$d(H)=\sqrt{2RH}\,\sqrt{1+\dfrac H{2R}}$ et $\sqrt{1+\dfrac H{2R}}\to1$, donc $\dfrac{d(H)}{\sqrt{2RH}}\to1$. Avec $R=6{,}4\cdot10^6$ m :
+\begin{itemize}
+\item $H=2$ m : $2RH=2{,}56\cdot10^7$, d'où $d\approx5\,060$ m, environ $5$ km ;
+\item $H=20$ m : $2RH=2{,}56\cdot10^8$, d'où $d\approx16\,000$ m, soit $16$ km.
+\end{itemize}
+Multiplier la hauteur par $10$ ne multiplie la portée que par $\sqrt{10}\approx3{,}2$.
+}
+
+\item \question{Quelle erreur relative commet-on en remplaçant $d(H)$ par $\sqrt{2RH}$ pour $H=20$ m ?}
+\reponse{
+L'erreur relative vaut $\sqrt{1+\dfrac H{2R}}-1\sim\dfrac H{4R}$. Pour $H=20$ m, $\dfrac H{4R}=\dfrac{20}{2{,}56\cdot10^7}\approx8\cdot10^{-7}$ : sur $16$ km, l'écart est d'environ un centimètre. L'équivalent suffit largement.
+}
+
+\item \question{Un observateur couché a l'œil au niveau du sol, au point $A$. On considère un point $P$ du sol situé à la distance $D$ de $A$, mesurée le long de la surface, et l'on note $\theta=\dfrac DR$ l'angle au centre $\widehat{AOP}$. Montrer que la droite $(OP)$ coupe la tangente au sol en $A$ à une hauteur
+\[
+h(D)=R\left(\frac1{\cos\theta}-1\right)
+\]
+au-dessus de $P$. C'est la hauteur cachée par la courbure de la Terre.}
+\reponse{
+Soit $Q$ le point d'intersection de la droite $(OP)$ et de la tangente en $A$. Le triangle $OAQ$ est rectangle en $A$, d'angle $\theta$ en $O$, donc $OQ=\dfrac{R}{\cos\theta}$. Comme $OP=R$, on obtient $PQ=\dfrac R{\cos\theta}-R=R\left(\dfrac1{\cos\theta}-1\right)$.
+}
+
+\item \question{Montrer que $h(D)\sim\dfrac{D^2}{2R}$ lorsque $D\to0$. Un véhicule de $3$ m de haut, à $10$ km, est-il visible pour l'observateur couché ?}
+\reponse{
+$\dfrac1{\cos\theta}-1=\dfrac{1-\cos\theta}{\cos\theta}$. Comme $1-\cos\theta\sim\dfrac{\theta^2}2$ et $\cos\theta\sim1$, le quotient d'équivalents donne $\dfrac1{\cos\theta}-1\sim\dfrac{\theta^2}2$, d'où
+\[
+h(D)\sim R\,\frac{\theta^2}2=\frac{D^2}{2R}.
+\]
+Pour $D=10$ km : $\dfrac{D^2}{2R}=\dfrac{10^8}{1{,}28\cdot10^7}\approx7{,}8$ m. Le véhicule de $3$ m est entièrement caché derrière la courbure de la Terre.
+}
+\end{enumerate}
+}

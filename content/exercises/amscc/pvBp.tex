@@ -1,0 +1,54 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 4, travail en autonomie (entraînement). Inspiré des exercices Exo7 n° 1247 (vignal) et n° 1248 (legall) : limites reprises ou adaptées, ordre nécessaire discuté, notation epsilon du polycopié.
+\uuid{pvBp}
+\titre{Lever des formes indéterminées}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{développements limités usuels, calcul de limites, forme indéterminée, ordre d'un développement}
+% Durée estimée : 45 min
+
+\contenu{
+
+\texte{
+Le but de l'exercice est de s'entraîner à choisir l'ordre des développements limités utiles pour calculer une limite : on développe jusqu'au premier terme qui ne s'annule pas. Calculer les limites suivantes lorsque $x\to0$.
+}
+
+\begin{enumerate}
+\item \question{$\dfrac{\mathrm{e}^x-\cos x-x}{x^2}$}
+\indication{Le dénominateur est $x^2$ : développer le numérateur à l'ordre $2$.}
+\reponse{
+$\mathrm{e}^x=1+x+\dfrac{x^2}2+x^2\varepsilon_1(x)$ et $\cos x=1-\dfrac{x^2}2+x^2\varepsilon_2(x)$, donc $\mathrm{e}^x-\cos x-x=x^2+x^2\varepsilon_3(x)$. La limite vaut $1$.
+}
+
+\item \question{$\dfrac{\mathrm{e}^{x^2}-\cos x}{x^2}$}
+\reponse{
+$\mathrm{e}^{x^2}=1+x^2+x^2\varepsilon_1(x)$ (substitution $u=x^2$ dans $\mathrm{e}^u=1+u+u\,\varepsilon(u)$) et $\cos x=1-\dfrac{x^2}2+x^2\varepsilon_2(x)$. Le numérateur vaut $\dfrac32x^2+x^2\varepsilon_3(x)$ : la limite est $\dfrac32$.
+}
+
+\item \question{$\dfrac{\ln(1+x)-\sin x}{x^2}$}
+\reponse{
+$\ln(1+x)=x-\dfrac{x^2}2+x^2\varepsilon_1(x)$ et $\sin x=x+x^2\varepsilon_2(x)$ (le terme suivant du sinus est en $x^3$). Le numérateur vaut $-\dfrac{x^2}2+x^2\varepsilon_3(x)$ : la limite est $-\dfrac12$.
+}
+
+\item \question{$\dfrac{\cos x-\sqrt{1-x^2}}{x^4}$}
+\indication{Les termes d'ordre $2$ se compensent : il faut aller à l'ordre $4$. Pour la racine, substituer $u=-x^2$ dans $\sqrt{1+u}=1+\frac u2-\frac{u^2}8+u^2\varepsilon(u)$.}
+\reponse{
+$\cos x=1-\dfrac{x^2}2+\dfrac{x^4}{24}+x^4\varepsilon_1(x)$ et $\sqrt{1-x^2}=1-\dfrac{x^2}2-\dfrac{x^4}8+x^4\varepsilon_2(x)$. Le numérateur vaut
+\[
+\left(\frac1{24}+\frac18\right)x^4+x^4\varepsilon_3(x)=\frac{x^4}6+x^4\varepsilon_3(x),
+\]
+et la limite est $\dfrac16$. À l'ordre $2$, on aurait seulement obtenu $x^2\varepsilon(x)$ au numérateur, ce qui ne permet pas de conclure.
+}
+
+\item \question{$\dfrac1{\sin^2x}-\dfrac1{x^2}$}
+\indication{Réduire au même dénominateur, puis développer $\sin^2x$ à l'ordre $4$.}
+\reponse{
+$\dfrac1{\sin^2x}-\dfrac1{x^2}=\dfrac{x^2-\sin^2x}{x^2\sin^2x}$. Avec $\sin x=x-\dfrac{x^3}6+x^3\varepsilon_1(x)$, on obtient $\sin^2x=x^2-\dfrac{x^4}3+x^4\varepsilon_2(x)$. Le numérateur vaut $\dfrac{x^4}3-x^4\varepsilon_2(x)$, et le dénominateur $x^4+x^4\varepsilon_4(x)$ car $\sin^2x\sim x^2$. La limite est $\dfrac13$.
+}
+\end{enumerate}
+}

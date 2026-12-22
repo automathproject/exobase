@@ -1,0 +1,57 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 4, travail en autonomie (approfondissement). Inspiré de l'exercice Exo7 n° 4045 (quercia) : approximation de cos x par (1 + a x^2)/(1 + b x^2), mise en situation et comparaison avec le polynôme de Taylor ajoutées.
+\uuid{43Vn}
+\titre{Une fraction qui imite le cosinus}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Calculs}
+\organisation{AMSCC}
+\difficulte{3}
+\theme{quotient de développements limités, identification de coefficients, équivalent, approximation rationnelle, cosinus}
+% Durée estimée : 40 min
+
+\contenu{
+
+\texte{
+Un microcontrôleur sait effectuer les quatre opérations, mais ne dispose pas de la fonction cosinus. On cherche, près de $0$, une approximation de $\cos x$ de la forme
+\[
+R(x)=\frac{1+ax^2}{1+bx^2},\qquad a,b\in\Rr,
+\]
+et on la compare au polynôme $P(x)=1-\dfrac{x^2}2+\dfrac{x^4}{24}$. Le but de l'exercice est de choisir $a$ et $b$ pour que l'écart $\cos x-R(x)$ soit négligeable devant une puissance de $x$ aussi grande que possible, puis de décider laquelle des deux approximations est la meilleure près de $0$.
+}
+
+\begin{enumerate}
+\item \question{Déterminer le développement limité de $R$ à l'ordre $6$ en $0$, en fonction de $a$ et $b$.}
+\indication{Développer $\dfrac1{1+bx^2}$ en substituant $u=-bx^2$ dans $\dfrac1{1-u}$, puis multiplier par $1+ax^2$.}
+\reponse{
+$\dfrac1{1+bx^2}=1-bx^2+b^2x^4-b^3x^6+x^6\varepsilon_1(x)$. En multipliant par $1+ax^2$ et en absorbant les termes de degré $8$ dans le reste :
+\[
+R(x)=1+(a-b)x^2+(b^2-ab)x^4+(ab^2-b^3)x^6+x^6\varepsilon_2(x).
+\]
+}
+
+\item \question{Déterminer $a$ et $b$ pour que les développements de $\cos x$ et de $R(x)$ coïncident jusqu'à l'ordre $4$.}
+\reponse{
+$\cos x=1-\dfrac{x^2}2+\dfrac{x^4}{24}-\dfrac{x^6}{720}+x^6\varepsilon_3(x)$. On veut $a-b=-\dfrac12$ et $b^2-ab=b(b-a)=\dfrac b2=\dfrac1{24}$, soit $b=\dfrac1{12}$ et $a=-\dfrac5{12}$ :
+\[
+R(x)=\frac{12-5x^2}{12+x^2}.
+\]
+}
+
+\item \question{Montrer que, pour ces valeurs, $\cos x-R(x)\sim\dfrac{x^6}{480}$ lorsque $x\to0$.}
+\reponse{
+Le coefficient de $x^6$ dans $R$ vaut $b^2(a-b)=\dfrac1{144}\times\left(-\dfrac12\right)=-\dfrac1{288}$. Donc
+\[
+\cos x-R(x)=\left(-\frac1{720}+\frac1{288}\right)x^6+x^6\varepsilon_4(x)=\frac{-2+5}{1\,440}\,x^6+x^6\varepsilon_4(x)=\frac{x^6}{480}+x^6\varepsilon_4(x),
+\]
+d'où l'équivalent, puisque $\dfrac1{480}\neq0$.
+}
+
+\item \question{Donner de même un équivalent de $\cos x-P(x)$. Laquelle des deux approximations est la plus précise près de $0$ ? Laquelle demande le moins d'opérations ?}
+\reponse{
+$\cos x-P(x)=-\dfrac{x^6}{720}+x^6\varepsilon_3(x)$, donc $\cos x-P(x)\sim-\dfrac{x^6}{720}$. Les deux écarts sont d'ordre $6$, mais le rapport des erreurs tend vers $\dfrac{720}{480}=\dfrac32$ en valeur absolue : près de $0$, le polynôme $P$ est environ une fois et demie plus précis que $R$. Il évite aussi la division, plus coûteuse pour un microcontrôleur. L'équivalent permet de comparer les deux approximations sans aucun calcul numérique ; pour $x=1$, on trouve d'ailleurs $|\cos1-P(1)|\approx1{,}4\cdot10^{-3}$ et $|\cos1-R(1)|\approx1{,}8\cdot10^{-3}$.
+}
+\end{enumerate}
+}

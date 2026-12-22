@@ -1,0 +1,57 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 4, séance 12 (quotient de développements limités ; application : temps de doublement).
+\uuid{sjo8}
+\titre{La règle de 70}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\organisation{AMSCC}
+\difficulte{3}
+\theme{quotient de développements limités, logarithme, croissance exponentielle, temps de doublement}
+% Durée estimée : 40 min
+
+\contenu{
+
+\texte{
+Une quantité (population, prix, capital) qui augmente de $r\,\%$ par an est multipliée par $1+\dfrac r{100}$ chaque année. Une règle empirique affirme qu'elle double en environ $\dfrac{70}r$ années. Le but de l'exercice est de justifier cette règle et de mesurer sa précision. On note $x=\dfrac r{100}$ et l'on utilise $\ln2\approx0{,}693$.
+}
+
+\begin{enumerate}
+\item \question{Montrer que le temps de doublement $T$ vérifie $T=\dfrac{\ln2}{\ln(1+x)}$.}
+\reponse{
+Au bout de $T$ années, la quantité est multipliée par $(1+x)^T$. Elle double lorsque $(1+x)^T=2$, c'est-à-dire $T\ln(1+x)=\ln2$, soit $T=\dfrac{\ln2}{\ln(1+x)}$.
+}
+
+\item \question{Montrer que, lorsque $x\to0$,
+\[
+\frac{x}{\ln(1+x)}=1+\frac x2+x\,\varepsilon_2(x),\qquad\varepsilon_2(x)\to0.
+\]}
+\indication{Écrire d'abord $\dfrac{\ln(1+x)}x$ à l'ordre $1$, puis utiliser $\dfrac1{1-u}=1+u+u\,\varepsilon(u)$ lorsque $u\to0$.}
+\reponse{
+De $\ln(1+x)=x-\dfrac{x^2}2+x^2\varepsilon_1(x)$, on tire, pour $x\neq0$,
+\[
+\frac{\ln(1+x)}x=1-u(x),\qquad u(x)=\frac x2-x\,\varepsilon_1(x)\to0.
+\]
+Alors $\dfrac x{\ln(1+x)}=\dfrac1{1-u(x)}=1+u(x)+u(x)\,\varepsilon\bigl(u(x)\bigr)$. Comme $\dfrac{u(x)}x=\dfrac12-\varepsilon_1(x)$ reste borné, $u(x)\,\varepsilon\bigl(u(x)\bigr)$ s'écrit $x\,\varepsilon_3(x)$ avec $\varepsilon_3(x)\to0$. On obtient
+\[
+\frac x{\ln(1+x)}=1+\frac x2-x\,\varepsilon_1(x)+x\,\varepsilon_3(x)=1+\frac x2+x\,\varepsilon_2(x).
+\]
+}
+
+\item \question{En déduire que $T=\dfrac{\ln2}x+\dfrac{\ln2}2+\varepsilon_4(x)$, avec $\varepsilon_4(x)\to0$, puis que $T\approx\dfrac{69{,}3}r+0{,}35$ pour un petit taux $r$.}
+\reponse{
+$T=\dfrac{\ln2}x\cdot\dfrac x{\ln(1+x)}=\dfrac{\ln2}x\left(1+\dfrac x2+x\,\varepsilon_2(x)\right)=\dfrac{\ln2}x+\dfrac{\ln2}2+\ln2\,\varepsilon_2(x)$. Avec $x=\dfrac r{100}$, $\dfrac{\ln2}x=\dfrac{69{,}3}r$ et $\dfrac{\ln2}2\approx0{,}35$.
+}
+
+\item \question{Comparer cette approximation avec la règle de $70$ pour $r=2$ et pour $r=8$. Pour quel taux la règle de $70$ est-elle la plus juste ? Pourquoi utilise-t-on parfois une « règle de $72$ » ?}
+\reponse{
+\begin{itemize}
+\item $r=2$ : $\dfrac{69{,}3}2+0{,}35\approx35{,}0$, et la règle donne $\dfrac{70}2=35$.
+\item $r=8$ : $\dfrac{69{,}3}8+0{,}35\approx9{,}0$, alors que la règle donne $8{,}75$. La valeur exacte est $\dfrac{\ln2}{\ln1{,}08}\approx9{,}01$.
+\end{itemize}
+La règle de $70$ coïncide avec l'approximation lorsque $\dfrac{69{,}3}r+0{,}35=\dfrac{70}r$, c'est-à-dire $0{,}35\,r=0{,}7$, soit $r=2$. Pour une règle $\dfrac Kr$, la même égalité donne $0{,}35\,r=K-69{,}3$ : la règle de $72$ est la plus juste pour $r\approx7{,}7$, d'où son usage pour des taux de l'ordre de $6$ à $10\,\%$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,52 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 4, travail en autonomie. Inspiré de l'exercice Exo7 n° 1249 (legall) : position de la courbe de ln(1+x+x^2) par rapport à ses tangentes en 0 et en 1 ; question sur le point d'inflexion ajoutée.
+\uuid{yuNZ}
+\titre{Au-dessus ou au-dessous de la tangente ?}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{développement limité en un point, composition, tangente, position relative, point d'inflexion}
+% Durée estimée : 35 min
+
+\contenu{
+
+\texte{
+On considère la fonction $f$ définie sur $\Rr$ par $f(x)=\ln(1+x+x^2)$, ce qui a un sens car $1+x+x^2>0$ pour tout réel $x$. Le but de l'exercice est de savoir, près des points d'abscisses $0$ et $1$, si la courbe de $f$ est au-dessus ou au-dessous de sa tangente.
+}
+
+\begin{enumerate}
+\item \question{Déterminer le développement limité de $f$ à l'ordre $2$ en $0$. En déduire l'équation de la tangente en $0$ et la position de la courbe par rapport à cette tangente, au voisinage de $0$.}
+\indication{Composer le développement de $\ln(1+u)$ avec $u=x+x^2$.}
+\reponse{
+Avec $u=x+x^2\to0$ : $\ln(1+u)=u-\dfrac{u^2}2+u^2\varepsilon(u)$, et $u^2=x^2+x^2\varepsilon_1(x)$. On obtient
+\[
+f(x)=x+x^2-\frac{x^2}2+x^2\varepsilon_2(x)=x+\frac{x^2}2+x^2\varepsilon_2(x).
+\]
+La tangente en $0$ a pour équation $y=x$, et $f(x)-x=x^2\left(\dfrac12+\varepsilon_2(x)\right)$ est positif pour $x\neq0$ proche de $0$ : la courbe est au-dessus de sa tangente au voisinage de $0$.
+}
+
+\item \question{On pose $x=1+h$. Montrer que $f(1+h)=\ln3+h-\dfrac{h^2}6+h^2\varepsilon_3(h)$, avec $\varepsilon_3(h)\to0$. En déduire la position de la courbe par rapport à sa tangente en $1$.}
+\indication{Écrire $1+x+x^2=3\left(1+h+\dfrac{h^2}3\right)$.}
+\reponse{
+$1+(1+h)+(1+h)^2=3+3h+h^2=3\left(1+h+\dfrac{h^2}3\right)$, donc $f(1+h)=\ln3+\ln(1+v)$ avec $v=h+\dfrac{h^2}3\to0$. Comme $v^2=h^2+h^2\varepsilon_4(h)$,
+\[
+\ln(1+v)=h+\frac{h^2}3-\frac{h^2}2+h^2\varepsilon_3(h)=h-\frac{h^2}6+h^2\varepsilon_3(h).
+\]
+La tangente en $1$ a pour équation $y=\ln3+(x-1)$, et $f(1+h)-\ln3-h=h^2\left(-\dfrac16+\varepsilon_3(h)\right)$ est négatif pour $h\neq0$ proche de $0$ : la courbe est au-dessous de sa tangente au voisinage de $1$.
+}
+
+\item \question{Expliquer pourquoi la courbe possède un point d'inflexion d'abscisse comprise entre $0$ et $1$, et le déterminer.}
+\indication{Calculer $f''(x)$ et étudier son signe.}
+\reponse{
+$f'(x)=\dfrac{1+2x}{1+x+x^2}$, puis
+\[
+f''(x)=\frac{2(1+x+x^2)-(1+2x)^2}{(1+x+x^2)^2}=\frac{1-2x-2x^2}{(1+x+x^2)^2}.
+\]
+On retrouve $f''(0)=1$, soit $2\times\frac12$, et $f''(1)=-\frac13$, soit $2\times\left(-\frac16\right)$ : $f''$ change de signe entre $0$ et $1$. Le trinôme $1-2x-2x^2$ s'annule en $x=\dfrac{-1+\sqrt3}2\approx0{,}37$, où $f''$ passe d'un signe positif à un signe négatif : la courbe y traverse sa tangente.
+}
+\end{enumerate}
+}
