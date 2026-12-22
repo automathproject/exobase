@@ -1,0 +1,31 @@
+\uuid{g2Qk}
+\titre{Puissances d'une matrice triangulaire}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{puissances de matrices, récurrence}
+\auteur{}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction ; 2026-12-22}
+\difficulte{3}
+
+\contenu{
+\texte{ On considère les matrices $A=\begin{pmatrix}1 & 1 & 0 \\ 0 & 1 & 1 \\ 0 & 0 & 1\end{pmatrix}$ et $N=A-I_3$. }
+\begin{enumerate}
+	\item \question{ Calculer $N^2$ et $N^3$. }
+	\reponse{ $N=\begin{pmatrix}0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0\end{pmatrix}$, $N^2=\begin{pmatrix}0 & 0 & 1 \\ 0 & 0 & 0 \\ 0 & 0 & 0\end{pmatrix}$ et $N^3=0$. }
+	\item \question{ Montrer par récurrence que, pour tout $k\in\mathbb{N}$, $A^k=I_3+kN+\dfrac{k(k-1)}{2}N^2$. }
+	\indication{ Écrire $A^{k+1}=A^k(I_3+N)$ et utiliser $N^3=0$. }
+	\reponse{ Pour $k=0$, les deux membres valent $I_3$. Si la formule est vraie au rang $k$, alors, comme $N^3=0$ :
+	$$A^{k+1}=\left(I_3+kN+\tfrac{k(k-1)}{2}N^2\right)(I_3+N)=I_3+(k+1)N+\left(\tfrac{k(k-1)}{2}+k\right)N^2.$$
+	Or $\frac{k(k-1)}{2}+k=\frac{(k+1)k}{2}$ : la formule est vraie au rang $k+1$. }
+	\item \question{ Écrire les coefficients de $A^k$, puis ceux de $A^{10}$. }
+	\reponse{ $A^k=\begin{pmatrix}1 & k & \frac{k(k-1)}{2} \\ 0 & 1 & k \\ 0 & 0 & 1\end{pmatrix}$ et $A^{10}=\begin{pmatrix}1 & 10 & 45 \\ 0 & 1 & 10 \\ 0 & 0 & 1\end{pmatrix}$. }
+	\item \question{ Développer $(I_3+N)(I_3-N+N^2)$. En déduire $A^{-1}$. }
+	\reponse{ $(I_3+N)(I_3-N+N^2)=I_3+N^3=I_3$, et l'égalité est la même dans l'autre sens car $N$ commute avec ses puissances. Donc
+	$$A^{-1}=I_3-N+N^2=\begin{pmatrix}1 & -1 & 1 \\ 0 & 1 & -1 \\ 0 & 0 & 1\end{pmatrix}.$$
+	C'est la formule de la question 2 pour $k=-1$. }
+\end{enumerate}
+}

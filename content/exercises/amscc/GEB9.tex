@@ -1,0 +1,27 @@
+\uuid{GEB9}
+\titre{Petit théorème de Fermat}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Congruences}
+\theme{petit théorème de Fermat}
+\auteur{}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction ; 2026-12-22}
+\difficulte{3}
+
+\contenu{
+\begin{enumerate}
+	\item \question{ Soit $n\in\mathbb{Z}$. Montrer que $n^7-n$ est divisible par $7$, par $3$ et par $2$. }
+	\indication{ Pour $3$, partir de $n^3\equiv n\pmod 3$ et écrire $n^7=(n^3)^2\,n$. }
+	\reponse{ $7$ est premier, donc $n^7\equiv n\pmod 7$. De même $n^3\equiv n\pmod 3$, d'où $n^7=(n^3)^2n\equiv n^2\cdot n=n^3\equiv n\pmod 3$. Enfin $n^7$ et $n$ ont la même parité. }
+	\item \question{ En déduire que $42$ divise $n^7-n$. }
+	\indication{ Utiliser le lemme de Gauss. }
+	\reponse{ Posons $m=n^7-n=7k$. Comme $3\mid7k$ et $\operatorname{pgcd}(3,7)=1$, le lemme de Gauss donne $3\mid k$, donc $21\mid m$. De même, $2$ divise $m$ et est premier avec $21$, donc $42\mid m$. }
+	\item \question{ Vérifier que $341=11\times31$ et que $2^{10}\equiv1\pmod{341}$. En déduire $2^{340}$ modulo $341$. }
+	\reponse{ $11\times31=341$ et $2^{10}=1024=3\times341+1$. Donc $2^{340}=(2^{10})^{34}\equiv1\pmod{341}$. }
+	\item \question{ On donne $3^{340}\equiv56\pmod{341}$. Que peut-on en conclure sur l'utilisation du théorème de Fermat pour tester si un entier est premier ? }
+	\reponse{ $341$ vérifie la congruence de Fermat pour la base $2$ sans être premier : le test peut réussir à tort, et la réciproque du théorème est fausse. En revanche, un échec prouve que l'entier n'est pas premier : $3^{340}\not\equiv1\pmod{341}$ et $341$ ne divise pas $3$, donc $341$ n'est pas premier. }
+\end{enumerate}
+}

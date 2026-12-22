@@ -1,0 +1,28 @@
+\uuid{aGhK}
+\titre{Chiffrement affine}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Congruences}
+\theme{congruences, chiffrement}
+\auteur{}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction ; 2026-12-22}
+\difficulte{3}
+
+\contenu{
+\texte{ On numérote les lettres de $A=0$ à $Z=25$. Le chiffrement affine de clé $(a,b)$ remplace la lettre de numéro $x$ par celle de numéro $y\equiv ax+b\pmod{26}$. }
+\begin{enumerate}
+	\item \question{ Avec la clé $(7,3)$, chiffrer le mot CAP. }
+	\reponse{ $C=2\mapsto17=R$, $A=0\mapsto3=D$ et $P=15\mapsto108\equiv4=E$. On obtient RDE. }
+	\item \question{ Déterminer la fonction de déchiffrement associée, puis déchiffrer ZDNJNS. }
+	\indication{ Chercher l'inverse de $7$ modulo $26$. }
+	\reponse{ L'inverse de $7$ modulo $26$ est $15$, donc $x\equiv15(y-3)\pmod{26}$. Pour $Z=25$ : $15\times22=330\equiv18=S$. De même $D\mapsto0=A$, $N\mapsto150\equiv20=U$, $J\mapsto90\equiv12=M$ et $S\mapsto225\equiv17=R$. Le message est SAUMUR. }
+	\item \question{ Pour quelles valeurs de $a\in\{0,\ldots,25\}$ le déchiffrement est-il possible ? Combien y a-t-il de clés utilisables ? }
+	\reponse{ Il faut que $a$ soit inversible modulo $26$, donc impair et différent de $13$ : cela fait $12$ valeurs. Avec les $26$ choix de $b$, on obtient $12\times26=312$ clés, dont la clé $(1,0)$, qui ne modifie pas le message. }
+	\item \question{ Un message a été chiffré avec une clé inconnue. L'analyse des fréquences suggère que E est devenu W et que T est devenu F. Retrouver la clé. }
+	\indication{ Écrire deux congruences et les soustraire. }
+	\reponse{ $E=4$, $W=22$, $T=19$ et $F=5$ donnent $4a+b\equiv22$ et $19a+b\equiv5\pmod{26}$. Par différence, $15a\equiv-17\equiv9\pmod{26}$. L'inverse de $15$ est $7$, donc $a\equiv63\equiv11$, puis $b\equiv22-44\equiv4$. La clé est $(11,4)$. Deux lettres suffisent à la retrouver : ce chiffrement n'offre aucune protection réelle. }
+\end{enumerate}
+}

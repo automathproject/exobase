@@ -1,0 +1,27 @@
+\uuid{MVUD}
+\titre{Calcul d'une somme par décomposition}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Fraction rationnelle}
+\theme{décomposition en éléments simples, somme télescopique}
+\auteur{}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction ; 2026-12-22}
+\difficulte{3}
+
+\contenu{
+\begin{enumerate}
+	\item \question{ Décomposer en éléments simples la fraction $F(X)=\dfrac{1}{X(X+1)(X+2)}$. }
+	\reponse{ On cherche $1=a(X+1)(X+2)+bX(X+2)+cX(X+1)$. En $X=0$ : $a=\frac12$ ; en $X=-1$ : $b=-1$ ; en $X=-2$ : $c=\frac12$.
+	$$F(X)=\frac{1/2}{X}-\frac{1}{X+1}+\frac{1/2}{X+2}.$$ }
+	\item \question{ Pour $n\geq1$, on pose $S_n=\displaystyle\sum_{k=1}^n\frac{1}{k(k+1)(k+2)}$. Donner une expression simple de $S_n$. }
+	\indication{ Écrire $F(k)=\frac12\left(\frac1k-\frac1{k+1}\right)-\frac12\left(\frac1{k+1}-\frac1{k+2}\right)$. }
+	\reponse{ Avec l'écriture proposée en indication, les deux sommes sont télescopiques :
+	$$S_n=\frac12\left(1-\frac1{n+1}\right)-\frac12\left(\frac12-\frac1{n+2}\right)=\frac14-\frac{1}{2(n+1)(n+2)}.$$
+	Pour $n=1$, on retrouve bien $\frac14-\frac1{12}=\frac16$. }
+	\item \question{ En déduire la limite de $S_n$ quand $n$ tend vers $+\infty$, puis le plus petit $n$ pour lequel $S_n$ approche cette limite à moins de $10^{-3}$. }
+	\reponse{ $S_n\to\frac14$. L'écart vaut $\frac{1}{2(n+1)(n+2)}$ ; il est strictement inférieur à $10^{-3}$ si et seulement si $(n+1)(n+2)>500$. Or $21\times22=462$ et $22\times23=506$, donc le plus petit entier est $n=21$. }
+\end{enumerate}
+}

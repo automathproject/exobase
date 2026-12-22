@@ -1,0 +1,29 @@
+\uuid{IjPy}
+\titre{Trace d'un produit}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{trace}
+\auteur{}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction ; 2026-12-22}
+\difficulte{3}
+
+\contenu{
+\texte{ On rappelle que $\operatorname{tr}(M)$ désigne la somme des coefficients diagonaux d'une matrice carrée $M$. }
+\begin{enumerate}
+	\item \question{ Soient $A=\begin{pmatrix}1 & 2 \\ 3 & 4\end{pmatrix}$ et $B=\begin{pmatrix}0 & 1 \\ -1 & 2\end{pmatrix}$. Calculer $AB$, $BA$, puis $\operatorname{tr}(AB)$ et $\operatorname{tr}(BA)$. }
+	\reponse{ $AB=\begin{pmatrix}-2 & 5 \\ -4 & 11\end{pmatrix}$ et $BA=\begin{pmatrix}3 & 4 \\ 5 & 6\end{pmatrix}$. Ces produits sont différents, mais $\operatorname{tr}(AB)=9=\operatorname{tr}(BA)$. }
+	\item \question{ Existe-t-il deux matrices $A,B\in\mathcal{M}_n(\mathbb{R})$ telles que $AB-BA=I_n$ ? }
+	\indication{ Comparer les traces des deux membres. }
+	\reponse{ Non. Pour toutes matrices $A$ et $B$, $\operatorname{tr}(AB-BA)=\operatorname{tr}(AB)-\operatorname{tr}(BA)=0$, alors que $\operatorname{tr}(I_n)=n\neq0$. }
+	\item \question{ Soit $A=(a_{ij})\in\mathcal{M}_n(\mathbb{R})$. Exprimer $\operatorname{tr}(A^\top A)$ en fonction des coefficients de $A$. En déduire que si $A^\top A=0$, alors $A=0$. }
+	\reponse{ Le coefficient diagonal d'indice $j$ de $A^\top A$ est $\sum_{i=1}^n a_{ij}^2$. Donc
+	$$\operatorname{tr}(A^\top A)=\sum_{j=1}^n\sum_{i=1}^n a_{ij}^2.$$
+	Si $A^\top A=0$, cette somme de carrés de réels est nulle : chaque $a_{ij}$ est nul et $A=0$. }
+	\item \question{ Ce résultat contredit-il le fait qu'un produit de matrices non nulles peut être nul ? }
+	\reponse{ Non. En général, $BA=0$ n'entraîne ni $A=0$ ni $B=0$. Ici, le premier facteur n'est pas quelconque : c'est la transposée du second. }
+\end{enumerate}
+}

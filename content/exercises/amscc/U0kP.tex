@@ -1,0 +1,27 @@
+\uuid{U0kP}
+\titre{Composition d'un convoi}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Système linéaire, rang}
+\theme{système linéaire, modélisation}
+\auteur{}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction ; 2026-12-22}
+\difficulte{3}
+
+\contenu{
+\texte{ Un convoi de $10$ véhicules doit transporter exactement $72$ personnes, tous les véhicules étant pleins. On dispose de véhicules légers ($4$ places), moyens ($8$ places) et lourds ($12$ places). On note $x,y,z$ les nombres de véhicules de chaque type. }
+\begin{enumerate}
+	\item \question{ Traduire ces contraintes par un système linéaire et le résoudre dans $\mathbb{R}^3$. }
+	\reponse{ On a $x+y+z=10$ et $4x+8y+12z=72$, soit $x+2y+3z=18$. L'opération $L_2\leftarrow L_2-L_1$ donne $y+2z=8$. Avec $z$ comme paramètre, $y=8-2z$ et $x=10-y-z=2+z$ :
+	$$\mathcal{S}=\{(2+z,\,8-2z,\,z)\mid z\in\mathbb{R}\}.$$ }
+	\item \question{ Quelles sont les compositions réellement possibles ? }
+	\indication{ Les inconnues sont des entiers positifs ou nuls. }
+	\reponse{ Il faut $z\in\mathbb{N}$ et $8-2z\geq0$, donc $z\in\{0,1,2,3,4\}$. Les compositions $(x,y,z)$ possibles sont
+	$$(2,8,0),\quad(3,6,1),\quad(4,4,2),\quad(5,2,3),\quad(6,0,4).$$ }
+	\item \question{ Les véhicules légers, moyens et lourds consomment respectivement $10$, $20$ et $35$ litres aux $100$ km. Le convoi doit comporter au moins un véhicule de chaque type. Quelle composition choisir pour consommer le moins possible ? }
+	\reponse{ La consommation vaut $10(2+z)+20(8-2z)+35z=180+5z$ litres aux $100$ km : elle augmente avec $z$. Avec au moins un véhicule de chaque type, $z\in\{1,2,3\}$. On choisit $z=1$, soit $3$ légers, $6$ moyens et $1$ lourd, pour $185$ litres aux $100$ km. }
+\end{enumerate}
+}

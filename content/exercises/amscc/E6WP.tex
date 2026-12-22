@@ -1,0 +1,27 @@
+\uuid{E6WP}
+\titre{Une même fraction sur les réels et sur les complexes}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Fraction rationnelle}
+\theme{décomposition en éléments simples}
+\auteur{}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction ; 2026-12-22}
+\difficulte{3}
+
+\contenu{
+\texte{ On considère la fraction $F(X)=\dfrac{X+3}{(X-1)(X^2+1)}$. }
+\begin{enumerate}
+	\item \question{ Donner la forme de la décomposition en éléments simples de $F$ sur $\mathbb{R}$, puis calculer les coefficients. }
+	\reponse{ $X^2+1$ est irréductible sur $\mathbb{R}$, donc $F=\frac{a}{X-1}+\frac{bX+c}{X^2+1}$, soit $X+3=a(X^2+1)+(bX+c)(X-1)$. En $X=1$ : $a=2$. Le coefficient de $X^2$ donne $a+b=0$, donc $b=-2$ ; le terme constant donne $a-c=3$, donc $c=-1$.
+	$$F(X)=\frac{2}{X-1}-\frac{2X+1}{X^2+1}.$$ }
+	\item \question{ Décomposer $F$ en éléments simples sur $\mathbb{C}$. }
+	\indication{ Seul le terme de dénominateur $X^2+1=(X-i)(X+i)$ se décompose davantage. }
+	\reponse{ On cherche $-\frac{2X+1}{X^2+1}=\frac{\alpha}{X-i}+\frac{\beta}{X+i}$, soit $-(2X+1)=\alpha(X+i)+\beta(X-i)$. En $X=i$ : $\alpha=-\frac{2i+1}{2i}=-1+\frac i2$. En $X=-i$ : $\beta=\frac{1-2i}{2i}=-1-\frac i2$.
+	$$F(X)=\frac{2}{X-1}+\frac{-1+\frac i2}{X-i}+\frac{-1-\frac i2}{X+i}.$$ }
+	\item \question{ Quelle relation observe-t-on entre les coefficients associés à $i$ et à $-i$ ? L'expliquer. }
+	\reponse{ Ils sont conjugués. Comme $F$ est à coefficients réels, conjuguer tous les coefficients de sa décomposition redonne $F$ en échangeant les pôles $i$ et $-i$. Par unicité de la décomposition, $\beta=\overline{\alpha}$. }
+\end{enumerate}
+}
