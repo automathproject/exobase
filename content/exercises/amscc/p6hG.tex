@@ -39,16 +39,31 @@ Le reste est une somme de termes strictement positifs, donc $\mathrm{e}-E_N>0$. 
 \item \question{Combien de termes faut-il additionner pour que $E_N$ approche $\mathrm{e}$ à $10^{-6}$ près ?}
 \indication{$9!=362\,880$ et $10!=3\,628\,800$.}
 \reponse{
-Pour $N=8$ : $\dfrac1{9!}\cdot\dfrac{10}9\approx2{,}8\cdot10^{-6}\times1{,}11\approx3{,}1\cdot10^{-6}$, ce qui ne suffit pas. Pour $N=9$ : $\dfrac1{10!}\cdot\dfrac{11}{10}\approx2{,}8\cdot10^{-7}\times1{,}1\approx3{,}0\cdot10^{-7}<10^{-6}$. Il suffit d'additionner les dix termes d'indices $0$ à $9$.
+Le reste $\mathrm{e}-E_N$ contient le terme $\dfrac1{(N+1)!}$ et d'autres termes strictement positifs, donc $\mathrm{e}-E_N>\dfrac1{(N+1)!}$.
+
+Pour $N=8$ : $\mathrm{e}-E_8>\dfrac1{9!}=\dfrac1{362\,880}\approx2{,}76\cdot10^{-6}>10^{-6}$ : les neuf termes d'indices $0$ à $8$ ne suffisent pas.
+
+Pour $N=9$ : d'après la question 2, $\mathrm{e}-E_9\le\dfrac1{10!}\cdot\dfrac{11}{10}=\dfrac{11}{36\,288\,000}\approx3{,}0\cdot10^{-7}<10^{-6}$.
+
+Il faut donc, et il suffit, additionner les dix termes d'indices $0$ à $9$.
 }
 
-\item \question{Calculer $E_9$ avec sept décimales et en déduire un encadrement de $\mathrm{e}$.}
+\item \question{Calculer $E_9$ sous forme de fraction, puis en déduire un encadrement de $\mathrm{e}$ d'amplitude $10^{-7}$.}
+\indication{Réduire au dénominateur $10!$, puis encadrer $\mathrm{e}-E_9$ à l'aide de la question 3 et de la question 2.}
 \reponse{
-\begin{align*}
-E_9&\approx1+1+0{,}5+0{,}166\,666\,7+0{,}041\,666\,7+0{,}008\,333\,3\\
-&\quad+0{,}001\,388\,9+0{,}000\,198\,4+0{,}000\,024\,8+0{,}000\,002\,8\approx2{,}718\,281\,5.
-\end{align*}
-Avec la question 3, $2{,}718\,281\,5\le\mathrm{e}\le2{,}718\,281\,8$ (aux arrondis près) : $\mathrm{e}=2{,}718\,281\ldots$ La convergence est très rapide, car $n!$ croît beaucoup plus vite que toute puissance $q^n$.
+Au dénominateur $10!=3\,628\,800$, les numérateurs $\dfrac{10!}{n!}$ valent, pour $n=0$ à $9$ : $3\,628\,800$, $3\,628\,800$, $1\,814\,400$, $604\,800$, $151\,200$, $30\,240$, $5\,040$, $720$, $90$, $10$. Ainsi
+\[
+E_9=\frac{9\,864\,100}{3\,628\,800}\approx2{,}718\,281\,526.
+\]
+D'après les questions 2 et 3,
+\[
+\frac1{10!}<\mathrm{e}-E_9\le\frac{11}{10\times10!},\qquad\text{soit}\qquad2{,}75\cdot10^{-7}<\mathrm{e}-E_9<3{,}04\cdot10^{-7}.
+\]
+On en déduit $2{,}718\,281\,80<\mathrm{e}<2{,}718\,281\,83$, donc
+\[
+2{,}718\,281\,8<\mathrm{e}<2{,}718\,281\,9.
+\]
+Il faut ajouter le reste : $E_9$ seul, arrondi à $2{,}718\,281\,5$, est encore trop petit d'environ $3\cdot10^{-7}$. La convergence reste très rapide, car $n!$ croît beaucoup plus vite que toute puissance $q^n$.
 }
 \end{enumerate}
 }
