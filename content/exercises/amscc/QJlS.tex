@@ -1,0 +1,70 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 3, séance 7 (équation homogène à coefficient variable, séparation des variables).
+\uuid{QJlS}
+\titre{Une culture dont le taux de croissance diminue}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Équation différentielle}
+\sousChapitre{Résolution d'équation différentielle du premier ordre}
+\organisation{AMSCC}
+\difficulte{1}
+\theme{équation linéaire homogène, séparation des variables, intervalle de résolution, croissance de population}
+% Durée estimée : 25 min
+
+\contenu{
+
+\texte{
+Dans un milieu qui s'appauvrit, le taux de croissance d'une culture de bactéries diminue avec le temps. On modélise le nombre de bactéries $N(t)$, où $t$ est le temps en heures, par l'équation
+\[
+N'(t)=\frac{2}{t+1}\,N(t).
+\]
+Le but de l'exercice est de déterminer en combien de temps la population est multipliée par $100$, puis de comparer avec une culture dont le taux de croissance reste constant.
+}
+
+\begin{enumerate}
+\item \question{Sur quel intervalle ouvert, le plus grand possible et contenant les instants $t\geq0$, peut-on résoudre cette équation ?}
+\reponse{
+Le coefficient $t\mapsto\dfrac{2}{t+1}$ est défini et continu sur $]-1,+\infty[$. C'est le plus grand intervalle ouvert qui contient $[0,+\infty[$ et sur lequel l'équation a un sens. On résout donc sur $I=]-1,+\infty[$ ; seules les valeurs $t\geq0$ ont un sens pour la culture.
+}
+
+\item \question{Déterminer toutes les solutions de l'équation sur $I$.}
+\indication{Là où $N$ ne s'annule pas, séparer les variables : $\dfrac{N'}{N}=\dfrac{2}{t+1}$. Ne pas oublier la fonction nulle, puis contrôler que la famille obtenue contient toutes les solutions en dérivant $N/z$, avec $z(t)=(t+1)^2$.}
+\reponse{
+La fonction nulle est solution. Sur un intervalle où $N$ ne s'annule pas,
+\[
+\frac{N'(t)}{N(t)}=\frac{2}{t+1},\qquad \ln|N(t)|=2\ln(t+1)+c,\qquad |N(t)|=\mathrm{e}^c\,(t+1)^2,
+\]
+car $t+1>0$ sur $I$. On découvre ainsi les fonctions $N(t)=C(t+1)^2$, avec $C\neq0$.
+
+Contrôle : posons $z(t)=(t+1)^2$, qui ne s'annule pas sur $I$ et vérifie $z'(t)=2(t+1)=\frac{2}{t+1}z(t)$. Pour toute solution $N$,
+\[
+\left(\frac Nz\right)'=\frac{N'z-Nz'}{z^2}=\frac{\frac{2}{t+1}Nz-N\frac{2}{t+1}z}{z^2}=0,
+\]
+donc $N/z$ est constante sur l'intervalle $I$. Les solutions sont exactement
+\[
+N(t)=C\,(t+1)^2,\qquad C\in\Rr.
+\]
+Vérification : $N'(t)=2C(t+1)=\frac{2}{t+1}\,C(t+1)^2$.
+}
+
+\item \question{Pour une culture réelle, $N(0)>0$. Exprimer $\dfrac{N(t)}{N(0)}$ en fonction de $t$. Au bout de combien de temps la population est-elle multipliée par $4$ ? par $100$ ?}
+\reponse{
+On a $N(0)=C>0$, donc $\dfrac{N(t)}{N(0)}=(t+1)^2$ : le rapport ne dépend pas de la population initiale.
+\begin{itemize}
+\item $(t+1)^2=4$ donne $t+1=2$, soit $t=1$ : la population est multipliée par $4$ en une heure.
+\item $(t+1)^2=100$ donne $t+1=10$, soit $t=9$ : il faut $9$ heures pour la multiplier par $100$.
+\end{itemize}
+}
+
+\item \question{Une seconde culture, placée dans un milieu renouvelé, garde le taux de croissance initial de la première : $M'(t)=2M(t)$, avec $M(0)>0$. En combien de temps est-elle multipliée par $100$ ? Comparer.}
+\indication{On pourra utiliser $\ln10\approx2{,}3$.}
+\reponse{
+Le même raisonnement, avec la primitive $2t$ de la constante $2$, donne $M(t)=C\,\mathrm{e}^{2t}$, donc $\dfrac{M(t)}{M(0)}=\mathrm{e}^{2t}$.
+\[
+\mathrm{e}^{2t}=100\iff 2t=\ln100=2\ln10\iff t=\ln10\approx2{,}3.
+\]
+La seconde culture est multipliée par $100$ en environ $2$ heures et $20$ minutes, quatre fois plus vite que la première. À taux constant, la croissance est exponentielle ; lorsque le taux décroît comme $\frac{2}{t+1}$, elle n'est plus que de l'ordre de $t^2$.
+}
+\end{enumerate}
+}

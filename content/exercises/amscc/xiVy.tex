@@ -1,0 +1,52 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 3, travail en autonomie (loi de refroidissement de Newton, second membre constant, condition initiale, calcul de tête).
+\uuid{xiVy}
+\titre{Le refroidissement d'un plat}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Équation différentielle}
+\sousChapitre{Résolution d'équation différentielle du premier ordre}
+\organisation{AMSCC}
+\difficulte{1}
+\theme{équation à coefficients constants, second membre constant, condition initiale, loi de Newton, modélisation}
+% Durée estimée : 25 min
+
+\contenu{
+
+\texte{
+Un plat sort du four à $100\,^\circ$C dans une pièce à $20\,^\circ$C. D'après la loi de refroidissement de Newton, sa température $T(t)$, où $t$ est le temps en minutes, vérifie
+\[
+T'(t)=-k\,\bigl(T(t)-20\bigr)
+\]
+pour une constante $k>0$. Au bout de $10$ minutes, le plat est à $60\,^\circ$C. On ne le range au réfrigérateur qu'une fois descendu à $30\,^\circ$C. Le but de l'exercice est de prévoir, sans calculatrice, à quel moment on pourra le ranger.
+}
+
+\begin{enumerate}
+\item \question{Exprimer $T(t)$ en fonction de $t$ et de $k$.}
+\reponse{
+L'équation s'écrit $T'+kT=20k$. La constante $20$ est solution particulière, d'où $T(t)=20+C\,\mathrm{e}^{-kt}$, et $T(0)=100$ impose $C=80$ :
+\[
+T(t)=20+80\,\mathrm{e}^{-kt}.
+\]
+}
+
+\item \question{Déterminer $k$. Montrer que l'écart $T(t)-20$ est divisé par $2$ toutes les $10$ minutes.}
+\reponse{
+$T(10)=60$ donne $80\,\mathrm{e}^{-10k}=40$, soit $\mathrm{e}^{-10k}=\frac12$ et $k=\dfrac{\ln2}{10}$. Alors
+\[
+T(t+10)-20=80\,\mathrm{e}^{-kt}\,\mathrm{e}^{-10k}=\frac12\bigl(T(t)-20\bigr).
+\]
+}
+
+\item \question{À quel instant peut-on ranger le plat ?}
+\reponse{
+Il faut que l'écart à la température de la pièce passe de $80$ à $10$, c'est-à-dire qu'il soit divisé par $8=2^3$. Cela prend $3\times10=30$ minutes : $T(30)=20+\frac{80}{8}=30$.
+}
+
+\item \question{Un second plat, sorti du four en même temps à $180\,^\circ$C, se refroidit selon la même loi, avec la même constante $k$. Lui faut-il deux fois plus de temps pour atteindre $30\,^\circ$C ?}
+\reponse{
+Non. Son écart initial est $160=10\times2^4$ : il est divisé par $16$ en $40$ minutes. Il ne faut que $10$ minutes de plus, car doubler l'écart initial ajoute une seule « demi-vie » de $10$ minutes.
+}
+\end{enumerate}
+}

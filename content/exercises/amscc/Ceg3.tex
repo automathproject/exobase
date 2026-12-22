@@ -1,0 +1,68 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 3, travail en autonomie (approfondissement). Équation logistique résolue par séparation des variables et décomposition en éléments simples (chapitre 2, séance 6).
+\uuid{Ceg3}
+\titre{Une rumeur dans un régiment}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Équation différentielle}
+\sousChapitre{Résolution d'équation différentielle du premier ordre}
+\organisation{AMSCC}
+\difficulte{3}
+\theme{variables séparables, équation logistique, décomposition en éléments simples, solutions constantes, modélisation}
+% Durée estimée : 45 min
+
+\contenu{
+
+\texte{
+Une rumeur se répand dans un régiment. On note $x(t)$ la proportion des militaires qui la connaissent, $t$ étant le temps en jours. Les nouveaux informés apprennent la rumeur au contact de ceux qui la connaissent déjà ; on modélise donc
+\[
+x'(t)=x(t)\bigl(1-x(t)\bigr),\qquad x(0)=0{,}1.
+\]
+On admet que $x(t)$ reste strictement comprise entre $0$ et $1$. Le but de l'exercice est de déterminer au bout de combien de temps la moitié, puis $90\,\%$ du régiment connaissent la rumeur.
+}
+
+\begin{enumerate}
+\item \question{Quelles sont les solutions constantes de l'équation $y'=y(1-y)$ ? Les interpréter.}
+\reponse{
+Une constante $c$ est solution si et seulement si $c(1-c)=0$, soit $c=0$ ou $c=1$. Si personne ne connaît la rumeur, elle ne se répand pas ; si tout le monde la connaît, la proportion ne peut plus changer.
+}
+
+\item \question{Sur un intervalle où $0<x(t)<1$, montrer qu'il existe une constante $A>0$ telle que
+\[
+x(t)=\frac{1}{1+A\,\mathrm{e}^{-t}}.
+\]}
+\indication{Séparer les variables. Pour intégrer $\dfrac1{u(1-u)}$, vérifier que $\dfrac1{u(1-u)}=\dfrac1u+\dfrac1{1-u}$.}
+\reponse{
+Comme $x(1-x)\neq0$, on peut écrire $\dfrac{x'(t)}{x(t)\bigl(1-x(t)\bigr)}=1$. Pour $0<u<1$,
+\[
+\frac1{u(1-u)}=\frac1u+\frac1{1-u},\qquad\text{donc}\qquad \ln u-\ln(1-u)=\ln\frac{u}{1-u}
+\]
+en est une primitive. Il existe donc une constante $c$ telle que
+\[
+\ln\frac{x(t)}{1-x(t)}=t+c,\qquad\text{soit}\qquad \frac{x(t)}{1-x(t)}=\mathrm{e}^{c}\,\mathrm{e}^{t}.
+\]
+En posant $A=\mathrm{e}^{-c}>0$, on obtient $\dfrac{1-x(t)}{x(t)}=\dfrac1{x(t)}-1=A\,\mathrm{e}^{-t}$, d'où $x(t)=\dfrac1{1+A\,\mathrm{e}^{-t}}$.
+
+Vérification : $x'(t)=\dfrac{A\,\mathrm{e}^{-t}}{(1+A\,\mathrm{e}^{-t})^2}$ et $x(1-x)=\dfrac1{1+A\,\mathrm{e}^{-t}}\cdot\dfrac{A\,\mathrm{e}^{-t}}{1+A\,\mathrm{e}^{-t}}$.
+}
+
+\item \question{Déterminer $A$. Au bout de combien de temps la moitié du régiment connaît-elle la rumeur ? et $90\,\%$ du régiment ?}
+\indication{On pourra utiliser $\ln 9\approx2{,}2$.}
+\reponse{
+$x(0)=\dfrac1{1+A}=0{,}1$ donne $A=9$, donc $x(t)=\dfrac1{1+9\,\mathrm{e}^{-t}}$.
+\begin{itemize}
+\item $x(t)=\frac12\iff9\,\mathrm{e}^{-t}=1\iff t=\ln9\approx2{,}2$ : la moitié du régiment est informée en un peu plus de deux jours.
+\item $x(t)=0{,}9\iff1+9\,\mathrm{e}^{-t}=\frac{10}9\iff\mathrm{e}^{t}=81\iff t=\ln81=2\ln9\approx4{,}4$.
+\end{itemize}
+Il faut autant de temps pour passer de $10\,\%$ à $50\,\%$ que de $50\,\%$ à $90\,\%$.
+}
+
+\item \question{Montrer que, pour tout réel $s$, $x(\ln9+s)+x(\ln9-s)=1$. Interpréter sur la courbe de $x$.}
+\reponse{
+Comme $9\,\mathrm{e}^{-\ln9}=1$, on a $x(\ln9+s)=\dfrac1{1+\mathrm{e}^{-s}}=\dfrac{\mathrm{e}^{s}}{\mathrm{e}^{s}+1}$ et $x(\ln9-s)=\dfrac1{1+\mathrm{e}^{s}}$. La somme vaut $\dfrac{\mathrm{e}^{s}+1}{\mathrm{e}^{s}+1}=1$.
+
+La courbe de $x$ est symétrique par rapport au point $\left(\ln9,\frac12\right)$ : la rumeur se répand de plus en plus vite jusqu'à ce que la moitié du régiment soit informée, puis de plus en plus lentement, de façon symétrique. Cela explique la réponse de la question précédente.
+}
+\end{enumerate}
+}

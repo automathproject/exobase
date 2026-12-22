@@ -1,0 +1,65 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 3, travail en autonomie (approfondissement). Inspiré de l'exercice Exo7 n° 6996 (blanc-centi) : raccordement en 0 des solutions de x^2 y' - y = 0, exemple du polycopié CAUCHY.
+\uuid{QxCt}
+\titre{Recoller des solutions de part et d'autre de 0}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Équation différentielle}
+\sousChapitre{Résolution d'équation différentielle du premier ordre}
+\organisation{AMSCC}
+\difficulte{3}
+\theme{équation linéaire homogène, raccordement, coefficient qui s'annule, dérivabilité, croissances comparées}
+% Durée estimée : 40 min
+
+\contenu{
+
+\texte{
+Le coefficient de $y'$ dans l'équation
+\[
+x^2\,y'(x)-y(x)=0
+\]
+s'annule en $0$ : on ne peut résoudre directement que sur $]-\infty,0[$ ou sur $]0,+\infty[$. Le but de l'exercice est de déterminer toutes les fonctions $y$ dérivables sur $\Rr$ qui vérifient cette équation pour tout réel $x$.
+}
+
+\begin{enumerate}
+\item \question{Résoudre l'équation sur $]0,+\infty[$, puis sur $]-\infty,0[$.}
+\reponse{
+Sur chacun des deux intervalles, $x^2\neq0$ et l'équation s'écrit $y'-\dfrac1{x^2}\,y=0$. Une primitive de $\dfrac1{x^2}$ est $-\dfrac1x$, donc les solutions sont $C\,\mathrm{e}^{-1/x}$. Les constantes sont indépendantes sur les deux intervalles : une solution sur $\Rr$ vérifie
+\[
+y(x)=C_+\,\mathrm{e}^{-1/x}\ \text{ pour } x>0,\qquad y(x)=C_-\,\mathrm{e}^{-1/x}\ \text{ pour } x<0.
+\]
+}
+
+\item \question{Soit $y$ une solution sur $\Rr$. Que vaut $y(0)$ ?}
+\reponse{
+L'équation écrite en $x=0$ donne $0\cdot y'(0)-y(0)=0$, donc $y(0)=0$.
+}
+
+\item \question{Déterminer les limites de $\mathrm{e}^{-1/x}$ lorsque $x$ tend vers $0$ par valeurs positives, puis par valeurs négatives. En déduire que $C_-=0$.}
+\reponse{
+Si $x\to0^+$, $-\dfrac1x\to-\infty$, donc $\mathrm{e}^{-1/x}\to0$. Si $x\to0^-$, $-\dfrac1x\to+\infty$, donc $\mathrm{e}^{-1/x}\to+\infty$.
+
+Une solution sur $\Rr$ est dérivable, donc continue en $0$ : $y(x)\to y(0)=0$ lorsque $x\to0^-$. Si $C_-\neq0$, $C_-\,\mathrm{e}^{-1/x}$ tend vers $\pm\infty$ : c'est impossible. Donc $C_-=0$ et $y$ est nulle sur $]-\infty,0]$.
+}
+
+\item \question{On note $f$ la fonction définie par $f(x)=\mathrm{e}^{-1/x}$ si $x>0$ et $f(x)=0$ si $x\leq0$. Montrer que $f$ est dérivable en $0$ et que $f'(0)=0$.}
+\indication{Pour le taux d'accroissement à droite, poser $u=\dfrac1x$ et utiliser $\lim\limits_{u\to+\infty}u\,\mathrm{e}^{-u}=0$.}
+\reponse{
+À gauche, le taux d'accroissement $\dfrac{f(x)-f(0)}{x}$ est nul. À droite, avec $u=\dfrac1x\to+\infty$,
+\[
+\frac{f(x)-f(0)}{x}=\frac{\mathrm{e}^{-1/x}}{x}=u\,\mathrm{e}^{-u}\xrightarrow[u\to+\infty]{}0.
+\]
+Les deux limites sont égales : $f$ est dérivable en $0$ et $f'(0)=0$.
+}
+
+\item \question{Conclure : quelles sont les solutions de l'équation sur $\Rr$ ? Combien d'entre elles vérifient $y(0)=0$ ?}
+\reponse{
+D'après les questions précédentes, une solution sur $\Rr$ est de la forme $y=C\,f$, avec $C=C_+\in\Rr$. Réciproquement, $Cf$ est dérivable sur $\Rr$, vérifie l'équation sur $]-\infty,0[$ et sur $]0,+\infty[$, et en $0$ : $0^2\cdot Cf'(0)-Cf(0)=0$. Les solutions sur $\Rr$ sont donc les fonctions
+\[
+y=C\,f,\qquad C\in\Rr.
+\]
+Toutes vérifient $y(0)=0$ : il y en a une infinité. La condition initiale en $0$ ne détermine pas la solution, parce que le coefficient de $y'$ s'annule en ce point ; le théorème d'existence et d'unicité ne s'applique pas.
+}
+\end{enumerate}
+}

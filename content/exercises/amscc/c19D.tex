@@ -1,0 +1,74 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 3, travail en autonomie (entraînement). Inspiré des exercices Exo7 n° 845 et 851 (bodin) et n° 6991 et 6993 (blanc-centi) : équations reprises, conditions initiales et vérifications ajoutées.
+\uuid{c19D}
+\titre{Résoudre, puis vérifier}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Équation différentielle}
+\sousChapitre{Résolution d'équation différentielle du premier ordre}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{équation linéaire du premier ordre, solution particulière, variation de la constante, condition initiale, vérification}
+% Durée estimée : 45 min
+
+\contenu{
+
+\texte{
+Le but de l'exercice est de s'entraîner à enchaîner les étapes de la résolution : intervalle, équation homogène, solution particulière, solution générale, condition initiale. Chaque résultat doit être vérifié en le substituant dans l'équation. Dans chaque question, déterminer la solution sur $\Rr$ du problème proposé.
+}
+
+\begin{enumerate}
+\item \question{$y'=y+x$, avec $y(0)=1$.}
+\indication{Chercher une solution particulière affine.}
+\reponse{
+L'équation s'écrit $y'-y=x$. Avec $y=ax+b$ : $a-ax-b=x$, donc $a=-1$ et $b=-1$. D'où $y=-x-1+C\,\mathrm{e}^{x}$, et $y(0)=1$ donne $C=2$ :
+\[
+y(x)=2\,\mathrm{e}^{x}-x-1.
+\]
+Vérification : $y'=2\,\mathrm{e}^{x}-1=y+x$.
+}
+
+\item \question{$y'+2xy=x$, avec $y(0)=1$.}
+\indication{Chercher une solution particulière constante.}
+\reponse{
+L'équation homogène a pour solutions $C\,\mathrm{e}^{-x^2}$ et la constante $\frac12$ est solution particulière ($2x\cdot\frac12=x$). D'où $y=\frac12+C\,\mathrm{e}^{-x^2}$, et $y(0)=1$ donne $C=\frac12$ :
+\[
+y(x)=\frac12\left(1+\mathrm{e}^{-x^2}\right).
+\]
+Vérification : $y'=-x\,\mathrm{e}^{-x^2}$ et $2xy=x+x\,\mathrm{e}^{-x^2}$ ; la somme vaut $x$.
+}
+
+\item \question{$y'+y=2\sin x$, avec $y(0)=0$.}
+\indication{Chercher une solution particulière de la forme $a\cos x+b\sin x$.}
+\reponse{
+Avec $y=a\cos x+b\sin x$ : $y'+y=(a+b)\cos x+(b-a)\sin x$. On veut $a+b=0$ et $b-a=2$, soit $a=-1$ et $b=1$. D'où $y=\sin x-\cos x+C\,\mathrm{e}^{-x}$, et $y(0)=0$ donne $C=1$ :
+\[
+y(x)=\sin x-\cos x+\mathrm{e}^{-x}.
+\]
+Vérification : $y'=\cos x+\sin x-\mathrm{e}^{-x}$, donc $y'+y=2\sin x$.
+}
+
+\item \question{$y'-y=(x+1)\,\mathrm{e}^{x}$, avec $y(0)=1$.}
+\indication{Chercher $y$ sous la forme $K(x)\,\mathrm{e}^{x}$.}
+\reponse{
+Avec $y=K(x)\,\mathrm{e}^{x}$ : $y'-y=K'(x)\,\mathrm{e}^{x}$, donc $K'(x)=x+1$ et $K(x)=\frac{x^2}2+x+C$. La condition $y(0)=1$ donne $C=1$ :
+\[
+y(x)=\left(\frac{x^2}{2}+x+1\right)\mathrm{e}^{x}.
+\]
+Vérification : $y'=\left(x+1\right)\mathrm{e}^{x}+\left(\frac{x^2}2+x+1\right)\mathrm{e}^{x}=(x+1)\,\mathrm{e}^{x}+y$.
+}
+
+\item \question{$(1+x^2)\,y'+2x\,y=3x^2+1$, avec $y(0)=3$.}
+\indication{Le membre de gauche est la dérivée d'un produit.}
+\reponse{
+Le coefficient $1+x^2$ ne s'annule pas sur $\Rr$. Le membre de gauche est $\bigl((1+x^2)\,y\bigr)'$, donc $(1+x^2)\,y=x^3+x+C$, soit
+\[
+y(x)=\frac{x^3+x+C}{1+x^2}=x+\frac{C}{1+x^2}.
+\]
+La condition $y(0)=3$ donne $C=3$ : $y(x)=x+\dfrac{3}{1+x^2}$. On reconnaît la solution particulière $x$ et les solutions $\dfrac C{1+x^2}$ de l'équation homogène.
+
+Vérification : $y'=1-\dfrac{6x}{(1+x^2)^2}$, donc $(1+x^2)y'+2xy=1+x^2-\dfrac{6x}{1+x^2}+2x^2+\dfrac{6x}{1+x^2}=3x^2+1$.
+}
+\end{enumerate}
+}

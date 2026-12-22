@@ -1,0 +1,67 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 3, séance 8 (solution particulière évidente + solutions de l'équation homogène).
+\uuid{JGbP}
+\titre{Une solution évidente suffit}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Équation différentielle}
+\sousChapitre{Résolution d'équation différentielle du premier ordre}
+\organisation{AMSCC}
+\difficulte{1}
+\theme{équation linéaire du premier ordre, solution particulière, équation homogène associée, comportement asymptotique}
+% Durée estimée : 30 min
+
+\contenu{
+
+\texte{
+On considère les quatre équations
+\[
+\begin{array}{ll}
+(E_1)\quad y'+2y=6\ \text{ sur } \Rr, & (E_2)\quad y'+y=x\ \text{ sur } \Rr,\\[1ex]
+(E_3)\quad xy'+y=2x\ \text{ sur } ]0,+\infty[, & (E_4)\quad y'-y=\mathrm{e}^{2x}\ \text{ sur } \Rr.
+\end{array}
+\]
+Le but de l'exercice est de décrire toutes leurs solutions sans aucun calcul de primitive autre que les primitives usuelles, puis d'en déduire le comportement des solutions.
+}
+
+\begin{enumerate}
+\item \question{Résoudre l'équation homogène associée à chacune des quatre équations.}
+\indication{Pour $(E_3)$, diviser d'abord par $x$, qui ne s'annule pas sur $]0,+\infty[$.}
+\reponse{
+Les équations homogènes sont $y'+2y=0$, $y'+y=0$, $y'+\frac1xy=0$ et $y'-y=0$. Leurs solutions sont, avec $C\in\Rr$ :
+\[
+y=C\,\mathrm{e}^{-2x},\qquad y=C\,\mathrm{e}^{-x},\qquad y=C\,\mathrm{e}^{-\ln x}=\frac Cx,\qquad y=C\,\mathrm{e}^{x}.
+\]
+}
+
+\item \question{Trouver une solution particulière de chacune des quatre équations.}
+\indication{Chercher une constante pour $(E_1)$, une fonction affine $ax+b$ pour $(E_2)$, une fonction $ax$ pour $(E_3)$ et une fonction $a\,\mathrm{e}^{2x}$ pour $(E_4)$, puis identifier les coefficients.}
+\reponse{
+\begin{itemize}
+\item $(E_1)$ : une constante $c$ vérifie $2c=6$, donc $y_1=3$ convient.
+\item $(E_2)$ : avec $y=ax+b$, on obtient $a+ax+b=x$ pour tout $x$, donc $a=1$ et $a+b=0$ : $y_2(x)=x-1$.
+\item $(E_3)$ : avec $y=ax$, on obtient $ax+ax=2x$, donc $a=1$ : $y_3(x)=x$.
+\item $(E_4)$ : avec $y=a\,\mathrm{e}^{2x}$, on obtient $2a\,\mathrm{e}^{2x}-a\,\mathrm{e}^{2x}=\mathrm{e}^{2x}$, donc $a=1$ : $y_4(x)=\mathrm{e}^{2x}$.
+\end{itemize}
+}
+
+\item \question{En déduire toutes les solutions de chaque équation. Vérifier par substitution les solutions de $(E_3)$.}
+\reponse{
+Toute solution est la somme de la solution particulière trouvée et d'une solution de l'équation homogène. Avec $C\in\Rr$ :
+\[
+(E_1)\ y=3+C\,\mathrm{e}^{-2x},\qquad (E_2)\ y=x-1+C\,\mathrm{e}^{-x},\qquad (E_3)\ y=x+\frac Cx,\qquad (E_4)\ y=\mathrm{e}^{2x}+C\,\mathrm{e}^{x}.
+\]
+Vérification pour $(E_3)$ : $y'=1-\dfrac C{x^2}$, donc $xy'+y=x-\dfrac Cx+x+\dfrac Cx=2x$.
+}
+
+\item \question{Décrire le comportement en $+\infty$ des solutions de $(E_1)$ et de $(E_2)$. Quelles solutions de $(E_3)$ ont une limite finie en $0$ ?}
+\reponse{
+\begin{itemize}
+\item Toutes les solutions de $(E_1)$ tendent vers $3$ en $+\infty$, car $\mathrm{e}^{-2x}\to0$ : la solution constante attire toutes les autres.
+\item Pour $(E_2)$, $y(x)-(x-1)=C\,\mathrm{e}^{-x}\to0$ : toutes les courbes solutions ont pour asymptote la droite d'équation $y=x-1$.
+\item Pour $(E_3)$, $x+\dfrac Cx$ tend vers $\pm\infty$ en $0^+$ dès que $C\neq0$. Seule la solution $y=x$, obtenue pour $C=0$, a une limite finie en $0$.
+\end{itemize}
+}
+\end{enumerate}
+}

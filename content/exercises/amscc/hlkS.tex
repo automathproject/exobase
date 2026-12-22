@@ -1,0 +1,70 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 3, séance 9 (coefficients constants, second membre constant, condition initiale ; deux phases successives).
+\uuid{hlkS}
+\titre{La descente d'un chuteur opérationnel}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Équation différentielle}
+\sousChapitre{Résolution d'équation différentielle du premier ordre}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{équation à coefficients constants, second membre constant, condition initiale, vitesse limite, modélisation}
+% Durée estimée : 35 min
+
+\contenu{
+
+\texte{
+Un chuteur saute d'un avion à l'instant $t=0$. Pendant la chute libre, sa vitesse verticale $v(t)$, en m/s, $t$ étant mesuré en secondes, vérifie
+\[
+v'(t)=10-0{,}2\,v(t),\qquad v(0)=0 :
+\]
+la pesanteur accélère le chuteur, l'air le freine proportionnellement à sa vitesse. Le but de l'exercice est de savoir au bout de combien de temps le chuteur atteint pratiquement sa vitesse maximale, puis à quelle vitesse il arrive au sol une fois le parachute ouvert.
+}
+
+\begin{enumerate}
+\item \question{Déterminer $v(t)$ pour $t\geq0$.}
+\indication{Chercher d'abord une solution constante.}
+\reponse{
+L'équation s'écrit $v'+0{,}2\,v=10$. La constante $\dfrac{10}{0{,}2}=50$ est solution particulière, et l'équation homogène a pour solutions $C\,\mathrm{e}^{-0{,}2t}$. Ainsi $v(t)=50+C\,\mathrm{e}^{-t/5}$. La condition $v(0)=0$ impose $C=-50$ :
+\[
+v(t)=50\left(1-\mathrm{e}^{-t/5}\right).
+\]
+Vérification : $v'(t)=10\,\mathrm{e}^{-t/5}$ et $10-0{,}2\,v(t)=10-10+10\,\mathrm{e}^{-t/5}$.
+}
+
+\item \question{Montrer que $v$ est croissante et admet une limite $v_\ell$ en $+\infty$, que l'on calculera. Au bout de combien de temps le chuteur atteint-il $90\,\%$ de $v_\ell$ ?}
+\indication{On pourra utiliser $\ln10\approx2{,}3$.}
+\reponse{
+$v'(t)=10\,\mathrm{e}^{-t/5}>0$, donc $v$ est croissante, et $v(t)\to50$ : la vitesse limite est $v_\ell=50$ m/s, soit $180$ km/h. Elle se lit aussi sur l'équation : c'est la vitesse pour laquelle le freinage compense la pesanteur ($v'=0$).
+\[
+v(t)=45\iff\mathrm{e}^{-t/5}=0{,}1\iff t=5\ln10\approx11{,}5.
+\]
+Au bout d'une douzaine de secondes, le chuteur a atteint $90\,\%$ de sa vitesse limite.
+}
+
+\item \question{Le chuteur ouvre son parachute $30$ secondes après le saut. Quel écart y a-t-il alors entre sa vitesse et $v_\ell$ ?}
+\indication{On pourra utiliser $\mathrm{e}^{6}\approx403$.}
+\reponse{
+$v_\ell-v(30)=50\,\mathrm{e}^{-6}\approx\dfrac{50}{403}\approx0{,}12$ m/s : à l'ouverture, on peut considérer que le chuteur descend à $50$ m/s.
+}
+
+\item \question{Après l'ouverture, le freinage est dix fois plus fort. On note $u(\tau)$ la vitesse $\tau$ secondes après l'ouverture ; elle vérifie
+\[
+u'(\tau)=10-2\,u(\tau),\qquad u(0)=50.
+\]
+Déterminer $u(\tau)$. À quelle vitesse le chuteur arrive-t-il au sol ? Au bout de combien de temps sa vitesse devient-elle inférieure à $6$ m/s ?}
+\indication{On pourra utiliser $\ln45\approx3{,}8$.}
+\reponse{
+La constante $\dfrac{10}{2}=5$ est solution particulière, donc $u(\tau)=5+C\,\mathrm{e}^{-2\tau}$. La condition $u(0)=50$ impose $C=45$ :
+\[
+u(\tau)=5+45\,\mathrm{e}^{-2\tau}.
+\]
+La vitesse décroît vers $5$ m/s, soit $18$ km/h : c'est, en pratique, la vitesse d'arrivée au sol.
+\[
+u(\tau)<6\iff45\,\mathrm{e}^{-2\tau}<1\iff\tau>\frac{\ln45}{2}\approx1{,}9.
+\]
+Moins de deux secondes après l'ouverture, le chuteur descend à moins de $6$ m/s. Avec un freinage plus fort, la solution rejoint plus vite sa limite : l'écart est divisé par $\mathrm{e}$ toutes les $5$ secondes en chute libre, toutes les demi-secondes sous voile.
+}
+\end{enumerate}
+}

@@ -1,0 +1,68 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 3, séance 7 (variables séparables, solution constante, passage par un zéro de g). Loi de Torricelli.
+\uuid{btJH}
+\titre{Le temps de vidange d'une citerne}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Équation différentielle}
+\sousChapitre{Résolution d'équation différentielle du premier ordre}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{variables séparables, solution constante, équation non linéaire, modélisation, vidange}
+% Durée estimée : 35 min
+
+\contenu{
+
+\texte{
+Une citerne cylindrique verticale se vide par un orifice percé dans son fond. On note $h(t)$ la hauteur d'eau, en mètres, à l'instant $t$, en minutes. D'après la loi de Torricelli, il existe une constante $k>0$ telle que
+\[
+h'(t)=-k\sqrt{h(t)}
+\]
+à tout instant. On mesure $h(0)=4$ et $h(10)=2{,}25$. Le but de l'exercice est de prévoir l'instant où la citerne sera vide.
+}
+
+\begin{enumerate}
+\item \question{Quelles sont les fonctions constantes solutions de l'équation $y'=-k\sqrt y$ ? Que représentent-elles pour la citerne ?}
+\reponse{
+Une constante $c\geq0$ est solution si et seulement si $0=-k\sqrt c$, c'est-à-dire $c=0$. La seule solution constante est la fonction nulle : une citerne vide reste vide.
+}
+
+\item \question{Sur un intervalle de temps où $h(t)>0$, déterminer $h(t)$ en fonction de $t$, de $k$ et d'une constante.}
+\indication{Séparer les variables : $\dfrac{\mathrm{d}h}{\sqrt h}=-k\,\mathrm{d}t$. Une primitive de $u\mapsto\dfrac1{\sqrt u}$ sur $]0,+\infty[$ est $u\mapsto2\sqrt u$.}
+\reponse{
+Là où $h>0$, on peut diviser par $\sqrt h$ :
+\[
+\frac{h'(t)}{\sqrt{h(t)}}=-k,\qquad\text{c'est-à-dire}\qquad \bigl(2\sqrt{h(t)}\bigr)'=-k.
+\]
+Il existe donc une constante $C$ telle que $2\sqrt{h(t)}=C-kt$, soit
+\[
+\sqrt{h(t)}=\frac{C-kt}{2},\qquad h(t)=\left(\frac{C-kt}{2}\right)^2,
+\]
+valable tant que $C-kt>0$. Vérification : $h'(t)=2\cdot\dfrac{C-kt}{2}\cdot\left(-\dfrac k2\right)=-k\,\dfrac{C-kt}{2}=-k\sqrt{h(t)}$, car $\dfrac{C-kt}{2}>0$.
+}
+
+\item \question{Déterminer $C$ et $k$ à l'aide des deux mesures.}
+\reponse{
+$\sqrt{h(0)}=2$ donne $\dfrac C2=2$, soit $C=4$. Puis $\sqrt{h(10)}=1{,}5$ donne $\dfrac{4-10k}{2}=1{,}5$, soit $k=0{,}1$. Ainsi
+\[
+\sqrt{h(t)}=2-\frac{t}{20},\qquad h(t)=\left(2-\frac t{20}\right)^2 :
+\]
+la racine carrée de la hauteur baisse de $0{,}5$ toutes les $10$ minutes.
+}
+
+\item \question{À quel instant la citerne est-elle vide ? Pourquoi ne peut-on pas garder la formule précédente après cet instant ? Que vaut $h(t)$ ensuite ?}
+\reponse{
+$\sqrt{h(t)}=2-\frac t{20}$ s'annule pour $t=40$ : la citerne est vide au bout de $40$ minutes.
+
+Pour $t>40$, la fonction $t\mapsto\left(2-\frac t{20}\right)^2$ est strictement croissante : elle ne peut pas décrire une citerne qui se vide. D'ailleurs, sa dérivée $-\frac1{10}\left(2-\frac t{20}\right)$ est alors positive, alors que $-k\sqrt{h}$ est négatif ; le calcul de la question 2 supposait $C-kt>0$.
+
+Après $40$ minutes, la citerne reste vide : $h(t)=0$. La fonction définie par $h(t)=\left(2-\frac t{20}\right)^2$ sur $[0,40]$ et $h(t)=0$ pour $t\geq40$ est dérivable, de dérivée nulle en $40$ des deux côtés, et vérifie l'équation à tout instant.
+}
+
+\item \question{On trouve la citerne vide à l'instant $t=60$, sans autre information. Peut-on savoir depuis quand elle est vide ?}
+\reponse{
+Non. Pour tout $T\leq60$, la fonction égale à $\left(\frac{T-t}{20}\right)^2$ avant $T$ et à $0$ après $T$ est solution et vaut $0$ en $60$ (avec $k=0{,}1$). Plusieurs solutions, et même une infinité, prennent la même valeur en $t=60$. C'est le passage par la solution constante $h=0$, un zéro de $\sqrt{\cdot}$, qui fait perdre l'unicité : l'équation n'est pas linéaire.
+}
+\end{enumerate}
+}

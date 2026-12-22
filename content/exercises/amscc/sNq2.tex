@@ -1,0 +1,69 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 3, séance 8 (coefficient variable, variation de la constante ; pas de condition initiale à imposer).
+\uuid{sNq2}
+\titre{La saumure d'une cuve qui se remplit}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Équation différentielle}
+\sousChapitre{Résolution d'équation différentielle du premier ordre}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{équation linéaire à coefficient variable, variation de la constante, modélisation, mélange}
+% Durée estimée : 40 min
+
+\contenu{
+
+\texte{
+Une cuve contient au départ $100$ litres d'eau dans laquelle du sel est dissous. À partir de l'instant $t=0$ (en minutes), on y verse $2$ litres par minute d'une saumure à $0{,}1$ kg de sel par litre. Le mélange, rendu homogène, s'écoule par le bas à raison de $1$ litre par minute. On note $s(t)$ la masse de sel, en kilogrammes, contenue dans la cuve à l'instant $t$.
+
+Le but de l'exercice est de savoir si la concentration de la cuve se rapproche de celle de la saumure versée, quel que soit le contenu initial.
+}
+
+\begin{enumerate}
+\item \question{Exprimer le volume $V(t)$ de liquide dans la cuve. Justifier que, pour $t\geq0$,
+\[
+s'(t)=0{,}2-\frac{s(t)}{100+t}.
+\]}
+\reponse{
+Le volume augmente de $2-1=1$ litre par minute, donc $V(t)=100+t$.
+
+Pendant une petite durée $\Delta t$, il entre $2\,\Delta t$ litres de saumure, soit $0{,}2\,\Delta t$ kg de sel. Il sort $\Delta t$ litres de mélange, dont la concentration est $\dfrac{s(t)}{V(t)}$ kg par litre, soit environ $\dfrac{s(t)}{100+t}\,\Delta t$ kg de sel. La variation de la masse de sel par unité de temps est donc
+\[
+s'(t)=0{,}2-\frac{s(t)}{100+t}.
+\]
+}
+
+\item \question{Résoudre l'équation homogène $s'+\dfrac{1}{100+t}\,s=0$ sur $[0,+\infty[$.}
+\reponse{
+Une primitive de $t\mapsto\dfrac1{100+t}$ est $t\mapsto\ln(100+t)$, car $100+t>0$. Les solutions sont
+\[
+s(t)=C\,\mathrm{e}^{-\ln(100+t)}=\frac{C}{100+t},\qquad C\in\Rr.
+\]
+}
+
+\item \question{Déterminer toutes les solutions de l'équation de la question 1.}
+\indication{Chercher $s$ sous la forme $s(t)=\dfrac{K(t)}{100+t}$, où $K$ est une fonction dérivable à déterminer.}
+\reponse{
+Posons $s(t)=\dfrac{K(t)}{100+t}$. Alors $s'(t)=\dfrac{K'(t)}{100+t}-\dfrac{K(t)}{(100+t)^2}$, et
+\[
+s'(t)+\frac{s(t)}{100+t}=\frac{K'(t)}{100+t}.
+\]
+L'équation équivaut donc à $K'(t)=0{,}2\,(100+t)$, soit $K(t)=0{,}1\,(100+t)^2+C$. Les solutions sont
+\[
+s(t)=0{,}1\,(100+t)+\frac{C}{100+t},\qquad C\in\Rr.
+\]
+Vérification : $s'(t)=0{,}1-\dfrac{C}{(100+t)^2}$ et $\dfrac{s(t)}{100+t}=0{,}1+\dfrac{C}{(100+t)^2}$ ; leur somme vaut bien $0{,}2$.
+
+La solution particulière $0{,}1\,(100+t)$ correspond à une cuve qui contient dès le départ de la saumure à $0{,}1$ kg par litre : sa concentration ne change pas.
+}
+
+\item \question{Exprimer la concentration $c(t)=\dfrac{s(t)}{V(t)}$ et conclure.}
+\reponse{
+\[
+c(t)=\frac{s(t)}{100+t}=0{,}1+\frac{C}{(100+t)^2}\xrightarrow[t\to+\infty]{}0{,}1.
+\]
+Quelle que soit la constante $C$, donc quel que soit le contenu initial, la concentration tend vers celle de la saumure versée. Comme $c(0)=0{,}1+\dfrac{C}{10\,000}$, le signe de $C$ indique si la cuve était au départ plus salée ($C>0$, la concentration diminue) ou moins salée ($C<0$, elle augmente) que la saumure.
+}
+\end{enumerate}
+}

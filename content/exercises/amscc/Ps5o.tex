@@ -1,0 +1,58 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 3, travail en autonomie. Prolonge sNq2 (même cuve) avec une condition initiale ; énoncé autonome.
+\uuid{Ps5o}
+\titre{La cuve déborde-t-elle avant d'être assez salée ?}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Équation différentielle}
+\sousChapitre{Résolution d'équation différentielle du premier ordre}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{équation linéaire à coefficient variable, variation de la constante, condition initiale, modélisation, mélange}
+% Durée estimée : 35 min
+
+\contenu{
+
+\texte{
+Une cuve de $200$ litres contient au départ $100$ litres d'eau pure. À partir de l'instant $t=0$ (en minutes), on y verse $2$ litres par minute d'une saumure à $0{,}1$ kg de sel par litre ; le mélange, rendu homogène, s'écoule par le bas à raison de $1$ litre par minute. La masse de sel $s(t)$ contenue dans la cuve, en kilogrammes, vérifie alors
+\[
+s'(t)+\frac{s(t)}{100+t}=0{,}2,\qquad s(0)=0.
+\]
+On veut obtenir dans la cuve une saumure à $0{,}075$ kg par litre. Le but de l'exercice est de savoir si on y parvient avant que la cuve déborde.
+}
+
+\begin{enumerate}
+\item \question{À quel instant la cuve déborde-t-elle ?}
+\reponse{
+Le volume augmente de $2-1=1$ litre par minute : $V(t)=100+t$. Il atteint $200$ litres à l'instant $t=100$.
+}
+
+\item \question{Déterminer $s(t)$.}
+\indication{Résoudre d'abord l'équation homogène, puis chercher $s$ sous la forme $\dfrac{K(t)}{100+t}$.}
+\reponse{
+L'équation homogène a pour solutions $\dfrac{C}{100+t}$. Avec $s=\dfrac{K(t)}{100+t}$, l'équation équivaut à $K'(t)=0{,}2\,(100+t)$, d'où $K(t)=0{,}1\,(100+t)^2+C$ et
+\[
+s(t)=0{,}1\,(100+t)+\frac{C}{100+t}.
+\]
+La condition $s(0)=0$ donne $10+\dfrac{C}{100}=0$, soit $C=-1000$ :
+\[
+s(t)=0{,}1\,(100+t)-\frac{1000}{100+t}.
+\]
+}
+
+\item \question{Exprimer la concentration $c(t)=\dfrac{s(t)}{100+t}$. Atteint-on $0{,}075$ kg par litre avant le débordement ?}
+\reponse{
+\[
+c(t)=0{,}1-\frac{1000}{(100+t)^2}.
+\]
+$c(t)=0{,}075$ équivaut à $\dfrac{1000}{(100+t)^2}=0{,}025$, soit $(100+t)^2=40\,000$, donc $100+t=200$ et $t=100$. La concentration voulue est atteinte exactement au moment où la cuve est pleine : il faut arrêter le remplissage à cet instant précis.
+}
+
+\item \question{On recommence avec $100$ litres d'une saumure à $0{,}05$ kg par litre au départ. Au bout de combien de temps obtient-on la concentration voulue ?}
+\indication{On pourra utiliser $\sqrt2\approx1{,}414$.}
+\reponse{
+Seule la condition initiale change : $s(0)=5$, donc $10+\dfrac C{100}=5$ et $C=-500$. Alors $c(t)=0{,}1-\dfrac{500}{(100+t)^2}$, et $c(t)=0{,}075$ équivaut à $(100+t)^2=20\,000$, soit $100+t=100\sqrt2\approx141{,}4$. La concentration voulue est atteinte au bout d'environ $41$ minutes, bien avant le débordement.
+}
+\end{enumerate}
+}

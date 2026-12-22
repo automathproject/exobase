@@ -1,0 +1,79 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 3, séance 7. Série qcm sur les pièges de la séparation des variables : intervalle, constante multiplicative, solution nulle.
+\uuid{PDvD}
+\titre{Pièges de la séparation des variables}
+\auteur{Maxime Nguyen}
+\organisation{AMSCC}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Équation différentielle}
+\sousChapitre{Résolution d'équation différentielle du premier ordre}
+\difficulte{1}
+\theme{variables séparables, intervalle de résolution, solution nulle, constante d'intégration}
+\serie{ordonnee}
+
+\contenu{
+\texte{
+Chaque question porte sur une étape de la résolution par séparation des variables. Les solutions sont cherchées sur un intervalle.
+}
+
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+On veut résoudre $(1-x^2)\,y'+x\,y=0$ en divisant par $1-x^2$. Le plus grand intervalle contenant $0$ sur lequel cette division est possible est :
+\begin{answers}
+\bad{$\Rr$}
+\bad{$[-1,1]$}
+\good{$]-1,1[$}
+\bad{$]0,1[$}
+\end{answers}
+\begin{explanations}
+Le coefficient $1-x^2$ de $y'$ s'annule en $-1$ et en $1$ : on ne peut diviser par lui ni sur $\Rr$ ni sur $[-1,1]$. L'intervalle $]0,1[$ convient, mais il ne contient pas $0$ et n'est pas le plus grand : $]-1,1[$ contient $0$ et évite les deux zéros.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+En résolvant $y'=2xy$ sur $\Rr$, on obtient $\ln|y(x)|=x^2+c$, avec $c\in\Rr$, là où $y$ ne s'annule pas. Les solutions de l'équation sur $\Rr$ sont les fonctions :
+\begin{answers}
+\bad{$y(x)=\mathrm{e}^{x^2}+C$, avec $C\in\Rr$}
+\bad{$y(x)=C\,\mathrm{e}^{x^2}$, avec $C>0$}
+\bad{$y(x)=C\,\mathrm{e}^{x^2}$, avec $C\neq0$}
+\good{$y(x)=C\,\mathrm{e}^{x^2}$, avec $C\in\Rr$}
+\end{answers}
+\begin{explanations}
+De $\ln|y|=x^2+c$, on tire $|y(x)|=\mathrm{e}^c\,\mathrm{e}^{x^2}$ : la constante devient un facteur, pas un terme ajouté. La fonction $\mathrm{e}^{x^2}+1$, par exemple, a pour dérivée $2x\,\mathrm{e}^{x^2}\neq2x\left(\mathrm{e}^{x^2}+1\right)$. Une fonction continue qui ne s'annule pas garde un signe constant, d'où $y=\pm\mathrm{e}^c\,\mathrm{e}^{x^2}$ : $C$ peut être négative. Enfin, la fonction nulle, écartée en divisant par $y$, est aussi solution : $C=0$ convient.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{onetoall}
+\qkeeporder
+Parmi les fonctions suivantes, lesquelles sont solutions de $y'=y^2$ sur l'intervalle indiqué ? (plusieurs réponses possibles)
+\begin{answers}
+\good{$y=0$ sur $\Rr$}
+\bad{$y=\dfrac1x$ sur $]0,+\infty[$}
+\good{$y=\dfrac1{1-x}$ sur $]-\infty,1[$}
+\good{$y=-\dfrac1x$ sur $]0,+\infty[$}
+\end{answers}
+\begin{explanations}
+La séparation des variables, là où $y\neq0$, donne $\dfrac{y'}{y^2}=1$, soit $-\dfrac1y=x+c$, puis $y=-\dfrac1{x+c}$ sur un intervalle où $x+c$ ne s'annule pas. Avec $c=0$ on obtient $-\dfrac1x$, avec $c=-1$ on obtient $\dfrac1{1-x}$. La fonction $\dfrac1x$ a pour dérivée $-\dfrac1{x^2}$, de signe opposé à $y^2$ : elle ne convient pas. La fonction nulle est solution mais n'apparaît dans aucune formule $-\dfrac1{x+c}$ : il faut la relever avant de diviser par $y^2$.
+\end{explanations}
+\end{question}
+
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+La fonction $y$ est solution de $y'=2xy$ sur $\Rr$ et vérifie $y(0)=0$. Alors :
+\begin{answers}
+\good{$y$ est la fonction nulle}
+\bad{$y(x)=\mathrm{e}^{x^2}-1$}
+\bad{$y(x)=C\,\mathrm{e}^{x^2}$, avec $C$ quelconque}
+\bad{on ne peut pas conclure, car $y$ s'annule}
+\end{answers}
+\begin{explanations}
+Les solutions sont les fonctions $C\,\mathrm{e}^{x^2}$, avec $C\in\Rr$, et $y(0)=C$. La condition $y(0)=0$ impose $C=0$. La fonction $\mathrm{e}^{x^2}-1$ s'annule bien en $0$, mais elle n'est pas solution : sa dérivée est $2x\,\mathrm{e}^{x^2}$, et non $2x\left(\mathrm{e}^{x^2}-1\right)$. Une solution d'une équation linéaire homogène qui s'annule en un point est nulle partout.
+\end{explanations}
+\end{question}
+}

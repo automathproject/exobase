@@ -1,0 +1,72 @@
+% Source : TD CAUCHY (EMIA NG), chapitre 3, séance 9 (coefficients constants, second membre exponentiel, les deux cas r + lambda non nul et r = -lambda ; condition initiale).
+\uuid{utlf}
+\titre{Un médicament pris par voie orale}
+\auteur{Maxime Nguyen}
+\datecreate{2026-12-22}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Équation différentielle}
+\sousChapitre{Résolution d'équation différentielle du premier ordre}
+\organisation{AMSCC}
+\difficulte{3}
+\theme{équation à coefficients constants, second membre exponentiel, condition initiale, maximum, pharmacocinétique}
+% Durée estimée : 40 min
+
+\contenu{
+
+\texte{
+Un patient avale à l'instant $t=0$ (en heures) un comprimé contenant une dose $D$ (en mg) de principe actif. Celui-ci passe de l'estomac dans le sang, puis il est éliminé. On note $a(t)$ la quantité de principe actif dans l'estomac et $q(t)$ la quantité dans le sang. On modélise :
+\[
+a'(t)=-a(t),\quad a(0)=D,\qquad\qquad q'(t)=a(t)-\frac12\,q(t),\quad q(0)=0.
+\]
+Le but de l'exercice est de déterminer à quel moment la quantité dans le sang est maximale, et ce maximum.
+}
+
+\begin{enumerate}
+\item \question{Déterminer $a(t)$.}
+\reponse{
+Les solutions de $a'=-a$ sont $C\,\mathrm{e}^{-t}$, et $a(0)=D$ impose $C=D$ : $a(t)=D\,\mathrm{e}^{-t}$.
+}
+
+\item \question{Montrer que $q$ vérifie $q'+\frac12\,q=D\,\mathrm{e}^{-t}$, puis déterminer $q(t)$.}
+\indication{Chercher une solution particulière de la forme $A\,\mathrm{e}^{-t}$.}
+\reponse{
+L'équation vient de $a(t)=D\,\mathrm{e}^{-t}$. Avec $y=A\,\mathrm{e}^{-t}$, on obtient $-A\,\mathrm{e}^{-t}+\frac12A\,\mathrm{e}^{-t}=D\,\mathrm{e}^{-t}$, donc $A=-2D$. L'équation homogène a pour solutions $C\,\mathrm{e}^{-t/2}$, d'où
+\[
+q(t)=C\,\mathrm{e}^{-t/2}-2D\,\mathrm{e}^{-t}.
+\]
+La condition $q(0)=0$ impose $C=2D$ :
+\[
+q(t)=2D\left(\mathrm{e}^{-t/2}-\mathrm{e}^{-t}\right).
+\]
+Vérification : $q'(t)=2D\left(-\frac12\mathrm{e}^{-t/2}+\mathrm{e}^{-t}\right)$ et $\frac12q(t)=D\,\mathrm{e}^{-t/2}-D\,\mathrm{e}^{-t}$ ; leur somme vaut $D\,\mathrm{e}^{-t}$.
+}
+
+\item \question{Étudier les variations de $q$ sur $[0,+\infty[$. À quel instant la quantité dans le sang est-elle maximale ? Que vaut ce maximum ?}
+\indication{Mettre $\mathrm{e}^{-t}$ en facteur dans $q'(t)$. On pourra utiliser $\ln2\approx0{,}69$.}
+\reponse{
+\[
+q'(t)=D\left(2\,\mathrm{e}^{-t}-\mathrm{e}^{-t/2}\right)=D\,\mathrm{e}^{-t}\left(2-\mathrm{e}^{t/2}\right).
+\]
+$q'(t)>0$ si et seulement si $\mathrm{e}^{t/2}<2$, c'est-à-dire $t<2\ln2$. La fonction $q$ croît sur $[0,2\ln2]$ puis décroît, et tend vers $0$ en $+\infty$. Le maximum est atteint en $t=2\ln2\approx1{,}4$ h, soit environ $1$ h $23$ min. En ce point, $\mathrm{e}^{-t/2}=\frac12$ et $\mathrm{e}^{-t}=\frac14$, donc
+\[
+q(2\ln2)=2D\left(\frac12-\frac14\right)=\frac D2.
+\]
+Au plus haut, la moitié de la dose est dans le sang.
+}
+
+\item \question{Un autre principe actif est éliminé aussi vite qu'il est absorbé : $q'(t)=a(t)-q(t)$, avec $a(t)=D\,\mathrm{e}^{-t}$ et $q(0)=0$. Montrer qu'aucune fonction $A\,\mathrm{e}^{-t}$ n'est solution. Déterminer $q(t)$, puis l'instant et la valeur du maximum. Comparer.}
+\indication{Chercher $q$ sous la forme $q(t)=K(t)\,\mathrm{e}^{-t}$, où $K$ est une fonction dérivable à déterminer.}
+\reponse{
+L'équation est $q'+q=D\,\mathrm{e}^{-t}$. Pour $y=A\,\mathrm{e}^{-t}$, on a $y'+y=0$, qui n'est pas égal à $D\,\mathrm{e}^{-t}$ : le second membre est solution de l'équation homogène.
+
+Posons $q(t)=K(t)\,\mathrm{e}^{-t}$. Alors $q'+q=K'(t)\,\mathrm{e}^{-t}$, et l'équation équivaut à $K'=D$, soit $K(t)=Dt+C$. La condition $q(0)=0$ impose $C=0$ :
+\[
+q(t)=Dt\,\mathrm{e}^{-t}.
+\]
+$q'(t)=D(1-t)\,\mathrm{e}^{-t}$ : la quantité croît jusqu'à $t=1$ puis décroît. Le maximum vaut $q(1)=\dfrac D{\mathrm{e}}\approx0{,}37\,D$.
+
+Le second principe actif atteint son maximum plus tôt (au bout d'une heure au lieu de $1$ h $23$ min), mais ce maximum est plus bas ($37\,\%$ de la dose au lieu de $50\,\%$), car il est éliminé plus vite.
+}
+\end{enumerate}
+}
