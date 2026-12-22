@@ -1,0 +1,131 @@
+% Source : Lycée Louis-le-Grand, PC*3 (2026-2027), Opus 17 (« Fonctions analytiques et fonctions harmoniques »), exercice 1
+\uuid{CWzr}
+\titre{Fonctions harmoniques du plan : laplacien polaire, propriété de la moyenne, développement en série, partie réelle d'une série entière}
+\auteur{PC*3 Louis-le-Grand}
+\datecreate{2026-12-12}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Fonction de plusieurs variables}
+\sousChapitre{Dérivée partielle}
+\theme{laplacien, coordonnées polaires, règle de la chaîne, dérivation sous l'intégrale, propriété de la valeur moyenne, principe du maximum, coefficients de Fourier, équation d'Euler, séries de Fourier, partie réelle d'une série entière, conditions de Cauchy-Riemann}
+\organisation{Lycée Louis-le-Grand}
+\difficulte{}
+\cpge{pc.fonctions-plusieurs-variables.b, pc.fonctions-plusieurs-variables.d, pc.integration.f, pc.series-entieres.d, pc.suites-series-fonctions.c, psi.fonctions-plusieurs-variables.b, psi.fonctions-plusieurs-variables.e, psi.integration.f, psi.series-entieres.d, psi.suites-series-fonctions.c, psi.equations-differentielles}
+
+\contenu{
+\texte{Soit $f:\R^2\to\R$ $(x,y)\longmapsto f(x,y)$ de classe $C^2$. On pose $\Delta f=\dfrac{\partial^2f}{\partial x^2}+\dfrac{\partial^2f}{\partial y^2}$.}
+\begin{enumerate}
+  \item \question{\begin{enumerate}
+    \item \emph{Laplacien en coordonnées polaires}
+
+    Soit $M_0=(x_0,y_0)\in\R^2$. On pose $g(r,\theta)=f(x_0+r\cos\theta,y_0+r\sin\theta)=f(M_0+re^{i\theta})$. Montrer que
+    \[ \Delta f(M_0+re^{i\theta})=\left(\frac{\partial^2g}{\partial r^2}+\frac{1}{r}\frac{\partial g}{\partial r}+\frac{1}{r^2}\frac{\partial^2g}{\partial\theta^2}\right)(r,\theta) \]
+    \item On pose $\forall r\geq 0$, $J(r)=\int_0^{2\pi}f(x_0+r\cos\theta,y_0+r\sin\theta)\,d\theta$.
+
+    Montrer que $\forall r>0$, $J''(r)+\dfrac{1}{r}J'(r)=\int_0^{2\pi}\Delta f(x_0+r\cos\theta,y_0+r\sin\theta)\,d\theta$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item On a $\dfrac{\partial g}{\partial r}(r,\theta)=\cos\theta\,\dfrac{\partial f}{\partial x}(M)+\sin\theta\,\dfrac{\partial f}{\partial x}(M)$ et $\dfrac{\partial g}{\partial\theta}(M)=-r\sin\theta\,\dfrac{\partial f}{\partial x}(M)+r\cos\theta\,\dfrac{\partial f}{\partial x}(M)$.
+
+    Donc $\dfrac{\partial^2g}{\partial r^2}(r,\theta)=\cos^2\theta\,\dfrac{\partial^2f}{\partial x^2}(M)+2\sin\theta\cos\theta\,\dfrac{\partial^2f}{\partial x\partial y}(M)+\sin^2\theta\,\dfrac{\partial^2f}{\partial y^2}(M)$.
+
+    Et $\dfrac{\partial^2g}{\partial\theta^2}(r,\theta)=r^2\sin^2\theta\,\dfrac{\partial^2f}{\partial x^2}(M)-2\sin\theta\cos\theta\,\dfrac{\partial^2f}{\partial x\partial y}(M)+r^2\cos^2\theta\,\dfrac{\partial^2f}{\partial y^2}(M)-r\cos\theta\,\dfrac{\partial f}{\partial x}(M)-r\sin\theta\,\dfrac{\partial f}{\partial x}(M)$.
+
+    On conclut $\dfrac{\partial^2g}{\partial r^2}(r,\theta)+\dfrac{1}{r}\dfrac{\partial g}{\partial r}(r,\theta)+\dfrac{1}{r^2}\dfrac{\partial^2g}{\partial\theta^2}(r,\theta)=\dfrac{\partial^2f}{\partial x^2}(M)+\dfrac{\partial^2f}{\partial y^2}(M)$ car $\cos^2+\sin^2=1$.
+    \item On a $J(r)=\int_0^{2\pi}g(r,\theta)\,d\theta$. Par th de dérivation (cf cours \dots), $J'(r)=\int_0^{2\pi}\dfrac{\partial g}{\partial r}(r,\theta)\,d\theta$ et $J''(r)=\int_0^{2\pi}\dfrac{\partial^2g}{\partial r^2}(r,\theta)\,d\theta$.
+
+    Donc par a), $J''(r)+\dfrac{1}{r}J'(r)=\int_0^{2\pi}\Delta f(x_0+r\cos\theta,y_0+r\sin\theta)\,d\theta-\dfrac{1}{r^2}\int_0^{2\pi}\dfrac{\partial^2g}{\partial\theta^2}(r,\theta)\,d\theta$.
+
+    Or, $\theta\longmapsto g(r,\theta)$ est $2\pi$-périodique, donc $\theta\longmapsto\dfrac{\partial g}{\partial\theta}(r,\theta)$ l'est aussi.
+
+    On en déduit que $\int_0^{2\pi}\dfrac{\partial^2g}{\partial\theta^2}r,\theta)\,d\theta=\int_0^{2\pi}\left[\dfrac{\partial g}{\partial\theta}(r,\theta)\right]_0^{2\pi}=0$, d'où le résultat.
+  \end{enumerate}}
+  \item \question{\begin{enumerate}
+    \item Montrer que les assertions suivantes sont équivalentes :
+
+    i) $f$ est harmonique, c'est-à-dire $\Delta f=0$
+
+    ii) $f$ vérifie la propriété de valeur moyenne : $\forall(x_0,y_0)$, $\forall r\in\R^+$, $\dfrac{1}{2\pi}\int_0^{2\pi}f(x_0+r\cos\theta,y_0+r\sin\theta)\,d\theta=f(x_0,y_0)$.
+    \item ($\bigstar$) \emph{Cette question n'est pas utilisée dans la suite}. Soit $f:\R^2\to\R$ une fonction harmonique et $K$ une partie compacte de $\R^2$. Montrer que $\sup_Kf$ est atteint en un point de la frontière de $K$.
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Supposons i). Alors $J''(r)+\dfrac{1}{r}J'(r)=0$, donc $J'(r)=\dfrac{a}{r}$, et $J(r)=a\ln r+b$, avec $(a,b)\in\R^2$.
+
+    Mais $J$ admet une limite en $0$, qui vaut $2\pi f(x_0,y_0)$ (par continuité des intégrales paramétrées).
+
+    Donc $a=0$, puis $b=2\pi f(x_0,y_0)$, donc $J(r)=2\pi f(x_0,y_0)$, $\forall r\geq 0$. D'où ii).
+
+    Réciproquement, supposons ii). Alors $J$ est contante, donc par 1), on a $\forall r>0$, $\int_0^{2\pi}\Delta f(M_0+re^{i\theta})\,d\theta=0$.
+
+    En particulier, pour $r\to 0$, on obtient $\Delta f(x_0,y_0)=0$. Donc $\Delta f=0$ (car le point $M_0$ est arbitraire).
+    \item Comme $K$ compact et $f$ continue, $M=\sup_Kf$ est atteint sur $K$. Supposons qu'il est atteint en un point $A\in K$.
+
+    Alors il existe un cercle $D(A,r)$ inclus dans $K$ et contenant un point du bord.
+
+    Par la propriété de la moyenne, la valeur de $f$ sur $\Gamma$ est nécessairement constante de valeur $M$ (en effet, elle est inférieure à $M$ et de valeur moyenne $M$). Ce qui prouve que $M$ est atteint sur le bord.
+  \end{enumerate}}
+  \item \question{On suppose $f$ harmonique sur $\R^2$. Pour $n\in\Z$, on pose $v_n(r)=\dfrac{1}{2\pi}\int_0^{2\pi}f(r\cos\theta,r\sin\theta)\,e^{-in\theta}\,d\theta$.
+  \begin{enumerate}
+    \item Soit $n\in\Z$. Montrer que $\forall r>0$, $r^2v_n''(r)+rv_n'(r)-n^2v_n(r)=0$.
+
+    \emph{Indication} : Montrer d'abord puis utiliser : $r^2v_n''(r)+rv_n'(r)=-\dfrac{1}{2\pi}\int_0^{2\pi}\left(\dfrac{\partial^2g}{\partial\theta^2}\right)\,e^{-in\theta}$.
+    \item En utilisant le changement de variable $r=e^s$, en déduire qu'il existe $c_n\in\C$ tel que $\forall r\geq 0$, $v_n(r)=c_nr^{|n|}$.
+    \item Montrer que $f(r\cos\theta,r\sin\theta)=\sum_{n=-\infty}^{+\infty}c_nr^{|n|}e^{in\theta}$.
+
+    \textbf{Attention} : On admet le théorème de Fourier : Si $h:\R\to\R$ est $C^2$ et $2\pi$-périodique, alors
+    \[ \forall\theta\in\R,\ h(\theta)=\sum_{n\in\Z}d_ne^{in\theta}\text{, où }d_n=\frac{1}{2\pi}\int_0^{2\pi}h(\theta)\,e^{-in\theta}\,d\theta \]
+    La série $\sum_{n\in\Z}d_ne^{in\theta}$ est de plus absolument convergente, c'est-à-dire $\sum_{n\in\Z}|d_n|<+\infty$.
+    \item En déduire qu'il existe des suites réelles $(a_n)_{n\in\N}$ et $(b_n)_{n\in\N^*}$ telles que
+    \[ f(x,y)=\sum_{n=0}^{+\infty}a_nr^n\cos(n\theta)+\sum_{n=1}^{+\infty}b_nr^n\sin(n\theta) \]
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Posons $G(r,\theta)=g(r,\theta)\,e^{-in\theta}$, où $g(r,\theta)=f(r\cos\theta,r\sin\theta)$. Ainsi, $v_n(r)=\dfrac{1}{2\pi}\int_0^{2\pi}G(r,\theta)\,d\theta$
+
+    On a $r^2v_n''(r)+rv_n'(r)=\dfrac{1}{2\pi}\int_0^{2\pi}\left(\dfrac{\partial G}{\partial r}+\dfrac{\partial^2G}{\partial r^2}\right)(r,\theta)\,d\theta$.
+
+    Or, $\dfrac{\partial G}{\partial r}+\dfrac{\partial^2G}{\partial r^2}=\left(\dfrac{\partial g}{\partial r}+\dfrac{\partial^2g}{\partial r^2}\right)\,e^{-in\theta}$, donc $r^2v_n''(r)+rv_n'(r)=\int_0^{2\pi}-\dfrac{\partial^2g}{\partial\theta^2}\,e^{-in\theta}\,d\theta$.
+
+    On conclut en intégrant deux fois par parties : $\int_0^{2\pi}-\dfrac{\partial^2g}{\partial\theta^2}(r,\theta)\,e^{-in\theta}\,d\theta=(in)^2\int_0^{2\pi}-g(r,\theta)\,e^{-in\theta}\,d\theta=n^2v_n(r)$.
+    \item cf TD sur les équations différentielles exercice B.
+    \item Soit $r\geq 0$. La fonction $\theta\longmapsto f(r\cos\theta,r\sin\theta)$ est de classe $C^2$ et $2\pi$-périodique, donc par le théorème de Fourier, on a $\forall\theta$, $f(r\cos\theta,r\sin\theta)=\sum_{n\in\Z}v_n(r)e^{in\theta}$. Or, $v_n(r)=c_nr^{|n|}$, donc $f(r\cos\theta,r\sin\theta)=\sum_{n\in\Z}c_nr^{|n|}e^{in\theta}$.
+    \item Comme $f$ est à valeurs réelles, $f(x,y)=\mathrm{Re}\left(\sum_{n\in\Z}c_n\,|r|^n\,e^{in\theta}\right)$, donc de la forme $\sum_{n=0}^{+\infty}a_nr^n\cos(n\theta)+\sum_{n=1}^{+\infty}b_nr^n\sin(n\theta)$.
+  \end{enumerate}}
+  \item \question{Montrer que les assertions suivantes sont équivalentes :
+
+  i) $f$ est harmonique, c'est-à-dire $\Delta f=0$
+
+  ii) $f$ est la partie réelle d'une série entière : il existe $F(z)=\sum_{n=0}^{+\infty}c_nz^n$ telle que $f(x,y)=\mathrm{Re}(F(x+iy))$.}
+  \reponse{Supposons i) : Par 3), $f(r\cos\theta,r\sin\theta)=\sum_{n=0}^{+\infty}a_nr^n\cos(n\theta)+\sum_{n=1}^{+\infty}b_nr^n\sin(n\theta)$.
+
+  Donc $f(x,y)=\mathrm{Re}(F(z))$, avec $F(z)=\sum_{n=0}^{+\infty}(a_n-ib_n)z^n$. D'où ii).
+
+  Réciproquement, supposons ii) : $f(x,y)=\mathrm{Re}(F(x+iy))$.
+
+  En posant $\varphi(x,y)=F(x+iy)=\sum_{n=0}^{+\infty}c_n(x+iy)^n$, on a $\dfrac{\partial\varphi}{\partial y}(x,y)=i\sum_{n=1}^{+\infty}nc_nc_n(x+iy)^{n-1}$.
+
+  D'où on déduit $\dfrac{\partial\varphi}{\partial y}(x,y)=i\dfrac{\partial\varphi}{\partial x}(x,y)$, et donc a fortiori $\Delta\varphi=0$. donc $\Delta f=\mathrm{Re}(\Delta\varphi)=0$. D'où i).}
+  \item \question{\emph{Complément} : \emph{Preuve du théorème de Fourier}
+
+  On note $E$ le sev des fonctions continues et $2\pi$-périodiques de $\R$ dans $\C$.
+
+  On suppose connue la propriété de densité :
+
+  Si $f\in E$ vérifie $\forall n\in\Z$, $\int_0^{2\pi}f(\theta)e^{-in\theta}\,d\theta=0$, alors $f$ est identiquement nulle.
+  \begin{enumerate}
+    \item Soit $h:\R\to\R$ de classe $C^2$ et $2\pi$-périodique. Montrer que $d_n=\dfrac{1}{2\pi}\int_0^{2\pi}h(\theta)\,e^{-in\theta}\,d\theta=O\left(\dfrac{1}{n^2}\right)$.
+    \item Avec les hypothèses de a), montrer que $\forall\theta\in\R$, $h(\theta)=\sum_{n\in\Z}d_ne^{in\theta}$
+  \end{enumerate}}
+  \reponse{\begin{enumerate}
+    \item Par deux IPP successives, $d_n=\dfrac{-1}{2\pi n^2}\int_0^{2\pi}h''(\theta)\,e^{-in\theta}\,d\theta$. Donc $|d_n|\leq\dfrac{1}{2\pi n^2}\int_0^{2\pi}|h''(\theta)|\,d\theta$.
+    \item La série de fonctions $\sum_{n\in\Z}d_ne^{in\theta}$ converge normalement sur $\R$.
+
+    Posons $g(\theta)=\sum_{n\in\Z}d_ne^{in\theta}$. Alors $g$ est continue (par cv normale) et est $2\pi$-périodique.
+
+    De plus, par intégration terme à terme, $\dfrac{1}{2\pi}\int_0^{2\pi}g(\theta)e^{-in\theta}\,d\theta=d_n$.
+
+    Donc fonction $f(\theta)=h(\theta)-g(\theta)$ vérifie $\forall n\in\N$, $\int_0^{2\pi}f(\theta)e^{-in\theta}\,d\theta=d_n-d_n=0$, donc $f=0$.
+
+    On en conclut $\forall\theta\in\R$, $h(\theta)=g(\theta)=\sum_{n\in\Z}d_ne^{in\theta}$
+  \end{enumerate}}
+\end{enumerate}
+}
