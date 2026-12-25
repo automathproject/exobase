@@ -1,0 +1,31 @@
+\uuid{Bq5t}
+\titre{Pannes de balises et caisses de rechange}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité discrète}
+\sousChapitre{Loi binomiale et approximation}
+\theme{loi binomiale, approximation par une loi de Poisson, théorème de Moivre-Laplace, correction de continuité}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction de l'exercice et du corrigé ; 2026-12-22}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\texte{Un convoi dispose de $500$ balises, qui tombent en panne indépendamment, chacune avec la probabilité $0{,}004$. On note $N$ le nombre de balises en panne. Il transporte aussi $225$ caisses, chacune abîmée avec la probabilité $0{,}2$, indépendamment des autres. On note $C$ le nombre de caisses abîmées. On note $\Phi$ la fonction de répartition de la loi normale centrée réduite.}
+\question{Par quelle loi peut-on approcher la loi de $N$ ?}
+\indication{Beaucoup de balises, une panne très rare. La loi approchée garde l'espérance de $N$.}
+\reponse{$N$ suit la loi binomiale de paramètres $500$ et $0{,}004$. Comme $n\geq 30$, $p\leq 0{,}1$ et $np=2$, on l'approche par la loi de Poisson de paramètre $2$.}
+\question{En déduire une valeur approchée de la probabilité qu'aucune balise ne tombe en panne.}
+\indication{Écrire l'événement avec $N$. Pour une loi de Poisson de paramètre $\lambda$, $\mathrm{P}(N=k)=e^{-\lambda}\,\dfrac{\lambda^k}{k!}$.}
+\reponse{$\mathrm{P}(N=0)\approx e^{-2}\approx 0{,}135$. La valeur exacte est $0{,}996^{500}\approx 0{,}135$.}
+\question{Par quelle loi normale peut-on approcher la loi de $C$ ?}
+\indication{La loi approchée garde l'espérance et la variance de $C$.}
+\reponse{$C$ suit la loi binomiale de paramètres $225$ et $0{,}2$, d'espérance $225\times 0{,}2=45$ et de variance $225\times 0{,}2\times 0{,}8=36$. D'après le théorème de Moivre-Laplace, on l'approche par la loi normale d'espérance $45$ et d'écart type $6$.}
+\question{Avec une correction de continuité, calculer une valeur approchée de la probabilité que $50$ caisses de rechange suffisent. On donne $\Phi(0{,}92)\approx 0{,}821$.}
+\indication{$C$ est un entier, alors que la loi normale est continue : placer la frontière à mi-chemin entre $50$ et $51$.}
+\reponse{Le stock suffit si $C\leq 50$, ce qui équivaut à $C\leq 50{,}5$, car $C$ est entier. Soit $Z'$ une variable normale d'espérance $45$ et d'écart type $6$. Alors
+\[\mathrm{P}(C\leq 50)\approx \mathrm{P}(Z'\leq 50{,}5)=\Phi\left(\frac{50{,}5-45}{6}\right)\approx\Phi(0{,}92)\approx 0{,}821.\]}
+\question{Combien de caisses de rechange faut-il emporter, au minimum, pour que le stock suffise dans au moins $95\,\%$ des cas ? On donne $\Phi(1{,}645)\approx 0{,}95$.}
+\indication{C'est la question précédente à l'envers : la probabilité est connue, le stock ne l'est pas. Le nombre de caisses est entier.}
+\reponse{Avec $k$ caisses, le stock suffit si $C\leq k$. On cherche donc le plus petit entier $k$ tel que $\Phi\left(\dfrac{k+0{,}5-45}{6}\right)\geq 0{,}95$. Comme $\Phi$ est croissante, cela équivaut à $\dfrac{k+0{,}5-45}{6}\geq 1{,}645$, soit $k\geq 54{,}37$. Il faut donc $55$ caisses. Le calcul exact donne $\mathrm{P}(C\leq 54)\approx 0{,}941$ et $\mathrm{P}(C\leq 55)\approx 0{,}957$, ce qui confirme ce résultat.}
+}

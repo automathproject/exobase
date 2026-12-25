@@ -1,0 +1,46 @@
+\uuid{Qm3f}
+\titre{Impacts d'un faisceau tournant sur une route}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Densité de probabilité}
+\theme{changement de variable, fonction de répartition, espérance infinie, quantile}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction de l'exercice et du corrigé ; 2026-12-22}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\difficulte{3}
+\contenu{
+\texte{Un émetteur tournant est placé à $1$ km d'une route rectiligne. On note $O$ le point de la route le plus proche de l'émetteur. Une colline arrête les éclairs envoyés vers l'ouest. L'angle $\Theta$ entre la direction de $O$ et celle d'un éclair suit la loi uniforme sur $\left]0,\frac{\pi}{2}\right[$. L'éclair touche la route à l'est de $O$, à la distance $X=\tan\Theta$, en kilomètres.}
+\question{Déterminer la fonction de répartition $F$ de $X$.}
+\indication{Traduire $X\leq x$ en une condition sur $\Theta$. La tangente est croissante sur $\left]0,\frac{\pi}{2}\right[$.}
+\reponse{Si $x\leq 0$, alors $F(x)=0$, car $X>0$. Si $x>0$, la tangente étant strictement croissante sur $\left]0,\frac{\pi}{2}\right[$,
+\[F(x)=\mathrm{P}(\tan\Theta\leq x)=\mathrm{P}(\Theta\leq\arctan x)=\frac{2}{\pi}\arctan x.\]}
+\question{En déduire une densité de $X$.}
+\indication{La dérivée de $\arctan$ est $x\mapsto\dfrac{1}{1+x^2}$.}
+\reponse{On dérive $F$ : $f(x)=\dfrac{2}{\pi(1+x^2)}$ si $x>0$, et $f(x)=0$ sinon.}
+\question{Calculer la probabilité qu'un éclair touche la route à moins de $1$ km de $O$.}
+\indication{À quel angle correspond une distance de $1$ km ?}
+\reponse{$\mathrm{P}(X\leq 1)=\dfrac{2}{\pi}\arctan 1=\dfrac{2}{\pi}\times\dfrac{\pi}{4}=\dfrac{1}{2}$.}
+\question{Montrer que l'espérance de $X$ est infinie.}
+\indication{Écrire la fonction à intégrer, puis la comparer, pour $x$ grand, à une fonction dont l'intégrale est connue.}
+\reponse{Pour tout $A>0$,
+\[\int_0^A x f(x)\,dx=\int_0^A\frac{2x}{\pi(1+x^2)}\,dx=\frac{1}{\pi}\ln(1+A^2),\]
+qui tend vers $+\infty$ quand $A$ tend vers $+\infty$. Comme $X$ est positive, $\mathrm{E}(X)=+\infty$.}
+\question{Quelle longueur de route, à partir de $O$, faut-il surveiller pour voir $90\,\%$ des éclairs ?}
+\indication{Résoudre $F(\ell)=0{,}9$ en isolant l'arctangente. L'angle est en radians.}
+\reponse{Si l'on surveille la route de $O$ jusqu'à la distance $x>0$, on voit l'éclair exactement quand $X\leq x$. La probabilité de le voir est donc $\mathrm{P}(X\leq x)=F(x)$, et on cherche $x$ tel que $F(x)=0{,}9$. D'après la première question,
+\[\frac{2}{\pi}\arctan x=0{,}9\iff\arctan x=0{,}45\,\pi\iff x=\tan(0{,}45\,\pi)\approx 6{,}31.\]
+La deuxième équivalence est valable car $0{,}45\,\pi\in\left]0,\frac{\pi}{2}\right[$. Il faut surveiller environ $6{,}3$ km.}
+\question{Un convoi s'arrête sur la route, à l'est de $O$ et à la distance $g\geq 0$ de $O$, en kilomètres. Pendant son arrêt, l'émetteur envoie un seul éclair. Le convoi est repéré si cet éclair tombe à moins de $500$ m de lui. On note $r(g)$ la probabilité qu'il soit repéré. S'éloigner fait perdre du temps : on attribue à cet arrêt la note $S(g)=20-2g-60\,r(g)$. Exprimer $r(g)$ à l'aide de $F$. Parmi les distances $0$ ; $0{,}5$ ; $1$ ; \dots{} ; $8$ km, laquelle donne la meilleure note ?}
+\indication{Le convoi est repéré si $g-0{,}5\leq X\leq g+0{,}5$, et $X$ est toujours positif. Calculer ensuite $S(g)$ pour chaque distance proposée.}
+\reponse{Le convoi est repéré si $g-0{,}5\leq X\leq g+0{,}5$. Comme $X$ admet une densité, $\mathrm{P}(X=a)=0$ pour tout réel $a$, donc inclure ou non les bornes ne change rien :
+\[r(g)=F(g+0{,}5)-F(g-0{,}5).\]
+Si $g<0{,}5$, alors $F(g-0{,}5)=0$. Comme $r(g)\geq 0$, on a $S(g)\leq 20-2g\leq 10$ dès que $g\geq 5$. Il reste à calculer les valeurs pour $g<5$ :
+\[\begin{array}{c|cccccccccc}
+g & 0 & 0{,}5 & 1 & 1{,}5 & 2 & 2{,}5 & 3 & 3{,}5 & 4 & 4{,}5 \\ \hline
+r(g) & 0{,}295 & 0{,}500 & 0{,}330 & 0{,}205 & 0{,}132 & 0{,}090 & 0{,}065 & 0{,}049 & 0{,}038 & 0{,}030 \\
+S(g) & 2{,}29 & -11{,}00 & -1{,}83 & 4{,}71 & 8{,}07 & 9{,}58 & 10{,}10 & 10{,}07 & 9{,}72 & 9{,}18
+\end{array}\]
+La meilleure note est $S(3)\approx 10{,}10>10$ : le convoi doit s'arrêter à $3$ km de $O$. La note varie peu entre $2{,}5$ et $4$ km. Plus près de $O$, le risque d'être repéré domine ; plus loin, ce risque ne baisse presque plus et le temps perdu l'emporte.}
+}

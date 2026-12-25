@@ -1,0 +1,32 @@
+% Le convoi (jeu de probabilités), désaccord « Retrouver l’émetteur ».
+% Fichier produit par tools/exporter-qcm.js à partir de engine/debats.js : modifier le jeu, puis relancer l'export.
+\uuid{Md5r}
+\titre{Estimer une distance quand l'espérance est infinie}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Lois des grands nombres, théorème central limite}
+\theme{espérance infinie, médiane, loi des grands nombres}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-22}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\difficulte{3}
+\contenu{
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+Un émetteur, placé à une distance $d$ inconnue d'une route droite, envoie des éclairs vers elle dans des directions aléatoires. La position de l'impact sur la route est $X=d\tan\Theta$, avec $\Theta$ uniforme sur $\left]0,\frac{\pi}{2}\right[$. L'espérance de $X$ est infinie. On dispose d'autant d'éclairs indépendants qu'on veut. Comment estimer $d$ ?
+
+Trois personnes donnent leur avis. Qui a raison ?
+\begin{answers}
+  \bad{Le sergent : « Faisons mille séries de cent éclairs, et prenons la moyenne des mille moyennes. Elle se stabilisera. » \feedback{La moyenne de mille moyennes de cent éclairs est la moyenne de cent mille éclairs. Que devient-elle quand le nombre d'éclairs augmente ?}}
+  \bad{L'adjudante : « C'est impossible. L'espérance est infinie, donc aucun calcul sur ces impacts ne converge. » \feedback{La moyenne ne converge pas. Mais une proportion d'éclairs, elle, a une espérance finie.}}
+  \good{Le lieutenant : « Prenons la distance que la moitié des éclairs ne dépasse pas. Elle se rapproche de $d$. »}
+  \bad{Aucun des trois n'a raison. \feedback{L'un des trois avis est juste. Calculez $\mathrm{P}(X\le d)$.}}
+\end{answers}
+\begin{explanations}
+$X\le d$ équivaut à $\tan\Theta\le 1$, soit $\Theta\le\frac{\pi}{4}$. L'angle est uniforme sur $\left]0,\frac{\pi}{2}\right[$, donc $\mathrm{P}(X\le d)=\dfrac12$ : $d$ est la médiane de $X$. D'après la loi des grands nombres, la proportion d'éclairs avant une distance fixée tend vers sa probabilité : moins de $\frac12$ avant $d$, plus de $\frac12$ après. La médiane observée se rapproche donc de $d$. Une espérance infinie n'interdit pas d'estimer : elle interdit d'utiliser la moyenne.
+\end{explanations}
+\end{question}
+}

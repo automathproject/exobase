@@ -1,0 +1,33 @@
+\uuid{Rw8d}
+\titre{Choisir entre l'inégalité de Tchebychev et le théorème central limite}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Convergence en loi}
+\theme{théorème central limite, inégalité de Bienaymé-Tchebychev, taille d'échantillon}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction de l'exercice et du corrigé ; 2026-12-22}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\difficulte{4}
+\contenu{
+\texte{Un télémètre mesure une distance $d$, en mètres. La mesure numéro $i$ vaut $X_i=d+B_i$, où les bruits $B_i$ sont indépendants, de même loi, d'espérance $0$ et d'écart type $\sigma=2$. On note $M_n$ la moyenne des $n$ premières mesures. On souhaite que $\mathrm{P}(|M_n-d|\geq 0{,}5)$ ne dépasse pas $0{,}05$. On rappelle que l'inégalité de Bienaymé-Tchebychev le garantit dès que $n\geq 320$.}
+\question{Déterminer la limite en loi de $\sqrt{n}\,(M_n-d)$ quand $n$ tend vers $+\infty$.}
+\indication{Calculer la variance de $\sqrt{n}\,(M_n-d)$ : dépend-elle de $n$ ?}
+\reponse{Les variables $B_i$ sont indépendantes, de même loi, centrées et de variance $\sigma^2$ finie. D'après le théorème central limite, $\sqrt{n}\,(M_n-d)$ converge en loi vers une variable de loi normale centrée et de variance $\sigma^2=4$.}
+\question{On traite $M_n$ comme une variable normale d'espérance $d$ et d'écart type $\dfrac{\sigma}{\sqrt{n}}$. Combien de mesures faut-il pour que deux écarts types ne dépassent pas $0{,}5$ ?}
+\indication{Traduire la condition sur $\dfrac{\sigma}{\sqrt{n}}$, isoler $\sqrt{n}$, puis élever au carré.}
+\reponse{Deux écarts types de $M_n$ valent $\dfrac{2\sigma}{\sqrt n}$. On veut donc $\dfrac{2\times 2}{\sqrt{n}}\leq 0{,}5$, soit $\sqrt{n}\geq 8$ et $n\geq 64$.}
+\question{Un appareil a pour bruit $B=c\,(D-p)+G$, où $D$ suit la loi de Bernoulli de paramètre $p=\frac{1}{500}$, $G$ est normale, centrée, d'écart type $0{,}5$ et indépendante de $D$, et $c=\sqrt{\dfrac{3{,}75}{p(1-p)}}\approx 43{,}3$. Vérifier que $B$ est centrée et d'écart type $2$, puis calculer $\mathrm{P}(|M_{64}-d|\geq 0{,}5)$ à $10^{-2}$ près.}
+\indication{Compter les mesures pour lesquelles $D=1$ parmi les $64$, puis raisonner selon la valeur de ce nombre.}
+\reponse{On a $\mathrm{E}(B)=0$ et $\mathrm{V}(B)=c^2p(1-p)+0{,}25=3{,}75+0{,}25=4$. Soit $K$ le nombre de pics parmi les $64$ mesures : $K$ suit la loi binomiale de paramètres $64$ et $p$. Sachant $K=k$, l'erreur $M_{64}-d$ est normale, d'espérance $c\left(\frac{k}{64}-p\right)$ et d'écart type $\frac{0{,}5}{8}=0{,}0625$.
+\begin{itemize}
+\item Si $k=0$, cette espérance vaut environ $-0{,}087$ : l'erreur atteint $0{,}5$ en valeur absolue avec une probabilité négligeable.
+\item Si $k=1$, elle vaut environ $0{,}590$ : l'erreur atteint $0{,}5$ avec une probabilité d'environ $0{,}93$.
+\item Si $k\geq 2$, elle dépasse $1{,}2$ : l'erreur atteint $0{,}5$ presque à coup sûr.
+\end{itemize}
+Comme $\mathrm{P}(K=1)\approx 0{,}113$ et $\mathrm{P}(K\geq 2)\approx 0{,}007$, le risque vaut environ $0{,}113\times 0{,}93+0{,}007\approx 0{,}11$. Il dépasse $5\,\%$.}
+\question{Le théorème central limite garantit-il un risque d'au plus $5\,\%$ avec $64$ mesures, quelle que soit la loi du bruit ?}
+\indication{Le théorème parle-t-il d'un nombre de mesures précis ? Utiliser la question précédente.}
+\reponse{Non. Il donne une limite quand $n$ tend vers $+\infty$, mais ne dit pas à partir de quelle valeur de $n$ l'approximation est bonne. L'appareil précédent en est un contre-exemple. L'inégalité de Bienaymé-Tchebychev, elle, vaut pour tout $n$ et pour toute loi de variance finie.}
+}

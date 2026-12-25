@@ -1,0 +1,38 @@
+\uuid{Hc8n}
+\titre{Cible uniforme dans un carré ou dans un demi-disque}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Loi conjointe}
+\theme{couple de variables aléatoires, densité marginale, covariance, indépendance}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction de l'exercice et du corrigé ; 2026-12-22}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\texte{On note $X$ et $Y$ les coordonnées d'une cible, en kilomètres. Un premier relevé indique que le point $(X,Y)$ suit la loi uniforme sur le carré $[-1,1]\times[-1,1]$.}
+\question{Déterminer la densité du couple $(X,Y)$ sur le carré.}
+\indication{La densité est constante sur le carré et son intégrale vaut $1$. Attention à la longueur du côté.}
+\reponse{L'aire du carré est $4$. La densité vaut donc $\dfrac{1}{4}$ sur le carré et $0$ en dehors.}
+\question{Les variables $X$ et $Y$ sont-elles indépendantes dans le carré ?}
+\indication{Calculer les deux marginales, puis comparer leur produit à la densité du couple, dans le carré et en dehors.}
+\reponse{Pour $x\in[-1,1]$, on a $f_X(x)=\displaystyle\int_{-1}^{1}\frac{1}{4}\,dy=\frac{1}{2}$, et $f_X(x)=0$ ailleurs. De même pour $f_Y$. Si $(x,y)$ est dans le carré, $f_X(x)f_Y(y)=\dfrac{1}{4}$. Sinon, l'une des marginales est nulle et le produit aussi. La densité du couple est donc partout le produit des marginales : $X$ et $Y$ sont indépendantes.}
+\question{Un second relevé indique que $(X,Y)$ suit en fait la loi uniforme sur le demi-disque $D=\{(x,y)\in\mathbb{R}^2 : x^2+y^2\leq 1,\ y\geq 0\}$. Déterminer la densité du couple sur $D$.}
+\indication{Même raisonnement que pour le carré, avec l'aire d'un demi-disque.}
+\reponse{L'aire de $D$ est $\dfrac{\pi}{2}$. La densité vaut $\dfrac{2}{\pi}$ sur $D$ et $0$ en dehors.}
+\question{Dans le cas du demi-disque, déterminer la densité marginale de $Y$, puis celle de $X$.}
+\indication{À $y$ fixé, l'inégalité $x^2+y^2\leq 1$ donne les bornes de l'intégrale en $x$.}
+\reponse{Pour $y\in[0,1]$, le point $(x,y)$ est dans $D$ si et seulement si $|x|\leq\sqrt{1-y^2}$. Donc
+\[f_Y(y)=\int_{-\sqrt{1-y^2}}^{\sqrt{1-y^2}}\frac{2}{\pi}\,dx=\frac{4}{\pi}\sqrt{1-y^2},\]
+et $f_Y(y)=0$ si $y\notin[0,1]$. Pour $x\in[-1,1]$, le point $(x,y)$ est dans $D$ si et seulement si $0\leq y\leq\sqrt{1-x^2}$. Donc $f_X(x)=\dfrac{2}{\pi}\sqrt{1-x^2}$, et $f_X(x)=0$ si $|x|>1$.}
+\question{Dans le cas du demi-disque, calculer la covariance de $X$ et $Y$.}
+\indication{Que devient $D$ si l'on remplace $x$ par $-x$ ? En déduire $\mathrm{E}(X)$ et $\mathrm{E}(XY)$, sans calculer $\mathrm{E}(Y)$.}
+\reponse{La densité est inchangée quand on remplace $x$ par $-x$, alors que $xy$ et $x$ changent de signe. Donc $\mathrm{E}(XY)=0$ et $\mathrm{E}(X)=0$. Ainsi $\mathrm{Cov}(X,Y)=\mathrm{E}(XY)-\mathrm{E}(X)\mathrm{E}(Y)=0$, bien que $\mathrm{E}(Y)=\displaystyle\int_0^1\frac{4}{\pi}\,y\sqrt{1-y^2}\,dy=\frac{4}{3\pi}$ ne soit pas nulle.}
+\question{Dans le cas du demi-disque, la densité du couple est-elle le produit des marginales ? Conclure sur l'indépendance de $X$ et $Y$.}
+\indication{Considérer un point proche d'un coin du carré.}
+\reponse{Non. Le point $(0{,}8\,;\,0{,}8)$ est hors de $D$, car $0{,}8^2+0{,}8^2=1{,}28>1$ : la densité du couple y est nulle. Pourtant $f_X(0{,}8)f_Y(0{,}8)=\dfrac{8}{\pi^2}\times 0{,}36\approx 0{,}292$. Il en est de même en tout point de $]-1,1[\times[0,1[$ situé hors de $D$. Cette région est d'aire non nulle, donc $X$ et $Y$ ne sont pas indépendantes, bien que leur covariance soit nulle.}
+\question{Dans le cas du demi-disque, on mesure $X=0{,}8$. Quelles sont les valeurs possibles de $Y$ ?}
+\indication{La cible reste dans $D$ : remplacer $X$ par sa valeur dans les conditions qui définissent $D$.}
+\reponse{On doit avoir $Y\geq 0$ et $Y^2\leq 1-0{,}8^2=0{,}36$, donc $0\leq Y\leq 0{,}6$. Connaître $X$ renseigne sur $Y$.}
+}

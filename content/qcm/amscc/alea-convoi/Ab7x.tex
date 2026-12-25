@@ -1,0 +1,32 @@
+% Le convoi (jeu de probabilités), désaccord « Arrêté au barrage ».
+% Fichier produit par tools/exporter-qcm.js à partir de engine/debats.js : modifier le jeu, puis relancer l'export.
+\uuid{Ab7x}
+\titre{Arrêt à un barrage : attente moyenne conditionnelle}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Densité de probabilité}
+\theme{loi mixte, loi exponentielle, espérance conditionnelle à un événement}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-22}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+Un convoi doit franchir un barrage. La voie est libre quatre fois sur dix ; sinon, l'attente est exponentielle, de moyenne $10$ minutes. Sur l'ensemble des passages, l'attente moyenne est donc de $6$ minutes. La radio annonce que le convoi vient d'arriver au barrage et qu'il est arrêté. Quelle est maintenant son attente moyenne ?
+
+Trois personnes donnent leur avis. Qui a raison ?
+\begin{answers}
+  \bad{Le sergent : « L'attente moyenne au barrage est de six minutes. » \feedback{Six minutes est la moyenne sur tous les passages, voie libre comprise. Que vient d'apprendre la radio ?}}
+  \good{L'adjudante : « S'il est arrêté, c'est que la voie est fermée. Dix minutes. »}
+  \bad{Le lieutenant : « Il faut conditionner par un événement de probabilité $0{,}6$. On divise donc par $0{,}6$ : dix divisé par $0{,}6$, presque dix-sept minutes. » \feedback{L'idée de conditionner est bonne, mais quelle moyenne faut-il diviser par $0{,}6$ ? Dix minutes est déjà une moyenne sachant la voie fermée.}}
+  \bad{Aucun des trois n'a raison. \feedback{L'un des trois avis est juste. Que devient la loi de l'attente quand on sait que la voie est fermée ?}}
+\end{answers}
+\begin{explanations}
+Sachant la voie fermée, l'attente est exponentielle de moyenne $10$ minutes. On peut le vérifier : $T$ est nulle quand la voie est libre, donc $\mathrm{E}(T)=\mathrm{E}(T\mid T>0)\times\mathrm{P}(T>0)$, d'où $\mathrm{E}(T\mid T>0)=\dfrac{6}{0{,}6}=10$. Une information change la loi, donc la moyenne.
+\end{explanations}
+\end{question}
+}

@@ -1,0 +1,49 @@
+\uuid{Tj5w}
+\titre{Première et dernière alertes de deux balises}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Densité de probabilité}
+\theme{loi exponentielle, minimum, maximum, indépendance, fonction de répartition, densité}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction de l'exercice et du corrigé ; 2026-12-22}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\texte{Deux balises, A et B, surveillent une route. La balise A émet un signal après une durée $T_A$ de loi exponentielle de moyenne $10$ minutes, la balise B après une durée $T_B$ de loi exponentielle de moyenne $15$ minutes. On note $U=\min(T_A,T_B)$ l'instant de la première alerte et $V=\max(T_A,T_B)$ l'instant où les deux balises ont émis.}
+\question{Pour $t\geq 0$, exprimer l'événement $\{U>t\}$ à l'aide de $T_A$ et de $T_B$.}
+\indication{Traduire « la première alerte arrive après l'instant $t$ » par ce que fait chaque balise.}
+\reponse{La première alerte survient après $t$ si et seulement si aucune balise n'a émis à l'instant $t$. Donc $\{U>t\}=\{T_A>t\}\cap\{T_B>t\}$.}
+\question{Quelle hypothèse permet de calculer $\mathrm{P}(U>t)$ à partir des lois de $T_A$ et de $T_B$ ? On l'admet dans la suite.}
+\indication{Chercher ce qui permet d'écrire la probabilité d'un « et » comme un produit.}
+\reponse{Il faut supposer que $T_A$ et $T_B$ sont indépendantes. Alors $\mathrm{P}(U>t)=\mathrm{P}(T_A>t)\,\mathrm{P}(T_B>t)$.}
+\question{En déduire la loi de $U$.}
+\indication{Calculer $\mathrm{P}(U>t)$, puis passer au complémentaire. Pour une loi exponentielle de moyenne $m$, $\mathrm{P}(T>t)=e^{-t/m}$.}
+\reponse{Pour $t\geq 0$, on a $\mathrm{P}(U>t)=e^{-t/10}\,e^{-t/15}=e^{-t/6}$, car $\dfrac{1}{10}+\dfrac{1}{15}=\dfrac{1}{6}$. Donc $\mathrm{P}(U\leq t)=1-e^{-t/6}$ : $U$ suit la loi exponentielle de moyenne $6$ minutes.}
+\question{Pour $t\geq 0$, exprimer l'événement $\{V\leq t\}$ à l'aide de $T_A$ et de $T_B$.}
+\indication{Refaire le raisonnement de la question 1 : que doit-il s'être passé pour que les deux balises aient émis ?}
+\reponse{Les deux balises ont émis à l'instant $t$ si et seulement si chacune a émis avant $t$. Donc $\{V\leq t\}=\{T_A\leq t\}\cap\{T_B\leq t\}$.}
+\question{Déterminer la fonction de répartition $F_V$ de $V$.}
+\indication{L'indépendance sert encore. Vérifier la formule obtenue en $t=0$ et quand $t\to+\infty$.}
+\reponse{Par indépendance, pour $t\geq 0$,
+\[F_V(t)=\left(1-e^{-t/10}\right)\left(1-e^{-t/15}\right),\]
+et $F_V(t)=0$ si $t<0$. Si les deux balises partageaient une batterie, elles ne seraient plus indépendantes et ce produit ne serait plus justifié.}
+\question{Tracer $F_V$ et lire, à une minute près, la durée au bout de laquelle les deux balises ont émis avec une probabilité de $0{,}9$. La comparer à la durée au bout de laquelle la balise B seule a émis avec cette même probabilité.}
+\indication{Partir de $0{,}9$ sur l'axe vertical, rejoindre la courbe, puis descendre vers les minutes.}
+\reponse{On lit environ $38$ minutes : $F_V(38)\approx 0{,}900$. Pour la balise B seule, $1-e^{-t/15}=0{,}9$ donne $t=15\ln 10\approx 34{,}5$ minutes. À cet instant, $F_V$ ne vaut qu'environ $0{,}87$ : même si chaque balise a au moins $90\,\%$ de chances d'avoir émis, les deux n'ont pas émis avec cette probabilité.}
+\question{En déduire une densité de $V$ et vérifier que son intégrale vaut $1$.}
+\indication{Dériver un produit : $(uv)'=u'v+uv'$.}
+\reponse{La fonction $F_V$ est continue sur $\mathbb{R}$ et dérivable sauf éventuellement en $0$. En dérivant le produit, on obtient pour $t\geq 0$
+\[f_V(t)=\frac{1}{10}e^{-t/10}\left(1-e^{-t/15}\right)+\frac{1}{15}e^{-t/15}\left(1-e^{-t/10}\right),\]
+et $f_V(t)=0$ si $t<0$. En développant, $f_V(t)=\frac{1}{10}e^{-t/10}+\frac{1}{15}e^{-t/15}-\frac{1}{6}e^{-t/6}$, dont l'intégrale sur $[0,+\infty[$ vaut $1+1-1=1$.}
+\question{Un premier signal est reçu. Quelle est la probabilité qu'il vienne de la balise A ?}
+\indication{Écrire la densité du couple $(T_A,T_B)$, puis l'intégrer sur la zone où $T_A<T_B$.}
+\reponse{Les variables $T_A$ et $T_B$ étant indépendantes, le couple $(T_A,T_B)$ a pour densité le produit
+\[f(s,t)=\frac{1}{10}e^{-s/10}\times\frac{1}{15}e^{-t/15}\quad\text{si }s\geq 0\text{ et }t\geq 0,\]
+et $f(s,t)=0$ sinon. L'événement $\{T_A<T_B\}$ correspond à la zone $s<t$. On y intègre $f$, d'abord en $t$ à $s$ fixé :
+\[\mathrm{P}(T_A<T_B)=\int_0^{+\infty}\frac{1}{10}e^{-s/10}\left(\int_s^{+\infty}\frac{1}{15}e^{-t/15}\,dt\right)ds.\]
+L'intégrale intérieure vaut $e^{-s/15}$ : c'est $\mathrm{P}(T_B>s)$, la probabilité que B n'ait pas encore émis à l'instant $s$. Donc
+\[\mathrm{P}(T_A<T_B)=\int_0^{+\infty}\frac{1}{10}e^{-s/10}\,e^{-s/15}\,ds=\frac{1}{10}\int_0^{+\infty}e^{-s/6}\,ds=\frac{6}{10}.\]
+Le premier signal vient de la balise A avec la probabilité $0{,}6$.}
+}

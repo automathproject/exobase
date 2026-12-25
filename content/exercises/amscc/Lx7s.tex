@@ -1,0 +1,38 @@
+\uuid{Lx7s}
+\titre{Durée totale d'un trajet avec barrages}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Densité de probabilité}
+\theme{somme de variables indépendantes, convolution, fonction caractéristique, loi normale}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction de l'exercice et du corrigé ; 2026-12-22}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\difficulte{3}
+\contenu{
+\texte{Un convoi rencontre deux barrages. Les attentes $X$ et $Y$, en minutes, sont indépendantes et suivent chacune une loi exponentielle de paramètre $\lambda=\frac{1}{10}$, de densité $f$. On note $S=X+Y$. Hors barrages, le trajet compte deux étapes, de durées $T_1$ et $T_2$ indépendantes et de loi normale, en minutes. $T_1$ a pour espérance $40$ et pour écart type $3$ ; $T_2$ a pour espérance $30$ et pour écart type $4$.}
+\question{Soit $t>0$. Déterminer l'ensemble des réels $x$ pour lesquels $f(x)f(t-x)$ n'est pas nul.}
+\indication{Un produit est nul dès qu'un de ses facteurs l'est : écrire la condition sur $x$, puis celle sur $t-x$.}
+\reponse{$f(x)\neq 0$ si et seulement si $x\geq 0$, et $f(t-x)\neq 0$ si et seulement si $x\leq t$. L'ensemble cherché est $[0,t]$.}
+\question{En déduire une densité de $S$.}
+\indication{Écrire $f(x)f(t-x)$ et regarder ce qui dépend encore de $x$.}
+\reponse{Les variables $X$ et $Y$ sont indépendantes, donc $S$ a pour densité le produit de convolution de $f$ par elle-même. Pour $t\geq 0$,
+\[f_S(t)=\int_0^t\lambda e^{-\lambda x}\,\lambda e^{-\lambda(t-x)}\,dx=\lambda^2\,t\,e^{-\lambda t},\]
+et $f_S(t)=0$ pour $t<0$.}
+\question{Calculer la probabilité que les deux barrages fassent perdre plus de $20$ minutes au total.}
+\indication{Intégrer la densité de $S$ sur $[20,+\infty[$, par parties, en dérivant le facteur $t$.}
+\reponse{Par une intégration par parties, pour $t\geq 0$,
+\[\mathrm{P}(S>t)=\int_t^{+\infty}\lambda^2u\,e^{-\lambda u}\,du=\left[-\lambda u\,e^{-\lambda u}\right]_t^{+\infty}+\int_t^{+\infty}\lambda e^{-\lambda u}\,du=(1+\lambda t)\,e^{-\lambda t}.\]
+Donc $\mathrm{P}(S>20)=3e^{-2}\approx 0{,}41$.}
+\question{Exprimer la fonction caractéristique de $T_1+T_2$ en fonction de celles de $T_1$ et de $T_2$.}
+\indication{Revenir à la définition $\varphi_X(t)=\mathrm{E}\left(e^{itX}\right)$. À quelle condition l'espérance d'un produit est-elle le produit des espérances ?}
+\reponse{Les variables $T_1$ et $T_2$ sont indépendantes, donc, pour tout réel $t$,
+\[\varphi_{T_1+T_2}(t)=\mathrm{E}\left(e^{itT_1}e^{itT_2}\right)=\varphi_{T_1}(t)\,\varphi_{T_2}(t).\]}
+\question{On rappelle qu'une variable normale d'espérance $m$ et d'écart type $\sigma$ a pour fonction caractéristique $t\mapsto e^{imt-\sigma^2t^2/2}$. En déduire la loi de $T_1+T_2$.}
+\indication{Regrouper les termes en $it$, puis les termes en $-\frac{t^2}{2}$, et reconnaître la forme rappelée.}
+\reponse{Avec les espérances $40$ et $30$ et les variances $9$ et $16$, le produit des fonctions caractéristiques est $e^{40it-9t^2/2}\times e^{30it-16t^2/2}=e^{70it-25t^2/2}$. La fonction caractéristique détermine la loi : $T_1+T_2$ suit une loi normale d'espérance $70$ et d'écart type $5$.}
+\question{Quelle durée de trajet, hors barrages, faut-il annoncer pour que le risque de retard soit de $5\,\%$ ? On donne $\mathrm{P}(Z\leq 1{,}645)\approx 0{,}95$ pour $Z$ de loi normale centrée réduite.}
+\indication{Traduire le risque en une condition sur $\mathrm{P}(T_1+T_2\leq m)$, puis centrer et réduire.}
+\reponse{Il y a retard si $T_1+T_2$ dépasse la durée annoncée $m$. On cherche donc $m$ tel que $\mathrm{P}(T_1+T_2\leq m)=0{,}95$. Or $\dfrac{T_1+T_2-70}{5}$ suit la loi normale centrée réduite, donc $\dfrac{m-70}{5}=1{,}645$. On trouve $m\approx 78{,}2$ minutes.}
+}

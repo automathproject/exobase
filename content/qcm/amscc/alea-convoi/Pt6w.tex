@@ -1,0 +1,32 @@
+% Le convoi (jeu de probabilités), désaccord « La pluie sur les deux étapes ».
+% Fichier produit par tools/exporter-qcm.js à partir de engine/debats.js : modifier le jeu, puis relancer l'export.
+\uuid{Pt6w}
+\titre{Durée d'un trajet : effet d'une covariance positive}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Densité de probabilité}
+\theme{variance d'une somme, covariance, écart type}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-22}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+Un trajet comporte deux étapes, de durées $T_1$ et $T_2$, d'écarts types $3$ et $4$ minutes. D'habitude, ces durées sont indépendantes et l'écart type de la durée totale est de $5$ minutes. Cette nuit, il pleut par endroits : quand la pluie ralentit la première étape, elle ralentit en général aussi la seconde. Les écarts types de $T_1$ et de $T_2$ n'ont pas changé. Que devient celui de la durée totale ?
+
+Trois personnes donnent leur avis. Qui a raison ?
+\begin{answers}
+  \bad{Le sergent : « Il reste de $5$ minutes : les variances s'ajoutent, $9+16=25$. » \feedback{Les variances s'ajoutent quand la covariance est nulle. Est-ce le cas si les deux étapes ralentissent ensemble ?}}
+  \good{L'adjudante : « Il dépasse $5$ minutes, sans jamais dépasser $7$. »}
+  \bad{Le lieutenant : « Il passe sous $5$ minutes : les deux étapes varient ensemble, donc leurs écarts se compensent. » \feedback{Des écarts se compensent quand l'un est positif et l'autre négatif. Ici, vont-ils dans le même sens ?}}
+  \bad{Aucun des trois n'a raison. \feedback{L'un des trois avis est juste. Écrivez $\mathrm{V}(T_1+T_2)$ avec la covariance, puis cherchez son signe.}}
+\end{answers}
+\begin{explanations}
+$\mathrm{V}(T_1+T_2)=9+16+2\,\mathrm{Cov}(T_1,T_2)$, et la covariance est positive, car les deux étapes ralentissent en général ensemble. D'après l'inégalité de Cauchy-Schwarz, elle ne dépasse pas le produit des écarts types, $3\times 4=12$. La variance est donc d'au plus $25+24=49$, et l'écart type d'au plus $7$ minutes.
+\end{explanations}
+\end{question}
+}

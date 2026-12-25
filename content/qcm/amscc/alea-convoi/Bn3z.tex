@@ -1,0 +1,32 @@
+% Le convoi (jeu de probabilités), désaccord « Seize pour cent ».
+% Fichier produit par tools/exporter-qcm.js à partir de engine/debats.js : modifier le jeu, puis relancer l'export.
+\uuid{Bn3z}
+\titre{Ce que dit la borne de Tchebychev}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Lois des grands nombres, théorème central limite}
+\theme{inégalité de Tchebychev, majoration d'une probabilité}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-22}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+On mesure la position d'un pont par la moyenne de $n=100$ mesures. Elles sont indépendantes, sans biais, d'écart type $2$ m. On ne sait rien d'autre du bruit. L'inégalité de Tchebychev donne $\dfrac{\sigma^2}{n\,\varepsilon^2}=0{,}16$ pour une erreur d'au moins $\varepsilon=0{,}5$ m. Que peut-on en conclure ?
+
+Trois personnes donnent leur avis. Qui a raison ?
+\begin{answers}
+  \bad{Le sergent : « Nous avons $16$~\% de risque de nous tromper. » \feedback{Tchebychev donne une inégalité. Le risque est-il égal à sa borne ?}}
+  \bad{L'adjudante : « Le risque est d'au moins $16$~\%. Il faut reprendre des mesures. » \feedback{Relisez le sens de l'inégalité : la borne est-elle au-dessus ou au-dessous du risque ?}}
+  \bad{Le lieutenant : « Tchebychev est toujours très pessimiste. Le vrai risque est forcément sous $5$~\%. » \feedback{C'est vrai pour un bruit normal. Mais on ne sait rien de la loi du bruit : pensez à de très rares erreurs énormes.}}
+  \good{Aucun des trois n'a raison.}
+\end{answers}
+\begin{explanations}
+On sait seulement que le risque est d'au plus $16$~\%. Avec un bruit normal, $0{,}5$ m représente $2{,}5$ écarts types de $M_n$ : le risque vaut $1{,}2$~\%. Mais imaginons un bruit presque toujours nul, avec des pics de $50$ m, dans un sens ou dans l'autre, une fois sur $625$ : sa variance est $\dfrac{50^2}{625}=4$. Un seul pic décale la moyenne de $100$ mesures de $0{,}5$ m, et la probabilité d'en avoir au moins un approche $15$~\%. Sans autre information, aucun des trois ne peut conclure.
+\end{explanations}
+\end{question}
+}

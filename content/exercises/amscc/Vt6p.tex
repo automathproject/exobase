@@ -1,0 +1,41 @@
+\uuid{Vt6p}
+\titre{Mesurer la distance d'un pont malgré des échos parasites}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Lois des grands nombres, théorème central limite}
+\theme{inégalité de Bienaymé-Tchebychev, convergence en probabilité, convergence presque sûre, lemme de Borel-Cantelli}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction de l'exercice et du corrigé ; 2026-12-22}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\difficulte{3}
+\contenu{
+\texte{Un télémètre mesure la distance $d$ d'un pont, en mètres. La mesure numéro $i$ vaut $X_i=d+B_i$, où les bruits $B_i$ sont indépendants, de même loi, d'espérance $0$ et d'écart type $\sigma=2$. On note $M_n=\dfrac{X_1+\dots+X_n}{n}$.}
+\question{Calculer l'espérance de $M_n$.}
+\indication{L'espérance est linéaire.}
+\reponse{Pour tout $i$, $\mathrm{E}(X_i)=d+\mathrm{E}(B_i)=d$. Par linéarité, $\mathrm{E}(M_n)=\dfrac{1}{n}\left(\mathrm{E}(X_1)+\dots+\mathrm{E}(X_n)\right)=d$.}
+\question{Calculer la variance de $M_n$.}
+\indication{Les bruits sont indépendants, et $\mathrm{V}(aX)=a^2\,\mathrm{V}(X)$.}
+\reponse{Comme $d$ est une constante, $\mathrm{V}(X_i)=\mathrm{V}(B_i)=\sigma^2$. Les bruits sont indépendants, donc $\mathrm{V}(X_1+\dots+X_n)=n\sigma^2$ et $\mathrm{V}(M_n)=\dfrac{n\sigma^2}{n^2}=\dfrac{\sigma^2}{n}=\dfrac{4}{n}$.}
+\question{Donner une hypothèse sur les bruits qui garantit que $M_n$ suit une loi normale pour tout $n\geq 1$.}
+\indication{Commencer par $n=1$ : que dit la question de la loi d'un seul bruit ? Chercher ensuite quand une somme garde cette loi.}
+\reponse{Il suffit que les bruits soient indépendants et de loi normale : une somme de variables normales indépendantes est normale. Des bruits normaux seulement décorrélés ne suffisent pas, car leur somme peut ne pas être normale.}
+\question{La loi du bruit n'est pas connue. À l'aide de l'inégalité de Bienaymé-Tchebychev, déterminer le plus petit entier $n$ pour lequel on peut garantir $\mathrm{P}(|M_n-d|\geq 0{,}5)\leq 0{,}05$.}
+\indication{Appliquer l'inégalité à $M_n$, avec son espérance et sa variance, puis imposer que la borne ne dépasse pas $0{,}05$.}
+\reponse{On applique l'inégalité à $M_n$, d'espérance $d$ et de variance $\dfrac{4}{n}$ :
+\[\mathrm{P}(|M_n-d|\geq 0{,}5)\leq\frac{\mathrm{V}(M_n)}{0{,}5^2}=\frac{4}{0{,}25\,n}=\frac{16}{n}.\]
+La garantie est obtenue si $\dfrac{16}{n}\leq 0{,}05$, c'est-à-dire si $n\geq 320$. Il faut donc $320$ mesures.}
+\question{Un écho balaie l'écran, ramené à l'intervalle $[0,1[$. Au balayage numéro $k\geq 1$, l'écran est découpé en $k$ intervalles $\left[\frac{j}{k},\frac{j+1}{k}\right[$, que l'écho visite successivement, un par tour. Le pont occupe une position $U$ de loi uniforme sur $[0,1[$. On pose $E_n=1$ si l'écho recouvre $U$ au tour $n$, et $E_n=0$ sinon. Montrer que $(E_n)$ converge en probabilité vers $0$.}
+\indication{$E_n$ ne vaut que $0$ ou $1$. Quelle est la probabilité que $E_n=1$ pendant le balayage $k$ ?}
+\reponse{Si le tour $n$ appartient au balayage $k$, alors $\mathrm{P}(E_n=1)=\dfrac{1}{k}$. Quand $n$ tend vers $+\infty$, le numéro $k$ du balayage tend aussi vers $+\infty$. Pour tout $\varepsilon\in]0,1[$, on a donc $\mathrm{P}(|E_n|>\varepsilon)=\mathrm{P}(E_n=1)\to 0$. Pour $\varepsilon\geq 1$, cette probabilité est nulle.}
+\question{La suite $(E_n)$ converge-t-elle presque sûrement vers $0$ ?}
+\indication{Fixer une valeur de $U$ et suivre un seul balayage : combien de fois l'écho recouvre-t-il $U$ ? À quelle condition une suite de $0$ et de $1$ tend-elle vers $0$ ?}
+\reponse{Non. Les $k$ intervalles d'un balayage forment une partition de $[0,1[$ : pour toute valeur de $U$, l'écho recouvre le pont exactement une fois par balayage. Donc $E_n=1$ pour une infinité de valeurs de $n$, et aucune trajectoire ne tend vers $0$.}
+\question{Un deuxième écho apparaît au tour $n\geq 1$ avec la probabilité $\dfrac{1}{n^2}$. On ne sait pas si les tours sont indépendants. Montrer qu'il n'apparaît presque sûrement qu'un nombre fini de fois.}
+\indication{Penser au lemme de Borel-Cantelli. Laquelle de ses deux parties demande l'indépendance ?}
+\reponse{La série $\sum\dfrac{1}{n^2}$ converge. La première partie du lemme de Borel-Cantelli, qui ne demande pas l'indépendance, donne le résultat.}
+\question{Un troisième écho apparaît au tour $n\geq 1$ quand $R<\dfrac{1}{n}$, où $R$ suit la loi uniforme sur $[0,1]$ et est tiré une seule fois. Apparaît-il une infinité de fois ? Pourquoi ne peut-on pas utiliser la seconde partie du lemme de Borel-Cantelli ?}
+\indication{À $R$ fixé, à partir de quel tour l'inégalité $R<\frac{1}{n}$ cesse-t-elle d'être vraie ? Examiner à part le cas $R=0$.}
+\reponse{Si $R>0$, l'écho n'apparaît plus dès que $n\geq\dfrac{1}{R}$. Comme $\mathrm{P}(R=0)=0$, il n'apparaît presque sûrement qu'un nombre fini de fois. Pourtant sa probabilité au tour $n$ est $\dfrac{1}{n}$ et la série $\sum\dfrac{1}{n}$ diverge. La seconde partie du lemme ne s'applique pas, car les événements $\left\{R<\frac{1}{n}\right\}$ sont emboîtés et ne sont pas indépendants.}
+}

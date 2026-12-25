@@ -1,0 +1,32 @@
+% Le convoi (jeu de probabilités), désaccord « Du terrain au nuage ».
+% Fichier produit par tools/exporter-qcm.js à partir de engine/debats.js : modifier le jeu, puis relancer l'export.
+\uuid{Vm9t}
+\titre{Méthode de Monte Carlo : d'une surface à un volume}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Lois des grands nombres, théorème central limite}
+\theme{méthode de Monte Carlo, inégalité de Tchebychev, dimension}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-22}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+Pour estimer la part d'un terrain carré occupée par une zone, on a tiré des points indépendants, uniformes sur le terrain, et calculé la proportion $M_n$ de ceux qui tombent dans la zone. On savait que cette part ne dépasse pas $0{,}1$. L'inégalité de Tchebychev a donné $18\,000$ points pour garantir une erreur de moins de $0{,}01$, avec un risque d'au plus $5$~\%. On estime maintenant de la même façon la part $p$ d'un cube occupée par un nuage de fumée, avec des points uniformes dans le cube. On sait encore que $p\le 0{,}1$, et on veut la même garantie. Combien de points faut-il ?
+
+Trois personnes donnent leur avis. Qui a raison ?
+\begin{answers}
+  \good{Le sergent : « Toujours $18\,000$. Rien ne change. »}
+  \bad{L'adjudante : « Beaucoup plus. Un cube a bien plus de place qu'un carré : il faut assez de points pour le remplir. » \feedback{On ne cherche pas à remplir le cube, mais à estimer une proportion. De quoi dépend la variance de $M_n$ ?}}
+  \bad{Le lieutenant : « $27\,000$. Chaque point demande trois coordonnées au lieu de deux, donc une fois et demie plus de tirages. » \feedback{Il faut en effet plus de nombres au hasard par point. Mais la question porte sur le nombre de points : de quoi dépend la variance de $M_n$ ?}}
+  \bad{Aucun des trois n'a raison. \feedback{L'un des trois avis est juste. Reprenez l'inégalité de Tchebychev : où intervient le nombre de coordonnées ?}}
+\end{answers}
+\begin{explanations}
+Chaque point donne toujours $0$ ou $1$, avec $p(1-p)\le 0{,}09$ : la borne $\dfrac{0{,}09}{n\times 0{,}01^2}$ est la même. $18\,000$ points suffisent, en dimension $2$, $3$ ou $10$. C'est la grande force de la méthode de Monte Carlo : sa précision ne dépend pas de la dimension.
+\end{explanations}
+\end{question}
+}

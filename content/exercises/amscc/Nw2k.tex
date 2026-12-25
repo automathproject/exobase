@@ -1,0 +1,31 @@
+\uuid{Nw2k}
+\titre{Simuler une attente, un impact et une position}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Densité de probabilité}
+\theme{simulation de lois, méthode d'inversion, loi mixte, loi uniforme dans un demi-disque}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction de l'exercice et du corrigé ; 2026-12-22}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\difficulte{3}
+\contenu{
+\texte{On dispose de deux variables $U$ et $V$, indépendantes et uniformes sur $]0,1[$. On veut simuler trois grandeurs. L'attente $T$ à un barrage, en minutes, est nulle avec la probabilité $0{,}4$ ; sinon, elle suit une loi exponentielle de moyenne $10$. Un faisceau d'angle $\Theta$ uniforme sur $\left]0,\frac{\pi}{2}\right[$ touche une route à la distance $X=\tan\Theta$, en kilomètres. Une cible est uniforme dans le demi-disque $D=\{(x,y) : x^2+y^2\leq 1,\ y\geq 0\}$ ; on note $R$ sa distance à l'origine, en kilomètres.}
+\question{Déterminer la fonction de répartition $F$ de l'attente $T$, puis une fonction de $U$ qui a la même loi que $T$.}
+\indication{Quelles valeurs de $U$ tombent dans le saut de $F$ en $0$ ? Pour les autres, résoudre $F(t)=U$.}
+\reponse{$F(t)=0$ si $t<0$, et $F(t)=0{,}4+0{,}6(1-e^{-t/10})=1-0{,}6\,e^{-t/10}$ si $t\geq 0$. On pose $G(U)=0$ si $U\leq 0{,}4$, et $G(U)=-10\ln\dfrac{1-U}{0{,}6}$ sinon. Pour $t\geq 0$, $G(U)\leq t$ équivaut à $U\leq F(t)$, donc $\mathrm{P}(G(U)\leq t)=F(t)$. Pour $t<0$, cette probabilité est nulle, car $G(U)\geq 0$.}
+\question{Donner une fonction de $U$ qui a la même loi que l'impact $X$.}
+\indication{Simuler d'abord l'angle $\Theta$ à partir de $U$.}
+\reponse{La variable $\dfrac{\pi U}{2}$ est uniforme sur $\left]0,\frac{\pi}{2}\right[$, donc $\tan\left(\dfrac{\pi U}{2}\right)$ a la même loi que $X$.}
+\question{Calculer la probabilité que la cible soit à moins de $500$ mètres de l'origine.}
+\indication{La loi est uniforme : comparer des aires.}
+\reponse{La loi est uniforme, donc la probabilité cherchée est un rapport d'aires :
+\[\mathrm{P}\left(R\leq\tfrac12\right)=\frac{\frac{\pi}{2}\times\frac14}{\frac{\pi}{2}}=\frac14.\]}
+\question{En déduire une fonction de $U$ qui a la même loi que $R$.}
+\indication{Calculer $\mathrm{P}(R\leq r)$ pour $r\in[0,1]$, l'égaler à $U$, puis isoler $r$.}
+\reponse{De même, $\mathrm{P}(R\leq r)=r^2$ pour $0\leq r\leq 1$. Or $\mathrm{P}(\sqrt U\leq r)=\mathrm{P}(U\leq r^2)=r^2$. Donc $\sqrt U$ a la même loi que $R$.}
+\question{On admet que le point de rayon $\sqrt U$ et d'angle $\pi V$ est uniforme dans $D$. Est-ce encore vrai pour le point de rayon $\sqrt U$ et d'angle $\pi U$ ?}
+\indication{À angle fixé, combien de distances ce second procédé peut-il donner ?}
+\reponse{Non. Ce point est toujours sur la courbe d'équation polaire $r=\sqrt{\theta/\pi}$, $0<\theta<\pi$, dont l'aire est nulle. Un point uniforme dans $D$ est sur cette courbe avec la probabilité $0$. Pourtant, le rayon et l'angle ont chacun la bonne loi : c'est leur indépendance qui manque.}
+}

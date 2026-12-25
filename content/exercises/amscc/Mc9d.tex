@@ -1,0 +1,32 @@
+\uuid{Mc9d}
+\titre{Aire d'une zone par la méthode de Monte Carlo}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Lois des grands nombres, théorème central limite}
+\theme{méthode de Monte Carlo, inégalité de Tchebychev, majoration d'une variance, précision d'une estimation}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction de l'exercice et du corrigé ; 2026-12-22}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\texte{Un terrain carré de $1$ km de côté contient une zone dangereuse, au bord irrégulier. On note $p$ la probabilité qu'un point de loi uniforme sur le terrain soit dans cette zone. On tire $n$ points indépendants, de loi uniforme sur le terrain. On pose $X_k=1$ si le point numéro $k$ est dans la zone, $X_k=0$ sinon, et $M_n=\dfrac{X_1+\dots+X_n}{n}$.}
+\question{Calculer la variance de $X_1$ en fonction de $p$.}
+\indication{$X_1$ ne vaut que $0$ ou $1$ : que vaut $X_1^2$ ?}
+\reponse{$X_1$ suit la loi de Bernoulli de paramètre $p$, donc $\mathrm{E}(X_1)=p$. De plus $X_1^2=X_1$, donc $\mathrm{V}(X_1)=\mathrm{E}(X_1^2)-\mathrm{E}(X_1)^2=p-p^2=p(1-p)$.}
+\question{La zone est contenue dans un rectangle de $500$ m sur $200$ m. En déduire une majoration de $p(1-p)$.}
+\indication{Majorer $p$ par un rapport d'aires, puis étudier les variations de $p\mapsto p(1-p)$.}
+\reponse{Le terrain a une aire de $1$ km$^2$ et le point est uniforme, donc $p$ est l'aire de la zone en km$^2$. L'aire du rectangle est $0{,}1$ km$^2$, donc $p\leq 0{,}1$. La fonction $p\mapsto p(1-p)$ est croissante sur $\left[0,\frac12\right]$, donc $p(1-p)\leq 0{,}1\times 0{,}9=0{,}09$.}
+\question{À l'aide de l'inégalité de Tchebychev, déterminer un nombre de tirages $n$ qui garantit $\mathrm{P}(|M_n-p|\geq 0{,}01)\leq 0{,}05$.}
+\indication{Appliquer l'inégalité à $M_n$, dont la variance se majore grâce à la question précédente.}
+\reponse{On a $\mathrm{E}(M_n)=p$ et, par indépendance, $\mathrm{V}(M_n)=\dfrac{p(1-p)}{n}$. Donc
+\[\mathrm{P}(|M_n-p|\geq 0{,}01)\leq\frac{p(1-p)}{n\times 0{,}01^2}\leq\frac{0{,}09}{0{,}0001\,n}=\frac{900}{n}.\]
+Il suffit que $\dfrac{900}{n}\leq 0{,}05$, soit $n\geq 18\,000$.}
+\question{On réalise $18\,000$ tirages et on observe une proportion $m$. Peut-on affirmer que $p$ est à moins de $0{,}01$ de $m$ ?}
+\indication{Qu'est-ce qui est aléatoire : l'aire de la zone, ou les points tirés ? Imaginer que cent équipes refassent chacune la simulation.}
+\reponse{Pas avec certitude. La méthode donne une proportion à moins de $0{,}01$ de $p$ avec une probabilité d'au moins $0{,}95$. On accepte donc cette conclusion avec un risque d'erreur d'au plus $5\,\%$, qui porte sur la série entière de tirages.}
+\question{Par combien faut-il multiplier le nombre de tirages pour obtenir une précision de $0{,}001$ avec la même garantie ?}
+\indication{Repérer où la précision intervient dans la borne de Tchebychev.}
+\reponse{L'écart toléré intervient au carré : le diviser par $10$ conduit à multiplier le nombre de tirages par $100$, soit $1\,800\,000$ tirages.}
+}

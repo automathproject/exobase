@@ -1,0 +1,32 @@
+% Le convoi (jeu de probabilités), désaccord « La balise silencieuse ».
+% Fichier produit par tools/exporter-qcm.js à partir de engine/debats.js : modifier le jeu, puis relancer l'export.
+\uuid{Dq2m}
+\titre{Une balise silencieuse : attente restante}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Densité de probabilité}
+\theme{loi exponentielle, absence de mémoire, probabilité conditionnelle}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-22}
+\datecreate{2026-12-22}
+\organisation{AMSCC}
+\difficulte{1}
+\contenu{
+\begin{question}
+\qtype{onlyone}
+\qkeeporder
+La balise A émet après une attente exponentielle de moyenne $10$ minutes. Elle est en service depuis $20$ minutes et n'a encore rien émis. On ne doute pas de sa loi. Combien de temps faut-il encore attendre, en moyenne ?
+
+Trois personnes donnent leur avis. Qui a raison ?
+\begin{answers}
+  \bad{Le sergent : « Vingt minutes, pour une moyenne de dix ? Elle est très en retard. Elle va émettre d'une seconde à l'autre. » \feedback{Rien ne pousse la balise à rattraper un retard. Calculez $\mathrm{P}(X>20+t)$ sachant $X>20$.}}
+  \bad{L'adjudante : « Une balise muette depuis si longtemps est une balise lente. Comptez bien plus de dix minutes. » \feedback{Ce serait raisonnable si l'on doutait de la moyenne. Mais ici, la loi est connue : calculez $\mathrm{P}(X>20+t)$ sachant $X>20$.}}
+  \good{Le lieutenant : « Encore dix minutes en moyenne, comme si elle venait de démarrer. »}
+  \bad{Aucun des trois n'a raison. \feedback{L'un des trois avis est juste. Comparez $\mathrm{P}(X>20+t)$ sachant $X>20$ avec $\mathrm{P}(X>t)$.}}
+\end{answers}
+\begin{explanations}
+Pour une attente exponentielle de moyenne $10$, $\mathrm{P}(X>x)=e^{-x/10}$. Dépasser $20+t$, c'est aussi dépasser $20$, donc $\mathrm{P}(X>20+t\mid X>20)=\dfrac{\mathrm{P}(X>20+t)}{\mathrm{P}(X>20)}=\dfrac{e^{-(20+t)/10}}{e^{-20/10}}=e^{-t/10}$ : l'attente restante suit la même loi que l'attente de départ, de moyenne $10$ minutes. La loi exponentielle est sans mémoire.
+\end{explanations}
+\end{question}
+}
