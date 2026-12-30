@@ -21,18 +21,18 @@
 \reponse{
 Soit $A=\begin{pmatrix}1&m&n\\q&1&p\\r&s&1\end{pmatrix}$. La deuxième égalité vient de
 \[
-A\,{}^tA=\begin{pmatrix}1&m&n\\q&1&p\\r&s&1\end{pmatrix}\times\begin{pmatrix}1&q&r\\m&1&s\\n&p&1\end{pmatrix}=\begin{pmatrix}1+m^2+n^2&m+q+np&n+r+ms\\m+q+np&1+p^2+q^2&p+s+qr\\n+r+ms&p+s+qr&1+r^2+s^2\end{pmatrix}
+A\,A^\top=\begin{pmatrix}1&m&n\\q&1&p\\r&s&1\end{pmatrix}\times\begin{pmatrix}1&q&r\\m&1&s\\n&p&1\end{pmatrix}=\begin{pmatrix}1+m^2+n^2&m+q+np&n+r+ms\\m+q+np&1+p^2+q^2&p+s+qr\\n+r+ms&p+s+qr&1+r^2+s^2\end{pmatrix}
 \]
-et de $\det\left(A\,{}^tA\right)=(\det A)^2$.
+et de $\det\left(A\,A^\top\right)=(\det A)^2$.
 
 Pour la première, on commence par calculer les cofacteurs. On obtient
 \[
-(\det A)I_3=A\,{}^tB\quad\text{avec}\quad{}^tB=\begin{pmatrix}1-ps&ns-m&mp-n\\pr-q&1-nr&nq-p\\qs-r&mr-s&1-mq\end{pmatrix}
+(\det A)I_3=A\,B^\top\quad\text{avec}\quad B^\top=\begin{pmatrix}1-ps&ns-m&mp-n\\pr-q&1-nr&nq-p\\qs-r&mr-s&1-mq\end{pmatrix}
 \]
 En calculant le déterminant des deux membres :
 \[
 (\det A)^3=\det A\,\begin{vmatrix}1-ps&ns-m&mp-n\\pr-q&1-nr&nq-p\\qs-r&mr-s&1-mq\end{vmatrix}=\det A\,\begin{vmatrix}1-ps&pr-q&qs-r\\ns-m&1-nr&mr-s\\mp-n&nq-p&1-mq\end{vmatrix}
 \]
-puisqu'une matrice a même déterminant que sa transposée. Lorsque $A$ est inversible, on obtient la première égalité en simplifiant par $\det A$. Lorsque $A$ n'est pas inversible, la matrice ${}^tB$ n'est pas inversible non plus : en effet, $A\,{}^tB=0$ et, si ${}^tB$ était inversible, on aurait $A=0$, ce qui est faux. Donc les deux membres de l'égalité sont nuls.
+puisqu'une matrice a même déterminant que sa transposée. Lorsque $A$ est inversible, on obtient la première égalité en simplifiant par $\det A$. Lorsque $A$ n'est pas inversible, la matrice $B^\top$ n'est pas inversible non plus : en effet, $A\,B^\top=0$ et, si $B^\top$ était inversible, on aurait $A=0$, ce qui est faux. Donc les deux membres de l'égalité sont nuls.
 }
 }

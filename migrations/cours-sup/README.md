@@ -77,6 +77,8 @@ Conventions (celles de `llg` et `llgpc`) :
 - À partir du chapitre 3, elles sont corrigées dès la transcription. La ligne
   `% Correction : … (livre : …)` du gabarit garde le texte du livre : `lot.py`
   la reporte dans `corrections` et ajoute le champ `\ia{… ; correction ; …}`.
+- Transposée : toujours `A^\top` (le livre écrit `{}^tA`), y compris pour une application
+  linéaire ; `(P^\top)^{-1}` quand il y a déjà un exposant.
 - `\cpge{}` : ne garder que les candidats dont l'exercice utilise les notions.
 - `\difficulte{}` : nombre de cœurs du livre, vide s'il n'y en a pas.
 

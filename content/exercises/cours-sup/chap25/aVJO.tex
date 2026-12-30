@@ -17,16 +17,16 @@
 \contenu{
 \question{Soit $n\geqslant2$. On considère une matrice $A\in\mathcal{M}_n(\mathbb{R})$ qui s'écrit :
 \[
-A=\begin{pmatrix}B&C\\{}^t\!D&a\end{pmatrix}
+A=\begin{pmatrix}B&C\\D^\top&a\end{pmatrix}
 \]
 où $B\in\mathcal{M}_{n-1}(\mathbb{R})$, $C,D\in\mathcal{M}_{n-1,1}(\mathbb{R})$ et $a\in\mathbb{R}$. On suppose que $B$ est inversible. Montrer que $A$ est inversible si et seulement si
 \[
-a\neq{}^t\! DB^{-1}C
+a\neq D^\top B^{-1}C
 \]
 }
 \reponse{
-Si $A$ n'est pas inversible, il existe $X$ tel que $AX=0$ avec $X\neq0$. En notant $\widetilde{X}={}^t\!(x_1,\dots,x_{n-1})$, on obtient que $B\widetilde{X}=-x_nC$ et ${}^t\!D\widetilde{X}+ax_n=0$. De plus, $x_n\neq0$ (sinon $B\widetilde{X}=0$ et $\widetilde{X}=0$ car $B$ est inversible). Donc $\widetilde{X}=-x_nB^{-1}C$, puis $x_n\left(a-{}^t\!DB^{-1}C\right)=0$, d'où $a={}^t\!DB^{-1}C$.
+Si $A$ n'est pas inversible, il existe $X$ tel que $AX=0$ avec $X\neq0$. En notant $\widetilde{X}=(x_1,\dots,x_{n-1})^\top$, on obtient que $B\widetilde{X}=-x_nC$ et $D^\top\widetilde{X}+ax_n=0$. De plus, $x_n\neq0$ (sinon $B\widetilde{X}=0$ et $\widetilde{X}=0$ car $B$ est inversible). Donc $\widetilde{X}=-x_nB^{-1}C$, puis $x_n\left(a-D^\top B^{-1}C\right)=0$, d'où $a=D^\top B^{-1}C$.
 
-Réciproquement, si $a={}^t\!DB^{-1}C$, la matrice colonne non nulle $X=\begin{pmatrix}-B^{-1}C\\1\end{pmatrix}$ vérifie $AX=\begin{pmatrix}-C+C\\-{}^t\!DB^{-1}C+a\end{pmatrix}=0$ et $A$ n'est pas inversible.
+Réciproquement, si $a=D^\top B^{-1}C$, la matrice colonne non nulle $X=\begin{pmatrix}-B^{-1}C\\1\end{pmatrix}$ vérifie $AX=\begin{pmatrix}-C+C\\-D^\top B^{-1}C+a\end{pmatrix}=0$ et $A$ n'est pas inversible.
 }
 }

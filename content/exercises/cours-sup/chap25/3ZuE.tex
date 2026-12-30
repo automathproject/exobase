@@ -40,21 +40,21 @@ On peut donc supposer que $\operatorname{Im} f\not\subset\operatorname{Ker} f$ e
 }
 \item \question{Soit une base $e$ quelconque de $E$, et un endomorphisme $f\in\mathcal{L}(E)$ quelconque. On note $B=\operatorname{Mat}_e(f)$ la matrice de l'endomorphisme $f$ dans la base $e$. Montrer l'équivalence
 \[
-\underset{(i)}{\left(\operatorname{rg}(f)=1\right)}\Longleftrightarrow\underset{(ii)}{\left(\exists(X,Y)\in\mathcal{M}_{n,1}(\mathbb{K})^2\text{ non nuls tels que }B=X{}^t\!Y\right)}
+\underset{(i)}{\left(\operatorname{rg}(f)=1\right)}\Longleftrightarrow\underset{(ii)}{\left(\exists(X,Y)\in\mathcal{M}_{n,1}(\mathbb{K})^2\text{ non nuls tels que }B=XY^\top\right)}
 \]
 (On se contentera de la démonstration de $(i)\Longrightarrow(ii)$ dans le cas où $\operatorname{Ker} f\cap\operatorname{Im} f=\{0_E\}$.)}
 \reponse{
 Supposons que $\operatorname{rg} f=1$. Lorsque $\operatorname{Im} f\cap\operatorname{Ker} f=\{0\}$, on a construit une base $\varepsilon$ dans laquelle la matrice de $f$ s'écrivait $A=\lambda E_{11}$, avec $\lambda\neq0$. Posons $X'$ la matrice colonne avec un $\lambda$ sur la première ligne et des zéros sur les autres lignes, et $Y'$ la matrice colonne avec un $1$ sur la première ligne et des zéros sur les autres lignes. Un calcul direct montre que
 \[
-A=X'{}^t\!Y'
+A=X'Y'^\top
 \]
 Mais puisque les matrices $A$ et $B$ représentent le même endomorphisme $f$ dans deux bases différentes $\varepsilon$ et $e$, elles sont semblables. En notant $P$ la matrice de passage de la base $e$ à la base $\varepsilon$, on a
 \[
-B=PAP^{-1}=(PX'){}^t\!Y'P^{-1}=(PX'){}^t\!\left({}^t\!P^{-1}Y'\right)
+B=PAP^{-1}=(PX')Y'^\top P^{-1}=(PX')\left((P^\top)^{-1}Y'\right)^\top
 \]
-et il suffit de poser $X=PX'\in\mathcal{M}_{n,1}(\mathbb{K})$ et $Y={}^t\!P^{-1}Y'\in\mathcal{M}_{n,1}(\mathbb{K})$ pour avoir $B=X{}^t\!Y$.
+et il suffit de poser $X=PX'\in\mathcal{M}_{n,1}(\mathbb{K})$ et $Y=(P^\top)^{-1}Y'\in\mathcal{M}_{n,1}(\mathbb{K})$ pour avoir $B=XY^\top$.
 
-Si l'on suppose maintenant que $B=X{}^t\!Y$, en notant $X=(x_i)_{1\leqslant i\leqslant n}$ et $Y=(y_i)_{1\leqslant i\leqslant n}$, la matrice $B$ s'écrit :
+Si l'on suppose maintenant que $B=XY^\top$, en notant $X=(x_i)_{1\leqslant i\leqslant n}$ et $Y=(y_i)_{1\leqslant i\leqslant n}$, la matrice $B$ s'écrit :
 \[
 B=(x_iy_j)_{1\leqslant i,j\leqslant n}=\begin{pmatrix}x_1y_1&x_1y_2&\dots&x_1y_n\\x_2y_1&x_2y_2&\dots&x_2y_n\\\vdots&\vdots&&\vdots\\x_ny_1&x_ny_2&\dots&x_ny_n\end{pmatrix}
 \]

@@ -16,36 +16,36 @@
 \contenu{
 \texte{Soit un $\mathbb{K}$-espace vectoriel $E$, et $E^*$ l'espace de ses formes linéaires. Pour $u\in\mathcal{L}(E)$, on définit
 \[
-{}^tu:\left\{\begin{array}{ccc}E^* & \longrightarrow & E^*\\ \varphi & \longmapsto & \varphi\circ u\end{array}\right.
+u^\top:\left\{\begin{array}{ccc}E^* & \longrightarrow & E^*\\ \varphi & \longmapsto & \varphi\circ u\end{array}\right.
 \]
 }
 \begin{enumerate}
-\item \question{Montrer que ${}^tu\in\mathcal{L}(E^*)$.}
+\item \question{Montrer que $u^\top\in\mathcal{L}(E^*)$.}
 \reponse{
-Si $\varphi\in E^*$, $\varphi\circ u$ est une application linéaire de $E$ dans $\mathbb{K}$, donc ${}^tu$ est bien à valeurs dans $E^*$. Soient $\varphi,\psi\in E^*$ et $\alpha,\beta\in\mathbb{K}$. On a ${}^tu(\alpha\varphi+\beta\psi)=(\alpha\varphi+\beta\psi)\circ u=\alpha\,\varphi\circ u+\beta\,\psi\circ u=\alpha\,{}^tu(\varphi)+\beta\,{}^tu(\psi)$. Donc ${}^tu\in\mathcal{L}(E^*)$.
+Si $\varphi\in E^*$, $\varphi\circ u$ est une application linéaire de $E$ dans $\mathbb{K}$, donc $u^\top$ est bien à valeurs dans $E^*$. Soient $\varphi,\psi\in E^*$ et $\alpha,\beta\in\mathbb{K}$. On a $u^\top(\alpha\varphi+\beta\psi)=(\alpha\varphi+\beta\psi)\circ u=\alpha\,\varphi\circ u+\beta\,\psi\circ u=\alpha\,u^\top(\varphi)+\beta\,u^\top(\psi)$. Donc $u^\top\in\mathcal{L}(E^*)$.
 }
-\item \question{Si $(u,v)\in\mathcal{L}(E)^2$, calculer ${}^t(u\circ v)$.}
+\item \question{Si $(u,v)\in\mathcal{L}(E)^2$, calculer $(u\circ v)^\top$.}
 \reponse{
 Soit $\varphi\in E^*$. Calculons
 \[
-{}^tv\circ{}^tu(\varphi)={}^tv(\varphi\circ u)=\varphi\circ(u\circ v)={}^t(u\circ v)(\varphi)
+v^\top\circ u^\top(\varphi)=v^\top(\varphi\circ u)=\varphi\circ(u\circ v)=(u\circ v)^\top(\varphi)
 \]
-Par conséquent, ${}^t(u\circ v)={}^tv\circ{}^tu$.
+Par conséquent, $(u\circ v)^\top=v^\top\circ u^\top$.
 }
 \item \question{Montrer que l'application
 \[
-\theta:\left\{\begin{array}{ccc}\mathrm{GL}(E) & \longrightarrow & \mathrm{GL}(E^*)\\ u & \longmapsto & {}^t\left(u^{-1}\right)\end{array}\right.
+\theta:\left\{\begin{array}{ccc}\mathrm{GL}(E) & \longrightarrow & \mathrm{GL}(E^*)\\ u & \longmapsto & \left(u^{-1}\right)^\top\end{array}\right.
 \]
 est un morphisme de groupes.}
 \reponse{
-$\theta$ est bien définie. Comme $u$ est inversible, il existe $u^{-1}\in\mathcal{L}(E)$ vérifiant $u\circ u^{-1}=\mathrm{id}_E$. Mais en transposant, ${}^t(u^{-1})\circ{}^tu={}^t\mathrm{id}_E=\mathrm{id}_{E^*}$. On montre de même que ${}^tu\circ{}^t(u^{-1})=\mathrm{id}_{E^*}$. Ce qui montre que ${}^t(u^{-1})$ est inversible dans $\mathcal{L}(E^*)$. $\theta$ est un morphisme de groupes : d'après la question précédente, pour tous $u,v\in\mathrm{GL}(E)$,
+$\theta$ est bien définie. Comme $u$ est inversible, il existe $u^{-1}\in\mathcal{L}(E)$ vérifiant $u\circ u^{-1}=\mathrm{id}_E$. Mais en transposant, $(u^{-1})^\top\circ u^\top=\mathrm{id}_E^\top=\mathrm{id}_{E^*}$. On montre de même que $u^\top\circ(u^{-1})^\top=\mathrm{id}_{E^*}$. Ce qui montre que $(u^{-1})^\top$ est inversible dans $\mathcal{L}(E^*)$. $\theta$ est un morphisme de groupes : d'après la question précédente, pour tous $u,v\in\mathrm{GL}(E)$,
 \[
-\theta(u\circ v)={}^t\left(v^{-1}\circ u^{-1}\right)={}^t(u^{-1})\circ{}^t(v^{-1})=\theta(u)\circ\theta(v).
+\theta(u\circ v)=\left(v^{-1}\circ u^{-1}\right)^\top=(u^{-1})^\top\circ(v^{-1})^\top=\theta(u)\circ\theta(v).
 \]
 }
 \item \question{Lorsque $E=\mathbb{R}^2$, montrer que $\theta$ est injectif.}
 \reponse{
-Soit $u\in\operatorname{Ker}\theta$. Alors $\forall\varphi\in E^*$, ${}^t(u^{-1})(\varphi)=\varphi$ et donc
+Soit $u\in\operatorname{Ker}\theta$. Alors $\forall\varphi\in E^*$, $(u^{-1})^\top(\varphi)=\varphi$ et donc
 \[
 \forall\varphi\in E^*,\ \varphi\circ u^{-1}=\varphi
 \]

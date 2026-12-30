@@ -15,7 +15,7 @@
 \contenu{
 \texte{Pour deux matrices $A,B\in\mathcal{M}_n(\mathbb{R})$ on définit :
 \[
-(A\mid B)=\operatorname{Tr}(A{}^t\!B)
+(A\mid B)=\operatorname{Tr}(AB^\top)
 \]
 }
 \begin{enumerate}
@@ -29,7 +29,7 @@ Donc $(A\mid A)=\displaystyle\sum_{1\leqslant i,j\leqslant n}a_{ij}^2$. On en d�
 }
 \item \question{Montrer que l'ensemble des matrices symétriques et l'ensemble des matrices antisymétriques forment deux sous-espaces orthogonaux pour ce produit scalaire.}
 \reponse{
-Soit $A$ antisymétrique et $B$ symétrique. $(A\mid B)=\operatorname{Tr}(A{}^t\!B)=\operatorname{Tr}(AB)$ et, une matrice et sa transposée ayant même trace, $(A\mid B)=\operatorname{Tr}({}^t\!(A{}^t\!B))=\operatorname{Tr}(B{}^t\!A)=\operatorname{Tr}({}^t\!AB)=-\operatorname{Tr}(AB)$. On en tire que $(A\mid B)=0$. Par conséquent, les sous-espaces formés des matrices symétriques et antisymétriques sont orthogonaux :
+Soit $A$ antisymétrique et $B$ symétrique. $(A\mid B)=\operatorname{Tr}(AB^\top)=\operatorname{Tr}(AB)$ et, une matrice et sa transposée ayant même trace, $(A\mid B)=\operatorname{Tr}((AB^\top)^\top)=\operatorname{Tr}(BA^\top)=\operatorname{Tr}(A^\top B)=-\operatorname{Tr}(AB)$. On en tire que $(A\mid B)=0$. Par conséquent, les sous-espaces formés des matrices symétriques et antisymétriques sont orthogonaux :
 \[
 \mathcal{M}_n(\mathbb{R})=\mathcal{A}_n(\mathbb{R})\overset{\perp}{\oplus}\mathcal{S}_n(\mathbb{R})
 \]
@@ -38,9 +38,9 @@ Soit $A$ antisymétrique et $B$ symétrique. $(A\mid B)=\operatorname{Tr}(A{}^t\
 \reponse{
 On reprend la décomposition d'une matrice quelconque en une somme d'une matrice antisymétrique et d'une matrice symétrique :
 \[
-A=\frac12(A-{}^t\!A)+\frac12(A+{}^t\!A)
+A=\frac12(A-A^\top)+\frac12(A+A^\top)
 \]
-Alors le projeté orthogonal de la matrice $A$ est la composante antisymétrique : $p(A)=\dfrac12(A-{}^t\!A)$.
+Alors le projeté orthogonal de la matrice $A$ est la composante antisymétrique : $p(A)=\dfrac12(A-A^\top)$.
 }
 \end{enumerate}
 }

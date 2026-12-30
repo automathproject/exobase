@@ -27,7 +27,7 @@ En effet, par Cauchy-Schwarz on obtient $\det(A)\geqslant0$ et si $\det(A)=0$, l
 \reponse{
 Utilisons le théorème de Schmidt : il existe une base $\varepsilon$ orthonormale. Alors la matrice du produit scalaire dans cette base vaut $I_n$. D'après les formules de changement de bases pour les matrices de produits scalaires, en notant la matrice de passage $P=P_{\varepsilon\to e}$, on a
 \[
-A={}^t\!PI_nP={}^t\!PP
+A=P^\top I_nP=P^\top P
 \]
 et alors $\det(A)=\det(P)^2>0$ (car $P$ est inversible). D'autre part,
 \[
@@ -36,18 +36,18 @@ et alors $\det(A)=\det(P)^2>0$ (car $P$ est inversible). D'autre part,
 }
 \item \question{Montrer que $\forall p\geqslant2$, $A^p$ est une matrice symétrique définie positive (et donc qu'elle définit également un produit scalaire sur $\mathbb{R}^n$). On distinguera les cas $p$ pair et impair.}
 \reponse{
-La matrice $A^p$ est symétrique, et $A$ est inversible : si $X\in\mathcal{M}_{n,1}(\mathbb{R})$ vérifie $AX=0$, alors ${}^t\!XAX=0$ et donc $X=0$ puisque $A$ est définie. Donc pour tout $k\in\mathbb{N}$, $\det(A^k)=\det(A)^k\neq0$ et donc $A^k$ est aussi inversible.
+La matrice $A^p$ est symétrique, et $A$ est inversible : si $X\in\mathcal{M}_{n,1}(\mathbb{R})$ vérifie $AX=0$, alors $X^\top AX=0$ et donc $X=0$ puisque $A$ est définie. Donc pour tout $k\in\mathbb{N}$, $\det(A^k)=\det(A)^k\neq0$ et donc $A^k$ est aussi inversible.
 \begin{enumerate}
 \item $p=2k$ : soit $X\in\mathcal{M}_{n,1}(\mathbb{R})$.
 \[
-\alpha={}^t\!XA^{2k}X={}^t\!(A^kX)I_n(A^kX)
+\alpha=X^\top A^{2k}X=(A^kX)^\top I_n(A^kX)
 \]
-et donc puisque $A^kX\in\mathcal{M}_{n,1}(\mathbb{R})$ et que $I_n$ est définie positive, $\alpha\geqslant0$. De plus, si ${}^t\!XA^{2k}X=0$, il vient alors que $A^kX=0$ et puisqu'on a vu que $A^k$ était inversible, $X=0$. Donc $A^{2k}$ est définie positive.
+et donc puisque $A^kX\in\mathcal{M}_{n,1}(\mathbb{R})$ et que $I_n$ est définie positive, $\alpha\geqslant0$. De plus, si $X^\top A^{2k}X=0$, il vient alors que $A^kX=0$ et puisqu'on a vu que $A^k$ était inversible, $X=0$. Donc $A^{2k}$ est définie positive.
 \item $p=2k+1$ : soit $X\in\mathcal{M}_{n,1}(\mathbb{R})$.
 \[
-\alpha={}^t\!XA^{2k+1}X={}^t\!(A^kX)A(A^kX)
+\alpha=X^\top A^{2k+1}X=(A^kX)^\top A(A^kX)
 \]
-et par le même raisonnement, puisque $A$ est définie positive, on trouve que $\alpha\geqslant0$ donc que $A^{2k+1}$ est positive et que si ${}^t\!XA^{2k+1}X=0$, alors $A^kX=0$ et $X=0$ (car $A^k$ est inversible). Donc $A^{2k+1}$ est également définie positive.
+et par le même raisonnement, puisque $A$ est définie positive, on trouve que $\alpha\geqslant0$ donc que $A^{2k+1}$ est positive et que si $X^\top A^{2k+1}X=0$, alors $A^kX=0$ et $X=0$ (car $A^k$ est inversible). Donc $A^{2k+1}$ est également définie positive.
 \end{enumerate}
 }
 \end{enumerate}
