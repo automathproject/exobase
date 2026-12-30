@@ -128,7 +128,7 @@
     \item Montrer qu'il existe $X\in\C^n$ tel que $(X,MX,\dots,M^{n-1}X)$ est une base de $\C^n$.
     \item ($\bigstar\bigstar$) (\emph{oral X}) Soit un polynôme $Q_n(x)=x^n+\sum_{k=0}^{n-1}b_kx^k$ unitaire de degré $n$.
 
-    Montrer qu'il existe $Y\in\C^n$ tel que $Q_n(x)$ est le polynôme caractéristique de $N=M+XY^T$.
+    Montrer qu'il existe $Y\in\C^n$ tel que $Q_n(x)$ est le polynôme caractéristique de $N=M+XY^\top$.
   \end{enumerate}}
   \reponse{\begin{enumerate}
     \item Considérons $u$ l'endomorphisme de $E=\C^n$ canoniquement associé à $M$.
@@ -146,17 +146,17 @@
 
     Ainsi, $P^{-1}MP$ est la matrice compagnon $A=\begin{pmatrix} 0 & 0 & \cdots & 0 & 0\\ 1 & 0 & \ddots & & 0\\ 0 & \ddots & \ddots & 0 & \vdots\\ \vdots & \ddots & 1 & 0 & 0\\ 0 & \cdots & 0 & 1 & 0\end{pmatrix}$.
 
-    D'autre part, $P^{-1}XY^TP=(P^{-1}X)\left(Y^TP\right)=E_1Z^T$, où le vecteur $Z$ est défini par $Z^T=Y^TP$.
+    D'autre part, $P^{-1}XY^\top P=(P^{-1}X)\left(Y^\top P\right)=E_1Z^\top$, où le vecteur $Z$ est défini par $Z^\top=Y^\top P$.
 
     Autrement dit, par le changement de base $P$, on se ramène au cas où $X=E_1$.
 
-    Donc $P^{-1}NP=A+E_1Z^T=\begin{pmatrix} z_1 & z_2 & \cdots & z_{n-1} & z_n\\ 1 & 0 & \ddots & \vdots & 0\\ 0 & \ddots & \ddots & 0 & \vdots\\ \vdots & \ddots & 1 & 0 & 0\\ 0 & \cdots & 0 & 1 & 0\end{pmatrix}$, où $Z^T=\begin{pmatrix} z_1 & z_2 & \cdots & z_{n-1} & z_n\end{pmatrix}$.
+    Donc $P^{-1}NP=A+E_1Z^\top=\begin{pmatrix} z_1 & z_2 & \cdots & z_{n-1} & z_n\\ 1 & 0 & \ddots & \vdots & 0\\ 0 & \ddots & \ddots & 0 & \vdots\\ \vdots & \ddots & 1 & 0 & 0\\ 0 & \cdots & 0 & 1 & 0\end{pmatrix}$, où $Z^\top=\begin{pmatrix} z_1 & z_2 & \cdots & z_{n-1} & z_n\end{pmatrix}$.
 
     La transposée est $\begin{pmatrix} z_1 & 1 & 0 & \cdots & 0\\ z_2 & 0 & \ddots & \vdots & 0\\ z_3 & \vdots & \ddots & 1 & \vdots\\ \vdots & 0 & 0 & 0 & 1\\ z_n & 0 & \cdots & 0 & 0\end{pmatrix}$ qui est semblable à $\begin{pmatrix} 0 & 0 & \cdots & 0 & z_n\\ 1 & 0 & \ddots & \vdots & z_{n-1}\\ 0 & \ddots & \ddots & 0 & \vdots\\ \vdots & \ddots & 1 & 0 & z_2\\ 0 & \cdots & 0 & 1 & z_1\end{pmatrix}$,
 
     en inversant l'ordre des vecteurs de la base ($e_j\longmapsto e_{n+1-j}$).
 
-    Une matrice et sa transposée ont même polynôme caractéristique, car $(xI_n-A)^T=xI_n-A^T$.
+    Une matrice et sa transposée ont même polynôme caractéristique, car $(xI_n-A)^\top=xI_n-A^\top$.
 
     On conclut donc avec 1) en prenant $z_j=-b_{n-j}$.
   \end{enumerate}}

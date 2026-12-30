@@ -24,14 +24,14 @@ de la sous-matrice $(a_{ij})_{1\le i\le p ; 1\le j\le p}$.
     $\Delta_p$ sont strictement positifs.}
     \item \question{Réciproque : on suppose $\Delta_1 > 0, \dots, \Delta_n > 0$.
     Montrer qu'il existe
-    une matrice $B$ triangulaire supérieure inversible telle $A = {}^tBB$.
+    une matrice $B$ triangulaire supérieure inversible telle $A = B^\top B$.
     En déduire que $A$ est définie positive.}
 \reponse{
 Récurrence : pour $n=1$ c'est évident.\par
-             $n-1\to n$ : $A = \begin{pmatrix} A' &C' \cr {}^tC' &\alpha \cr\end{pmatrix}$
-             avec $A' = {}^tB'B'$.\par
+             $n-1\to n$ : $A = \begin{pmatrix} A' &C' \cr C'^\top &\alpha \cr\end{pmatrix}$
+             avec $A' = B'^\top B'$.\par
              On cherche $B = \begin{pmatrix} B' &X' \cr 0 &x \cr\end{pmatrix}$ d'où :
-             $X' = {}^tB'^{-1}C'$ et $x^2 = \alpha - {}^tX'X'
+             $X' = (B'^\top)^{-1}C'$ et $x^2 = \alpha - X'^\top X'
                  = \frac{\det A}{\det A'} > 0$.
 }
 \end{enumerate}

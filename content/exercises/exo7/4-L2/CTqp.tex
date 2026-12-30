@@ -15,13 +15,13 @@
 
 \contenu{
 \question{
-Pour $A=(a_{i,j})_{1\leq i,j\leq n}\in\mathcal{M}_n(\Rr)$, $N(A)=\mbox{Tr}(^tAA)$. Montrer que $N$ est une norme vérifiant de plus $N(AB)\leq N(A)N(B)$ pour toutes matrices carrées $A$ et $B$. $N$ est-elle associée à un produit scalaire~?
+Pour $A=(a_{i,j})_{1\leq i,j\leq n}\in\mathcal{M}_n(\Rr)$, $N(A)=\mbox{Tr}(A^\top A)$. Montrer que $N$ est une norme vérifiant de plus $N(AB)\leq N(A)N(B)$ pour toutes matrices carrées $A$ et $B$. $N$ est-elle associée à un produit scalaire~?
 }
 \reponse{
-Posons $\varphi~:~(A,B)\mapsto\mbox{Tr}({^t}AB)$. Montrons que $\varphi$ est un produit scalaire sur $\mathcal{M}_n(\Rr)$. 
+Posons $\varphi~:~(A,B)\mapsto\mbox{Tr}(A^\top B)$. Montrons que $\varphi$ est un produit scalaire sur $\mathcal{M}_n(\Rr)$. 
 \textbf{1ère solution.} \textbullet~$\varphi$ est symétrique. En effet, pour $(A,B)\in(\mathcal{M}_n(\Rr))^2$,
 
-$$\varphi(A,B)=\mbox{Tr}(^{t}AB)=\mbox{Tr}({^t}({^t}AB))=\mbox{Tr}({^t}BA)=\varphi(B,A).$$
+$$\varphi(A,B)=\mbox{Tr}(A^\top B)=\mbox{Tr}((A^\top B)^\top)=\mbox{Tr}(B^\top A)=\varphi(B,A).$$
 
 \textbullet~$\varphi$ est bilinéaire par linéarité de la trace et de la transposition.
 \textbullet~Si $A=(a_{i,j})_{1\leq i,j\leq n}\in\mathcal{M}_n(\Rr)\setminus\{0\}$, alors
@@ -32,7 +32,7 @@ car au moins un des réels de cette somme est strictement positif. $\varphi$ est
 \textbf{2ème solution.} Posons $A=(a_{i,j})$ et $B=(b_{i,j})$. On a
 
 \begin{center}
-$\text{Tr}({^t}AB)=\sum_{j=1}^{n}\left(\sum_{i=1}^{n}a_{i,j}b_{i,j}\right)=\sum_{1\leq i,j\leq n}^{}a_{i,j}b_{i,j}$.
+$\text{Tr}(A^\top B)=\sum_{j=1}^{n}\left(\sum_{i=1}^{n}a_{i,j}b_{i,j}\right)=\sum_{1\leq i,j\leq n}^{}a_{i,j}b_{i,j}$.
 \end{center}
 Ainsi, $\varphi$ est le produit scalaire canonique sur $\mathcal{M}_n(\Rr)$ et en particulier, $\varphi$ est un produit scalaire sur $\mathcal{M}_n(\Rr)$.
 $N$ n'est autre que la norme associée au produit scalaire $\varphi$ (et en particulier, $N$ est une norme).

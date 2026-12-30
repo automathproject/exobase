@@ -37,7 +37,7 @@ On suppose que $\phi (S_n^{++}(\R))=S_n^{++}(\R)$.
     Si $M\in S_n^+(\R)$ alors $M = \lim_{p\to\infty}(M+I_n/p)$ donc
     $M\in\overline{S_n^{++}(\R)}$. Réciproquement, si $M\in\overline{S_n^{++}(\R)}$
     alors $M = \lim_{p\to\infty}(M_p)$ avec $M_p$ définie positive, donc pour
-    tout $x\in\R^n$ on a ${}^txMx = \lim_{p\to\infty}({}^txM_px)\ge 0$, c'est-à-dire
+    tout $x\in\R^n$ on a $x^\top Mx = \lim_{p\to\infty}(x^\top M_px)\ge 0$, c'est-à-dire
     $M\in S_n^+(\R)$.
     Ainsi~: $\overline{S_n^{++}(\R)} = S_n^{+}(\R)$. Comme $\phi$ est continue
     (car linéaire en dimension finie) on en déduit $\phi(S_n^{+}(\R))\subset S_n^{+}(\R)$.
@@ -60,20 +60,20 @@ On suppose que $\phi (S_n^{++}(\R))=S_n^{++}(\R)$.
                       $C = \left(\begin{smallmatrix}0&1\cr1&0\cr\end{smallmatrix}\right)$,
     et $A'=\phi(A)$, $B'=\phi(B)$, $C'=\phi(C)$. On sait que $A'$ est
     orthodiagonalisable avec pour valeurs propres $0$ et $1$, donc il existe
-    $P\in O(2)$ telle que $A' = {}^tPAP$. $A'+B'=\phi(I_2)=I_2$ d'où
-    $B' = I_2-A' = {}^tPBP$. Posons $C' = {}^tP\left(\begin{smallmatrix}u&v\cr v&w\cr\end{smallmatrix}\right)P$.
+    $P\in O(2)$ telle que $A' = P^\top AP$. $A'+B'=\phi(I_2)=I_2$ d'où
+    $B' = I_2-A' = P^\top BP$. Posons $C' = P^\top\left(\begin{smallmatrix}u&v\cr v&w\cr\end{smallmatrix}\right)P$.
     $0=\mathrm{tr}(C) = \mathrm{tr}(C') = u+w$ et $-1=\det(C) = \det(C') = uw-v^2$
     donc $w=-u$ et $u^2+v^2=1$. De plus,
     $-1=\det(A+C) = -u-u^2-v^2$ d'où $u=0$ et $v=\pm 1$.
     
-    Si $v=1$ alors $C' = {}^tPCP$ et par linéarité, $\phi(M)={}^tPMP$
+    Si $v=1$ alors $C' = P^\top CP$ et par linéarité, $\phi(M)=P^\top MP$
     pour toute $M\in S_2(\R)$.
-    Si $v=-1$ on trouve de même $\phi(M) = {}^tQMQ$ avec $Q=P\left(\begin{smallmatrix}1&0\cr0&-1\cr\end{smallmatrix}\right)\in O(2)$.
-    Réciproquement, toute aplication de la forme $M  \mapsto{}^tPMP$ avec $P\in O(2)$
+    Si $v=-1$ on trouve de même $\phi(M) = Q^\top MQ$ avec $Q=P\left(\begin{smallmatrix}1&0\cr0&-1\cr\end{smallmatrix}\right)\in O(2)$.
+    Réciproquement, toute aplication de la forme $M  \mapsto P^\top MP$ avec $P\in O(2)$
     vérifie les hypothèses de la question. Les fonctions $\phi$
     linéaires vérifiant la seule condition $\phi(S_2^{++}(\R)) = S_2^{++}(\R)$
-    sont les fonctions de la forme $M \mapsto{}^tPMP$ avec $P\in GL_2(\R)$
-    (écrire $\phi(I_2) = {}^tTT$ puis considérer $M \mapsto{}^tT^{-1}\phi(M)T^{-1}$).
+    sont les fonctions de la forme $M \mapsto P^\top MP$ avec $P\in GL_2(\R)$
+    (écrire $\phi(I_2) = T^\top T$ puis considérer $M \mapsto(T^\top)^{-1}\phi(M)T^{-1}$).
     
     Généralisation en dimension quelconque~?}
 \end{enumerate}

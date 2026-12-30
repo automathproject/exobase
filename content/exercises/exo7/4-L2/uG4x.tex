@@ -18,11 +18,11 @@
 Calculer $\mbox{det}(\mbox{com}A)$ en fonction de $\mbox{det}A$ puis étudier le rang de $\mbox{com}A$ en fonction du rang de $A$.
 }
 \reponse{
-On a toujours $A\times{^t}\mbox{com}A=(\mbox{det}A)I_n$ et donc 
+On a toujours $A\times(\mbox{com}A)^\top=(\mbox{det}A)I_n$ et donc 
 
-$$(\mbox{det}A)(\mbox{det}(\mbox{com}A))=(\mbox{det}A)(\mbox{det}(^t\mbox{com}A))=\mbox{det}(\mbox{det}A\;I_n)=(\mbox{det}A)^n.$$
+$$(\mbox{det}A)(\mbox{det}(\mbox{com}A))=(\mbox{det}A)(\mbox{det}((\mbox{com}A)^\top))=\mbox{det}(\mbox{det}A\;I_n)=(\mbox{det}A)^n.$$
 \textbullet~Si $\mbox{det}A\neq0$, on obtient $\mbox{det}(\mbox{com}A)=(\mbox{det}A)^{n-1}$.
-\textbullet~Si $\mbox{det}A=0$, alors $A{^t\mbox{com}A}=0$ et $\mbox{com}A$ n'est pas inversible car sinon, $A=0$ puis $\mbox{com}A=0$ ce qui est absurde. Donc, $\mbox{det}(\mbox{com}A)=0$. Ainsi, dans tous les cas,
+\textbullet~Si $\mbox{det}A=0$, alors $A{(\mbox{com}A)^\top}=0$ et $\mbox{com}A$ n'est pas inversible car sinon, $A=0$ puis $\mbox{com}A=0$ ce qui est absurde. Donc, $\mbox{det}(\mbox{com}A)=0$. Ainsi, dans tous les cas,
 
 \begin{center}
 \fbox{
@@ -34,9 +34,9 @@ $\forall A\in M_n(\Cc),\;\mbox{det}(\mbox{com}A)=(\mbox{det}A)^{n-1}$.
 \textbullet~Si $\mbox{rg}A=n-1$, il existe un mineur de format $n-1$ non nul et $\mbox{com}A\neq0$. Dans ce cas, $1\leq\mbox{rg}(\mbox{com}A)\leq n-1$.
 Plus précisément, 
 \begin{align*}
-A{^t\mbox{com}A}=0 &\Rightarrow \mbox{com}A{^tA}=0 \\
-&\Rightarrow \mbox{Im}({^tA})\subset\mbox{Ker}(\mbox{com}A) \\
-&\Rightarrow \mbox{dim}(\mbox{Ker}(\mbox{com}A))\geq\mbox{rg}({^tA})=\mbox{rg}A=n-1 \\
+A{(\mbox{com}A)^\top}=0 &\Rightarrow \mbox{com}A{A^\top}=0 \\
+&\Rightarrow \mbox{Im}({A^\top})\subset\mbox{Ker}(\mbox{com}A) \\
+&\Rightarrow \mbox{dim}(\mbox{Ker}(\mbox{com}A))\geq\mbox{rg}({A^\top})=\mbox{rg}A=n-1 \\
 &\Rightarrow \mbox{rg}(\mbox{com}A)\leq1,
 \end{align*}
 et finalement si $\mbox{rg}A=n-1$, $\mbox{rg}(\mbox{com}A)=1$.

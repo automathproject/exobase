@@ -23,7 +23,7 @@ Pour $n\in\Nn^*$ et $(x_1, ... , x_n)$ dans $E^n$, on pose $G(x_1, ... , x_n) =\
     \item \question{Montrer que $\text{rg}(G(x_1, ... , x_n)) =\text{rg}(x_1, ... ,x_n)$.}
 \reponse{Soit $F =\text{Vect}(x_1,...,x_n)$ et $m =\text{dim}F$. Soit $\mathcal{B}= (e_i)_{1\leqslant i\leqslant m}$ une base orthonormée de $F$ puis $M$ la matrice de la famille $(x_j)_{1\leqslant j\leqslant n}$ dans la base $\mathcal{B}$ .$M$ est une matrice rectangulaire de format $(m,n)$.
 
-Soit $(i,j)\in\llbracket1,m\rrbracket\times\llbracket1,n\rrbracket$. Puisque la base $\mathcal{B}$ est orthonormée, le coefficient ligne $i$, colonne $j$ de la matrice ${^t}MM$ est
+Soit $(i,j)\in\llbracket1,m\rrbracket\times\llbracket1,n\rrbracket$. Puisque la base $\mathcal{B}$ est orthonormée, le coefficient ligne $i$, colonne $j$ de la matrice $M^\top M$ est
 
 \begin{center}
 $\sum_{k=1}^{m}m_{k,i}m_{k,j}=(x_i|x_j)$,
@@ -32,18 +32,18 @@ $\sum_{k=1}^{m}m_{k,i}m_{k,j}=(x_i|x_j)$,
 et on a donc
 
 \begin{center}
-$G(x_1,x_2,...,x_n) ={^t}MM$.
+$G(x_1,x_2,...,x_n) =M^\top M$.
 \end{center}
 
-Puisque $\text{rg}(x_1,...,x_n) =\text{rg}M$, il s'agit de vérifier que $\text{rg}({^t}MM)=\text{rg}M$. Pour cela, montrons que les matrices $M$ et ${^t}MM$ ont même noyau.
+Puisque $\text{rg}(x_1,...,x_n) =\text{rg}M$, il s'agit de vérifier que $\text{rg}(M^\top M)=\text{rg}M$. Pour cela, montrons que les matrices $M$ et $M^\top M$ ont même noyau.
 
-Soit $X\in\mathcal{M}_{n,1}(\Rr)$. $X\in\text{Ker}M\Rightarrow MX = 0\Rightarrow{^t}MMX = 0\Rightarrow X\in\text{Ker}({^t}MM)$ et aussi
+Soit $X\in\mathcal{M}_{n,1}(\Rr)$. $X\in\text{Ker}M\Rightarrow MX = 0\Rightarrow M^\top MX = 0\Rightarrow X\in\text{Ker}(M^\top M)$ et aussi
 
 \begin{center}
-$X\in\text{Ker}({^t}MM)\Rightarrow{^t}MMX = 0\Rightarrow{^t}X{^t}MMX = 0\Rightarrow{^t}(MX)MX = 0\Rightarrow\|MX\|_2^2 = 0\Rightarrow MX = 0\Rightarrow X\in\text{Ker}M$.
+$X\in\text{Ker}(M^\top M)\Rightarrow M^\top MX = 0\Rightarrow X^\top M^\top MX = 0\Rightarrow(MX)^\top MX = 0\Rightarrow\|MX\|_2^2 = 0\Rightarrow MX = 0\Rightarrow X\in\text{Ker}M$.
 \end{center}
 
-Finalement, $\text{Ker}({^t}MM) =\text{Ker}M$ et donc, d'après le théorème du rang, $\text{rg}(x_1,...,x_n) =\text{rg}M =\text{rg}({^t}MM) =\text{rg}(G(x_1,x_2,...,x_n))$.
+Finalement, $\text{Ker}(M^\top M) =\text{Ker}M$ et donc, d'après le théorème du rang, $\text{rg}(x_1,...,x_n) =\text{rg}M =\text{rg}(M^\top M) =\text{rg}(G(x_1,x_2,...,x_n))$.
 
 \begin{center}
 \fbox{
@@ -61,7 +61,7 @@ $\text{rg}(G(x_1,x_2,...,x_n))=\text{rg}(x_1,\ldots,x_n)$.
 De plus, quand la famille $(x_1,x_2,...,x_n)$ libre, avec les notations de la question 1), on a $m = n$ et la matrice $M$ est une matrice carrée. On peut donc écrire
 
 \begin{center} 
-$\gamma(x_1,x_2,...,x_n) =\text{det}({^t}MM)=\text{det}({^t}M)\times\text{det}(M)= (\text{det}M)^2 > 0$.
+$\gamma(x_1,x_2,...,x_n) =\text{det}(M^\top M)=\text{det}(M^\top)\times\text{det}(M)= (\text{det}M)^2 > 0$.
 \end{center}
 
 \begin{center}

@@ -53,6 +53,12 @@ Le contenu de l'exercice est encapsulé dans `\contenu{}`. Les commandes disponi
 Pour plusieurs questions, utiliser `\begin{enumerate}...\end{enumerate}` avec
 `\item \question{...}` (et `\indication{}` / `\reponse{}` associés si besoin).
 
+### Notations mathématiques
+
+La transposée s'écrit en exposant avec `^\top` : `A^\top`, `(AB)^\top`,
+`(P^\top)^{-1}`, `\operatorname{com}(A)^\top`, `u^\top` pour une application
+linéaire. Ne pas utiliser `{}^tA` ni `A^T`.
+
 ### Animation interactive
 
 Une figure interactive se place dans le bloc qu'elle illustre (énoncé, question,

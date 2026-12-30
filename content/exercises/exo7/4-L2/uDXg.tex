@@ -24,22 +24,22 @@ Montrer que $(\det [\phi(x_{i}, y_{j})])^{2}\le \det [\phi(x_{i}, x_{j})]\times 
 Quitte à remplacer $E$ par $\mathrm{vect}(x_1,\dots,y_n)$, on peut supposer $E$
 de dimension finie $p$. Soit $\cal B$ une base de $E$, et $X,Y$ et $F$
 les matrices de $(x_1,\dots,x_n)$, $(y_1,\dots,y_n)$ et $\phi$ dans $\cal B$.
-On doit prouver $\det({}^tXFY)^2 \le \det({}^tXFX)\det({}^tYFY)$.
-Comme $F$ est symétrique positive, elle est de la forme $F={}^tMM$ pour une
+On doit prouver $\det(X^\top FY)^2 \le \det(X^\top FX)\det(Y^\top FY)$.
+Comme $F$ est symétrique positive, elle est de la forme $F=M^\top M$ pour une
 certaine matrice carrée $M$, donc en rempla\c cant $X$ et $Y$ par
-$MX$ et $MY$, il suffit de prouver $\det({}^tXY)^2 \le \det({}^tXX)\det({}^tYY)$
+$MX$ et $MY$, il suffit de prouver $\det(X^\top Y)^2 \le \det(X^\top X)\det(Y^\top Y)$
 pour toutes matrices $X,Y$ réelles rectangulaires de même taille.
 
 En projetant chaque colonne de $Y$ sur le sous-espace vectoriel engendré par les colonnes de $X$,
 on peut décomposer $Y = XA + B$ où $A$ est une matrice carrée et $B$ une matrice
-rectangulaire de même taille que $X$ telle que ${}^tXB = 0$. Il reste à prouver:
-$\det({}^tXXA)^2 \le \det({}^tXX)\det({}^tA{}^tXXA+{}^tBB)$, soit:
-$\det({}^tA{}^tXXA) \le \det({}^tA{}^tXXA+{}^tBB)$.
+rectangulaire de même taille que $X$ telle que $X^\top B = 0$. Il reste à prouver:
+$\det(X^\top XA)^2 \le \det(X^\top X)\det(A^\top X^\top XA+B^\top B)$, soit:
+$\det(A^\top X^\top XA) \le \det(A^\top X^\top XA+B^\top B)$.
 
-On pose $U={}^tA{}^tXXA$ et $V = {}^tBB$: $U$ et $V$ sont des matrices réelles
+On pose $U=A^\top X^\top XA$ et $V = B^\top B$: $U$ et $V$ sont des matrices réelles
 symétriques positives de même taille, à priori quelquonques.
-Si $U$ est inversible, on écrit $U={}^tPP$ avec $P$ inversible
-et on est rammené à prouver que $1\le\det(I+{}^tP^{-1}VP^{-1}) = \det(I+W)$,
+Si $U$ est inversible, on écrit $U=P^\top P$ avec $P$ inversible
+et on est rammené à prouver que $1\le\det(I+(P^\top)^{-1}VP^{-1}) = \det(I+W)$,
 avec $W$ symétrique positive, ce qui résulte du fait que toutes les valeurs
 propres de $I+W$ sont supérieures ou égales à $1$.
 Si $U$ n'est pas inversible, on remplace $U$ par $U+\varepsilon I$ avec

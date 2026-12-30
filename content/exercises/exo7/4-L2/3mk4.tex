@@ -43,13 +43,13 @@ x_n& & &
 \end{array}
 \right)=\left(
 \begin{array}{cc}
-0&{^t}X\\
+0&X^\top\\
 X&S
 \end{array}\right)$.
 
 Un calcul par blocs fournit $\left(
 \begin{array}{cc}
-0&{^t}X\\
+0&X^\top\\
 X&S
 \end{array}\right)\left(
 \begin{array}{cc}
@@ -57,14 +57,14 @@ X&S
 0&S^{-1}
 \end{array}\right)=\left(
 \begin{array}{cc}
-0&{^t}XS^{-1}\\
+0&X^\top S^{-1}\\
 X&I_n
 \end{array}\right)$  puis
 
 \begin{center}
 $\left(
 \begin{array}{cc}
-0&{^t}X\\
+0&X^\top\\
 X&S
 \end{array}\right)\left(
 \begin{array}{cc}
@@ -76,7 +76,7 @@ X&S
 X&I_n
 \end{array}\right)=\left(
 \begin{array}{cc}
-0&{^t}XS^{-1}\\
+0&X^\top S^{-1}\\
 X&I_n
 \end{array}\right)\left(
 \begin{array}{cc}
@@ -84,12 +84,12 @@ X&I_n
 X&I_n
 \end{array}\right)=\left(
 \begin{array}{cc}
-{^t}XS^{-1}X&{^t}XS^{-1}\\
+X^\top S^{-1}X&X^\top S^{-1}\\
 0&I_n
 \end{array}\right)$.
 \end{center}
 
-On en déduit que $\text{det}(A)\times\text{det}(S^{-1})\times(-1)={^t}XS^{-1}X$ puis que $Q(X)=-\text{det}(A)={^t}X((\text{det}(S))S^{-1})X ={^t}XS'X$ où $S'=(\text{det}(S))S^{-1}$.
+On en déduit que $\text{det}(A)\times\text{det}(S^{-1})\times(-1)=X^\top S^{-1}X$ puis que $Q(X)=-\text{det}(A)=X^\top((\text{det}(S))S^{-1})X =X^\top S'X$ où $S'=(\text{det}(S))S^{-1}$.
 
 Maintenant, la matrice $S$ est définie positive et donc ses valeurs propres sont des réels strictement positifs. Les valeurs propres de la matrice $S'$ sont les $\frac{\text{det}(S)}{\lambda}$ où $\lambda$ décrit le spectre de $S$ et donc la matrice $S'$ est aussi une matrice symétrique définie positive. $Q$ est donc une forme quadratique définie positive.
 }

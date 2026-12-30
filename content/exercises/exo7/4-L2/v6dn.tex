@@ -23,7 +23,7 @@ Soient $A$ et $B$ deux matrices symétriques réelles positives.
 
 \textbf{1er cas.} Supposons qu'aucune des deux matrices $A$ ou $B$ n'est inversible, alors $\text{det}A +\text{det}B = 0$.
 
-D'autre part, la matrice $A+B$ est symétrique car $(\mathcal{S}_n(R),+,.)$ est un espace vectoriel et ses valeurs propres sont donc réelles. De plus, pour $X$ vecteur colonne donné, ${^t}X(A+B)X= {^t}XAX+{^t}XBX\geqslant 0$.
+D'autre part, la matrice $A+B$ est symétrique car $(\mathcal{S}_n(R),+,.)$ est un espace vectoriel et ses valeurs propres sont donc réelles. De plus, pour $X$ vecteur colonne donné, $X^\top(A+B)X= X^\top AX+X^\top BX\geqslant 0$.
 
 La matrice $A+B$ est donc symétrique réelle positive. Par suite, les valeurs propres de la matrice $A+B$ sont des réels positifs et puisque $\text{det}(A+B)$ est le produit de ces valeurs propres, on a $\text{det}(A+B)\geqslant 0 =\text{det}A +\text{det}B$.
 
@@ -31,16 +31,16 @@ La matrice $A+B$ est donc symétrique réelle positive. Par suite, les valeurs p
 Sinon, une des deux matrices $A$ ou $B$ est inversible (et donc automatiquement définie positive).
 Supposons par exemple $A$ définie positive.
 
-D'après l'exercice \ref{ex:rou2}, il existe une matrice inversible $M$ telle que $A ={^t}MM$. On peut alors écrire $A + B ={^t}MM + B ={^t}M(I_n+{^t}(M^{-1}BM^{-1})M$ et donc
+D'après l'exercice \ref{ex:rou2}, il existe une matrice inversible $M$ telle que $A =M^\top M$. On peut alors écrire $A + B =M^\top M + B =M^\top(I_n+(M^{-1})^\top BM^{-1})M$ et donc
 
 \begin{center}
-$\text{det}(A+B) =(\text{det}M)^2\text{det}(I_n+{^t}(M^{-1})BM^{-1}= (\text{det}M)^2\text{det}(I_n+C)$
+$\text{det}(A+B) =(\text{det}M)^2\text{det}(I_n+(M^{-1})^\top BM^{-1})= (\text{det}M)^2\text{det}(I_n+C)$
 \end{center}
 
- où $C ={^t}M^{-1}BM^{-1}$. La matrice $C$ est symétrique, positive car pour tout vecteur colonne $X$,
+ où $C =(M^\top)^{-1}BM^{-1}$. La matrice $C$ est symétrique, positive car pour tout vecteur colonne $X$,
  
  \begin{center}
- ${^t}XCX={^t}X{^t}(M^{-1})BM^{-1} X ={^t}(M^{-1}X)B(M^{-1}X)\geqslant 0$
+ $X^\top CX=X^\top(M^{-1})^\top BM^{-1} X =(M^{-1}X)^\top B(M^{-1}X)\geqslant 0$
  \end{center}
  
  
