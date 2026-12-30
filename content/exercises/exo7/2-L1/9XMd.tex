@@ -2,10 +2,11 @@
 \exo7id{710}
 \titre{exo7 710}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Calculs}
 \cpge{mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d, mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, bcpst2.polynomes.a}
@@ -17,5 +18,11 @@
 \question{
 Soient $a$ et $b$ deux r\'eels et $f (x) = (x-a)^n (x-b)^n$.
 Calculer $f^{ (n)}$ et en d\'eduire $\sum\limits_{k = 0}^n (C_n^k)^2$.
+}
+\reponse{
+ Pour $0\leq k\leq n$, $\left((x-a)^n\right)^{(k)}=\frac{n!}{(n-k)!}(x-a)^{n-k}$ et $\left((x-b)^n\right)^{(n-k)}=\frac{n!}{k!}(x-b)^k$. La formule de Leibniz donne
+ $$f^{(n)}(x)=\sum_{k=0}^{n}C_n^k\,\frac{n!}{(n-k)!}(x-a)^{n-k}\,\frac{n!}{k!}(x-b)^k=n!\sum_{k=0}^{n}\left(C_n^k\right)^2(x-a)^{n-k}(x-b)^k .$$
+ Prenons $b=a$. D'une part, $f^{(n)}(x)=n!\left(\sum_{k=0}^{n}\left(C_n^k\right)^2\right)(x-a)^n$. D'autre part, $f(x)=(x-a)^{2n}$, donc $f^{(n)}(x)=\frac{(2n)!}{n!}(x-a)^n$. En comparant,
+ $$\sum_{k=0}^{n}\left(C_n^k\right)^2=\frac{(2n)!}{(n!)^2}=C_{2n}^n .$$
 }
 }

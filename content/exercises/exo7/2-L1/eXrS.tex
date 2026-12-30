@@ -2,10 +2,11 @@
 \exo7id{3992}
 \titre{exo7 3992}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Fonctions convexes}
 \cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d, bcpst1.trigonometrie}
@@ -19,5 +20,12 @@ Soit $n \ge 3$ et $A_1A_2\dots A_n$ un polygone convexe à $n$ côtés inscrit
 dans un cercle fixé.
 
 Montrer que le périmètre de ce polygone est maximal si et seulement si le polygone est régulier.
+}
+\reponse{
+ Soient $O$ et $R$ le centre et le rayon du cercle. Notons $\theta_i\in\left]0,2\pi\right[$ la mesure de l'arc de cercle d'extrémités $A_i$ et $A_{i+1}$ (avec $A_{n+1}=A_1$) qui ne contient pas les autres sommets. Le polygone étant convexe, ces arcs recouvrent le cercle sans se chevaucher, donc $\sum_{i=1}^{n}\theta_i=2\pi$. La longueur de la corde est $A_iA_{i+1}=2R\sin\frac{\theta_i}{2}$, avec $\frac{\theta_i}{2}\in\left]0,\pi\right[$. Le périmètre est donc
+ $$p=2R\sum_{i=1}^{n}\sin\frac{\theta_i}{2}.$$
+ La fonction $\sin$ est strictement concave sur $[0,\pi]$, car sa dérivée seconde $-\sin$ est strictement négative sur $\left]0,\pi\right[$. L'inégalité de Jensen donne
+ $$\frac1n\sum_{i=1}^{n}\sin\frac{\theta_i}{2}\leq\sin\left(\frac1n\sum_{i=1}^{n}\frac{\theta_i}{2}\right)=\sin\frac\pi n,$$
+ avec égalité si et seulement si tous les $\theta_i$ sont égaux. Donc $p\leq2nR\sin\frac\pi n$, et le maximum est atteint si et seulement si $\theta_1=\dots=\theta_n=\frac{2\pi}{n}$, c'est-à-dire si le polygone est régulier.
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{3971}
 \titre{exo7 3971}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.derivabilite.d, pcsi.derivabilite.d, ptsi.derivabilite.d, bcpst1.derivees-primitives-integrales.a}
@@ -20,5 +21,18 @@ pas $0$, et $g(x) = f\left(\frac 1x \right)$.
 
 \'Etablir : $g^{(n)}(x) = (-1)^n\sum_{p=0}^{n-1}
            \frac {(n-1)(n-2)\dots(n-p)}{x^{2n-p}} C_n^p f^{(n-p)}\left(\frac 1x \right)$.
+}
+\reponse{
+ Posons $A_{n,p}=C_n^p\,(n-1)(n-2)\cdots(n-p)$ pour $0\leq p\leq n$ (produit égal à $1$ pour $p=0$, et $A_{n,n}=0$). Il s'agit de montrer par récurrence que
+ $$g^{(n)}(x)=(-1)^n\sum_{p=0}^{n}\frac{A_{n,p}}{x^{2n-p}}f^{(n-p)}\left(\frac1x\right).$$
+ \textbf{Pour} $n=1$, $g'(x)=-\frac{1}{x^2}f'\left(\frac1x\right)$ : la formule est vraie.
+
+ \textbf{Hérédité.} Dérivons un terme de la somme :
+ $$\frac{d}{dx}\left(x^{p-2n}f^{(n-p)}\left(\frac1x\right)\right)=-(2n-p)x^{p-2n-1}f^{(n-p)}\left(\frac1x\right)-x^{p-2n-2}f^{(n-p+1)}\left(\frac1x\right).$$
+ Dans $g^{(n+1)}(x)$, le terme $\frac{(-1)^{n+1}}{x^{2(n+1)-p}}f^{(n+1-p)}\left(\frac1x\right)$ provient donc du second morceau pour l'indice $p$ et du premier pour l'indice $p-1$. Son coefficient est
+ $$A_{n,p}+(2n+1-p)A_{n,p-1}.$$
+ Pour $p=0$, il vaut $1=A_{n+1,0}$. Pour $1\leq p\leq n$, on a $A_{n,p}=C_n^p\frac{(n-1)!\,(n-p)}{(n-p)!}$ et $A_{n,p-1}=C_n^{p-1}\frac{(n-1)!}{(n-p)!}$ avec $C_n^{p-1}=\frac{p}{n+1-p}C_n^p$. Le coefficient vaut donc
+ $$C_n^p\,\frac{(n-1)!}{(n-p)!}\times\frac{(n-p)(n+1-p)+p(2n+1-p)}{n+1-p}=C_n^p\,\frac{(n-1)!}{(n-p)!}\times\frac{n(n+1)}{n+1-p}.$$
+ Comme $C_n^p\frac{n+1}{n+1-p}=C_{n+1}^p$, on obtient $C_{n+1}^p\frac{n!}{(n-p)!}=C_{n+1}^p\,n(n-1)\cdots(n+1-p)=A_{n+1,p}$. La formule est vraie au rang $n+1$.
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{3974}
 \titre{exo7 3974}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, bcpst1.derivation.a, bcpst1.derivation.b}
@@ -18,5 +19,16 @@
 On pose $f(x) = \sin x - \frac {3x}\pi + \frac {4x^3}{\pi^3}$.
 Montrer que : $\forall\ x \ge 0,\ f(x) \ge 0$
 (chercher le signe de $f^{(4)}$).
+}
+\reponse{
+ On calcule
+ $$f'(x)=\cos x-\frac3\pi+\frac{12x^2}{\pi^3},\quad f''(x)=-\sin x+\frac{24x}{\pi^3},\quad f'''(x)=-\cos x+\frac{24}{\pi^3},\quad f^{(4)}(x)=\sin x .$$
+ On a $f(0)=f\left(\frac\pi2\right)=0$ et $f'\left(\frac\pi2\right)=0$.
+
+ \textbf{Sur} $[0,\pi]$. Comme $f^{(4)}\geq0$, $f'''$ est croissante, avec $f'''(0)=\frac{24}{\pi^3}-1<0$ et $f'''(\pi)>0$. Donc $f''$ décroît, puis croît. Comme $f''(0)=0$ et $f''(\pi)=\frac{24}{\pi^2}>0$, il existe $x_1\in\left]0,\pi\right[$ tel que $f''<0$ sur $\left]0,x_1\right[$ et $f''>0$ sur $\left]x_1,\pi\right]$. De plus $f''\left(\frac\pi2\right)=\frac{12}{\pi^2}-1>0$, donc $x_1<\frac\pi2$.
+
+ Ainsi $f'$ décroît sur $[0,x_1]$ et croît sur $[x_1,\pi]$. Comme $f'(0)=1-\frac3\pi>0$ et $f'(x_1)<f'\left(\frac\pi2\right)=0$, $f'$ s'annule en un point $c\in\left]0,x_1\right[$ et en $\frac\pi2$. Elle est positive sur $[0,c]$, négative sur $\left[c,\frac\pi2\right]$, positive sur $\left[\frac\pi2,\pi\right]$. Donc $f$ croît à partir de $f(0)=0$, puis décroît jusqu'à $f\left(\frac\pi2\right)=0$, puis croît : $f\geq0$ sur $[0,\pi]$.
+
+ \textbf{Sur} $\left[\pi,+\infty\right[$. Posons $u=\frac x\pi\geq1$. Comme $\sin x\geq-1$, $f(x)\geq4u^3-3u-1$. La dérivée $12u^2-3$ est positive pour $u\geq1$, et l'expression est nulle en $u=1$, donc $f(x)\geq0$.
 }
 }

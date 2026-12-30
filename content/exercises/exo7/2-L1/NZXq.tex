@@ -2,10 +2,11 @@
 \exo7id{3950}
 \titre{exo7 3950}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, mpsi-mp2i.derivabilite.d, pcsi.derivabilite.d, ptsi.derivabilite.d, bcpst1.derivation.b, bcpst1.derivation.a}
@@ -21,7 +22,28 @@ Soit $f:\R \to \R$ de classe $\mathcal{C}^\infty$ bornée.
     \item \question{Montrer que si une dérivée, $f^{(k)}$, $k\ge 2$, admet un nombre fini de zéros,
     alors les dérivées précédentes, $f^{(p)}$, $1\le p < k$, tendent vers $0$
     en $\pm\infty$.}
+    \reponse{
+     Raisonnons au voisinage de $+\infty$ ; le cas de $-\infty$ s'en déduit en considérant $x\mapsto f(-x)$.
+
+     \textbf{Existence de limites.} $f^{(k)}$ est continue et n'a qu'un nombre fini de zéros, donc elle garde un signe constant sur un intervalle $\left[A,+\infty\right[$. Alors $f^{(k-1)}$ est monotone sur cet intervalle, donc a une limite dans $\R\cup\{\pm\infty\}$ et garde un signe constant à partir d'un certain point. Par conséquent $f^{(k-2)}$ est monotone au voisinage de $+\infty$, et ainsi de suite. De proche en proche, chaque $f^{(p)}$, avec $0\leq p\leq k-1$, est monotone au voisinage de $+\infty$ et y a une limite, finie ou infinie.
+
+     \textbf{Ces limites sont nulles pour} $1\leq p\leq k-1$. Remarquons que si une fonction $g$ dérivable a une limite finie et si $g'$ a une limite $L$, alors $L=0$. En effet $g(x+1)-g(x)=g'(c_x)$ avec $x<c_x<x+1$ ; le membre de gauche tend vers $0$ et celui de droite vers $L$.
+
+     $f$ est bornée, donc sa limite est finie, et $f'\to0$ d'après la remarque. Cette limite étant finie, $f''\to0$, puis de proche en proche $f^{(p)}\to0$ pour $1\leq p\leq k-1$.
+    }
     \item \question{En déduire que pour tout $k \ge 2$, $f^{(k)}$ s'annule au
     moins $k-1$ fois sur $\R$.}
+    \reponse{
+     Si $f^{(k)}$ a une infinité de zéros, il n'y a rien à démontrer. Sinon, d'après la question 1, $f^{(p)}\to0$ en $\pm\infty$ pour $1\leq p\leq k-1$.
+
+     On utilise le théorème de Rolle sous la forme suivante : si $g$ est dérivable sur un intervalle ouvert, borné ou non, et a la même limite finie aux deux extrémités, alors $g'$ s'y annule. (Si $g$ n'est pas constante, elle prend deux fois une même valeur intermédiaire, et on applique le théorème de Rolle usuel.)
+
+     Montrons par récurrence sur $p$ que $f^{(p)}$ a au moins $p-1$ zéros, pour $2\leq p\leq k$.
+     \begin{itemize}
+     \item Pour $p=2$, $f'$ tend vers $0$ en $\pm\infty$, donc $f''$ s'annule au moins une fois.
+     \item Supposons que $f^{(p)}$, avec $2\leq p\leq k-1$, ait au moins $p-1$ zéros $z_1<\dots<z_{p-1}$. Comme $f^{(p)}\to0$ en $\pm\infty$, on applique le théorème sur les $p$ intervalles $\left]-\infty,z_1\right[$, $\left]z_1,z_2\right[$, ..., $\left]z_{p-1},+\infty\right[$ : $f^{(p+1)}$ a au moins $p$ zéros.
+     \end{itemize}
+     Pour $p=k$, $f^{(k)}$ s'annule au moins $k-1$ fois.
+    }
 \end{enumerate}
 }

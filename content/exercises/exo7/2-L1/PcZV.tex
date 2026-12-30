@@ -2,10 +2,11 @@
 \exo7id{3998}
 \titre{exo7 3998}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Fonctions convexes}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, mpsi-mp2i.convexite.a, bcpst1.fonctions-reelles-usuelles.a, bcpst1.derivation.a}
@@ -22,6 +23,22 @@ $\forall\ a,b \in \R \text{ tq } a < b,\ \exists!\ c \in ]a,b[ \text{ tq }
 \begin{enumerate}
     \item \question{Montrer que pour tout $a \in \R$, la fonction $b \longmapsto \frac {f(b)-f(a)}{b-a}$
 est monotone sur $]-\infty,a[$ et sur $]a,+\infty[$.}
+    \reponse{
+     Fixons $a$ et posons $\varphi_a(x)=\frac{f(x)-f(a)}{x-a}$ pour $x\neq a$. Cette fonction est continue sur $\left]a,+\infty\right[$. Montrons qu'elle y est injective.
+
+     Supposons $\varphi_a(x)=\varphi_a(y)=m$ avec $a<x<y$. La fonction $g:t\mapsto f(t)-mt$ prend la même valeur en $a$, $x$ et $y$. D'après le théorème de Rolle, il existe $c_1\in\left]a,x\right[$ et $c_2\in\left]x,y\right[$ tels que $f'(c_1)=f'(c_2)=m$. On a alors deux points distincts de $\left]a,y\right[$ où $f'$ vaut $\frac{f(y)-f(a)}{y-a}$, ce qui contredit l'unicité de $c$ pour le couple $(a,y)$.
+
+     Une fonction continue et injective sur un intervalle est strictement monotone, donc $\varphi_a$ est strictement monotone sur $\left]a,+\infty\right[$. Le raisonnement est identique sur $\left]-\infty,a\right[$.
+    }
     \item \question{En déduire que $f$ est strictement convexe ou strictement concave.}
+    \reponse{
+     Pour $x<y<z$, posons
+     $$D(x,y,z)=\varphi_x(z)-\varphi_x(y)=\frac{f(z)-f(x)}{z-x}-\frac{f(y)-f(x)}{y-x}.$$
+     D'après la question 1, $D(x,y,z)\neq0$. Or $D$ est continue sur l'ensemble $T=\{(x,y,z)\in\R^3\ :\ x<y<z\}$, qui est convexe. Si $D$ prenait deux valeurs de signes contraires en des points $M$ et $N$ de $T$, la fonction continue $t\mapsto D((1-t)M+tN)$ s'annulerait sur $[0,1]$ : c'est impossible. Donc $D$ garde un signe constant sur $T$.
+     \begin{itemize}
+     \item Si $D>0$, toutes les pentes issues d'un point sont strictement croissantes. Pour $x<y<z$, $\frac{f(y)-f(x)}{y-x}<\frac{f(z)-f(x)}{z-x}$, c'est-à-dire que le point de la courbe d'abscisse $y$ est strictement sous la corde : $f$ est strictement convexe.
+     \item Si $D<0$, de même, $f$ est strictement concave.
+     \end{itemize}
+    }
 \end{enumerate}
 }

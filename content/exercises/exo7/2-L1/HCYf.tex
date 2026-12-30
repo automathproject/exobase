@@ -2,10 +2,11 @@
 \exo7id{3993}
 \titre{exo7 3993}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Fonctions convexes}
 \cpge{mpsi-mp2i.convexite.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, bcpst1.fonctions-reelles-usuelles.c, bcpst1.derivation.a}
@@ -17,5 +18,14 @@
 \question{
 Soit $f : {\R} \to {\R^{+*}}$.
 Montrer que : ($\ln f$ est convexe) $\iff$ ($\forall\ \alpha > 0$, $f^\alpha$ est convexe).
+}
+\reponse{
+ \textbf{Sens direct.} Soit $\alpha>0$. La fonction $\alpha\ln f$ est convexe, et $\exp$ est convexe et croissante. Pour $x,y\in\R$ et $t\in[0,1]$, en posant $z=tx+(1-t)y$,
+ $$f^\alpha(z)=e^{\alpha\ln f(z)}\leq e^{t\alpha\ln f(x)+(1-t)\alpha\ln f(y)}\leq te^{\alpha\ln f(x)}+(1-t)e^{\alpha\ln f(y)}=tf^\alpha(x)+(1-t)f^\alpha(y).$$
+ Donc $f^\alpha$ est convexe.
+
+ \textbf{Réciproque.} On suppose $f^\alpha$ convexe pour tout $\alpha>0$. Avec les mêmes notations, $f^\alpha(z)\leq tf^\alpha(x)+(1-t)f^\alpha(y)$, donc
+ $$\frac{f^\alpha(z)-1}{\alpha}\leq t\,\frac{f^\alpha(x)-1}{\alpha}+(1-t)\,\frac{f^\alpha(y)-1}{\alpha}.$$
+ Or, pour $u>0$, $\frac{u^\alpha-1}{\alpha}=\frac{e^{\alpha\ln u}-1}{\alpha}\to\ln u$ quand $\alpha\to0^+$. En passant à la limite, $\ln f(z)\leq t\ln f(x)+(1-t)\ln f(y)$ : $\ln f$ est convexe.
 }
 }

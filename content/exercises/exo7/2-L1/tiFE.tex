@@ -2,10 +2,11 @@
 \exo7id{3942}
 \titre{exo7 3942}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a, bcpst1.derivation.b, bcpst1.derivation.a}
@@ -24,10 +25,22 @@ $\forall\ x \in {]a,b[},\ g'(x) \ne 0$.
 
       (Appliquer le théorème de Rolle à $f-\lambda g$, où $\lambda$ est un réel
       bien choisi)}
+    \reponse{
+     On a $g(b)\neq g(a)$ : sinon, le théorème de Rolle donnerait un point de $\left]a,b\right[$ où $g'$ s'annule. Posons $\lambda=\frac{f(b)-f(a)}{g(b)-g(a)}$ et $h=f-\lambda g$. Alors
+     $$h(b)-h(a)=f(b)-f(a)-\lambda\left(g(b)-g(a)\right)=0 .$$
+     D'après le théorème de Rolle, il existe $c\in\left]a,b\right[$ tel que $h'(c)=f'(c)-\lambda g'(c)=0$. Comme $g'(c)\neq0$, $\lambda=\frac{f'(c)}{g'(c)}$, ce qui est l'égalité demandée.
+    }
     \item \question{En déduire que si $\frac {f'(x)}{g'(x)} \to \ell$ lorsque $x\to {a^+}$, alors
       $\frac {f(x) - f(a)}{g(x)-g(a)} \to \ell$ lorsque $x\to {a^+}$
       (règle de l'Hospital).}
+    \reponse{
+     Pour $x\in\left]a,b\right]$, la question 1 appliquée sur $[a,x]$ donne $c_x\in\left]a,x\right[$ tel que $\frac{f(x)-f(a)}{g(x)-g(a)}=\frac{f'(c_x)}{g'(c_x)}$. Quand $x\to a^+$, $c_x\to a^+$ par encadrement, donc $\frac{f'(c_x)}{g'(c_x)}\to\ell$. D'où le résultat.
+    }
     \item \question{Application :
       déterminer $\lim_{x\to 0^+} \frac {\cos x - e^x}{(x+1)e^x - 1}$.}
+    \reponse{
+     Posons $f(x)=\cos x-e^x$ et $g(x)=(x+1)e^x-1$, avec $f(0)=g(0)=0$. On a $f'(x)=-\sin x-e^x$ et $g'(x)=(x+2)e^x$, qui ne s'annule pas sur $\left]0,1\right[$. Comme $\frac{f'(x)}{g'(x)}\to\frac{-1}{2}$ quand $x\to0^+$, la question 2 donne
+     $$\lim_{x\to0^+}\frac{\cos x-e^x}{(x+1)e^x-1}=-\frac12 .$$
+    }
 \end{enumerate}
 }

@@ -2,10 +2,11 @@
 \exo7id{3933}
 \titre{exo7 3933}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, bcpst1.fonctions-reelles-usuelles.a, bcpst1.derivees-primitives-integrales.a}
@@ -19,8 +20,27 @@ Soit $f:\R \to \R$ dérivable.
 }
 \begin{enumerate}
     \item \question{Que peut-on dire de $f'$ si on sait que $f$ est paire ? impaire ? périodique ?}
+    \reponse{
+     \begin{itemize}
+     \item Si $f$ est paire, en dérivant $f(-x)=f(x)$ on obtient $-f'(-x)=f'(x)$ : $f'$ est impaire.
+     \item Si $f$ est impaire, en dérivant $f(-x)=-f(x)$ on obtient $f'(-x)=f'(x)$ : $f'$ est paire.
+     \item Si $f$ est $T$-périodique, en dérivant $f(x+T)=f(x)$ on obtient $f'(x+T)=f'(x)$ : $f'$ est $T$-périodique.
+     \end{itemize}
+    }
     \item \question{Que peut-on dire de $f$ si on sait que $f'$ est paire ? impaire ? périodique ?}
+    \reponse{
+     \begin{itemize}
+     \item \textbf{Si $f'$ est impaire}, la fonction $x\mapsto f(x)-f(-x)$ a pour dérivée $f'(x)+f'(-x)=0$. Elle est constante et nulle en $0$ : $f$ est paire.
+     \item \textbf{Si $f'$ est paire}, la fonction $x\mapsto f(x)+f(-x)$ a pour dérivée $f'(x)-f'(-x)=0$. Elle est constante, égale à $2f(0)$ : $f-f(0)$ est impaire. La fonction $f$ elle-même n'est impaire que si $f(0)=0$.
+     \item \textbf{Si $f'$ est $T$-périodique}, $x\mapsto f(x+T)-f(x)$ a une dérivée nulle, donc est constante, égale à $C=f(T)-f(0)$. Posons $g(x)=f(x)-\frac CTx$. Alors $g(x+T)=f(x)+C-\frac CTx-C=g(x)$. Ainsi $f$ est la somme d'une fonction linéaire et d'une fonction $T$-périodique : $f(x)=\frac{f(T)-f(0)}{T}x+g(x)$.
+     \end{itemize}
+    }
     \item \question{Montrer que si $f'$ est $T$-périodique et $f(T) \ne f(0)$, alors $f$ n'a pas de
     période (on étudiera $f(nT)$ pour $n\in\N$).}
+    \reponse{
+     D'après la question 2, $f(x+T)=f(x)+C$ avec $C=f(T)-f(0)\neq0$. Par récurrence, $f(nT)=f(0)+nC$ pour $n\in\N$, donc $|f(nT)|\to+\infty$ : $f$ n'est pas bornée.
+
+     Or une fonction dérivable et périodique est continue, donc bornée sur un segment de longueur égale à une période, donc bornée sur $\R$. Ainsi $f$ n'a pas de période.
+    }
 \end{enumerate}
 }

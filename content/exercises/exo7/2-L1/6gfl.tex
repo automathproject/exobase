@@ -2,10 +2,11 @@
 \exo7id{732}
 \titre{exo7 732}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, bcpst1.derivation.b, bcpst1.limites-continuite.a}
@@ -17,5 +18,14 @@
 \question{
 Soit $f : \Rr^ + \rightarrow \Rr$ d\'erivable telle que $\lim\limits_{ + \infty}
 f' = l$. Montrer qu'alors $\lim\limits_{ + \infty} \dfrac{f (x)}x  = l$.
+}
+\reponse{
+ Supposons $l$ réel et soit $\varepsilon>0$. Il existe $A>0$ tel que $|f'(t)-l|\leq\varepsilon$ pour $t\geq A$. Pour $x>A$, le théorème des accroissements finis donne $c\in\left]A,x\right[$ tel que $f(x)-f(A)=(x-A)f'(c)$, donc
+ $$\left|f(x)-f(A)-l(x-A)\right|\leq\varepsilon(x-A)\leq\varepsilon x .$$
+ En divisant par $x$,
+ $$\left|\frac{f(x)}{x}-l\right|\leq\varepsilon+\frac{|f(A)-lA|}{x}.$$
+ Le dernier terme tend vers $0$ quand $x\to+\infty$ ($A$ est fixé), donc $\left|\frac{f(x)}{x}-l\right|\leq2\varepsilon$ pour $x$ assez grand. Ainsi $\frac{f(x)}{x}\to l$.
+
+ \textbf{Cas} $l=+\infty$. Pour tout $M>0$, il existe $A>0$ tel que $f'\geq M$ sur $\left[A,+\infty\right[$, donc $f(x)\geq f(A)+M(x-A)$ et $\frac{f(x)}{x}\geq\frac M2$ pour $x$ assez grand. Le résultat reste vrai, et de même pour $l=-\infty$.
 }
 }

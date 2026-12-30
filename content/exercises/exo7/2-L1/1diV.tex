@@ -2,10 +2,11 @@
 \exo7id{4001}
 \titre{exo7 4001}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Fonctions convexes}
 \cpge{mpsi-mp2i.convexite.a, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.limites-continuite.c, mp-mpi.suites-series-fonctions.a, pc.suites-series-fonctions.a, psi.suites-series-fonctions.a, pc.espaces-vectoriels-normes.f, psi.espaces-vectoriels-normes.f}
@@ -27,8 +28,38 @@ Soit $\varepsilon > 0$.
 
 On choisit un tel $p$, et on fixe une subdivision $(a_k)$ de $[a,b]$ telle
 que $a_k = a + k\frac {b-a}p$.}
+    \reponse{
+     La fonction $f$ est continue sur le segment $[a,b]$, donc uniformément continue (théorème de Heine) : il existe $\delta>0$ tel que $|x-y|\leq\delta$ entraîne $|f(x)-f(y)|\leq\varepsilon$. Il suffit de choisir $p\in\N^*$ tel que $\frac{b-a}{p}\leq\delta$. On peut supposer $p\geq2$, ce qu'on fera dans la suite.
+    }
     \item \question{Soit $t \in {[0,1]}$. Encadrer $f_n\bigl(ta_k + (1-t)a_{k+1}\bigr)$ par deux
       fonctions affines de t en utilisant la convexité de~$f_n$.}
+    \reponse{
+     Posons $x=ta_k+(1-t)a_{k+1}$, avec $0\leq k\leq p-1$.
+
+     \textbf{Majoration.} Par convexité, $f_n(x)\leq tf_n(a_k)+(1-t)f_n(a_{k+1})$.
+
+     \textbf{Minoration.} On utilise la croissance des pentes d'une fonction convexe, à l'aide d'un point voisin de la subdivision. Notons $h=\frac{b-a}{p}$.
+     \begin{itemize}
+     \item Si $k\geq1$, la pente sur $[a_{k-1},a_k]$ est inférieure ou égale à celle sur $[a_k,x]$. Comme $x-a_k=(1-t)h$,
+     $$f_n(x)\geq f_n(a_k)+(1-t)\left(f_n(a_k)-f_n(a_{k-1})\right).$$
+     \item Si $k=0$, on utilise $a_1$ et $a_2$. Comme $a_1-x=th$,
+     $$f_n(x)\geq f_n(a_1)-t\left(f_n(a_2)-f_n(a_1)\right).$$
+     \end{itemize}
+     Dans tous les cas, $f_n(x)$ est encadré par deux fonctions affines de $t$. (Pour $x=a_k$ dans le premier cas et $x=a_1$ dans le second, les pentes ne sont pas définies, mais les minorations sont des égalités.)
+    }
     \item \question{Montrer que la suite $(f_n)$ converge uniformément vers $f$.}
+    \reponse{
+     Les points $a_0,\dots,a_p$ sont en nombre fini et $f_n(a_j)\to f(a_j)$ pour chacun. Il existe donc $N$ tel que, pour $n\geq N$ et $0\leq j\leq p$, $|f_n(a_j)-f(a_j)|\leq\varepsilon$. Notons que $N$ ne dépend pas de $x$.
+
+     Soient $n\geq N$ et $x\in[a_k,a_{k+1}]$. D'après le choix de $p$, $f(a_k)$ et $f(a_{k+1})$ sont à distance au plus $\varepsilon$ de $f(x)$, et deux valeurs $f(a_j)$, $f(a_{j+1})$ consécutives sont à distance au plus $\varepsilon$.
+
+     \textbf{Majoration.} $f_n(x)\leq\max\left(f_n(a_k),f_n(a_{k+1})\right)\leq\max\left(f(a_k),f(a_{k+1})\right)+\varepsilon\leq f(x)+2\varepsilon$.
+
+     \textbf{Minoration.} Deux valeurs consécutives $f_n(a_j)$ et $f_n(a_{j+1})$ sont à distance au plus $3\varepsilon$. La question 2 donne donc, pour $k\geq1$,
+     $$f_n(x)\geq f_n(a_k)-3\varepsilon\geq f(a_k)-4\varepsilon\geq f(x)-5\varepsilon,$$
+     et de même pour $k=0$ avec $a_1$.
+
+     Ainsi $\sup_{x\in[a,b]}|f_n(x)-f(x)|\leq5\varepsilon$ pour $n\geq N$. Comme $\varepsilon$ est arbitraire, $(f_n)$ converge uniformément vers $f$.
+    }
 \end{enumerate}
 }

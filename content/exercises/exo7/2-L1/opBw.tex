@@ -2,10 +2,11 @@
 \exo7id{3944}
 \titre{exo7 3944}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.derivation.b, bcpst1.limites-continuite.c}
@@ -19,5 +20,12 @@ Soit $f : {[a,b]} \to {\R}$ dérivable telle que
 $f(a) = f(b) = 0$, et $f'(a) > 0$, $f'(b) > 0$.
 
 Montrer qu'il existe $c \in {]a,b[}$ tel que $f(c) = 0$, et $f'(c) \le 0$.
+}
+\reponse{
+ Comme $f(a)=0$ et $f'(a)>0$, le taux d'accroissement $\frac{f(x)}{x-a}$ est strictement positif pour $x>a$ assez proche de $a$ : il existe $\alpha\in\left]a,b\right[$ tel que $f>0$ sur $\left]a,\alpha\right]$. Comme $f(b)=0$ et $f'(b)>0$, $\frac{f(x)}{x-b}>0$ pour $x<b$ proche de $b$, donc $f(x)<0$ : il existe $\beta\in\left]\alpha,b\right[$ tel que $f(\beta)<0$.
+
+ D'après le théorème des valeurs intermédiaires, l'ensemble $Z=\{x\in[\alpha,\beta]\ :\ f(x)=0\}$ n'est pas vide. Soit $c=\inf Z$. Comme $f$ est continue, $f(c)=0$, et $c>\alpha$. Sur $\left[\alpha,c\right[$, $f$ ne s'annule pas et $f(\alpha)>0$, donc $f>0$.
+
+ Pour $x\in\left[\alpha,c\right[$, $\frac{f(x)-f(c)}{x-c}=\frac{f(x)}{x-c}<0$. En faisant tendre $x$ vers $c$, $f'(c)\leq0$. Le point $c\in\left]a,b\right[$ convient.
 }
 }

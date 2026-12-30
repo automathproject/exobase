@@ -2,6 +2,7 @@
 \exo7id{3979}
 \titre{exo7 3979}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
@@ -20,19 +21,33 @@ de~$]0,+\infty[$ sur~$]0,+\infty[$ telles que $f' = f^{-1}$.
 }
 \begin{enumerate}
     \item \question{Trouver un élément de~$E$ du type $x \mapsto c x^m$, où $c$ et $m$ sont réels.}
-    \item \question{Quelle est la limite en~$0$ de~$f$~?}
-    \item \question{Montrer que~$f$ est un $\mathcal{C}^\infty$ difféomorphisme de~$]0,+\infty[$ sur~$]0,+\infty[$.}
-    \item \question{Montrer que~$f$ admet un unique point fixe.}
-    \item \question{Soit~$g$ un deuxième élément de~$E$. Montrer que $g$ admet le même
-    point fixe que~$f$.}
-\reponse{
+    \reponse{
 $m=\frac{1+\sqrt5}2$, $c=m^{-1/m}$.
+
+En effet, $f(x)=cx^m$ est une bijection de $\left]0,+\infty\right[$ sur lui-même si et seulement si $c>0$ et $m\neq0$. Alors $f'(x)=cmx^{m-1}$ et $f^{-1}(x)=c^{-1/m}x^{1/m}$. L'égalité $f'=f^{-1}$ équivaut à $m-1=\frac1m$ et $cm=c^{-1/m}$. La seconde impose $m>0$, donc $m=\frac{1+\sqrt5}{2}$, racine positive de $m^2-m-1=0$. Comme $1+\frac1m=m$, elle s'écrit $c^m=\frac1m$, soit $c=m^{-1/m}$.
+    }
+    \item \question{Quelle est la limite en~$0$ de~$f$~?}
+    \reponse{
+Soit $f\in E$. Comme $f'=f^{-1}$ est à valeurs dans $\left]0,+\infty\right[$, $f$ est strictement croissante. C'est une bijection croissante de $\left]0,+\infty\right[$ sur $\left]0,+\infty\right[$, donc $\lim_{x\to0^+}f(x)=\inf f\left(\left]0,+\infty\right[\right)=0$. (De même, $f(x)\to+\infty$ en $+\infty$.)
+    }
+    \item \question{Montrer que~$f$ est un $\mathcal{C}^\infty$ difféomorphisme de~$]0,+\infty[$ sur~$]0,+\infty[$.}
+    \reponse{
+Montrons par récurrence que $f$ est de classe $\mathcal C^n$ pour tout $n\geq1$. C'est vrai pour $n=1$. Si $f$ est de classe $\mathcal C^n$, comme $f'=f^{-1}$ ne s'annule pas, $f^{-1}$ est aussi de classe $\mathcal C^n$. Donc $f'=f^{-1}$ est de classe $\mathcal C^n$, et $f$ est de classe $\mathcal C^{n+1}$.
+
+Ainsi $f$ est de classe $\mathcal C^\infty$, bijective, et sa dérivée ne s'annule pas : sa réciproque est aussi de classe $\mathcal C^\infty$. C'est un $\mathcal C^\infty$ difféomorphisme.
+    }
+    \item \question{Montrer que~$f$ admet un unique point fixe.}
+    \reponse{
 $f$ et $f'$ ont des limites nulles en $0^+$ et infinies en~$+\infty$
     donc $f(x) = o_{x\to0^+}(x)$ et $x = o_{x\to+\infty}(f(x))$,
     ce qui implique que $f(x)-x$ s'annule sur~$]0,+\infty[$.
     S'il y a deux points fixes, $a<b$, alors par le thm. des accroissements
     finis l'équation $f'(x) = 1$ admet une solution dans~$]0,a[$ et une dans~$]a,b[$,
     en contradiction avec la bijectivité de~$f' = f^{-1}$.
+    }
+    \item \question{Soit~$g$ un deuxième élément de~$E$. Montrer que $g$ admet le même
+    point fixe que~$f$.}
+    \reponse{
 On note~$a$ le point fixe de~$f$, $b$ celui de~$g$ et on suppose
     $a\ne b$, par exemple $a<b$. On a $g(x) < x$ pour $x\in{]0,b[}$ donc $g(a) < a=f(a)$.
     Par conséquent $g(x) < x \le f(x)$ si $x\in{[a,b[}$~; soit $]c,b[$ le plus grand
@@ -41,10 +56,10 @@ On note~$a$ le point fixe de~$f$, $b$ celui de~$g$ et on suppose
     croissantes, donc $g^{-1}(x) > f^{-1}(x)$ pour $x\in{]c,b[}$. Ainsi
     $g-f$ est strictement croissante sur~$]c,b[$ a une limite nulle en~$c^+$
     et est négative en~$b$, c'est absurde.
-    
+
     Remarque~: le point fixe est le nombre d'or~$m$. De plus, si $f$ et $g$
     sont deux éléments de~$E$ distincts alors $f-g$ n'est de signe constant
     sur aucun voisinage de~$m^-$ (même démonstration).
-}
+    }
 \end{enumerate}
 }

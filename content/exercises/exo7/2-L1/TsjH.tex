@@ -2,10 +2,11 @@
 \exo7id{712}
 \titre{exo7 712}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Calculs}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, bcpst1.derivees-primitives-integrales.a}
@@ -17,5 +18,14 @@
 \question{
 Calculer la d\'{e}riv\'{e}e de $x\rightarrow \ln \cos (\pi +\frac{x^{2}-1}{
 x^{2}+1}).$
+}
+\reponse{
+ Posons $u(x)=\frac{x^2-1}{x^2+1}=1-\frac{2}{x^2+1}$, qui est à valeurs dans $\left[-1,1\right[$. Comme $\cos(\pi+u)=-\cos u$ et $\cos u>0$ pour $|u|\leq1<\frac\pi2$, on a $\cos(\pi+u(x))<0$ pour tout $x$.
+
+ \textbf{Remarque.} Telle qu'elle est écrite, la fonction n'est donc définie en aucun point. Le calcul a un sens si l'on met une valeur absolue : on étudie $f(x)=\ln\left|\cos(\pi+u(x))\right|=\ln\cos u(x)$, définie et dérivable sur $\R$.
+
+ On a $u'(x)=\frac{2x(x^2+1)-2x(x^2-1)}{(x^2+1)^2}=\frac{4x}{(x^2+1)^2}$, donc
+ $$f'(x)=-u'(x)\tan u(x)=-\frac{4x}{(x^2+1)^2}\tan\left(\frac{x^2-1}{x^2+1}\right).$$
+ C'est aussi ce que donne le calcul formel sans valeur absolue, car $\tan(\pi+u)=\tan u$.
 }
 }

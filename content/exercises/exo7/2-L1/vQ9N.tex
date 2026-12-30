@@ -2,10 +2,11 @@
 \exo7id{3984}
 \titre{exo7 3984}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Fonctions convexes}
 \cpge{mpsi-mp2i.convexite.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, bcpst1.fonctions-reelles-usuelles.a}
@@ -16,6 +17,14 @@
 \contenu{
 \begin{enumerate}
     \item \question{Soit $f : {\R^+} \to {\R}$ convexe et bornée. Montrer que $f$ est décroissante.}
+    \reponse{
+     Supposons que $f$ ne soit pas décroissante : il existe $0\leq x<y$ tels que $f(x)<f(y)$. Posons $k=\frac{f(y)-f(x)}{y-x}>0$. Par croissance des pentes, pour $z>y$, $\frac{f(z)-f(y)}{z-y}\geq k$, donc $f(z)\geq f(y)+k(z-y)\to+\infty$. C'est impossible, car $f$ est bornée. Donc $f$ est décroissante.
+    }
     \item \question{Soit $f : {\R} \to {\R}$ convexe et bornée. Montrer que $f$ est constante.}
+    \reponse{
+     Pour tout $a\in\R$, la restriction de $f$ à $\left[a,+\infty\right[$ est convexe et bornée. D'après la question 1, appliquée à $x\mapsto f(a+x)$, elle est décroissante. Donc $f$ est décroissante sur $\R$.
+
+     La fonction $x\mapsto f(-x)$ est aussi convexe et bornée, donc décroissante, ce qui signifie que $f$ est croissante. À la fois croissante et décroissante, $f$ est constante.
+    }
 \end{enumerate}
 }

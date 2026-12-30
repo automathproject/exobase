@@ -2,10 +2,11 @@
 \exo7id{722}
 \titre{exo7 722}
 \auteur{bodin}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Théorème de Rolle et accroissements finis}
 \cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, bcpst1.derivation.b}
@@ -24,8 +25,19 @@ sur l'intervalle $[0,X]$.
 }
 \begin{enumerate}
     \item \question{Calculer ``$\theta$'' en fonction de $X$.}
+    \reponse{
+     Soit $X\neq0$. D'après la formule des accroissements finis, il existe $\theta\in\left]0,1\right[$ tel que $f(X)-f(0)=Xf'(\theta X)$, soit
+     $$bX+c\left(e^{\alpha X}-1\right)=X\left(b+c\alpha e^{\alpha\theta X}\right).$$
+     Comme $c\neq0$ et $\alpha X\neq0$, $e^{\alpha\theta X}=\frac{e^{\alpha X}-1}{\alpha X}$. Ce nombre est strictement positif (le numérateur et le dénominateur ont le même signe), donc
+     $$\theta=\frac{1}{\alpha X}\ln\frac{e^{\alpha X}-1}{\alpha X}.$$
+    }
     \item \question{En d\'eduire que
 $$x\mapsto \frac{1}{\alpha x}\ln \frac{e^{\alpha x}-1}{\alpha x}$$
 est born\'ee sur $\Rr$.}
+    \reponse{
+     D'après la question 1, pour tout $x\neq0$, l'expression $\frac{1}{\alpha x}\ln\frac{e^{\alpha x}-1}{\alpha x}$ est égale au nombre $\theta\in\left]0,1\right[$ associé à $X=x$. La fonction est donc bornée sur $\Rr^*$, à valeurs dans $\left]0,1\right[$.
+
+     En $0$, elle se prolonge par continuité. En effet, avec $u=\alpha x\to0$, $\ln\frac{e^u-1}{u}=\ln\left(1+\frac u2+o(u)\right)\sim\frac u2$, donc la limite est $\frac12$. La fonction prolongée est bornée sur $\Rr$.
+    }
 \end{enumerate}
 }

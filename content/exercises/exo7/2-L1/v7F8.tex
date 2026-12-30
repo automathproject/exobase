@@ -2,10 +2,11 @@
 \exo7id{736}
 \titre{exo7 736}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a, mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, bcpst1.derivation.a, bcpst1.derivation.b}
@@ -25,5 +26,16 @@ Montrer que si $\left| f^{\prime }(\omega )\right| <1,\exists \epsilon
 si et seulement si elle est stationnaire (i.e.\ $x_{n}=\omega $ \`{a} partir
 d'un certain rang). Que dire dans le cas $\left| f^{\prime }(\omega )\right|
 =1$ ?
+}
+\reponse{
+ \textbf{Cas} $|f'(\omega)|<1$. Soit $k$ tel que $|f'(\omega)|<k<1$. Comme $\left|\frac{f(x)-\omega}{x-\omega}\right|\to|f'(\omega)|$ quand $x\to\omega$, il existe $\epsilon>0$ tel que $|f(x)-\omega|\leq k|x-\omega|$ pour $x\in J=\left]\omega-\epsilon,\omega+\epsilon\right[$. En particulier $f(J)\subset J$. Si $x_0\in J$, alors, par récurrence, $x_n\in J$ et $|x_n-\omega|\leq k^n|x_0-\omega|\to0$ : la suite converge vers $\omega$.
+
+ \textbf{Cas} $|f'(\omega)|>1$. Si la suite est stationnaire en $\omega$, elle converge vers $\omega$. Réciproquement, supposons $x_n\to\omega$. Soit $k$ tel que $1<k<|f'(\omega)|$. Il existe $\epsilon>0$ tel que $|f(x)-\omega|\geq k|x-\omega|$ pour $|x-\omega|<\epsilon$, et il existe $N$ tel que $|x_n-\omega|<\epsilon$ pour $n\geq N$. Alors $|x_n-\omega|\geq k^{n-N}|x_N-\omega|$ pour $n\geq N$. Comme $k^{n-N}\to+\infty$ et que le membre de gauche est borné, $x_N=\omega$, et la suite est constante à partir du rang $N$.
+
+ \textbf{Cas} $|f'(\omega)|=1$. On ne peut rien dire en général. Prenons $\omega=0$.
+ \begin{itemize}
+ \item Pour $f(x)=\sin x$, $f'(0)=1$ et la suite converge toujours vers $0$ : après un terme, elle est dans $[-1,1]$, puis $(|x_n|)$ est décroissante et sa limite $\ell\in[0,1]$ vérifie $\sin\ell=\ell$, donc $\ell=0$.
+ \item Pour $f(x)=x+x^3$, $f'(0)=1$ et, si $x_0\neq0$, $(|x_n|)$ est strictement croissante : la suite ne converge pas vers $0$.
+ \end{itemize}
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{1224}
 \titre{exo7 1224}
 \auteur{legall}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Calculs}
 \cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, mpsi-mp2i.convexite.b, bcpst1.derivation.b}
@@ -18,5 +19,10 @@
 Soit $  g  $ une fonction $  2   $ fois d\' erivable sur $  [a,b]  $ telle que
 $  g(a)=g(b)=0  $ et $  g''(x)\leq 0  $ pour tout $  x\in ]a,b[  .$ Montrer que pour tout
 $  x\in ]a,b[  ,   g(x)\geq 0  .$
+}
+\reponse{
+ Supposons qu'il existe $x_0\in\left]a,b\right[$ tel que $g(x_0)<0$. D'après le théorème des accroissements finis sur $[a,x_0]$ et sur $[x_0,b]$, il existe $c_1\in\left]a,x_0\right[$ et $c_2\in\left]x_0,b\right[$ tels que
+ $$g'(c_1)=\frac{g(x_0)-g(a)}{x_0-a}=\frac{g(x_0)}{x_0-a}<0,\qquad g'(c_2)=\frac{g(b)-g(x_0)}{b-x_0}=\frac{-g(x_0)}{b-x_0}>0 .$$
+ Or $g''\leq0$ sur $\left]a,b\right[$, donc $g'$ est décroissante sur $\left]a,b\right[$. Comme $c_1<c_2$, on devrait avoir $g'(c_1)\geq g'(c_2)$ : c'est absurde. Donc $g(x)\geq0$ pour tout $x\in\left]a,b\right[$.
 }
 }

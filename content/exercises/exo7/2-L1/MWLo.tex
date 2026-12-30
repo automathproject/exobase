@@ -2,10 +2,11 @@
 \exo7id{708}
 \titre{exo7 708}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Calculs}
 \cpge{mpsi-mp2i.derivabilite.d, pcsi.derivabilite.d, ptsi.derivabilite.d, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a, bcpst1.derivation.a}
@@ -20,5 +21,16 @@ x \mapsto e^x \text{ si }x<0 \\
 x \mapsto ax^2 + bx + c \text{ sinon}
 \end{cases}$ \\
 D\'eterminer $a, b, c$ pour que $f$ soit $C^2$ (et $C^3$ ?).
+}
+\reponse{
+ $f$ est de classe $C^\infty$ sur $\left]-\infty,0\right[$ et sur $\left]0,+\infty\right[$. Il suffit d'étudier le raccord en $0$.
+ \begin{itemize}
+ \item Continuité : $\lim_{x\to0^-}e^x=1$, donc $c=1$.
+ \item Dérivée première : les limites à gauche et à droite sont $1$ et $b$, donc $b=1$.
+ \item Dérivée seconde : les limites sont $1$ et $2a$, donc $a=\frac12$.
+ \end{itemize}
+ Réciproquement, pour $a=\frac12$, $b=1$ et $c=1$, le théorème de prolongement de la dérivée, appliqué à $f$ puis à $f'$, montre que $f$ est de classe $C^2$ sur $\Rr$. Pour $x\geq0$, $f(x)=1+x+\frac{x^2}{2}$, développement limité de $e^x$ à l'ordre $2$.
+
+ \textbf{Classe} $C^3$ : c'est impossible. Il faudrait les mêmes valeurs de $a,b,c$, mais alors $f'''$ tend vers $1$ à gauche et vers $0$ à droite de $0$.
 }
 }

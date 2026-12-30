@@ -2,10 +2,11 @@
 \exo7id{3997}
 \titre{exo7 3997}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Fonctions convexes}
 \cpge{mpsi-mp2i.convexite.b, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a, bcpst1.derivation.a}
@@ -17,5 +18,20 @@
 \question{
 Soit $f : \R \to \R$ convexe dérivable, et $A = (a,b) \in \R^2$.
 \'Etudier le nombre maximal de tangentes à ${\cal C}_f$ passant par $A$.
+}
+\reponse{
+ La tangente au point d'abscisse $x$ passe par $A=(a,b)$ si et seulement si $d(x)=b$, où
+ $$d(x)=f(x)+f'(x)(a-x)$$
+ est l'ordonnée à l'abscisse $a$ de cette tangente.
+
+ \textbf{Si $b>f(a)$}, il n'y a pas de tangente passant par $A$, car la courbe d'une fonction convexe est au-dessus de ses tangentes : $d(x)\leq f(a)<b$.
+
+ \textbf{D'un même côté de $a$, il y a au plus une tangente.} Soient $x<y\leq a$. On a $f(y)\geq f(x)+f'(x)(y-x)$ et $f'(y)\geq f'(x)$, donc
+ $$d(y)=f(y)+f'(y)(a-y)\geq f(x)+f'(x)(y-x)+f'(x)(a-y)=d(x).$$
+ Si $d(x)=d(y)=b$, avec $y<a$, l'égalité impose $f'(x)=f'(y)$. Les deux tangentes passent par $A$ et ont la même pente : c'est la même droite. Le raisonnement est identique pour $a\leq x<y$.
+
+ \textbf{Si $b=f(a)$}, la tangente au point d'abscisse $a$ convient. Si une tangente en $x\neq a$ convient aussi, elle touche la courbe en $A$ tout en restant sous elle, donc elle a en $A$ la même pente que $f$ : c'est la tangente en $A$. Il y a exactement une tangente.
+
+ \textbf{Conclusion.} Il y a au plus \textbf{deux} tangentes passant par $A$. Ce maximum est atteint, par exemple, pour $f(x)=x^2$ et $b<a^2$ : l'équation $x^2+2x(a-x)=b$, soit $x^2-2ax+b=0$, a deux solutions distinctes.
 }
 }

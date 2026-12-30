@@ -2,10 +2,11 @@
 \exo7id{1227}
 \titre{exo7 1227}
 \auteur{legall}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Calculs}
 \cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a, bcpst1.derivation.a}
@@ -22,7 +23,21 @@ tel que, pour tout $x\in \Rr_+ ,$ on ait $\alpha f(x)\leq f''(x).$
 \begin{enumerate}
     \item \question{Montrer que $f'$ a une limite en $+\infty .$ Quelle est 
 la valeur de cette limite~?}
+    \reponse{
+     Comme $f''\geq\alpha f>0$, $f'$ est strictement croissante, donc elle a une limite $L\in\R\cup\{+\infty\}$ en $+\infty$.
+
+     \textbf{Si $L>0$}, il existe $m>0$ et $A$ tels que $f'\geq m$ sur $\left[A,+\infty\right[$, donc $f(x)\geq f(A)+m(x-A)\to+\infty$ : c'est impossible puisque $f$ est bornée.
+
+     \textbf{Si $L<0$}, de même, $f(x)\to-\infty$, ce qui est aussi impossible.
+
+     Donc $\displaystyle\lim_{+\infty}f'=0$.
+    }
     \item \question{Montrer que $f$ est d\'ecroissante et que $\displaystyle{ \lim 
 _{+\infty} f(x)=0}.$}
+    \reponse{
+     $f'$ est strictement croissante et tend vers $0$ en $+\infty$, donc $f'<0$ sur $\Rr_+$ : $f$ est (strictement) décroissante. Comme $f>0$, elle a une limite $m\geq0$ en $+\infty$, et $f\geq m$.
+
+     Si l'on avait $m>0$, alors $f''\geq\alpha f\geq\alpha m>0$, donc $f'(x)\geq f'(0)+\alpha mx\to+\infty$, ce qui contredit la question 1. Donc $m=0$, c'est-à-dire $\displaystyle\lim_{+\infty}f(x)=0$.
+    }
 \end{enumerate}
 }

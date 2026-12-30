@@ -2,10 +2,11 @@
 \exo7id{4002}
 \titre{exo7 4002}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Fonctions convexes}
 \cpge{mpsi-mp2i.convexite.a, mpsi-mp2i.convexite.b, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, bcpst1.derivation.a}
@@ -22,5 +23,20 @@ Montrer que $f$ est deux fois dérivable en $0$ et $f''(0) = c$
 
 (encadrer $f'(x)$ par les taux d'accroissements de $f$ entre $x - \varepsilon x$,
 $x$ et $x + \varepsilon x$).
+}
+\reponse{
+ Du développement limité on tire $f(0)=a$ et $f'(0)=b$. Il s'agit de montrer que $\frac{f'(x)-b}{x}\to c$ quand $x\to0$. Fixons $\varepsilon\in\left]0,1\right[$.
+
+ \textbf{Cas} $x>0$. Comme $f$ est convexe, $f'(x)$ est comprise entre les taux d'accroissement à gauche et à droite de $x$ :
+ $$\frac{f(x)-f(x-\varepsilon x)}{\varepsilon x}\leq f'(x)\leq\frac{f(x+\varepsilon x)-f(x)}{\varepsilon x}.$$
+ Avec le développement limité, $\varepsilon$ étant fixé,
+ $$\frac{f(x+\varepsilon x)-f(x)}{\varepsilon x}=b+\frac c2\times\frac{(1+\varepsilon)^2-1}{\varepsilon}\,x+o(x)=b+c\left(1+\frac\varepsilon2\right)x+o(x),$$
+ et de même le minorant vaut $b+c\left(1-\frac\varepsilon2\right)x+o(x)$. Donc
+ $$c\left(1-\frac\varepsilon2\right)+o(1)\leq\frac{f'(x)-b}{x}\leq c\left(1+\frac\varepsilon2\right)+o(1).$$
+ Pour $x>0$ assez petit, on a donc $\left|\frac{f'(x)-b}{x}-c\right|\leq\frac{|c|\varepsilon}{2}+\varepsilon$. Comme $\varepsilon$ est arbitraire, $\frac{f'(x)-b}{x}\to c$ quand $x\to0^+$.
+
+ \textbf{Cas} $x<0$. On applique ce qui précède à $x\mapsto f(-x)$, qui est convexe et a pour développement $a-bx+\frac{cx^2}{2}+o(x^2)$.
+
+ Ainsi $f'$ est dérivable en $0$ et $f''(0)=c$.
 }
 }

@@ -2,6 +2,7 @@
 \exo7id{3999}
 \titre{exo7 3999}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
@@ -22,6 +23,9 @@ existe.
 }
 \begin{enumerate}
     \item \question{Si $f$ est de classe $\mathcal{C}^2$, calculer $D^2f(x)$.}
+    \reponse{
+Si $f$ est de classe $\mathcal C^2$, la formule de Taylor-Young donne $f(x\pm h)=f(x)\pm hf'(x)+\frac{h^2}{2}f''(x)+o(h^2)$. En ajoutant, $f(x+h)+f(x-h)-2f(x)=h^2f''(x)+o(h^2)$, donc $D^2f(x)=f''(x)$.
+    }
     \item \question{Soit $f$ quelconque et $a < b < c$ tels que
       $f(a) = f(b) = f(c)$.
 
@@ -30,13 +34,27 @@ existe.
 
 
 On suppose à présent que : $\forall\ x \in \R, D^2f(x) \ge 0$.}
+    \reponse{
+Prendre $x$ tel que $f(x)$ soit maximal.
+
+Plus précisément, $f$ est continue sur $[a,c]$, donc y atteint son maximum $M$. Si $M>f(a)=f(c)$, il est atteint en un point $x\in\left]a,c\right[$. Si $M=f(a)$, il est atteint en $x=b\in\left]a,c\right[$, puisque $f(b)=f(a)$. Dans les deux cas, pour $h$ assez petit, $f(x+h)\leq f(x)$ et $f(x-h)\leq f(x)$, donc $\frac{f(x+h)+f(x-h)-2f(x)}{h^2}\leq0$. À la limite, $D^2f(x)\leq0$.
+    }
     \item \question{Soient $a < b < c$ et
       $P$ le polynôme de degré inférieur ou égal à 2 coïncidant avec $f$
       aux points $a,b,c$. Montrer que $P'' \ge 0$.}
+    \reponse{
+La fonction $g=f-P$ est continue, s'annule en $a$, $b$ et $c$, et $D^2g=D^2f-P''$ existe en tout point, d'après la question 1 appliquée à $P$. La question 2 donne $x\in\left]a,c\right[$ tel que $D^2g(x)\leq0$, soit $P''\geq D^2f(x)\geq0$. (La fonction $P''$ est constante, car $P$ est de degré au plus $2$.)
+    }
     \item \question{Calculer $P''$ en fonction de $a,b,c$ et $f(a),f(b),f(c)$.
       En déduire que $f$ est convexe.}
-\reponse{
-Prendre $x$ tel que $f(x)$ soit maximal.
-}
+    \reponse{
+Le polynôme de Lagrange est
+$$P(X)=f(a)\frac{(X-b)(X-c)}{(a-b)(a-c)}+f(b)\frac{(X-a)(X-c)}{(b-a)(b-c)}+f(c)\frac{(X-a)(X-b)}{(c-a)(c-b)},$$
+donc
+$$P''=2\left(\frac{f(a)}{(b-a)(c-a)}-\frac{f(b)}{(b-a)(c-b)}+\frac{f(c)}{(c-a)(c-b)}\right).$$
+D'après la question 3, $P''\geq0$. En multipliant par $\frac12(b-a)(c-b)>0$, on obtient, pour tous $a<b<c$,
+$$f(b)\leq\frac{c-b}{c-a}f(a)+\frac{b-a}{c-a}f(c).$$
+Le second membre est l'ordonnée, à l'abscisse $b$, de la corde joignant les points d'abscisses $a$ et $c$. La courbe est donc sous ses cordes : $f$ est convexe.
+    }
 \end{enumerate}
 }

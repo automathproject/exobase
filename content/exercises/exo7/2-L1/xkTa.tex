@@ -2,10 +2,11 @@
 \exo7id{3960}
 \titre{exo7 3960}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.limites-continuite.c, bcpst1.derivation.a}
@@ -17,5 +18,14 @@
 \question{
 Soit $f : {[0,1]} \to  {[0,1]}$ dérivable telle que $f\circ f = f$.
 Montrer que $f$ est constante ou bien $f = \text{id}_{[0,1]}$.
+}
+\reponse{
+ $f$ est continue sur $[0,1]$, donc $f([0,1])$ est un segment $[\alpha,\beta]\subset[0,1]$. Si $y\in[\alpha,\beta]$, $y=f(x)$ pour un certain $x$, donc $f(y)=f(f(x))=f(x)=y$ : la restriction de $f$ à $[\alpha,\beta]$ est l'identité.
+
+ \textbf{Si $\alpha=\beta$}, $f$ est constante.
+
+ \textbf{Si $\alpha<\beta$}, montrons que $\alpha=0$. Comme $f(x)=x$ sur $[\alpha,\beta]$, la dérivée à droite de $f$ en $\alpha$ vaut $1$, donc $f'(\alpha)=1$. Supposons $\alpha>0$. Pour $x\in\left[0,\alpha\right[$, $f(x)\geq\alpha=f(\alpha)$, donc $\frac{f(x)-f(\alpha)}{x-\alpha}\leq0$, et à la limite $f'(\alpha)\leq0$ : c'est absurde. Donc $\alpha=0$. On montre de même que $\beta=1$ : si $\beta<1$, $f(x)\leq\beta$ pour $x>\beta$ donne $f'(\beta)\leq0$, alors que $f'(\beta)=1$.
+
+ Dans ce cas, $f$ est l'identité sur $[0,1]$.
 }
 }

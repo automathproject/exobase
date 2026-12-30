@@ -2,10 +2,11 @@
 \exo7id{726}
 \titre{exo7 726}
 \auteur{bodin}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Théorème de Rolle et accroissements finis}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.derivabilite.e, pcsi.derivabilite.f, ptsi.derivabilite.e, bcpst1.suites-reelles, bcpst1.limites-continuite.b, bcpst2.series-reelles}
@@ -22,5 +23,17 @@ $$
 $$
 En d\'eduire la limite
 $$\lim_{n\rightarrow\infty}\sum_{p=1}^{n}\frac{1}{p^\alpha}.$$
+}
+\reponse{
+ \textbf{Remarque.} Les inégalités de l'énoncé sont écrites dans le mauvais sens : pour $\alpha=\frac12$ et $n=1$, on aurait $\frac{1}{2\sqrt2}\geq\sqrt2-1\geq\frac12$, ce qui est faux. On démontre, pour $n\geq1$,
+ $$\frac{\alpha}{(n+1)^{1-\alpha}}\leq(n+1)^\alpha-n^\alpha\leq\frac{\alpha}{n^{1-\alpha}}.$$
+
+ \textbf{Démonstration.} La fonction $g:t\mapsto t^\alpha$ est continue sur $[n,n+1]$ et dérivable, avec $g'(t)=\frac{\alpha}{t^{1-\alpha}}$. D'après le théorème des accroissements finis, il existe $c\in\left]n,n+1\right[$ tel que $(n+1)^\alpha-n^\alpha=\frac{\alpha}{c^{1-\alpha}}$. Comme $1-\alpha>0$, $n^{1-\alpha}<c^{1-\alpha}<(n+1)^{1-\alpha}$, d'où l'encadrement.
+
+ \textbf{Limite.} Pour faire apparaître $\frac{1}{p^\alpha}$, on applique l'inégalité de droite à $1-\alpha\in\left]0,1\right[$ au lieu de $\alpha$ :
+ $$(p+1)^{1-\alpha}-p^{1-\alpha}\leq\frac{1-\alpha}{p^\alpha}.$$
+ En sommant pour $p$ de $1$ à $n$,
+ $$\sum_{p=1}^{n}\frac{1}{p^\alpha}\geq\frac{(n+1)^{1-\alpha}-1}{1-\alpha}\xrightarrow[n\to\infty]{}+\infty .$$
+ La limite cherchée est donc $+\infty$.
 }
 }

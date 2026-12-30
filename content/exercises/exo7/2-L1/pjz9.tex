@@ -2,10 +2,11 @@
 \exo7id{730}
 \titre{exo7 730}
 \auteur{bodin}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, bcpst1.developpements-limites.a, bcpst1.limites-continuite.b}
@@ -27,5 +28,22 @@ $$
 $$
 \lim_{x\rightarrow 0}\ \  x^2\left( \exp \frac{1}{x} - \exp\frac{1}{x+1}  \right).
 $$
+}
+\reponse{
+ \textbf{Première limite.} $\cos u-1\sim-\frac{u^2}{2}$ avec $u=x^4$, donc
+ $$\frac{\cos(x^4)-1}{x^4e^x}\sim-\frac{x^8}{2x^4}=-\frac{x^4}{2}\xrightarrow[x\to0]{}0 .$$
+
+ \textbf{Deuxième limite} ($b\neq0$). $\ln\cos u=\ln\left(1+(\cos u-1)\right)\sim\cos u-1\sim-\frac{u^2}{2}$ en $0$. Donc, si $a\neq0$,
+ $$\frac{\ln\cos ax}{\ln\cos bx}\sim\frac{-\frac{a^2x^2}{2}}{-\frac{b^2x^2}{2}}=\frac{a^2}{b^2}.$$
+ La limite est $\dfrac{a^2}{b^2}$, et cela reste vrai si $a=0$.
+
+ \textbf{Troisième limite.} En $0$, $x^2\exp\frac{1}{x+1}\to0$.
+ \begin{itemize}
+ \item Si $x\to0^+$, avec $t=\frac1x\to+\infty$, $x^2\exp\frac1x=\frac{e^t}{t^2}\to+\infty$. L'expression tend vers $+\infty$.
+ \item Si $x\to0^-$, $\exp\frac1x\to0$, et l'expression tend vers $0$.
+ \end{itemize}
+ Il n'y a donc pas de limite en $0$.
+
+ \textbf{Remarque.} Si l'on cherche la limite en $+\infty$, le théorème des accroissements finis donne $\exp\frac1x-\exp\frac{1}{x+1}=\frac{e^{c}}{x(x+1)}$ avec $\frac{1}{x+1}<c<\frac1x$, et la limite est $1$.
 }
 }

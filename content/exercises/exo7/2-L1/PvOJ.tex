@@ -2,10 +2,11 @@
 \exo7id{707}
 \titre{exo7 707}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Calculs}
 \cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a, bcpst1.limites-continuite.c, bcpst1.derivation.a, bcpst1.developpements-limites.b}
@@ -19,6 +20,20 @@ Prolonger par continuit\'e en $0$ et \'etudier la d\'erivabilt\'e de
 }
 \begin{enumerate}
     \item \question{$f (x) = \sqrt{x} \ln x$.}
+    \reponse{
+     Quand $x\to0^+$, $\sqrt x\ln x\to0$ par croissances comparées : on prolonge $f$ par $f(0)=0$.
+
+     Sur $\left]0,+\infty\right[$, $f$ est dérivable et
+     $$f'(x)=\frac{\ln x}{2\sqrt x}+\frac{\sqrt x}{x}=\frac{\ln x+2}{2\sqrt x}.$$
+     En $0$, $\frac{f(x)-f(0)}{x}=\frac{\ln x}{\sqrt x}\to-\infty$ : $f$ n'est pas dérivable en $0$. Sa courbe y admet une demi-tangente verticale, dirigée vers le bas.
+    }
     \item \question{$g (x) = \dfrac{e^x-1}{\sqrt x}$.}
+    \reponse{
+     Quand $x\to0^+$, $e^x-1\sim x$, donc $g(x)\sim\sqrt x\to0$ : on prolonge $g$ par $g(0)=0$.
+
+     Sur $\left]0,+\infty\right[$, $g$ est dérivable et
+     $$g'(x)=\frac{e^x\sqrt x-\frac{e^x-1}{2\sqrt x}}{x}=\frac{(2x-1)e^x+1}{2x\sqrt x}.$$
+     En $0$, $\frac{g(x)-g(0)}{x}\sim\frac{1}{\sqrt x}\to+\infty$ : $g$ n'est pas dérivable en $0$. Sa courbe y admet une demi-tangente verticale, dirigée vers le haut.
+    }
 \end{enumerate}
 }

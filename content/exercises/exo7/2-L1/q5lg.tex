@@ -2,10 +2,11 @@
 \exo7id{3996}
 \titre{exo7 3996}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Fonctions convexes}
 \cpge{mpsi-mp2i.convexite.b, mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, bcpst1.derivation.b, bcpst1.suites-reelles}
@@ -19,10 +20,30 @@ Soit $f : {[0,+\infty[} \to {\R}$ concave, dérivable, croissante.
 }
 \begin{enumerate}
     \item \question{Montrer que : $\forall\ x\ge 1,\ f(x+1)-f(x) \le f'(x) \le f(x)-f(x-1)$.}
+    \reponse{
+     Soit $x\geq1$. D'après le théorème des accroissements finis, il existe $c\in\left]x,x+1\right[$ et $d\in\left]x-1,x\right[$ tels que $f(x+1)-f(x)=f'(c)$ et $f(x)-f(x-1)=f'(d)$. Comme $f$ est concave, $f'$ est décroissante. Or $d<x<c$, donc
+     $$f(x+1)-f(x)=f'(c)\leq f'(x)\leq f'(d)=f(x)-f(x-1).$$
+    }
     \item \question{On pose : $\begin{cases} u_n = f'(1) + f'(2) + \dots + f'(n) - f(n) \cr
                        v_n = f'(1) + f'(2) + \dots + f'(n) - f(n+1).\cr\end{cases}$
     Montrer que ces suites convergent.}
+    \reponse{
+     \textbf{Suite} $(u_n)$. $u_{n+1}-u_n=f'(n+1)-\left(f(n+1)-f(n)\right)\leq0$, d'après la question 1 avec $x=n+1$ : la suite est décroissante.
+
+     \textbf{Suite} $(v_n)$. $v_{n+1}-v_n=f'(n+1)-\left(f(n+2)-f(n+1)\right)\geq0$, d'après la même question : la suite est croissante.
+
+     De plus $u_n-v_n=f(n+1)-f(n)\geq0$, car $f$ est croissante. Donc $v_1\leq v_n\leq u_n\leq u_1$ : $(u_n)$ est décroissante et minorée, $(v_n)$ est croissante et majorée. Les deux suites convergent. (Leurs limites diffèrent de $\lim f'$, qui peut être non nulle : elles ne sont pas toujours adjacentes.)
+    }
     \item \question{On prend $f(x) = \ln x$. Soit $\gamma = \lim_{n\to\infty} u_n$
     (constante d'Euler). Calculer $\gamma$ à $10^{-2}$ près.}
+    \reponse{
+     La fonction $\ln$ n'est pas définie en $0$, mais les inégalités de la question 1 restent vraies pour $x>1$, et la première pour $x\geq1$ : c'est tout ce qui a servi. Ici
+     $$u_n=1+\frac12+\dots+\frac1n-\ln n,\qquad v_n=1+\frac12+\dots+\frac1n-\ln(n+1),$$
+     et $u_n-v_n=\ln\left(1+\frac1n\right)\to0$ : les suites sont adjacentes, et $v_n\leq\gamma\leq u_n$.
+
+     Le milieu $\frac{u_n+v_n}{2}$ approche $\gamma$ à $\frac12\ln\left(1+\frac1n\right)\leq\frac{1}{2n}$ près. Il suffit de prendre $n=50$ pour une précision de $10^{-2}$ :
+     $$u_{50}\approx4{,}4992-3{,}9120=0{,}5872,\qquad v_{50}\approx4{,}4992-3{,}9318=0{,}5674 .$$
+     Donc $0{,}567\leq\gamma\leq0{,}588$, et $\gamma\approx0{,}577$ à $10^{-2}$ près.
+    }
 \end{enumerate}
 }

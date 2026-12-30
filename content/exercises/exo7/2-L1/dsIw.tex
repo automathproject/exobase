@@ -2,10 +2,11 @@
 \exo7id{3990}
 \titre{exo7 3990}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Fonctions convexes}
 \cpge{mpsi-mp2i.convexite.a, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c}
@@ -19,5 +20,12 @@ Soit $f : {[a,b]} \to {\R}$ continue telle que :
 $\forall\ x,y \in {[a,b]},\ f\left(\frac {x+y}2\right) \le \frac {f(x) + f(y)}2$.
 
 Montrer que $f$ est convexe.
+}
+\reponse{
+ Supposons, par l'absurde, que $f$ ne soit pas convexe. Il existe $x<y$ dans $[a,b]$ et un point de $\left]x,y\right[$ où $f$ est strictement au-dessus de sa corde sur $[x,y]$. Soit $L$ la fonction affine qui coïncide avec $f$ en $x$ et $y$, et $g=f-L$. Alors $g$ est continue, $g(x)=g(y)=0$ et $g$ vérifie la même inégalité que $f$, car $L\left(\frac{s+t}{2}\right)=\frac{L(s)+L(t)}{2}$.
+
+ Soit $M=\max_{[x,y]}g>0$. L'ensemble $\{t\in[x,y]\ :\ g(t)=M\}$ est fermé et non vide : soit $c$ son plus petit élément. Comme $g(x)=g(y)=0<M$, $c\in\left]x,y\right[$. Choisissons $h>0$ tel que $c-h$ et $c+h$ soient dans $[x,y]$. Alors $g(c-h)<M$ par définition de $c$, et $g(c+h)\leq M$, donc
+ $$M=g(c)\leq\frac{g(c-h)+g(c+h)}{2}<M,$$
+ ce qui est absurde. Donc $f$ est convexe.
 }
 }

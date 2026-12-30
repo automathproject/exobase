@@ -2,10 +2,11 @@
 \exo7id{735}
 \titre{exo7 735}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a, bcpst1.derivation.a}
@@ -19,5 +20,14 @@ Trouver les fonctions $f:{\Rr\rightarrow \Rr}$ d\'{e}rivables en $0 $  telles qu
 $$\exists \lambda \in {\Rr}^{+}-\{1\},\forall x\in {\Rr},f(\lambda
 x)=\lambda f(x).
 $$
+}
+\reponse{
+ \textbf{Cas $\lambda>0$, $\lambda\neq1$.} Pour $x=0$, $f(0)=\lambda f(0)$, donc $f(0)=0$. L'égalité $f(\lambda x)=\lambda f(x)$, appliquée à $\frac x\lambda$, donne aussi $f\left(\frac x\lambda\right)=\frac1\lambda f(x)$ : quitte à remplacer $\lambda$ par $\frac1\lambda$, on suppose $0<\lambda<1$. Par récurrence, $f(\lambda^nx)=\lambda^nf(x)$ pour $n\in\Nn$. Donc, pour $x\neq0$,
+ $$\frac{f(x)}{x}=\frac{f(\lambda^nx)}{\lambda^nx}=\frac{f(\lambda^nx)-f(0)}{\lambda^nx-0}\xrightarrow[n\to+\infty]{}f'(0),$$
+ puisque $\lambda^nx\to0$. Le membre de gauche ne dépend pas de $n$, donc $f(x)=xf'(0)$ pour tout $x$.
+
+ Réciproquement, toute fonction linéaire $f:x\mapsto ax$ convient. Les solutions sont donc les \textbf{fonctions linéaires}.
+
+ \textbf{Cas $\lambda=0$.} L'énoncé, pris à la lettre, autorise cette valeur. La condition se réduit alors à $f(0)=0$, et toute fonction dérivable en $0$ et nulle en $0$ convient. Le cas intéressant est donc $\lambda>0$.
 }
 }

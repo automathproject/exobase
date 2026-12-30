@@ -2,10 +2,11 @@
 \exo7id{3981}
 \titre{exo7 3981}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Fonctions convexes}
 \cpge{mpsi-mp2i.convexite.a, mpsi-mp2i.determinants.d, pcsi.calcul-matriciel-systemes-lineaires.d, ptsi.calcul-matriciel-systemes-lineaires.d, mpsi-mp2i.determinants.e, pcsi.determinants.d, bcpst1.derivation.a}
@@ -17,5 +18,14 @@
 \question{
 Soit $f : \R \to \R$ convexe et $x < y < z$.
 Montrer que $\begin{vmatrix} 1 &x &f(x) \cr 1 &y &f(y) \cr 1 &z &f(z) \cr\end{vmatrix} > 0$.
+}
+\reponse{
+ En retranchant la première ligne aux deux autres, puis en développant selon la première colonne,
+ $$D=\begin{vmatrix}1&x&f(x)\\1&y&f(y)\\1&z&f(z)\end{vmatrix}=(y-x)\left(f(z)-f(x)\right)-(z-x)\left(f(y)-f(x)\right),$$
+ soit
+ $$D=(y-x)(z-x)\left(\frac{f(z)-f(x)}{z-x}-\frac{f(y)-f(x)}{y-x}\right).$$
+ On a $(y-x)(z-x)>0$. Comme $f$ est convexe, ses pentes issues de $x$ sont croissantes, et comme $y<z$, la parenthèse est positive ou nulle. Donc $D\geq0$.
+
+ \textbf{Remarque.} L'inégalité stricte de l'énoncé demande que $f$ soit \textbf{strictement} convexe : la parenthèse est alors strictement positive. Pour une fonction affine, qui est convexe, les trois points sont alignés et $D=0$.
 }
 }

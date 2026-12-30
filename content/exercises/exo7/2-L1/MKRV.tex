@@ -2,10 +2,11 @@
 \exo7id{3948}
 \titre{exo7 3948}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, bcpst1.derivation.b, bcpst1.limites-continuite.a}
@@ -17,5 +18,12 @@
 \question{
 Soit $f : {[a,+\infty[} \to \R$ dérivable telle que $f(x) \to f(a)$ lorsque $x\to {+\infty}$.
 Montrer qu'il existe $x \in {]a,+\infty[}$ tel que $f'(x) = 0$.
+}
+\reponse{
+ Si $f$ est constante, tout $x>a$ convient. Sinon, il existe $x_0>a$ tel que $f(x_0)\neq f(a)$. Soit $m$ un réel strictement compris entre $f(a)$ et $f(x_0)$.
+
+ La fonction $f$ est continue. Le théorème des valeurs intermédiaires sur $[a,x_0]$ donne $\alpha\in\left]a,x_0\right[$ tel que $f(\alpha)=m$. Comme $f(x)\to f(a)$ en $+\infty$, il existe $x_1>x_0$ tel que $f(x_1)$ soit du même côté de $m$ que $f(a)$ ; le même théorème sur $[x_0,x_1]$ donne $\beta\in\left]x_0,x_1\right[$ tel que $f(\beta)=m$.
+
+ Le théorème de Rolle sur $[\alpha,\beta]$ donne alors $x\in\left]\alpha,\beta\right[$, donc $x>a$, tel que $f'(x)=0$.
 }
 }

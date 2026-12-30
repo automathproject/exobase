@@ -2,10 +2,11 @@
 \exo7id{3956}
 \titre{exo7 3956}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, bcpst1.derivation.a, bcpst1.limites-continuite.b}
@@ -19,8 +20,23 @@ On veut calculer $\ell = \lim_{n \to \infty} \frac 1{n+1} + \dots + \frac 1{2n}$
 }
 \begin{enumerate}
     \item \question{Montrer l'existence de $\ell$.}
+    \reponse{
+     Posons $u_n=\sum_{k=n+1}^{2n}\frac1k$. En passant de $n$ à $n+1$, on perd le terme $\frac{1}{n+1}$ et on gagne $\frac{1}{2n+1}+\frac{1}{2n+2}$, donc
+     $$u_{n+1}-u_n=\frac{1}{2n+1}+\frac{1}{2n+2}-\frac{1}{n+1}=\frac{1}{2n+1}-\frac{1}{2n+2}>0 .$$
+     La suite est croissante. Elle est majorée, car elle est la somme de $n$ termes inférieurs à $\frac1n$, donc $u_n\leq1$. Elle converge vers un réel $\ell$.
+    }
     \item \question{Soit $f : {[0,+\infty[} \to \R$ dérivable telle que $f(0) = 0$.
       Montrer que $f\left(\frac 1{n+1}\right) + \dots + f\left(\frac 1{2n}\right) \to \ell f'(0)$ lorsque $n\to \infty$.}
+    \reponse{
+     Comme $f$ est dérivable en $0$ et $f(0)=0$, $f(x)=xf'(0)+x\varepsilon(x)$ avec $\varepsilon(x)\to0$ quand $x\to0$. Donc
+     $$\sum_{k=n+1}^{2n}f\left(\frac1k\right)=f'(0)\,u_n+\sum_{k=n+1}^{2n}\frac1k\,\varepsilon\left(\frac1k\right).$$
+     Soit $\eta>0$. Pour $n$ assez grand, $\left|\varepsilon\left(\frac1k\right)\right|\leq\eta$ pour tout $k>n$, donc la dernière somme est majorée en valeur absolue par $\eta\,u_n\leq\eta$. Elle tend vers $0$, et la somme étudiée tend vers $\ell f'(0)$.
+    }
     \item \question{On prend $f(x) = \ln(1+x)$. Déterminer $\ell$.}
+    \reponse{
+     Pour $f(x)=\ln(1+x)$, $f(0)=0$ et $f'(0)=1$. La somme est télescopique :
+     $$\sum_{k=n+1}^{2n}\ln\left(1+\frac1k\right)=\sum_{k=n+1}^{2n}\left(\ln(k+1)-\ln k\right)=\ln\frac{2n+1}{n+1}\xrightarrow[n\to\infty]{}\ln2 .$$
+     D'après la question 2, cette limite est $\ell f'(0)=\ell$. Donc $\ell=\ln2$.
+    }
 \end{enumerate}
 }

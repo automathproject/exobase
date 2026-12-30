@@ -2,10 +2,11 @@
 \exo7id{3945}
 \titre{exo7 3945}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, bcpst1.derivation.b}
@@ -18,5 +19,18 @@
 Soit $f : {[a,b]} \to \R$ dérivable telle que $f'(a) = f'(b)$.
 
 Montrer qu'il existe $c \in {]a,b[}$ tel que $f'(c) = \frac {f(c) - f(a)}{c-a}$.
+}
+\reponse{
+ Quitte à remplacer $f$ par $x\mapsto f(x)-xf'(a)$, ce qui retranche $f'(a)$ aux deux membres de l'égalité cherchée, on suppose $f'(a)=f'(b)=0$. Posons
+ $$g(a)=0,\qquad g(x)=\frac{f(x)-f(a)}{x-a}\quad\text{pour }x\in\left]a,b\right].$$
+ La fonction $g$ est continue sur $[a,b]$ (en $a$, car $f'(a)=0$) et dérivable sur $\left]a,b\right]$, avec
+ $$g'(x)=\frac{f'(x)-g(x)}{x-a}.$$
+ Il suffit donc de trouver $c\in\left]a,b\right[$ tel que $g'(c)=0$.
+
+ \textbf{Si $g(b)=0$}, c'est le théorème de Rolle.
+
+ \textbf{Si $g(b)>0$}, alors $g'(b)=-\frac{g(b)}{b-a}<0$. Il existe donc $x_1\in\left]a,b\right[$ tel que $g(x_1)>g(b)>0=g(a)$. Le maximum de $g$ sur $[a,b]$ n'est atteint ni en $a$ ni en $b$ : il l'est en un point $c\in\left]a,b\right[$, et $g'(c)=0$.
+
+ \textbf{Si $g(b)<0$}, on applique le cas précédent à $-f$.
 }
 }

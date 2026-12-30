@@ -2,10 +2,11 @@
 \exo7id{3985}
 \titre{exo7 3985}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Fonctions convexes}
 \cpge{mpsi-mp2i.convexite.a, pcsi.derivabilite.e, bcpst1.fonctions-reelles-usuelles.a}
@@ -19,5 +20,10 @@ Soit  $f  : {\R^{+*}} \to  \R$ convexe et $g : {\R^{+*}} \to \R$ affine.
 On suppose : $\begin{cases}\forall\ x > 0,\ f(x) \le g(x),\cr f(1) = g(1).\cr\end{cases}$
 
 Montrer que $f = g$.
+}
+\reponse{
+ Posons $h=f-g$. C'est une fonction convexe sur $\R^{+*}$, avec $h\leq0$ et $h(1)=0$. Soit $x>0$, $x\neq1$. Choisissons $y>0$ tel que $1$ soit strictement entre $x$ et $y$ : il existe $t\in\left]0,1\right[$ tel que $1=tx+(1-t)y$. Par convexité,
+ $$0=h(1)\leq th(x)+(1-t)h(y)\leq th(x)\leq0,$$
+ car $h(y)\leq0$ et $h(x)\leq0$. Donc $th(x)=0$, soit $h(x)=0$. Ainsi $h=0$ et $f=g$.
 }
 }

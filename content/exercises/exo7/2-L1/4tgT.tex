@@ -2,10 +2,11 @@
 \exo7id{3958}
 \titre{exo7 3958}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, mpsi-mp2i.procedes-sommatoires-discrets.a, pcsi.series-numeriques.a, ptsi.series-numeriques.a, bcpst1.derivation.b, mp-mpi.series-numeriques-vectorielles.b, pc.series-numeriques, psi.series-numeriques.a, pt.series-numeriques.a, bcpst2.series-reelles}
@@ -18,5 +19,12 @@
 Pour $k\in\N$, $k\ge 2$, appliquer le théorème des accroissements finis à
 $x \mapsto\ln(\ln x)$ sur $[k,k+1]$.
 En déduire que la série de terme général $\frac1{k\ln k}$ est divergente.
+}
+\reponse{
+ La fonction $g:x\mapsto\ln(\ln x)$ est dérivable sur $\left]1,+\infty\right[$, de dérivée $g'(x)=\frac{1}{x\ln x}$. Pour $k\geq2$, il existe $c\in\left]k,k+1\right[$ tel que
+ $$\ln\left(\ln(k+1)\right)-\ln(\ln k)=\frac{1}{c\ln c}\leq\frac{1}{k\ln k},$$
+ car $x\mapsto x\ln x$ est croissante et positive sur $\left]1,+\infty\right[$. En sommant pour $k$ de $2$ à $n$,
+ $$\sum_{k=2}^{n}\frac{1}{k\ln k}\geq\ln\left(\ln(n+1)\right)-\ln(\ln2)\xrightarrow[n\to+\infty]{}+\infty .$$
+ La série $\sum\frac{1}{k\ln k}$ est donc divergente.
 }
 }

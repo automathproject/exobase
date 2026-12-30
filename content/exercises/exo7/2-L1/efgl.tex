@@ -2,10 +2,11 @@
 \exo7id{3940}
 \titre{exo7 3940}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.derivation.a, bcpst1.limites-continuite.c}
@@ -20,6 +21,14 @@ Soit $f : {[a,b]} \to \R$ dérivable.
 \begin{enumerate}
     \item \question{On suppose que : $\forall\ x \in {[a,b]},\ f'(x) \ne 0$. Montrer que $f'$ est
       de signe constant.}
+    \reponse{
+     Si $x\neq y$, le théorème des accroissements finis donne $f(x)-f(y)=(x-y)f'(c)\neq0$, donc $f$ est injective. Une fonction continue et injective sur un intervalle est strictement monotone. Si $f$ est croissante, tous ses taux d'accroissement sont positifs, donc $f'\geq0$, et $f'>0$ puisque $f'$ ne s'annule pas. De même, si $f$ est décroissante, $f'<0$.
+    }
     \item \question{Dans le cas général, montrer que $f'([a,b])$ est un intervalle.}
+    \reponse{
+     Soient $x_1,x_2\in[a,b]$ et $\lambda$ un réel strictement compris entre $f'(x_1)$ et $f'(x_2)$. La fonction $g:x\mapsto f(x)-\lambda x$ est dérivable, et $g'=f'-\lambda$ prend des valeurs de signes contraires en $x_1$ et $x_2$. D'après la contraposée de la question 1, $g'$ s'annule sur $[a,b]$ : il existe $c$ tel que $f'(c)=\lambda$.
+
+     Ainsi $f'([a,b])$ contient tout réel compris entre deux de ses éléments : c'est un intervalle (théorème de Darboux), même si $f'$ n'est pas continue.
+    }
 \end{enumerate}
 }

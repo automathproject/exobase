@@ -2,10 +2,11 @@
 \exo7id{3983}
 \titre{exo7 3983}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Fonctions convexes}
 \cpge{mpsi-mp2i.convexite.a, mpsi-mp2i.convexite.b, pcsi.derivabilite.e}
@@ -21,5 +22,14 @@ Soit $f : {\R} \to  {\R}$ convexe. Montrer que l'on a :
 -- soit $f$ est décroissante sur $\R$.\par
 -- soit il existe $a \in \R$ tel que $f$ est décroissante sur
 $]-\infty,a]$, puis croissante sur $[a,+\infty[$.
+}
+\reponse{
+ Une fonction convexe sur $\R$ est continue et a des pentes croissantes. Supposons que $f$ ne soit ni croissante ni décroissante sur $\R$.
+
+ \textbf{$f$ tend vers $+\infty$ en $\pm\infty$.} Comme $f$ n'est pas décroissante, il existe $x<y$ tels que $f(x)<f(y)$. Pour $z>y$, $\frac{f(z)-f(y)}{z-y}\geq\frac{f(y)-f(x)}{y-x}>0$, donc $f(z)\to+\infty$ quand $z\to+\infty$. De même, $f$ n'étant pas croissante, il existe $x'<y'$ tels que $f(x')>f(y')$, et la croissance des pentes donne $f(z)\to+\infty$ quand $z\to-\infty$.
+
+ \textbf{$f$ atteint un minimum.} Il existe $K>0$ tel que $f(z)>f(0)$ pour $|z|>K$. Sur $[-K,K]$, $f$ est continue et atteint son minimum en un point $a$. Comme $f(a)\leq f(0)$, c'est un minimum sur $\R$.
+
+ \textbf{Monotonie de part et d'autre de} $a$. Soient $a\leq x<y$. Le point $x$ est entre $a$ et $y$, donc, par convexité, $f(x)\leq\max(f(a),f(y))=f(y)$ : $f$ est croissante sur $\left[a,+\infty\right[$. De même, si $x<y\leq a$, $f(y)\leq\max(f(x),f(a))=f(x)$ : $f$ est décroissante sur $\left]-\infty,a\right]$.
 }
 }

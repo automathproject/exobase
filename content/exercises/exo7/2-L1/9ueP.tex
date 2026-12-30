@@ -2,10 +2,11 @@
 \exo7id{3955}
 \titre{exo7 3955}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, bcpst1.limites-continuite.b, bcpst1.limites-continuite.a}
@@ -17,5 +18,12 @@
 \question{
 Soit $P$ un polynôme. Montrer qu'il existe au plus un nombre fini de réels
 $x$ tels que $P(x) = e^x$.
+}
+\reponse{
+ Soit $d$ un entier supérieur ou égal au degré de $P$, et $g(x)=P(x)-e^x$. D'après le théorème de Rolle, si une fonction dérivable sur $\R$ s'annule en $m\geq2$ points distincts, sa dérivée s'annule en au moins $m-1$ points distincts.
+
+ Si $g$ s'annulait en $d+2$ points distincts, en appliquant $d+1$ fois ce résultat, $g^{(d+1)}$ s'annulerait au moins une fois. Or $P^{(d+1)}=0$, donc $g^{(d+1)}(x)=-e^x\neq0$. C'est absurde.
+
+ L'équation $P(x)=e^x$ a donc au plus $d+1$ solutions réelles, en particulier un nombre fini.
 }
 }

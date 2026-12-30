@@ -2,10 +2,11 @@
 \exo7id{3935}
 \titre{exo7 3935}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a, mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, bcpst1.derivation.a, bcpst1.limites-continuite.c}
@@ -20,7 +21,17 @@ Soit $f:\R \to \R$ dérivable et $a \in \R$ tel que $f'(a) \ne 0$.
 \begin{enumerate}
     \item \question{Montrer qu'il existe un voisinage $V$ de $a$ tel que
     $\forall\ x \in V\setminus\{a\},\ f(x) \ne f(a)$.}
+    \reponse{
+     Le taux d'accroissement $\frac{f(x)-f(a)}{x-a}$ tend vers $f'(a)\neq0$ quand $x\to a$. Il existe donc un voisinage $V$ de $a$ tel que, pour $x\in V\setminus\{a\}$,
+     $$\left|\frac{f(x)-f(a)}{x-a}-f'(a)\right|<|f'(a)| .$$
+     Ce taux n'est alors pas nul, donc $f(x)\neq f(a)$.
+    }
     \item \question{Si $f'$ est continue au point $a$, montrer qu'il existe un voisinage $V$ de $a$
     tel que $f_{|V}$ soit injective.}
+    \reponse{
+     Comme $f'$ est continue en $a$ et $f'(a)\neq0$, il existe un intervalle ouvert $V$ contenant $a$ sur lequel $f'$ ne s'annule pas : il suffit que $|f'(x)-f'(a)|<|f'(a)|$ sur $V$.
+
+     Soient $x\neq y$ dans $V$. D'après le théorème des accroissements finis, il existe $c$ entre $x$ et $y$, donc dans $V$, tel que $f(x)-f(y)=(x-y)f'(c)\neq0$. Donc $f_{|V}$ est injective.
+    }
 \end{enumerate}
 }

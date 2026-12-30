@@ -2,10 +2,11 @@
 \exo7id{3932}
 \titre{exo7 3932}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Dérivabilité des fonctions réelles}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a, mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, bcpst1.derivation.a, bcpst1.limites-continuite.c}
@@ -20,5 +21,14 @@ Montrer que $f$ est dérivable en $0$, et $f'(0) = \ell$ si et seulement si :
 $$\forall\ \varepsilon > 0,\ \exists\ \delta > 0 \text{ tq }
   \forall\ h,k\in {]0,\delta[},\
   \left|\frac {f(h) - f(-k)}{h+k} - \ell\right| \le \varepsilon.$$
+}
+\reponse{
+ \textbf{Sens direct.} Supposons $f$ dérivable en $0$ avec $f'(0)=\ell$. Soit $\varepsilon>0$. Il existe $\delta>0$ tel que $|f(x)-f(0)-\ell x|\leq\varepsilon|x|$ pour $|x|<\delta$. Pour $h,k\in\left]0,\delta\right[$,
+ $$|f(h)-f(-k)-\ell(h+k)|\leq|f(h)-f(0)-\ell h|+|f(-k)-f(0)+\ell k|\leq\varepsilon h+\varepsilon k=\varepsilon(h+k).$$
+ En divisant par $h+k>0$, on obtient l'inégalité voulue.
+
+ \textbf{Réciproque.} Soit $\varepsilon>0$ et $\delta$ donné par l'hypothèse. Fixons $h\in\left]0,\delta\right[$ et faisons tendre $k$ vers $0^+$. Comme $f$ est continue en $0$, $f(-k)\to f(0)$, et on obtient à la limite
+ $$\left|\frac{f(h)-f(0)}{h}-\ell\right|\leq\varepsilon .$$
+ De même, en fixant $k\in\left]0,\delta\right[$ et en faisant tendre $h$ vers $0^+$, $\left|\frac{f(0)-f(-k)}{k}-\ell\right|\leq\varepsilon$. Donc $\left|\frac{f(x)-f(0)}{x}-\ell\right|\leq\varepsilon$ pour $0<|x|<\delta$ : $f$ est dérivable en $0$ et $f'(0)=\ell$.
 }
 }
