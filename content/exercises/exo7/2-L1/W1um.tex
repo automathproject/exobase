@@ -2,10 +2,11 @@
 \exo7id{488}
 \titre{exo7 488}
 \auteur{bodin}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Propriétés de R}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.c, pcsi.calcul-algebrique-trigonometrie.c, ptsi.calcul-algebrique-trigonometrie.c, mpsi-mp2i.espaces-prehilbertiens.b, pcsi.espaces-prehilbertiens.b, ptsi.geometrie-espace.b, bcpst1.nombres-reels, bcpst1.methodes-calcul, bcpst2.produit-scalaire.a}
@@ -22,5 +23,21 @@ est $\le 0$. En d\'eduire que :
 $$ \left| \sum_{i=1}^n a_ib_i \right| \le \left( \sum_{i=1}^n a_i^2 \right)^{1/2}\left( \sum_{i=1}^n b_i^2 \right)^{1/2},$$
 et que
 $$ \left( \sum_{i=1}^n (a_i+b_i )^2 \right)^{1/2} \le \left( \sum_{i=1}^n a_i^2 \right)^{1/2} + \left( \sum_{i=1}^n b_i^2 \right)^{1/2}.$$
+}
+\reponse{
+ \textbf{Discriminant.} En développant,
+ $$p(x)=\left(\sum_{i=1}^{n}b_i^2\right)x^2+2\left(\sum_{i=1}^{n}a_ib_i\right)x+\sum_{i=1}^{n}a_i^2 .$$
+ C'est un polynôme du second degré si les $b_i$ ne sont pas tous nuls. Comme $p(x)$ est une somme de carrés, $p(x)\geq0$ pour tout réel $x$ : $p$ ne peut pas avoir deux racines réelles distinctes, donc son discriminant est négatif ou nul :
+ $$4\left(\sum_{i=1}^{n}a_ib_i\right)^2-4\left(\sum_{i=1}^{n}a_i^2\right)\left(\sum_{i=1}^{n}b_i^2\right)\leq0 .$$
+
+ \textbf{Inégalité de Cauchy-Schwarz.} On obtient $\left(\sum a_ib_i\right)^2\leq\left(\sum a_i^2\right)\left(\sum b_i^2\right)$, et il suffit de prendre la racine carrée. Si tous les $b_i$ sont nuls, l'inégalité s'écrit $0\leq0$.
+
+ \textbf{Inégalité de Minkowski.} En développant puis en utilisant l'inégalité précédente,
+ \begin{align*}
+ \sum_{i=1}^{n}(a_i+b_i)^2&=\sum_{i=1}^{n}a_i^2+2\sum_{i=1}^{n}a_ib_i+\sum_{i=1}^{n}b_i^2\\
+ &\leq\sum_{i=1}^{n}a_i^2+2\left(\sum_{i=1}^{n}a_i^2\right)^{1/2}\left(\sum_{i=1}^{n}b_i^2\right)^{1/2}+\sum_{i=1}^{n}b_i^2\\
+ &=\left(\left(\sum_{i=1}^{n}a_i^2\right)^{1/2}+\left(\sum_{i=1}^{n}b_i^2\right)^{1/2}\right)^2 .
+ \end{align*}
+ On conclut en prenant la racine carrée.
 }
 }

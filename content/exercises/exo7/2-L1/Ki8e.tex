@@ -2,10 +2,11 @@
 \exo7id{454}
 \titre{exo7 454}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Propriétés de R}
 \sousChapitre{Les rationnels}
 \cpge{mpsi-mp2i.nombres-reels-suites.a, pcsi.raisonnement-vocabulaire-ensembliste.c, ptsi.raisonnement-vocabulaire-ensembliste.c, bcpst1.nombres-reels}
@@ -19,5 +20,14 @@ Calculer avec une calculette :
 $\frac{1}{3}+\frac{1}{3}+\frac{1}{3}\quad\mbox{et}\quad
 1-\frac{1}{3}-\frac{1}{3}-\frac{1}{3}.$
 Expliquer le résultat.
+}
+\reponse{
+ Mathématiquement, les résultats sont $1$ et $0$. La calculatrice, elle, peut afficher par exemple $0{,}9999999999$ pour la première somme et un nombre très petit mais non nul, comme $10^{-10}$, pour la seconde. Le résultat dépend du modèle, et certaines affichent les valeurs exactes.
+
+ \textbf{Explication.} Une calculatrice ne garde qu'un nombre fini $n$ de chiffres. Elle remplace donc $\frac13$ par le décimal
+ $$\underbrace{0{,}33\dots3}_{n\text{ chiffres}}=\frac13-\frac13\times10^{-n}.$$
+ En ajoutant trois fois ce nombre, on obtient $0{,}99\dots9=1-10^{-n}$. En le retranchant trois fois de $1$, on obtient $10^{-n}$. Si la machine affiche $1$ ou $0$, c'est qu'elle calcule avec quelques chiffres de plus que ceux qu'elle affiche et arrondit le résultat, ou qu'elle fait du calcul exact sur les fractions.
+
+ Le nombre $\frac13$ n'est pas décimal : aucun calcul avec un nombre fini de décimales ne peut le représenter exactement.
 }
 }

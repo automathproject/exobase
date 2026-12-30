@@ -2,10 +2,11 @@
 \exo7id{474}
 \titre{exo7 474}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Propriétés de R}
 \sousChapitre{Maximum, minimum, borne supérieure}
 \cpge{mpsi-mp2i.nombres-reels-suites.b, pcsi.nombres-reels-suites.a, ptsi.nombres-reels-suites.a, bcpst1.nombres-reels}
@@ -18,5 +19,13 @@
 Soit $\bigl( a_{ij}\bigr)_{(i,j) \in I \times J}$ une famille non vide
 et bornée de réels ; comparer :
 $$\inf_i (\sup_j a_{ij}) \quad\hbox{avec} \quad\sup_j(\inf_i a_{ij}).$$
+}
+\reponse{
+ La famille étant bornée, toutes ces bornes existent. Soient $i_0\in I$ et $j_0\in J$. On a
+ $$\inf_ia_{ij_0}\leq a_{i_0j_0}\leq\sup_ja_{i_0j}.$$
+ Le membre de droite ne dépend pas de $j_0$ : en prenant la borne supérieure sur $j_0$, $\sup_j\left(\inf_ia_{ij}\right)\leq\sup_ja_{i_0j}$. Le membre de gauche ne dépend plus de $i_0$ : en prenant la borne inférieure sur $i_0$,
+ $$\sup_j\left(\inf_ia_{ij}\right)\leq\inf_i\left(\sup_ja_{ij}\right).$$
+
+ L'inégalité peut être stricte. Prenons $I=J=\{1,2\}$, avec $a_{ij}=1$ si $i=j$ et $a_{ij}=0$ sinon. Pour chaque $i$, $\sup_ja_{ij}=1$, donc le membre de droite vaut $1$. Pour chaque $j$, $\inf_ia_{ij}=0$, donc le membre de gauche vaut $0$.
 }
 }

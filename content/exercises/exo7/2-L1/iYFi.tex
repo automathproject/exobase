@@ -2,10 +2,11 @@
 \exo7id{3064}
 \titre{exo7 3064}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-08}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Propriétés de R}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.nombres-reels-suites.a, pcsi.raisonnement-vocabulaire-ensembliste.c, ptsi.raisonnement-vocabulaire-ensembliste.c, mpsi-mp2i.nombres-reels-suites.g, mpsi-mp2i.structures-algebriques.b, bcpst1.nombres-reels, mp-mpi.structures-algebriques.a}
@@ -20,7 +21,19 @@ On pose $H^{+*} = H\cap\R^{+*}$, et $\alpha = \inf(H^{+*})$.
 }
 \begin{enumerate}
     \item \question{Si $\alpha \in H^{+*}$, montrer que $H = \alpha \Z$.}
+    \reponse{
+     Remarquons que $H^{+*}$ n'est pas vide : si $h\in H$, $h\neq0$, alors $h$ ou $-h$ est strictement positif. Comme $H^{+*}$ est minoré par $0$, $\alpha$ existe et $\alpha\geq0$.
+
+     Supposons $\alpha\in H^{+*}$, donc $\alpha>0$. Comme $H$ est un groupe additif contenant $\alpha$, $\alpha\Z\subset H$.
+
+     Réciproquement, soit $h\in H$. Posons $n=E\left(\frac h\alpha\right)$ et $r=h-n\alpha$. Alors $0\leq r<\alpha$ et $r\in H$. Si $r$ était non nul, ce serait un élément de $H^{+*}$ strictement inférieur à $\alpha$, ce qui contredit la définition de $\alpha$. Donc $r=0$ et $h=n\alpha\in\alpha\Z$. Ainsi $H=\alpha\Z$.
+    }
     \item \question{Si $\alpha \notin H^{+*}$, montrer que $\alpha = 0$ et en d{\'e}duire que $H$
     est dense dans $\R$.}
+    \reponse{
+     \textbf{Montrons que $\alpha=0$.} Supposons $\alpha>0$ et $\alpha\notin H^{+*}$. Comme $2\alpha>\alpha$, $2\alpha$ n'est pas un minorant de $H^{+*}$ : il existe $x\in H^{+*}$ tel que $\alpha\leq x<2\alpha$, et $x\neq\alpha$. De même, comme $x>\alpha$, il existe $y\in H^{+*}$ tel que $\alpha<y<x$. Alors $x-y\in H$ et $0<x-y<2\alpha-\alpha=\alpha$, ce qui contredit la définition de $\alpha$. Donc $\alpha=0$.
+
+     \textbf{Densité.} Soient $x\in\R$ et $\varepsilon>0$. Comme $\inf(H^{+*})=0$, il existe $h\in H$ tel que $0<h<\varepsilon$. Posons $n=E\left(\frac xh\right)$. Alors $nh\in H$ et $0\leq x-nh<h<\varepsilon$. Tout réel est donc approché d'aussi près qu'on veut par des éléments de $H$ : $H$ est dense dans $\R$.
+    }
 \end{enumerate}
 }

@@ -2,10 +2,11 @@
 \exo7id{453}
 \titre{exo7 453}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Propriétés de R}
 \sousChapitre{Les rationnels}
 \cpge{mpsi-mp2i.nombres-reels-suites.c, pcsi.nombres-reels-suites.b, ptsi.nombres-reels-suites.b, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, bcpst1.nombres-reels, bcpst1.suites-reelles}
@@ -30,15 +31,67 @@ de la manière suivante :
 }
 \begin{enumerate}
     \item \question{Représentez cette suite de rectangles de côtés $a_n$ et $b_n$.}
+    \reponse{
+     On a $a_1=2$ et $b_1=1$, puis $a_2=\frac32$ et $b_2=\frac43$, puis $a_3=\frac{17}{12}\approx1{,}417$ et $b_3=\frac{24}{17}\approx1{,}412$. Les sommets opposés à l'origine sont sur l'hyperbole d'équation $xy=2$, et les rectangles se rapprochent du carré de côté $\sqrt2$.
+     \begin{center}
+     \begin{tikzpicture}[scale=2.6]
+     \draw[->] (-0.1,0) -- (2.4,0) node[below] {$x$};
+     \draw[->] (0,-0.1) -- (0,1.75) node[left] {$y$};
+     \draw[gray,dashed,domain=1.2:2.3,samples=40] plot (\x,{2/\x});
+     \draw[thick,blue] (0,0) rectangle (2,1);
+     \draw[thick,red] (0,0) rectangle (1.5,1.3333);
+     \draw[thick,green!50!black] (0,0) rectangle (1.4167,1.4118);
+     \node[below] at (2,0) {$a_1$};
+     \node[below] at (1.57,0) {$a_2$};
+     \node[below] at (1.36,0) {$a_3$};
+     \node[left] at (0,1) {$b_1$};
+     \node[left] at (0,1.29) {$b_2$};
+     \node[left] at (0,1.46) {$b_3$};
+     \node[right,gray] at (1.25,1.62) {$xy=2$};
+     \end{tikzpicture}
+     \end{center}
+    }
     \item \question{Démontrez successivement que :
 $\forall n,\; b_n < a_n$ ; $(a_n)_{n \in\bf N}$ décroissante ;
 $(b_n)_{n\in\bf N}$ croissante.}
+    \reponse{
+     Les termes sont tous strictement positifs, par récurrence.
+
+     \textbf{Inégalité} $b_n<a_n$. Elle est vraie pour $n=1$. Si $b_{n-1}<a_{n-1}$ avec $n\geq2$, comme $a_nb_n=2=a_{n-1}b_{n-1}$,
+     $$a_n(a_n-b_n)=a_n^2-2=\left(\frac{a_{n-1}+b_{n-1}}{2}\right)^2-a_{n-1}b_{n-1}=\left(\frac{a_{n-1}-b_{n-1}}{2}\right)^2>0,$$
+     donc $b_n<a_n$.
+
+     \textbf{Monotonie.} $a_{n+1}-a_n=\frac{b_n-a_n}{2}<0$ : la suite $(a_n)$ est décroissante. Comme $b_n=\frac{2}{a_n}$ avec $a_n>0$, la suite $(b_n)$ est croissante.
+    }
     \item \question{Calculez $a_n-b_n$ en fonction de $a_{n-1}-b_{n-1}$ et $a_n$.
 Montrez que l'on a l'inégalité :
 $$ a_n-b_n < {{(a_{n-1}-b_{n-1})}^2 \over4}.$$}
+    \reponse{
+     Le calcul de la question précédente donne
+     $$a_n-b_n=\frac{(a_{n-1}-b_{n-1})^2}{4a_n}.$$
+     De $b_n<a_n$ et $a_nb_n=2$ on tire $a_n^2>2$, donc $a_n>\sqrt2>1$. Comme $a_{n-1}-b_{n-1}\neq0$, on obtient $a_n-b_n<\frac{(a_{n-1}-b_{n-1})^2}{4}$.
+    }
     \item \question{Calculez les premiers termes de la suite $a_1, a_2,\ldots,a_6$.
 Combien de décimales exactes de $\sqrt2$ obtenez-vous à chaque pas ?
 Utilisez l'inégalité précédente pour montrer que le nombre
 de décimales  exactes obtenues double \emph{grosso modo} à chaque pas.}
+    \reponse{
+     On a $\sqrt2=1{,}414\,213\,562\,373\,095\,048\,801\,688\,7\dots$ En remplaçant $b_{n-1}$ par $\frac{2}{a_{n-1}}$, on calcule :
+     \begin{center}
+     \begin{tabular}{|c|c|l|c|}
+     \hline
+     $n$ & $a_n$ & valeur approchée & décimales exactes\\
+     \hline
+     $1$ & $2$ & $2$ & $0$\\
+     $2$ & $\frac32$ & $1{,}5$ & $0$\\
+     $3$ & $\frac{17}{12}$ & $1{,}416\,6\dots$ & $2$\\
+     $4$ & $\frac{577}{408}$ & $1{,}414\,215\,6\dots$ & $5$\\
+     $5$ & $\frac{665857}{470832}$ & $1{,}414\,213\,562\,374\,6\dots$ & $11$\\
+     $6$ & $\frac{886731088897}{627013566048}$ & $1{,}414\,213\,562\,373\,095\,048\,801\,689\,6\dots$ & $23$\\
+     \hline
+     \end{tabular}
+     \end{center}
+     \textbf{Explication.} Comme $b_n<\sqrt2<a_n$, l'erreur vérifie $0<a_n-\sqrt2<a_n-b_n$. Si $a_{n-1}-b_{n-1}<10^{-k}$, la question 3 donne $a_n-b_n<\frac14\times10^{-2k}$ : l'exposant double, donc le nombre de décimales exactes double à peu près à chaque pas.
+    }
 \end{enumerate}
 }

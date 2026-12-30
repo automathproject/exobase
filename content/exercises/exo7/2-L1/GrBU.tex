@@ -2,10 +2,11 @@
 \exo7id{482}
 \titre{exo7 482}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Propriétés de R}
 \sousChapitre{Maximum, minimum, borne supérieure}
 \cpge{mpsi-mp2i.nombres-reels-suites.b, pcsi.nombres-reels-suites.a, ptsi.nombres-reels-suites.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, bcpst1.nombres-reels, bcpst1.fonctions-reelles-usuelles.a}
@@ -21,5 +22,18 @@ $$ f \colon\frac{p}{q} \mapsto\frac{q-p}{q+p}\;; \qquad
 g \colon\frac{p}{q} \mapsto\frac{aq+bp}{p+q}$$
 Déterminer la borne supérieure et la borne inférieure de $f(A)$
 et de $g(A)$.
+}
+\reponse{
+ Posons $x=\frac pq\in A$. En divisant le numérateur et le dénominateur par $q$,
+ $$f(x)=\frac{1-x}{1+x}=\frac{2}{1+x}-1,\qquad g(x)=\frac{a+bx}{1+x}=b+\frac{a-b}{1+x}.$$
+ Ces expressions ne dépendent que de $x$ et ont un sens pour tout $x\in[0,1]$, où elles définissent des fonctions continues et monotones.
+
+ \textbf{Pour} $f$. La fonction est strictement décroissante, donc $0=f(1)<f(x)<f(0)=1$ pour $x\in A$. Comme $\frac1n\in A$ et $1-\frac1n\in A$ pour $n\geq2$, avec $f\left(\frac1n\right)\to1$ et $f\left(1-\frac1n\right)\to0$,
+ $$\inf f(A)=0,\qquad\sup f(A)=1 .$$
+ Ces bornes ne sont pas atteintes.
+
+ \textbf{Pour} $g$. La fonction est monotone sur $[0,1]$ : croissante si $a\leq b$, décroissante si $a\geq b$. Ses valeurs sur $A$ sont donc comprises entre $g(0)=a$ et $g(1)=\frac{a+b}{2}$, et les mêmes suites montrent qu'on s'approche autant qu'on veut de ces deux valeurs. Donc
+ $$\inf g(A)=\min\left(a,\frac{a+b}{2}\right),\qquad\sup g(A)=\max\left(a,\frac{a+b}{2}\right).$$
+ Si $a\neq b$, ces bornes ne sont pas atteintes ; si $a=b$, $g$ est constante.
 }
 }

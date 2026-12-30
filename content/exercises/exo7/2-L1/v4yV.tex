@@ -2,10 +2,11 @@
 \exo7id{462}
 \titre{exo7 462}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Propriétés de R}
 \sousChapitre{Les rationnels}
 \cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.c, pcsi.calcul-algebrique-trigonometrie.c, ptsi.calcul-algebrique-trigonometrie.c, mpsi-mp2i.nombres-reels-suites.a, pcsi.raisonnement-vocabulaire-ensembliste.c, ptsi.raisonnement-vocabulaire-ensembliste.c, bcpst1.nombres-reels}
@@ -20,5 +21,15 @@ $$\exists (p,q)\in \Zz\times \Nn^{*};\left| a-\frac{p}{q}\right| \leq \frac{1}{q
 \emph{Indication} : consid\'{e}rer les parties fractionnaires de $0,a,2a,...,qa $ et
 la partition $[0,\frac{1}{q}[,[\frac{1}{q},\frac{2}{q}[,...[\frac{q-1}{q},1[$
 de $[0,1[.$
+}
+\reponse{
+ Tel quel, l'énoncé est vérifié par $q=1$ et $p=E(a)$, car $|a-E(a)|<1$. La méthode suggérée donne mieux : pour tout entier $N\geq1$, il existe $(p,q)\in\Zz\times\Nn^*$ avec $q\leq N$ et
+ $$\left|a-\frac pq\right|<\frac{1}{qN}\leq\frac{1}{q^2}.$$
+
+ \textbf{Démonstration.} Considérons les $N+1$ parties fractionnaires $\{ka\}=ka-E(ka)$, pour $0\leq k\leq N$. Elles sont dans $[0,1[$, partagé en $N$ intervalles $\left[\frac{j}{N},\frac{j+1}{N}\right[$, avec $0\leq j\leq N-1$. D'après le principe des tiroirs, deux d'entre elles, $\{ka\}$ et $\{\ell a\}$ avec $0\leq k<\ell\leq N$, sont dans le même intervalle. Donc
+ $$\frac1N>\left|\{\ell a\}-\{ka\}\right|=\left|(\ell-k)a-\left(E(\ell a)-E(ka)\right)\right|.$$
+ Posons $q=\ell-k\in\{1,\dots,N\}$ et $p=E(\ell a)-E(ka)\in\Zz$. On a $|qa-p|<\frac1N$, et il suffit de diviser par $q$.
+
+ \textbf{Remarque.} Si $a$ est irrationnel, on obtient ainsi une infinité de rationnels $\frac pq$ tels que $\left|a-\frac pq\right|<\frac{1}{q^2}$. En effet $\left|a-\frac pq\right|$ n'est jamais nul et peut être rendu inférieur à $\frac1N$ pour tout $N$.
 }
 }

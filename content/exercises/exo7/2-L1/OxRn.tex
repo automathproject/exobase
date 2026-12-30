@@ -2,10 +2,11 @@
 \exo7id{499}
 \titre{exo7 499}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Propriétés de R}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a, mpsi-mp2i.calcul-algebrique-trigonometrie.c, pcsi.calcul-algebrique-trigonometrie.c, ptsi.calcul-algebrique-trigonometrie.c, bcpst1.nombres-reels, bcpst1.methodes-calcul}
@@ -17,5 +18,12 @@
 \question{
 Soient $n\in \Nn^{*},$ et $(x_{1},x_{2},...,x_{n})\in [0,1]^{n}$, montrer que :
 $$\prod\limits_{i=1}^{n}(1-x_{i})\geq 1-\sum\limits_{i=1}^{n}x_{i}.$$
+}
+\reponse{
+ On raisonne par récurrence sur $n$. Pour $n=1$, les deux membres sont égaux à $1-x_1$.
+
+ Supposons l'inégalité vraie au rang $n$ et soient $x_1,\dots,x_{n+1}\in[0,1]$. Posons $s=\sum_{i=1}^{n}x_i\geq0$. Comme $1-x_{n+1}\geq0$, on peut multiplier l'hypothèse de récurrence par ce nombre :
+ $$\prod_{i=1}^{n+1}(1-x_i)\geq(1-s)(1-x_{n+1})=1-s-x_{n+1}+s\,x_{n+1}\geq1-\sum_{i=1}^{n+1}x_i,$$
+ car $s\,x_{n+1}\geq0$. L'inégalité est vraie au rang $n+1$.
 }
 }

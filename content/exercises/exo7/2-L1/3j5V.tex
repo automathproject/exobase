@@ -2,6 +2,7 @@
 \exo7id{3065}
 \titre{exo7 3065}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-08}
 \isIndication{false}
@@ -17,11 +18,21 @@
 \begin{enumerate}
     \item \question{Soient $a\in\Z$ et $b\in\N^*$.
     Montrer que : $\left[\frac{a}{b}\right] + \left[\frac{a+1}{b}\right] + \dots + \left[\frac{a+b-1}{b}\right] = a$.}
-    \item \question{Soient $a\in\R$ et $b\in\N^*$.
-    Montrer que : $\left[\frac{a}{b}\right] + \left[\frac{a+1}{b}\right] + \dots + \left[\frac{a+b-1}{b}\right] = [a]$.}
-\reponse{
+    \reponse{
 $a=bq+r \Rightarrow \sum = \underbrace{q + q + \dots + q}_{b-r}
   + \underbrace{(q+1) + \dots + (q+1)}_r = bq+r = a$.
-}
+
+En effet, dans la division euclidienne $a=bq+r$ avec $0\leq r<b$, $\left[\frac{a+k}{b}\right]=q+\left[\frac{r+k}{b}\right]$. Pour $0\leq k\leq b-1$, on a $0\leq r+k<2b$, donc ce terme vaut $q$ si $k<b-r$, et $q+1$ si $k\geq b-r$.
+    }
+    \item \question{Soient $a\in\R$ et $b\in\N^*$.
+    Montrer que : $\left[\frac{a}{b}\right] + \left[\frac{a+1}{b}\right] + \dots + \left[\frac{a+b-1}{b}\right] = [a]$.}
+    \reponse{
+On se ramène à la question 1 en montrant que, pour $x\in\R$ et $b\in\N^*$, $\left[\frac xb\right]=\left[\frac{[x]}{b}\right]$. Pour tout $m\in\Z$, comme $bm$ est un entier,
+$$m\leq\frac xb\iff bm\leq x\iff bm\leq[x]\iff m\leq\frac{[x]}{b}.$$
+Les nombres $\frac xb$ et $\frac{[x]}{b}$ sont donc supérieurs ou égaux aux mêmes entiers : ils ont la même partie entière.
+
+Pour $0\leq k\leq b-1$, $[a+k]=[a]+k$, donc $\left[\frac{a+k}{b}\right]=\left[\frac{[a]+k}{b}\right]$. La question 1, appliquée à l'entier $[a]$, donne
+$$\sum_{k=0}^{b-1}\left[\frac{a+k}{b}\right]=\sum_{k=0}^{b-1}\left[\frac{[a]+k}{b}\right]=[a].$$
+    }
 \end{enumerate}
 }

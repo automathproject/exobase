@@ -2,10 +2,11 @@
 \exo7id{467}
 \titre{exo7 467}
 \auteur{bodin}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Propriétés de R}
 \sousChapitre{Maximum, minimum, borne supérieure}
 \cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.c, pcsi.calcul-algebrique-trigonometrie.c, ptsi.calcul-algebrique-trigonometrie.c, mpsi-mp2i.nombres-reels-suites.b, pcsi.nombres-reels-suites.a, ptsi.nombres-reels-suites.a, bcpst1.nombres-reels}
@@ -23,9 +24,25 @@ $$
 \begin{enumerate}
     \item \question{Montrer que $I$ est la r\'eunion de deux
 intervalles.}
+    \reponse{
+     On distingue selon le signe de $x$ (avec $x\neq0$).
+
+     \textbf{Si $x>0$}, l'inégalité $x+\frac{1}{2x}>-2$ est toujours vraie. L'autre, après multiplication par $2x>0$, s'écrit $2x^2-4x+1\leq0$. Les racines de ce trinôme sont $1\pm\frac{\sqrt2}{2}$, toutes deux positives, donc $x\in\left[1-\frac{\sqrt2}{2},1+\frac{\sqrt2}{2}\right]$.
+
+     \textbf{Si $x<0$}, l'inégalité $x+\frac{1}{2x}\leq2$ est toujours vraie. L'autre, après multiplication par $2x<0$, s'écrit $2x^2+1<-4x$, soit $2x^2+4x+1<0$. Les racines sont $-1\pm\frac{\sqrt2}{2}$, toutes deux négatives, donc $x\in\left]-1-\frac{\sqrt2}{2},-1+\frac{\sqrt2}{2}\right[$.
+
+     Ainsi
+     $$I=\left]-1-\frac{\sqrt2}{2},-1+\frac{\sqrt2}{2}\right[\ \cup\ \left[1-\frac{\sqrt2}{2},1+\frac{\sqrt2}{2}\right].$$
+    }
     \item \question{D\'eterminer (s'ils existent) : les majorants,
 les minorants, la borne sup\'erieure, la borne
 inf\'erieure, le plus grand \'el\'ement, le plus petit
 \'el\'ement de $I$.}
+    \reponse{
+     \begin{itemize}
+     \item Les majorants de $I$ sont les réels $M\geq1+\frac{\sqrt2}{2}$. Donc $\sup I=1+\frac{\sqrt2}{2}$, et comme ce nombre appartient à $I$, c'est aussi le plus grand élément.
+     \item Les minorants de $I$ sont les réels $m\leq-1-\frac{\sqrt2}{2}$. Donc $\inf I=-1-\frac{\sqrt2}{2}$. Ce nombre n'appartient pas à $I$ : $I$ n'a pas de plus petit élément.
+     \end{itemize}
+    }
 \end{enumerate}
 }

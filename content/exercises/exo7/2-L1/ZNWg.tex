@@ -2,10 +2,11 @@
 \exo7id{480}
 \titre{exo7 480}
 \auteur{bodin}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Propriétés de R}
 \sousChapitre{Maximum, minimum, borne supérieure}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, bcpst1.fonctions-reelles-usuelles.a, bcpst1.fonctions-reelles-usuelles.b, bcpst1.derivees-primitives-integrales.a}
@@ -18,5 +19,52 @@
 Soit $f : \Rr \rightarrow \Rr$, $f(x) = x^3-3x$.
 Tracer les graphes des fonctions $f,|f|,f_+,f_-$ où :
 $f_+ = \text{max}(f,0), f_- = \text{min}(f,0)$.
+}
+\reponse{
+ On a $f(x)=x\left(x-\sqrt3\right)\left(x+\sqrt3\right)$ et $f'(x)=3(x-1)(x+1)$. La fonction $f$ est impaire, croissante sur $\left]-\infty,-1\right]$, décroissante sur $[-1,1]$, croissante sur $\left[1,+\infty\right[$, avec $f(-1)=2$ et $f(1)=-2$. Elle est positive sur $\left[-\sqrt3,0\right]\cup\left[\sqrt3,+\infty\right[$ et négative ailleurs.
+
+ On en déduit les autres courbes : là où $f\geq0$, $|f|=f_+=f$ et $f_-=0$ ; là où $f\leq0$, $|f|=-f$, $f_+=0$ et $f_-=f$. (On a $f=f_++f_-$ et $|f|=f_+-f_-$.)
+ \begin{center}
+ \begin{tikzpicture}[xscale=1,yscale=0.6]
+ \draw[->] (-2.5,0) -- (2.6,0) node[below] {$x$};
+ \draw[->] (0,-3.4) -- (0,3.6) node[left] {$f$};
+ \draw[thick,blue,domain=-2.13:2.13,samples=80] plot (\x,{(\x)^3-3*\x});
+ \draw[dashed] (-1,0) node[below] {$-1$} -- (-1,2) -- (0,2) node[right] {$2$};
+ \draw[dashed] (1,0) node[above] {$1$} -- (1,-2) -- (0,-2) node[left] {$-2$};
+ \end{tikzpicture}
+ \quad
+ \begin{tikzpicture}[xscale=1,yscale=0.6]
+ \draw[->] (-2.5,0) -- (2.6,0) node[below] {$x$};
+ \draw[->] (0,-3.4) -- (0,3.6) node[left] {$|f|$};
+ \draw[thick,blue,domain=-2.13:-1.732,samples=30] plot (\x,{3*\x-(\x)^3});
+ \draw[thick,blue,domain=-1.732:0,samples=50] plot (\x,{(\x)^3-3*\x});
+ \draw[thick,blue,domain=0:1.732,samples=50] plot (\x,{3*\x-(\x)^3});
+ \draw[thick,blue,domain=1.732:2.13,samples=30] plot (\x,{(\x)^3-3*\x});
+ \draw[dashed] (-1,0) node[below] {$-1$} -- (-1,2) -- (1,2) -- (1,0) node[below] {$1$};
+ \node[above right] at (0,2) {$2$};
+ \end{tikzpicture}
+
+ \begin{tikzpicture}[xscale=1,yscale=0.6]
+ \draw[->] (-2.5,0) -- (2.6,0) node[below] {$x$};
+ \draw[->] (0,-3.4) -- (0,3.6) node[left] {$f_+$};
+ \draw[thick,blue] (-2.3,0) -- (-1.732,0);
+ \draw[thick,blue,domain=-1.732:0,samples=50] plot (\x,{(\x)^3-3*\x});
+ \draw[thick,blue] (0,0) -- (1.732,0);
+ \draw[thick,blue,domain=1.732:2.13,samples=30] plot (\x,{(\x)^3-3*\x});
+ \node[below] at (-1.732,0) {$-\sqrt3$};
+ \node[below] at (1.732,0) {$\sqrt3$};
+ \end{tikzpicture}
+ \quad
+ \begin{tikzpicture}[xscale=1,yscale=0.6]
+ \draw[->] (-2.5,0) -- (2.6,0) node[below] {$x$};
+ \draw[->] (0,-3.4) -- (0,3.6) node[left] {$f_-$};
+ \draw[thick,blue,domain=-2.13:-1.732,samples=30] plot (\x,{(\x)^3-3*\x});
+ \draw[thick,blue] (-1.732,0) -- (0,0);
+ \draw[thick,blue,domain=0:1.732,samples=50] plot (\x,{(\x)^3-3*\x});
+ \draw[thick,blue] (1.732,0) -- (2.3,0);
+ \node[above] at (-1.732,0) {$-\sqrt3$};
+ \node[above] at (1.732,0) {$\sqrt3$};
+ \end{tikzpicture}
+ \end{center}
 }
 }

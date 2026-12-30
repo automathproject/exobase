@@ -2,10 +2,11 @@
 \exo7id{472}
 \titre{exo7 472}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Propriétés de R}
 \sousChapitre{Maximum, minimum, borne supérieure}
 \cpge{mpsi-mp2i.nombres-reels-suites.c, pcsi.nombres-reels-suites.b, ptsi.nombres-reels-suites.b, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, bcpst1.suites-reelles}
@@ -17,5 +18,13 @@
 \question{
 Soit $E=\{\frac{1}{n}\cos n \mid  n \in\mathbb{N}^* \}$ ; calculer
 $\inf E$ et $\sup E$.
+}
+\reponse{
+ Posons $x_n=\frac{\cos n}{n}$, avec $n$ en radians. Les premières valeurs sont
+ $$x_1\approx0{,}540,\qquad x_2\approx-0{,}208,\qquad x_3\approx-0{,}330 .$$
+
+ \textbf{Borne supérieure.} Pour $n\geq2$, $x_n\leq\frac1n\leq\frac12<x_1$. Donc $x_1$ est le plus grand élément de $E$ : $\sup E=\cos1$.
+
+ \textbf{Borne inférieure.} Pour $n\geq4$, $x_n\geq-\frac1n\geq-\frac14>x_3$. De plus $x_3<x_2<x_1$. Donc $x_3$ est le plus petit élément de $E$ : $\inf E=\frac{\cos3}{3}\approx-0{,}330$.
 }
 }

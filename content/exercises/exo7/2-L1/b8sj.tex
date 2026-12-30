@@ -2,10 +2,11 @@
 \exo7id{486}
 \titre{exo7 486}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Propriétés de R}
 \sousChapitre{Maximum, minimum, borne supérieure}
 \cpge{mpsi-mp2i.nombres-reels-suites.b, pcsi.nombres-reels-suites.a, ptsi.nombres-reels-suites.a, bcpst1.nombres-reels}
@@ -20,7 +21,20 @@ Soient $A$ et $B$ deux parties non vides born\'ees de $\Rr$.
 \begin{enumerate}
     \item \question{Montrer que $A \cup B$ est born\'ee et que $\sup (A \cup B) = \max (
 \sup (A), \sup (B))$.}
+    \reponse{
+     Posons $M=\max(\sup A,\sup B)$ et $m=\min(\inf A,\inf B)$. Si $x\in A\cup B$, alors $x\in A$ ou $x\in B$, et dans les deux cas $m\leq x\leq M$. Donc $A\cup B$ est bornée, et $M$ en est un majorant : $\sup(A\cup B)\leq M$.
+
+     Réciproquement, $\sup(A\cup B)$ majore $A\cup B$, donc majore $A$ et majore $B$. Ainsi $\sup A\leq\sup(A\cup B)$ et $\sup B\leq\sup(A\cup B)$, d'où $M\leq\sup(A\cup B)$. On obtient l'égalité.
+    }
     \item \question{Enoncer un r\'esultat analogue pour $\inf (A \cup B)$.}
+    \reponse{
+     De la même façon, $\inf(A\cup B)=\min(\inf A,\inf B)$. On peut le démontrer comme ci-dessus en renversant les inégalités, ou appliquer la question 1 à $-A$ et $-B$, avec $\inf X=-\sup(-X)$.
+    }
     \item \question{Qu'en est-il pour $A \cap B$ ?}
+    \reponse{
+     L'ensemble $A\cap B$ peut être vide, et dans ce cas il n'a pas de borne supérieure dans $\Rr$. S'il n'est pas vide, il est borné, comme partie de $A$. Tout majorant de $A$ ou de $B$ majore $A\cap B$, et de même pour les minorants, donc
+     $$\sup(A\cap B)\leq\min(\sup A,\sup B),\qquad\inf(A\cap B)\geq\max(\inf A,\inf B).$$
+     Il n'y a pas égalité en général. Pour $A=\{0,1,3\}$ et $B=\{-1,1,2,4\}$, on a $A\cap B=\{1\}$, donc $\sup(A\cap B)=1$ alors que $\min(\sup A,\sup B)=3$, et $\inf(A\cap B)=1$ alors que $\max(\inf A,\inf B)=0$.
+    }
 \end{enumerate}
 }

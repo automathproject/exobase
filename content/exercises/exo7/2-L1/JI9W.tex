@@ -2,10 +2,11 @@
 \exo7id{503}
 \titre{exo7 503}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Propriétés de R}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.c, pcsi.calcul-algebrique-trigonometrie.c, ptsi.calcul-algebrique-trigonometrie.c, bcpst1.nombres-reels}
@@ -17,5 +18,12 @@
 \question{
 D\'{e}montrer que :
 $$\forall n\in \Nn^{*},E(\sqrt{n}+\sqrt{n+1})=E(\sqrt{4n+2}).$$
+}
+\reponse{
+ Soit $n\in\Nn^*$ et $s=\sqrt n+\sqrt{n+1}$. On a $s^2=2n+1+2\sqrt{n^2+n}$. Comme $n^2<n^2+n<\left(n+\frac12\right)^2$, on obtient $2n<2\sqrt{n^2+n}<2n+1$, d'où $4n+1<s^2<4n+2$, soit
+ $$\sqrt{4n+1}<s<\sqrt{4n+2}.$$
+ Posons $m=E\left(\sqrt{4n+2}\right)$. Alors $m^2\leq4n+2$. Mais le carré d'un entier est congru à $0$ ou à $1$ modulo $4$, donc $m^2\neq4n+2$, et $m^2\leq4n+1$. Ainsi
+ $$m\leq\sqrt{4n+1}<s<\sqrt{4n+2}<m+1,$$
+ donc $E(s)=m$, c'est-à-dire $E\left(\sqrt n+\sqrt{n+1}\right)=E\left(\sqrt{4n+2}\right)$.
 }
 }

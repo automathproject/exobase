@@ -2,10 +2,11 @@
 \exo7id{3146}
 \titre{exo7 3146}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-08}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Propriétés de R}
 \sousChapitre{Les rationnels}
 \cpge{mpsi-mp2i.structures-algebriques.c, mp-mpi.structures-algebriques.b}
@@ -17,5 +18,16 @@
 \question{
 Soit $A$ un sous-anneau de $\Q$. Montrer que $A$ est principal
 (si $I$ est un id{\'e}al de $A$, consid{\'e}rer $I\cap \Z$).
+}
+\reponse{
+ $A$ est un sous-anneau de $\Q$, donc il contient $1$, et par suite $\Z\subset A$. Soit $I$ un idéal de $A$. Alors $I\cap\Z$ est un sous-groupe de $\Z$ : il existe $d\in\N$ tel que $I\cap\Z=d\Z$. Montrons que $I=dA$.
+
+ \textbf{Inclusion} $dA\subset I$. Elle vient de $d\in I$ et du fait que $I$ est un idéal de $A$.
+
+ \textbf{Inclusion} $I\subset dA$. Soit $x\in I$, $x=\frac pq$ avec $p\in\Z$, $q\in\N^*$ premiers entre eux. D'après le théorème de Bézout, il existe $u,v\in\Z$ tels que $up+vq=1$. En divisant par $q$,
+ $$\frac1q=u\,x+v\in A .$$
+ D'autre part, $p=qx\in I$, car $q\in\Z\subset A$, donc $p\in I\cap\Z=d\Z$ : $p=dk$ avec $k\in\Z$. Finalement $x=d\times\frac kq$ avec $\frac kq=k\times\frac1q\in A$, donc $x\in dA$.
+
+ Tout idéal de $A$ est engendré par un seul élément. Comme $A$ est de plus intègre (c'est un sous-anneau d'un corps), $A$ est principal.
 }
 }

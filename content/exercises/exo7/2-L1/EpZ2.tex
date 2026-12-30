@@ -2,10 +2,11 @@
 \exo7id{479}
 \titre{exo7 479}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Propriétés de R}
 \sousChapitre{Maximum, minimum, borne supérieure}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.limites-continuite.c}
@@ -18,5 +19,18 @@
 Soient $n\in \Nn^{*}$ et $a_{1}\leq a_{2}\leq ...\leq a_{n}$, $n$ nombres r\'{e}els.
 Calculer :
 $$\inf\limits_{x\in \Rr}\sum\limits_{k=1}^{n}\left| x-a_{i}\right| .$$
+}
+\reponse{
+ On lit la somme $S(x)=\sum_{i=1}^{n}|x-a_i|$. Regroupons les termes extrêmes deux par deux : $a_1$ avec $a_n$, $a_2$ avec $a_{n-1}$, etc. Pour $i\leq\frac n2$, l'inégalité triangulaire donne
+ $$|x-a_i|+|x-a_{n+1-i}|\geq a_{n+1-i}-a_i,$$
+ avec égalité si et seulement si $x\in[a_i,a_{n+1-i}]$. Notons $m$ la partie entière de $\frac n2$. En ajoutant ces inégalités, et en minorant par $0$ le terme central si $n$ est impair,
+ $$S(x)\geq\sum_{i=1}^{m}\left(a_{n+1-i}-a_i\right).$$
+ Les intervalles $[a_i,a_{n+1-i}]$ sont emboîtés. L'égalité a donc lieu
+ \begin{itemize}
+ \item si $n=2m$ est pair, pour tout $x\in[a_m,a_{m+1}]$ ;
+ \item si $n=2m+1$ est impair, pour $x=a_{m+1}$, qui annule aussi le terme central.
+ \end{itemize}
+ La borne inférieure est donc atteinte (en une médiane des $a_i$) et
+ $$\inf_{x\in\Rr}\sum_{i=1}^{n}|x-a_i|=\sum_{i=1}^{m}\left(a_{n+1-i}-a_i\right),\qquad m=E\left(\frac n2\right).$$
 }
 }

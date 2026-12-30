@@ -2,10 +2,11 @@
 \exo7id{481}
 \titre{exo7 481}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Propriétés de R}
 \sousChapitre{Maximum, minimum, borne supérieure}
 \cpge{mpsi-mp2i.nombres-reels-suites.b, pcsi.nombres-reels-suites.a, ptsi.nombres-reels-suites.a, mpsi-mp2i.nombres-reels-suites.g, bcpst1.nombres-reels, bcpst1.suites-reelles}
@@ -16,5 +17,10 @@
 \contenu{
 \question{
 Si $a= \sup A$, montrer qu'il existe une suite d'éléments de $A$ qui converge vers $a$. Réciproque.
+}
+\reponse{
+ \textbf{Sens direct.} On suppose $A$ non vide et majorée, et $a=\sup A$. Pour tout $n\in\Nn^*$, $a-\frac1n$ n'est pas un majorant de $A$, puisque $a$ est le plus petit des majorants. Il existe donc $x_n\in A$ tel que $a-\frac1n<x_n\leq a$. Par encadrement, la suite $(x_n)$ d'éléments de $A$ converge vers $a$.
+
+ \textbf{Réciproque.} Telle quelle, elle est fausse : dans $A=[0,1]$, la suite $\left(\frac1n\right)$ converge vers $0$, qui n'est pas $\sup A$. Elle devient vraie si l'on suppose de plus que $a$ est un \textbf{majorant} de $A$. En effet, soit $(x_n)$ une suite d'éléments de $A$ qui converge vers $a$, et soit $M$ un majorant de $A$. Alors $x_n\leq M$ pour tout $n$, donc $a\leq M$ en passant à la limite. Ainsi $a$ est le plus petit des majorants, c'est-à-dire $a=\sup A$.
 }
 }

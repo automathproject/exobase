@@ -2,10 +2,11 @@
 \exo7id{502}
 \titre{exo7 502}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Propriétés de R}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.nombres-reels-suites.g, mp-mpi.topologie-espaces-normes.d, pc.espaces-vectoriels-normes.d, psi.espaces-vectoriels-normes.d, pt.fonctions-deux-trois-variables.a}
@@ -18,5 +19,18 @@
 Soient $A$ et $B$ deux parties denses de $\Rr$, $AB$ et $A+B$ sont-elles
 denses ?
 \'Etude de la r\'{e}ciproque.
+}
+\reponse{
+ \textbf{$A+B$ est dense.} Fixons $b\in B$. Soient $x<y$ deux réels. Comme $A$ est dense, il existe $a\in A$ tel que $x-b<a<y-b$, donc $x<a+b<y$ avec $a+b\in A+B$.
+
+ \textbf{$AB$ est dense.} Comme $B$ est dense, il contient un réel $b\neq0$. Soient $x<y$. L'intervalle ouvert d'extrémités $\frac xb$ et $\frac yb$ est non vide, donc il contient un élément $a$ de $A$. Alors $ab\in AB$ est strictement compris entre $x$ et $y$.
+
+ On n'a utilisé que la densité de $A$ : il suffit que $B$ soit non vide pour la somme, et contienne un élément non nul pour le produit.
+
+ \textbf{Réciproques.} Elles sont fausses : $A+B$ ou $AB$ peut être dense sans que $A$ ni $B$ le soit.
+ \begin{itemize}
+ \item Pour $A=[0,1]$ et $B=\Zz$, $A+B=\Rr$, car $x=(x-E(x))+E(x)$. Ni $A$ ni $B$ n'est dense.
+ \item Pour $A=[1,2]$ et $B=\{\pm2^k\ ;\ k\in\Zz\}$, $AB=\Rr^*$. En effet, si $x\neq0$, il existe $k\in\Zz$ tel que $2^k\leq|x|<2^{k+1}$, et $|x|=2^k\times\frac{|x|}{2^k}$ avec $\frac{|x|}{2^k}\in[1,2]$. Donc $AB$ est dense, mais ni $A$ ni $B$ ne l'est.
+ \end{itemize}
 }
 }

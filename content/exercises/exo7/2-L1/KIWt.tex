@@ -2,10 +2,11 @@
 \exo7id{3063}
 \titre{exo7 3063}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-08}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Propriétés de R}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.nombres-reels-suites.a, pcsi.raisonnement-vocabulaire-ensembliste.c, ptsi.raisonnement-vocabulaire-ensembliste.c, mpsi-mp2i.structures-algebriques.c}
@@ -17,5 +18,12 @@
 \question{
 Soir $A$ un sous-anneau de $\R$. Montrer que $A$ est dense dans $\R$ si et
 seulement si $A \cap ]0,1[ \ne \varnothing$.
+}
+\reponse{
+ \textbf{Sens direct.} Si $A$ est dense dans $\R$, tout intervalle ouvert non vide rencontre $A$, en particulier $]0,1[$.
+
+ \textbf{Réciproque.} Soit $a\in A\,\cap\,]0,1[$. Soient $x\in\R$ et $\varepsilon>0$. Comme $a^n\to0$, il existe $n\geq1$ tel que $0<a^n<\varepsilon$. Posons $k=E\left(\frac{x}{a^n}\right)$. Alors $ka^n\leq x<(k+1)a^n$, donc
+ $$|x-ka^n|<a^n<\varepsilon .$$
+ Or $a^n\in A$, car $A$ est stable par produit, puis $ka^n\in A$, car $k$ est un entier relatif et $A$ est un groupe additif. Tout réel est donc approché d'aussi près qu'on veut par un élément de $A$ : $A$ est dense dans $\R$.
 }
 }

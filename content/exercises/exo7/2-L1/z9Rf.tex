@@ -2,10 +2,11 @@
 \exo7id{3061}
 \titre{exo7 3061}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-08}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Propriétés de R}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.structures-algebriques.c, mpsi-mp2i.nombres-reels-suites.a, pcsi.raisonnement-vocabulaire-ensembliste.c, ptsi.raisonnement-vocabulaire-ensembliste.c, mpsi-mp2i.nombres-reels-suites.g, bcpst1.nombres-reels, mp-mpi.topologie-espaces-normes.e, pc.espaces-vectoriels-normes.e, psi.espaces-vectoriels-normes.e, pt.fonctions-deux-trois-variables.b}
@@ -19,7 +20,20 @@ Soit $f : \R \to \R$ un morphisme de corps.
 }
 \begin{enumerate}
     \item \question{Montrer que : $\forall\ x \in \Q,\ f(x) = x$.}
+    \reponse{
+     Un morphisme de corps vérifie $f(1)=1$, $f(x+y)=f(x)+f(y)$ et $f(xy)=f(x)f(y)$. On en déduit $f(0)=0$ et $f(-x)=-f(x)$.
+
+     Par récurrence, $f(n)=n$ pour $n\in\N$, puis $f(n)=n$ pour $n\in\Z$ par imparité. Soit $x=\frac pq$ avec $p\in\Z$ et $q\in\N^*$. Alors $q\,f(x)=f(q)f(x)=f(qx)=f(p)=p$, donc $f(x)=\frac pq=x$.
+    }
     \item \question{Montrer que $f$ est une application croissante.}
+    \reponse{
+     Si $x\geq0$, alors $f(x)=f\left(\left(\sqrt x\right)^2\right)=f\left(\sqrt x\right)^2\geq0$. Si $x\leq y$, alors $f(y)-f(x)=f(y-x)\geq0$, donc $f(x)\leq f(y)$ : $f$ est croissante.
+    }
     \item \question{En d{\'e}duire que $f = \mathrm{id}_\R$.}
+    \reponse{
+     Soit $x\in\R$. Pour tous rationnels $r$ et $s$ tels que $r<x<s$, la croissance de $f$ et la question 1 donnent
+     $$r=f(r)\leq f(x)\leq f(s)=s .$$
+     Par densité de $\Q$ dans $\R$, on peut choisir des suites de rationnels $(r_n)$ et $(s_n)$ qui convergent vers $x$, avec $r_n<x<s_n$. En passant à la limite, $x\leq f(x)\leq x$, donc $f(x)=x$. Ainsi $f=\mathrm{id}_\R$.
+    }
 \end{enumerate}
 }

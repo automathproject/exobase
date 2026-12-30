@@ -2,10 +2,11 @@
 \exo7id{508}
 \titre{exo7 508}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Propriétés de R}
 \sousChapitre{Les rationnels}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, bcpst1.suites-reelles}
@@ -17,5 +18,15 @@
 \question{
 Étudier la suite $ u_n=\frac{a^n-b^n}{a^n+b^n}$,
 $a$ et $b$ étant donnés dans $\mathbb{R}_+^*$.
+}
+\reponse{
+ Comme $a,b>0$, le dénominateur n'est jamais nul.
+
+ \begin{itemize}
+ \item \textbf{Si $a=b$}, $u_n=0$ pour tout $n$.
+ \item \textbf{Si $a>b$}, $u_n=\dfrac{1-\left(\frac ba\right)^n}{1+\left(\frac ba\right)^n}$ avec $0<\frac ba<1$, donc $\left(\frac ba\right)^n\to0$ et $u_n\to1$.
+ \item \textbf{Si $a<b$}, en échangeant les rôles de $a$ et $b$, $u_n\to-1$.
+ \end{itemize}
+ La suite converge donc toujours. Dans le deuxième cas, $u_n=1-\frac{2}{1+(a/b)^n}$ est strictement croissante ; dans le troisième, elle est strictement décroissante.
 }
 }

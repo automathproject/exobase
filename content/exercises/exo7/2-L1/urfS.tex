@@ -2,10 +2,11 @@
 \exo7id{500}
 \titre{exo7 500}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Propriétés de R}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.nombres-reels-suites.g, mpsi-mp2i.nombres-reels-suites.b, pcsi.nombres-reels-suites.a, ptsi.nombres-reels-suites.a, mp-mpi.topologie-espaces-normes.d, pc.espaces-vectoriels-normes.d, psi.espaces-vectoriels-normes.d, pt.fonctions-deux-trois-variables.a}
@@ -22,5 +23,16 @@ _{x}[\subset A,$$
 $$\forall x\in \Rr:(\forall \epsilon >0,]x-\epsilon ,x+\epsilon [\cap
 A\neq \emptyset )\Rightarrow x\in A.$$
 Montrer que $A=\Rr.$
+}
+\reponse{
+ La première propriété dit que $A$ est non vide, la deuxième que $A$ est ouverte, la troisième que $A$ est fermée. Supposons, par l'absurde, qu'il existe $x\notin A$. Soit $a\in A$. Quitte à remplacer $A$ par $-A$, qui a les mêmes propriétés, on suppose $a<x$.
+
+ Posons $T=\{t\in[a,x]\ :\ [a,t]\subset A\}$. Cet ensemble contient $a$ et est majoré par $x$. Notons $s=\sup T$, avec $a\leq s\leq x$.
+
+ \textbf{$s$ appartient à $A$.} Pour tout $\epsilon>0$, il existe $t\in T$ tel que $s-\epsilon<t\leq s$, et $t\in A$. Donc $\left]s-\epsilon,s+\epsilon\right[\,\cap A\neq\emptyset$ pour tout $\epsilon>0$, et la troisième hypothèse donne $s\in A$. En particulier $s\neq x$, donc $s<x$.
+
+ \textbf{Contradiction.} D'après la deuxième hypothèse, il existe $\epsilon>0$ tel que $\left]s-\epsilon,s+\epsilon\right[\subset A$. On peut choisir $\epsilon$ assez petit pour que $s+\frac\epsilon2\leq x$. Il existe $t\in T$ tel que $t>s-\epsilon$, donc
+ $$\left[a,s+\frac\epsilon2\right]\subset[a,t]\,\cup\left]s-\epsilon,s+\epsilon\right[\subset A .$$
+ Donc $s+\frac\epsilon2\in T$, ce qui contredit $s=\sup T$. Ainsi $A=\Rr$.
 }
 }
