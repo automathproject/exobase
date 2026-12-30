@@ -2,10 +2,11 @@
 \exo7id{661}
 \titre{exo7 661}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Continuité : théorie}
 \cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, bcpst1.limites-continuite.a, bcpst1.limites-continuite.c, bcpst1.integration-segment.a}
@@ -17,5 +18,18 @@
 \question{
 Soit $f:[0,1]\rightarrow {\Rr}$ continue, \'{e}valuer :
 $$\lim\limits_{n\rightarrow \infty }\sum\limits_{k=1}^{n}(-1)^{k}f\left(\frac{k}{n}\right). $$
+}
+\reponse{
+ Notons $S_n$ la somme.
+
+ \textbf{Remarque.} Telle qu'elle est écrite, la limite n'existe pas en général : pour $f=1$, $S_n=0$ si $n$ est pair et $S_n=-1$ si $n$ est impair. Pour une fonction seulement continue, ce qu'on peut démontrer est $\dfrac{S_n}{n}\to0$.
+
+ \textbf{Démonstration.} Soit $\varepsilon>0$. D'après le théorème de Heine, il existe $N$ tel que $|f(x)-f(y)|\leq\varepsilon$ dès que $|x-y|\leq\frac1N$. Soit $n\geq N$. En groupant les termes par deux,
+ $$S_n=\sum_{1\leq j\leq\frac n2}\left(f\left(\frac{2j}{n}\right)-f\left(\frac{2j-1}{n}\right)\right)\quad\left(\text{moins }f(1)\text{ si }n\text{ est impair}\right).$$
+ Il y a au plus $\frac n2$ groupes, donc $|S_n|\leq\frac n2\varepsilon+|f(1)|$ et $\left|\frac{S_n}{n}\right|\leq\varepsilon$ pour $n$ assez grand. Donc $\frac{S_n}{n}\to0$.
+
+ \textbf{Si $f$ est de classe $C^1$}, on peut préciser. D'après le théorème des accroissements finis, chaque groupe vaut $\frac1nf'(c_j)$ avec $c_j\in\left]\frac{2j-1}{n},\frac{2j}{n}\right[$. La somme des groupes est donc $\frac12\sum_j\frac2nf'(c_j)$, moitié d'une somme de Riemann de $f'$ : elle tend vers $\frac12\int_0^1f'=\frac{f(1)-f(0)}{2}$. Ainsi
+ $$S_{2p}\to\frac{f(1)-f(0)}{2},\qquad S_{2p+1}\to\frac{f(1)-f(0)}{2}-f(1)=-\frac{f(0)+f(1)}{2}.$$
+ La suite $(S_n)$ converge alors si et seulement si $f(1)=0$, et sa limite est $-\frac{f(0)}{2}$.
 }
 }

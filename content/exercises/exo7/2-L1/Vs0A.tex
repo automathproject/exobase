@@ -2,10 +2,11 @@
 \exo7id{3845}
 \titre{exo7 3845}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Continuité : théorie}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.fonctions-reelles-usuelles.a, bcpst1.limites-continuite.a, bcpst1.limites-continuite.c}
@@ -20,7 +21,22 @@ $\forall\ x \in \R,\ f(x+T) = f(x)$.
 }
 \begin{enumerate}
     \item \question{Si $f$ possède une limite en $+\infty$, montrer que $f$ est constante.}
+    \reponse{
+     Notons $\ell$ la limite et soit $x\in\R$. Pour tout $n\in\N$, $f(x)=f(x+nT)$. Quand $n\to+\infty$, $x+nT\to+\infty$, donc $f(x+nT)\to\ell$. Ainsi $f(x)=\ell$ pour tout $x$ : $f$ est constante (et $\ell$ est réel).
+    }
     \item \question{Si $f$ est continue non constante, montrer que $f$ a une plus petite période.}
+    \reponse{
+     Notons $m$ la borne inférieure de l'ensemble des périodes strictement positives de $f$, qui n'est pas vide.
+
+     \textbf{$m>0$.} Sinon, il existe une suite $(T_k)$ de périodes strictement positives qui tend vers $0$. Soit $x\in\R$ et $n_k$ la partie entière de $\frac{x}{T_k}$. Alors $0\leq x-n_kT_k<T_k$, donc $x-n_kT_k\to0$, et $f(x)=f(x-n_kT_k)\to f(0)$ par continuité. Donc $f$ serait constante, ce qui est exclu.
+
+     \textbf{$m$ est une période.} Il existe une suite $(T_k)$ de périodes qui tend vers $m$. Pour tout $x$, $f(x+T_k)=f(x)$, et par continuité $f(x+m)=f(x)$.
+
+     Donc $m$ est la plus petite période strictement positive de $f$.
+    }
     \item \question{Si $f$ est continue, montrer que $f$ est bornée et atteint ses bornes.}
+    \reponse{
+     Sur le segment $[0,T]$, $f$ est continue, donc bornée, et elle y atteint son maximum et son minimum. Pour tout $x\in\R$, il existe $n\in\Z$ tel que $x-nT\in[0,T]$, et $f(x)=f(x-nT)$. Les bornes de $f$ sur $\R$ sont donc celles de $f$ sur $[0,T]$ : $f$ est bornée et atteint ses bornes.
+    }
 \end{enumerate}
 }

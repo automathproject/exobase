@@ -2,10 +2,11 @@
 \exo7id{3875}
 \titre{exo7 3875}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Etude de fonctions}
 \cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.limites-continuite.c, bcpst1.limites-continuite.a}
@@ -18,5 +19,16 @@
 Soit $f : {]0,+\infty[} \to {\R}$ croissante telle que
 $g : {]0,+\infty[} \to {\R}, x \mapsto {\frac {f(x)}x}$ est décroissante.
 Montrer que $f$ est continue.
+}
+\reponse{
+ Soit $x_0>0$.
+
+ \textbf{À droite.} Pour $x>x_0$, $f(x)\geq f(x_0)$ car $f$ est croissante, et $\frac{f(x)}{x}\leq\frac{f(x_0)}{x_0}$ car $g$ est décroissante. Donc
+ $$f(x_0)\leq f(x)\leq\frac{x}{x_0}f(x_0).$$
+ Quand $x\to x_0^+$, le membre de droite tend vers $f(x_0)$, donc $f(x)\to f(x_0)$.
+
+ \textbf{À gauche.} Pour $0<x<x_0$, de même, $\frac{x}{x_0}f(x_0)\leq f(x)\leq f(x_0)$, donc $f(x)\to f(x_0)$ quand $x\to x_0^-$.
+
+ Donc $f$ est continue en $x_0$, pour tout $x_0>0$.
 }
 }

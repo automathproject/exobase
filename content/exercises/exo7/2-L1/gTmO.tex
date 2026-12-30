@@ -2,10 +2,11 @@
 \exo7id{3899}
 \titre{exo7 3899}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Etude de fonctions}
 \cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c}
@@ -20,5 +21,16 @@ On pose $x = \ln\biggl(\tan\Bigl( \frac y2 + \frac \pi4\Bigr) \biggr)$.
 
 Montrer que $\tanh \frac x2 = \tan \frac y2$,\quad
     $\tanh x = \sin y$,\quad $\ch x = \frac 1{\cos y}$.
+}
+\reponse{
+ Posons $t=\tan\frac y2$. Comme $\frac y2\in\left]-\frac\pi4,\frac\pi4\right[$, on a $|t|<1$, et
+ $$e^x=\tan\left(\frac y2+\frac\pi4\right)=\frac{1+t}{1-t}>0,$$
+ donc $x$ est bien défini.
+
+ \textbf{Première formule.} $\tanh\frac x2=\frac{e^x-1}{e^x+1}=\frac{(1+t)-(1-t)}{(1+t)+(1-t)}=t=\tan\frac y2$.
+
+ \textbf{Deuxième formule.} $\tanh x=\dfrac{2\tanh\frac x2}{1+\tanh^2\frac x2}=\dfrac{2t}{1+t^2}=\sin y$.
+
+ \textbf{Troisième formule.} $\ch x=\frac12\left(e^x+e^{-x}\right)=\dfrac{(1+t)^2+(1-t)^2}{2(1-t^2)}=\dfrac{1+t^2}{1-t^2}=\dfrac{1}{\cos y}$, car $\cos y=\frac{1-t^2}{1+t^2}$.
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{3846}
 \titre{exo7 3846}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Continuité : théorie}
 \cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.integration.a, bcpst1.limites-continuite.c}
@@ -20,7 +21,22 @@ finie en $+\infty$.
 }
 \begin{enumerate}
     \item \question{Montrer que $f$ est bornée.}
+    \reponse{
+     Notons $\ell$ la limite de $f$. Il existe $A>0$ tel que $|f(x)-\ell|\leq1$ pour $x\geq A$, donc $|f(x)|\leq|\ell|+1$. Sur le segment $[0,A]$, $f$ est continue donc bornée par un réel $M$. Ainsi $|f|\leq\max(M,|\ell|+1)$ sur $\left[0,+\infty\right[$.
+    }
     \item \question{Montrer que $f$ admet un maximum ou un minimum absolu, mais pas nécéssairement les deux.}
+    \reponse{
+     Si $f$ est constante, elle a un maximum et un minimum. Sinon, il existe $x_0$ tel que $f(x_0)\neq\ell$.
+
+     Supposons $f(x_0)>\ell$. Il existe $A>x_0$ tel que $f(x)<f(x_0)$ pour $x\geq A$. Sur $[0,A]$, $f$ atteint son maximum en un point $c$, et $f(c)\geq f(x_0)$. Donc $f(c)\geq f(x)$ pour tout $x\geq0$ : c'est un maximum absolu. Si $f(x_0)<\ell$, on obtient de même un minimum absolu, en considérant $-f$.
+
+     \textbf{Pas nécessairement les deux} : $f(x)=e^{-x}$ a pour maximum $1$, atteint en $0$, mais sa borne inférieure $0$ n'est pas atteinte.
+    }
     \item \question{Montrer que $f$ est uniformément continue.}
+    \reponse{
+     Soit $\varepsilon>0$. Il existe $A>0$ tel que $|f(x)-\ell|\leq\frac\varepsilon2$ pour $x\geq A$. D'après le théorème de Heine sur $[0,A+1]$, il existe $\delta\in\left]0,1\right]$ tel que $|f(x)-f(y)|\leq\varepsilon$ pour $x,y\in[0,A+1]$ et $|x-y|\leq\delta$.
+
+     Soient $x,y\geq0$ avec $|x-y|\leq\delta\leq1$. Ou bien $x$ et $y$ sont tous deux dans $[0,A+1]$, ou bien ils sont tous deux supérieurs à $A$, et alors $|f(x)-f(y)|\leq|f(x)-\ell|+|\ell-f(y)|\leq\varepsilon$. Donc $f$ est uniformément continue.
+    }
 \end{enumerate}
 }

@@ -2,10 +2,11 @@
 \exo7id{3860}
 \titre{exo7 3860}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Continuité : théorie}
 \cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.limites-continuite.c}
@@ -19,5 +20,14 @@ Soient ${f,g} : {[a,b]}  \to \R$ continues. On suppose que :
 $\forall\ x \in {[a,b]},\ \exists\ y \in [a,b] \text{ tq } f(x) = g(y)$.
 
 Montrer qu'il existe $x \in {[a,b]}$ tel que $f(x) = g(x)$.
+}
+\reponse{
+ La fonction $f-g$ est continue sur $[a,b]$. Supposons qu'elle ne s'annule pas : elle garde un signe constant.
+
+ \textbf{Si $f>g$}, soit $c$ un point où $g$ atteint son maximum. Par hypothèse, il existe $y$ tel que $f(c)=g(y)\leq g(c)$. Cela contredit $f(c)>g(c)$.
+
+ \textbf{Si $f<g$}, soit $d$ un point où $g$ atteint son minimum. Il existe $y$ tel que $f(d)=g(y)\geq g(d)$, ce qui contredit $f(d)<g(d)$.
+
+ Donc $f-g$ s'annule : il existe $x\in[a,b]$ tel que $f(x)=g(x)$.
 }
 }

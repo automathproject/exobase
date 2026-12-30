@@ -2,10 +2,11 @@
 \exo7id{641}
 \titre{exo7 641}
 \auteur{bodin}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Continuité : théorie}
 \cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.limites-continuite.c, bcpst1.derivation.b}
@@ -18,10 +19,23 @@
     \item \question{Soit $f$ une fonction continue sur $]a,b[$ telle que
 $f(]a,b[)\subset [a,b]$. Montrer, par consid\'eration de $\phi(x)=f(x)-x$, qu'il
 existe $c$ dans $[a,b]$ tel que $f(c)=c$.}
+    \reponse{
+     \textbf{Remarque.} Avec l'intervalle ouvert $]a,b[$, le résultat est faux : $f(x)=\frac{x+b}{2}$ est continue sur $]a,b[$, à valeurs dans $[a,b]$, et $f(x)-x=\frac{b-x}{2}>0$ sur $]a,b[$. Il faut supposer $f$ continue sur $[a,b]$ (ou prolongeable par continuité en $a$ et $b$), à valeurs dans $[a,b]$.
+
+     \textbf{Démonstration.} La fonction $\phi(x)=f(x)-x$ est continue sur $[a,b]$, avec $\phi(a)=f(a)-a\geq0$ et $\phi(b)=f(b)-b\leq0$. D'après le théorème des valeurs intermédiaires, il existe $c\in[a,b]$ tel que $\phi(c)=0$, soit $f(c)=c$.
+    }
     \item \question{Soit $f$ une fonction continue sur $[0,1]$ telle que $f(0)=f(1)$.
 Montrer qu'il existe $c$ dans $[0,\frac{1}{2}]$ tel que $f(c) = f(c+\frac{1}{2})$.}
+    \reponse{
+     Posons $g(x)=f\left(x+\frac12\right)-f(x)$, continue sur $\left[0,\frac12\right]$. On a
+     $$g(0)+g\left(\frac12\right)=f\left(\frac12\right)-f(0)+f(1)-f\left(\frac12\right)=0 .$$
+     Les nombres $g(0)$ et $g\left(\frac12\right)$ sont opposés, donc $g$ s'annule en un point $c\in\left[0,\frac12\right]$ : $f(c)=f\left(c+\frac12\right)$.
+    }
     \item \question{Un mobile parcours, \`a vitesse continue, une distance $d$ en
 une unit\'e de temps. Montrer qu'il existe un intervalle d'une demi-unit\'e de temps
  pendant lequel il parcourt une distance $\frac{d}{2}$.}
+    \reponse{
+     Notons $p(t)$ la distance parcourue à l'instant $t\in[0,1]$. La fonction $p$ est continue, $p(0)=0$ et $p(1)=d$. Posons $f(t)=p(t)-dt$. Elle est continue et $f(0)=f(1)=0$. D'après la question 2, il existe $c\in\left[0,\frac12\right]$ tel que $f\left(c+\frac12\right)=f(c)$, soit $p\left(c+\frac12\right)-p(c)=\frac d2$. Pendant l'intervalle $\left[c,c+\frac12\right]$, le mobile parcourt la distance $\frac d2$.
+    }
 \end{enumerate}
 }

@@ -2,10 +2,11 @@
 \exo7id{3867}
 \titre{exo7 3867}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Continuité : théorie}
 \cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, bcpst1.limites-continuite.a, bcpst1.limites-continuite.c, bcpst1.fonctions-reelles-usuelles.a}
@@ -20,8 +21,21 @@ On pose $a = f(1)$.
 }
 \begin{enumerate}
     \item \question{Montrer que : $\forall\ x\in\Q$, $f(x) = ax$.}
+    \reponse{
+     Avec $x=y=0$, $f(0)=2f(0)$, donc $f(0)=0$. Avec $y=-x$, $f(-x)=-f(x)$. Par récurrence, $f(nx)=nf(x)$ pour $n\in\N$, puis pour $n\in\Z$ par imparité.
+
+     Soit $x=\frac pq$ avec $p\in\Z$ et $q\in\N^*$. Alors $qf(x)=f(qx)=f(p)=pf(1)=ap$, donc $f(x)=ax$.
+    }
     \item \question{On suppose $f$ continue. Montrer que : $\forall\ x \in \R$, $f(x) = ax$.}
+    \reponse{
+     Soit $x\in\R$ et $(r_n)$ une suite de rationnels qui converge vers $x$. D'après la question 1, $f(r_n)=ar_n\to ax$. Comme $f$ est continue, $f(r_n)\to f(x)$. Donc $f(x)=ax$.
+    }
     \item \question{On suppose que $f$ est bornée au voisinage de 0.
     Montrer que : $\forall\ x \in \R$, $f(x) = ax$.}
+    \reponse{
+     Posons $g(x)=f(x)-ax$. Cette fonction vérifie aussi $g(x+y)=g(x)+g(y)$, elle est nulle sur $\Q$ et bornée au voisinage de $0$ : il existe $\eta>0$ et $M$ tels que $|g|\leq M$ sur $[-\eta,\eta]$.
+
+     Soit $x\in\R$ et $n\in\N^*$. Il existe un rationnel $r$ tel que $|nx-r|\leq\eta$. Alors $ng(x)=g(nx)=g(nx-r)+g(r)=g(nx-r)$, donc $|g(x)|\leq\frac Mn$. C'est vrai pour tout $n$, donc $g(x)=0$, soit $f(x)=ax$.
+    }
 \end{enumerate}
 }

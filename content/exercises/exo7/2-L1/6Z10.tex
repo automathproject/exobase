@@ -2,10 +2,11 @@
 \exo7id{3907}
 \titre{exo7 3907}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Etude de fonctions}
 \cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d, bcpst1.trigonometrie}
@@ -34,5 +35,44 @@ $16\cos\theta\sin^4\theta = \cos5\theta - 3\cos3\theta + 2\cos\theta$. \\
 $16\sin\theta\cos^4\theta = \sin5\theta + 3\sin3\theta + 2\sin\theta$. \\
 
 $4\sin\theta \sin\left(\frac\pi3-\theta\right)\sin\left(\frac\pi3+\theta\right) = \sin3\theta$.
+}
+\reponse{
+ Il s'agit de démontrer ces formules. Posons $z=e^{i\theta}$, donc $2\cos\theta=z+\overline z$, $2i\sin\theta=z-\overline z$, $z\overline z=1$ et $z^k+\overline z^k=2\cos k\theta$, $z^k-\overline z^k=2i\sin k\theta$.
+
+ \textbf{Puissances de} $\cos\theta$ \textbf{et de} $\sin\theta$. Avec la formule du binôme,
+ \begin{align*}
+ 4\cos^2\theta&=(z+\overline z)^2=2\cos2\theta+2,\\
+ -4\sin^2\theta&=(z-\overline z)^2=2\cos2\theta-2,\\
+ 8\cos^3\theta&=(z+\overline z)^3=2\cos3\theta+6\cos\theta,\\
+ -8i\sin^3\theta&=(z-\overline z)^3=2i\sin3\theta-6i\sin\theta,\\
+ 16\cos^4\theta&=(z+\overline z)^4=2\cos4\theta+8\cos2\theta+6,\\
+ 16\sin^4\theta&=(z-\overline z)^4=2\cos4\theta-8\cos2\theta+6,\\
+ 64\cos^6\theta&=(z+\overline z)^6=2\cos6\theta+12\cos4\theta+30\cos2\theta+20,\\
+ -64\sin^6\theta&=(z-\overline z)^6=2\cos6\theta-12\cos4\theta+30\cos2\theta-20 .
+ \end{align*}
+ En divisant par $2$, $-2$, $2$, $-2i$, $2$, $2$, $2$ et $-2$, on obtient les huit premières formules.
+
+ \textbf{Produits de puissances.} $\cos^4\theta\sin^2\theta=\cos^4\theta-\cos^6\theta$, donc
+ \begin{align*}
+ 32\cos^4\theta\sin^2\theta&=4(3+4\cos2\theta+\cos4\theta)-(10+15\cos2\theta+6\cos4\theta+\cos6\theta)\\
+ &=2+\cos2\theta-2\cos4\theta-\cos6\theta .
+ \end{align*}
+ De même, $\sin^4\theta\cos^2\theta=\sin^4\theta-\sin^6\theta$, donc
+ \begin{align*}
+ 32\sin^4\theta\cos^2\theta&=4(3-4\cos2\theta+\cos4\theta)-(10-15\cos2\theta+6\cos4\theta-\cos6\theta)\\
+ &=2-\cos2\theta-2\cos4\theta+\cos6\theta .
+ \end{align*}
+ Avec $2\cos a\cos b=\cos(a+b)+\cos(a-b)$,
+ \begin{align*}
+ 16\cos\theta\sin^4\theta&=2\cos\theta(3-4\cos2\theta+\cos4\theta)\\
+ &=6\cos\theta-4(\cos3\theta+\cos\theta)+(\cos5\theta+\cos3\theta)=\cos5\theta-3\cos3\theta+2\cos\theta .
+ \end{align*}
+ Avec $2\sin a\cos b=\sin(a+b)+\sin(a-b)$,
+ \begin{align*}
+ 16\sin\theta\cos^4\theta&=2\sin\theta(3+4\cos2\theta+\cos4\theta)\\
+ &=6\sin\theta+4(\sin3\theta-\sin\theta)+(\sin5\theta-\sin3\theta)=\sin5\theta+3\sin3\theta+2\sin\theta .
+ \end{align*}
+
+ \textbf{Dernière formule.} $\sin\left(\frac\pi3-\theta\right)\sin\left(\frac\pi3+\theta\right)=\frac12\left(\cos2\theta-\cos\frac{2\pi}{3}\right)=\frac12\left(\frac32-2\sin^2\theta\right)=\frac34-\sin^2\theta$. En multipliant par $4\sin\theta$, on obtient $3\sin\theta-4\sin^3\theta=\sin3\theta$.
 }
 }

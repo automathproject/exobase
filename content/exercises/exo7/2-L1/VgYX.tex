@@ -2,10 +2,11 @@
 \exo7id{630}
 \titre{exo7 630}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Limite de fonctions}
 \cpge{mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a, bcpst1.limites-continuite.a, bcpst1.fonctions-reelles-usuelles.b, bcpst1.limites-continuite.b}
@@ -16,5 +17,16 @@
 \contenu{
 \question{
 \'Etudier les asymptotes de $f (x) = e^{\frac 1x}\sqrt{x (x + 2)}$.
+}
+\reponse{
+ \textbf{Ensemble de définition.} Il faut $x\neq0$ et $x(x+2)\geq0$ : $f$ est définie sur $\left]-\infty,-2\right]\cup\left]0,+\infty\right[$.
+
+ \textbf{En} $0^+$. $f(x)\sim\sqrt{2x}\,e^{\frac1x}$. Avec $t=\frac1x\to+\infty$, $\sqrt{\frac2t}\,e^t\to+\infty$. La droite d'équation $x=0$ est asymptote. (En $-2$, $f(-2)=0$ : il n'y a pas d'asymptote.)
+
+ \textbf{En} $+\infty$. Avec $u=\frac1x\to0$,
+ $$\sqrt{x(x+2)}=x\sqrt{1+2u}=x\left(1+u-\frac{u^2}{2}+o(u^2)\right),\qquad e^u=1+u+\frac{u^2}{2}+o(u^2).$$
+ Le produit donne $f(x)=x\left(1+2u+u^2+o(u^2)\right)=x+2+\frac1x+o\left(\frac1x\right)$. La droite d'équation $y=x+2$ est asymptote, et la courbe est au-dessus au voisinage de $+\infty$.
+
+ \textbf{En} $-\infty$. $\sqrt{x(x+2)}=-x\sqrt{1+2u}$, donc $f(x)=-x-2-\frac1x+o\left(\frac1x\right)$. La droite d'équation $y=-x-2$ est asymptote, et la courbe est au-dessus, car $-\frac1x>0$.
 }
 }

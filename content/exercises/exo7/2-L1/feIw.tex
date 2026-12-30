@@ -2,10 +2,11 @@
 \exo7id{654}
 \titre{exo7 654}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Continuité : théorie}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.fonctions-reelles-usuelles.a, bcpst1.limites-continuite.a, bcpst1.limites-continuite.c}
@@ -17,5 +18,13 @@
 \question{
 Soit $f:\Rr^{+*}\rightarrow \Rr$ croissante telle que $x\rightarrow \frac{f(x)}{x}$
  soit d\'{e}croissante ; montrer que $f$ est continue sur $\Rr^{+*}.$
+}
+\reponse{
+ Soit $a>0$. On encadre $f$ au voisinage de $a$ à l'aide des deux monotonies.
+ \begin{itemize}
+ \item Si $x>a$, $f(a)\leq f(x)$ et $\frac{f(x)}{x}\leq\frac{f(a)}{a}$, donc $f(a)\leq f(x)\leq\frac xaf(a)$.
+ \item Si $0<x<a$, $f(x)\leq f(a)$ et $\frac{f(x)}{x}\geq\frac{f(a)}{a}$, donc $\frac xaf(a)\leq f(x)\leq f(a)$.
+ \end{itemize}
+ Dans les deux cas, $|f(x)-f(a)|\leq\left|\frac xa-1\right||f(a)|$, qui tend vers $0$ quand $x\to a$. Donc $f$ est continue en $a$, et sur $\Rr^{+*}$.
 }
 }

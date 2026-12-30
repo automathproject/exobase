@@ -2,6 +2,7 @@
 \exo7id{3861}
 \titre{exo7 3861}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
@@ -23,12 +24,19 @@ f(a) \text{ et } f(b),\ \exists\ x \in {[a,b]} \text{ tq } f(x) = y.$$
 \begin{enumerate}
     \item \question{Montrer que si $f$ vérifie la propriété des valeurs intermédiaires et est
     injective, alors elle est continue.}
-    \item \question{Trouver une fonction discontinue ayant la propriété des valeurs
-    intermédiaires.}
-\reponse{
+    \reponse{
 Soit $a\in\R$ tel que $f$ est discontinue en $a$. Il existe une suite
          $a_n$ telle que $a_n \to a$ et $|f(a_n)-f(a)| \ge \varepsilon$.
          Alors $f(a)\pm\varepsilon$ a une infinité d'antécédents.
-}
+
+Détaillons. Quitte à extraire une sous-suite et à remplacer $f$ par $-f$, on suppose $f(a_n)\ge f(a)+\varepsilon$ pour tout $n$. Posons $y=f(a)+\varepsilon$. Il est compris entre $f(a)$ et $f(a_n)$, donc il existe $b_n$ entre $a$ et $a_n$ tel que $f(b_n)=y$. Comme $y\neq f(a)$, $b_n\neq a$. De plus $b_n\to a$, donc la suite $(b_n)$ prend une infinité de valeurs distinctes : $y$ a une infinité d'antécédents, et $f$ n'est pas injective. Par contraposée, si $f$ est injective et vérifie la propriété des valeurs intermédiaires, elle est continue.
+    }
+    \item \question{Trouver une fonction discontinue ayant la propriété des valeurs
+    intermédiaires.}
+    \reponse{
+Soit $f(x)=\sin\frac1x$ pour $x\neq0$ et $f(0)=0$. Elle est discontinue en $0$, car $f\left(\frac{1}{2n\pi+\pi/2}\right)=1$ pour tout $n$.
+
+Elle vérifie pourtant la propriété des valeurs intermédiaires. Soient $a<b$ et $y$ compris entre $f(a)$ et $f(b)$. Si $0\notin[a,b]$, $f$ est continue sur $[a,b]$ et le théorème des valeurs intermédiaires s'applique. Si $0\in[a,b]$, $[a,b]$ contient un intervalle de la forme $\left]0,\eta\right]$ ou $\left[-\eta,0\right[$, sur lequel $f$ prend toutes les valeurs de $[-1,1]$, donc la valeur $y$.
+    }
 \end{enumerate}
 }

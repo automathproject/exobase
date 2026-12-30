@@ -2,10 +2,11 @@
 \exo7id{666}
 \titre{exo7 666}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Continuité : théorie}
 \cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.limites-continuite.c}
@@ -24,4 +25,13 @@ contenant pas 0.
 [0,1]|f(x)=x\}.$
 \end{itemize}}
 \question{Le r\'{e}sultat subsiste-t-il si l'on remplace $[0,1]$ par ${\Rr }$ ?}
+\reponse{
+ \textbf{Première méthode.} Supposons que $f-g$ ne s'annule pas. $(f-g)([0,1])$ est un segment qui ne contient pas $0$, donc, quitte à échanger $f$ et $g$, il existe $m>0$ tel que $f(x)\geq g(x)+m$ pour tout $x$. Notons $f^n$ et $g^n$ les itérées. Montrons par récurrence que $f^n(x)\geq g^n(x)+nm$ pour tout $x\in[0,1]$ et tout $n\geq1$. Si c'est vrai au rang $n$, comme $f$ et $g$ commutent,
+ $$f^{n+1}(x)=f\left(f^n(x)\right)\geq g\left(f^n(x)\right)+m=f^n(g(x))+m\geq g^n(g(x))+nm+m=g^{n+1}(x)+(n+1)m .$$
+ Donc $nm\leq f^n(x)-g^n(x)\leq1$ pour tout $n$ : c'est absurde.
+
+ \textbf{Seconde méthode.} Supposons $f-g>0$ sur $[0,1]$. L'ensemble $F=\{x\in[0,1]\ :\ f(x)=x\}$ n'est pas vide (théorème des valeurs intermédiaires appliqué à $f(x)-x$) et il est fermé. Soit $\alpha$ son plus petit élément. On a $f(g(\alpha))=g(f(\alpha))=g(\alpha)$, donc $g(\alpha)\in F$ et $g(\alpha)\geq\alpha=f(\alpha)$. Cela contredit $f>g$.
+
+ \textbf{Sur} $\Rr$, le résultat est faux. Les fonctions $f:x\mapsto x+1$ et $g:x\mapsto x$ sont continues et commutent, mais $f-g=1$ ne s'annule pas.
+}
 }

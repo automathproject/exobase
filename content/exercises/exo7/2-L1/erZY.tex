@@ -2,10 +2,11 @@
 \exo7id{3882}
 \titre{exo7 3882}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Etude de fonctions}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, bcpst1.fonctions-reelles-usuelles.a}
@@ -20,5 +21,14 @@ $\forall\ x,y \in \R,\ \begin{cases} f(x+y) &= f(x) + f(y) \cr
                                f(xy)  &= f(x)f(y).   \cr\end{cases}$
 
 Montrer que $f$ est croissante, puis $f = \mathrm{id}_{\R}$.
+}
+\reponse{
+ \textbf{$f$ est croissante.} Si $t\geq0$, $f(t)=f\left(\sqrt t\right)^2\geq0$. Soient $x\leq y$. Alors $f(y)=f(x)+f(y-x)\geq f(x)$.
+
+ \textbf{Valeur en $1$.} $f(1)=f(1)^2$, donc $f(1)\in\{0,1\}$. Si $f(1)=0$, $f(x)=f(x)f(1)=0$ pour tout $x$, ce qui est exclu. Donc $f(1)=1$.
+
+ \textbf{Sur les rationnels.} De $f(x+y)=f(x)+f(y)$ on tire $f(0)=0$, $f(-x)=-f(x)$ et $f(nx)=nf(x)$ pour $n\in\Z$. Donc $qf\left(\frac pq\right)=f(p)=p$, et $f(r)=r$ pour $r\in\Q$.
+
+ \textbf{Sur} $\R$. Soit $x\in\R$ et deux suites de rationnels $(r_n)$ et $(s_n)$ de limite $x$ telles que $r_n\leq x\leq s_n$. Comme $f$ est croissante, $r_n=f(r_n)\leq f(x)\leq f(s_n)=s_n$. À la limite, $f(x)=x$. Donc $f=\mathrm{id}_{\R}$.
 }
 }

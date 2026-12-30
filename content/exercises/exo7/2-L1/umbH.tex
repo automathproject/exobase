@@ -2,10 +2,11 @@
 \exo7id{3863}
 \titre{exo7 3863}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Continuité : théorie}
 \cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b}
@@ -19,5 +20,10 @@ Soit $f : \R  \to \R$ uniformément continue.
 Montrer qu'il existe $a,b \in \R$ tels que : $\forall\ x \in \R,\ |f(x)| \le a + b|x|$.
 
 (prendre $\varepsilon = 1$ et majorer $|f(x) - f(0)|$)
+}
+\reponse{
+ Comme $f$ est uniformément continue, il existe $\delta>0$ tel que $|u-v|\leq\delta$ entraîne $|f(u)-f(v)|\leq1$. Soit $x\in\R$ et $n$ la partie entière de $\frac{|x|}{\delta}$, augmentée de $1$. En découpant l'intervalle d'extrémités $0$ et $x$ en $n$ intervalles égaux, de longueur $\frac{|x|}{n}\leq\delta$, on obtient
+ $$|f(x)-f(0)|\leq n\leq\frac{|x|}{\delta}+1 .$$
+ Donc $|f(x)|\leq a+b|x|$ avec $a=|f(0)|+1$ et $b=\frac1\delta$.
 }
 }

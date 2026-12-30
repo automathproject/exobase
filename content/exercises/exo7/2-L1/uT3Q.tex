@@ -2,10 +2,11 @@
 \exo7id{3897}
 \titre{exo7 3897}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Etude de fonctions}
 \module{Analyse}
@@ -17,5 +18,14 @@
 Montrer que les fonctions : $x  \mapsto \ch(n\Argch(x))$ et
 $x  \mapsto \frac{\sh(n\Argch(x))}{\sqrt{x^2-1}}$ $(n \in \N)$ sont
 polynomiales.
+}
+\reponse{
+ Soit $x\geq1$ et $t=\Argch(x)$, donc $x=\ch t$ et $\sqrt{x^2-1}=\sh t$. Posons $T_n(x)=\ch(nt)$ et, pour $x>1$, $U_n(x)=\frac{\sh(nt)}{\sh t}$.
+
+ Des formules d'addition, on tire
+ $$\ch((n+1)t)+\ch((n-1)t)=2\ch t\ch(nt),\qquad\sh((n+1)t)+\sh((n-1)t)=2\ch t\sh(nt).$$
+ Donc, pour $n\geq1$,
+ $$T_{n+1}(x)=2xT_n(x)-T_{n-1}(x),\qquad U_{n+1}(x)=2xU_n(x)-U_{n-1}(x).$$
+ Comme $T_0(x)=1$, $T_1(x)=x$, $U_0(x)=0$ et $U_1(x)=1$ sont polynomiales, une récurrence double montre que $T_n$ et $U_n$ sont polynomiales pour tout $n\in\N$. (Par exemple, $T_2(x)=2x^2-1$ et $U_2(x)=2x$. Les $T_n$ sont les polynômes de Tchebychev.)
 }
 }

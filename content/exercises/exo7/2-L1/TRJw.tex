@@ -2,10 +2,11 @@
 \exo7id{3864}
 \titre{exo7 3864}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Continuité : théorie}
 \cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.limites-continuite.c, pc.espaces-vectoriels-normes.f, psi.espaces-vectoriels-normes.f}
@@ -17,5 +18,10 @@
 \question{
 Soient $f : D \to \R$ uniformément continue bornée et $g : \R \to \R$ continue.
 Montrer que $g\circ f$ est uniformément continue.
+}
+\reponse{
+ Soit $M$ tel que $|f|\leq M$. La fonction $g$ est continue sur le segment $[-M,M]$, donc uniformément continue sur ce segment (théorème de Heine).
+
+ Soit $\varepsilon>0$. Il existe $\eta>0$ tel que $|g(u)-g(v)|\leq\varepsilon$ pour $u,v\in[-M,M]$ et $|u-v|\leq\eta$. Comme $f$ est uniformément continue, il existe $\delta>0$ tel que $|f(x)-f(y)|\leq\eta$ pour $x,y\in D$ et $|x-y|\leq\delta$. Alors, pour $|x-y|\leq\delta$, $|g(f(x))-g(f(y))|\leq\varepsilon$ : $g\circ f$ est uniformément continue.
 }
 }

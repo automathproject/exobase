@@ -2,10 +2,11 @@
 \exo7id{691}
 \titre{exo7 691}
 \auteur{bodin}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Etude de fonctions}
 \cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, bcpst1.limites-continuite.d, bcpst1.derivation.a, bcpst1.fonctions-reelles-usuelles.a}
@@ -18,8 +19,19 @@
     \item \question{Soit la fonction $f:\lbrack -1,+\infty\lbrack\to\R$, d\'efinie par
 $f(x)=\frac{1}{\sqrt{x^2+2x+2}}$. Montrer que $f$ admet une r\'eciproque
  que l'on explicitera.}
+    \reponse{
+     $f(x)=\frac{1}{\sqrt{(x+1)^2+1}}$. Sur $\left[-1,+\infty\right[$, $x\mapsto(x+1)^2+1$ est continue et strictement croissante, de $1$ à $+\infty$. Donc $f$ est continue et strictement décroissante, avec $f(-1)=1$ et $\lim_{+\infty}f=0$ : elle réalise une bijection de $\left[-1,+\infty\right[$ sur $\left]0,1\right]$.
+
+     \textbf{Réciproque.} Soit $y\in\left]0,1\right]$. L'égalité $y=f(x)$ équivaut à $(x+1)^2=\frac{1}{y^2}-1$. Comme $x+1\geq0$,
+     $$f^{-1}(y)=-1+\sqrt{\frac{1}{y^2}-1}=-1+\frac{\sqrt{1-y^2}}{y}.$$
+    }
     \item \question{Trouver un intervalle de $\R$ sur lequel la fonction $g(x)=\tan(x^3)$
 admette une fonction r\'eciproque (on pr\'ecisera alors le domaine de
 d\'efinition de cette r\'eciproque et son image).}
+    \reponse{
+     Prenons $I=\left]-\sqrt[3]{\frac\pi2},\sqrt[3]{\frac\pi2}\right[$. Sur $I$, $x\mapsto x^3$ est continue et strictement croissante, à valeurs dans $\left]-\frac\pi2,\frac\pi2\right[$, et $\tan$ est continue et strictement croissante sur cet intervalle, d'image $\R$. Donc $g$ réalise une bijection de $I$ sur $\R$.
+
+     Sa réciproque est définie sur $\R$, a pour image $I$, et vaut $g^{-1}(y)=\sqrt[3]{\arctan y}$, où la racine cubique est prise sur $\R$ tout entier.
+    }
 \end{enumerate}
 }

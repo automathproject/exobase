@@ -2,10 +2,11 @@
 \exo7id{644}
 \titre{exo7 644}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Continuité : théorie}
 \cpge{mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.limites-continuite.a, bcpst1.limites-continuite.c}
@@ -20,6 +21,12 @@ $\lim\limits_{ -\infty}f = 0$ et $\lim\limits_{  + \infty}f = 0$.
 }
 \begin{enumerate}
     \item \question{Montrer qu'il existe $a>0$ tel que si $\left|x\right|>a$ alors $f (x) \leq \frac 12$.}
+    \reponse{
+     Appliquons la définition des deux limites avec $\varepsilon=\frac12$ : il existe $a_1>0$ tel que $f(x)\leq\frac12$ pour $x>a_1$, et $a_2>0$ tel que $f(x)\leq\frac12$ pour $x<-a_2$. Alors $a=\max(a_1,a_2)$ convient.
+    }
     \item \question{Montrer que $f$ est born\'ee et poss\`ede un maximum.}
+    \reponse{
+     Sur le segment $[-a,a]$, $f$ est continue, donc bornée, et elle y atteint son maximum $M$ en un point $c$. Comme $0\in[-a,a]$, $M\geq f(0)=1$. Pour $|x|>a$, $f(x)\leq\frac12<M$. Donc $0\leq f(x)\leq M=f(c)$ pour tout $x\in\Rr$ : $f$ est bornée et a un maximum, atteint en $c$.
+    }
 \end{enumerate}
 }

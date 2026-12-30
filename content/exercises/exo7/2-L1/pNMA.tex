@@ -2,10 +2,11 @@
 \exo7id{675}
 \titre{exo7 675}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Continuité : pratique}
 \cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.limites-continuite.c}
@@ -20,8 +21,20 @@ Etudier la continuité sur $\mathbb{R}$ des fonctions suivantes :
 \begin{enumerate}
     \item \question{$f_1(x)=x^2 \cos \frac{1}{x} \mbox{ si } x\not=0, \mbox{ et } 
 f_1(0)=0$ ;}
+    \reponse{
+     Sur $\mathbb{R}^*$, $f_1$ est continue comme produit et composée. En $0$, $|f_1(x)|\leq x^2\to0=f_1(0)$. Donc $f_1$ est continue sur $\mathbb{R}$.
+    }
     \item \question{$f_2(x)= \sin x\sin \frac{1}{x} \mbox{ si } x\not=0, \mbox{ et } f_2(0)=0$ ;}
+    \reponse{
+     Sur $\mathbb{R}^*$, $f_2$ est continue. En $0$, $|f_2(x)|\leq|\sin x|\to0=f_2(0)$. Donc $f_2$ est continue sur $\mathbb{R}$.
+    }
     \item \question{$f_3(x)=x E(x) $ ;}
+    \reponse{
+     $E$ est continue sur $\mathbb{R}\setminus\mathbb{Z}$, donc $f_3$ aussi. En $n\in\mathbb{Z}$, $\lim_{x\to n^+}f_3(x)=n\times n=f_3(n)$ et $\lim_{x\to n^-}f_3(x)=n(n-1)$. Ces limites sont égales si et seulement si $n=0$. Donc $f_3$ est continue en $0$ et en tout point non entier, et discontinue en chaque entier non nul.
+    }
     \item \question{$f_4(x) = E(x) \sin(\pi x) $.}
+    \reponse{
+     $f_4$ est continue sur $\mathbb{R}\setminus\mathbb{Z}$. En $n\in\mathbb{Z}$, $E$ est bornée au voisinage de $n$ et $\sin(\pi x)\to0$, donc $f_4(x)\to0=f_4(n)$. Donc $f_4$ est continue sur $\mathbb{R}$.
+    }
 \end{enumerate}
 }

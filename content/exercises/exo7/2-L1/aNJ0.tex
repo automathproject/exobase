@@ -2,10 +2,11 @@
 \exo7id{3877}
 \titre{exo7 3877}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Etude de fonctions}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, bcpst1.fonctions-reelles-usuelles.a, bcpst1.limites-continuite.a, bcpst1.limites-continuite.c}
@@ -22,9 +23,25 @@ et pour $x\in\R$ : $\tilde f(x) = \sup\{ g(x) \text{ tq } g \in {\cal E} \}$.
 }
 \begin{enumerate}
     \item \question{Montrer que $\tilde f \in {\cal E}$.}
+    \reponse{
+     Soit $M$ tel que $|f|\leq M$. La fonction constante $-M$ est dans $\mathcal E$, qui n'est donc pas vide. Pour $g\in\mathcal E$, $g(x)\leq f(x)$, donc $\tilde f(x)$ est un réel et $\tilde f(x)\leq f(x)$.
+
+     Soient $x\leq y$. Pour tout $g\in\mathcal E$, $g(x)\leq g(y)\leq\tilde f(y)$. En prenant la borne supérieure sur $g$, $\tilde f(x)\leq\tilde f(y)$. Donc $\tilde f$ est croissante et $\tilde f\in\mathcal E$ : c'est le plus grand élément de $\mathcal E$.
+    }
     \item \question{On suppose $f$ continue. Montrer que $\tilde f$ est aussi continue.\par
       (S'il existe un point $x_0 \in \R$ tel que
       $\lim_{x\to x_0^-} \tilde f(x) < \lim_{x\to x_0^+} \tilde f(x)$,
       construire une fonction de $\cal E$ supérieure à~$\tilde f\,$)}
+    \reponse{
+     Soit $x_0\in\R$. Comme $\tilde f$ est croissante, elle a en $x_0$ des limites à gauche et à droite, $L^-\leq\tilde f(x_0)\leq L^+$. Supposons $L^-<L^+$ et choisissons $c$ tel que $L^-<c<L^+$.
+
+     Pour $x>x_0$, $f(x)\geq\tilde f(x)\geq L^+$. Comme $f$ est continue, $f(x_0)\geq L^+>c$. Il existe donc $\delta>0$ tel que $f>c$ sur $\left[x_0-\delta,x_0\right]$. Définissons $g$ par
+     $$g(x)=\max\left(\tilde f(x),c\right)\text{ si }x\in\left[x_0-\delta,x_0\right],\qquad g(x)=\tilde f(x)\text{ sinon.}$$
+     \begin{itemize}
+     \item $g\leq f$, puisque $\tilde f\leq f$ partout et $c<f$ sur $\left[x_0-\delta,x_0\right]$.
+     \item $g$ est croissante : elle l'est sur chacun des trois intervalles. À gauche de $x_0-\delta$, $g=\tilde f\leq L^-<c$. À droite de $x_0$, $g=\tilde f\geq L^+\geq\max\left(\tilde f(x_0),c\right)$.
+     \end{itemize}
+     Donc $g\in\mathcal E$. Or, pour $x\in\left]x_0-\delta,x_0\right[$, $g(x)=c>L^-\geq\tilde f(x)$, ce qui contredit la définition de $\tilde f$. Donc $L^-=L^+=\tilde f(x_0)$, et $\tilde f$ est continue.
+    }
 \end{enumerate}
 }

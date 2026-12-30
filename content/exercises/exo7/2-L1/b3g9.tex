@@ -2,10 +2,11 @@
 \exo7id{3859}
 \titre{exo7 3859}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Continuité : théorie}
 \cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, bcpst1.limites-continuite.c, bcpst1.fonctions-reelles-usuelles.a}
@@ -20,11 +21,29 @@ Soit $f : {[0,1]} \to \R$ continue telle que $f(0) = f(1)$.
 \begin{enumerate}
     \item \question{Montrer qu'il existe $x \in \left[0,\frac 12\right]$ tel que
       $f(x) = f\left(x+\frac 12\right)$.}
+    \reponse{
+     Posons $g(x)=f\left(x+\frac12\right)-f(x)$, continue sur $\left[0,\frac12\right]$. Alors $g(0)+g\left(\frac12\right)=f(1)-f(0)=0$. Les deux valeurs sont opposées, donc $g$ s'annule sur $\left[0,\frac12\right]$ d'après le théorème des valeurs intermédiaires.
+    }
     \item \question{Pour $n \in \N, n \ge 2$, montrer qu'il existe
       $x \in \left[0,1-\frac 1n\right]$ tel que $f(x) = f\left(x+\frac 1n\right)$.}
+    \reponse{
+     Posons $g(x)=f\left(x+\frac1n\right)-f(x)$, continue sur $\left[0,1-\frac1n\right]$. La somme est télescopique :
+     $$\sum_{k=0}^{n-1}g\left(\frac kn\right)=\sum_{k=0}^{n-1}\left(f\left(\frac{k+1}{n}\right)-f\left(\frac kn\right)\right)=f(1)-f(0)=0 .$$
+     Les termes ne peuvent donc pas être tous strictement positifs, ni tous strictement négatifs. Ou bien l'un d'eux est nul, ou bien deux sont de signes contraires, et $g$ s'annule d'après le théorème des valeurs intermédiaires.
+    }
     \item \question{Trouver une fonction $f$ telle que : $\forall\ x\in \left[0,\frac35\right]$,
       $f(x) \ne f(x+\frac25)$.}
+    \reponse{
+     Prenons $f(x)=\sin^2\left(\frac{5\pi x}{2}\right)-x$. Elle est continue, $f(0)=0$ et $f(1)=\sin^2\frac{5\pi}{2}-1=0$. La fonction $x\mapsto\sin^2\left(\frac{5\pi x}{2}\right)$ a pour période $\frac25$, donc, pour tout $x$, $f\left(x+\frac25\right)-f(x)=-\frac25\neq0$.
+    }
     \item \question{Montrer qu'il existe $a > 0$ tel que : $\forall\ b \in {]0,a]},\ \exists\ x
       \in {[0, 1-b]} \text{ tq } f(x) = f(x+b)$.}
+    \reponse{
+     Si $f$ est constante, tout $a\in\left]0,1\right[$ convient. Sinon, $f$ atteint son maximum et son minimum sur $[0,1]$, et l'un des deux au moins est différent de $f(0)=f(1)$. Quitte à remplacer $f$ par $-f$, on suppose que c'est le maximum : il est atteint en un point $c\in\left]0,1\right[$.
+
+     Posons $a=\min(c,1-c)>0$. Soit $b\in\left]0,a\right]$ et $g(x)=f(x+b)-f(x)$, continue sur $[0,1-b]$. Les points $c-b$ et $c$ sont dans $[0,1-b]$, et
+     $$g(c-b)=f(c)-f(c-b)\geq0,\qquad g(c)=f(c+b)-f(c)\leq0 .$$
+     Donc $g$ s'annule entre $c-b$ et $c$ : il existe $x\in[0,1-b]$ tel que $f(x)=f(x+b)$.
+    }
 \end{enumerate}
 }

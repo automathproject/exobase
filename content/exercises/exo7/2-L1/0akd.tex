@@ -2,10 +2,11 @@
 \exo7id{1215}
 \titre{exo7 1215}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Fonctions équivalentes, fonctions négligeables}
 \cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, bcpst1.limites-continuite.b, bcpst1.developpements-limites.a}
@@ -17,5 +18,12 @@
 \question{
 Montrer que si $f$ tend vers $0$ en $a$ alors $\ln (1  +  f) \underset{a}{\sim} f$
 et $e^f-1 \underset{a}{\sim} f$.
+}
+\reponse{
+ Posons $\varphi(u)=\frac{\ln(1+u)}{u}$ pour $u\in\left]-1,+\infty\right[\setminus\{0\}$ et $\varphi(0)=1$. Comme $\ln$ a pour dérivée $1$ en $1$, $\varphi(u)\to1$ quand $u\to0$ : $\varphi$ est continue en $0$. Au voisinage de $a$, $f>-1$ et
+ $$\ln(1+f)=f\times\varphi(f)$$
+ (l'égalité reste vraie aux points où $f$ s'annule). Comme $f\to0$ en $a$, $\varphi(f)\to1$, donc $\ln(1+f)\underset{a}{\sim}f$.
+
+ De même, avec $\psi(u)=\frac{e^u-1}{u}$ et $\psi(0)=1$, $\psi$ est continue en $0$ car $\exp'(0)=1$. Donc $e^f-1=f\times\psi(f)$ avec $\psi(f)\to1$, et $e^f-1\underset{a}{\sim}f$.
 }
 }

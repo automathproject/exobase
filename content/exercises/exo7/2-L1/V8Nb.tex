@@ -2,10 +2,11 @@
 \exo7id{3876}
 \titre{exo7 3876}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Etude de fonctions}
 \cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.limites-continuite.c, bcpst1.limites-continuite.a, bcpst1.fonctions-reelles-usuelles.a}
@@ -21,5 +22,16 @@ $$\begin{cases} f(x) = |x|\left({2+\sin\left(\frac1x\right)}\right) &\text { si 
 
 Montrer que $f$ est continue, minimale en $0$, mais pour tout $\varepsilon > 0$,
 $f_{|[0,\varepsilon]}$ n'est pas monotone.
+}
+\reponse{
+ Comme $1\leq2+\sin\frac1x\leq3$, on a $|x|\leq f(x)\leq3|x|$ pour tout $x\neq0$.
+
+ \textbf{Continuité.} $f$ est continue sur $\R^*$ comme produit et composée. En $0$, l'encadrement donne $f(x)\to0=f(0)$.
+
+ \textbf{Minimum.} Pour $x\neq0$, $f(x)\geq|x|>0=f(0)$ : $f$ a en $0$ un minimum strict.
+
+ \textbf{Non-monotonie.} Pour $x>0$, $f'(x)=2+\sin\frac1x-\frac1x\cos\frac1x$. Pour $n\in\N^*$,
+ $$f'\left(\frac{1}{2n\pi}\right)=2-2n\pi<0,\qquad f'\left(\frac{1}{(2n+1)\pi}\right)=2+(2n+1)\pi>0 .$$
+ Soit $\varepsilon>0$. Pour $n$ assez grand, ces deux points sont dans $\left]0,\varepsilon\right[$. La dérivée y prend des signes contraires, donc $f$ n'est pas monotone sur $[0,\varepsilon]$.
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{3886}
 \titre{exo7 3886}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Etude de fonctions}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, bcpst1.fonctions-reelles-usuelles.c, bcpst1.suites-reelles, bcpst1.limites-continuite.a}
@@ -19,5 +20,14 @@ Montrer que : $\forall\ x > 0,\ x - \frac {x^2}2 < \ln(1+x) < x$.
 
 En déduire
 $\lim_{n\to\infty} \left(1+\frac 1{n^2}\right)\left(1+\frac 2{n^2}\right) \dots \left(1+\frac n{n^2}\right)$.
+}
+\reponse{
+ \textbf{Encadrement.} Posons $g(x)=x-\ln(1+x)$ et $h(x)=\ln(1+x)-x+\frac{x^2}{2}$ pour $x\geq0$. On a $g(0)=h(0)=0$ et, pour $x>0$,
+ $$g'(x)=1-\frac{1}{1+x}=\frac{x}{1+x}>0,\qquad h'(x)=\frac{1}{1+x}-1+x=\frac{x^2}{1+x}>0 .$$
+ Les deux fonctions sont strictement croissantes, donc strictement positives pour $x>0$. C'est l'encadrement demandé.
+
+ \textbf{Limite.} Notons $p_n$ le produit. On applique l'encadrement à $x=\frac{k}{n^2}$ et on somme pour $k$ de $1$ à $n$ :
+ $$\sum_{k=1}^{n}\frac{k}{n^2}-\frac12\sum_{k=1}^{n}\frac{k^2}{n^4}<\ln p_n<\sum_{k=1}^{n}\frac{k}{n^2}.$$
+ Or $\sum_{k=1}^{n}\frac{k}{n^2}=\frac{n+1}{2n}\to\frac12$ et $\sum_{k=1}^{n}\frac{k^2}{n^4}=\frac{(n+1)(2n+1)}{6n^3}\to0$. Par encadrement, $\ln p_n\to\frac12$, donc le produit tend vers $\sqrt e$.
 }
 }

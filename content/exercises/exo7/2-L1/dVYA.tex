@@ -2,6 +2,7 @@
 \exo7id{5443}
 \titre{exo7 5443}
 \auteur{rouget}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-07-10}
 \isIndication{false}
@@ -312,7 +313,54 @@ $$\includegraphics{../images/pdf/dVYA-9.pdf}$$}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%}
     \item \question{$f_8(x)=\left(1+\frac{1}{x}\right)^x$.}
+    \reponse{
+\textbf{Ensemble de définition.} Il faut $1+\frac1x>0$, soit $x<-1$ ou $x>0$. Alors $f_8(x)=\exp\left(x\ln\left(1+\frac1x\right)\right)$.
+
+\textbf{Étude aux bornes.}
+\begin{itemize}
+\item En $0^+$, $x\ln\left(1+\frac1x\right)=x\ln(1+x)-x\ln x\to0$, donc $f_8(x)\to1$. On prolonge par $f_8(0)=1$. Comme $\frac{f_8(x)-1}{x}\sim\ln\left(1+\frac1x\right)\to+\infty$, la courbe a une demi-tangente verticale au point $(0,1)$.
+\item En $-1^-$, $\ln\left(1+\frac1x\right)\to-\infty$, donc $f_8(x)\to+\infty$ : la droite d'équation $x=-1$ est asymptote.
+\item En $\pm\infty$, $x\ln\left(1+\frac1x\right)=1-\frac{1}{2x}+o\left(\frac1x\right)$, donc $f_8(x)=e-\frac{e}{2x}+o\left(\frac1x\right)$. La droite d'équation $y=e$ est asymptote. La courbe est au-dessous en $+\infty$ et au-dessus en $-\infty$.
+\end{itemize}
+
+\textbf{Variations.} $f_8'(x)=f_8(x)g(x)$ avec $g(x)=\ln\left(1+\frac1x\right)-\frac{1}{x+1}$, et
+$$g'(x)=-\frac{1}{x(x+1)}+\frac{1}{(x+1)^2}=-\frac{1}{x(x+1)^2}.$$
+Sur $\left]0,+\infty\right[$, $g$ est strictement décroissante et tend vers $0$ en $+\infty$, donc $g>0$. Sur $\left]-\infty,-1\right[$, $g$ est strictement croissante et tend vers $0$ en $-\infty$, donc $g>0$. Ainsi $f_8$ est strictement croissante sur chacun des deux intervalles : de $e$ à $+\infty$ sur $\left]-\infty,-1\right[$, et de $1$ à $e$ sur $\left]0,+\infty\right[$.
+\begin{center}
+\begin{tikzpicture}[xscale=0.7,yscale=0.7]
+\draw[->] (-6.5,0) -- (6.5,0) node[below] {$x$};
+\draw[->] (0,-0.5) -- (0,7) node[left] {$y$};
+\draw[dashed,gray] (-6.5,2.718) -- (6.5,2.718) node[right] {$y=e$};
+\draw[dashed,gray] (-1,0) node[below] {\small $-1$} -- (-1,7);
+\draw[thick,blue,domain=-6.3:-1.29,samples=100] plot (\x,{exp(\x*ln(1+1/(\x)))});
+\draw[thick,blue,domain=0.001:6.3,samples=150] plot (\x,{exp(\x*ln(1+1/(\x)))});
+\draw (2,0.08) -- (2,-0.08) node[below] {\small $2$}; \draw (4,0.08) -- (4,-0.08) node[below] {\small $4$};\draw (0.08,1) -- (-0.08,1) node[left] {\small $1$};
+\end{tikzpicture}
+\end{center}
+    }
     \item \question{$f_9(x)=\mbox{log}_2(1-\mbox{log}_{\frac{1}{2}}(x^2-5x+6))$.}
+    \reponse{
+\textbf{Ensemble de définition.} Posons $u(x)=x^2-5x+6=(x-2)(x-3)$. Comme $\log_{\frac12}u=-\log_2u$, on a $f_9(x)=\log_2\left(1+\log_2u(x)\right)$. Il faut $u>0$ et $1+\log_2u>0$, c'est-à-dire $u>\frac12$. L'équation $x^2-5x+\frac{11}{2}=0$ a pour solutions $a=\frac{5-\sqrt3}{2}\approx1{,}63$ et $b=\frac{5+\sqrt3}{2}\approx3{,}37$. Donc $f_9$ est définie sur $D=\left]-\infty,a\right[\cup\left]b,+\infty\right[$.
+
+\textbf{Symétrie.} $u(5-x)=u(x)$, donc la droite d'équation $x=\frac52$ est axe de symétrie de la courbe.
+
+\textbf{Variations.} Sur $\left]b,+\infty\right[$, $u$ est strictement croissante, et $\log_2$ aussi, donc $f_9$ est strictement croissante. Sur $\left]-\infty,a\right[$, elle est strictement décroissante. Plus précisément,
+$$f_9'(x)=\frac{2x-5}{(\ln2)^2\,u(x)\left(1+\log_2u(x)\right)}.$$
+
+\textbf{Limites.} Quand $x\to b^+$ ou $x\to a^-$, $u\to\frac12$ et $f_9(x)\to-\infty$ : les droites d'équations $x=a$ et $x=b$ sont asymptotes. En $\pm\infty$, $f_9(x)\to+\infty$ et $\frac{f_9(x)}{x}\to0$ : la courbe a une branche parabolique de direction $(Ox)$.
+
+\textbf{Zéros.} $f_9(x)=0$ équivaut à $u(x)=1$, soit $x=\frac{5\pm\sqrt5}{2}$.
+\begin{center}
+\begin{tikzpicture}[xscale=0.6,yscale=0.7]
+\draw[->] (-5,0) -- (10,0) node[below] {$x$};
+\draw[->] (0,-3) -- (0,3.5) node[left] {$y$};
+\draw[dashed,gray] (1.634,-3) -- (1.634,3); \draw[dashed,gray] (3.366,-3) -- (3.366,3);
+\draw[thick,blue,domain=3.396:9.6,samples=150] plot (\x,{ln(1+ln(\x*\x-5*\x+6)/ln(2))/ln(2)});
+\draw[thick,blue,domain=-4.6:1.604,samples=150] plot (\x,{ln(1+ln(\x*\x-5*\x+6)/ln(2))/ln(2)});
+\draw (-4,0.08) -- (-4,-0.08) node[below] {\small $-4$}; \draw (-2,0.08) -- (-2,-0.08) node[below] {\small $-2$}; \draw (6,0.08) -- (6,-0.08) node[below] {\small $6$}; \draw (8,0.08) -- (8,-0.08) node[below] {\small $8$};\draw (0.08,1) -- (-0.08,1) node[left] {\small $1$}; \draw (0.08,2) -- (-0.08,2) node[left] {\small $2$};
+\end{tikzpicture}
+\end{center}
+    }
     \item \question{$f_{10}(x)=E(x)+(x-E(x))^2$.}
 \reponse{$$\includegraphics{../images/pdf/dVYA-11.pdf}$$}
 
@@ -324,23 +372,226 @@ $$\includegraphics{../images/pdf/dVYA-9.pdf}$$}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%}
     \item \question{$f_{12}(x)=\frac{\Arcsin x}{x}$.}
-\reponse{$$\includegraphics{../images/pdf/dVYA-13.pdf}$$
+\reponse{$$\includegraphics{../images/pdf/dVYA-13.pdf}$$}
 
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%}
     \item \question{$f_{13}(x)=e^{1/x}\sqrt{x+4}$.}
+    \reponse{
+\textbf{Ensemble de définition} : $\left[-4,0\right[\cup\left]0,+\infty\right[$.
+
+\textbf{Étude aux bornes.}
+\begin{itemize}
+\item En $0^-$, $e^{1/x}\to0$, donc $f_{13}(x)\to0$. On prolonge à gauche par $f_{13}(0)=0$. Comme $\frac1xe^{1/x}\to0$, la demi-tangente à gauche en $0$ est horizontale.
+\item En $0^+$, $f_{13}(x)\to+\infty$ : l'axe $(Oy)$ est asymptote.
+\item En $+\infty$, $f_{13}(x)\sim\sqrt x$ : branche parabolique de direction $(Ox)$. De plus $f_{13}(x)-\sqrt{x+4}\sim\frac{1}{\sqrt x}\to0^+$ : la courbe se rapproche de celle de $x\mapsto\sqrt{x+4}$, en restant au-dessus.
+\item En $-4$, $f_{13}(-4)=0$ et $\frac{f_{13}(x)}{x+4}\sim\frac{e^{-1/4}}{\sqrt{x+4}}\to+\infty$ : demi-tangente verticale.
+\end{itemize}
+
+\textbf{Variations.} Pour $x>-4$, $x\neq0$,
+$$\frac{f_{13}'(x)}{f_{13}(x)}=-\frac{1}{x^2}+\frac{1}{2(x+4)}=\frac{x^2-2x-8}{2x^2(x+4)}=\frac{(x+2)(x-4)}{2x^2(x+4)}.$$
+Donc $f_{13}$ est croissante sur $[-4,-2]$, décroissante sur $\left[-2,0\right[$ et sur $\left]0,4\right]$, puis croissante sur $\left[4,+\infty\right[$. On a $f_{13}(-2)=\sqrt2e^{-1/2}\approx0{,}86$ et $f_{13}(4)=2\sqrt2e^{1/4}\approx3{,}63$.
+\begin{center}
+\begin{tikzpicture}[xscale=0.6,yscale=0.6]
+\draw[->] (-5,0) -- (10.5,0) node[below] {$x$};
+\draw[->] (0,-0.7) -- (0,8) node[left] {$y$};
+\draw[dashed,gray,domain=-4:10,samples=100] plot (\x,{sqrt(\x+4)});
+\draw[thick,blue,domain=-4:-0.05,samples=200] plot (\x,{exp(1/(\x))*sqrt(\x+4)});
+\draw[thick,blue,domain=0.76:10,samples=150] plot (\x,{exp(1/(\x))*sqrt(\x+4)});
+\draw (-4,0.08) -- (-4,-0.08) node[below] {\small $-4$}; \draw (-2,0.08) -- (-2,-0.08) node[below] {\small $-2$}; \draw (2,0.08) -- (2,-0.08) node[below] {\small $2$}; \draw (4,0.08) -- (4,-0.08) node[below] {\small $4$}; \draw (6,0.08) -- (6,-0.08) node[below] {\small $6$}; \draw (8,0.08) -- (8,-0.08) node[below] {\small $8$};\draw (0.08,2) -- (-0.08,2) node[left] {\small $2$}; \draw (0.08,4) -- (-0.08,4) node[left] {\small $4$}; \draw (0.08,6) -- (-0.08,6) node[left] {\small $6$};
+\end{tikzpicture}
+\end{center}
+    }
     \item \question{$f_{14}(x)=\Arccos(\frac{1}{\ch x})$.}
+    \reponse{
+\textbf{Définition, parité.} Pour tout réel $x$, $0<\frac{1}{\ch x}\leq1$ : $f_{14}$ est définie et continue sur $\Rr$, à valeurs dans $\left[0,\frac\pi2\right[$. Elle est paire.
+
+\textbf{Dérivée.} Pour $x\neq0$, $\sqrt{1-\frac{1}{\ch^2x}}=\frac{|\sh x|}{\ch x}$, donc
+$$f_{14}'(x)=\frac{\sh x}{\ch^2x}\times\frac{\ch x}{|\sh x|}=\begin{cases}\dfrac{1}{\ch x}&\text{si }x>0,\\[3mm]-\dfrac{1}{\ch x}&\text{si }x<0.\end{cases}$$
+Donc $f_{14}$ est strictement croissante sur $\left[0,+\infty\right[$, de $0$ à $\frac\pi2$. La droite d'équation $y=\frac\pi2$ est asymptote en $\pm\infty$.
+
+\textbf{En} $0$. Comme $f_{14}'(x)\to\pm1$ quand $x\to0^\pm$, $f_{14}$ a pour dérivées à droite et à gauche $1$ et $-1$ : elle n'est pas dérivable, et l'origine est un point anguleux.
+
+\textbf{Autre expression.} Pour $x\geq0$, en intégrant $\frac{1}{\ch x}=\frac{2e^x}{1+e^{2x}}$, $f_{14}(x)=2\Arctan(e^x)-\frac\pi2$.
+\begin{center}
+\begin{tikzpicture}[xscale=1,yscale=1.2]
+\draw[->] (-4.5,0) -- (4.5,0) node[below] {$x$};
+\draw[->] (0,-0.3) -- (0,2) node[left] {$y$};
+\draw[dashed,gray] (-4.3,1.571) -- (4.3,1.571) node[above left] {$y=\frac\pi2$};
+\draw[thick,blue,domain=0:4.3,samples=80] plot (\x,{2*rad(atan(exp(\x)))-1.5708});
+\draw[thick,blue,domain=-4.3:0,samples=80] plot (\x,{2*rad(atan(exp(-\x)))-1.5708});
+\draw (-3,0.08) -- (-3,-0.08) node[below] {\small $-3$}; \draw (-2,0.08) -- (-2,-0.08) node[below] {\small $-2$}; \draw (-1,0.08) -- (-1,-0.08) node[below] {\small $-1$}; \draw (1,0.08) -- (1,-0.08) node[below] {\small $1$}; \draw (2,0.08) -- (2,-0.08) node[below] {\small $2$}; \draw (3,0.08) -- (3,-0.08) node[below] {\small $3$};\draw (0.08,1) -- (-0.08,1) node[left] {\small $1$};
+\end{tikzpicture}
+\end{center}
+    }
     \item \question{$f_{15}(x)=\ln(y+\sqrt{y^2-1})-\ln(\frac{1+x}{1-x})$ où $y=\frac{1+x^2}{1-x^2}$.}
+    \reponse{
+\textbf{Ensemble de définition.} Il faut $\frac{1+x}{1-x}>0$, soit $x\in\left]-1,1\right[$. Alors $y=\frac{1+x^2}{1-x^2}\geq1$ et le premier logarithme est défini. Donc $D=\left]-1,1\right[$.
+
+\textbf{Simplification.} $y^2-1=\frac{(1+x^2)^2-(1-x^2)^2}{(1-x^2)^2}=\frac{4x^2}{(1-x^2)^2}$, donc
+$$y+\sqrt{y^2-1}=\frac{1+x^2+2|x|}{1-x^2}=\frac{(1+|x|)^2}{(1-|x|)(1+|x|)}=\frac{1+|x|}{1-|x|}.$$
+\begin{itemize}
+\item Si $0\leq x<1$, $f_{15}(x)=0$.
+\item Si $-1<x<0$, $f_{15}(x)=\ln\frac{1-x}{1+x}-\ln\frac{1+x}{1-x}=2\ln\frac{1-x}{1+x}$.
+\end{itemize}
+
+\textbf{Étude sur} $\left]-1,0\right[$. $f_{15}'(x)=-\frac{4}{1-x^2}<0$ : $f_{15}$ est strictement décroissante, de $+\infty$ (la droite d'équation $x=-1$ est asymptote) à $0$. En $0$, la dérivée à gauche vaut $-4$ et la dérivée à droite $0$ : $f_{15}$ est continue mais pas dérivable en $0$.
+\begin{center}
+\begin{tikzpicture}[xscale=2.5,yscale=0.5]
+\draw[->] (-1.4,0) -- (1.4,0) node[below] {$x$};
+\draw[->] (0,-1) -- (0,8) node[left] {$y$};
+\draw[dashed,gray] (-1,0) -- (-1,8); \draw (-1,0) node[below] {\small $-1$}; \draw (1,0.15) -- (1,-0.15) node[below] {\small $1$};
+\draw[thick,blue,domain=-0.96:0,samples=100] plot (\x,{2*ln((1-\x)/(1+\x))}); \draw[very thick,blue] (0,0) -- (1,0);
+\draw (0.03,2) -- (-0.03,2) node[left] {\small $2$}; \draw (0.03,6) -- (-0.03,6) node[left] {\small $6$};
+\end{tikzpicture}
+\end{center}
+    }
     \item \question{$f_{16}(x)=\ln|\sh x-1|$.}
+    \reponse{
+\textbf{Ensemble de définition.} $\sh x=1$ équivaut à $x=a$ avec $a=\ln(1+\sqrt2)\approx0{,}88$. Donc $D=\Rr\setminus\{a\}$. En $a$, $f_{16}(x)\to-\infty$ : la droite d'équation $x=a$ est asymptote.
+
+\textbf{En} $+\infty$. $\sh x-1=\frac{e^x}{2}\left(1-2e^{-x}-e^{-2x}\right)$, donc $f_{16}(x)=x-\ln2-2e^{-x}+o(e^{-x})$. La droite d'équation $y=x-\ln2$ est asymptote, et la courbe est au-dessous.
+
+\textbf{En} $-\infty$. $1-\sh x=\frac{e^{-x}}{2}\left(1+2e^x-e^{2x}\right)$, donc $f_{16}(x)=-x-\ln2+2e^x+o(e^x)$. La droite d'équation $y=-x-\ln2$ est asymptote, et la courbe est au-dessus.
+
+\textbf{Variations.} $f_{16}'(x)=\frac{\ch x}{\sh x-1}$ est du signe de $x-a$ : $f_{16}$ est strictement décroissante sur $\left]-\infty,a\right[$, de $+\infty$ à $-\infty$, et strictement croissante sur $\left]a,+\infty\right[$, de $-\infty$ à $+\infty$. Elle s'annule en $0$ (où la tangente a pour pente $-1$) et pour $\sh x=2$, soit $x=\ln(2+\sqrt5)\approx1{,}44$.
+\begin{center}
+\begin{tikzpicture}[xscale=0.8,yscale=0.7]
+\draw[->] (-4.5,0) -- (5,0) node[below] {$x$};
+\draw[->] (0,-4) -- (0,4.5) node[left] {$y$};
+\draw[dashed,gray] (0.8814,-4) -- (0.8814,4); \draw[dashed,gray] (0,-0.693) -- (4.8,4.107); \draw[dashed,gray] (0,-0.693) -- (-4.3,3.607);
+\draw[thick,blue,domain=-4.3:0.866,samples=200] plot (\x,{ln(1-(exp(\x)-exp(-\x))/2)});
+\draw[thick,blue,domain=0.897:4.8,samples=200] plot (\x,{ln((exp(\x)-exp(-\x))/2-1)});
+\draw (-3,0.08) -- (-3,-0.08) node[below] {\small $-3$}; \draw (-2,0.08) -- (-2,-0.08) node[below] {\small $-2$}; \draw (-1,0.08) -- (-1,-0.08) node[below] {\small $-1$}; \draw (2,0.08) -- (2,-0.08) node[below] {\small $2$}; \draw (3,0.08) -- (3,-0.08) node[below] {\small $3$}; \draw (4,0.08) -- (4,-0.08) node[below] {\small $4$};\draw (0.08,1) -- (-0.08,1) node[left] {\small $1$}; \draw (0.08,2) -- (-0.08,2) node[left] {\small $2$}; \draw (0.08,3) -- (-0.08,3) node[left] {\small $3$}; \draw (0.08,-2) -- (-0.08,-2) node[left] {\small $-2$};
+\end{tikzpicture}
+\end{center}
+    }
     \item \question{$f_{17}(x)=x^{(x^x)}$.}
+    \reponse{
+\textbf{Définition.} $f_{17}$ est définie sur $\left]0,+\infty\right[$ par $f_{17}(x)=\exp\left(x^x\ln x\right)$.
+
+\textbf{En} $0^+$. $x^x=e^{x\ln x}\to1$, donc $x^x\ln x\to-\infty$ et $f_{17}(x)\to0$. On prolonge par $f_{17}(0)=0$. De plus $\frac{f_{17}(x)}{x}=\exp\left((x^x-1)\ln x\right)$ et $(x^x-1)\ln x\sim x\ln^2x\to0$. Donc $f_{17}$ est dérivable en $0$ et $f_{17}'(0)=1$.
+
+\textbf{Position par rapport à la droite d'équation} $y=x$. Pour $0<x<1$, $x^x-1<0$ et $\ln x<0$ ; pour $x>1$, les deux sont positifs. Donc $(x^x-1)\ln x\geq0$ et $f_{17}(x)\geq x$, avec égalité seulement en $1$. La droite $y=x$ est tangente à la courbe en $0$ et en $1$, et la courbe est au-dessus.
+
+\textbf{Variations.} Comme $(x^x)'=(1+\ln x)x^x$,
+$$f_{17}'(x)=f_{17}(x)\,x^x\left(\ln^2x+\ln x+\frac1x\right).$$
+Si $x\geq1$, la parenthèse est strictement positive. Si $0<x<1$, $\frac1x>1$ et $\ln^2x+\ln x\geq-\frac14$, donc elle l'est aussi. Ainsi $f_{17}$ est strictement croissante, de $0$ à $+\infty$. Comme $\frac{f_{17}(x)}{x}\to+\infty$, la courbe a en $+\infty$ une branche parabolique de direction $(Oy)$.
+\begin{center}
+\begin{tikzpicture}[xscale=2,yscale=1]
+\draw[->] (-0.3,0) -- (2.6,0) node[below] {$x$};
+\draw[->] (0,-0.4) -- (0,5) node[left] {$y$};
+\draw[dashed,gray] (0,0) -- (2.5,2.5) node[right] {$y=x$};
+\draw[thick,blue,domain=0.001:1.77,samples=150] plot (\x,{exp(exp(\x*ln(\x))*ln(\x))});
+\draw (1,0.08) -- (1,-0.08) node[below] {\small $1$}; \draw (2,0.08) -- (2,-0.08) node[below] {\small $2$};\draw (0.04,1) -- (-0.04,1) node[left] {\small $1$}; \draw (0.04,3) -- (-0.04,3) node[left] {\small $3$};
+\end{tikzpicture}
+\end{center}
+    }
     \item \question{$f_{18}(x)=(\cos x+\sin x)^{1/x}$.}
+    \reponse{
+\textbf{Ensemble de définition.} $\cos x+\sin x=\sqrt2\sin\left(x+\frac\pi4\right)$ est strictement positif sur les intervalles $I_k=\left]-\frac\pi4+2k\pi,\frac{3\pi}{4}+2k\pi\right[$, $k\in\Zz$. Donc $D=\bigcup_{k\in\Zz}I_k\setminus\{0\}$, et, en notant $v(x)=\cos x+\sin x$, $f_{18}(x)=\exp\left(\frac{\ln v(x)}{x}\right)$. La fonction n'est ni paire ni périodique.
+
+\textbf{En} $0$. $\ln v(x)=\ln\left(1+x-\frac{x^2}{2}-\frac{x^3}{6}+o(x^3)\right)=x-x^2+\frac23x^3+o(x^3)$, donc
+$$f_{18}(x)=e\,\exp\left(-x+\frac23x^2+o(x^2)\right)=e\left(1-x+\frac76x^2+o(x^2)\right).$$
+On prolonge par $f_{18}(0)=e$. La tangente en ce point a pour équation $y=e(1-x)$, et la courbe est au-dessus.
+
+\textbf{Aux bornes de} $I_k$, $\ln v(x)\to-\infty$. Donc $f_{18}(x)\to0$ aux bornes strictement positives, et $f_{18}(x)\to+\infty$ aux bornes strictement négatives, où il y a des asymptotes verticales.
+
+\textbf{Variations.} $f_{18}'(x)$ est du signe de $N(x)=x\,\mathrm{cotan}\left(x+\frac\pi4\right)-\ln v(x)$, et
+$$N'(x)=-\frac{x}{\sin^2\left(x+\frac\pi4\right)}.$$
+\begin{itemize}
+\item Sur $I_0$, $N$ est maximale en $0$ et $N(0)=0$, donc $N<0$ ailleurs. $f_{18}$ est strictement décroissante sur $I_0$, de $+\infty$ à $0$.
+\item Sur $I_k$ avec $k\geq1$, $N$ est strictement décroissante, de $+\infty$ à $-\infty$. Elle s'annule en un seul point $\alpha_k$, et $f_{18}$ est croissante puis décroissante, avec un maximum en $\alpha_k$. Comme $N(2k\pi)=2k\pi>0$ et $N\left(\frac\pi4+2k\pi\right)=-\frac{\ln2}{2}<0$, $\alpha_k\in\left]2k\pi,\frac\pi4+2k\pi\right[$.
+\item Sur $I_k$ avec $k\leq-1$, $N$ est strictement croissante, de $-\infty$ à $+\infty$ : $f_{18}$ est décroissante puis croissante, avec un minimum en un point $\alpha_k$. Comme $N\left(\frac\pi4+2k\pi\right)<0$ et $N\left(\frac\pi2+2k\pi\right)=-\left(\frac\pi2+2k\pi\right)>0$, $\alpha_k\in\left]\frac\pi4+2k\pi,\frac\pi2+2k\pi\right[$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[xscale=0.55,yscale=0.7]
+\draw[->] (-8,0) -- (10,0) node[below] {$x$};
+\draw[->] (0,-0.5) -- (0,6) node[left] {$y$};
+\foreach \a in {-7.069,-3.927,-0.785} \draw[dashed,gray] (\a,0) -- (\a,6);
+\draw[thick,blue,domain=-0.48:-0.01,samples=80] plot (\x,{exp(ln(1.41421*sin(deg(\x)+45))/(\x))});
+\draw[thick,blue,domain=0.01:2.355,samples=120] plot (\x,{exp(ln(1.41421*sin(deg(\x)+45))/(\x))});
+\draw[thick,blue,domain=5.4979:8.639,samples=200] plot (\x,{exp(ln(1.41421*sin(deg(\x)+45))/(\x))});
+\draw[thick,blue,domain=-7.0685:-3.9275,samples=250] plot (\x,{exp(ln(1.41421*sin(deg(\x)+45))/(\x))});
+\draw (-6,0.08) -- (-6,-0.08) node[below] {\small $-6$}; \draw (-3,0.08) -- (-3,-0.08) node[below] {\small $-3$}; \draw (3,0.08) -- (3,-0.08) node[below] {\small $3$}; \draw (6,0.08) -- (6,-0.08) node[below] {\small $6$}; \draw (9,0.08) -- (9,-0.08) node[below] {\small $9$};\draw (0.08,1) -- (-0.08,1) node[left] {\small $1$}; \draw (0.08,3) -- (-0.08,3) node[left] {\small $3$}; \draw (0.08,5) -- (-0.08,5) node[left] {\small $5$};
+\end{tikzpicture}
+\end{center}
+    }
     \item \question{$f_{19}(x)=\sqrt[3]{x^3+1}-\sqrt{x^2-1}$.}
+    \reponse{
+\textbf{Ensemble de définition} : $D=\left]-\infty,-1\right]\cup\left[1,+\infty\right[$, la racine cubique étant définie sur $\Rr$. On a $f_{19}(1)=\sqrt[3]2\approx1{,}26$ et $f_{19}(-1)=0$.
+
+\textbf{En} $+\infty$. $\sqrt[3]{x^3+1}=x+o\left(\frac1x\right)$ et $\sqrt{x^2-1}=x-\frac{1}{2x}+o\left(\frac1x\right)$, donc $f_{19}(x)\sim\frac{1}{2x}\to0^+$. L'axe $(Ox)$ est asymptote, et la courbe est au-dessus.
+
+\textbf{En} $-\infty$. $\sqrt{x^2-1}=-x+\frac{1}{2x}+o\left(\frac1x\right)$, donc $f_{19}(x)=2x-\frac{1}{2x}+o\left(\frac1x\right)$. La droite d'équation $y=2x$ est asymptote, et la courbe est au-dessus.
+
+\textbf{Variations.} Pour $|x|>1$,
+$$f_{19}'(x)=\frac{x^2}{\left(x^3+1\right)^{2/3}}-\frac{x}{\sqrt{x^2-1}},$$
+où $(x^3+1)^{2/3}$ désigne le carré de la racine cubique.
+\begin{itemize}
+\item Si $x>1$, le premier terme est inférieur à $1$ et $\frac{x}{\sqrt{x^2-1}}>1$, donc $f_{19}'(x)<0$ : $f_{19}$ est strictement décroissante, de $\sqrt[3]2$ à $0$.
+\item Si $x<-1$, les deux termes $\frac{x^2}{(x^3+1)^{2/3}}$ et $-\frac{x}{\sqrt{x^2-1}}$ sont positifs, donc $f_{19}'(x)>0$ : $f_{19}$ est strictement croissante, de $-\infty$ à $0$.
+\end{itemize}
+En $1$ et en $-1$, la dérivée tend vers l'infini : la courbe y a des demi-tangentes verticales.
+\begin{center}
+\begin{tikzpicture}[xscale=0.8,yscale=0.5]
+\draw[->] (-4,0) -- (6,0) node[below] {$x$};
+\draw[->] (0,-8) -- (0,2.5) node[left] {$y$};
+\draw[dashed,gray] (-3.8,-7.6) -- (1,2) node[above] {$y=2x$};
+\draw[thick,blue,domain=1:5.8,samples=200] plot (\x,{exp(ln(\x*\x*\x+1)/3)-sqrt(abs(\x*\x-1))});
+\draw[thick,blue,domain=-3.8:-1.0001,samples=250] plot (\x,{-exp(ln(-\x*\x*\x-1)/3)-sqrt(abs(\x*\x-1))});
+\draw (-3,0.08) -- (-3,-0.08) node[below] {\small $-3$}; \draw (-2,0.08) -- (-2,-0.08) node[below] {\small $-2$}; \draw (2,0.08) -- (2,-0.08) node[below] {\small $2$}; \draw (3,0.08) -- (3,-0.08) node[below] {\small $3$}; \draw (4,0.08) -- (4,-0.08) node[below] {\small $4$}; \draw (5,0.08) -- (5,-0.08) node[below] {\small $5$};\draw (0.08,-6) -- (-0.08,-6) node[left] {\small $-6$}; \draw (0.08,-4) -- (-0.08,-4) node[left] {\small $-4$}; \draw (0.08,-2) -- (-0.08,-2) node[left] {\small $-2$};
+\end{tikzpicture}
+\end{center}
+    }
     \item \question{$f_{20}(x)=\Arcsin(2x-1)+2\Arctan\sqrt{\frac{1-x}{x}}$.}
+    \reponse{
+\textbf{Ensemble de définition.} Il faut $-1\leq2x-1\leq1$ et $\frac{1-x}{x}\geq0$, soit $x\in\left]0,1\right]$.
+
+\textbf{Simplification.} Pour $x\in\left]0,1\right]$, posons $x=\cos^2t$ avec $t\in\left[0,\frac\pi2\right[$. Alors $\sqrt{\frac{1-x}{x}}=\tan t$, donc $2\Arctan\sqrt{\frac{1-x}{x}}=2t$. D'autre part $2x-1=\cos2t=\sin\left(\frac\pi2-2t\right)$, avec $\frac\pi2-2t\in\left]-\frac\pi2,\frac\pi2\right]$, donc $\Arcsin(2x-1)=\frac\pi2-2t$. Ainsi
+$$\forall x\in\left]0,1\right],\qquad f_{20}(x)=\frac\pi2 .$$
+La fonction est \textbf{constante}. Son graphe est le segment d'équation $y=\frac\pi2$, $0<x\leq1$. (En $0$, on peut prolonger par $\frac\pi2$.)
+    }
     \item \question{$f_{21}(x)=\ln(\ch x)$.}
+    \reponse{
+$f_{21}$ est définie et de classe $C^\infty$ sur $\Rr$, et paire.
+
+\textbf{Variations.} $f_{21}'(x)=\tanh x$, du signe de $x$ : $f_{21}$ est décroissante sur $\left]-\infty,0\right]$ et croissante sur $\left[0,+\infty\right[$, avec un minimum $f_{21}(0)=0$. Comme $f_{21}''(x)=\frac{1}{\ch^2x}>0$, elle est convexe. Au voisinage de $0$, $f_{21}(x)\sim\frac{x^2}{2}$.
+
+\textbf{En} $+\infty$. $f_{21}(x)=\ln\left(\frac{e^x}{2}\left(1+e^{-2x}\right)\right)=x-\ln2+\ln\left(1+e^{-2x}\right)$. La droite d'équation $y=x-\ln2$ est asymptote, et la courbe est au-dessus. Par parité, la droite d'équation $y=-x-\ln2$ est asymptote en $-\infty$.
+\begin{center}
+\begin{tikzpicture}[xscale=1,yscale=1]
+\draw[->] (-3.5,0) -- (3.5,0) node[below] {$x$};
+\draw[->] (0,-1) -- (0,3) node[left] {$y$};
+\draw[dashed,gray] (0,-0.693) -- (3.4,2.707); \draw[dashed,gray] (0,-0.693) -- (-3.4,2.707);
+\draw[thick,blue,domain=-3.4:3.4,samples=120] plot (\x,{ln((exp(\x)+exp(-\x))/2)});
+\draw (-3,0.08) -- (-3,-0.08) node[below] {\small $-3$}; \draw (-2,0.08) -- (-2,-0.08) node[below] {\small $-2$}; \draw (-1,0.08) -- (-1,-0.08) node[below] {\small $-1$}; \draw (1,0.08) -- (1,-0.08) node[below] {\small $1$}; \draw (2,0.08) -- (2,-0.08) node[below] {\small $2$}; \draw (3,0.08) -- (3,-0.08) node[below] {\small $3$};\draw (0.08,1) -- (-0.08,1) node[left] {\small $1$}; \draw (0.08,2) -- (-0.08,2) node[left] {\small $2$};
+\end{tikzpicture}
+\end{center}
+    }
     \item \question{$f_{22}(x)=3^{2x-1}-5.3^{x-1}-x\ln3$.}
+    \reponse{
+On lit $5.3^{x-1}$ comme $5\times3^{x-1}$. $f_{22}$ est définie et de classe $C^\infty$ sur $\Rr$. Avec $t=3^x$, $f_{22}(x)=\frac{t^2-5t}{3}-\ln t$.
+
+\textbf{Variations.}
+$$f_{22}'(x)=\ln3\left(\frac{2t^2}{3}-\frac{5t}{3}-1\right)=\frac{\ln3}{3}(2t+1)(t-3).$$
+Elle est du signe de $3^x-3$ : $f_{22}$ est décroissante sur $\left]-\infty,1\right]$ et croissante sur $\left[1,+\infty\right[$. Son minimum est $f_{22}(1)=3-5-\ln3=-2-\ln3\approx-3{,}10$.
+
+\textbf{En} $+\infty$. Le terme $3^{2x-1}$ l'emporte : $f_{22}(x)\to+\infty$ et $\frac{f_{22}(x)}{x}\to+\infty$. La courbe a une branche parabolique de direction $(Oy)$.
+
+\textbf{En} $-\infty$. $f_{22}(x)+x\ln3=\frac{3^x(3^x-5)}{3}\to0^-$. Donc $f_{22}(x)\to+\infty$, la droite d'équation $y=-x\ln3$ est asymptote, et la courbe est au-dessous (tant que $3^x<5$).
+\begin{center}
+\begin{tikzpicture}[xscale=1.2,yscale=0.7]
+\draw[->] (-3.5,0) -- (2.6,0) node[below] {$x$};
+\draw[->] (0,-4) -- (0,5) node[left] {$y$};
+\draw[dashed,gray] (-3.4,3.735) -- (2.4,-2.637) node[right] {$y=-x\ln3$};
+\draw[thick,blue,domain=-3.4:1.87,samples=150] plot (\x,{(exp(2*\x*ln(3))-5*exp(\x*ln(3)))/3-\x*ln(3)});
+\draw (-3,0.08) -- (-3,-0.08) node[below] {\small $-3$}; \draw (-2,0.08) -- (-2,-0.08) node[below] {\small $-2$}; \draw (-1,0.08) -- (-1,-0.08) node[below] {\small $-1$}; \draw (1,0.08) -- (1,-0.08) node[below] {\small $1$}; \draw (2,0.08) -- (2,-0.08) node[below] {\small $2$};\draw (0.08,2) -- (-0.08,2) node[left] {\small $2$}; \draw (0.08,4) -- (-0.08,4) node[left] {\small $4$}; \draw (0.08,-2) -- (-0.08,-2) node[left] {\small $-2$};
+\end{tikzpicture}
+\end{center}
+    }
     \item \question{$f_{23}(x)=\ln\left|\frac{1}{e^x-1}\right|$.}
 \reponse{$$\includegraphics{../images/pdf/dVYA-14.pdf}$$}
 \end{enumerate}
-}
 }

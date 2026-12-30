@@ -2,10 +2,11 @@
 \exo7id{619}
 \titre{exo7 619}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Limite de fonctions}
 \cpge{mpsi-mp2i.nombres-complexes.a, pcsi.nombres-complexes.a, ptsi.nombres-complexes.a, mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, bcpst1.methodes-calcul, bcpst1.limites-continuite.c, bcpst1.limites-continuite.a}
@@ -19,19 +20,45 @@
 $$
 x^n-y^n = (x-y).\sum_{k=0}^{n-1}x^ky^{n-1-k}.
 $$}
+    \reponse{
+     Pour $n=0$, les deux membres sont nuls (la somme est vide). Pour $n\geq1$, on développe et la somme est télescopique :
+     \begin{align*}
+     (x-y)\sum_{k=0}^{n-1}x^ky^{n-1-k}&=\sum_{k=0}^{n-1}x^{k+1}y^{n-1-k}-\sum_{k=0}^{n-1}x^ky^{n-k}\\
+     &=\sum_{k=1}^{n}x^ky^{n-k}-\sum_{k=0}^{n-1}x^ky^{n-k}=x^n-y^n .
+     \end{align*}
+    }
     \item \question{Déduire de la question précédente que pour tout entier $n$ tout réel strictement positif $a$ et tout couple de réels $(x,y)$ tel que $|x| \leq a$ et $|y| \leq a,$
 $$
 |x^n-y^n| \leq na^{n-1}|x-y|.
 $$}
+    \reponse{
+     Si $|x|\leq a$ et $|y|\leq a$, chaque terme vérifie $|x^ky^{n-1-k}|\leq a^ka^{n-1-k}=a^{n-1}$. La somme a $n$ termes, donc, par l'inégalité triangulaire, $|x^n-y^n|\leq na^{n-1}|x-y|$.
+    }
     \item \question{Déduire de ce qui précède que pour tout $x_0 \in \mathbb{R},$ et pour tout $\epsilon > 0,$ il existe $\alpha > 0$ tel que:
 $$
 |x-x_0| < \alpha \;\Rightarrow\; |x^n-x_0^n| < \epsilon.
 $$
 Conclure.}
+    \reponse{
+     Si $n=0$, il n'y a rien à montrer. Sinon, posons $a=|x_0|+1$ et
+     $$\alpha=\min\left(1,\frac{\epsilon}{na^{n-1}}\right)>0 .$$
+     Si $|x-x_0|<\alpha$, alors $|x|\leq|x_0|+1=a$ et $|x_0|\leq a$, donc $|x^n-x_0^n|\leq na^{n-1}|x-x_0|<na^{n-1}\alpha\leq\epsilon$.
+
+     \textbf{Conclusion.} La fonction $x\mapsto x^n$ est continue en tout point $x_0$ de $\mathbb{R}$.
+    }
     \item \question{Sur quel sous ensemble $D$ de $\mathbb{R},$ la fonction de la variable réelle $f$ donnée par 
 $$
 f(x) := \frac{1-x^n}{1-x}
 $$
 est-elle définie? Calculer les limites de $f$ aux bornes de $D.$}
+    \reponse{
+     $f$ est définie sur $D=\mathbb{R}\setminus\{1\}$. D'après la question 1 avec $y=1$, pour $x\neq1$ et $n\geq1$,
+     $$f(x)=\sum_{k=0}^{n-1}x^k=1+x+\dots+x^{n-1}.$$
+     \textbf{En} $1$ (à gauche et à droite), cette somme tend vers $n$ d'après la question 3. Donc $\lim_{x\to1}f(x)=n$.
+
+     \textbf{En l'infini}, pour $n\geq2$, $f(x)\sim x^{n-1}$. Donc $\lim_{+\infty}f=+\infty$, et $\lim_{-\infty}f=+\infty$ si $n$ est impair, $-\infty$ si $n$ est pair.
+
+     Si $n=1$, $f$ est constante égale à $1$. Si $n=0$, $f$ est nulle.
+    }
 \end{enumerate}
 }

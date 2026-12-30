@@ -2,10 +2,11 @@
 \exo7id{3880}
 \titre{exo7 3880}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Etude de fonctions}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.fonctions-reelles-usuelles.a, bcpst1.limites-continuite.a, bcpst1.limites-continuite.c}
@@ -24,7 +25,18 @@ $\begin{cases} g(x) = \sup\bigl(f(]0,x])\bigr) \cr
     \item \question{Montrer que $g$ et $h$ sont monotones.
 
 On note $\ell = \lim_{x\to0^+} g(x)$ et $m = \lim_{x\to0^+} h(x)$.}
+    \reponse{
+     Une fonction uniformément continue sur un intervalle borné est bornée, donc $g$ et $h$ sont à valeurs réelles. (Il existe $\delta>0$ tel que $|u-v|\leq\delta$ entraîne $|f(u)-f(v)|\leq1$. On atteint tout point de $\left]0,1\right]$ à partir de $1$ en au plus $N$ pas de longueur inférieure à $\delta$, avec $N\geq\frac1\delta$, donc $|f|\leq|f(1)|+N$.)
+
+     Si $x\leq y$, $\left]0,x\right]\subset\left]0,y\right]$, donc $g(x)\leq g(y)$ et $h(x)\geq h(y)$ : $g$ est croissante et $h$ est décroissante. Comme elles sont bornées, elles ont des limites réelles $\ell$ et $m$ en $0^+$.
+    }
     \item \question{En utilisant la continuité uniforme de $f$, montrer que $\ell = m$.}
+    \reponse{
+     Soit $\varepsilon>0$ et $\delta>0$ tel que $|u-v|\leq\delta$ entraîne $|f(u)-f(v)|\leq\varepsilon$. Soit $x\in\left]0,\delta\right]$, $x\leq1$. Pour $u,v\in\left]0,x\right]$, $f(u)\leq f(v)+\varepsilon$. En prenant la borne supérieure sur $u$, puis la borne inférieure sur $v$, $g(x)\leq h(x)+\varepsilon$. Comme $h(x)\leq g(x)$, on a $0\leq g(x)-h(x)\leq\varepsilon$. Quand $x\to0^+$, $0\leq\ell-m\leq\varepsilon$. C'est vrai pour tout $\varepsilon>0$, donc $\ell=m$.
+    }
     \item \question{En déduire que $f(x) \to \ell$, si $x\to0^+$.}
+    \reponse{
+     Pour $x\in\left]0,1\right]$, $h(x)\leq f(x)\leq g(x)$. Les deux membres extrêmes tendent vers $\ell$ quand $x\to0^+$, donc $f(x)\to\ell$ par encadrement. (Ainsi $f$ se prolonge par continuité en $0$.)
+    }
 \end{enumerate}
 }

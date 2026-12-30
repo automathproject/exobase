@@ -2,10 +2,11 @@
 \exo7id{697}
 \titre{exo7 697}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Fonction continue par morceaux}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.fonctions-reelles-usuelles.a, bcpst1.limites-continuite.c, mp-mpi.topologie-espaces-normes.e, pc.espaces-vectoriels-normes.e, psi.espaces-vectoriels-normes.e, pt.fonctions-deux-trois-variables.b}
@@ -28,5 +29,19 @@ x\rightarrow V(a,x)$ est croissante ainsi que $x\rightarrow V(a,x)-f(x).$ En
 d\'{e}duire que toute fonction \`{a} variation born\'ee est la diff\'{e}rence de deux
 fonctions croissantes (d'o\`{u} la nature de ses discontinuit\'{e}s). Une
 fonction continue, une fonction lipschitzienne sont-elles \`{a} variation born\'ee ?
+}
+\reponse{
+ \textbf{Fonction monotone.} Si $f$ est monotone, les différences $f(x_i)-f(x_{i-1})$ sont toutes de même signe, donc $\sigma(d)=|f(b)-f(a)|$ pour toute subdivision : $f$ est à variation bornée.
+
+ \textbf{Monotonie.} Soit $f$ à variation bornée et $a\leq x<y\leq b$. À une subdivision $d$ de $[a,x]$, ajoutons le point $y$ : on obtient une subdivision de $[a,y]$, donc $\sigma(d)+|f(y)-f(x)|\leq V(a,y)$. En prenant la borne supérieure sur $d$,
+ $$V(a,x)+|f(y)-f(x)|\leq V(a,y).$$
+ On en tire $V(a,x)\leq V(a,y)$, et $V(a,y)-V(a,x)\geq f(y)-f(x)$, soit $V(a,x)-f(x)\leq V(a,y)-f(y)$. Les deux fonctions sont croissantes.
+
+ \textbf{Décomposition.} $f(x)=V(a,x)-\left(V(a,x)-f(x)\right)$ est la différence de deux fonctions croissantes. Une fonction croissante a une limite à gauche et une limite à droite en tout point, et l'ensemble de ses points de discontinuité est au plus dénombrable. Il en est donc de même pour $f$ : ses discontinuités sont de première espèce et forment un ensemble au plus dénombrable.
+
+ \textbf{Une fonction lipschitzienne est à variation bornée} : si $f$ est $k$-lipschitzienne, $\sigma(d)\leq\sum k(x_i-x_{i-1})=k(b-a)$.
+
+ \textbf{Une fonction continue ne l'est pas toujours.} Soit $f(x)=x\sin\frac1x$ sur $\left]0,1\right]$ et $f(0)=0$ : elle est continue sur $[0,1]$. Posons $t_k=\frac{1}{\frac\pi2+k\pi}$, de sorte que $f(t_k)=(-1)^kt_k$. En prenant $0$, $t_n$, ..., $t_1$, $t_0$ et $1$ comme points de subdivision,
+ $$\sigma(d)\geq\sum_{k=1}^{n}|f(t_k)-f(t_{k-1})|=\sum_{k=1}^{n}(t_k+t_{k-1})\geq\sum_{k=1}^{n}\frac{1}{(k+1)\pi}\xrightarrow[n\to\infty]{}+\infty .$$
 }
 }

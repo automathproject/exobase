@@ -2,10 +2,11 @@
 \exo7id{1220}
 \titre{exo7 1220}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Fonctions équivalentes, fonctions négligeables}
 \cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a, bcpst1.fonctions-reelles-usuelles.a}
@@ -18,5 +19,12 @@
 Soit $(f_{n})_{n\in \Nn}$ une suite de fonctions r\'{e}elles. Montrer qu'il
 existe $f:\Rr\rightarrow \Rr$ telle que $\forall n\in \Nn,f_{n}(t)=o(f(t))$ si
 $t\rightarrow \infty .$
+}
+\reponse{
+ Soit $t\in\Rr$ et $k$ la partie entière de $|t|$. Posons
+ $$f(t)=(k+1)\left(1+\sum_{i=0}^{k}|f_i(t)|\right).$$
+ On a $f(t)>0$ pour tout $t$. Fixons $n\in\Nn$. Si $|t|\geq n$, alors $k\geq n$, donc $|f_n(t)|$ est l'un des termes de la somme et
+ $$\left|\frac{f_n(t)}{f(t)}\right|\leq\frac{1}{k+1}.$$
+ Quand $t\to\infty$, $k\to+\infty$, donc $\frac{f_n(t)}{f(t)}\to0$, c'est-à-dire $f_n(t)=o(f(t))$.
 }
 }

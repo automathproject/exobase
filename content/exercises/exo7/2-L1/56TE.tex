@@ -2,10 +2,11 @@
 \exo7id{663}
 \titre{exo7 663}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Continuité : théorie}
 \cpge{mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, bcpst1.limites-continuite.a}
@@ -19,5 +20,14 @@ Soit $f$ uniform\'{e}ment continue sur ${\Rr}^{+}$ telle que $\forall
 x\geq 0, $ la suite $\left( f(xn)\right) _{n\in \Nn}  $ tend vers 0
 quand $n\rightarrow \infty . $ Montrer $\lim\limits_{x\rightarrow \infty
 }f(x)=0.$
+}
+\reponse{
+ Soit $\varepsilon>0$. Comme $f$ est uniformément continue, il existe $\delta>0$ tel que $|u-v|\leq\delta$ entraîne $|f(u)-f(v)|\leq\varepsilon$.
+
+ Appliquons l'hypothèse à $x=\delta$ : la suite $(f(n\delta))$ tend vers $0$, donc il existe $N$ tel que $|f(n\delta)|\leq\varepsilon$ pour $n\geq N$.
+
+ Soit $t\geq N\delta$, et $n$ la partie entière de $\frac t\delta$. Alors $n\geq N$ et $0\leq t-n\delta<\delta$, donc
+ $$|f(t)|\leq|f(t)-f(n\delta)|+|f(n\delta)|\leq2\varepsilon .$$
+ Ainsi $f(t)\to0$ quand $t\to+\infty$.
 }
 }

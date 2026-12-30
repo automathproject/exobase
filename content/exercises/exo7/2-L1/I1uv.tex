@@ -2,10 +2,11 @@
 \exo7id{620}
 \titre{exo7 620}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Limite de fonctions}
 \cpge{mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, bcpst1.limites-continuite.a, bcpst1.limites-continuite.c}
@@ -20,11 +21,25 @@
       \frac 1{2n\pi} &<& \epsilon\\
 \frac 1{(2n+1)\pi} &<& \epsilon.\\
     \end{eqnarray*}}
+    \reponse{
+     Comme $\R$ est archimédien, il existe un entier $n\geq1$ tel que $n>\frac{1}{2\pi\epsilon}$. Alors $2n\pi>\frac1\epsilon$, donc $\frac{1}{2n\pi}<\epsilon$. Et $\frac{1}{(2n+1)\pi}<\frac{1}{2n\pi}<\epsilon$.
+    }
     \item \question{Montrer que pour tout nombre réel $l,$ et pour tout $\epsilon > 0,$ il existe $x \in ]-\epsilon,\epsilon[$ tel que:
 $$
 |\sin \frac 1x -l | > \frac 12.
 $$}
+    \reponse{
+     Soit $n$ donné par la question 1. Posons $x_1=\frac{1}{2n\pi+\frac\pi2}$ et $x_2=\frac{1}{2n\pi+\frac{3\pi}{2}}$. Ces nombres sont strictement positifs et inférieurs à $\frac{1}{2n\pi}<\epsilon$, donc ils sont dans $]-\epsilon,\epsilon[$. De plus $\sin\frac{1}{x_1}=1$ et $\sin\frac{1}{x_2}=-1$.
+
+     Si l'on avait $|1-l|\leq\frac12$ et $|-1-l|\leq\frac12$, alors $2=|(1-l)-(-1-l)|\leq1$ : c'est absurde. Donc l'un des deux nombres $x_1$, $x_2$ convient.
+    }
     \item \question{En déduire que la fonction $x \mapsto \sin \frac 1x$ n'a pas de limite lorsque $x$ tend vers $0.$}
+    \reponse{
+     Si la fonction avait une limite réelle $l$ en $0$, il existerait $\epsilon>0$ tel que $\left|\sin\frac1x-l\right|\leq\frac12$ pour tout $x\neq0$ de $]-\epsilon,\epsilon[$, ce qui contredit la question 2. Elle ne tend pas non plus vers $\pm\infty$, car elle est bornée. Donc elle n'a pas de limite en $0$.
+    }
     \item \question{Montrer que la fonction définie par $f(x) =x \sin(\frac 1x)$ pour $x \not= 0$ et $f(0) =0$ est continue sur $\mathbb{R}.$}
+    \reponse{
+     Sur $\R^*$, $f$ est continue comme produit et composée de fonctions continues. En $0$, $|f(x)-f(0)|=|x|\left|\sin\frac1x\right|\leq|x|\to0$. Donc $f$ est continue en $0$, et sur $\R$.
+    }
 \end{enumerate}
 }

@@ -2,10 +2,11 @@
 \exo7id{651}
 \titre{exo7 651}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Continuité : théorie}
 \cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.limites-continuite.c, bcpst1.limites-continuite.d, mp-mpi.topologie-espaces-normes.e, pc.espaces-vectoriels-normes.e, psi.espaces-vectoriels-normes.e, pt.fonctions-deux-trois-variables.b}
@@ -22,5 +23,18 @@ telle que $f(x)\in \Rr\setminus\Qq$ si $x\in \Rr\setminus\Qq$ ou si $x=0,$ et $f
 \Qq\setminus\{0\}. $ Une fonction telle que $\forall x\in \Rr,\lim\limits_{h\rightarrow
 0}f(x+h)-f(x-h)=0$ est-elle continue sur $\Rr$ ? Donner un exemple de bijection
 de $[0,1]$ sur $[0,1]$ discontinue en tout point.
+}
+\reponse{
+ \textbf{Continue sur $[0,1]$, non lipschitzienne} : $f(x)=\sqrt x$, car $\frac{f(x)-f(0)}{x}=\frac{1}{\sqrt x}$ n'est pas borné.
+
+ \textbf{Continue en un seul point} : $f(x)=x$ si $x\in\Qq$ et $f(x)=0$ sinon. En $0$, $|f(x)|\leq|x|$, donc $f$ est continue. En $a\neq0$, des suites de rationnels et d'irrationnels qui tendent vers $a$ ont des images qui tendent vers $a$ et vers $0$.
+
+ \textbf{Discontinue sur les rationnels, continue sur les irrationnels} : $f(x)=0$ si $x$ est irrationnel, $f\left(\frac pq\right)=\frac1q$ pour une fraction irréductible avec $q\geq1$ (donc $f(0)=1$). En un rationnel $r$, $f(r)>0$, mais $r$ est limite d'irrationnels, où $f$ est nulle : $f$ est discontinue. En un irrationnel $a$, soit $\varepsilon>0$. Il n'y a qu'un nombre fini de fractions de dénominateur $q\leq\frac1\varepsilon$ dans $[a-1,a+1]$. Sur un voisinage de $a$ qui les évite, $0\leq f<\varepsilon$ : $f$ est continue en $a$.
+
+ \textbf{Continue, irrationnelle en $0$ et sur les irrationnels, rationnelle sur $\Qq\setminus\{0\}$.} Soit $(r_n)_{n\geq1}$ une suite strictement décroissante de rationnels qui tend vers $\sqrt2$ (par exemple $r_1=2$ et $r_{n+1}=\frac12\left(r_n+\frac{2}{r_n}\right)$). On pose $f(0)=\sqrt2$ et $f\left(\frac1n\right)=r_n$, $f$ affine sur chaque $\left[\frac{1}{n+1},\frac1n\right]$, $f(x)=r_1+x-1$ pour $x\geq1$ et $f(-x)=f(x)$. Sur chaque morceau, $f(x)=\alpha x+\beta$ avec $\alpha$ et $\beta$ rationnels et $\alpha\neq0$ : l'image d'un rationnel est rationnelle, celle d'un irrationnel est irrationnelle. Enfin $f$ est continue en $0$, car $f(x)$ est compris entre $\sqrt2$ et $r_n$ pour $|x|\leq\frac1n$.
+
+ \textbf{Fonction telle que} $f(x+h)-f(x-h)\to0$. Elle n'est pas forcément continue : si $f(0)=1$ et $f(x)=0$ pour $x\neq0$, la condition est vérifiée en tout point (en $x=0$, la différence est nulle ; en $x\neq0$, elle est nulle dès que $|h|<|x|$), mais $f$ est discontinue en $0$.
+
+ \textbf{Bijection de $[0,1]$ discontinue en tout point.} On pose $f(x)=x$ si $x$ est rationnel. Si $x$ est irrationnel, $f(x)=x+\frac12$ pour $x<\frac12$ et $f(x)=x-\frac12$ pour $x>\frac12$. La restriction aux irrationnels de $[0,1]$ est une bijection de cet ensemble sur lui-même (elle est égale à sa réciproque), donc $f$ est une bijection. Soit $a\in[0,1]$. Quand $x\to a$ par valeurs rationnelles, $f(x)\to a$. Quand $x\to a$ par valeurs irrationnelles d'un même côté de $a$, $f(x)$ tend vers $a+\frac12$ ou $a-\frac12$. Donc $f$ n'a pas de limite en $a$.
 }
 }

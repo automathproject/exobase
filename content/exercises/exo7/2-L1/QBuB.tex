@@ -2,10 +2,11 @@
 \exo7id{682}
 \titre{exo7 682}
 \auteur{bodin}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Continuité : pratique}
 \cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, bcpst1.limites-continuite.c, bcpst1.limites-continuite.d, bcpst1.fonctions-reelles-usuelles.a}
@@ -20,8 +21,47 @@ $f(x)=1/2-x$ si $x\in ]0,1/2[$, $f(1/2)=1/2$, $f(x)=3/2-x$ si $x\in ]1/2,1[$ et 
 }
 \begin{enumerate}
     \item \question{Tracer le graphe de $f$. \'Etudier sa continuit\'e.\\}
+    \reponse{
+     \begin{center}
+     \begin{tikzpicture}[scale=3]
+     \draw[->] (-0.15,0) -- (1.2,0) node[below] {$x$};
+     \draw[->] (0,-0.15) -- (0,1.2) node[left] {$y$};
+     \draw[thick,blue] (0,0.5) -- (0.5,0);
+     \draw[thick,blue] (0.5,1) -- (1,0.5);
+     \foreach \x/\y in {0/0.5,0.5/0,0.5/1,1/0.5} \draw[blue,fill=white] (\x,\y) circle (0.6pt);
+     \foreach \x/\y in {0/0,0.5/0.5,1/1} \fill[red] (\x,\y) circle (0.7pt);
+     \draw (0.5,0) node[below] {$\frac12$};
+     \draw (1,0.02) -- (1,-0.02) node[below] {$1$};
+     \draw (0,0.5) node[left] {$\frac12$};
+     \draw (0.02,1) -- (-0.02,1) node[left] {$1$};
+     \end{tikzpicture}
+     \end{center}
+     $f$ est affine, donc continue, sur $\left]0,\frac12\right[$ et sur $\left]\frac12,1\right[$. Aux autres points :
+     \begin{itemize}
+     \item en $0$, $\lim_{x\to0^+}f(x)=\frac12\neq f(0)$ ;
+     \item en $\frac12$, les limites à gauche et à droite sont $0$ et $1$ ;
+     \item en $1$, $\lim_{x\to1^-}f(x)=\frac12\neq f(1)$.
+     \end{itemize}
+     Donc $f$ est discontinue en $0$, $\frac12$ et $1$, et continue partout ailleurs.
+    }
     \item \question{D\'emontrer que $f$ est une bijection de $[0,1]$ sur $[0,1]$.\\}
+    \reponse{
+     Calculons $f\circ f$. Les points $0$, $\frac12$ et $1$ sont fixes. Si $x\in\left]0,\frac12\right[$, $f(x)=\frac12-x\in\left]0,\frac12\right[$, donc $f(f(x))=\frac12-\left(\frac12-x\right)=x$. Si $x\in\left]\frac12,1\right[$, $f(x)=\frac32-x\in\left]\frac12,1\right[$, donc $f(f(x))=x$.
+
+     Ainsi $f$ est à valeurs dans $[0,1]$ et $f\circ f=\mathrm{id}$ : $f$ est une bijection de $[0,1]$ sur $[0,1]$, égale à sa réciproque.
+    }
     \item \question{D\'emontrer que pour tout $x\in [0,1]$, on a
 $ f(x)= \frac{1}{2}-x+\frac{1}{2}E(2x)-\frac{1}{2}E(1-2x)$.}
+    \reponse{
+     Notons $g(x)$ le second membre.
+     \begin{itemize}
+     \item $x=0$ : $E(0)=0$ et $E(1)=1$, donc $g(0)=\frac12-\frac12=0$.
+     \item $0<x<\frac12$ : $E(2x)=0$ et $E(1-2x)=0$, donc $g(x)=\frac12-x$.
+     \item $x=\frac12$ : $E(1)=1$ et $E(0)=0$, donc $g\left(\frac12\right)=0+\frac12=\frac12$.
+     \item $\frac12<x<1$ : $E(2x)=1$ et $-1<1-2x<0$, donc $E(1-2x)=-1$ et $g(x)=\frac12-x+\frac12+\frac12=\frac32-x$.
+     \item $x=1$ : $E(2)=2$ et $E(-1)=-1$, donc $g(1)=-\frac12+1+\frac12=1$.
+     \end{itemize}
+     Dans tous les cas, $g(x)=f(x)$.
+    }
 \end{enumerate}
 }

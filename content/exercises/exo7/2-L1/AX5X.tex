@@ -2,10 +2,11 @@
 \exo7id{3878}
 \titre{exo7 3878}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Etude de fonctions}
 \cpge{mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.denombrement.a, pcsi.denombrement.a, ptsi.denombrement.a, bcpst1.limites-continuite.a, bcpst1.limites-continuite.c, bcpst1.denombrement, mp-mpi.variables-aleatoires-discretes.a, pc.familles-sommables, psi.denombrables-familles-sommables, pt.probabilites-lois-usuelles.a}
@@ -23,6 +24,14 @@ on pose $\delta(x) = \bigl|\lim_{y\to x^+} f(y) - \lim_{y\to x^-} f(y)\bigr|$
 \begin{enumerate}
     \item \question{Pour $n \in \N^*$, montrer que
       $E_n = \left\{ x \in {]a,b[} \text{ tq } \delta(x) > \frac 1n \right\}$ est fini.}
+    \reponse{
+     Quitte à remplacer $f$ par $-f$, on suppose $f$ croissante. Soient $x_1<\dots<x_p$ des éléments de $E_n$. Choisissons des points $y_0,\dots,y_p$ de $[a,b]$ tels que $y_0<x_1<y_1<x_2<\dots<x_p<y_p$. Comme $f$ est croissante, $f(y_{i-1})\leq\lim_{x_i^-}f$ et $\lim_{x_i^+}f\leq f(y_i)$, donc $\delta(x_i)\leq f(y_i)-f(y_{i-1})$. En sommant,
+     $$\frac pn<\sum_{i=1}^{p}\delta(x_i)\leq f(y_p)-f(y_0)\leq f(b)-f(a).$$
+     Donc $p<n\left(f(b)-f(a)\right)$ : $E_n$ est fini.
+    }
     \item \question{En déduire que l'ensemble des points de discontinuité de $f$ est au plus dénombrable.}
+    \reponse{
+     Soit $x\in\left]a,b\right[$. Comme $f$ est monotone, elle a des limites à gauche et à droite en $x$, et $f(x)$ est compris entre les deux. Donc $f$ est discontinue en $x$ si et seulement si $\delta(x)>0$, c'est-à-dire s'il existe $n\in\N^*$ tel que $\delta(x)>\frac1n$. L'ensemble des points de discontinuité dans $\left]a,b\right[$ est $\bigcup_{n\in\N^*}E_n$, réunion dénombrable d'ensembles finis : il est au plus dénombrable. Il le reste si on lui ajoute éventuellement $a$ et $b$.
+    }
 \end{enumerate}
 }

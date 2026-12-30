@@ -2,10 +2,11 @@
 \exo7id{685}
 \titre{exo7 685}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Continuité : pratique}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.fonctions-reelles-usuelles.a, bcpst1.limites-continuite.c, pc.espaces-vectoriels-normes.f, psi.espaces-vectoriels-normes.f}
@@ -22,5 +23,20 @@ et $f(x)$. $f$ est-elle monotone?\ $f$ est-elle $k-$lipschitzienne sur $[a,1] $(
 Et sur $[0,1]$ ?
 \'Etudier la continuit\'{e} de $f$ sur $[0,1]$ en utilisant la
 d\'{e}finition. D\'{e}duisez en la continuit\'{e} sur $\Rr$.
+}
+\reponse{
+ \textbf{Définition.} $x-E(x)\geq0$ pour tout $x$, donc $f$ est définie sur $\Rr$. Comme $E(x+1)=E(x)+1$, $f(x+1)=f(x)+1$.
+
+ \textbf{Monotonie.} Sur $\left[n,n+1\right[$, $f(x)=n+\sqrt{x-n}$ est strictement croissante, à valeurs dans $\left[n,n+1\right[$. Si $x<y$ ne sont pas dans le même intervalle, $f(x)<E(x)+1\leq E(y)\leq f(y)$. Donc $f$ est strictement croissante sur $\Rr$.
+
+ \textbf{Caractère lipschitzien.} Sur $[0,1]$, $f(x)=\sqrt x$ (y compris en $1$). Pour $x,y\in[a,1]$ avec $0<a<1$,
+ $$|f(x)-f(y)|=\frac{|x-y|}{\sqrt x+\sqrt y}\leq\frac{1}{2\sqrt a}|x-y| .$$
+ Donc $f$ est lipschitzienne sur $[a,1]$, de rapport $k=\frac{1}{2\sqrt a}$. Elle ne l'est pas sur $[0,1]$, car $\frac{f(x)-f(0)}{x}=\frac{1}{\sqrt x}\to+\infty$ quand $x\to0^+$.
+
+ \textbf{Continuité sur} $[0,1]$. Soient $x,x_0\in[0,1]$. Comme $|\sqrt x-\sqrt{x_0}|\leq\sqrt x+\sqrt{x_0}$,
+ $$|\sqrt x-\sqrt{x_0}|^2\leq|\sqrt x-\sqrt{x_0}|\left(\sqrt x+\sqrt{x_0}\right)=|x-x_0| .$$
+ Soit $\varepsilon>0$ et $\delta=\varepsilon^2$. Si $|x-x_0|<\delta$, $|f(x)-f(x_0)|\leq\sqrt{|x-x_0|}<\varepsilon$.
+
+ \textbf{Continuité sur} $\Rr$. Pour $n\in\Zz$ et $x\in[n,n+1]$, $f(x)=n+f(x-n)$ avec $x-n\in[0,1]$, donc $f$ est continue sur $[n,n+1]$. Elle est continue à gauche et à droite en chaque entier, donc continue sur $\Rr$.
 }
 }

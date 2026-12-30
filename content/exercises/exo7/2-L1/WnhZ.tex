@@ -2,10 +2,11 @@
 \exo7id{3891}
 \titre{exo7 3891}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Etude de fonctions}
 \cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c}
@@ -17,5 +18,16 @@
 \question{
 Calculer $\ch(a+b)$, $\sh(a+b)$, $\tanh(a+b)$ en fonction de
 $\ch a$, $\sh a$, $\tanh a$, $\ch b$, $\sh b$, $\tanh b$.
+}
+\reponse{
+ On part de $e^x=\ch x+\sh x$ et $e^{-x}=\ch x-\sh x$. Donc
+ \begin{align*}
+ e^{a+b}&=(\ch a+\sh a)(\ch b+\sh b)=(\ch a\ch b+\sh a\sh b)+(\sh a\ch b+\ch a\sh b),\\
+ e^{-(a+b)}&=(\ch a-\sh a)(\ch b-\sh b)=(\ch a\ch b+\sh a\sh b)-(\sh a\ch b+\ch a\sh b).
+ \end{align*}
+ La demi-somme et la demi-différence donnent
+ $$\ch(a+b)=\ch a\ch b+\sh a\sh b,\qquad\sh(a+b)=\sh a\ch b+\ch a\sh b .$$
+ En divisant la seconde égalité par la première, puis le numérateur et le dénominateur par $\ch a\ch b\neq0$,
+ $$\tanh(a+b)=\frac{\tanh a+\tanh b}{1+\tanh a\tanh b}.$$
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{679}
 \titre{exo7 679}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Continuité : pratique}
 \cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.limites-continuite.c}
@@ -19,6 +20,16 @@ Etudier la continuit\'e de
 }
 \begin{enumerate}
     \item \question{$f (x) = x + \sqrt{x-\text{E} (x)}$.}
+    \reponse{
+     Sur chaque intervalle $\left[n,n+1\right[$, avec $n\in\Zz$, $f(x)=x+\sqrt{x-n}$ : $f$ est continue sur $\left]n,n+1\right[$ et continue à droite en $n$, avec $f(n)=n$. Pour la limite à gauche en $n$, on a $f(x)=x+\sqrt{x-n+1}$ sur $\left[n-1,n\right[$, donc $\lim_{x\to n^-}f(x)=n+1\neq f(n)$.
+
+     La fonction $f$ est donc continue sur $\Rr\setminus\Zz$ et discontinue en chaque entier.
+    }
     \item \question{$g (x) = \text{E} (x) + \sqrt{x-\text{E} (x)}$.}
+    \reponse{
+     Sur $\left[n,n+1\right[$, $g(x)=n+\sqrt{x-n}$ : $g$ est continue sur $\left]n,n+1\right[$ et continue à droite en $n$, avec $g(n)=n$. Sur $\left[n-1,n\right[$, $g(x)=n-1+\sqrt{x-n+1}$, donc $\lim_{x\to n^-}g(x)=n-1+1=n=g(n)$.
+
+     La fonction $g$ est continue sur $\Rr$.
+    }
 \end{enumerate}
 }

@@ -2,10 +2,11 @@
 \exo7id{684}
 \titre{exo7 684}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Continuité : pratique}
 \cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, bcpst1.suites-reelles, bcpst1.limites-continuite.c}
@@ -18,5 +19,14 @@
 En \'etudiant la suite
  $u_0 \in \Rr$ et $u_{n  + 1} = \cos (u_n)$, d\'eterminer une valeur approch\'ee \`a $10^{-5}$
  pr\`es de l'unique r\'eel solution de $\cos (x) = x$.
+}
+\reponse{
+ \textbf{Unicité de la solution.} La fonction $x\mapsto x-\cos x$ a pour dérivée $1+\sin x\geq0$, qui ne s'annule qu'en des points isolés : elle est strictement croissante, et elle va de $-\infty$ à $+\infty$. L'équation $\cos x=x$ a donc une unique solution $c$.
+
+ \textbf{Convergence.} On a $u_1\in[-1,1]$, donc $u_2=\cos u_1\in I=[\cos1,1]$. Comme $\cos$ est décroissante sur $[0,1]$, $\cos(I)\subset[\cos1,1]=I$. Donc $u_n\in I$ pour $n\geq2$, et $c\in I$. Sur $I$, $|\cos'|\leq\sin1<0{,}85$. Le théorème des accroissements finis donne $|u_{n+1}-c|\leq0{,}85\,|u_n-c|$, donc
+ $$|u_n-c|\leq0{,}85^{n-2}\,|u_2-c|\leq0{,}85^{n-2}(1-\cos1)\leq0{,}46\times0{,}85^{n-2}.$$
+ La suite converge vers $c$. Pour une précision de $10^{-5}$, il suffit que $n-2\geq\frac{\ln46\,000}{-\ln0{,}85}\approx66{,}1$, donc $n=69$ (en pratique, bien moins).
+
+ \textbf{Valeur approchée.} Le calcul donne $c\approx0{,}73909$. On le vérifie par un changement de signe : $\cos(0{,}73908)-0{,}73908\approx8{,}6\times10^{-6}>0$ et $\cos(0{,}73909)-0{,}73909\approx-8{,}1\times10^{-6}<0$, donc $0{,}73908<c<0{,}73909$.
 }
 }

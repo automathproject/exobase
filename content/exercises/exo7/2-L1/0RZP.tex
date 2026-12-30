@@ -2,10 +2,11 @@
 \exo7id{658}
 \titre{exo7 658}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Continuité : théorie}
 \cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, bcpst1.limites-continuite.c, bcpst1.suites-reelles}
@@ -19,5 +20,16 @@ Soit $f:[0,1]\rightarrow [0,1]$ continue. Montrer que :
 $$\forall n\in \Nn^{*},\exists  a_{n}\in [0,1],f(a_{n})=a_{n}^{n}. $$
 On suppose $f$ strictement d\'{e}croissante.\ Montrer que $a_{n}$ est unique
 et \'{e}tudier la suite $(a_{n})_{n\in \Nn^{*}}.$
+}
+\reponse{
+ \textbf{Existence.} Soit $n\in\Nn^*$ et $g_n(x)=f(x)-x^n$, continue sur $[0,1]$. On a $g_n(0)=f(0)\geq0$ et $g_n(1)=f(1)-1\leq0$. D'après le théorème des valeurs intermédiaires, il existe $a_n\in[0,1]$ tel que $g_n(a_n)=0$.
+
+ \textbf{Unicité.} Si $f$ est strictement décroissante, $g_n$ l'est aussi, puisque $x\mapsto x^n$ est strictement croissante. Donc $g_n$ ne s'annule qu'une fois.
+
+ \textbf{Étude de la suite.} Comme $f(0)>f(1)\geq0$ et $f(1)<f(0)\leq1$, $a_n$ n'est ni $0$ ni $1$ : $0<a_n<1$. Donc
+ $$g_{n+1}(a_n)=f(a_n)-a_n^{n+1}=a_n^n-a_n^{n+1}>0=g_{n+1}(a_{n+1}).$$
+ Comme $g_{n+1}$ est strictement décroissante, $a_n<a_{n+1}$. La suite est strictement croissante et majorée par $1$ : elle converge vers $\ell\in\left]0,1\right]$.
+
+ Supposons $\ell<1$. Alors $0\leq a_n^n\leq\ell^n\to0$, donc $f(\ell)=\lim f(a_n)=\lim a_n^n=0$. Comme $f$ est strictement décroissante, $f(1)<f(\ell)=0$ : c'est impossible. Donc $a_n\to1$ (et $a_n^n=f(a_n)\to f(1)$).
 }
 }

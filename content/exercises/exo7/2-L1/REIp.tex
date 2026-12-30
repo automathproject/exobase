@@ -2,10 +2,11 @@
 \exo7id{3848}
 \titre{exo7 3848}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Limite de fonctions}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, bcpst1.suites-reelles, bcpst1.limites-continuite.a}
@@ -20,6 +21,18 @@ $f(x+1) - f(x) \to a \in \overline{\R}$ lorsque $x\to+\infty$.
 }
 \begin{enumerate}
     \item \question{Montrer que $\frac {f(n)}n \to a$ lorsque $n\to\infty$.}
+    \reponse{
+     Posons $u_n=f(n+1)-f(n)$. Alors $u_n\to a$ et $f(n)=f(0)+\sum_{k=0}^{n-1}u_k$, donc
+     $$\frac{f(n)}{n}=\frac{f(0)}{n}+\frac1n\sum_{k=0}^{n-1}u_k .$$
+     D'après le théorème de Cesàro (valable aussi pour une limite infinie), la moyenne des $u_k$ tend vers $a$. Donc $\frac{f(n)}{n}\to a$.
+    }
     \item \question{Montrer que $\frac {f(x)}x \to a$ lorsque $x\to\infty$.}
+    \reponse{
+     \textbf{Cas} $a\in\R$. Soit $\varepsilon>0$ et $A>0$ tel que $|f(x+1)-f(x)-a|\leq\varepsilon$ pour $x\geq A$. La fonction $f$ est continue, donc bornée sur $[A,A+1]$ par un réel $M$. Soit $x\geq A$, que l'on écrit $x=A+r+n$ avec $n\in\N$ et $0\leq r<1$. En ajoutant $n$ inégalités, $|f(x)-f(A+r)-na|\leq n\varepsilon$. Comme $n=x-A-r$,
+     $$|f(x)-ax|\leq|f(A+r)|+n\varepsilon+|a|(A+1)\leq M+|a|(A+1)+\varepsilon x .$$
+     En divisant par $x$, $\left|\frac{f(x)}{x}-a\right|\leq2\varepsilon$ pour $x$ assez grand.
+
+     \textbf{Cas} $a=+\infty$. Soit $B>0$ et $A>0$ tel que $f(x+1)-f(x)\geq B$ pour $x\geq A$. Avec les mêmes notations, $f(x)\geq-M+nB\geq-M+B(x-A-1)$, donc $\frac{f(x)}{x}\geq\frac B2$ pour $x$ assez grand. Donc $\frac{f(x)}{x}\to+\infty$. Le cas $a=-\infty$ s'en déduit avec $-f$.
+    }
 \end{enumerate}
 }

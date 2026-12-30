@@ -2,10 +2,11 @@
 \exo7id{673}
 \titre{exo7 673}
 \auteur{vignal}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Continuité : pratique}
 \cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, bcpst1.limites-continuite.c}
@@ -17,7 +18,15 @@
 \begin{enumerate}
     \item \question{Soit la fonction r\'eelle d\'efinie par $f(x)=1$ si $x\in\Q$
 et $f(x)=0$ sinon. Montrer que $f$ n'admet pas de limite en tout point de $\R$.}
+    \reponse{
+     Soit $a\in\R$. Les rationnels et les irrationnels sont denses dans $\R$, donc il existe une suite $(r_n)$ de rationnels et une suite $(s_n)$ d'irrationnels, toutes deux distinctes de $a$ et de limite $a$. On a $f(r_n)=1\to1$ et $f(s_n)=0\to0$. Si $f$ avait une limite en $a$, les deux limites seraient égales. Donc $f$ n'a de limite en aucun point.
+    }
     \item \question{Soit la fonction r\'eelle d\'efinie par $f(x)=x$ si $x\in\Q$
 et $f(x)=1-x$ sinon. En quels points de $\R$ $f$ est elle continue ?}
+    \reponse{
+     Soit $a\in\R$. Avec les suites de la question 1, $f(r_n)=r_n\to a$ et $f(s_n)=1-s_n\to1-a$. Si $f$ est continue en $a$, alors $a=1-a$, donc $a=\frac12$.
+
+     Réciproquement, $f\left(\frac12\right)=\frac12$ et, pour tout $x$, $\left|f(x)-\frac12\right|=\left|x-\frac12\right|$, que $x$ soit rationnel ou non. Donc $f(x)\to\frac12$ quand $x\to\frac12$. La fonction $f$ est continue en $\frac12$ et seulement en ce point.
+    }
 \end{enumerate}
 }

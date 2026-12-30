@@ -2,10 +2,11 @@
 \exo7id{613}
 \titre{exo7 613}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Continuité, limite et étude de fonctions réelles}
 \sousChapitre{Limite de fonctions}
 \cpge{mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, bcpst1.limites-continuite.a}
@@ -18,5 +19,12 @@
 Soit $I$ un intervalle de $\mathbb{R}$ et $x_0 \in I.$
 Soient $f$ et $g$ deux fonctions de la variable réelle à valeurs réelles
 définies sur $\dot{I} := I-\{x_0\}.$ Montrer que si $f$ admet une limite à droite et une limite à gauche en $x_0$ et que de plus ces deux limites coïncident, alors $f$ admet une limite en $x_0$ dont la valeur est la valeur commune des limites à droite et à gauche.
+}
+\reponse{
+ Notons $\ell$ la valeur commune des deux limites, supposée réelle, et soit $\varepsilon>0$. Par définition des limites à droite et à gauche, il existe $\delta_1>0$ et $\delta_2>0$ tels que, pour $x\in\dot I$,
+ $$x_0<x<x_0+\delta_1\ \Rightarrow\ |f(x)-\ell|<\varepsilon,\qquad x_0-\delta_2<x<x_0\ \Rightarrow\ |f(x)-\ell|<\varepsilon .$$
+ Posons $\delta=\min(\delta_1,\delta_2)>0$. Si $x\in\dot I$ et $|x-x_0|<\delta$, alors $x\neq x_0$, et $x$ est dans l'un des deux cas. Donc $|f(x)-\ell|<\varepsilon$ : $f$ a pour limite $\ell$ en $x_0$.
+
+ Si la valeur commune est $+\infty$, on remplace $|f(x)-\ell|<\varepsilon$ par $f(x)>A$, et de même pour $-\infty$.
 }
 }
