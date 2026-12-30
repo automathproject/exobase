@@ -2,10 +2,11 @@
 \exo7id{4443}
 \titre{exo7 4443}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-14}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.procedes-sommatoires-discrets.a, pcsi.series-numeriques.a, ptsi.series-numeriques.a, mpsi-mp2i.procedes-sommatoires-discrets.c, pcsi.series-numeriques.c, ptsi.series-numeriques.c, bcpst1.suites-reelles, mp-mpi.series-numeriques-vectorielles.b, pc.series-numeriques, psi.series-numeriques.a, pt.series-numeriques.a, bcpst2.series-reelles, bcpst2.integrales-generalisees}
@@ -24,5 +25,32 @@ convergente. Donner une interprétation graphique de ce fait.
 Application : On pose $\gamma = \lim_{n\to\infty}
 \left(1 + \frac 12 + \dots + \frac 1n - \ln n\right)$.
 Justifier l'existence de $\gamma$ et montrer que $\frac 12 \le \gamma \le 1$.
+}
+\reponse{
+ \textbf{Convergence.} On écrit
+ $$s_n-\int_0^{n+1}f(t)\,dt=\sum_{k=0}^{n}d_k,\qquad\text{avec}\quad d_k=f(k)-\int_k^{k+1}f(t)\,dt .$$
+ Comme $f$ est décroissante, $f(k+1)\leq\int_k^{k+1}f(t)\,dt\leq f(k)$, donc $0\leq d_k\leq f(k)-f(k+1)$. La suite étudiée est donc croissante, et majorée puisque
+ $$\sum_{k=0}^{n}d_k\leq f(0)-f(n+1)\leq f(0).$$
+ Elle converge, et sa limite est comprise entre $0$ et $f(0)$.
+
+ \textbf{Interprétation graphique.} $d_k$ est l'aire comprise entre la courbe et le rectangle de base $[k,k+1]$ et de hauteur $f(k)$. En faisant glisser horizontalement ces surfaces dans la première colonne, elles s'empilent sans se chevaucher dans le rectangle de base $1$ et de hauteur $f(0)$ : la somme de leurs aires est finie et ne dépasse pas $f(0)$.
+ \begin{center}
+ \begin{tikzpicture}[xscale=1.3,yscale=2.6]
+ \foreach \k in {0,1,2,3,4}{
+ \fill[gray!35] (\k,{1/(\k+1)}) -- plot[domain=\k:\k+1,samples=20] (\x,{1/(\x+1)}) -- (\k+1,{1/(\k+1)}) -- cycle;
+ \draw (\k,0) rectangle (\k+1,{1/(\k+1)});}
+ \draw[->] (-0.3,0) -- (5.8,0) node[below] {$t$};
+ \draw[->] (0,-0.1) -- (0,1.25);
+ \draw[thick,blue,domain=0:5.5,samples=60] plot (\x,{1/(\x+1)});
+ \node[blue,above] at (5.2,0.2) {$y=f(t)$};
+ \foreach \k in {0,1,2,3,4,5}{\node[below] at (\k,0) {$\k$};}
+ \node[left] at (0,1) {$f(0)$};
+ \end{tikzpicture}
+ \end{center}
+
+ \textbf{Application.} Prenons $f(t)=\frac{1}{t+1}$. Alors $s_{n-1}-\int_0^{n}f(t)\,dt=1+\frac12+\dots+\frac1n-\ln(n+1)$ converge vers un réel compris entre $0$ et $f(0)=1$. Comme $\ln(n+1)-\ln n\to0$, la suite $1+\frac12+\dots+\frac1n-\ln n$ converge vers la même limite : $\gamma$ existe et $\gamma\leq1$.
+
+ De plus, $f$ est convexe, donc sur $[k,k+1]$ sa courbe est sous sa corde et $\int_k^{k+1}f(t)\,dt\leq\frac{f(k)+f(k+1)}{2}$. Ainsi $d_k\geq\frac{f(k)-f(k+1)}{2}$, et
+ $$\gamma=\sum_{k=0}^{\infty}d_k\geq\frac12\sum_{k=0}^{\infty}\left(f(k)-f(k+1)\right)=\frac{f(0)}{2}=\frac12 .$$
 }
 }

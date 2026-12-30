@@ -2,10 +2,11 @@
 \exo7id{4501}
 \titre{exo7 4501}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-14}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Familles sommables}
 \cpge{mpsi-mp2i.procedes-sommatoires-discrets.e, mpsi-mp2i.procedes-sommatoires-discrets.f}
@@ -20,5 +21,17 @@ suite croissante de parties de~$I$, non nécéssairement finies, telle que $\big
 Montrer que $\sum_{i\in I_n} a_i \to \sum_{i\in I} a_i$ lorsque $n\to\infty$.
 En déduire que si $(J_n)_{n\in\N}$ est une partition dénombrable de~$I$ alors
 $\sum_{i\in I}a_i = \sum_{n=0}^\infty\sum_{i\in J_n}a_i$.
+}
+\reponse{
+ Une sous-famille d'une famille sommable est sommable, donc toutes les sommes écrites ont un sens.
+
+ \textbf{Limite.} Soit $\varepsilon>0$. Comme $\sum_{i\in I}|a_i|$ est la borne supérieure des sommes finies, il existe une partie finie $F\subset I$ telle que
+ $$\sum_{i\in F}|a_i|\geq\sum_{i\in I}|a_i|-\varepsilon,\qquad\text{soit}\qquad\sum_{i\in I\setminus F}|a_i|\leq\varepsilon .$$
+ Chaque élément de $F$ appartient à l'un des $I_n$. Comme $F$ est finie et la suite $(I_n)$ croissante, il existe $N$ tel que $F\subset I_n$ pour tout $n\geq N$. Alors, pour $n\geq N$,
+ $$\left|\sum_{i\in I}a_i-\sum_{i\in I_n}a_i\right|=\left|\sum_{i\in I\setminus I_n}a_i\right|\leq\sum_{i\in I\setminus I_n}|a_i|\leq\sum_{i\in I\setminus F}|a_i|\leq\varepsilon .$$
+ Donc $\sum_{i\in I_n}a_i\to\sum_{i\in I}a_i$.
+
+ \textbf{Sommation par paquets.} Posons $I_n=J_0\cup\dots\cup J_n$. C'est une suite croissante de parties, de réunion $I$. Les $J_k$ étant deux à deux disjoints, $\sum_{i\in I_n}a_i=\sum_{k=0}^{n}\sum_{i\in J_k}a_i$. D'après ce qui précède, cette somme partielle tend vers $\sum_{i\in I}a_i$ : la série converge et
+ $$\sum_{n=0}^{\infty}\sum_{i\in J_n}a_i=\sum_{i\in I}a_i .$$
 }
 }

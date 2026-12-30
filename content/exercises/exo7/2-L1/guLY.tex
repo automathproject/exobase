@@ -2,10 +2,11 @@
 \exo7id{1932}
 \titre{exo7 1932}
 \auteur{gineste}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Série à  termes positifs}
 \cpge{mpsi-mp2i.procedes-sommatoires-discrets.b, pcsi.series-numeriques.b, ptsi.series-numeriques.b, mpsi-mp2i.procedes-sommatoires-discrets.a, pcsi.series-numeriques.a, ptsi.series-numeriques.a, mp-mpi.series-numeriques-vectorielles.b, pc.series-numeriques, psi.series-numeriques.a, pt.series-numeriques.a, bcpst2.series-reelles}
@@ -18,5 +19,14 @@
 Etudier la série de terme général
 $$ u_n=\frac{a^n2^{\sqrt{n}}}{2^{\sqrt{n}} + b^n } \mbox{ o\`u } a>0, \; b>0. $$
 Indication : Chercher un équivalent suivant les valeurs de $b$.
+}
+\reponse{
+ On compare $2^{\sqrt n}$ et $b^n$, en remarquant que $\frac{b^n}{2^{\sqrt n}}=\exp\left(n\ln b-\sqrt n\ln2\right)$.
+
+ \textbf{Cas} $0<b\leq1$. Alors $b^n\leq1=o\left(2^{\sqrt n}\right)$, donc $u_n\sim a^n$ : la série converge si et seulement si $a<1$.
+
+ \textbf{Cas} $b>1$. Alors $2^{\sqrt n}=o(b^n)$, donc $u_n\sim\left(\frac ab\right)^n2^{\sqrt n}$, dont la racine $n$-ième $\frac ab\,2^{1/\sqrt n}$ tend vers $\frac ab$. D'après la règle de Cauchy, la série converge si $a<b$ et diverge si $a>b$. Si $a=b$, l'équivalent est $2^{\sqrt n}\to+\infty$ : divergence.
+
+ En résumé, la série converge si et seulement si $a<\max(1,b)$.
 }
 }

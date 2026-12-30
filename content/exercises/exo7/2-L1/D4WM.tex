@@ -2,10 +2,11 @@
 \exo7id{4467}
 \titre{exo7 4467}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-14}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.procedes-sommatoires-discrets.c, pcsi.series-numeriques.c, ptsi.series-numeriques.c, mp-mpi.series-numeriques-vectorielles.a, pt.series-numeriques.b, bcpst2.series-reelles}
@@ -19,5 +20,12 @@ Soient $\sum a_n$, $\sum b_n$, $\sum c_n$ trois séries absolument convergentes
 de sommes $A$, $B$, $C$.
 
 On pose $u_n = \sum_{i+j+k=n} a_ib_jc_k$. Montrer que $\sum u_n = ABC$.
+}
+\reponse{
+ On applique deux fois le théorème sur le produit de Cauchy de séries absolument convergentes.
+
+ Posons $d_m=\sum_{i+j=m}a_ib_j$. La série $\sum d_m$ converge absolument et a pour somme $AB$. En regroupant les termes de $u_n$ selon la valeur de $m=i+j$,
+ $$u_n=\sum_{i+j+k=n}a_ib_jc_k=\sum_{m+k=n}\left(\sum_{i+j=m}a_ib_j\right)c_k=\sum_{m+k=n}d_mc_k .$$
+ Ainsi $\sum u_n$ est le produit de Cauchy des séries $\sum d_m$ et $\sum c_k$, absolument convergentes. Elle converge donc absolument, et $\sum u_n=(AB)C=ABC$.
 }
 }

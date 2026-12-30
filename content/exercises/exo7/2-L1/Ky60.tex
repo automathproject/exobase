@@ -2,6 +2,7 @@
 \exo7id{4488}
 \titre{exo7 4488}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-14}
 \isIndication{false}
@@ -18,8 +19,20 @@
     \item \question{Soit $f:\R \to \R$ croissante. Montrer que l'ensemble des points
 de discontinuité de~$f$ est dénombrable (pour $[a,b]\subset \R$,
 considérer la famille $(f(x^+)-f(x^-))_{x\in{[a,b]}}$).}
+    \reponse{
+     Une fonction croissante admet en tout point $x$ des limites à gauche et à droite, avec $f(x^-)\leq f(x)\leq f(x^+)$. Elle est discontinue en $x$ si et seulement si son saut $s(x)=f(x^+)-f(x^-)$ est strictement positif.
+
+     Soit $a<b$, et soient $x_1<x_2<\dots<x_m$ des points de $\left]a,b\right[$. Choisissons $y_0=a<x_1<y_1<x_2<\dots<x_m<y_m=b$. Comme $s(x_i)\leq f(y_i)-f(y_{i-1})$,
+     $$\sum_{i=1}^{m}s(x_i)\leq\sum_{i=1}^{m}\left(f(y_i)-f(y_{i-1})\right)=f(b)-f(a).$$
+     La famille $(s(x))_{x\in\left]a,b\right[}$ est donc sommable. En particulier, pour tout $k\geq1$, l'ensemble $D_k=\left\{x\in\left]a,b\right[\ :\ s(x)\geq\frac1k\right\}$ est fini, avec au plus $k(f(b)-f(a))$ éléments. L'ensemble des discontinuités dans $\left]a,b\right[$ est la réunion des $D_k$, donc il est au plus dénombrable.
+
+     Enfin $\R=\bigcup_{n\geq1}\left]-n,n\right[$ : l'ensemble des points de discontinuité de $f$ est une réunion dénombrable d'ensembles au plus dénombrables, donc il est au plus dénombrable.
+    }
     \item \question{Donner un exemple de fonction $f:\R \to \R$ croissante ayant
 une infinité dénombrable de discontinuités.}
+    \reponse{
+     La fonction partie entière $x\mapsto E(x)$ est croissante, continue sur $\R\setminus\Z$ et discontinue en chaque entier, où son saut vaut $1$. L'ensemble de ses discontinuités est $\Z$, qui est infini dénombrable.
+    }
     \item \question{$(**)$ Trouver une fonction $f:\R \to \R$ {\it strictement\/} croissante dont
 l'ensemble des points de discontinuité est égal à~$\Q$.}
 \reponse{

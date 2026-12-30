@@ -2,10 +2,11 @@
 \exo7id{2726}
 \titre{exo7 2726}
 \auteur{matexo1}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2002-02-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.procedes-sommatoires-discrets.a, pcsi.series-numeriques.a, ptsi.series-numeriques.a, mpsi-mp2i.procedes-sommatoires-discrets.b, pcsi.series-numeriques.b, ptsi.series-numeriques.b, mpsi-mp2i.procedes-sommatoires-discrets.c, pcsi.series-numeriques.c, ptsi.series-numeriques.c, bcpst1.derivees-primitives-integrales.d, mp-mpi.series-numeriques-vectorielles.a, pt.series-numeriques.b, mp-mpi.series-numeriques-vectorielles.b, pc.series-numeriques, psi.series-numeriques.a, pt.series-numeriques.a, bcpst2.series-reelles}
@@ -21,5 +22,17 @@ $$I_n = \int_0^{\pi /2} \cos^n t\,dt,$$
 d\'eterminer la nature et calculer
 la somme de la s\'erie
 $$\displaystyle \sum_{n\geq 1} (-1)^n 2^{-2n} C_{2n}^n.$$
+}
+\reponse{
+ \textbf{Lien avec les intégrales de Wallis.} On sait que $I_{2n}=\frac{(2n)!}{2^{2n}(n!)^2}\times\frac\pi2$, donc $2^{-2n}C_{2n}^n=\frac2\pi I_{2n}$. La série étudiée est $\frac2\pi\sum_{n\geq1}(-1)^nI_{2n}$.
+
+ \textbf{Nature.} Pour $t\in\left[0,\frac\pi2\right]$, $\cos^{2n+2}t\leq\cos^{2n}t$, donc $(I_{2n})$ décroît. De plus $I_{2n}\sim\sqrt{\frac{\pi}{4n}}\to0$. La série converge d'après le critère des séries alternées. Elle ne converge pas absolument, car $\sum\frac{1}{\sqrt n}$ diverge : elle est semi-convergente.
+
+ \textbf{Somme.} Pour $N\geq0$, en sommant une suite géométrique,
+ $$\sum_{n=0}^{N}(-1)^nI_{2n}=\int_0^{\pi/2}\frac{1-\left(-\cos^2t\right)^{N+1}}{1+\cos^2t}\,dt=\int_0^{\pi/2}\frac{dt}{1+\cos^2t}+R_N,\qquad|R_N|\leq I_{2N+2}\to0 .$$
+ Avec le changement de variable $x=\tan t$, $\frac{dt}{1+\cos^2t}=\frac{dx}{2+x^2}$, donc
+ $$\int_0^{\pi/2}\frac{dt}{1+\cos^2t}=\int_0^{+\infty}\frac{dx}{2+x^2}=\frac{\pi}{2\sqrt2}.$$
+ La somme à partir de $n=0$ vaut $\frac2\pi\times\frac{\pi}{2\sqrt2}=\frac{1}{\sqrt2}$. En retirant le terme $n=0$, égal à $1$,
+ $$\sum_{n\geq1}(-1)^n2^{-2n}C_{2n}^n=\frac{1}{\sqrt2}-1 .$$
 }
 }

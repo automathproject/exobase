@@ -2,10 +2,11 @@
 \exo7id{2718}
 \titre{exo7 2718}
 \auteur{matexo1}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2002-02-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Série à  termes positifs}
 \module{Analyse}
@@ -19,5 +20,12 @@ harmonique
 $$S_n = \sum_{k=1}^n k^{-1}, \qquad n \ge 1$$
 ne forment pas une suite de Cauchy. En d\'eduire que cette 
 s\'erie diverge.
+}
+\reponse{
+ Pour tout $n\geq1$,
+ $$S_{2n}-S_n=\sum_{k=n+1}^{2n}\frac1k\geq n\times\frac{1}{2n}=\frac12,$$
+ car la somme comporte $n$ termes, tous supérieurs ou égaux à $\frac{1}{2n}$.
+
+ Si $(S_n)$ était une suite de Cauchy, il existerait $N$ tel que $|S_p-S_q|<\frac12$ pour tous $p,q\geq N$. C'est faux pour $q=N$ et $p=2N$. Donc $(S_n)$ n'est pas de Cauchy. Or toute suite convergente est de Cauchy : $(S_n)$ ne converge pas, c'est-à-dire que la série harmonique diverge. Comme ses termes sont positifs, $S_n\to+\infty$.
 }
 }

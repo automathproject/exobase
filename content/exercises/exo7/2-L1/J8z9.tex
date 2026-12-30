@@ -2,10 +2,11 @@
 \exo7id{4462}
 \titre{exo7 4462}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-14}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.nombres-reels-suites.c, pcsi.nombres-reels-suites.b, ptsi.nombres-reels-suites.b, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.procedes-sommatoires-discrets.a, pcsi.series-numeriques.a, ptsi.series-numeriques.a, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c, bcpst1.suites-reelles, mp-mpi.series-numeriques-vectorielles.a, pt.series-numeriques.b, bcpst2.series-reelles}
@@ -20,8 +21,24 @@ $\forall\ n \in \N,\ x_{n+1} = x_n + x_n^2$.
 }
 \begin{enumerate}
     \item \question{Montrer que $x_n \to +\infty$ lorsque $n\to\infty$.}
+    \reponse{
+     Par récurrence, $x_n>0$ pour tout $n$. Donc $x_{n+1}-x_n=x_n^2>0$ et la suite est croissante. Si elle convergeait vers un réel $\ell$, on aurait $\ell=\ell+\ell^2$, donc $\ell=0$, ce qui est impossible puisque $\ell\geq x_0>0$. Croissante et non convergente, la suite tend vers $+\infty$.
+    }
     \item \question{On pose $u_n = 2^{-n}\ln x_n$. Montrer que la suite $(u_n)$ est convergente.
     (On étudiera la série $\sum u_{n+1}-u_n$)}
+    \reponse{
+     Comme $x_{n+1}=x_n^2\left(1+\frac{1}{x_n}\right)$,
+     $$u_{n+1}-u_n=2^{-(n+1)}\left(\ln x_{n+1}-2\ln x_n\right)=2^{-(n+1)}\ln\left(1+\frac{1}{x_n}\right).$$
+     La suite $(x_n)$ étant croissante, $0\leq u_{n+1}-u_n\leq2^{-(n+1)}\ln\left(1+\frac{1}{x_0}\right)$ : la série $\sum(u_{n+1}-u_n)$ converge par comparaison à une série géométrique. Donc $(u_n)$ converge ; notons $\ell$ sa limite.
+    }
     \item \question{En déduire qu'il existe $\alpha > 0$ tel que $x_n \sim \alpha^{2^n}$.}
+    \reponse{
+     On a $\ell-u_n=\sum_{k=n}^{\infty}(u_{k+1}-u_k)$, donc, comme $(x_k)$ est croissante,
+     $$0\leq2^n(\ell-u_n)=\sum_{k=n}^{\infty}2^{n-k-1}\ln\left(1+\frac{1}{x_k}\right)\leq\ln\left(1+\frac{1}{x_n}\right)\sum_{j=0}^{\infty}2^{-j-1}=\ln\left(1+\frac{1}{x_n}\right),$$
+     et ce majorant tend vers $0$.
+     Posons $\alpha=e^{\ell}>0$. Alors
+     $$\frac{x_n}{\alpha^{2^n}}=\exp\left(2^nu_n-2^n\ell\right)\xrightarrow[n\to+\infty]{}e^0=1,\qquad\text{c'est-à-dire}\qquad x_n\sim\alpha^{2^n}.$$
+     Le fait que $u_n\to\ell$ ne suffisait pas : il fallait aussi $2^n(\ell-u_n)\to0$.
+    }
 \end{enumerate}
 }

@@ -2,10 +2,11 @@
 \exo7id{1948}
 \titre{exo7 1948}
 \auteur{gineste}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Séries alternées}
 \cpge{mpsi-mp2i.procedes-sommatoires-discrets.a, pcsi.series-numeriques.a, ptsi.series-numeriques.a, mpsi-mp2i.procedes-sommatoires-discrets.c, pcsi.series-numeriques.c, ptsi.series-numeriques.c, mpsi-mp2i.procedes-sommatoires-discrets.d, bcpst1.suites-reelles, mp-mpi.series-numeriques-vectorielles.a, pt.series-numeriques.b, mp-mpi.series-numeriques-vectorielles.b, pc.series-numeriques, psi.series-numeriques.a, pt.series-numeriques.a, bcpst2.series-reelles}
@@ -32,15 +33,52 @@ $]0,1[.$
 $$\sigma(3p)=2p,\ \sigma(3p+1)=4p+1,\ \sigma(3p+2)=4p+3$$
 pour tout entier $p>0,$ calculer explicitement $\tau$, et vérifier que $\sigma$ satisfait
 (1) et (2), en calculant $p(n)$ pour tout $n$ ainsi que $\alpha.$}
+    \reponse{
+     Les formules donnant $\sigma(3p+1)$ et $\sigma(3p+2)$ sont prises pour $p\geq0$, afin que $\sigma(1)=1$ et $\sigma(2)=3$ soient définis.
+
+     \textbf{Calcul de} $\tau$. Tout entier strictement positif est soit pair, $2p$ avec $p\geq1$, soit de la forme $4p+1$, soit de la forme $4p+3$, avec $p\geq0$. Donc $\sigma$ est bien une bijection et
+     $$\tau(2p)=3p,\qquad\tau(4p+1)=3p+1,\qquad\tau(4p+3)=3p+2 .$$
+     \textbf{Condition (1).} On a $\tau(2p)=3p<3p+3=\tau(2p+2)$. Pour les impairs, $\tau(4p+1)=3p+1<3p+2=\tau(4p+3)$ et $\tau(4p+3)=3p+2<3p+4=\tau(4p+5)$ : la suite des $\tau(2q-1)$ est strictement croissante.
+
+     \textbf{Condition (2).} $\sigma(k)$ est pair si et seulement si $k$ est multiple de $3$, donc $p(n)$ est la partie entière de $\frac n3$ :
+     $$p(3m)=p(3m+1)=p(3m+2)=m .$$
+     Comme $\frac n3-1<p(n)\leq\frac n3$, on obtient $\frac{p(n)}{n}\to\alpha=\frac13\in\left]0,1\right[$.
+    }
     \item \question{On note $f(n)=\sum_{k=1}^n1/k-\log n,$ et on rappelle le fait,
 vu en cours, que  $\lim _{n\infty}f(n)=\gamma$ existe (Constante d'Euler).
 On revient au cas général pour $\sigma$, on considère la série de terme
 général $v_n=u(\sigma(n))$ et on note $s_n=v_1+\cdots+v_n$.}
+    \reponse{
+     Cette question ne fait que fixer les notations. Notons la conséquence de l'hypothèse (1) qui servira ensuite. L'entier $\tau(j)$ est le rang auquel $j$ apparaît dans la suite $\sigma(1),\sigma(2),\dots$ L'hypothèse (1) signifie donc que les entiers pairs y apparaissent dans l'ordre croissant $2,4,6,\dots$, et les impairs dans l'ordre croissant $1,3,5,\dots$
+
+     Parmi $\sigma(1),\dots,\sigma(n)$, il y a $p(n)$ entiers pairs, qui sont donc $2,4,\dots,2p(n)$, et $n-p(n)$ entiers impairs, qui sont $1,3,\dots,2(n-p(n))-1$.
+    }
     \item \question{Montrer par récurrence  que
 $s_n=\sum_{k=1}^{p(n)}\frac{1}{2k}-\sum_{k=1}^{n-p(n)}\frac{1}{2k-1}$ et que
 $$s_n=\frac{1}{2}f(p(n))+\frac{1}{2}f(n-p(n))-f(2n-2p(n))
 +\frac{1}{2}\log\frac{p(n)}{n-p(n)}-\log 2.$$
 En déduire que $\sum _{n=1}^{\infty}v_n$ converge
 et calculer sa somme en fonction de $\alpha.$}
+    \reponse{
+     \textbf{Première formule.} Posons $s_0=0$ et $p(0)=0$ : la formule est vraie pour $n=0$. Supposons-la vraie au rang $n-1$.
+     \begin{itemize}
+     \item Si $\sigma(n)$ est pair, alors $p(n)=p(n-1)+1$ et, d'après la remarque de la question 2, $\sigma(n)=2p(n)$. Donc $v_n=\frac{1}{2p(n)}$ : c'est le terme qui s'ajoute à la première somme, et $n-p(n)$ est inchangé.
+     \item Si $\sigma(n)$ est impair, alors $p(n)=p(n-1)$ et $\sigma(n)=2(n-p(n))-1$. Donc $v_n=-\frac{1}{2(n-p(n))-1}$ : c'est le terme qui s'ajoute à la seconde somme.
+     \end{itemize}
+     La formule est vraie au rang $n$.
+
+     \textbf{Seconde formule.} Notons $p=p(n)$, $q=n-p(n)$ et $H_m=\sum_{k=1}^{m}\frac1k=f(m)+\log m$. On suppose $n$ assez grand pour que $p\geq1$ et $q\geq1$. Alors $\sum_{k=1}^{p}\frac{1}{2k}=\frac12H_p$, et
+     $$\sum_{k=1}^{q}\frac{1}{2k-1}=H_{2q}-\sum_{k=1}^{q}\frac{1}{2k}=H_{2q}-\frac12H_q .$$
+     Donc
+     \begin{align*}
+     s_n&=\frac12H_p+\frac12H_q-H_{2q}\\
+     &=\frac12f(p)+\frac12f(q)-f(2q)+\frac12\log p+\frac12\log q-\log(2q)\\
+     &=\frac12f(p)+\frac12f(q)-f(2q)+\frac12\log\frac pq-\log2 .
+     \end{align*}
+
+     \textbf{Somme.} Comme $\frac{p(n)}{n}\to\alpha\in\left]0,1\right[$, $p$ et $q$ tendent vers $+\infty$ et $\frac pq\to\frac{\alpha}{1-\alpha}$. Les termes en $f$ tendent vers $\frac\gamma2+\frac\gamma2-\gamma=0$. Donc $\sum v_n$ converge et
+     $$\sum_{n=1}^{\infty}v_n=\frac12\log\frac{\alpha}{1-\alpha}-\log2 .$$
+     Pour $\alpha=\frac12$, on retrouve $-\log2$. Dans l'exemple de la question 1, où $\alpha=\frac13$, la somme vaut $-\frac32\log2$ : changer l'ordre des termes d'une série semi-convergente peut changer sa somme.
+    }
 \end{enumerate}
 }

@@ -2,10 +2,11 @@
 \exo7id{1939}
 \titre{exo7 1939}
 \auteur{gineste}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Série à  termes positifs}
 \cpge{mpsi-mp2i.procedes-sommatoires-discrets.b, pcsi.series-numeriques.b, ptsi.series-numeriques.b, bcpst2.series-reelles}
@@ -16,5 +17,14 @@
 \contenu{
 \question{
 Soit $(u_n)$ une suite réelle positive et $ \displaystyle S_n=\sum_{p=0}^{n}u_p.$ Comparer la nature des séries $(\sum u_n)$ et $\displaystyle (\sum \frac{u_n}{S_n}).$
+}
+\reponse{
+ On suppose $u_0>0$, pour que $S_n>0$ ; sinon, on commence les sommes au premier terme non nul. Montrons que \textbf{les deux séries sont de même nature}.
+
+ \textbf{Si $\sum u_n$ converge} : comme $S_n\geq S_0>0$, $0\leq\frac{u_n}{S_n}\leq\frac{u_n}{S_0}$, donc $\sum\frac{u_n}{S_n}$ converge.
+
+ \textbf{Si $\sum u_n$ diverge} : alors $S_n\to+\infty$. Si $\frac{u_n}{S_n}$ ne tend pas vers $0$, la série $\sum\frac{u_n}{S_n}$ diverge grossièrement. Sinon, comme $S_{n-1}=S_n-u_n$,
+ $$\ln S_n-\ln S_{n-1}=-\ln\left(1-\frac{u_n}{S_n}\right)\sim\frac{u_n}{S_n}$$
+ (les termes nuls le sont des deux côtés). La série de terme général positif $\ln S_n-\ln S_{n-1}$ diverge, car ses sommes partielles $\ln S_n-\ln S_0$ tendent vers $+\infty$. Donc $\sum\frac{u_n}{S_n}$ diverge aussi.
 }
 }

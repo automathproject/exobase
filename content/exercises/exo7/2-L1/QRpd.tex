@@ -2,10 +2,11 @@
 \exo7id{4469}
 \titre{exo7 4469}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-14}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.procedes-sommatoires-discrets.a, pcsi.series-numeriques.a, ptsi.series-numeriques.a, bcpst2.series-reelles}
@@ -20,5 +21,10 @@ $n$ francs avec des pièces de 1, 2, 5 et 10 francs ($T_0 = 1$).
 Montrer que :
 $$\forall\ x \in {[0,1[},\
 \sum_{k=0}^\infty T_kx^k = \frac1{(1-x)(1-x^2)(1-x^5)(1-x^{10})}.$$
+}
+\reponse{
+ Soit $x\in[0,1[$. Pour $p\in\{1,2,5,10\}$, on a $0\leq x^p<1$, donc $\frac{1}{1-x^p}=\sum_{k=0}^{\infty}x^{pk}$, série à termes positifs convergente. La famille $\left(x^{a+2b+5c+10d}\right)_{(a,b,c,d)\in\N^4}$ est donc sommable, et
+ $$\frac{1}{(1-x)(1-x^2)(1-x^5)(1-x^{10})}=\sum_{(a,b,c,d)\in\N^4}x^{a+2b+5c+10d}.$$
+ Regroupons les termes selon la valeur $k=a+2b+5c+10d$. Le nombre de quadruplets $(a,b,c,d)$ qui donnent $k$ est le nombre de façons d'obtenir $k$ francs avec $a$ pièces de $1$, $b$ pièces de $2$, $c$ pièces de $5$ et $d$ pièces de $10$, c'est-à-dire $T_k$. La somme vaut donc $\sum_{k=0}^{\infty}T_kx^k$, ce qui est l'égalité demandée.
 }
 }

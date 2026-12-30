@@ -2,6 +2,7 @@
 \exo7id{4464}
 \titre{exo7 4464}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-14}
 \isIndication{false}
@@ -21,8 +22,20 @@ où $a$, $b$ sont deux constantes réelles ($-a,-b\notin\N$).
 }
 \begin{enumerate}
     \item \question{Montrer que $u_n$ est de signe constant à partir d'un certain rang.}
+    \reponse{
+     Comme $u_0\neq0$ et $-a\notin\N$, aucun facteur $n+a$ n'est nul et $u_n\neq0$ pour tout $n$. De plus $\frac{u_{n+1}}{u_n}=\frac{n+a}{n+b}$ est strictement positif dès que $n>\max(-a,-b)$. À partir de ce rang, $u_{n+1}$ et $u_n$ ont le même signe : $(u_n)$ est de signe constant.
+    }
     \item \question{On pose $v_n = (n+b-1)u_n$. \'Etudier la convergence de la suite $(v_n)$
     (on introduira la série de terme général $\ln(v_{n+1})-\ln(v_n)$).}
+    \reponse{
+     Quitte à remplacer $(u_n)$ par $(-u_n)$, on suppose $u_n>0$ à partir d'un certain rang. Alors $v_n>0$ pour $n$ assez grand, et
+     $$\frac{v_{n+1}}{v_n}=\frac{(n+b)u_{n+1}}{(n+b-1)u_n}=\frac{n+a}{n+b-1}=1+\frac{a-b+1}{n+b-1}.$$
+     \begin{itemize}
+     \item Si $a-b+1=0$, la suite $(v_n)$ est constante à partir d'un certain rang : elle converge vers une limite non nulle.
+     \item Sinon, $\ln(v_{n+1})-\ln(v_n)\sim\frac{a-b+1}{n}$, qui est de signe constant et dont la série diverge. Ses sommes partielles, égales à $\ln(v_n)$ à une constante près, tendent vers $+\infty$ si $a-b+1>0$ et vers $-\infty$ si $a-b+1<0$.
+     \end{itemize}
+     Donc $v_n\to+\infty$ si $a-b+1>0$ (et $v_n\to-\infty$ si $u_n$ est négatif pour $n$ grand), et $v_n\to0$ si $a-b+1<0$. La suite $(v_n)$ converge si et seulement si $a-b+1\leq0$.
+    }
     \item \question{En déduire que la série $\sum u_n$ converge si et seulement si $a-b+1 < 0$
     et calculer sa somme en fonction de $a,b,u_0$.}
 \reponse{

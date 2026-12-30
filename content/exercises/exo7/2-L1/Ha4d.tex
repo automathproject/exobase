@@ -2,10 +2,11 @@
 \exo7id{2721}
 \titre{exo7 2721}
 \auteur{matexo1}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2002-02-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Série à  termes positifs}
 \cpge{mpsi-mp2i.nombres-reels-suites.c, pcsi.nombres-reels-suites.b, ptsi.nombres-reels-suites.b, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.procedes-sommatoires-discrets.a, pcsi.series-numeriques.a, ptsi.series-numeriques.a, mpsi-mp2i.procedes-sommatoires-discrets.b, pcsi.series-numeriques.b, ptsi.series-numeriques.b, bcpst1.suites-reelles-usuelles, bcpst1.suites-reelles, mp-mpi.topologie-espaces-normes.b, pc.espaces-vectoriels-normes.b, psi.espaces-vectoriels-normes.b, mp-mpi.series-numeriques-vectorielles.a, pt.series-numeriques.b, bcpst2.series-reelles}
@@ -19,5 +20,16 @@ Soit $(u_n)$ la suite d\'efinie par $u_0 \in ]0,1[$ donn\'e et $u_{n+1}=u_n-{u_n
 Montrer que cette suite converge et en donner la limite. 
 Montrer que la s\'erie de terme g\'en\'eral ${u_n}^2$ converge et en donner la limite.
 Montrer que les s\'eries de terme g\'en\'eraux $u_n$ et $\ln(u_{n+1}/u_n)$ divergent.
+}
+\reponse{
+ \textbf{Convergence de la suite.} Si $u_n\in\left]0,1\right[$, alors $u_{n+1}=u_n(1-u_n)\in\left]0,1\right[$ : par récurrence, tous les termes sont dans $\left]0,1\right[$. De plus $u_{n+1}-u_n=-u_n^2<0$ : la suite est décroissante et minorée par $0$, donc elle converge vers un réel $\ell\geq0$. En passant à la limite, $\ell=\ell-\ell^2$, donc $\ell=0$.
+
+ \textbf{Série} $\sum u_n^2$. Comme $u_n^2=u_n-u_{n+1}$, la somme est télescopique :
+ $$\sum_{n=0}^{N}u_n^2=u_0-u_{N+1}\xrightarrow[N\to+\infty]{}u_0 .$$
+ La série converge et sa somme vaut $u_0$.
+
+ \textbf{Série} $\sum\ln\left(\frac{u_{n+1}}{u_n}\right)$. De même, $\sum_{n=0}^{N}\ln\left(\frac{u_{n+1}}{u_n}\right)=\ln(u_{N+1})-\ln(u_0)\to-\infty$ : la série diverge.
+
+ \textbf{Série} $\sum u_n$. On a $\ln\left(\frac{u_{n+1}}{u_n}\right)=\ln(1-u_n)\sim-u_n$ car $u_n\to0$. Ces termes sont de signe constant, donc $\sum u_n$ est de même nature que la série précédente : elle diverge.
 }
 }

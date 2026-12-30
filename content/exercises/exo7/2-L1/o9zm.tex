@@ -2,10 +2,11 @@
 \exo7id{2720}
 \titre{exo7 2720}
 \auteur{matexo1}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2002-02-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Série à  termes positifs}
 \cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c, mpsi-mp2i.procedes-sommatoires-discrets.b, pcsi.series-numeriques.b, ptsi.series-numeriques.b, mp-mpi.series-numeriques-vectorielles.b, pc.series-numeriques, psi.series-numeriques.a, pt.series-numeriques.a, bcpst2.series-reelles}
@@ -22,14 +23,45 @@ $$ \frac{a_{n+1}}{a_n} = 1 + \frac{\alpha}{n} +o\left(\frac 1 n \right).$$
 \begin{enumerate}
     \item \question{Montrer que la s\'erie de terme g\'en\'eral $n^\alpha$ est de ce type ; rappeler pour
 quelles valeurs de $\alpha $ elle converge.}
+    \reponse{
+     Pour $a_n=n^\alpha$, $\frac{a_{n+1}}{a_n}=\left(1+\frac1n\right)^\alpha=1+\frac\alpha n+o\left(\frac1n\right)$. La série $\sum n^\alpha=\sum\frac{1}{n^{-\alpha}}$ est une série de Riemann : elle converge si et seulement si $\alpha<-1$.
+    }
     \item \question{Montrer que si $\alpha >-1$, la s\'erie de terme g\'en\'eral $a_n$ diverge, et que si
 $\alpha <-1$ elle converge.}
+    \reponse{
+     On utilise la remarque suivante : si $a_n,b_n>0$ et si $\frac{a_{n+1}}{a_n}\leq\frac{b_{n+1}}{b_n}$ pour $n\geq N$, alors $\left(\frac{a_n}{b_n}\right)_{n\geq N}$ est décroissante, donc $a_n\leq\frac{a_N}{b_N}b_n$.
+
+     \textbf{Si $\alpha<-1$.} Choisissons $\beta$ tel que $\alpha<\beta<-1$ et posons $b_n=n^\beta$. Alors
+     $$\frac{b_{n+1}}{b_n}-\frac{a_{n+1}}{a_n}=\frac{\beta-\alpha}{n}+o\left(\frac1n\right)>0\quad\text{pour $n$ assez grand.}$$
+     Donc $a_n\leq Cb_n$ à partir d'un certain rang. Comme $\sum n^\beta$ converge, $\sum a_n$ converge.
+
+     \textbf{Si $\alpha>-1$.} Posons $b_n=\frac1n$. Alors $\frac{a_{n+1}}{a_n}-\frac{b_{n+1}}{b_n}=\frac{\alpha+1}{n}+o\left(\frac1n\right)>0$ pour $n$ assez grand. En échangeant les rôles de $a_n$ et $b_n$, on obtient $a_n\geq\frac Cn$ avec $C>0$, à partir d'un certain rang. Donc $\sum a_n$ diverge.
+    }
     \item \question{Application : \'etudier la s\'erie 
 $$\sum_{n\geq 1}{1.3.5\ldots(2n-1)\over2.4.6\ldots(2n+2)}.$$}
+    \reponse{
+     Ici,
+     $$\frac{a_{n+1}}{a_n}=\frac{2n+1}{2n+4}=1-\frac{3}{2n+4}=1-\frac{3}{2n}+o\left(\frac1n\right).$$
+     On applique la question 2 avec $\alpha=-\frac32<-1$ : la série \textbf{converge}.
+    }
     \item \question{Montrer que si l'on a au voisinage de $+\infty$,
 $$ \frac{a_{n+1}}{a_n} = 1 - \frac 1 n +o \left(\frac 1{n \ln n} \right),$$
 alors la s\'erie de terme g\'en\'eral $a_n$ diverge.}
+    \reponse{
+     Comparons avec $b_n=\frac{1}{n\ln n}$. On a $\frac{\ln n}{\ln(n+1)}=\left(1+\frac{\ln\left(1+\frac1n\right)}{\ln n}\right)^{-1}=1-\frac{1}{n\ln n}+o\left(\frac{1}{n\ln n}\right)$ et $\frac{n}{n+1}=1-\frac1n+O\left(\frac{1}{n^2}\right)$, donc
+     $$\frac{b_{n+1}}{b_n}=1-\frac1n-\frac{1}{n\ln n}+o\left(\frac{1}{n\ln n}\right).$$
+     Alors $\frac{a_{n+1}}{a_n}-\frac{b_{n+1}}{b_n}=\frac{1}{n\ln n}+o\left(\frac{1}{n\ln n}\right)>0$ pour $n$ assez grand. D'après la remarque de la question 2, il existe $C>0$ tel que $a_n\geq\frac{C}{n\ln n}$ à partir d'un certain rang.
+
+     Or $\sum\frac{1}{n\ln n}$ diverge, car $\int_2^X\frac{dt}{t\ln t}=\ln(\ln X)-\ln(\ln2)\to+\infty$. Donc $\sum a_n$ diverge.
+    }
     \item \question{Application : \'etudier la s\'erie 
 $$\sum_{n\geq 1} \left(1-\exp (-1/n) \right).$$}
+    \reponse{
+     Pour $a_n=1-\exp\left(-\frac1n\right)$, on a $a_n=\frac1n-\frac{1}{2n^2}+O\left(\frac{1}{n^3}\right)=\frac1n\left(1-\frac{1}{2n}+O\left(\frac{1}{n^2}\right)\right)$. Donc
+     $$\frac{a_{n+1}}{a_n}=\frac{n}{n+1}\times\frac{1-\frac{1}{2(n+1)}+O\left(\frac{1}{n^2}\right)}{1-\frac{1}{2n}+O\left(\frac{1}{n^2}\right)}.$$
+     La seconde fraction vaut $1+O\left(\frac{1}{n^2}\right)$, car $\frac{1}{2n}-\frac{1}{2(n+1)}=O\left(\frac{1}{n^2}\right)$, donc
+     $$\frac{a_{n+1}}{a_n}=1-\frac1n+O\left(\frac{1}{n^2}\right).$$
+     Comme $\frac{1}{n^2}=o\left(\frac{1}{n\ln n}\right)$, la question 4 s'applique : la série \textbf{diverge}. On le voyait aussi directement, puisque $a_n\sim\frac1n$.
+    }
 \end{enumerate}
 }

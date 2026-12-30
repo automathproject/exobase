@@ -2,10 +2,11 @@
 \exo7id{1947}
 \titre{exo7 1947}
 \auteur{gineste}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.procedes-sommatoires-discrets.a, pcsi.series-numeriques.a, ptsi.series-numeriques.a, bcpst1.suites-reelles, mp-mpi.series-numeriques-vectorielles.b, pc.series-numeriques, psi.series-numeriques.a, pt.series-numeriques.a, bcpst2.series-reelles}
@@ -26,6 +27,14 @@ ces nombres sont appel\'es entiers de Fibonacci (1225) et de Lucas (1891)).
 la s\'erie $\sum_{n=1}^{\infty}\frac{1}{F_{2n+1}+1}$ converge et
 calculer la limite de $Q_n=L_n/F_n$ si
 $n\rightarrow +\infty.$ .}
+    \reponse{
+     On suppose, comme l'énoncé le fait implicitement, qu'aucun dénominateur n'est nul. Comme $|\beta|<1<|\alpha|$, on a $F_{2n+1}\sim\dfrac{\alpha^{2n+1}}{\alpha-\beta}$, dont le module tend vers $+\infty$, donc $F_{2n+1}+1\sim F_{2n+1}$. Ainsi
+     $$\left|\frac{F_{2n+1}+1}{F_{2n+3}+1}\right|\xrightarrow[n\to+\infty]{}\frac{1}{|\alpha|^2}<1 ,$$
+     et la série converge (absolument) d'après le critère de D'Alembert.
+
+     De plus, en divisant par $\alpha^n$,
+     $$Q_n=(\alpha-\beta)\,\frac{1+(\beta/\alpha)^n}{1-(\beta/\alpha)^n}\xrightarrow[n\to+\infty]{}\alpha-\beta .$$
+    }
     \item \question{On admet (identit\'e de Backstrom (1981)) que pour
 tous $n$ et $k$ de ${\bf Z}$ on a
 $$
@@ -39,7 +48,37 @@ c'est \`a dire $s_{2n}=\sum_{j=1}^{2n}\frac{1}{F_{2j+1}+1}$
 somme de la s\'erie en termes de $\alpha$ et $\beta.$ Donner une expression
 simple du terme g\'en\'eral de la s\'erie et de sa somme si $\alpha=\exp t$
 et $\beta=-\exp (-t)$ si $t $ est r\'eel.}
+    \reponse{
+     On a $F_1=1$ et $L_1=\alpha+\beta$, donc $Q_1=L_1$. Remarquons que $L_1\neq0$, car $|\alpha|\neq|\beta|$. Pour $k=0$, l'identité admise s'écrit
+     $$\frac{1}{F_{4n-1}+1}+\frac{1}{F_{4n+1}+1}=\frac{1}{2L_1}\left(Q_{2n+1}-Q_{2n-1}\right).$$
+     \textbf{Récurrence.} Posons $s_0=0$ : la formule $s_{2n}=\frac{1}{2L_1}\left(Q_{2n+1}-Q_1\right)$ est vraie pour $n=0$. Si elle est vraie au rang $n-1$, avec $n\geq1$, alors les termes d'indices $j=2n-1$ et $j=2n$ sont ceux du membre de gauche ci-dessus, donc
+     $$s_{2n}=s_{2n-2}+\frac{Q_{2n+1}-Q_{2n-1}}{2L_1}=\frac{Q_{2n-1}-Q_1+Q_{2n+1}-Q_{2n-1}}{2L_1}=\frac{Q_{2n+1}-Q_1}{2L_1}.$$
+
+     \textbf{Somme.} La série converge, donc sa somme est la limite de $s_{2n}$ :
+     $$\sum_{n=1}^{\infty}\frac{1}{F_{2n+1}+1}=\frac{(\alpha-\beta)-(\alpha+\beta)}{2(\alpha+\beta)}=\frac{-\beta}{\alpha+\beta}=\frac{1}{\alpha^2-1},$$
+     la dernière égalité venant de $\beta=-1/\alpha$.
+
+     \textbf{Cas} $\alpha=e^t$, $\beta=-e^{-t}$, avec $t>0$ puisque $|\alpha|>1$. On a
+     $$F_{2n+1}=\frac{e^{(2n+1)t}+e^{-(2n+1)t}}{e^t+e^{-t}}=\frac{\ch\left((2n+1)t\right)}{\ch t},$$
+     donc, comme $\ch\left((2n+1)t\right)+\ch t=2\ch\left((n+1)t\right)\ch(nt)$,
+     $$\frac{1}{F_{2n+1}+1}=\frac{\ch t}{2\ch(nt)\ch\left((n+1)t\right)}$$
+     et
+     $$\sum_{n=1}^{\infty}\frac{\ch t}{2\ch(nt)\ch\left((n+1)t\right)}=\frac{1}{e^{2t}-1}=\frac{e^{-t}}{2\sh t}.$$
+    }
     \item \question{Montrer que la s\'erie  $\sum_{n=1}^{\infty}\frac{1}{F_{2n+1}+F_3}$
 converge et calculer sa somme.}
+    \reponse{
+     La convergence se prouve comme à la première question, puisque $F_{2n+1}+F_3\sim F_{2n+1}$. Notons $S$ la somme cherchée. Pour $k=1$, l'identité admise donne
+     $$\frac{1}{F_{4n-3}+F_3}+\frac{1}{F_{4n+3}+F_3}=\frac{1}{2L_3}\left(Q_{2n+3}-Q_{2n-3}\right).$$
+     Sommons pour $n\geq1$. Les indices $4n-3$ décrivent $1,5,9,\dots$ et les indices $4n+3$ décrivent $7,11,15,\dots$ : on obtient tous les entiers impairs positifs sauf $3$. Le membre de gauche a donc pour somme
+     $$S-\frac{1}{2F_3}+\frac{1}{F_1+F_3}=S-\frac{1}{2F_3}+\frac{1}{1+F_3}.$$
+     À droite, la somme est télescopique :
+     $$\sum_{n=1}^{N}\left(Q_{2n+3}-Q_{2n-3}\right)=Q_{2N+3}+Q_{2N+1}+Q_{2N-1}-Q_3-Q_1-Q_{-1}.$$
+     Or $\alpha\beta=-1$ donne $F_{-1}=1$ et $L_{-1}=\frac{\alpha+\beta}{\alpha\beta}=-L_1$, donc $Q_{-1}=-Q_1$. La limite vaut ainsi $3(\alpha-\beta)-Q_3$, et comme $\frac{Q_3}{2L_3}=\frac{1}{2F_3}$, il reste
+     $$S=\frac{3(\alpha-\beta)}{2L_3}-\frac{1}{1+F_3}=\frac{3(\alpha-\beta)}{2\left(\alpha^3+\beta^3\right)}-\frac{1}{\alpha^2+\beta^2},$$
+     car $F_3=\alpha^2+\alpha\beta+\beta^2=\alpha^2+\beta^2-1$.
+
+     Par exemple, pour les nombres de Fibonacci, $S=\frac{3\sqrt5}{8}-\frac13\approx0{,}505$.
+    }
 \end{enumerate}
 }

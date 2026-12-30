@@ -2,10 +2,11 @@
 \exo7id{4411}
 \titre{exo7 4411}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Fonction exponentielle complexe}
 \cpge{mpsi-mp2i.nombres-complexes.g, pcsi.nombres-complexes.g, ptsi.nombres-complexes.g, mpsi-mp2i.nombres-complexes.h, pcsi.nombres-complexes.h, ptsi.nombres-complexes.h, bcpst1.nombres-complexes.a, bcpst1.geometrie.c, pt.fonctions-vectorielles-courbes.b}
@@ -21,8 +22,22 @@ Soient $M,M'$ deux points du plan d'affixes $z = x+iy$ et $z' = x'+iy'$.
     \item \question{On suppose que $z$ et $z'$ sont liés par la relation : $z' = e^z$.
     \'Etudier la courbe décrite par $M'$ lorsque $M$ décrit~:
   }
+    \reponse{
+     On écrit $z=x+iy$ avec $x$ et $y$ réels. Alors $z'=e^z=e^xe^{iy}$, donc $|z'|=e^x$ et $\arg(z')\equiv y\pmod{2\pi}$. Le point $M'$ a donc pour coordonnées polaires $\rho=e^x$ et $\theta=y$. En particulier, $M'$ n'est jamais l'origine $O$. On étudie avec ces formules les trois cas qui suivent.
+    }
     \item \question{une droite $x = $ cste. \label{droite verticale}}
+    \reponse{
+     Si $x=x_0$ est constant et si $y$ décrit $\R$, alors $\rho=e^{x_0}$ est constant et $\theta=y$ prend toutes les valeurs réelles. $M'$ décrit le \textbf{cercle de centre $O$ et de rayon} $e^{x_0}$, parcouru une infinité de fois : une fois chaque fois que $y$ augmente de $2\pi$.
+    }
     \item \question{une droite $y = $ cste. \label{droite horizontale}}
+    \reponse{
+     Si $y=y_0$ est constant et si $x$ décrit $\R$, alors $\theta=y_0$ est constant et $\rho=e^x$ décrit $\left]0,+\infty\right[$ de façon bijective. $M'$ décrit une fois la \textbf{demi-droite ouverte d'origine $O$} (exclue) dirigée par le vecteur d'affixe $e^{iy_0}$.
+    }
     \item \question{une droite quelconque.}
+    \reponse{
+     Il reste à étudier les droites qui ne sont ni verticales ni horizontales : $y=mx+p$, avec $m\neq0$. On a alors $\theta=mx+p$, soit $x=\frac{\theta-p}{m}$, et
+     $$\rho=e^x=e^{\frac{\theta-p}{m}},\qquad\theta\in\R .$$
+     $M'$ décrit une \textbf{spirale logarithmique} de centre $O$. Lorsque $x\to-\infty$, elle s'enroule une infinité de fois autour de $O$, dont elle se rapproche sans l'atteindre ; lorsque $x\to+\infty$, elle s'en éloigne indéfiniment. Elle tourne dans le sens direct quand $x$ croît si $m>0$, dans le sens indirect si $m<0$.
+    }
 \end{enumerate}
 }

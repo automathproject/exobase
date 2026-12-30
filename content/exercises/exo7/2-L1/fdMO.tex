@@ -2,10 +2,11 @@
 \exo7id{2723}
 \titre{exo7 2723}
 \auteur{matexo1}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2002-02-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Série à  termes positifs}
 \cpge{mpsi-mp2i.procedes-sommatoires-discrets.b, pcsi.series-numeriques.b, ptsi.series-numeriques.b, mpsi-mp2i.procedes-sommatoires-discrets.a, pcsi.series-numeriques.a, ptsi.series-numeriques.a, mp-mpi.series-numeriques-vectorielles.a, pt.series-numeriques.b, bcpst2.series-reelles}
@@ -19,5 +20,15 @@ Soit $(a_n)$ un suite de r\'eels strictement positifs telle que $\sum a_n$ conve
 \'Etudier les s\'eries
 $$\sum a_n^2, \qquad \sum \frac{a_n}{1+a_n}, \qquad \sum a_n a_{2n}, \qquad \sum_{n\geq 1}
 \frac{\sqrt{a_n}}n.$$
+}
+\reponse{
+ Comme $\sum a_n$ converge, $a_n\to0$ ; la suite $(a_n)$ est donc majorée par un réel $M$. Toutes les séries étudiées sont à termes positifs, et \textbf{toutes convergent} :
+ \begin{itemize}
+ \item $0<a_n^2\leq Ma_n$ ;
+ \item $0<\dfrac{a_n}{1+a_n}\leq a_n$ ;
+ \item $0<a_na_{2n}\leq Ma_n$ ;
+ \item $0<\dfrac{\sqrt{a_n}}{n}\leq\dfrac12\left(a_n+\dfrac{1}{n^2}\right)$, d'après l'inégalité $xy\leq\frac12(x^2+y^2)$ avec $x=\sqrt{a_n}$ et $y=\frac1n$.
+ \end{itemize}
+ Dans chaque cas, le majorant est le terme général d'une série convergente.
 }
 }

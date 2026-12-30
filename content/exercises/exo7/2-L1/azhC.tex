@@ -2,10 +2,11 @@
 \exo7id{2719}
 \titre{exo7 2719}
 \auteur{matexo1}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2002-02-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Série à  termes positifs}
 \cpge{mpsi-mp2i.procedes-sommatoires-discrets.a, pcsi.series-numeriques.a, ptsi.series-numeriques.a, mpsi-mp2i.procedes-sommatoires-discrets.b, pcsi.series-numeriques.b, ptsi.series-numeriques.b, mpsi-mp2i.procedes-sommatoires-discrets.c, pcsi.series-numeriques.c, ptsi.series-numeriques.c, mp-mpi.series-numeriques-vectorielles.b, pc.series-numeriques, psi.series-numeriques.a, pt.series-numeriques.a, bcpst2.series-reelles, bcpst2.integrales-generalisees}
@@ -32,5 +33,28 @@ $$\begin{array}{ll}
 \displaystyle n^{\alpha} \left[ (n+1)^{(n+1) / n} - (n-1)^{(n-1)/ n}\right], \\
 \displaystyle \int_1^\infty \!\! \exp(-x^n)\,dx \text{ (indication : changer de variable $t=x^n$)}.&
 \end{array}$$
+}
+\reponse{
+ \begin{enumerate}
+ \item $\dfrac{n+\alpha}{n+\beta}\to1$ : la série diverge grossièrement, quels que soient $\alpha$ et $\beta$.
+ \item $\dfrac{1}{n(n^2-1)}\sim\dfrac{1}{n^3}$ : convergence.
+ \item En multipliant par la quantité conjuguée,
+ $$\sqrt{n^4+2n+1}-\sqrt{n^4+\alpha n}=\frac{(2-\alpha)n+1}{\sqrt{n^4+2n+1}+\sqrt{n^4+\alpha n}}.$$
+ Si $\alpha<2$, ce terme équivaut à $\frac{2-\alpha}{2n}$ : divergence. Si $\alpha=2$, il équivaut à $\frac{1}{2n^2}$ : convergence.
+ \item Tel qu'il est écrit, $\tan\frac1n+\ln\left(n^2+\dfrac{\sqrt n}{n^2-n}\right)\to+\infty$ : divergence grossière. Si l'on voulait écrire $\ln\dfrac{n^2+\sqrt n}{n^2-n}$, on a $\ln\frac{n^2+\sqrt n}{n^2-n}=\ln\left(1+n^{-3/2}\right)-\ln\left(1-\frac1n\right)\sim\frac1n$. Le terme général équivaut alors à $\frac2n$, et la série diverge aussi.
+ \item $\sqrt[n]{u_n}=\sqrt{\dfrac{2n+1}{3n+1}}\to\sqrt{\dfrac23}<1$ : convergence d'après la règle de Cauchy.
+ \item $\sqrt[n]{u_n}=\left(1+\dfrac{1}{\sqrt n}\right)^{-\sqrt n}\to\dfrac1e<1$ : convergence d'après la règle de Cauchy.
+ \item $\dfrac{n^n\alpha^n}{n!}$, avec $\alpha\geq0$. Si $\alpha>0$, $\dfrac{u_{n+1}}{u_n}=\alpha\left(1+\frac1n\right)^n\to\alpha e$. D'après la règle de D'Alembert, la série converge si $\alpha<\frac1e$ et diverge si $\alpha>\frac1e$. Si $\alpha=\frac1e$, la formule de Stirling donne $u_n\sim\frac{1}{\sqrt{2\pi n}}$ : divergence. La série converge donc si et seulement si $\alpha<\frac1e$.
+ \item $\sqrt[n]{n}-1=e^{\frac{\ln n}{n}}-1\sim\dfrac{\ln n}{n}\geq\dfrac1n$ pour $n\geq3$ : divergence.
+ \item $n^\alpha(\ln n)^\beta$ est le terme général d'une série de Bertrand : elle converge si et seulement si $\alpha<-1$, ou $\alpha=-1$ et $\beta<-1$.
+ \item $0\leq\displaystyle\int_n^{n+\frac12}\frac{dt}{\sqrt{t^4+1}}\leq\frac{1}{2n^2}$ : convergence.
+ \item La somme $1!+2!+\dots+(n-2)!$ comporte $n-2$ termes inférieurs ou égaux à $(n-2)!$, donc
+ $$1\leq\frac{1!+2!+\dots+n!}{n!}\leq1+\frac1n+\frac{n-2}{n(n-1)}\xrightarrow[n\to+\infty]{}1 .$$
+ Le terme général équivaut donc à $\frac{n!}{(n+k)!}\sim\frac{1}{n^k}$ : la série converge si et seulement si $k\geq2$. (Si $k<0$, on ne considère que les $n\geq-k$.)
+ \item On a $(n+1)^{\frac{n+1}{n}}=(n+1)\exp\left(\frac{\ln(n+1)}{n}\right)=n+1+\ln n+o(\ln n)$ et, de même, $(n-1)^{\frac{n-1}{n}}=(n-1)\exp\left(-\frac{\ln(n-1)}{n}\right)=n-1-\ln n+o(\ln n)$. Le crochet équivaut donc à $2\ln n$, et le terme général à $2n^\alpha\ln n$ : la série converge si et seulement si $\alpha<-1$ (série de Bertrand).
+ \item Avec $t=x^n$, $x=t^{1/n}$ et $dx=\frac1nt^{\frac1n-1}\,dt$ :
+ $$\int_1^\infty\exp(-x^n)\,dx=\frac1n\int_1^{\infty}t^{\frac1n-1}e^{-t}\,dt\geq\frac1n\int_1^\infty\frac{e^{-t}}{t}\,dt .$$
+ La dernière intégrale est une constante strictement positive : la série diverge.
+ \end{enumerate}
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{1935}
 \titre{exo7 1935}
 \auteur{gineste}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Série à  termes positifs}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c, mpsi-mp2i.procedes-sommatoires-discrets.b, pcsi.series-numeriques.b, ptsi.series-numeriques.b, bcpst1.suites-reelles, mp-mpi.series-numeriques-vectorielles.b, pc.series-numeriques, psi.series-numeriques.a, pt.series-numeriques.a, bcpst2.series-reelles}
@@ -18,5 +19,14 @@
 Soit $(u_n)$ une suite de réels strictement positifs, on suppose que $ \displaystyle \lim(\frac{u_{n+1}}{u_n})=1 $ et que $$ \frac{u_{n+1}}{u_n}=1 - \frac{\alpha}{n} + O(\frac{1}{n^{\beta}}) \mbox{ , o\`u } \alpha > 0 \ \  \beta > 1.$$
 On pose $v_n=n^{\alpha}u_n$. Etudier  $ \displaystyle  \frac{v_{n+1}}{v_n} $ et montrer que $(v_n)$ a une limite finie. \
 Application : Etudier la série de terme général $$u_n = \sqrt{n!} \sin 1 \sin \frac{1}{\sqrt{2}} \cdots \sin \frac{1}{\sqrt{n}} . $$
+}
+\reponse{
+ \textbf{Étude générale.} Comme $\left(1+\frac1n\right)^\alpha=1+\frac\alpha n+O\left(\frac{1}{n^2}\right)$,
+ $$\frac{v_{n+1}}{v_n}=\left(1+\frac1n\right)^\alpha\frac{u_{n+1}}{u_n}=\left(1+\frac\alpha n+O\left(\frac{1}{n^2}\right)\right)\left(1-\frac\alpha n+O\left(\frac{1}{n^\beta}\right)\right)=1+O\left(\frac{1}{n^{\gamma}}\right),$$
+ avec $\gamma=\min(2,\beta)>1$. Donc $\ln v_{n+1}-\ln v_n=O\left(\frac{1}{n^\gamma}\right)$ : la série $\sum(\ln v_{n+1}-\ln v_n)$ converge absolument, et la suite $(\ln v_n)$ converge vers un réel $\ell$. Ainsi $v_n\to A=e^\ell$, limite finie et strictement positive, c'est-à-dire $u_n\sim\frac{A}{n^\alpha}$.
+
+ \textbf{Application.} Les réels $\frac{1}{\sqrt k}$ sont dans $\left]0,1\right]$, donc $u_n>0$. Avec $\sin h=h-\frac{h^3}{6}+O(h^5)$,
+ $$\frac{u_{n+1}}{u_n}=\sqrt{n+1}\,\sin\frac{1}{\sqrt{n+1}}=1-\frac{1}{6(n+1)}+O\left(\frac{1}{n^2}\right)=1-\frac{1}{6n}+O\left(\frac{1}{n^2}\right).$$
+ L'étude précédente s'applique avec $\alpha=\frac16$ et $\beta=2$ : $u_n\sim\frac{A}{n^{1/6}}$ avec $A>0$. La série $\sum u_n$ \textbf{diverge}, bien que $u_n\to0$.
 }
 }

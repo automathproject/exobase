@@ -2,6 +2,7 @@
 \exo7id{4484}
 \titre{exo7 4484}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-14}
 \isIndication{false}
@@ -21,10 +22,23 @@ et $S_N=\sum_{n=1}^N a_n$.
 \begin{enumerate}
     \item \question{On suppose que pour tout $n$, $a_n\ge 0$. 
   }
+    \reponse{
+     Cette question fixe l'hypothèse. Comme $a_n\geq0$, on a $1+a_n\geq1$ : les suites $(S_N)$ et $(P_N)$ sont croissantes. Chacune converge donc si et seulement si elle est majorée.
+    }
     \item \question{Montrer que, pour tout $N$, $1+S_N\le P_N \le e^{S_N}$.}
+    \reponse{
+     \textbf{Minoration.} Par récurrence. Pour $N=1$, $P_1=1+a_1=1+S_1$. Si $P_N\geq1+S_N$, alors, comme $1+a_{N+1}\geq0$,
+     $$P_{N+1}\geq(1+S_N)(1+a_{N+1})=1+S_{N+1}+S_Na_{N+1}\geq1+S_{N+1},$$
+     car $S_N\geq0$ et $a_{N+1}\geq0$.
+
+     \textbf{Majoration.} Pour tout réel $x$, $1+x\leq e^x$. En multipliant ces inégalités entre nombres positifs,
+     $$P_N=\prod_{n=1}^{N}(1+a_n)\leq\prod_{n=1}^{N}e^{a_n}=e^{S_N}.$$
+    }
     \item \question{Comparer les convergences respectives des suites $(S_N)$ et $(P_N)$.}
 \reponse{
-$1+S_N\le P_N$ n'est plus triviale mais reste vraie par récurrence
+D'après la question 1, une suite croissante converge si et seulement si elle est majorée. Si $(P_N)$ converge, $S_N\leq P_N-1$ est majorée, donc $(S_N)$ converge. Si $(S_N)$ converge vers $S$, $P_N\leq e^{S_N}\leq e^S$ est majorée, donc $(P_N)$ converge. Les deux suites sont ainsi \textbf{de même nature}.
+
+ \textbf{Remarque.} Si l'on suppose seulement $-1<a_n\leq0$, l'inégalité $1+S_N\le P_N$ n'est plus triviale mais reste vraie par récurrence
     (la différence est une fonction décroissante de~$a_1$).
 }
 \end{enumerate}

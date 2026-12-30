@@ -2,10 +2,11 @@
 \exo7id{4495}
 \titre{exo7 4495}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-14}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Familles sommables}
 \cpge{mpsi-mp2i.procedes-sommatoires-discrets.a, pcsi.series-numeriques.a, ptsi.series-numeriques.a, mpsi-mp2i.procedes-sommatoires-discrets.b, pcsi.series-numeriques.b, ptsi.series-numeriques.b, mpsi-mp2i.procedes-sommatoires-discrets.c, pcsi.series-numeriques.c, ptsi.series-numeriques.c, mp-mpi.series-numeriques-vectorielles.a, pt.series-numeriques.b, mp-mpi.series-numeriques-vectorielles.b, pc.series-numeriques, psi.series-numeriques.a, pt.series-numeriques.a, bcpst2.series-reelles}
@@ -18,5 +19,14 @@
 Soit $z\in\C$ tel que $|z| < 1$.
 Montrer que $\sum_{n=1}^\infty \frac{z^n}{\strut 1-z^n} = \sum_{n=1}^\infty d(n)z^n$
 où $d(n)$ est le nombre de diviseurs positifs de $n$.
+}
+\reponse{
+ Considérons la famille $\left(z^{nk}\right)_{n\geq1,\,k\geq1}$. Pour $n$ fixé, $\sum_{k=1}^{\infty}|z|^{nk}=\frac{|z|^n}{1-|z|^n}\leq\frac{|z|^n}{1-|z|}$, et $\sum_n\frac{|z|^n}{1-|z|}$ converge puisque $|z|<1$. La famille est donc sommable, et on peut calculer sa somme de deux façons.
+
+ \textbf{En sommant d'abord sur} $k$ : $\sum_{k=1}^{\infty}z^{nk}=\frac{z^n}{1-z^n}$, donc la somme vaut $\sum_{n=1}^{\infty}\frac{z^n}{1-z^n}$.
+
+ \textbf{En regroupant selon la valeur} $m=nk$ : les couples $(n,k)$ tels que $nk=m$ correspondent aux diviseurs $n$ de $m$. Il y en a $d(m)$, et chacun contribue pour $z^m$. La somme vaut $\sum_{m=1}^{\infty}d(m)z^m$.
+
+ D'où l'égalité $\displaystyle\sum_{n=1}^{\infty}\frac{z^n}{1-z^n}=\sum_{n=1}^{\infty}d(n)z^n$.
 }
 }

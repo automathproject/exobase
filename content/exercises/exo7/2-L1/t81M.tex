@@ -2,6 +2,7 @@
 \exo7id{4451}
 \titre{exo7 4451}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-14}
 \isIndication{false}
@@ -19,10 +20,22 @@
     telle que $\sum |u_n|$ et $\sum n|u_n|$ convergent.
     On note $v_n = \sum_{k=n}^\infty u_k$.
  }
+    \reponse{
+     Cette question introduit les notations. Comme $\sum|u_n|$ converge, $\sum u_n$ converge aussi, donc le reste $v_n=\sum_{k=n}^{\infty}u_k$ est bien défini. De plus $v_n\to0$ et $u_n=v_n-v_{n+1}$.
+    }
     \item \question{Montrer que $nv_n \to 0$ lorsque $n\to\infty$.}
+    \reponse{
+     Pour $k\geq n$, on a $n|u_k|\leq k|u_k|$, donc
+     $$|nv_n|\leq\sum_{k=n}^{\infty}n|u_k|\leq\sum_{k=n}^{\infty}k|u_k| .$$
+     Le majorant est le reste de la série convergente $\sum k|u_k|$, donc il tend vers $0$. Ainsi $nv_n\to0$.
+    }
     \item \question{Montrer que $\sum_{n=1}^\infty v_n = \sum_{n=1}^\infty nu_n$.}
 \reponse{
-$\frac r{(1-r)^2}$.
+Comme $u_n=v_n-v_{n+1}$, pour $N\geq1$,
+ $$\sum_{n=1}^{N}nu_n=\sum_{n=1}^{N}nv_n-\sum_{n=2}^{N+1}(n-1)v_n=\sum_{n=1}^{N}v_n-Nv_{N+1}.$$
+ D'après la question précédente, $(N+1)v_{N+1}\to0$, donc $Nv_{N+1}\to0$. La série $\sum nu_n$ converge absolument par hypothèse, donc $\sum v_n$ converge et $\sum_{n=1}^\infty v_n=\sum_{n=1}^\infty nu_n$.
+
+ \textbf{Application.} Pour $u_n=r^n$ avec $0\leq r<1$, on a $v_n=\frac{r^n}{1-r}$, donc $\sum_{n=1}^\infty nr^n=\frac{r}{(1-r)^2}$.
 }
 \end{enumerate}
 }

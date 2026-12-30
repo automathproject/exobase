@@ -2,10 +2,11 @@
 \exo7id{4419}
 \titre{exo7 4419}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-14}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.procedes-sommatoires-discrets.b, pcsi.series-numeriques.b, ptsi.series-numeriques.b, bcpst2.series-reelles}
@@ -18,5 +19,10 @@
 Soient $\sum u_n$, $\sum v_n$, $\sum w_n$ trois séries réelles telles que
 $\sum u_n$ et $\sum w_n$ convergent, et
 ${u_n \le v_n \le w_n}$ pour tout~$n$. Montrer que $\sum v_n$ converge.
+}
+\reponse{
+ Attention, les séries ne sont pas supposées à termes positifs : on ne peut pas comparer directement $v_n$ et $w_n$. Mais, pour tout $n$,
+ $$0\leq v_n-u_n\leq w_n-u_n .$$
+ La série $\sum(w_n-u_n)$ converge, comme différence de deux séries convergentes. Par comparaison de séries à termes positifs, $\sum(v_n-u_n)$ converge. Enfin $v_n=u_n+(v_n-u_n)$, donc $\sum v_n$ converge, comme somme de deux séries convergentes.
 }
 }

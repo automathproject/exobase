@@ -2,10 +2,11 @@
 \exo7id{1945}
 \titre{exo7 1945}
 \auteur{gineste}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Séries alternées}
 \cpge{mpsi-mp2i.procedes-sommatoires-discrets.a, pcsi.series-numeriques.a, ptsi.series-numeriques.a, mpsi-mp2i.procedes-sommatoires-discrets.d, bcpst2.series-reelles, bcpst2.integrales-generalisees}
@@ -17,9 +18,35 @@
 \begin{enumerate}
     \item \question{On rappelle que la s\'erie harmonique altern\'ee converge et a pour somme $$\sum_{n=1}^{\infty}\frac{(-1)^n}{n}=-\log 2.$$
 Montrer la convergence des deux s\'eries $\sum_{k=1}^{\infty}\left(\frac{1}{2k-1}-\frac{1}{2k}\right)$ et $\sum_{k=1}^{\infty}\left(\frac{1}{2k+1}-\frac{1}{2k}\right)$ et calculer leur somme \`a l'aide du rappel ci dessus.}
+    \reponse{
+     On a $\frac{1}{2k-1}-\frac{1}{2k}=\frac{1}{2k(2k-1)}\sim\frac{1}{4k^2}$ et $\frac{1}{2k}-\frac{1}{2k+1}=\frac{1}{2k(2k+1)}\sim\frac{1}{4k^2}$ : les deux séries convergent.
+
+     En regroupant deux par deux les termes de la série harmonique alternée, ce qui est permis pour ses sommes partielles,
+     $$\sum_{k=1}^{N}\left(\frac{1}{2k-1}-\frac{1}{2k}\right)=-\sum_{n=1}^{2N}\frac{(-1)^n}{n}\xrightarrow[N\to+\infty]{}\log2 .$$
+     De même,
+     $$\sum_{k=1}^{N}\left(\frac{1}{2k+1}-\frac{1}{2k}\right)=-\sum_{n=2}^{2N+1}\frac{(-1)^n}{n}=-1-\sum_{n=1}^{2N+1}\frac{(-1)^n}{n}\xrightarrow[N\to+\infty]{}\log2-1 .$$
+    }
     \item \question{D\'ecomposer en \'el\'ements simples la fraction rationnelle
 $\frac{1}{4x^3-x}$.}
+    \reponse{
+     On a $4x^3-x=x(2x-1)(2x+1)$. On cherche donc $\dfrac{1}{4x^3-x}=\dfrac{a}{x}+\dfrac{b}{2x-1}+\dfrac{c}{2x+1}$.
+
+     En multipliant par chaque dénominateur puis en évaluant en son zéro : $a=\frac{1}{(-1)(1)}=-1$, $b=\frac{1}{\frac12\times2}=1$ et $c=\frac{1}{\left(-\frac12\right)(-2)}=1$. Donc
+     $$\frac{1}{4x^3-x}=\frac{1}{2x-1}+\frac{1}{2x+1}-\frac1x .$$
+    }
     \item \question{Montrer la convergence de la s\'erie $\sum_{k=1}^{\infty}\frac{1}{4k^3-k}$et calculer sa somme \`a l'aide de ce qui pr\'ec\`ede.}
+    \reponse{
+     Comme $\frac{1}{4k^3-k}\sim\frac{1}{4k^3}$, la série converge. D'après la question 2, en partageant $\frac1k=\frac{1}{2k}+\frac{1}{2k}$,
+     $$\frac{1}{4k^3-k}=\left(\frac{1}{2k-1}-\frac{1}{2k}\right)+\left(\frac{1}{2k+1}-\frac{1}{2k}\right).$$
+     Les deux séries de la question 1 convergent, donc
+     $$\sum_{k=1}^{\infty}\frac{1}{4k^3-k}=\log2+\left(\log2-1\right)=2\log2-1 .$$
+    }
     \item \question{L'int\'egrale impropre $\int_1^{\infty}\frac{dx}{4x^3-x}$ converge t-elle? Si oui, la calculer.}
+    \reponse{
+     La fonction est continue et positive sur $[1,+\infty[$, et équivalente à $\frac{1}{4x^3}$ en $+\infty$ : l'intégrale converge. D'après la question 2, pour $X\geq1$,
+     $$\int_1^X\frac{dx}{4x^3-x}=\left[\frac12\log(2x-1)+\frac12\log(2x+1)-\log x\right]_1^X=\frac12\log\frac{4X^2-1}{X^2}-\frac12\log3 .$$
+     Quand $X\to+\infty$, on obtient
+     $$\int_1^{\infty}\frac{dx}{4x^3-x}=\frac12\log4-\frac12\log3=\log2-\frac12\log3 .$$
+    }
 \end{enumerate}
 }

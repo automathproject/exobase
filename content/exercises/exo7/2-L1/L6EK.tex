@@ -2,10 +2,11 @@
 \exo7id{4423}
 \titre{exo7 4423}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-14}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.procedes-sommatoires-discrets.a, pcsi.series-numeriques.a, ptsi.series-numeriques.a, mpsi-mp2i.procedes-sommatoires-discrets.b, pcsi.series-numeriques.b, ptsi.series-numeriques.b, mp-mpi.series-numeriques-vectorielles.a, pt.series-numeriques.b, mp-mpi.series-numeriques-vectorielles.b, pc.series-numeriques, psi.series-numeriques.a, pt.series-numeriques.a, bcpst2.series-reelles}
@@ -17,5 +18,12 @@
 \question{
 L'une au moins des deux séries : $\sum \frac{C_{2n}^n}{n4^n}$ et
 $\sum \frac{n4^n}{C_{2n}^n}$ diverge. Dire pourquoi et dire laquelle.
+}
+\reponse{
+ Notons $a_n=\dfrac{C_{2n}^n}{n4^n}$ et $b_n=\dfrac{n4^n}{C_{2n}^n}$. On a $a_nb_n=1$ pour tout $n\geq1$. Si les deux séries convergeaient, $a_n$ et $b_n$ tendraient vers $0$, et leur produit aussi : c'est absurde. L'une au moins diverge.
+
+ C'est la seconde : $C_{2n}^n\leq\sum_{k=0}^{2n}C_{2n}^k=4^n$, donc $b_n\geq n$ ne tend pas vers $0$.
+
+ La première, elle, converge. D'après la formule de Stirling, $C_{2n}^n\sim\frac{4^n}{\sqrt{\pi n}}$, donc $a_n\sim\frac{1}{\sqrt\pi\,n^{3/2}}$, terme général d'une série de Riemann convergente.
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{1941}
 \titre{exo7 1941}
 \auteur{gineste}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Série à  termes positifs}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.procedes-sommatoires-discrets.a, pcsi.series-numeriques.a, ptsi.series-numeriques.a, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, bcpst1.integration-segment.a, bcpst1.integration-segment.b, mp-mpi.series-numeriques-vectorielles.a, pt.series-numeriques.b, mp-mpi.series-numeriques-vectorielles.b, pc.series-numeriques, psi.series-numeriques.a, pt.series-numeriques.a, bcpst2.series-reelles, bcpst2.integrales-generalisees}
@@ -23,5 +24,18 @@ $$ u_n =\int_{0}^{\pi} \frac{dx}{1 + (n\pi + x)^4 \sin^2 x} $$
 Encadrer ensuite $u_n$ par les termes de la suite $v_n$ o\`u
 $$ v_n =\int_{0}^{\pi} \frac{dx}{1 + (n\pi)^4 \sin^2 x} $$
 Calculer explicitement l'intégrale $v_n$ et en déduire un équivalent de $u_n$. Conclure.
+}
+\reponse{
+ \textbf{Changement de variable.} En posant $x=n\pi+t$, et puisque $\sin^2(n\pi+t)=\sin^2t$,
+ $$u_n=\int_0^\pi\frac{dt}{1+(n\pi+t)^4\sin^2t}.$$
+
+ \textbf{Encadrement.} Pour $t\in[0,\pi]$, $(n\pi)^4\leq(n\pi+t)^4\leq\left((n+1)\pi\right)^4$, donc $v_{n+1}\leq u_n\leq v_n$.
+
+ \textbf{Calcul de} $v_n$. Posons $a=(n\pi)^2$. Par symétrie par rapport à $\frac\pi2$, puis avec $s=\tan x$, pour lequel $\sin^2x=\frac{s^2}{1+s^2}$ et $dx=\frac{ds}{1+s^2}$,
+ $$v_n=2\int_0^{\pi/2}\frac{dx}{1+a^2\sin^2x}=2\int_0^{+\infty}\frac{ds}{1+(1+a^2)s^2}=\frac{\pi}{\sqrt{1+a^2}}=\frac{\pi}{\sqrt{1+n^4\pi^4}}.$$
+
+ \textbf{Équivalent.} On a $v_n\sim\frac{\pi}{n^2\pi^2}=\frac{1}{\pi n^2}$ et de même $v_{n+1}\sim\frac{1}{\pi n^2}$. Par encadrement, $u_n\sim\frac{1}{\pi n^2}$.
+
+ \textbf{Conclusion.} La série $\sum u_n$ converge. La fonction intégrée étant positive, $X\mapsto\int_0^X\frac{dx}{1+x^4\sin^2x}$ est croissante, et elle est majorée par $\sum_{n=0}^{\infty}u_n$ : elle a donc une limite finie en $+\infty$. L'intégrale $\int_0^\infty\frac{dx}{1+x^4\sin^2x}$ converge.
 }
 }

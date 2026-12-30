@@ -2,10 +2,11 @@
 \exo7id{4463}
 \titre{exo7 4463}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-14}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Série numérique}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.nombres-reels-suites.c, pcsi.nombres-reels-suites.b, ptsi.nombres-reels-suites.b, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.procedes-sommatoires-discrets.a, pcsi.series-numeriques.a, ptsi.series-numeriques.a, mpsi-mp2i.procedes-sommatoires-discrets.c, pcsi.series-numeriques.c, ptsi.series-numeriques.c, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c, bcpst1.suites-reelles, mp-mpi.series-numeriques-vectorielles.a, pt.series-numeriques.b, mp-mpi.series-numeriques-vectorielles.b, pc.series-numeriques, psi.series-numeriques.a, pt.series-numeriques.a, bcpst2.series-reelles}
@@ -20,13 +21,42 @@ et $\forall\ n\in\N,\ u_{n+1} = u_n - u_n^2$.
 }
 \begin{enumerate}
     \item \question{Montrer que la suite $(u_n)$ converge. Quelle est sa limite ?}
+    \reponse{
+     Par récurrence, $u_n\in\left]0,1\right[$ pour tout $n$, puisque $u_{n+1}=u_n(1-u_n)$. Comme $u_{n+1}-u_n=-u_n^2<0$, la suite est décroissante et minorée par $0$ : elle converge vers un réel $L\geq0$ qui vérifie $L=L-L^2$. Donc $L=0$.
+    }
     \item \question{Montrer que la série de terme général $u_n^2$ converge.}
+    \reponse{
+     $u_n^2=u_n-u_{n+1}$, donc $\sum_{n=0}^{N}u_n^2=u_0-u_{N+1}\to u_0$. La série converge et a pour somme $u_0$.
+    }
     \item \question{Montrer que les séries de termes généraux
     $\ln\left(\frac{u_{n+1}}{u_n}\right)$ et $u_n$ divergent.}
+    \reponse{
+     $\sum_{n=0}^{N}\ln\left(\frac{u_{n+1}}{u_n}\right)=\ln(u_{N+1})-\ln(u_0)\to-\infty$, donc la première série diverge.
+
+     Comme $u_n\to0$, $\ln\left(\frac{u_{n+1}}{u_n}\right)=\ln(1-u_n)\sim-u_n$. Ces termes gardent un signe constant, donc $\sum u_n$ est de même nature : elle diverge aussi.
+    }
     \item \question{Montrer que $u_n < \frac 1{n+1}$ et que la suite $(nu_n)$ est croissante.
     On note $\ell$ sa limite.}
+    \reponse{
+     \textbf{Majoration.} On procède par récurrence. Pour $n=0$, $u_0<1$. Pour $n=1$, $u_1=u_0(1-u_0)\leq\frac14<\frac12$. Supposons $u_n<\frac{1}{n+1}$ avec $n\geq1$. La fonction $g:x\mapsto x-x^2$ est strictement croissante sur $\left[0,\frac12\right]$ et $u_n<\frac{1}{n+1}\leq\frac12$, donc
+     $$u_{n+1}=g(u_n)<g\left(\frac{1}{n+1}\right)=\frac{n}{(n+1)^2}<\frac{1}{n+2},$$
+     car $n(n+2)=(n+1)^2-1<(n+1)^2$.
+
+     \textbf{Monotonie.} On a
+     $$(n+1)u_{n+1}-nu_n=(n+1)\left(u_n-u_n^2\right)-nu_n=u_n\left(1-(n+1)u_n\right)>0 .$$
+     La suite $(nu_n)$ est donc croissante. Elle est majorée par $1$, car $nu_n<\frac{n}{n+1}$, donc elle converge vers un réel $\ell$, avec $0<u_1\leq\ell\leq1$.
+    }
     \item \question{On pose $u_n = \frac{\ell-v_n}n$. Montrer que la série de terme général
     $v_{n+1}-v_n$ converge.}
+    \reponse{
+     Par définition, $v_n=\ell-nu_n\to0$. La série $\sum(v_{n+1}-v_n)$ est télescopique : $\sum_{n=1}^{N}(v_{n+1}-v_n)=v_{N+1}-v_1\to-v_1$. Elle converge.
+    }
     \item \question{En déduire que $u_n$ est équivalent à $\frac 1n$.}
+    \reponse{
+     D'après le calcul de la question 4,
+     $$v_n-v_{n+1}=(n+1)u_{n+1}-nu_n=u_n\left(1-(n+1)u_n\right).$$
+     Or $u_n\sim\frac{\ell}{n}$, car $\ell>0$, et $(n+1)u_n\to\ell$. Si l'on avait $\ell\neq1$, on aurait $v_n-v_{n+1}\sim\frac{\ell(1-\ell)}{n}$, terme général positif d'une série divergente, ce qui contredit la question 5. Donc $\ell=1$, c'est-à-dire $nu_n\to1$ :
+     $$u_n\sim\frac1n .$$
+    }
 \end{enumerate}
 }
