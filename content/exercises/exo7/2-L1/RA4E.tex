@@ -2,10 +2,11 @@
 \exo7id{1269}
 \titre{exo7 1269}
 \auteur{legall}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Formule de Taylor}
 \cpge{mpsi-mp2i.integration.f, mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, mp-mpi.fonctions-vectorielles.e}
@@ -23,9 +24,25 @@ Soient $  a,b,c \in { \Zz}  $ tels que~: $  ae^2+be+c=0  .$
 que, pour tout $  n \in { \Nn}  $ il existe $  \theta _n \in ]0,1[   $ tel que~:
 $$-b= \frac{ae^{\theta _n} +(-1)^n ce^{-\theta _n}}{ (n+1)!}+\sum _{k=0}^n \frac{a +(-1)^k c}{ k!}
    .$$}
+    \reponse{
+     La fonction $\varphi$ est de classe $\mathcal{C}^\infty$ et $\varphi^{(k)}(x) = ae^x+(-1)^kce^{-x}$, donc $\varphi^{(k)}(0) = a+(-1)^kc$. La formule de Taylor-Lagrange entre $0$ et $1$, à l'ordre $n$, donne $\theta_n\in\left]0,1\right[$ tel que
+     $$\varphi(1) = \sum_{k=0}^n\frac{a+(-1)^kc}{k!}+\frac{ae^{\theta_n}+(-1)^{n+1}ce^{-\theta_n}}{(n+1)!}.$$
+     En divisant $ae^2+be+c=0$ par $e$, on obtient $\varphi(1) = ae+ce^{-1} = -b$. C'est la formule voulue.
+
+     \textbf{Remarque.} Le reste fait intervenir $\varphi^{(n+1)}$ : le signe devant $ce^{-\theta_n}$ est $(-1)^{n+1}$, et non $(-1)^n$ comme l'indique l'énoncé.
+    }
     \item \question{En d\'eduire que pour $  n   $ assez grand $
 ae^{\theta _n} +(-1)^n ce^{-\theta _n}=0  $ puis
 que $  a=b=c=0  .$
 (On rappelle que $  \displaystyle{e=\sum _{n=1}^{\infty}\frac{1}{ n!}  }.$)}
+    \reponse{
+     On multiplie l'égalité par $n!$ :
+     $$\frac{ae^{\theta_n}+(-1)^{n+1}ce^{-\theta_n}}{n+1} = -n!\,b-\sum_{k=0}^n\frac{n!}{k!}\left(a+(-1)^kc\right).$$
+     Le membre de droite est un entier, car $\frac{n!}{k!}$ est entier pour $k\leq n$. Le membre de gauche est majoré en valeur absolue par $\frac{|a|e+|c|}{n+1}$, qui tend vers $0$. À partir d'un certain rang, c'est un entier de valeur absolue strictement inférieure à $1$ : il est nul. Donc, pour $n$ assez grand,
+     $$ae^{\theta_n} = (-1)^nce^{-\theta_n}.$$
+     Si $a\neq0$, alors $c\neq0$. Cette égalité, écrite pour un grand entier $n$ pair, montre que $a$ et $c$ sont de même signe. Écrite pour $n$ impair, elle montre qu'ils sont de signes contraires. C'est absurde.
+
+     Donc $a=0$, puis $c=0$ par la même égalité, et enfin $be=0$ donne $b=0$. (Le nombre $e$ n'est donc racine d'aucune équation du second degré non triviale à coefficients entiers.)
+    }
 \end{enumerate}
 }

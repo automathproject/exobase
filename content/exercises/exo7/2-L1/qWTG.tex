@@ -2,10 +2,11 @@
 \exo7id{1253}
 \titre{exo7 1253}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Applications}
 \cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a, bcpst1.limites-continuite.c, bcpst1.developpements-limites.a, bcpst1.developpements-limites.b}
@@ -20,7 +21,19 @@ Soit $f (x) = (\cos x)^{\frac 1x}$ pour $x \in ]-\frac{\pi}2, \frac{\pi}2[-
 }
 \begin{enumerate}
     \item \question{Montrer que $f$ est prolongeable par continuit\'e en $0$.}
+    \reponse{
+     Sur $\left]-\frac\pi2,\frac\pi2\right[\setminus\{0\}$, $\cos x>0$ et $f(x) = \exp\left(\frac{\ln(\cos x)}{x}\right)$. Quand $x\to0$, $\ln(\cos x)\sim\cos x-1\sim-\frac{x^2}{2}$, donc $\frac{\ln(\cos x)}{x}\sim-\frac x2\to0$. Ainsi $f(x)\to1$ : on prolonge $f$ par continuité en posant $f(0)=1$.
+    }
     \item \question{D\'eterminer un DL de $f$ en $0$ \`a l'ordre $2$.}
+    \reponse{
+     On a $\ln(\cos x) = -\frac{x^2}{2}+o(x^3)$, donc $\frac{\ln(\cos x)}{x} = -\frac x2+o(x^2)$. On compose avec l'exponentielle :
+     $$f(x) = 1-\frac x2+\frac12\left(\frac x2\right)^2+o(x^2) = 1-\frac x2+\frac{x^2}{8}+o(x^2).$$
+    }
     \item \question{Etudier la d\'erivabilit\'e du prolongement de $f$.}
+    \reponse{
+     Sur $\left]-\frac\pi2,0\right[$ et sur $\left]0,\frac\pi2\right[$, $f$ est dérivable comme composée de fonctions dérivables.
+
+     En $0$, le prolongement admet un développement limité à l'ordre $1$ : $f(x) = 1-\frac x2+o(x)$. Il est donc dérivable en $0$ et $f'(0)=-\frac12$. La tangente a pour équation $y=1-\frac x2$ et, d'après le terme $\frac{x^2}{8}>0$, la courbe est au-dessus de cette tangente au voisinage de $0$.
+    }
 \end{enumerate}
 }

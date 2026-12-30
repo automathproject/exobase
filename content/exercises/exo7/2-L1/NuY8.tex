@@ -2,10 +2,11 @@
 \exo7id{1261}
 \titre{exo7 1261}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Applications}
 \cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.analyse-asymptotique.d, pcsi.analyse-asymptotique.d, bcpst1.limites-continuite.b, bcpst1.developpements-limites.a, bcpst1.developpements-limites.b}
@@ -21,10 +22,30 @@ $$u(x)=(x^{3}-2x^{2}+1)^{\frac{1}{3}},\ v(x)=\sqrt{x^{2}+x+1},\ f(x)=u(x)-v(x).$
 \begin{enumerate}
     \item \question{Donner un \'{e}quivalent de $f$ au voisinage de $-\infty $, en d\'{e}duire
 $\lim\limits_{-\infty }f.$}
+    \reponse{
+     On pose $h=\frac1x$, qui tend vers $0^-$. Comme $x\to-\infty$, $\sqrt{x^2}=-x$. On développe à l'ordre $2$ :
+     \begin{align*}
+     u(x) &= x\left(1-2h+h^3\right)^{1/3} = x\left(1-\frac{2h}{3}-\frac{4h^2}{9}+o(h^2)\right) = x-\frac23-\frac{4}{9x}+o\left(\frac1x\right),\\
+     v(x) &= -x\left(1+h+h^2\right)^{1/2} = -x\left(1+\frac h2+\frac{3h^2}{8}+o(h^2)\right) = -x-\frac12-\frac{3}{8x}+o\left(\frac1x\right).
+     \end{align*}
+     Donc $f(x) = u(x)-v(x) \sim 2x$ et $\lim\limits_{-\infty}f = -\infty$.
+    }
     \item \question{D\'{e}teminer $\lim\limits_{x\rightarrow -\infty
 }u(x)-x,\lim\limits_{x\rightarrow -\infty }v(x)+x.$ En d\'{e}duire
 l'\'{e}quation d'une droite asymptote au graphe de $f $ en $-\infty $ et
 positionner $f$ par-rapport \`{a} cette asymptote.}
+    \reponse{
+     D'après les développements précédents,
+     $$\lim_{x\to-\infty}\left(u(x)-x\right) = -\frac23 \quad\text{et}\quad \lim_{x\to-\infty}\left(v(x)+x\right) = -\frac12.$$
+     Par différence, $f(x)-2x \to -\frac23+\frac12 = -\frac16$. La droite d'équation $y=2x-\frac16$ est asymptote au graphe en $-\infty$. Plus précisément,
+     $$f(x)-\left(2x-\frac16\right) = -\frac{4}{9x}+\frac{3}{8x}+o\left(\frac1x\right) = -\frac{5}{72x}+o\left(\frac1x\right).$$
+     Cette quantité est positive au voisinage de $-\infty$ : le graphe est au-dessus de l'asymptote.
+    }
     \item \question{M\^{e}me \'{e}tude en $+\infty $.}
+    \reponse{
+     En $+\infty$, le développement de $u$ est le même, mais $\sqrt{x^2}=x$, donc $v(x) = x+\frac12+\frac{3}{8x}+o\left(\frac1x\right)$. Ainsi
+     $$f(x) = -\frac23-\frac12-\frac{4}{9x}-\frac{3}{8x}+o\left(\frac1x\right) = -\frac76-\frac{59}{72x}+o\left(\frac1x\right).$$
+     Donc $\lim\limits_{+\infty}f=-\frac76$. La droite d'équation $y=-\frac76$ est asymptote au graphe en $+\infty$, et le graphe est en dessous.
+    }
 \end{enumerate}
 }

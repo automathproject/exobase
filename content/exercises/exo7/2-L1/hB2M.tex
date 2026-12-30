@@ -2,10 +2,11 @@
 \exo7id{4006}
 \titre{exo7 4006}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Formule de Taylor}
 \cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, bcpst1.derivation.b, bcpst1.developpements-limites.a}
@@ -19,5 +20,14 @@ Soit $f:\R \to \R$ de classe $\mathcal{C}^\infty$ telle que pour tous $n\in\N$ e
 on a $f^{(n)}(x) > 0$.
 
 Montrer que pour tout entier $n$, $\frac{f(x)}{x^n}\to +\infty$ lorsque $x\to+\infty$.
+}
+\reponse{
+ Soit $n\in\N$ et $x>0$. La formule de Taylor-Lagrange à l'ordre $n+2$ entre $0$ et $x$ donne $c\in\left]0,x\right[$ tel que
+ $$f(x) = \sum_{k=0}^{n+1}\frac{f^{(k)}(0)}{k!}x^k+\frac{f^{(n+2)}(c)}{(n+2)!}x^{n+2}.$$
+ Tous les termes sont positifs. On ne garde que celui d'indice $n+1$ :
+ $$f(x) \geq \frac{f^{(n+1)}(0)}{(n+1)!}x^{n+1}, \quad\text{donc}\quad \frac{f(x)}{x^n} \geq \frac{f^{(n+1)}(0)}{(n+1)!}\,x.$$
+ Comme $f^{(n+1)}(0)>0$, le minorant tend vers $+\infty$ quand $x\to+\infty$. Donc $\frac{f(x)}{x^n}\to+\infty$.
+
+ Si $n$ est un entier négatif, $\frac{f(x)}{x^n} = f(x)\,x^{-n} \geq f(x)$ pour $x\geq1$, et on conclut avec le cas $n=0$.
 }
 }

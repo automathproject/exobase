@@ -2,10 +2,11 @@
 \exo7id{4020}
 \titre{exo7 4020}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Applications}
 \cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, bcpst1.developpements-limites.a, bcpst1.developpements-limites.b, bcpst1.limites-continuite.b}
@@ -16,14 +17,68 @@
 \contenu{
 \begin{enumerate}
     \item \question{$\frac 1{\sin^2x} - \frac 1{\sh^2x}                      \to \frac 23$ lorsque  $x\to 0$.}
+    \reponse{
+     On a $\sin^2x = x^2\left(1-\frac{x^2}{3}+o(x^2)\right)$ et $\sh^2x = x^2\left(1+\frac{x^2}{3}+o(x^2)\right)$. Donc
+     $$\frac{1}{\sin^2x}-\frac{1}{\sh^2x} = \left(\frac{1}{x^2}+\frac13\right)-\left(\frac{1}{x^2}-\frac13\right)+o(1) \to \frac23.$$
+    }
     \item \question{$\frac {\sin x\sh x - \tan x\tanh x}{\sh^4x - \tanh^4x}       \to -> -\frac1{12}$ lorsque  $x\to 0$.}
+    \reponse{
+     Les premiers termes se simplifient : il faut développer le numérateur et le dénominateur à l'ordre $6$.
+
+     \textbf{Numérateur.}
+     \begin{align*}
+     \sin x\,\sh x &= \left(x-\frac{x^3}{6}+\frac{x^5}{120}\right)\left(x+\frac{x^3}{6}+\frac{x^5}{120}\right)+o(x^6) = x^2-\frac{x^6}{90}+o(x^6),\\
+     \tan x\,\tanh x &= \left(x+\frac{x^3}{3}+\frac{2x^5}{15}\right)\left(x-\frac{x^3}{3}+\frac{2x^5}{15}\right)+o(x^6) = x^2+\frac{7x^6}{45}+o(x^6).
+     \end{align*}
+     La différence vaut $-\frac{15}{90}x^6+o(x^6) = -\frac{x^6}{6}+o(x^6)$.
+
+     \textbf{Dénominateur.} $\sh^4x = x^4\left(1+\frac{2x^2}{3}+o(x^2)\right)$ et $\tanh^4x = x^4\left(1-\frac{4x^2}{3}+o(x^2)\right)$, donc la différence est équivalente à $2x^6$.
+
+     Le quotient tend vers $-\frac{1}{12}$.
+    }
     \item \question{$(\ch x)^\alpha - (\sh x)^\alpha                           \to 
   \begin{cases}+\infty &\text{ si }\alpha>2,\cr 1 &\text{ si } \alpha=2,\cr 0 &\text{ si } \alpha<2.\cr\end{cases}$ lorsque  $x\to +\infty$}
+    \reponse{
+     Si $\alpha=0$, l'expression est nulle. Si $\alpha\neq0$, on factorise :
+     $$(\ch x)^\alpha-(\sh x)^\alpha = (\ch x)^\alpha\left(1-(\tanh x)^\alpha\right).$$
+     Quand $x\to+\infty$, $\tanh x = \frac{1-e^{-2x}}{1+e^{-2x}} = 1-2e^{-2x}+o(e^{-2x})$, donc $1-(\tanh x)^\alpha \sim 2\alpha e^{-2x}$. De plus $(\ch x)^\alpha \sim \frac{e^{\alpha x}}{2^\alpha}$. Finalement
+     $$(\ch x)^\alpha-(\sh x)^\alpha \sim \frac{2\alpha}{2^\alpha}\,e^{(\alpha-2)x}.$$
+     La limite est donc $+\infty$ si $\alpha>2$, $\frac{4}{4}=1$ si $\alpha=2$, et $0$ si $\alpha<2$.
+    }
     \item \question{$\frac {\exp(x^2) - \ch(x\sqrt2\,)}{(\ch x - \cos x)(\ch2x - \cos2x)} \to \frac1{12}$ lorsque  $x\to 0$.}
+    \reponse{
+     \textbf{Numérateur.} $e^{x^2} = 1+x^2+\frac{x^4}{2}+o(x^4)$ et $\ch(x\sqrt2) = 1+x^2+\frac{x^4}{6}+o(x^4)$. La différence est équivalente à $\frac{x^4}{3}$.
+
+     \textbf{Dénominateur.} $\ch x-\cos x \sim x^2$, donc $\ch2x-\cos2x \sim 4x^2$. Le produit est équivalent à $4x^4$.
+
+     Le quotient tend vers $\frac{1}{12}$.
+    }
     \item \question{$(2x^2-3x+1)\tan \pi x                                     \to \frac1\pi$ lorsque  $x\to 1/2$.}
+    \reponse{
+     On pose $x=\frac12+h$. On a $2x^2-3x+1 = (2x-1)(x-1) = 2h\left(h-\frac12\right) \sim -h$. De plus
+     $$\tan(\pi x) = \tan\left(\frac\pi2+\pi h\right) = -\frac{1}{\tan(\pi h)} \sim -\frac{1}{\pi h}.$$
+     Le produit tend vers $\frac1\pi$.
+    }
     \item \question{$\frac{\cos\pi x}{4x^2-9}                                 \to  -> \frac\pi{12}$ lorsque  $x\to 3/2$.}
+    \reponse{
+     On pose $x=\frac32+h$. On a $\cos(\pi x) = \cos\left(\frac{3\pi}{2}+\pi h\right) = \sin(\pi h) \sim \pi h$ et $4x^2-9 = (2x-3)(2x+3) = 2h(6+2h) \sim 12h$. Le quotient tend vers $\frac{\pi}{12}$.
+    }
     \item \question{$\frac{\sin 3x}{1-2\cos x}                                \to-\sqrt3$ lorsque  $x\to \pi/3$.}
+    \reponse{
+     On pose $x=\frac\pi3+h$. On a $\sin3x = \sin(\pi+3h) = -\sin3h \sim -3h$. D'autre part
+     $$1-2\cos\left(\frac\pi3+h\right) = 1-\cos h+\sqrt3\sin h \sim \sqrt3\,h.$$
+     Le quotient tend vers $-\frac{3}{\sqrt3} = -\sqrt3$.
+    }
     \item \question{$\frac{e^{\sin x}-e^x}{\sin x-x}                          \to 1$ lorsque  $x\to 0$.}
+    \reponse{
+     On factorise par $e^x$ :
+     $$\frac{e^{\sin x}-e^x}{\sin x-x} = e^x\,\frac{e^{\sin x-x}-1}{\sin x-x}.$$
+     Quand $x\to0$, $t=\sin x-x$ tend vers $0$ (sans s'annuler pour $x\neq0$) et $\frac{e^t-1}{t}\to1$. La limite est donc $1$.
+    }
     \item \question{$\frac 1x \ln\ch x                                        \to 1$ lorsque  $x\to +\infty$.}
+    \reponse{
+     On écrit $\ch x = \frac{e^x}{2}\left(1+e^{-2x}\right)$. Donc
+     $$\frac1x\ln\ch x = 1-\frac{\ln2}{x}+\frac{\ln\left(1+e^{-2x}\right)}{x} \to 1.$$
+    }
 \end{enumerate}
 }

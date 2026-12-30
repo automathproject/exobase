@@ -2,10 +2,11 @@
 \exo7id{4012}
 \titre{exo7 4012}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Formule de Taylor}
 \cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, bcpst1.derivation.b, bcpst1.developpements-limites.a}
@@ -26,6 +27,21 @@ Par exemple, $\Delta_h^2f(x) = \frac {f(x+h) - 2f(x) + f(x-h)}{h^2}$.
 }
 \begin{enumerate}
     \item \question{Montrer que : $\forall\ x \in \R,\ \exists\ \theta \in {]-1,1[} \text{ tq } \Delta_hf(x) = f'\left(x + \frac {\theta h}2\right)$.}
+    \reponse{
+     La fonction $f$ est dérivable sur $\R$. D'après le théorème des accroissements finis entre $x-\frac h2$ et $x+\frac h2$, il existe $c\in\left]x-\frac h2,x+\frac h2\right[$ tel que
+     $$f\left(x+\frac h2\right)-f\left(x-\frac h2\right) = hf'(c).$$
+     On écrit $c=x+\frac{\theta h}{2}$ avec $\theta\in\left]-1,1\right[$. On obtient $\Delta_hf(x) = f'\left(x+\frac{\theta h}{2}\right)$.
+    }
     \item \question{Montrer que : $\forall\ x \in \R,\ \exists\ \theta'\in {]-1,1[} \text{ tq } \Delta_hf(x) = f'(x) + \frac {h^2}{24} f^{(3)}\left( x + \frac{\theta' h}2\right)$.}
+    \reponse{
+     La formule de Taylor-Lagrange à l'ordre $3$ donne $c_1\in\left]x,x+\frac h2\right[$ et $c_2\in\left]x-\frac h2,x\right[$ tels que
+     \begin{align*}
+     f\left(x+\frac h2\right) &= f(x)+\frac h2f'(x)+\frac{h^2}{8}f''(x)+\frac{h^3}{48}f^{(3)}(c_1),\\
+     f\left(x-\frac h2\right) &= f(x)-\frac h2f'(x)+\frac{h^2}{8}f''(x)-\frac{h^3}{48}f^{(3)}(c_2).
+     \end{align*}
+     On soustrait et on divise par $h$ :
+     $$\Delta_hf(x) = f'(x)+\frac{h^2}{24}\cdot\frac{f^{(3)}(c_1)+f^{(3)}(c_2)}{2}.$$
+     La moyenne $\frac{f^{(3)}(c_1)+f^{(3)}(c_2)}{2}$ est comprise entre $f^{(3)}(c_1)$ et $f^{(3)}(c_2)$. Comme $f^{(3)}$ est continue, le théorème des valeurs intermédiaires donne $c\in[c_2,c_1]$ tel que cette moyenne soit $f^{(3)}(c)$. On a $c\in\left]x-\frac h2,x+\frac h2\right[$, donc $c=x+\frac{\theta'h}{2}$ avec $\theta'\in\left]-1,1\right[$. C'est la formule demandée.
+    }
 \end{enumerate}
 }

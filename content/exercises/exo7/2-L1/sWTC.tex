@@ -2,10 +2,11 @@
 \exo7id{1245}
 \titre{exo7 1245}
 \auteur{roussel}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Calculs}
 \cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d, mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, bcpst1.developpements-limites.a, bcpst1.derivees-primitives-integrales.d}
@@ -20,8 +21,18 @@ de :
 }
 \begin{enumerate}
     \item \question{$x \longmapsto \displaystyle{\int_{0}^{x} \cos t^2 dt}.$}
+    \reponse{
+     On a $\cos u = 1-\frac{u^2}{2}+\frac{u^4}{24}+o(u^5)$, donc $\cos t^2 = 1-\frac{t^4}{2}+\frac{t^8}{24}+o(t^9)$. On intègre terme à terme, avec une primitive nulle en $0$ :
+     $$\int_0^x\cos t^2\,dt = x-\frac{x^5}{10}+\frac{x^9}{216}+o(x^{10}).$$
+    }
     \item \question{$x \longmapsto \displaystyle{\int_{x}^{x^2} \frac{1}{\sqrt{1+t^4}}dt}=
 F(x^2)-F(x)$ o\`u $F$ est une primitive de
 $t \longmapsto \displaystyle{\frac{1}{\sqrt{1+t^4}}}.$}
+    \reponse{
+     On choisit la primitive $F$ nulle en $0$. Comme $(1+u)^{-1/2} = 1-\frac u2+\frac38u^2+o(u^2)$, on a $\frac{1}{\sqrt{1+t^4}} = 1-\frac{t^4}{2}+\frac38t^8+o(t^9)$. On intègre :
+     $$F(x) = x-\frac{x^5}{10}+\frac{x^9}{24}+o(x^{10}).$$
+     On remplace $x$ par $x^2$ : $F(x^2) = x^2-\frac{x^{10}}{10}+o(x^{10})$. Donc
+     $$\int_x^{x^2}\frac{dt}{\sqrt{1+t^4}} = -x+x^2+\frac{x^5}{10}-\frac{x^9}{24}-\frac{x^{10}}{10}+o(x^{10}).$$
+    }
 \end{enumerate}
 }

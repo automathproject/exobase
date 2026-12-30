@@ -2,10 +2,11 @@
 \exo7id{1241}
 \titre{exo7 1241}
 \auteur{roussel}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Calculs}
 \cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, bcpst1.developpements-limites.a}
@@ -19,9 +20,37 @@ D\'eveloppements limit\'es ~en $0$ de :
 }
 \begin{enumerate}
     \item \question{$\cos x. \ln (1+x)$ \`a l'ordre $4$.}
+    \reponse{
+     On multiplie les développements à l'ordre $4$ :
+     $$\left(1-\frac{x^2}{2}+\frac{x^4}{24}\right)\left(x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}\right).$$
+     Le coefficient de $x^3$ est $\frac13-\frac12=-\frac16$. Celui de $x^4$ est $-\frac14+\frac14=0$. Donc
+     $$\cos x\,\ln(1+x) = x-\frac{x^2}{2}-\frac{x^3}{6}+o(x^4).$$
+    }
     \item \question{$\displaystyle{\frac{1}{\cos x}}$ \`a l'ordre $4$.}
+    \reponse{
+     On écrit $\cos x = 1-u$ avec $u = \frac{x^2}{2}-\frac{x^4}{24}+o(x^4)$. Alors $\frac{1}{1-u} = 1+u+u^2+o(u^2)$ et
+     $$\frac{1}{\cos x} = 1+\frac{x^2}{2}-\frac{x^4}{24}+\frac{x^4}{4}+o(x^4) = 1+\frac{x^2}{2}+\frac{5x^4}{24}+o(x^4).$$
+    }
     \item \question{$\arcsin \left ( \ln(1+x^2) \right )$ \`a l'ordre $6$.}
+    \reponse{
+     On pose $u = \ln(1+x^2) = x^2-\frac{x^4}{2}+\frac{x^6}{3}+o(x^6)$. Comme $\arcsin u = u+\frac{u^3}{6}+o(u^3)$ et $u^3 = x^6+o(x^6)$,
+     $$\arcsin\left(\ln(1+x^2)\right) = x^2-\frac{x^4}{2}+\left(\frac13+\frac16\right)x^6+o(x^6) = x^2-\frac{x^4}{2}+\frac{x^6}{2}+o(x^6).$$
+    }
     \item \question{$\displaystyle{\frac{\sinh x-x}{x^3}}$ ~\`a l'ordre $4$.}
+    \reponse{
+     La division par $x^3$ fait perdre trois ordres : on développe $\sinh x$ à l'ordre $7$.
+     $$\sinh x-x = \frac{x^3}{6}+\frac{x^5}{120}+\frac{x^7}{5040}+o(x^7),$$
+     donc
+     $$\frac{\sinh x-x}{x^3} = \frac16+\frac{x^2}{120}+\frac{x^4}{5040}+o(x^4).$$
+    }
     \item \question{$(1+x)^{\frac{1}{1+x}}$ \`a l'ordre $3$.}
+    \reponse{
+     On écrit $(1+x)^{\frac{1}{1+x}} = \exp\left(\frac{\ln(1+x)}{1+x}\right)$. D'abord,
+     $$u = \frac{\ln(1+x)}{1+x} = \left(x-\frac{x^2}{2}+\frac{x^3}{3}\right)\left(1-x+x^2\right)+o(x^3) = x-\frac32x^2+\frac{11}{6}x^3+o(x^3).$$
+     Ensuite $u^2 = x^2-3x^3+o(x^3)$ et $u^3 = x^3+o(x^3)$. Donc
+     $$e^u = 1+u+\frac{u^2}{2}+\frac{u^3}{6}+o(x^3) = 1+x+\left(-\frac32+\frac12\right)x^2+\left(\frac{11}{6}-\frac32+\frac16\right)x^3+o(x^3),$$
+     soit
+     $$(1+x)^{\frac{1}{1+x}} = 1+x-x^2+\frac{x^3}{2}+o(x^3).$$
+    }
 \end{enumerate}
 }

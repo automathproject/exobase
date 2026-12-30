@@ -2,10 +2,11 @@
 \exo7id{4052}
 \titre{exo7 4052}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Equivalents}
 \cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c, mpsi-mp2i.analyse-asymptotique.d, pcsi.analyse-asymptotique.d, bcpst1.limites-continuite.b, bcpst1.suites-reelles, bcpst2.series-reelles}
@@ -21,6 +22,22 @@ Soit $\alpha \in {]0,1[}$.
     \item \question{Montrer que : $\forall n \in \N^*,\
            \frac\alpha{(n+1)^{1-\alpha}} \le (n+1)^\alpha - n^\alpha \le
            \frac\alpha{n^{1-\alpha}}$.}
+    \reponse{
+     Soit $n\in\N^*$. La fonction $x\mapsto x^\alpha$ est dérivable sur $[n,n+1]$, de dérivée $\alpha x^{\alpha-1}$. D'après le théorème des accroissements finis, il existe $c\in\left]n,n+1\right[$ tel que
+     $$(n+1)^\alpha-n^\alpha = \frac{\alpha}{c^{1-\alpha}}.$$
+     Comme $1-\alpha>0$, on a $n^{1-\alpha}\leq c^{1-\alpha}\leq(n+1)^{1-\alpha}$. On en déduit l'encadrement demandé.
+    }
     \item \question{En déduire que $\sum_{k=1}^n \frac1{k^{1-\alpha}} \sim \frac{n^\alpha}{\alpha}$ pour $n\to\infty$.}
+    \reponse{
+     On note $S_n = \sum\limits_{k=1}^n\frac{1}{k^{1-\alpha}}$ et on somme les inégalités de la question précédente.
+
+     \textbf{Minoration.} $\alpha S_n \geq \sum\limits_{k=1}^n\left((k+1)^\alpha-k^\alpha\right) = (n+1)^\alpha-1 \geq n^\alpha-1$.
+
+     \textbf{Majoration.} $\alpha(S_n-1) = \sum\limits_{k=1}^{n-1}\frac{\alpha}{(k+1)^{1-\alpha}} \leq \sum\limits_{k=1}^{n-1}\left((k+1)^\alpha-k^\alpha\right) = n^\alpha-1$.
+
+     Donc
+     $$1-\frac{1}{n^\alpha} \leq \frac{\alpha S_n}{n^\alpha} \leq 1+\frac{\alpha-1}{n^\alpha}.$$
+     Comme $\alpha>0$, $n^\alpha\to+\infty$ et les deux bornes tendent vers $1$. Ainsi $S_n \sim \frac{n^\alpha}{\alpha}$.
+    }
 \end{enumerate}
 }

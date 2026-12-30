@@ -2,10 +2,11 @@
 \exo7id{1242}
 \titre{exo7 1242}
 \auteur{roussel}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Calculs}
 \cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, bcpst1.developpements-limites.a}
@@ -21,12 +22,41 @@ que vous pr\'eciserez.
 }
 \begin{enumerate}
     \item \question{$f_1(x)=x-\displaystyle{\frac{x^3}{3}}+x^2\epsilon (x)$}
+    \reponse{
+     Il faut $\varepsilon(x)\to0$ quand $x\to0$. C'est alors un développement limité en $0$ à l'ordre $2$ : comme $\frac{x^3}{3}=o(x^2)$, le terme en $x^3$ est superflu et $f_1(x) = x+o(x^2)$.
+
+     Pour obtenir un développement limité à l'ordre $3$, il faut la condition plus forte $\varepsilon(x)=o(x)$.
+    }
     \item \question{$f_2(x)=1-\displaystyle{\frac{2}{x^2}}+\displaystyle{\frac{1}{x^3}}+\displaystyle{\frac{1}{x^3}}\epsilon
 (x)$}
+    \reponse{
+     Il faut $\varepsilon(x)\to0$ quand $x\to+\infty$ (ou quand $x\to-\infty$). C'est alors un développement limité au voisinage de l'infini à l'ordre $3$ : $f_2(x) = 1-\frac{2}{x^2}+\frac{1}{x^3}+o\left(\frac{1}{x^3}\right)$.
+    }
     \item \question{$f_3(x)=(x-2)+\displaystyle{\frac{(x-2)^2}{5}}+(x-2)^3\epsilon (x)$}
+    \reponse{
+     Il faut $\varepsilon(x)\to0$ quand $x\to2$. C'est alors un développement limité en $2$ à l'ordre $3$, dont le coefficient de $(x-2)^3$ est nul.
+    }
     \item \question{$f_4(x)=x^2-x+1+\displaystyle{\frac{1}{x}}+\displaystyle{\frac{1}{x}}\epsilon (x)$}
+    \reponse{
+     Il faut $\varepsilon(x)\to0$ quand $x\to+\infty$ (ou quand $x\to-\infty$). La fonction n'a pas de limite finie à l'infini, à cause des termes $x^2-x$ : c'est un développement limité généralisé (ou développement asymptotique) à l'ordre $1$ en $\frac1x$.
+    }
     \item \question{$f_5(x)=x^3+3x^2-x+1+(x-1)^2\epsilon (x)$}
+    \reponse{
+     Il faut $\varepsilon(x)\to0$ quand $x\to1$. C'est alors un développement limité en $1$ à l'ordre $2$, mais sa partie régulière doit s'écrire avec les puissances de $h=x-1$ :
+     $$(1+h)^3+3(1+h)^2-(1+h)+1 = 4+8h+6h^2+h^3.$$
+     Le terme $h^3$ est négligeable devant $h^2$. Donc
+     $$f_5(x) = 4+8(x-1)+6(x-1)^2+o\left((x-1)^2\right).$$
+    }
     \item \question{$f_6(x)=(x-2)^2+(x-2)-2+(x-2)\epsilon (x)$}
+    \reponse{
+     Il faut $\varepsilon(x)\to0$ quand $x\to2$. C'est alors un développement limité en $2$ à l'ordre $1$ : le terme $(x-2)^2$ est négligeable devant $x-2$ et $f_6(x) = -2+(x-2)+o(x-2)$.
+
+     Pour obtenir l'ordre $2$, il faut la condition plus forte $\varepsilon(x)=o(x-2)$.
+    }
     \item \question{$f_7(x)=\{ 2x+x^2+1+x^2\epsilon (x)\}\{-x+3+x^2-x^3\epsilon (x)\}$}
+    \reponse{
+     Il faut $\varepsilon(x)\to0$ quand $x\to0$. Le premier facteur est un développement limité en $0$ à l'ordre $2$, le second à l'ordre $3$. Leur produit n'est donc connu qu'à l'ordre $2$. On effectue le produit en ne gardant que les termes de degré au plus $2$ :
+     $$f_7(x) = (1+2x+x^2)(3-x+x^2)+o(x^2) = 3+5x+2x^2+o(x^2).$$
+    }
 \end{enumerate}
 }

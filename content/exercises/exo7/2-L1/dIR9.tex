@@ -2,10 +2,11 @@
 \exo7id{1257}
 \titre{exo7 1257}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Applications}
 \cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, bcpst1.developpements-limites.a, bcpst1.developpements-limites.b, bcpst1.limites-continuite.b}
@@ -19,5 +20,13 @@ Calculer :
 $$\ell=\lim\limits_{x\rightarrow 0 }\left( \frac{\ln x+1}{\ln x}\right)^{x\ln x}$$
 et donner un \'{e}quivalent de $\left( \frac{\ln x+1}{\ln x}\right) ^{x\ln x}-\ell$
 quand $x\rightarrow 0 .$
+}
+\reponse{
+ Quand $x\to0^+$, $\ln x\to-\infty$, donc $1+\frac{1}{\ln x}>0$ pour $x$ assez petit. L'expression vaut
+ $$\exp\left(x\ln x\,\ln\left(1+\frac{1}{\ln x}\right)\right).$$
+ Comme $\frac{1}{\ln x}\to0$, $\ln\left(1+\frac{1}{\ln x}\right)\sim\frac{1}{\ln x}$. L'exposant est donc équivalent à $x\ln x\cdot\frac{1}{\ln x} = x$, qui tend vers $0$. On en déduit $\ell = e^0 = 1$.
+
+ De plus $e^t-1\sim t$ quand $t\to0$, donc
+ $$\left(\frac{\ln x+1}{\ln x}\right)^{x\ln x}-1 \sim x.$$
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{1255}
 \titre{exo7 1255}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Applications}
 \cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, bcpst1.limites-continuite.c, bcpst1.limites-continuite.b, bcpst1.developpements-limites.a}
@@ -20,7 +21,21 @@ Soit $ (1)$ l'\'equation $x-E (x) = \frac 1 {x^2}$.
 \begin{enumerate}
     \item \question{Montrer que pour tout $n \in \Nn^*$ il existe un unique $x_n \in [n, n + 1[$
 solution de $ (1)$.}
+    \reponse{
+     Soit $n\in\Nn^*$. Sur $[n,n+1[$, $E(x)=n$ et l'équation s'écrit $\varphi(x)=0$ avec $\varphi(x) = x-n-\frac{1}{x^2}$. La fonction $\varphi$ est continue et strictement croissante sur $[n,n+1]$. De plus
+     $$\varphi(n) = -\frac{1}{n^2}<0 \quad\text{et}\quad \varphi(n+1) = 1-\frac{1}{(n+1)^2}>0.$$
+     Donc $\varphi$ s'annule exactement une fois sur $]n,n+1[$, en un point $x_n$.
+    }
     \item \question{D\'eterminer un \'equivalent de $x_n$.}
+    \reponse{
+     On a $n\leq x_n<n+1$, donc $1\leq\frac{x_n}{n}<1+\frac1n$. Par encadrement, $x_n\sim n$.
+    }
     \item \question{Faire un DAS de $x_n-n$ en $ + \infty$ en fonction de $\frac 1n$ \`a l'ordre $5$.}
+    \reponse{
+     On pose $d_n = x_n-n$. D'après l'équation, $d_n = \frac{1}{x_n^2}\sim\frac{1}{n^2}$. On réinjecte cette information :
+     $$d_n = \frac{1}{(n+d_n)^2} = \frac{1}{n^2}\left(1+\frac{d_n}{n}\right)^{-2} = \frac{1}{n^2}\left(1-\frac{2d_n}{n}+o\left(\frac{d_n}{n}\right)\right).$$
+     Or $\frac{d_n}{n}\sim\frac{1}{n^3}$. Donc
+     $$x_n-n = \frac{1}{n^2}-\frac{2}{n^5}+o\left(\frac{1}{n^5}\right).$$
+    }
 \end{enumerate}
 }

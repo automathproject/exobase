@@ -2,10 +2,11 @@
 \exo7id{4035}
 \titre{exo7 4035}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.convexite.b, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a, bcpst1.developpements-limites.a, bcpst1.derivation.a}
@@ -23,5 +24,22 @@ Démontrer que $f$ est deux fois dérivable en $a$ et $f''(a) = 0$
 et entre $a+h$ et $a+2h$).
 
 \'Etudier le cas où $f(a+h) = f(a) + hf'(a) + \frac {Lh^2}2 + o (h^2)$.
+}
+\reponse{
+ Comme $f$ est convexe et dérivable, $f'$ est croissante et la courbe est au-dessus de ses tangentes.
+
+ \textbf{Cas $L=0$.} Soit $h>0$. Les taux d'accroissement encadrent la dérivée :
+ $$\frac{f(a+h)-f(a)}{h} \leq f'(a+h) \leq \frac{f(a+2h)-f(a+h)}{h}.$$
+ D'après l'hypothèse, $f(a+h)-f(a) = hf'(a)+o(h^2)$ et $f(a+2h)-f(a+h) = hf'(a)+o(h^2)$. Les deux bornes valent donc $f'(a)+o(h)$, d'où
+ $$\frac{f'(a+h)-f'(a)}{h} \to 0 \quad\text{quand } h\to0^+.$$
+ Pour $h<0$, on applique ce résultat à la fonction $x\mapsto f(2a-x)$, qui vérifie les mêmes hypothèses. Donc $f'$ est dérivable en $a$ et $f''(a)=0$.
+
+ \textbf{Cas général.} Le même encadrement donne seulement des bornes en $\frac{Lh}{2}$ et $\frac{3Lh}{2}$. On prend donc des points plus proches de $a+h$. Soit $\varepsilon\in]0,1[$ fixé et $h>0$ :
+ $$\frac{f(a+h)-f(a+h-\varepsilon h)}{\varepsilon h} \leq f'(a+h) \leq \frac{f(a+h+\varepsilon h)-f(a+h)}{\varepsilon h}.$$
+ On remplace $f$ par son développement. Le majorant vaut
+ $$f'(a)+\frac{Lh}{2}\cdot\frac{(1+\varepsilon)^2-1}{\varepsilon}+o(h) = f'(a)+Lh\left(1+\frac\varepsilon2\right)+o(h),$$
+ et le minorant vaut de même $f'(a)+Lh\left(1-\frac\varepsilon2\right)+o(h)$. Donc, pour $h>0$ assez petit,
+ $$\left|\frac{f'(a+h)-f'(a)}{h}-L\right| \leq \frac{|L|\varepsilon}{2}+\varepsilon.$$
+ Comme $\varepsilon$ est arbitraire, le taux d'accroissement tend vers $L$. On traite $h<0$ par symétrie. Ainsi $f$ est deux fois dérivable en $a$ et $f''(a)=L$.
 }
 }

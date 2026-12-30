@@ -2,10 +2,11 @@
 \exo7id{4021}
 \titre{exo7 4021}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Applications}
 \cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, bcpst1.limites-continuite.b, bcpst1.developpements-limites.a, bcpst1.developpements-limites.b}
@@ -16,9 +17,43 @@
 \contenu{
 \begin{enumerate}
     \item \question{$\frac 1x\ln\Bigl(\frac {e^x-1}x \Bigr)                  \to \frac 12$. lorsque  $x\to 0$}
+    \reponse{
+     On développe $e^x$ à l'ordre $2$ : $\frac{e^x-1}{x} = 1+\frac x2+o(x)$. Donc $\ln\left(\frac{e^x-1}{x}\right) = \frac x2+o(x)$, et le quotient par $x$ tend vers $\frac12$.
+    }
     \item \question{$\frac {x^x-1}{\ln x - x + 1}                             \to \pm\infty$ lorsque  $x\to 1$.}
+    \reponse{
+     On pose $x=1+h$ avec $h \to 0$.
+     \begin{itemize}
+     \item Numérateur : $x\ln x = h+o(h)$, donc $x^x-1 = e^{x\ln x}-1 \sim h$.
+     \item Dénominateur : $\ln(1+h)-h \sim -\frac{h^2}{2}$.
+     \end{itemize}
+     Le quotient est donc équivalent à $-\frac2h$. Il tend vers $-\infty$ quand $x\to1^+$ et vers $+\infty$ quand $x\to1^-$.
+    }
     \item \question{$\frac {x^a - a^x}{\log_a(x) - \log_x(a)}                 \to \frac{a^{a+1}\ln a(1-\ln a)}2$ lorsque  $x\to a$.}
+    \reponse{
+     On suppose $a>0$ et $a\neq1$. Numérateur et dénominateur s'annulent en $a$ : on calcule leurs développements à l'ordre $1$ en $a$, c'est-à-dire leurs dérivées en $a$.
+     \begin{itemize}
+     \item La dérivée de $x^a-a^x$ est $ax^{a-1}-a^x\ln a$. Elle vaut $a^a(1-\ln a)$ en $a$.
+     \item On a $\log_a(x)-\log_x(a) = \frac{\ln x}{\ln a}-\frac{\ln a}{\ln x}$. La dérivée est $\frac{1}{x\ln a}+\frac{\ln a}{x\ln^2x}$. Elle vaut $\frac{2}{a\ln a}$ en $a$, et n'est pas nulle.
+     \end{itemize}
+     Le quotient tend donc vers
+     $$\frac{a^a(1-\ln a)}{\frac{2}{a\ln a}} = \frac{a^{a+1}\ln a\,(1-\ln a)}{2}.$$
+    }
     \item \question{$\left(\frac{a^x+b^x}{1+c^x}\right)^{1/x}                 \to \exp\left(\frac{a+b-c}2\right)$ lorsque  $x\to 0$.}
+    \reponse{
+     On suppose $a,b,c>0$. Quand $x\to0$, $a^x = 1+x\ln a+o(x)$, et de même pour $b^x$ et $c^x$. Donc
+     $$\frac{a^x+b^x}{1+c^x} = \frac{2+x\ln(ab)+o(x)}{2+x\ln c+o(x)} = 1+\frac x2\ln\left(\frac{ab}{c}\right)+o(x).$$
+     En prenant le logarithme et en divisant par $x$, on obtient
+     $$\left(\frac{a^x+b^x}{1+c^x}\right)^{1/x} \to \exp\left(\frac12\ln\frac{ab}{c}\right) = \sqrt{\frac{ab}{c}}.$$
+     \textbf{Attention.} La limite indiquée dans l'énoncé est erronée : il faut y remplacer $a$, $b$, $c$ par $\ln a$, $\ln b$, $\ln c$. Elle est exacte pour l'expression $\left(\frac{e^{ax}+e^{bx}}{1+e^{cx}}\right)^{1/x}$.
+    }
     \item \question{$\frac{x^{x^x}}{x^x-1}                                    \to 0$ lorsque  $x\to 0^+$.}
+    \reponse{
+     Quand $x\to0^+$, $x\ln x\to0$, donc $x^x-1 = e^{x\ln x}-1 \sim x\ln x$.
+
+     Pour le numérateur, on écrit $x^{x^x} = e^{x^x\ln x} = x\,e^{(x^x-1)\ln x}$. Or $(x^x-1)\ln x \sim x\ln^2x \to 0$, donc $x^{x^x} \sim x$.
+
+     Le quotient est équivalent à $\frac{x}{x\ln x} = \frac{1}{\ln x}$, qui tend vers $0$.
+    }
 \end{enumerate}
 }

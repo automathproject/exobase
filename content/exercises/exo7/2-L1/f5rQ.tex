@@ -2,10 +2,11 @@
 \exo7id{1270}
 \titre{exo7 1270}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Formule de Taylor}
 \cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, bcpst1.derivation.b, bcpst1.developpements-limites.a, mp-mpi.series-entieres.d, pc.series-entieres.c, psi.series-entieres.c, pt.series-entieres.c}
@@ -20,5 +21,14 @@ Soit $f\in C^{\infty }({\Rr},{\Rr})$ telle que $\forall n\in \Nn
 $\sup\limits_{x\in {\Rr}}\left| f^{(n)}(x)\right| =o(\frac{n!}{a^{n}}),a$
 constante fix\'{e}e.
 Montrer que $\forall x\in [-a,a],f(x)=0,$ puis que $f=0.$
+}
+\reponse{
+ On suppose $a>0$. On pose $M_n = \sup\limits_{\Rr}\left|f^{(n)}\right|$. Par hypothèse, $M_n\frac{a^n}{n!}\to0$.
+
+ \textbf{Sur $[-a,a]$.} Soit $x\in[-a,a]$. Toutes les dérivées de $f$ sont nulles en $0$. L'inégalité de Taylor-Lagrange à l'ordre $n$ donne
+ $$|f(x)| \leq \frac{|x|^n}{n!}M_n \leq \frac{a^n}{n!}M_n.$$
+ Le majorant tend vers $0$ quand $n\to+\infty$, donc $f(x)=0$.
+
+ \textbf{Sur $\Rr$.} Comme $f$ est nulle sur $[-a,a]$, toutes ses dérivées sont nulles sur $]-a,a[$, et aussi en $a$ et en $-a$ par continuité. L'argument précédent s'applique alors en partant de $a$ ou de $-a$ au lieu de $0$ : $f$ est nulle sur $[0,2a]$ et sur $[-2a,0]$. Par récurrence, $f$ est nulle sur $[-ka,ka]$ pour tout $k\in\Nn^*$, donc sur $\Rr$.
 }
 }

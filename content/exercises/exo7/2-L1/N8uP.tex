@@ -2,10 +2,11 @@
 \exo7id{1266}
 \titre{exo7 1266}
 \auteur{legall}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Applications}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, bcpst1.fonctions-reelles-usuelles.a, bcpst1.fonctions-reelles-usuelles.b, bcpst1.limites-continuite.c}
@@ -19,11 +20,39 @@
 =\frac{x+1}{1+x^2} +\Arctan x}.$$
 }
     \item \question{Quel est le domaine de d\'efinition de $g$~?}
+    \reponse{
+     Pour tout réel $x$, $1+x^2\neq0$, et $\Arctan$ est définie sur $\Rr$. Donc $g$ est définie sur $\Rr$.
+    }
     \item \question{Etudier ses
 variations.}
+    \reponse{
+     La fonction $g$ est dérivable sur $\Rr$ et
+     $$g'(x) = \frac{(1+x^2)-2x(x+1)}{(1+x^2)^2}+\frac{1}{1+x^2} = \frac{1-2x-x^2+1+x^2}{(1+x^2)^2} = \frac{2(1-x)}{(1+x^2)^2}.$$
+     Donc $g$ est strictement croissante sur $]-\infty,1]$ et strictement décroissante sur $[1,+\infty[$. Son maximum est $g(1) = 1+\frac\pi4 \approx 1{,}79$. De plus
+     $$\lim_{x\to-\infty}g(x) = -\frac\pi2 \quad\text{et}\quad \lim_{x\to+\infty}g(x) = \frac\pi2.$$
+    }
     \item \question{Montrer que $g$ s'annule une et une seule fois sur $\Rr$ en un 
 point $\alpha $ compris entre $-1$ et $0$ (on ne demande pas de 
 pr\'eciser la valeur de $\alpha$).}
+    \reponse{
+     Sur $]-\infty,1]$, $g$ est continue et strictement croissante. Or $g(-1) = -\frac\pi4<0$ et $g(0)=1>0$. D'après le théorème des valeurs intermédiaires, $g$ s'annule en un point $\alpha\in\left]-1,0\right[$, et c'est le seul zéro sur $]-\infty,1]$.
+
+     Sur $[1,+\infty[$, $g$ est décroissante et tend vers $\frac\pi2$, donc $g(x) \geq \frac\pi2>0$ : il n'y a pas d'autre zéro.
+    }
     \item \question{Dessiner le graphe de $g$.}
+    \reponse{
+     La courbe admet pour asymptotes $y=-\frac\pi2$ en $-\infty$ et $y=\frac\pi2$ en $+\infty$. Elle est au-dessus de la seconde. En $1$, la tangente est horizontale. Un calcul approché donne $\alpha\approx-0{,}47$.
+     \begin{center}
+     \begin{tikzpicture}[scale=0.8]
+       \draw[->] (-6,0) -- (6.3,0) node[below] {$x$};
+       \draw[->] (0,-2) -- (0,2.4) node[right] {$y$};
+       \draw[dashed] (-6,-1.5708) -- (0,-1.5708) node[right] {$-\frac{\pi}{2}$};
+       \draw[dashed] (0,1.5708) node[left] {$\frac{\pi}{2}$} -- (6,1.5708);
+       \draw[thick,blue,domain=-6:6,samples=100,smooth] plot (\x,{(\x+1)/(1+\x*\x)+rad(atan(\x))});
+       \draw[dashed] (1,0) node[below] {$1$} -- (1,1.785);
+       \fill (-0.467,0) circle (2pt) node[above left] {$\alpha$};
+     \end{tikzpicture}
+     \end{center}
+    }
 \end{enumerate}
 }

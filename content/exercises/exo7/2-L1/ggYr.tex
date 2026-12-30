@@ -2,10 +2,11 @@
 \exo7id{1263}
 \titre{exo7 1263}
 \auteur{legall}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Applications}
 \cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, bcpst1.fonctions-reelles-usuelles.b, bcpst1.developpements-limites.b}
@@ -20,5 +21,22 @@ Soient $ f:x\mapsto \dfrac{x^3+2}{x^2-1}$ et $g
 \exp (\dfrac{1}{x-1})$ deux fonctions. D\'eterminer si leurs graphes
 respectifs ont des asymptotes puis la position
 de ces graphes par rapport \`a celles-ci.
+}
+\reponse{
+ \textbf{Étude de $f$.} Elle est définie sur $\Rr\setminus\{-1,1\}$. Une division donne
+ $$f(x) = x+\frac{x+2}{x^2-1}.$$
+ \begin{itemize}
+ \item Asymptotes verticales : $x=1$, avec $f(x)\to-\infty$ à gauche et $+\infty$ à droite ; $x=-1$, avec $f(x)\to+\infty$ à gauche et $-\infty$ à droite.
+ \item Asymptote oblique : $f(x)-x\to0$ en $\pm\infty$, donc la droite $y=x$ est asymptote.
+ \item Position par rapport à $y=x$ : elle est donnée par le signe de $\frac{x+2}{x^2-1}$. Le graphe est au-dessus sur $]-2,-1[$ et sur $]1,+\infty[$, en dessous sur $]-\infty,-2[$ et sur $]-1,1[$. Il coupe l'asymptote au point $(-2,-2)$.
+ \end{itemize}
+
+ \textbf{Étude de $g$.} Elle est définie sur $\Rr\setminus\{1\}$.
+ \begin{itemize}
+ \item En $1$ : $g(x)\to+\infty$ à droite, donc la droite $x=1$ est asymptote verticale. À gauche, $\frac{1}{x-1}\to-\infty$ et $g(x)\to0$ : le graphe se rapproche du point $(1,0)$.
+ \item En $\pm\infty$ : on pose $h=\frac1x$. On a $\frac{1}{x-1} = \frac{h}{1-h} = h+h^2+o(h^2)$, donc $\exp\left(\frac{1}{x-1}\right) = 1+h+\frac32h^2+o(h^2)$. En multipliant par $x+1 = \frac{1+h}{h}$,
+ $$g(x) = \frac1h\left(1+2h+\frac52h^2+o(h^2)\right) = x+2+\frac{5}{2x}+o\left(\frac1x\right).$$
+ La droite $y=x+2$ est asymptote. Le graphe est au-dessus au voisinage de $+\infty$ et en dessous au voisinage de $-\infty$.
+ \end{itemize}
 }
 }

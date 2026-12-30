@@ -2,10 +2,11 @@
 \exo7id{1260}
 \titre{exo7 1260}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Applications}
 \cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, bcpst1.developpements-limites.a, bcpst1.developpements-limites.b, bcpst1.limites-continuite.b}
@@ -17,5 +18,12 @@
 \question{
 D\'{e}terminer :
 $$\lim\limits_{x\rightarrow 0}\frac{2\tan x-\sh 2x}{(1-\cos 3x)\arctan x}.$$
+}
+\reponse{
+ \textbf{Numérateur.} $2\tan x = 2x+\frac{2x^3}{3}+o(x^3)$ et $\sh2x = 2x+\frac{8x^3}{6}+o(x^3) = 2x+\frac{4x^3}{3}+o(x^3)$. La différence est équivalente à $-\frac{2x^3}{3}$.
+
+ \textbf{Dénominateur.} $1-\cos3x\sim\frac{9x^2}{2}$ et $\arctan x\sim x$. Le produit est équivalent à $\frac{9x^3}{2}$.
+
+ La limite vaut $-\frac23\times\frac29 = -\frac{4}{27}$.
 }
 }

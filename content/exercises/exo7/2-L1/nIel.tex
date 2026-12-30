@@ -2,10 +2,11 @@
 \exo7id{4018}
 \titre{exo7 4018}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Calculs}
 \module{Analyse}
@@ -114,5 +115,30 @@ x\sqrt{(x-1)/(x+1)}   &= 1/\sqrt3(2 + 5h/3 + h^3/54)  + o(h^3), h = x-2         
 e^x-\sqrt{1+2x}       &= x^2 - x^3/3 + 2x^4/3 - 13x^5/15  + o(x^5)        \cr
 (\sqrt[3]{x^3+x^2}+\sqrt[3]{x^3-x^2})/x &= 2 - 2x^{-2}/9  + o(1/x^3)          \cr
 \end{align*}
+}
+\reponse{
+ L'énoncé donne les résultats. Voici les méthodes qui permettent de les retrouver, avec un exemple pour chacune.
+
+ \textbf{Se ramener en $0$.} En un point $a$, on pose $h=x-a$. À l'infini, on pose $h=\frac1x$. Par exemple, pour $\frac{\ln x}{\sqrt x}$ en $1$ :
+ $$\ln(1+h)\,(1+h)^{-1/2} = \left(h-\frac{h^2}{2}+\frac{h^3}{3}\right)\left(1-\frac h2+\frac{3h^2}{8}\right)+o(h^3) = h-h^2+\frac{23h^3}{24}+o(h^3).$$
+
+ \textbf{Quotient.} On simplifie par la plus petite puissance de $x$, puis on utilise $\frac{1}{1-u} = 1+u+u^2+\dots$ Par exemple, $\frac{\sin x}{x} = 1-u$ avec $u = \frac{x^2}{6}-\frac{x^4}{120}+o(x^4)$, donc
+ $$\frac{x}{\sin x} = 1+\frac{x^2}{6}-\frac{x^4}{120}+\frac{x^4}{36}+o(x^4) = 1+\frac{x^2}{6}+\frac{7x^4}{360}+o(x^4).$$
+ Il faut prévoir la perte d'ordre : pour obtenir l'ordre $4$, on a développé $\sin x$ à l'ordre $5$.
+
+ \textbf{Composée avec $\ln$ ou $\exp$.} On isole le terme constant : $\ln(c+u) = \ln c+\ln\left(1+\frac uc\right)$ et $e^{c+u} = e^ce^u$. Par exemple, $e^{\cos x} = e\cdot e^u$ avec $u = -\frac{x^2}{2}+\frac{x^4}{24}+o(x^5)$, donc
+ $$e^{\cos x} = e\left(1+u+\frac{u^2}{2}\right)+o(x^5) = e\left(1-\frac{x^2}{2}+\frac{x^4}{6}\right)+o(x^5).$$
+
+ \textbf{Forme $u^v$.} On écrit $u^v = e^{v\ln u}$. Par exemple, $\ln\left(\frac{\sin x}{x}\right) = -\frac{x^2}{6}-\frac{x^4}{180}+o(x^5)$, donc
+ $$\left(\frac{\sin x}{x}\right)^{2/x^2} = \exp\left(-\frac13-\frac{x^2}{90}+o(x^3)\right) = e^{-1/3}\left(1-\frac{x^2}{90}\right)+o(x^3).$$
+
+ \textbf{Fonctions réciproques.} On développe la dérivée, puis on intègre. Par exemple, la dérivée de $\arctan(1+x)$ est
+ $$\frac{1}{2+2x+x^2} = \frac12\left(1-x+\frac{x^2}{2}\right)+o(x^3),$$
+ (le terme en $x^3$ est nul), donc $\arctan(1+x) = \frac\pi4+\frac x2-\frac{x^2}{4}+\frac{x^3}{12}+o(x^4)$.
+
+ \textbf{Cas de $\arccos$ en $1$ et des radicaux qui s'annulent.} On développe le carré, puis on prend la racine, sans oublier la valeur absolue. Par exemple, si $\theta = \arccos\frac{\sin x}{x}$, alors $\theta\to0^+$ et $\sin^2\theta = 1-\frac{\sin^2x}{x^2} = \frac{x^2}{3}-\frac{2x^4}{45}+o(x^4)$. Donc
+ $$\theta^2 = \sin^2\theta+\frac{\sin^4\theta}{3}+o(\sin^4\theta) = \frac{x^2}{3}-\frac{x^4}{135}+o(x^4) \quad\text{et}\quad \theta = \frac{|x|}{\sqrt3}\left(1-\frac{x^2}{90}\right)+o(x^3).$$
+
+ \textbf{Précisions sur l'énoncé.} Le point de développement n'est pas toujours indiqué. C'est l'infini pour $\ln\left(x\tan\frac1x\right)$, $\arctan\sqrt{\frac{x+1}{x+2}}$, $e^{1/x}\arctan x$ (en $+\infty$) et $\frac{\sqrt[3]{x^3+x^2}+\sqrt[3]{x^3-x^2}}{x}$. Le reste manquant de $\arctan\sqrt{\frac{x+1}{x+2}}$ est $o(x^{-2})$, et celui de $\arccos\frac{\sin x}{x}$ est $o(x^3)$, et non $o\left(\frac{1}{x^3}\right)$.
 }
 }

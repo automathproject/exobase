@@ -2,6 +2,7 @@
 \exo7id{4043}
 \titre{exo7 4043}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
@@ -19,6 +20,17 @@ Pour tout $n$ entier naturel non nul, on donne $f_n(x) = nx^{n+1} - (n+1)x^n - \
 }
 \begin{enumerate}
     \item \question{Montrer que $f_n$ admet une unique racine positive notée $x_n$.}
+    \reponse{
+     La fonction $f_n$ est dérivable sur $[0,+\infty[$ et
+     $$f_n'(x) = n(n+1)x^n-n(n+1)x^{n-1} = n(n+1)x^{n-1}(x-1).$$
+     Donc $f_n$ est décroissante sur $[0,1]$ et strictement croissante sur $[1,+\infty[$.
+
+     Sur $[0,1]$, $f_n(x) \leq f_n(0) = -\frac12 < 0$ : il n'y a pas de racine.
+
+     Sur $[1,+\infty[$, $f_n$ est continue et strictement croissante, avec $f_n(1) = -\frac32<0$ et $f_n(x)\to+\infty$. D'après le théorème de la bijection, elle s'y annule une seule fois, en un réel $x_n>1$.
+
+     Ainsi $f_n$ admet une unique racine positive $x_n$, et $x_n>1$.
+    }
     \item \question{Montrer que la suite $(x_n)$ converge vers une limite~$\ell$ et trouver
     un équivalent de $x_n-\ell$.}
 \reponse{

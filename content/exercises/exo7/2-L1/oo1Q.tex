@@ -2,10 +2,11 @@
 \exo7id{4053}
 \titre{exo7 4053}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Equivalents}
 \cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c, bcpst1.limites-continuite.b, bcpst1.developpements-limites.a, bcpst1.developpements-limites.b}
@@ -18,8 +19,25 @@
     \item \question{Soit $f(x) = \ln(1+x) - x$.
   }
     \item \question{\'Etudier $f$.}
+    \reponse{
+     La fonction $f$ est définie et dérivable sur $]-1,+\infty[$, avec
+     $$f'(x) = \frac{1}{1+x}-1 = -\frac{x}{1+x}.$$
+     Donc $f$ est strictement croissante sur $]-1,0]$ et strictement décroissante sur $[0,+\infty[$. Son maximum est $f(0)=0$ : $f$ est strictement négative ailleurs qu'en $0$. De plus $f(x)\to-\infty$ quand $x\to-1^+$ et quand $x\to+\infty$.
+    }
     \item \question{Chercher un équivalent simple de $f$ en $0$.}
+    \reponse{
+     Quand $x\to0$, $\ln(1+x) = x-\frac{x^2}{2}+o(x^2)$, donc $f(x)\sim-\frac{x^2}{2}$.
+    }
     \item \question{Soit $(x_n)$ une suite de réels telle que $f(x_n) =  o(1/n)$.
         Montrer que $nx_n^2 \to 0$ lorsque $n\to\infty$.}
+    \reponse{
+     \textbf{On montre que $x_n\to0$.} Soit $\varepsilon\in\left]0,1\right[$. D'après les variations de $f$, si $|x_n|\geq\varepsilon$ alors
+     $$f(x_n) \leq m = \max\left(f(-\varepsilon),f(\varepsilon)\right) < 0.$$
+     Or $f(x_n)\to0$. Donc $f(x_n)>m$ à partir d'un certain rang, et alors $|x_n|<\varepsilon$.
+
+     \textbf{Conclusion.} Comme $x_n\to0$, la question précédente donne $f(x_n) = -\frac{x_n^2}{2}\left(1+\eta_n\right)$ avec $\eta_n\to0$. Donc
+     $$nx_n^2 = -\frac{2\,nf(x_n)}{1+\eta_n}.$$
+     Par hypothèse, $nf(x_n)\to0$, donc $nx_n^2\to0$.
+    }
 \end{enumerate}
 }

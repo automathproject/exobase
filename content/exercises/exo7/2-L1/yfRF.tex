@@ -2,10 +2,11 @@
 \exo7id{4015}
 \titre{exo7 4015}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Formule de Taylor}
 \cpge{mpsi-mp2i.integration.f, pcsi.integration.e, ptsi.integration.e, mp-mpi.fonctions-vectorielles.e}
@@ -21,6 +22,24 @@ On veut montrer que les dérivées intermédiaires sont aussi bornées sur $\R$.
 }
 \begin{enumerate}
     \item \question{Cas $n = 2$ : Utiliser la formule de Taylor-Lagrange à l'ordre 2.}
+    \reponse{
+     On note $M_k=\sup\limits_{\R}\left|f^{(k)}\right|$. On a $M_0<+\infty$ et $M_2<+\infty$ par hypothèse. Soit $x\in\R$. La formule de Taylor-Lagrange à l'ordre $2$ entre $x$ et $x+1$ donne $c$ tel que
+     $$f(x+1) = f(x)+f'(x)+\frac12f''(c).$$
+     Donc $|f'(x)| \leq |f(x+1)|+|f(x)|+\frac12|f''(c)| \leq 2M_0+\frac{M_2}{2}$. Ainsi $f'$ est bornée.
+    }
     \item \question{Cas général : Utiliser l'exercice \ref{diffinie}.}
+    \reponse{
+     On utilise les différences finies avec le pas $h=1$ : $\Delta f(x) = f\left(x+\frac12\right)-f\left(x-\frac12\right)$.
+
+     \textbf{Étape 1.} On montre que, pour $1\leq p\leq n$ et $x\in\R$, il existe $y$ tel que $|y-x|\leq\frac p2$ et $\Delta^pf(x) = f^{(p)}(y)$. Pour $p=1$, c'est le théorème des accroissements finis. Si la propriété est vraie au rang $p-1$, on l'applique à la fonction $\Delta f$ : il existe $z$ tel que $|z-x|\leq\frac{p-1}{2}$ et
+     $$\Delta^pf(x) = (\Delta f)^{(p-1)}(z) = \Delta\left(f^{(p-1)}\right)(z).$$
+     Le théorème des accroissements finis appliqué à $f^{(p-1)}$ donne $y$ tel que $|y-z|\leq\frac12$ et $\Delta\left(f^{(p-1)}\right)(z) = f^{(p)}(y)$.
+
+     \textbf{Étape 2.} On montre que $f^{(n-1)}$ est bornée (pour $n\geq2$). Comme $|\Delta g|\leq2\sup|g|$, on a $\left|\Delta^{n-1}f(x)\right|\leq2^{n-1}M_0$. Soit $x\in\R$ et $y$ donné par l'étape 1 pour $p=n-1$. L'inégalité des accroissements finis appliquée à $f^{(n-1)}$ donne
+     $$\left|f^{(n-1)}(x)\right| \leq \left|f^{(n-1)}(y)\right|+|x-y|M_n \leq 2^{n-1}M_0+\frac{n-1}{2}M_n.$$
+     Donc $f^{(n-1)}$ est bornée.
+
+     \textbf{Étape 3.} Les fonctions $f$ et $f^{(n-1)}$ sont bornées. On recommence avec $n-1$ à la place de $n$ : $f^{(n-2)}$ est bornée, puis $f^{(n-3)}$, et ainsi de suite jusqu'à $f'$. Toutes les dérivées intermédiaires sont bornées.
+    }
 \end{enumerate}
 }

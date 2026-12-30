@@ -2,10 +2,11 @@
 \exo7id{4049}
 \titre{exo7 4049}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Equivalents}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, bcpst1.limites-continuite.b, bcpst1.developpements-limites.a, bcpst1.developpements-limites.b}
@@ -19,5 +20,17 @@ Soient $u,v$ deux fonctions positives, $u \sim v$, $u \to 0$.
 Montrer que $\frac {u^v - v^u}{u-v} \sim -\ln(v)$.
 
 (\'Ecrire $u = v + w$ avec $w/v \to 0$)
+}
+\reponse{
+ On suppose $u,v>0$ et $u\neq v$. On pose $w=u-v$, donc $\frac wv\to0$.
+
+ On écrit $u^v-v^u = e^{v\ln u}-e^{u\ln v}$. D'après le théorème des accroissements finis, il existe $c$ compris entre $v\ln u$ et $u\ln v$ tel que
+ $$u^v-v^u = e^c\left(v\ln u-u\ln v\right).$$
+ Comme $u\sim v$ et $u\to0$, on a $v\ln u\sim u\ln u\to0$ et $u\ln v\sim v\ln v\to0$. Donc $c\to0$ et $e^c\to1$.
+
+ Par ailleurs, $\ln u = \ln v+\ln\left(1+\frac wv\right)$, donc
+ $$v\ln u-u\ln v = v\ln\left(1+\frac wv\right)-w\ln v = w\left(1+o(1)-\ln v\right).$$
+ On divise par $w=u-v$. Comme $-\ln v\to+\infty$, le terme $1+o(1)$ est négligeable devant $-\ln v$. Donc
+ $$\frac{u^v-v^u}{u-v} \sim -\ln v.$$
 }
 }

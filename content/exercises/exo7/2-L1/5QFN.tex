@@ -2,10 +2,11 @@
 \exo7id{4031}
 \titre{exo7 4031}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.derivabilite.d, pcsi.derivabilite.d, ptsi.derivabilite.d, mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, bcpst1.derivation.a, bcpst1.developpements-limites.a}
@@ -24,6 +25,24 @@ $g(x) =\begin{cases}\frac {f(x)-f(0)}x &\text{ si } x \ne 0 \cr f'(0) &\text{ si
   }
     \item \question{Démontrer que : $\forall\ p \le n,\ f^{(p)}(x) = o (x^{n-p})$,
         et : $\forall\ p < n,\ g^{(p)}(x) = o (x^{n-p-1})$.}
+    \reponse{
+     \textbf{Dérivées de $f$.} La fonction $f$ est de classe $\mathcal{C}^n$. D'après la formule de Taylor-Young,
+     $$f(x) = \sum_{k=0}^n\frac{f^{(k)}(0)}{k!}x^k+o(x^n).$$
+     Or $f(x)=o(x^n)$. Par unicité du développement limité, $f^{(k)}(0)=0$ pour tout $k\leq n$.
+
+     Soit $p\leq n$. La fonction $f^{(p)}$ est de classe $\mathcal{C}^{n-p}$ et ses dérivées jusqu'à l'ordre $n-p$ sont nulles en $0$. La formule de Taylor-Young à l'ordre $n-p$ donne $f^{(p)}(x) = o(x^{n-p})$. (Pour $p=n$, c'est la continuité de $f^{(n)}$ en $0$.)
+
+     \textbf{Dérivées de $g$.} Comme $f(0)=0$, on a $g(x)=\frac{f(x)}{x}$ pour $x\neq0$. Soit $p<n$. La formule de Leibniz donne
+     $$g^{(p)}(x) = \sum_{k=0}^p\binom pk f^{(k)}(x)\,\frac{(-1)^{p-k}(p-k)!}{x^{p-k+1}}.$$
+     Le terme d'indice $k$ est $o\left(x^{n-k}\right)\times O\left(x^{-(p-k+1)}\right) = o\left(x^{n-p-1}\right)$. Donc $g^{(p)}(x) = o\left(x^{n-p-1}\right)$.
+    }
     \item \question{En déduire que $g$ est de classe $\mathcal{C}^{n-1}$ en $0$.}
+    \reponse{
+     \textbf{Si $f(x)=o(x^n)$.} La fonction $g$ est continue sur $\R$ et de classe $\mathcal{C}^n$ sur $\R^*$. Pour tout $p\leq n-1$, la question précédente donne $g^{(p)}(x)\to0$ quand $x\to0$. Le théorème de la limite de la dérivée, appliqué successivement à $g, g', \dots, g^{(n-2)}$, montre que $g$ est de classe $\mathcal{C}^{n-1}$ en $0$, avec $g^{(p)}(0)=0$ pour $p\leq n-1$.
+
+     \textbf{Cas général.} Soit $P$ le polynôme de Taylor de $f$ en $0$ à l'ordre $n$. On pose $h=f-P$. Alors $h$ est de classe $\mathcal{C}^n$ et $h(x)=o(x^n)$. Pour $x\neq0$,
+     $$g(x) = \frac{h(x)-h(0)}{x}+\frac{P(x)-P(0)}{x}.$$
+     Le premier terme se prolonge en une fonction de classe $\mathcal{C}^{n-1}$ d'après le premier cas. Le second est un polynôme, de valeur $P'(0)=f'(0)$ en $0$. Donc $g$ est de classe $\mathcal{C}^{n-1}$ en $0$.
+    }
 \end{enumerate}
 }

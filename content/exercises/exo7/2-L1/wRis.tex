@@ -2,10 +2,11 @@
 \exo7id{4022}
 \titre{exo7 4022}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Applications}
 \cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, bcpst1.developpements-limites.a, bcpst1.limites-continuite.a, bcpst1.fonctions-reelles-usuelles.c}
@@ -16,16 +17,60 @@
 \contenu{
 \begin{enumerate}
     \item \question{$x^{\arcsin x}                                             \to 1$ lorsque  $x\to 0^+$.}
+    \reponse{
+     On a $x^{\arcsin x} = e^{\arcsin x\,\ln x}$, et $\arcsin x\,\ln x\sim x\ln x\to0$. La limite est $1$.
+    }
     \item \question{$\frac{(\sin x)^{\sin x}-1}{x^x-1}                         \to 1$ lorsque  $x\to 0^+$.}
+    \reponse{
+     Quand $t\to0^+$, $t\ln t\to0$ et $t^t-1 = e^{t\ln t}-1\sim t\ln t$. On applique ceci à $t=\sin x$ et à $t=x$ : le quotient est équivalent à $\frac{\sin x\,\ln(\sin x)}{x\ln x}$.
+
+     Or $\sin x\sim x$ et $\ln(\sin x) = \ln x+\ln\left(\frac{\sin x}{x}\right)\sim\ln x$. La limite est $1$.
+    }
     \item \question{$(2-x)^{\tan(\pi x/2)}                                     \to e^{2/\pi}$ lorsque  $x\to 1$.}
+    \reponse{
+     On pose $x=1+h$. On a $\ln(2-x) = \ln(1-h)\sim-h$ et
+     $$\tan\left(\frac{\pi x}{2}\right) = \tan\left(\frac\pi2+\frac{\pi h}{2}\right) = -\frac{1}{\tan(\pi h/2)}\sim-\frac{2}{\pi h}.$$
+     Le produit tend vers $\frac2\pi$, donc l'expression tend vers $e^{2/\pi}$.
+    }
     \item \question{$(2-x)^{\tan(\pi x/2)}                                     \to -> 1$ lorsque  $x\to 2^-$.}
+    \reponse{
+     On pose $x=2-u$ avec $u\to0^+$. On a $\ln(2-x)=\ln u$ et $\tan\left(\frac{\pi x}{2}\right) = \tan\left(\pi-\frac{\pi u}{2}\right)\sim-\frac{\pi u}{2}$. Le produit est équivalent à $-\frac\pi2u\ln u$, qui tend vers $0$. La limite est $1$.
+    }
     \item \question{$(\sin x + \cos x)^{1/x}                                   \to e$ lorsque  $x\to 0$.}
+    \reponse{
+     On a $\sin x+\cos x = 1+x+o(x)$, donc $\frac1x\ln(\sin x+\cos x)\to1$. La limite est $e$.
+    }
     \item \question{$(\cos 2x - 2\sin x)^{1/x}                                 \to e^{-2}$. lorsque  $x\to 0$}
+    \reponse{
+     On a $\cos2x-2\sin x = 1-2x+o(x)$, donc $\frac1x\ln(\cos2x-2\sin x)\to-2$. La limite est $e^{-2}$.
+    }
     \item \question{$(\sin x)^{\tan x}                                         \to 1$. lorsque  $x\to \pi/2$}
+    \reponse{
+     On pose $x=\frac\pi2+h$. On a $\sin x=\cos h$, donc $\ln(\sin x)\sim-\frac{h^2}{2}$, et $\tan x = -\frac{1}{\tan h}\sim-\frac1h$. Le produit est équivalent à $\frac h2$, qui tend vers $0$. La limite est $1$.
+    }
     \item \question{$(\tan x)^{\cos x/\cos 2x}                                 \to e^{-1/\sqrt2}$ lorsque  $x\to \pi/4$.}
+    \reponse{
+     On pose $x=\frac\pi4+h$. On a $\tan x = 1+2h+o(h)$, donc $\ln(\tan x)\sim2h$. De plus $\cos2x = -\sin2h\sim-2h$ et $\cos x\to\frac{1}{\sqrt2}$. Donc
+     $$\frac{\cos x}{\cos2x}\ln(\tan x) \to -\frac{1}{\sqrt2},$$
+     et l'expression tend vers $e^{-1/\sqrt2}$.
+    }
     \item \question{$(\tan x)^{\cos x/\cos 2x}                                 \to 1$ lorsque  $x\to (\pi/2)^-$.}
+    \reponse{
+     On pose $x=\frac\pi2-u$ avec $u\to0^+$. On a $\cos x = \sin u\sim u$ et $\cos2x\to-1$. De plus $\ln(\tan x) = -\ln(\tan u)\sim-\ln u$. Donc
+     $$\frac{\cos x}{\cos2x}\ln(\tan x) \sim u\ln u \to 0.$$
+     La limite est $1$.
+    }
     \item \question{$(\sin x)^{1/\ln x}                                        \to e$ lorsque  $x\to 0^+$.}
+    \reponse{
+     On a $\ln(\sin x)\sim\ln x$ quand $x\to0^+$ (voir la question 2), donc $\frac{\ln(\sin x)}{\ln x}\to1$. La limite est $e$.
+    }
     \item \question{$(\ln x)^{x-1}                                             \to 1$ lorsque  $x\to 1^+$.}
+    \reponse{
+     On pose $x=1+h$ avec $h\to0^+$. On a $\ln x\sim h$, donc $\ln(\ln x) = \ln h+\ln\left(\frac{\ln x}{h}\right)\sim\ln h$. Donc $(x-1)\ln(\ln x)\sim h\ln h\to0$. La limite est $1$.
+    }
     \item \question{$(\ln x)^{\ln(e-x)}                                        \to -> 1$ lorsque  $x\to e^-$.}
+    \reponse{
+     On pose $x=e-u$ avec $u\to0^+$. On a $\ln x = 1+\ln\left(1-\frac ue\right)$, donc $\ln(\ln x)\sim-\frac ue$. Ainsi $\ln(e-x)\,\ln(\ln x)\sim-\frac{u\ln u}{e}\to0$. La limite est $1$.
+    }
 \end{enumerate}
 }

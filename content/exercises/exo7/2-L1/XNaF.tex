@@ -2,10 +2,11 @@
 \exo7id{1271}
 \titre{exo7 1271}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Formule de Taylor}
 \cpge{mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d}
@@ -17,5 +18,10 @@
 \question{
 Soit $P\in {\Rr}_{n}[X]$ tel que $P\geq 0$. On pose $Q=P+P^{\prime}+...
 +P^{(n)}.$ Montrer que $Q\geq 0.$
+}
+\reponse{
+ Comme $P^{(n+1)}=0$, on a $Q' = P'+P''+\dots+P^{(n)} = Q-P$. On pose $h(x)=e^{-x}Q(x)$. Alors
+ $$h'(x) = e^{-x}\left(Q'(x)-Q(x)\right) = -e^{-x}P(x) \leq 0.$$
+ La fonction $h$ est donc décroissante sur $\Rr$. Par croissances comparées, $h(x)\to0$ quand $x\to+\infty$. Une fonction décroissante de limite nulle en $+\infty$ est positive : $h\geq0$. Donc $Q(x) = e^xh(x) \geq 0$ pour tout $x\in\Rr$.
 }
 }

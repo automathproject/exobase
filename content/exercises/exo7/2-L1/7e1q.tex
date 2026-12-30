@@ -2,6 +2,7 @@
 \exo7id{4008}
 \titre{exo7 4008}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
@@ -20,12 +21,27 @@
 
     Montrer qu'il existe une constante $\lambda$ telle que :
     $\forall\ x \in \R,\ \left|f(x)-\frac x3f'(x)\right| \le \lambda M|x^5|$.}
+    \reponse{
+     Comme $f$ est impaire, ses dérivées d'ordre pair s'annulent en $0$. De plus $f'(0)=0$. La formule de Taylor avec reste intégral, appliquée à $f$ (ordre $4$) et à $f'$ (ordre $3$), donne :
+     \begin{align*}
+     f(x) &= \frac{f^{(3)}(0)}{6}x^3+\int_0^x\frac{(x-t)^4}{24}f^{(5)}(t)\,dt,\\
+     f'(x) &= \frac{f^{(3)}(0)}{2}x^2+\int_0^x\frac{(x-t)^3}{6}f^{(5)}(t)\,dt.
+     \end{align*}
+     Les termes en $f^{(3)}(0)$ disparaissent dans $f(x)-\frac x3f'(x)$ :
+     $$f(x)-\frac x3f'(x) = \int_0^x(x-t)^3\left(\frac{x-t}{24}-\frac{x}{18}\right)f^{(5)}(t)\,dt = -\frac{1}{72}\int_0^x(x-t)^3(x+3t)f^{(5)}(t)\,dt.$$
+     Pour $x>0$ et $t\in[0,x]$, $(x-t)^3(x+3t)\geq0$. Donc
+     $$\left|f(x)-\frac x3f'(x)\right| \leq \frac{M}{72}\int_0^x(x-t)^3(x+3t)\,dt = \frac{M}{72}\left(\frac{x^5}{4}+\frac{3x^5}{20}\right) = \frac{M\,x^5}{180}.$$
+     Le membre de gauche est pair, donc l'inégalité reste vraie pour $x<0$ avec $|x^5|$. La constante $\lambda=\frac{1}{180}$ convient.
+    }
     \item \question{Soit $f : {[a,b]} \to \R$ de classe $\mathcal{C}^5$ telle que :
     $$f'(a) = f'(b) = f'\left(\frac {a+b}2\right) = 0,  \qquad
       \text{et}\quad \forall\ x\in{[a,b]},\ |f^{(5)}(x)| \le M.$$
     Montrer que $\bigl|f(b)-f(a)\bigr| \le \frac {M(b-a)^5}{2880}$.}
 \reponse{
-Formule de Taylor pour $f$ et $f'$ $ \Rightarrow  \lambda = 1/180$.
+On pose $m=\frac{a+b}{2}$, $h=\frac{b-a}{2}$ et $g(t) = f(m+t)-f(m-t)$ pour $t\in[-h,h]$. La fonction $g$ est impaire, de classe $\mathcal{C}^5$, et $g'(t) = f'(m+t)+f'(m-t)$. Donc $g'(0) = 2f'(m) = 0$ et $g'(h) = f'(b)+f'(a) = 0$. De plus $\left|g^{(5)}\right|\leq2M$.
+
+Le calcul de la question 1, valable sur $[-h,h]$, s'applique à $g$ en $t=h$ avec $\lambda=\frac{1}{180}$ :
+$$\left|f(b)-f(a)\right| = \left|g(h)-\frac h3g'(h)\right| \leq \frac{2M\,h^5}{180} = \frac{2M(b-a)^5}{180\times32} = \frac{M(b-a)^5}{2880}.$$
 }
 \end{enumerate}
 }

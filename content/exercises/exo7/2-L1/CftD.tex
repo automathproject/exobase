@@ -2,10 +2,11 @@
 \exo7id{1246}
 \titre{exo7 1246}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Développement limité}
 \sousChapitre{Calculs}
 \cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, bcpst1.developpements-limites.a}
@@ -17,5 +18,18 @@
 \question{
 Donner le DL2 en $+\infty $ de :
 $$x\rightarrow \sqrt{\frac{x-2}{x+1}}e^{\frac{x}{x-1}}.$$
+}
+\reponse{
+ On pose $h=\frac1x$, qui tend vers $0^+$. On a
+ $$\sqrt{\frac{x-2}{x+1}} = \sqrt{\frac{1-2h}{1+h}} \quad\text{et}\quad \frac{x}{x-1} = \frac{1}{1-h} = 1+h+h^2+o(h^2).$$
+ On passe au logarithme :
+ \begin{align*}
+ \frac12\ln(1-2h)-\frac12\ln(1+h)+\frac{1}{1-h} &= \left(-h-h^2\right)-\left(\frac h2-\frac{h^2}{4}\right)+1+h+h^2+o(h^2)\\
+ &= 1-\frac h2+\frac{h^2}{4}+o(h^2).
+ \end{align*}
+ On prend l'exponentielle :
+ $$e\left(1+\left(-\frac h2+\frac{h^2}{4}\right)+\frac12\cdot\frac{h^2}{4}\right)+o(h^2) = e\left(1-\frac h2+\frac{3h^2}{8}\right)+o(h^2).$$
+ Donc, en $+\infty$,
+ $$\sqrt{\frac{x-2}{x+1}}\,e^{\frac{x}{x-1}} = e-\frac{e}{2x}+\frac{3e}{8x^2}+o\left(\frac{1}{x^2}\right).$$
 }
 }
