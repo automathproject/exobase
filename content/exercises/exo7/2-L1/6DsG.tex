@@ -2,10 +2,11 @@
 \exo7id{603}
 \titre{exo7 603}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite récurrente linéaire}
 \cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.analyse-asymptotique.d, pcsi.analyse-asymptotique.d, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, bcpst1.suites-reelles}
@@ -20,5 +21,15 @@ $$u_{0}\in ]0,\frac{\pi }{2}[,u_{n+1}=\sin u_{n}.$$
 Donner $\lim_{x\rightarrow 0}\frac{1}{\sin ^{2}x}-\frac{1}{x^{2}}$
 ,(r\'{e}ponse: $\frac{1}{3}$) en d\'{e}duire un \'{e}quivalent de $u_{n}^{-2} $
 donc de $u_{n}.$
+}
+\reponse{
+ \textbf{Convergence.} Pour $x\in\left]0,\frac\pi2\right[$, $0<\sin x<x$. Par récurrence, $u_n\in\left]0,\frac\pi2\right[$ et $u_{n+1}<u_n$. La suite est décroissante et minorée par $0$, donc elle converge vers $\ell\geq0$ tel que $\sin\ell=\ell$. Donc $\ell=0$.
+
+ \textbf{Limite demandée.} Quand $x\to0$, $\sin^2x=\left(x-\frac{x^3}{6}+o(x^3)\right)^2=x^2-\frac{x^4}{3}+o(x^4)$, donc
+ $$\frac{1}{\sin^2x}-\frac{1}{x^2}=\frac{x^2-\sin^2x}{x^2\sin^2x}\sim\frac{x^4/3}{x^4}=\frac13 .$$
+
+ \textbf{Équivalent.} Comme $u_n\to0$, $\frac{1}{u_{n+1}^2}-\frac{1}{u_n^2}\to\frac13$. D'après le théorème de Cesàro,
+ $$\frac1n\sum_{k=0}^{n-1}\left(\frac{1}{u_{k+1}^2}-\frac{1}{u_k^2}\right)=\frac1n\left(\frac{1}{u_n^2}-\frac{1}{u_0^2}\right)\to\frac13 .$$
+ Donc $u_n^{-2}\sim\frac n3$ et, comme $u_n>0$, $u_n\sim\sqrt{\dfrac3n}$.
 }
 }

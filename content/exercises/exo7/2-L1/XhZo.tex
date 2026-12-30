@@ -2,10 +2,11 @@
 \exo7id{1904}
 \titre{exo7 1904}
 \auteur{maillot}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite dans Rn}
 \module{Analyse}
@@ -23,5 +24,18 @@ $A_1$ et $A_2$ non-vides, disjoints, ferm\'es.
 
 Si $d=1$ conclure que $A=[a,b]$ avec
 $a\leq b$.
+}
+\reponse{
+ $A$ désigne l'ensemble des valeurs d'adhérence de la suite.
+
+ \textbf{$A$ est non vide}, d'après le théorème de Bolzano-Weierstrass, car la suite est bornée.
+
+ \textbf{$A$ est compact.} Il est borné, comme la suite. Il est fermé : si $y\notin A$, il existe $r>0$ tel que la boule ouverte $B(y,r)$ ne contienne $x_n$ que pour un nombre fini d'indices, et aucun point de cette boule n'est dans $A$. Une partie fermée et bornée de $\Rr^d$ est compacte.
+
+ \textbf{$A$ est connexe.} Supposons $A=A_1\cup A_2$ avec $A_1$ et $A_2$ fermés, non vides et disjoints. Ils sont compacts, donc leur distance $\delta$ est strictement positive. Soit $U_i$ l'ensemble des points à une distance strictement inférieure à $\frac\delta3$ de $A_i$. Un point de $U_1$ et un point de $U_2$ sont à une distance supérieure à $\frac\delta3$.
+
+ À partir d'un certain rang, $x_n\in U_1\cup U_2$ : sinon, une infinité de termes seraient dans le fermé complémentaire, et on en extrairait une suite convergeant vers une valeur d'adhérence hors de $A$. À partir d'un certain rang, on a aussi $||x_{n+1}-x_n||<\frac\delta3$, donc la suite ne peut plus passer de $U_1$ à $U_2$, ni l'inverse. Elle reste dans un seul des deux, par exemple $U_1$, et aucun point de $A_2$ n'est valeur d'adhérence : c'est absurde.
+
+ \textbf{Si $d=1$}, les parties connexes de $\Rr$ sont les intervalles, donc $A$ est un intervalle compact non vide : $A=[a,b]$ avec $a\leq b$.
 }
 }

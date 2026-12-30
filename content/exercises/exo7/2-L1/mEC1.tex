@@ -2,10 +2,11 @@
 \exo7id{561}
 \titre{exo7 561}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite définie par une relation de récurrence}
 \cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.nombres-reels-suites.f, pcsi.nombres-reels-suites.e, ptsi.nombres-reels-suites.e, bcpst1.suites-reelles}
@@ -19,5 +20,13 @@ En utilisant les méthodes de l'exercice précédent,
 étudier les suites définies par~:
 $$\begin{gathered}y_0=3\;;\quad y_{n+1}=\frac{4+3y_n}{3+2y_n},\\
 z_0=1\;;\quad z_{n+1}=1+ \frac{1}{z_n}.\end{gathered}$$
+}
+\reponse{
+ \textbf{Suite} $(y_n)$. Les points fixes vérifient $2y^2=4$ : $\alpha=\sqrt2$ et $\beta=-\sqrt2$. Tous les termes sont positifs, donc la suite est définie. Le rapport est
+ $$k=\frac{2\beta+3}{2\alpha+3}=\frac{3-2\sqrt2}{3+2\sqrt2}=(3-2\sqrt2)^2=17-12\sqrt2\approx0{,}029 .$$
+ Donc $w_n=\frac{y_n-\sqrt2}{y_n+\sqrt2}=k^n\,\frac{3-\sqrt2}{3+\sqrt2}\to0$ et $y_n=\sqrt2\,\frac{1+w_n}{1-w_n}\to\sqrt2$, très rapidement.
+
+ \textbf{Suite} $(z_n)$. $z_{n+1}=\frac{z_n+1}{z_n}$. Les points fixes vérifient $z^2=z+1$ : $\alpha=\frac{1+\sqrt5}{2}$ et $\beta=\frac{1-\sqrt5}{2}$. Tous les termes sont strictement positifs. Le rapport est $k=\frac\beta\alpha$, et, comme $1-\alpha=\beta$ et $1-\beta=\alpha$, $w_0=\frac{1-\alpha}{1-\beta}=\frac\beta\alpha=k$. Donc $w_n=\frac{z_n-\alpha}{z_n-\beta}=\left(\frac\beta\alpha\right)^{n+1}\to0$, car $\left|\frac\beta\alpha\right|<1$. La suite converge vers le nombre d'or $\alpha=\frac{1+\sqrt5}{2}$. Plus précisément,
+ $$z_n=\frac{\alpha-\beta w_n}{1-w_n}=\frac{\alpha^{n+2}-\beta^{n+2}}{\alpha^{n+1}-\beta^{n+1}}.$$
 }
 }

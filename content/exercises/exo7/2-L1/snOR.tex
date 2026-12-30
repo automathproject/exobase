@@ -2,10 +2,11 @@
 \exo7id{4705}
 \titre{exo7 4705}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-16}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite définie par une relation de récurrence}
 \cpge{mpsi-mp2i.nombres-reels-suites.c, pcsi.nombres-reels-suites.b, ptsi.nombres-reels-suites.b, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.f, pcsi.nombres-reels-suites.e, ptsi.nombres-reels-suites.e, bcpst1.suites-reelles}
@@ -18,5 +19,10 @@
 Soit $(u_n)$ une suite r{\'e}elle telle que pour tout entier $n$ :
 $u_n \in\,[0,1]$ et $u_{n+1}(1-u_n) > \frac 14$.\par
 Montrer que cette suite converge vers $\frac 12$.
+}
+\reponse{
+ Comme $u_{n+1}(1-u_n)>\frac14$, on a $u_n\neq1$, donc $1-u_n>0$. D'autre part, $\frac14-u_n(1-u_n)=\left(u_n-\frac12\right)^2\geq0$. Donc
+ $$u_n(1-u_n)\leq\frac14<u_{n+1}(1-u_n),$$
+ et $u_n<u_{n+1}$. La suite est croissante et majorée par $1$ : elle converge vers $\ell\in[0,1]$. En passant à la limite dans l'hypothèse, $\ell(1-\ell)\geq\frac14$, soit $\left(\ell-\frac12\right)^2\leq0$. Donc $\ell=\frac12$.
 }
 }

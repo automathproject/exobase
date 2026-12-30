@@ -2,10 +2,11 @@
 \exo7id{4708}
 \titre{exo7 4708}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-16}
 \isIndication{true}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite définie par une relation de récurrence}
 \cpge{mpsi-mp2i.nombres-reels-suites.c, pcsi.nombres-reels-suites.b, ptsi.nombres-reels-suites.b, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, bcpst1.suites-reelles}
@@ -20,6 +21,15 @@ On pose $u_n = \sqrt{1 + \sqrt{2 + \sqrt{ \dots + \sqrt{n-1 +\sqrt n}}}}$
 }
 \begin{enumerate}
     \item \question{Montrer que ces suites sont convergentes.}
+    \reponse{
+     Dans ces expressions, chaque radical est une fonction croissante de ce qu'il contient.
+
+     \textbf{$(u_n)$ est croissante} : on passe de $u_n$ à $u_{n+1}$ en remplaçant $\sqrt n$ par $\sqrt{n+\sqrt{n+1}}$, qui est plus grand.
+
+     \textbf{$(v_n)$ est décroissante à partir du rang $3$} : on passe de $v_n$ à $v_{n+1}$ en remplaçant $\sqrt{2n}$ par $\sqrt{n+\sqrt{2n+2}}$. Or $\sqrt{2n+2}\leq n$ équivaut à $n^2-2n-2\geq0$, ce qui est vrai pour $n\geq3$.
+
+     \textbf{Conclusion.} $u_n\leq v_n$ pour tout $n$. Donc, pour $n\geq3$, $u_3\leq u_n\leq v_n\leq v_3$. La suite $(u_n)$ est croissante et majorée, $(v_n)$ est décroissante et minorée : elles convergent.
+    }
     \item \question{On note $\lambda = \lim_{n\to\infty} u_n$.
     Montrer que $\lambda-u_n \le \frac n{2^n\sqrt{n!}}$.}
 \indication{\begin{enumerate}
@@ -27,5 +37,13 @@ On pose $u_n = \sqrt{1 + \sqrt{2 + \sqrt{ \dots + \sqrt{n-1 +\sqrt n}}}}$
 \item $\sqrt a - \sqrt b = \frac {a-b}{\sqrt
       a + \sqrt b}$
 \end{enumerate}}
+    \reponse{
+     Pour $n\geq3$, $\lambda=\lim u_p\leq\lim v_p\leq v_n$, donc $\lambda-u_n\leq v_n-u_n$. Pour $1\leq k\leq n$, notons $A_k$ et $B_k$ les radicaux emboîtés de $v_n$ et $u_n$ qui commencent à $k$ : $A_n=\sqrt{2n}$, $B_n=\sqrt n$, $A_k=\sqrt{k+A_{k+1}}$ et $B_k=\sqrt{k+B_{k+1}}$. Pour $k<n$, comme $A_k\geq B_k\geq\sqrt k$,
+     $$A_k-B_k=\frac{A_{k+1}-B_{k+1}}{A_k+B_k}\leq\frac{A_{k+1}-B_{k+1}}{2\sqrt k}.$$
+     De plus $A_n-B_n=\frac{n}{\sqrt{2n}+\sqrt n}\leq\frac{n}{2\sqrt n}$. En multipliant,
+     $$v_n-u_n=A_1-B_1\leq\frac{n}{2^n\sqrt{1\times2\times\dots\times n}}=\frac{n}{2^n\sqrt{n!}}.$$
+
+     \textbf{Remarque.} Pour $n=2$, l'inégalité est encore vraie : $\lambda\leq v_3<1{,}77$ et $u_2>1{,}55$, donc $\lambda-u_2<0{,}22$, alors que $\frac{2}{4\sqrt2}>0{,}35$. Pour $n=1$, elle est fausse : $\lambda\approx1{,}758$, donc $\lambda-u_1\approx0{,}758>\frac12$.
+    }
 \end{enumerate}
 }

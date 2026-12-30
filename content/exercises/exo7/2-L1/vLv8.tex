@@ -2,10 +2,11 @@
 \exo7id{550}
 \titre{exo7 550}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite définie par une relation de récurrence}
 \cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, bcpst1.suites-reelles, bcpst1.derivation.a}
@@ -17,5 +18,16 @@
 \question{
 Discuter suivant les valeurs de $u_0$ la nature de la suite
 $u_{n+1}=e^{u_n}-2$.
+}
+\reponse{
+ Posons $f(x)=e^x-2$, strictement croissante, et $g(x)=e^x-2-x$. $g$ décroît sur $\left]-\infty,0\right]$ et croît sur $\left[0,+\infty\right[$, avec $g(0)=-1$. De plus $g(-2)=e^{-2}>0$, $g(-1)=e^{-1}-1<0$, $g(1)=e-3<0$ et $g(2)=e^2-4>0$. Donc $f$ a exactement deux points fixes, $\alpha\in\left]-2,-1\right[$ et $\beta\in\left]1,2\right[$ ($\alpha\approx-1{,}841$, $\beta\approx1{,}146$).
+
+ Comme $f$ est croissante, les intervalles $\left]-\infty,\alpha\right[$, $\left]\alpha,\beta\right[$ et $\left]\beta,+\infty\right[$ sont stables, et le signe de $g$ donne le sens de variation.
+ \begin{itemize}
+ \item Si $u_0<\alpha$, $g>0$ : la suite croît et converge vers $\alpha$.
+ \item Si $\alpha<u_0<\beta$, $g<0$ : la suite décroît et converge vers $\alpha$.
+ \item Si $u_0>\beta$, $g>0$ : la suite croît et ne peut pas converger, donc elle tend vers $+\infty$.
+ \item Si $u_0=\alpha$ ou $u_0=\beta$, la suite est constante.
+ \end{itemize}
 }
 }

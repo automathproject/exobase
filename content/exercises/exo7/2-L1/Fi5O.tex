@@ -2,10 +2,11 @@
 \exo7id{543}
 \titre{exo7 543}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite définie par une relation de récurrence}
 \cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, bcpst1.suites-reelles, bcpst1.limites-continuite.a}
@@ -16,5 +17,12 @@
 \contenu{
 \question{
 Étudier la suite définie par $u_{n+1}= e^{-u_n}$ et $u_0=0$.
+}
+\reponse{
+ La fonction $f:x\mapsto e^{-x}$ est décroissante, et $f([0,1])=\left[\frac1e,1\right]\subset[0,1]$. Donc $u_n\in[0,1]$ pour tout $n$, et $u_n\in I=\left[\frac1e,1\right]$ pour $n\geq1$ sauf $u_1=1$, qui est aussi dans $I$. L'intervalle $I$ est stable par $f$.
+
+ La fonction $x\mapsto e^{-x}-x$ est continue et strictement décroissante, positive en $0$ et négative en $1$ : $f$ a un unique point fixe $c$, et $c\in I$. Sur $I$, $|f'(x)|=e^{-x}\leq k=e^{-1/e}<0{,}7$. D'après l'inégalité des accroissements finis, $|u_{n+1}-c|\leq k|u_n-c|$ pour $n\geq1$, donc $|u_n-c|\leq k^{n-1}|u_1-c|\to0$.
+
+ La suite converge vers $c\approx0{,}5671$, unique solution de $xe^x=1$. (Comme $f$ est décroissante, les suites $(u_{2n})$ et $(u_{2n+1})$ sont monotones de sens contraires.)
 }
 }

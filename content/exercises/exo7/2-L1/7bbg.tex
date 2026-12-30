@@ -2,10 +2,11 @@
 \exo7id{583}
 \titre{exo7 583}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suites équivalentes, suites négligeables}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c, bcpst1.suites-reelles}
@@ -17,5 +18,14 @@
 \question{
 Soit $\phi :\Nn\rightarrow \Nn$ bijective, telle que $\lim\limits_{n\rightarrow
 \infty }\frac{\phi (n)}{n}=\ell.$ Calculer $\ell$.
+}
+\reponse{
+ Montrons que $\ell=1$.
+
+ \textbf{Supposons $\ell>1$} (éventuellement infini) et soit $k$ tel que $1<k<\ell$. Il existe $N$ tel que $\phi(n)\geq kn$ pour $n\geq N$. Soit $M\geq N$ un entier. Si $\phi(n)<kM$, alors $n<M$ : c'est clair si $n<N$, et sinon $kn\leq\phi(n)<kM$. Comme $\phi$ est surjective, les entiers de $\left[0,kM\right[$ ont tous un antécédent dans $\{0,\dots,M-1\}$. Il y en a au moins $kM>M$ : c'est impossible.
+
+ \textbf{Supposons $\ell<1$} et soit $k$ tel que $\ell<k<1$. Il existe $N$ tel que $\phi(n)\leq kn$ pour $n\geq N$. Soit $C=\max_{n<N}\phi(n)$. Pour $M\geq N$, les $M+1$ entiers $\phi(0),\dots,\phi(M)$ sont distincts et compris entre $0$ et $\max(C,kM)$, donc $M\leq\max(C,kM)$. C'est faux pour $M$ assez grand.
+
+ Donc $\ell=1$.
 }
 }

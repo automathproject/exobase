@@ -2,10 +2,11 @@
 \exo7id{540}
 \titre{exo7 540}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite définie par une relation de récurrence}
 \cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, bcpst1.suites-reelles, bcpst1.limites-continuite.a}
@@ -20,8 +21,28 @@ $u_0=a$ et $u_{n+1}=e^{u_n}-2$ pour $n\geq 0$.
 }
 \begin{enumerate}
     \item \question{Étudier cette suite si $a=0$.}
+    \reponse{
+     Posons $f(x)=e^x-2$, fonction strictement croissante, et $g(x)=f(x)-x$. Comme $g'(x)=e^x-1$, $g$ est décroissante sur $\left]-\infty,0\right]$ et croissante sur $\left[0,+\infty\right[$, avec $g(0)=-1$ et $g\to+\infty$ en $\pm\infty$. Elle s'annule donc en deux points $\alpha<0<\beta$, qui sont les points fixes de $f$ : $\alpha\approx-1{,}841$ et $\beta\approx1{,}146$. On a $g>0$ sur $\left]-\infty,\alpha\right[$ et sur $\left]\beta,+\infty\right[$, et $g<0$ sur $\left]\alpha,\beta\right[$.
+
+     Si $a=0$, $a\in\left]\alpha,\beta\right[$, intervalle stable par $f$ car $f$ est croissante. Donc $u_{n+1}-u_n=g(u_n)<0$ : la suite est décroissante, minorée par $\alpha$. Elle converge vers un point fixe de $f$ inférieur ou égal à $0$, donc vers $\alpha$.
+    }
     \item \question{Étudier cette suite si $a=-10$.}
+    \reponse{
+     $-10<\alpha$. L'intervalle $\left]-\infty,\alpha\right[$ est stable par $f$, et $g>0$ sur cet intervalle. La suite est donc croissante et majorée par $\alpha$ : elle converge vers $\alpha$, seul point fixe de $\left]-\infty,\alpha\right]$.
+    }
     \item \question{Étudier cette suite si $a=3$.}
+    \reponse{
+     $3>\beta$. L'intervalle $\left]\beta,+\infty\right[$ est stable par $f$, et $g>0$ sur cet intervalle. La suite est croissante. Si elle convergeait, sa limite serait un point fixe supérieur ou égal à $3$, ce qui n'existe pas. Donc $u_n\to+\infty$.
+    }
     \item \question{Généraliser en discutant selon la valeur de~$a$.}
+    \reponse{
+     Les raisonnements précédents ne dépendent que de la position de $a$.
+     \begin{itemize}
+     \item Si $a<\alpha$, la suite est croissante et converge vers $\alpha$.
+     \item Si $a=\alpha$ ou $a=\beta$, elle est constante.
+     \item Si $\alpha<a<\beta$, elle est décroissante et converge vers $\alpha$.
+     \item Si $a>\beta$, elle est croissante et tend vers $+\infty$.
+     \end{itemize}
+    }
 \end{enumerate}
 }

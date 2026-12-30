@@ -2,10 +2,11 @@
 \exo7id{4688}
 \titre{exo7 4688}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-16}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Convergence}
 \cpge{mpsi-mp2i.nombres-reels-suites.c, pcsi.nombres-reels-suites.b, ptsi.nombres-reels-suites.b, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, bcpst1.suites-reelles}
@@ -21,7 +22,18 @@ On {\'e}crit $r_n = \frac {p_n}{q_n}$ avec $p_n\in\Z$, $q_n\in\N^*$.
 \begin{enumerate}
     \item \question{Montrer que si l'une des suites $(p_n)$, $(q_n)$ est born{\'e}e, alors l'autre l'est
     aussi, et $x \in \Q$.}
+    \reponse{
+     La suite $(r_n)$ converge, donc elle est bornée.
+     \begin{itemize}
+     \item Si $(q_n)$ est bornée, $p_n=r_nq_n$ l'est aussi.
+     \item Si $(p_n)$ est bornée, comme $r_n\to x\neq0$, on a $|r_n|\geq\frac{|x|}{2}$ à partir d'un certain rang, donc $q_n=\frac{|p_n|}{|r_n|}\leq\frac{2|p_n|}{|x|}$ est bornée.
+     \end{itemize}
+     Dans les deux cas, $p_n$ et $q_n$ sont des entiers bornés, donc le couple $(p_n,q_n)$ ne prend qu'un nombre fini de valeurs, et $r_n$ aussi. Une suite convergente qui ne prend qu'un nombre fini de valeurs est constante à partir d'un certain rang, donc $x$ est l'une des valeurs $\frac{p_n}{q_n}$ : $x\in\Q$.
+    }
     \item \question{En d{\'e}duire que si $x \in \R\setminus \Q$, alors $|p_n| \xrightarrow[n\to\infty]{} +\infty$
      et $q_n \xrightarrow[n\to\infty]{} +\infty$.}
+    \reponse{
+     Supposons $x$ irrationnel. Si $(q_n)$ ne tendait pas vers $+\infty$, il existerait un réel $M$ et une infinité d'indices $n$ tels que $q_n\leq M$. On aurait donc une suite extraite $(q_{\varphi(n)})$ bornée, avec $r_{\varphi(n)}\to x$. La question 1, appliquée à cette suite extraite, donnerait $x\in\Q$ : c'est absurde. On raisonne de même avec $(|p_n|)$. Donc $q_n\to+\infty$ et $|p_n|\to+\infty$.
+    }
 \end{enumerate}
 }

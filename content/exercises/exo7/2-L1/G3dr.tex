@@ -2,10 +2,11 @@
 \exo7id{537}
 \titre{exo7 537}
 \auteur{monthub}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite définie par une relation de récurrence}
 \cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, bcpst1.suites-reelles}
@@ -19,5 +20,17 @@ Etudier la suite $(u_n)$ d{\'e}finie par
 \[
 u_{n+1}=\dfrac{1}{2}u_n(u_n^2-3u_n+4) \ \forall n\geq0.
 \]
+}
+\reponse{
+ Posons $f(x)=\frac12x(x^2-3x+4)$. On a $f'(x)=\frac12(3x^2-6x+4)=\frac12\left(3(x-1)^2+1\right)>0$ : $f$ est strictement croissante. De plus
+ $$f(x)-x=\frac12x(x^2-3x+2)=\frac12x(x-1)(x-2).$$
+ Les points fixes sont $0$, $1$ et $2$, et les intervalles qu'ils délimitent sont stables par $f$. Le signe de $f(x)-x$ donne le sens de variation de $(u_n)$, et une limite finie est un point fixe.
+ \begin{itemize}
+ \item Si $u_0<0$, la suite est décroissante et tend vers $-\infty$, car il n'y a pas de point fixe strictement négatif.
+ \item Si $0<u_0<1$, elle est croissante et converge vers $1$.
+ \item Si $1<u_0<2$, elle est décroissante et converge vers $1$.
+ \item Si $u_0>2$, elle est croissante et tend vers $+\infty$.
+ \item Si $u_0\in\{0,1,2\}$, elle est constante.
+ \end{itemize}
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{1901}
 \titre{exo7 1901}
 \auteur{maillot}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite dans Rn}
 \cpge{mp-mpi.topologie-espaces-normes.b, pc.espaces-vectoriels-normes.b, psi.espaces-vectoriels-normes.b}
@@ -19,5 +20,10 @@ Soit $x_n$ une suite de $\Rr^d$.
 Montrer que l'ensemble $A$ des valeurs d'adh\'erence de $x_n$
 est ferm\'e. Indication: prouver que le compl\'ement de $A$
 est ouvert.
+}
+\reponse{
+ Montrons que le complémentaire de $A$ est ouvert. Soit $y\notin A$. Il existe $r>0$ tel que la boule ouverte $B(y,r)$ ne contienne $x_n$ que pour un nombre fini d'indices $n$. Sinon, pour tout $k\geq1$, $B\left(y,\frac1k\right)$ contiendrait des termes d'indices arbitrairement grands. On pourrait alors construire $n_1<n_2<\dots$ tels que $||x_{n_k}-y||<\frac1k$, et $y$ serait une valeur d'adhérence.
+
+ Soit $z\in B(y,r)$. Il existe $\rho>0$ tel que $B(z,\rho)\subset B(y,r)$. Cette boule ne contient $x_n$ que pour un nombre fini d'indices, donc aucune suite extraite ne converge vers $z$ : $z\notin A$. Ainsi $B(y,r)$ est contenue dans le complémentaire de $A$, qui est ouvert. Donc $A$ est fermé.
 }
 }

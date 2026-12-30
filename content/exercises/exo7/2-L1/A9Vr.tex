@@ -2,10 +2,11 @@
 \exo7id{4691}
 \titre{exo7 4691}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-16}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Convergence}
 \cpge{mpsi-mp2i.nombres-reels-suites.f, pcsi.nombres-reels-suites.e, ptsi.nombres-reels-suites.e, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mp-mpi.topologie-espaces-normes.b, pc.espaces-vectoriels-normes.b, psi.espaces-vectoriels-normes.b}
@@ -20,8 +21,17 @@ toute limite d'une sous-suite convergente extraite de~$(u_n)$.
 }
 \begin{enumerate}
     \item \question{Quelles sont les valeurs d'adh{\'e}rence d'une suite convergente ?}
+    \reponse{
+     Si $(u_n)$ converge vers $\ell$, toute suite extraite converge vers $\ell$. La seule valeur d'adhérence est $\ell$.
+    }
     \item \question{Quelles sont les valeurs d'adh{\'e}rence de la suite $(\cos(n\pi/3))$ ?}
+    \reponse{
+     La suite est périodique de période $6$, et prend les valeurs $1,\frac12,-\frac12,-1,-\frac12,\frac12$. Chacune des valeurs $1$, $\frac12$, $-\frac12$, $-1$ est prise une infinité de fois, donc c'est une valeur d'adhérence. Réciproquement, une suite extraite convergente à valeurs dans un ensemble fini est constante à partir d'un certain rang, et sa limite est l'une de ces valeurs. Les valeurs d'adhérence sont donc $-1,-\frac12,\frac12,1$.
+    }
     \item \question{Montrer que si la suite $(u_n)$ est born{\'e}e et diverge, elle a au moins deux
      valeurs d'adh{\'e}rence.}
+    \reponse{
+     D'après le théorème de Bolzano-Weierstrass, $(u_n)$ a une valeur d'adhérence $\ell$. Comme elle ne converge pas vers $\ell$, il existe $\varepsilon>0$ et une infinité d'indices $n$ tels que $|u_n-\ell|\geq\varepsilon$. Ces indices définissent une suite extraite, bornée, dont on peut extraire une suite convergente. Sa limite $\ell'$ vérifie $|\ell'-\ell|\geq\varepsilon$, donc $\ell'\neq\ell$, et c'est aussi une valeur d'adhérence de $(u_n)$.
+    }
 \end{enumerate}
 }

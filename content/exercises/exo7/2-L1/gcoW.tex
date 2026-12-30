@@ -2,10 +2,11 @@
 \exo7id{4677}
 \titre{exo7 4677}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-16}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Convergence}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d, bcpst1.suites-reelles, bcpst1.trigonometrie}
@@ -19,5 +20,15 @@ Soit $\theta \in \R$. Montrer que si $\theta \not \equiv 0 (\mathrm{mod}\, {\pi}
 les suites $(\cos(n\theta))$ et $(\sin(n\theta))$ sont toutes les deux
 divergentes (montrer que si l'une converge, alors l'autre aussi, puis
 obtenir une contradiction).
+}
+\reponse{
+ Posons $c_n=\cos(n\theta)$ et $s_n=\sin(n\theta)$. Comme $\theta\not\equiv0\ (\mathrm{mod}\,\pi)$, $\sin\theta\neq0$. Les formules d'addition donnent
+ $$c_{n+1}=c_n\cos\theta-s_n\sin\theta,\qquad s_{n+1}=s_n\cos\theta+c_n\sin\theta .$$
+
+ \textbf{Si l'une converge, l'autre aussi} : $s_n=\frac{c_n\cos\theta-c_{n+1}}{\sin\theta}$ et $c_n=\frac{s_{n+1}-s_n\cos\theta}{\sin\theta}$.
+
+ \textbf{Contradiction.} Supposons que $c_n\to c$ et $s_n\to s$. En passant à la limite,
+ $$c(1-\cos\theta)=-s\sin\theta,\qquad s(1-\cos\theta)=c\sin\theta .$$
+ En multipliant la première égalité par $c$ et la seconde par $s$, puis en ajoutant, $(c^2+s^2)(1-\cos\theta)=0$. Or $c^2+s^2=\lim(c_n^2+s_n^2)=1$, donc $\cos\theta=1$ : c'est contraire à $\sin\theta\neq0$. Les deux suites divergent.
 }
 }

@@ -2,6 +2,7 @@
 \exo7id{4672}
 \titre{exo7 4672}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-16}
 \isIndication{false}
@@ -21,6 +22,16 @@ et $v_n = \sum_{k=0}^n\,u_k$.
 \begin{enumerate}
     \item \question{{\'E}tudier les suites $(v_{2n})$ et $(v_{2n+1})$ et
     montrer que la suite $(v_n)$ est convergente.}
+    \reponse{
+     Pour $n\geq2$, tous les facteurs du dénominateur sont strictement positifs et croissants avec $n$, donc $u_n=(-1)^n|u_n|$, où $(|u_n|)_{n\geq2}$ est strictement décroissante et tend vers $0$. Pour $n\geq1$,
+     \begin{align*}
+     v_{2n+2}-v_{2n}&=u_{2n+1}+u_{2n+2}=-|u_{2n+1}|+|u_{2n+2}|<0,\\
+     v_{2n+3}-v_{2n+1}&=u_{2n+2}+u_{2n+3}=|u_{2n+2}|-|u_{2n+3}|>0 .
+     \end{align*}
+     Donc, à partir du rang $n=1$, $(v_{2n})$ est décroissante et $(v_{2n+1})$ est croissante. Comme $v_{2n}-v_{2n+1}=|u_{2n+1}|\to0$, ces deux suites sont adjacentes : elles convergent vers une même limite $\ell$. Les termes de rangs pairs et impairs de $(v_n)$ ont la même limite, donc $(v_n)$ converge vers $\ell$.
+
+     De plus, $\ell$ est toujours compris entre deux termes consécutifs, donc $|\ell-v_n|\leq|u_{n+1}|$ pour $n\geq1$ (ce qui sert dans la question suivante).
+    }
     \item \question{Calculer $\ell = \lim_{n\to\infty} v_n$ {\`a} $10^{-5}$ pr{\`e}s.}
 \reponse{
 $\ell = \pi$.

@@ -2,10 +2,11 @@
 \exo7id{4686}
 \titre{exo7 4686}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-16}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Convergence}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, bcpst1.suites-reelles}
@@ -19,5 +20,12 @@ Soit $(x_n)$ une suite r{\'e}elle et $\alpha \in\, ]0,1[$.
 On pose $$\left\{\begin{aligned}y_0 &=& x_0\hfill \cr y_n &=& x_n - \alpha x_{n-1}\text{ pour }n\ge 1.\end{aligned}\right.$$
 \par
 Montrer que : $(x_n \xrightarrow[n\to\infty]{} 0) \Leftrightarrow (y_n \xrightarrow[n\to\infty]{} 0)$.
+}
+\reponse{
+ \textbf{Sens direct.} Si $x_n\to0$, $y_n=x_n-\alpha x_{n-1}\to0$.
+
+ \textbf{Réciproque.} Supposons $y_n\to0$. Soit $\varepsilon>0$ et $N$ tel que $|y_n|\leq\varepsilon$ pour $n\geq N$. Comme $x_n=\alpha x_{n-1}+y_n$, on a $|x_n|\leq\alpha|x_{n-1}|+\varepsilon$ pour $n>N$. Par récurrence,
+ $$|x_n|\leq\alpha^{n-N}|x_N|+\varepsilon\left(1+\alpha+\dots+\alpha^{n-N-1}\right)\leq\alpha^{n-N}|x_N|+\frac{\varepsilon}{1-\alpha}.$$
+ Comme $\alpha^{n-N}\to0$, $|x_n|\leq\frac{2\varepsilon}{1-\alpha}$ pour $n$ assez grand. Donc $x_n\to0$.
 }
 }

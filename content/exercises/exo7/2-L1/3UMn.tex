@@ -2,10 +2,11 @@
 \exo7id{552}
 \titre{exo7 552}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite définie par une relation de récurrence}
 \cpge{mpsi-mp2i.nombres-reels-suites.c, pcsi.nombres-reels-suites.b, ptsi.nombres-reels-suites.b, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.h, pcsi.nombres-reels-suites.f, ptsi.nombres-reels-suites.f, mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a, bcpst1.suites-reelles-usuelles, bcpst1.suites-reelles, bcpst1.limites-continuite.a, bcpst1.limites-continuite.c, bcpst1.derivation.a}
@@ -22,5 +23,18 @@ suites~:
   u_{n+1} & = & \frac{u_n+2}{u_n+1}\\
   u_{n+1} & = & \frac{-1}{u_n+1}
 \end{eqnarray*}
+}
+\reponse{
+ \textbf{Première suite.} Les points fixes vérifient $z^2+3z+2=0$ : ce sont $-1$ et $-2$. Si $u_0=-2$, la suite est constante. Sinon, posons $w_n=\frac{u_n+1}{u_n+2}$. On a $u_{n+1}+1=\frac{2(u_n+1)}{u_n+4}$ et $u_{n+1}+2=\frac{3(u_n+2)}{u_n+4}$, donc $w_{n+1}=\frac23w_n$ et $w_n=\left(\frac23\right)^nw_0\to0$. Comme $u_n=\frac{2w_n-1}{1-w_n}$, $u_n\to-1$.
+
+ La suite est définie si $u_n$ ne vaut jamais $-4$, c'est-à-dire si $w_n\neq\frac32$, soit $w_0\neq\left(\frac32\right)^{m}$ pour tout $m\geq1$. Il faut donc exclure les valeurs $u_0=\dfrac{2\left(\frac32\right)^m-1}{1-\left(\frac32\right)^m}$, $m\geq1$.
+
+ \textbf{Deuxième suite.} Les points fixes sont $\pm\sqrt2$. Si $u_0=-\sqrt2$, la suite est constante. Sinon, posons $w_n=\frac{u_n-\sqrt2}{u_n+\sqrt2}$. On a $u_{n+1}\mp\sqrt2=\frac{(1\mp\sqrt2)(u_n\mp\sqrt2)}{u_n+1}$, donc $w_{n+1}=kw_n$ avec $k=\frac{1-\sqrt2}{1+\sqrt2}=-(3-2\sqrt2)$. Comme $|k|<1$, $w_n\to0$ et $u_n=\sqrt2\,\frac{1+w_n}{1-w_n}\to\sqrt2$.
+
+ Il faut exclure les cas où un terme vaut $-1$, c'est-à-dire $w_n=\frac1k$. Cela revient à exclure $w_0=k^{-m}$, soit $u_0=\sqrt2\,\frac{k^m+1}{k^m-1}$, $m\geq1$.
+
+ \textbf{Troisième suite.} Si $u_0\notin\{-1,0\}$,
+ $$u_1=\frac{-1}{u_0+1},\qquad u_2=\frac{-1}{u_1+1}=-\frac{u_0+1}{u_0},\qquad u_3=\frac{-1}{u_2+1}=u_0 .$$
+ La suite est périodique de période $3$ (pour $u_0=-1$ ou $u_0=0$, elle n'est pas définie). Elle converge si et seulement si elle est constante, soit $u_0^2+u_0+1=0$, c'est-à-dire $u_0=e^{\pm\frac{2i\pi}{3}}$. Sinon, elle diverge.
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{4709}
 \titre{exo7 4709}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-16}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite définie par une relation de récurrence}
 \cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, bcpst1.suites-reelles, bcpst1.suites-reelles-usuelles}
@@ -23,10 +24,20 @@ On suppose $u_0$ choisi de sorte que pour tout $n \in \N$, $u_n \ne 0$.
 }
 \begin{enumerate}
     \item \question{Quelles sont les limites possibles pour $(u_n)$ ?}
+    \reponse{
+     Supposons $u_n\to\ell$, avec $\ell$ réel. De $u_nu_{n+1}=au_n+b$ on tire, à la limite, $\ell^2=a\ell+b$. Les limites possibles sont donc les racines réelles de $x^2-ax-b=0$, c'est-à-dire $\frac{a\pm\sqrt{a^2+4b}}{2}$ si $a^2+4b\geq0$. Si $a^2+4b<0$, la suite diverge. (Une limite infinie est impossible, car $u_{n+1}=a+\frac{b}{u_n}$ tendrait vers $a$.)
+    }
     \item \question{On suppose que l'{\'e}quation $x^2 = ax + b$ poss{\`e}de deux racines r{\'e}elles
     $\alpha,\beta$ avec $|\alpha| > |\beta|$.
 
     {\'E}tudier la suite $(v_n) = \left(\frac{u_n-\alpha}{u_n-\beta}\right)$
     et en d{\'e}duire $\lim u_n$.}
+    \reponse{
+     On a $\alpha+\beta=a$ et $\alpha\beta=-b$. Donc
+     $$u_{n+1}-\alpha=\beta-\frac{\alpha\beta}{u_n}=\frac{\beta(u_n-\alpha)}{u_n},\qquad u_{n+1}-\beta=\alpha-\frac{\alpha\beta}{u_n}=\frac{\alpha(u_n-\beta)}{u_n}.$$
+     Si $u_0=\beta$, la suite est constante, de limite $\beta$. Sinon, $u_n\neq\beta$ pour tout $n$, et
+     $$v_{n+1}=\frac\beta\alpha v_n,\qquad\text{donc}\qquad v_n=\left(\frac\beta\alpha\right)^nv_0\to0,$$
+     car $|\beta|<|\alpha|$. Comme $u_n=\frac{\alpha-\beta v_n}{1-v_n}$, on obtient $\lim u_n=\alpha$.
+    }
 \end{enumerate}
 }

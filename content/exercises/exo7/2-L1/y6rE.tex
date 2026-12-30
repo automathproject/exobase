@@ -2,10 +2,11 @@
 \exo7id{1194}
 \titre{exo7 1194}
 \auteur{legall}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Convergence}
 \cpge{mpsi-mp2i.nombres-reels-suites.c, pcsi.nombres-reels-suites.b, ptsi.nombres-reels-suites.b, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.f, pcsi.nombres-reels-suites.e, ptsi.nombres-reels-suites.e, bcpst1.suites-reelles, mp-mpi.topologie-espaces-normes.b, pc.espaces-vectoriels-normes.b, psi.espaces-vectoriels-normes.b}
@@ -19,5 +20,12 @@ Soit $  (u_n)_{n\in { \Nn}}  $ une suite born\' ee de nombres r\' eels telle que
 $  \displaystyle{\lim _{n\rightarrow \infty }(u_{n+1}-u_{n})=0}  .$ Montrer que les valeurs
 d'adh\`erence
 de la suite $  (u_n)_{n\in { \Nn}}  $ forment un intervalle de $  { \Rr}  .$
+}
+\reponse{
+ Il s'agit de montrer que, si $a<b$ sont deux valeurs d'adhérence et si $c\in\left]a,b\right[$, alors $c$ est une valeur d'adhérence. (L'ensemble n'est pas vide, car la suite est bornée.)
+
+ Comme $a<c$ est une valeur d'adhérence, il y a une infinité d'indices $n$ tels que $u_n<c$. De même, il y en a une infinité tels que $u_n>c$. Il existe donc une infinité d'indices $n$ tels que $u_n\leq c<u_{n+1}$ : après chaque terme strictement inférieur à $c$, il y a plus loin un terme strictement supérieur, et la suite franchit $c$ entre les deux. Notons $n_1<n_2<\dots$ ces indices. Alors
+ $$0\leq c-u_{n_k}\leq u_{n_k+1}-u_{n_k}\to0,$$
+ donc $u_{n_k}\to c$. Ainsi $c$ est une valeur d'adhérence, et l'ensemble des valeurs d'adhérence est un intervalle.
 }
 }

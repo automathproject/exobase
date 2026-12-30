@@ -2,10 +2,11 @@
 \exo7id{517}
 \titre{exo7 517}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Convergence}
 \cpge{mpsi-mp2i.nombres-reels-suites.b, pcsi.nombres-reels-suites.a, ptsi.nombres-reels-suites.a, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.g, bcpst1.nombres-reels, bcpst1.suites-reelles}
@@ -20,6 +21,18 @@ Soit $A$ une partie born\'ee de $\Rr$ et $x$ un r\'eel.
 \begin{enumerate}
     \item \question{Montrer que $x = \sup (A)$ ssi ($x$ majore $A$ et il existe une suite
 $ (x_n)_{n \in \Nn}$ de A qui converge vers $x$).}
+    \reponse{
+     On suppose $A$ non vide.
+
+     \textbf{Sens direct.} Si $x=\sup(A)$, $x$ majore $A$. Pour tout $n\in\Nn$, $x-\frac{1}{n+1}$ n'est pas un majorant de $A$, donc il existe $x_n\in A$ tel que $x-\frac{1}{n+1}<x_n\leq x$. La suite $(x_n)$ converge vers $x$ par encadrement.
+
+     \textbf{Réciproque.} Soit $M$ un majorant de $A$. Pour tout $n$, $x_n\leq M$, donc $x=\lim x_n\leq M$. Ainsi $x$ est un majorant de $A$, inférieur ou égal à tous les autres : $x=\sup(A)$.
+    }
     \item \question{\'Enoncer un r\'esultat analogue pour $\inf (A)$.}
+    \reponse{
+     $x=\inf(A)$ si et seulement si $x$ minore $A$ et il existe une suite d'éléments de $A$ qui converge vers $x$.
+
+     On l'obtient en appliquant la question 1 à $-A=\{-a\ :\ a\in A\}$, car $\inf(A)=-\sup(-A)$.
+    }
 \end{enumerate}
 }

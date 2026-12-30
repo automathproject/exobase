@@ -2,10 +2,11 @@
 \exo7id{547}
 \titre{exo7 547}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite définie par une relation de récurrence}
 \cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, bcpst1.suites-reelles}
@@ -17,5 +18,16 @@
 \question{
 Étudier la suite définie par $u_0=0$ et 
 $u_{n+1}=-\frac{3}{13}u_n^2 -\frac{1}{9}u_n+3$ pour $n\geq 0$.
+}
+\reponse{
+ Posons $f(x)=3-\frac x9-\frac{3}{13}x^2$, strictement décroissante sur $\left[0,+\infty\right[$. On a $u_1=3$ et $u_2=f(3)=\frac{23}{39}\approx0{,}59$. L'intervalle $[0,3]$ est stable et $f\circ f$ y est croissante.
+
+ \textbf{Points fixes de} $f\circ f$. Si $y=f(x)$ et $x=f(y)$ avec $x\neq y$, en soustrayant et en divisant par $x-y$, $1=\frac19+\frac{3}{13}(x+y)$, donc $s=x+y=\frac{104}{27}$. En ajoutant, $s=6-\frac s9-\frac{3}{13}(s^2-2xy)$, d'où $xy=\frac{299}{81}$. Les deux nombres sont les solutions de $X^2-\frac{104}{27}X+\frac{299}{81}=0$ :
+ $$a=\frac{52-\sqrt{13}}{27}\approx1{,}792,\qquad b=\frac{52+\sqrt{13}}{27}\approx2{,}059 .$$
+ Le point fixe de $f$ est $c\approx1{,}928$, strictement compris entre $a$ et $b$.
+
+ \textbf{Conclusion.} Comme $u_0=0<u_2$ et $f\circ f$ est croissante, $(u_{2n})$ est croissante et majorée par $a$, qui est fixe par $f\circ f$. Elle converge vers le seul point fixe de $f\circ f$ dans $[0,a]$, donc vers $a$. Alors $u_{2n+1}=f(u_{2n})\to f(a)=b$. La suite $(u_n)$ \textbf{diverge}, avec deux valeurs d'adhérence $a$ et $b$.
+
+ \textbf{Remarque.} Au point fixe, $f'(c)\approx-1{,}001$ : ce point est très faiblement répulsif, et un calcul numérique des premiers termes peut laisser croire que la suite converge.
 }
 }

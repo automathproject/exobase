@@ -2,10 +2,11 @@
 \exo7id{1200}
 \titre{exo7 1200}
 \auteur{legall}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Convergence}
 \cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.a, pcsi.raisonnement-vocabulaire-ensembliste.c, ptsi.raisonnement-vocabulaire-ensembliste.c, bcpst1.suites-reelles}
@@ -23,6 +24,23 @@ e=\lim _{n \rightarrow \infty }u_n }  .$
     \item \question{Montrer que les suites $  (u_n)_{n\geq 1}  $ et $  (v_n)_{n\geq 1}  $
 sont adjacentes. En d\'eduire une valeur approch\'ee de $  e   $ \`a $  \displaystyle{\frac{1}{
 1000}}  .$}
+    \reponse{
+     \textbf{Remarque.} Avec une somme qui commence à $k=1$, la limite de $(u_n)$ est $e-1$. Pour que $e=\lim u_n$, il faut commencer à $k=0$ : on prend donc $u_n=\sum_{k=0}^{n}\frac{1}{k!}$. Cela ne change rien au raisonnement.
+
+     $(u_n)$ est strictement croissante, et $v_n-u_n=\frac{1}{n!n}\to0$. De plus
+     \begin{align*}
+     v_{n+1}-v_n&=\frac{1}{(n+1)!}+\frac{1}{(n+1)!(n+1)}-\frac{1}{n!n}\\
+     &=\frac{n(n+1)+n-(n+1)^2}{n(n+1)(n+1)!}=\frac{-1}{n(n+1)(n+1)!}<0,
+     \end{align*}
+     donc $(v_n)$ est strictement décroissante. Les suites sont adjacentes, et $u_n<e<v_n$ pour tout $n\geq1$.
+
+     \textbf{Valeur approchée.} Pour $n=6$, $v_6-u_6=\frac{1}{4320}<\frac{1}{1000}$. On a $u_6=\frac{1957}{720}\approx2{,}71806$ et $v_6\approx2{,}71829$. Donc $e\approx2{,}718$ à $\frac{1}{1000}$ près.
+    }
     \item \question{D\'emontrer que $  e  $ est irrationnel.}
+    \reponse{
+     Supposons $e=\frac pq$ avec $p,q\in\Nn^*$. D'après la question 1, $u_q<e<u_q+\frac{1}{q!q}$. En multipliant par $q!$,
+     $$q!u_q<q!\,\frac pq<q!u_q+\frac1q .$$
+     Or $q!u_q=\sum_{k=0}^{q}\frac{q!}{k!}$ est un entier, et $q!\frac pq=(q-1)!p$ aussi. Il y aurait un entier strictement compris entre $q!u_q$ et $q!u_q+1$ : c'est absurde. Donc $e$ est irrationnel.
+    }
 \end{enumerate}
 }

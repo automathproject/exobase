@@ -2,10 +2,11 @@
 \exo7id{1906}
 \titre{exo7 1906}
 \auteur{maillot}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite dans Rn}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.f, pcsi.nombres-reels-suites.e, ptsi.nombres-reels-suites.e, mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, bcpst1.suites-reelles, bcpst1.limites-continuite.a, bcpst1.limites-continuite.c}
@@ -22,5 +23,12 @@ $$x_{n+1}=f(x_n).$$
 
 Indication: montrer que  $||x_n-x_{n+1}||\rightarrow 0$ mais que
 $x_n$ ne converge pas.
+}
+\reponse{
+ \textbf{$|x_n-x_{n+1}|\to0$} : comme $\cos$ est $1$-lipschitzienne, $|x_n-x_{n+1}|\leq|s_n-s_{n+1}|=\frac{1}{n+1}$.
+
+ \textbf{$(x_n)$ ne converge pas.} On sait que $s_n\to+\infty$. Pour tout entier $p\geq1$, soit $n$ le plus petit indice tel que $s_n\geq p\pi$. Alors $0\leq s_n-p\pi\leq\frac1n$. Pour $p$ pair, puis pour $p$ impair, on obtient deux suites extraites de $(x_n)$ qui tendent vers $1$ et vers $-1$.
+
+ \textbf{Conclusion.} Supposons qu'il existe $f$ continue telle que $x_{n+1}=f(x_n)$. La suite $(x_n)$ est bornée et $|x_n-x_{n+1}|\to0$. D'après l'exercice précédent, elle convergerait : c'est absurde. Donc il n'existe pas de telle fonction.
 }
 }

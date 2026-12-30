@@ -2,10 +2,11 @@
 \exo7id{541}
 \titre{exo7 541}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite définie par une relation de récurrence}
 \cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, bcpst1.suites-reelles}
@@ -20,8 +21,22 @@ les cas suivants~:
 }
 \begin{enumerate}
     \item \question{$u_0=-4$.}
+    \reponse{
+     Posons $f(x)=1+\frac{x^3}{10}$, strictement croissante, et $g(x)=10\left(f(x)-x\right)=x^3-10x+10$. On a $g(-4)=-14$, $g(-3)=13$, $g(1)=1$, $g(2)=-2$ et $g(3)=7$. Donc $g$, de degré $3$, a exactement trois racines : $a\in\left]-4,-3\right[$, $b\in\left]1,2\right[$ et $c\in\left]2,3\right[$, soit $a\approx-3{,}577$, $b\approx1{,}153$ et $c\approx2{,}424$. Ce sont les points fixes de $f$. On a $g<0$ sur $\left]-\infty,a\right[$ et $\left]b,c\right[$, et $g>0$ sur $\left]a,b\right[$ et $\left]c,+\infty\right[$. Comme $f$ est croissante, chacun de ces intervalles est stable.
+
+     Pour $u_0=-4<a$, la suite est décroissante. Elle ne peut pas converger, car il n'y a pas de point fixe inférieur à $-4$. Donc $u_n\to-\infty$.
+    }
     \item \question{$u_0=-2$.}
+    \reponse{
+     $-2\in\left]a,b\right[$, où $g>0$. La suite est croissante et majorée par $b$ : elle converge vers $b\approx1{,}153$.
+    }
     \item \question{$u_0=2$.}
+    \reponse{
+     $2\in\left]b,c\right[$, où $g<0$. La suite est décroissante et minorée par $b$ : elle converge vers $b\approx1{,}153$.
+    }
     \item \question{$u_0=3$.}
+    \reponse{
+     $3\in\left]c,+\infty\right[$, où $g>0$. La suite est croissante, et il n'y a pas de point fixe supérieur à $3$. Donc $u_n\to+\infty$.
+    }
 \end{enumerate}
 }

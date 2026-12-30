@@ -2,10 +2,11 @@
 \exo7id{601}
 \titre{exo7 601}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite récurrente linéaire}
 \cpge{mpsi-mp2i.nombres-reels-suites.c, pcsi.nombres-reels-suites.b, ptsi.nombres-reels-suites.b, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c, bcpst1.suites-reelles, bcpst1.limites-continuite.b}
@@ -19,5 +20,24 @@ Soit $(u_{n})_{n\in \Nn}$ la suite d\'{e}finie par $u_{n+1}=u_{n}+u_{n}^{2}. $
 L'\'{e}tudier et, en utilisant $v_{n}=\frac{1}{u_{n}},$ en donner un
 \'{e}quivalent dans le cas $u_{0}\in ]-1;0]$. Que dire dans le cas $u_{0}\in
 ]0;\infty [$ ? (On \'{e}tudiera $v_{n}=\frac{\ln (u_{n})}{2^{n}}$.)
+}
+\reponse{
+ $u_{n+1}-u_n=u_n^2\geq0$ : la suite est croissante. Une limite finie $\ell$ vérifie $\ell=\ell+\ell^2$, donc $\ell=0$.
+ \begin{itemize}
+ \item Si $u_0>0$, la limite ne peut pas être $0$, donc $u_n\to+\infty$.
+ \item Si $u_0<-1$, $u_1=u_0(1+u_0)>0$, donc $u_n\to+\infty$.
+ \item Si $u_0=-1$ ou $u_0=0$, $u_n=0$ pour $n\geq1$.
+ \item Si $-1<u_0<0$, $u_1=u_0(1+u_0)\in\left]-1,0\right[$, et par récurrence $u_n\in\left]-1,0\right[$. La suite est croissante et majorée par $0$, donc $u_n\to0$.
+ \end{itemize}
+
+ \textbf{Équivalent pour} $u_0\in\left]-1,0\right[$. Avec $v_n=\frac{1}{u_n}$,
+ $$v_{n+1}-v_n=\frac{1}{u_n(1+u_n)}-\frac{1}{u_n}=\frac{-1}{1+u_n}\to-1 .$$
+ D'après le théorème de Cesàro, $v_n\sim-n$, donc $u_n\sim-\dfrac1n$.
+
+ \textbf{Cas} $u_0>0$. Posons $v_n=\frac{\ln u_n}{2^n}$. Comme $u_{n+1}=u_n^2\left(1+\frac{1}{u_n}\right)$,
+ $$v_{n+1}-v_n=\frac{1}{2^{n+1}}\ln\left(1+\frac{1}{u_n}\right).$$
+ Comme $u_n\geq u_0$, ces différences sont positives et majorées par $\frac{C}{2^{n+1}}$ avec $C=\ln\left(1+\frac{1}{u_0}\right)$. Donc $(v_n)$ est croissante et majorée : elle converge vers un réel $\alpha$. De plus $\alpha>0$, car $u_n>1$, donc $v_n>0$, à partir d'un certain rang. En sommant les différences à partir du rang $n$,
+ $$0\leq\alpha-v_n\leq\ln\left(1+\frac{1}{u_n}\right)\sum_{k=n}^{+\infty}\frac{1}{2^{k+1}}=\frac{1}{2^n}\ln\left(1+\frac{1}{u_n}\right).$$
+ Donc $0\leq2^n\alpha-\ln u_n\leq\ln\left(1+\frac{1}{u_n}\right)\to0$, et $u_n\sim e^{\alpha2^n}$. La croissance est doublement exponentielle.
 }
 }

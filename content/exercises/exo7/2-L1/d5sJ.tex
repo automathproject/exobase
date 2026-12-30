@@ -2,10 +2,11 @@
 \exo7id{4668}
 \titre{exo7 4668}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-16}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Convergence}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.calcul-algebrique-trigonometrie.c, pcsi.calcul-algebrique-trigonometrie.c, ptsi.calcul-algebrique-trigonometrie.c, bcpst1.suites-reelles}
@@ -17,5 +18,10 @@
 \question{
 Soit $(u_n)$ une suite r{\'e}elle convergeant vers $\ell \in \R$.
 La suite $([u_n])$ est-elle convergente ?
+}
+\reponse{
+ \textbf{Si $\ell$ n'est pas entier}, posons $m=[\ell]$, donc $m<\ell<m+1$. À partir d'un certain rang, $m<u_n<m+1$ et $[u_n]=m$. La suite converge vers $[\ell]$.
+
+ \textbf{Si $\ell$ est entier}, à partir d'un certain rang $\ell-1<u_n<\ell+1$, donc $[u_n]$ vaut $\ell$ si $u_n\geq\ell$ et $\ell-1$ si $u_n<\ell$. La suite $([u_n])$ converge si et seulement si $u_n-\ell$ garde un signe constant (au sens $u_n\geq\ell$ pour tout $n$ assez grand, ou $u_n<\ell$ pour tout $n$ assez grand). Elle peut donc diverger : pour $u_n=\frac{(-1)^n}{n}$, $\ell=0$, et $[u_n]$ vaut alternativement $0$ et $-1$.
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{593}
 \titre{exo7 593}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite récurrente linéaire}
 \cpge{mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c, bcpst1.limites-continuite.b}
@@ -17,5 +18,11 @@
 \question{
 Que penser-vous de l'\'enonc\'e suivant : si $ (u_n) \sim (v_n)$ alors $ (e^{u_n})
 \sim (e^{v_n})$. Donner un \'enonc\'e correct.
+}
+\reponse{
+ L'énoncé est \textbf{faux}. Pour $u_n=n+1$ et $v_n=n$, $u_n\sim v_n$, mais $\frac{e^{u_n}}{e^{v_n}}=e$ ne tend pas vers $1$.
+
+ \textbf{Énoncé correct.} $\frac{e^{u_n}}{e^{v_n}}=e^{u_n-v_n}$ tend vers $1$ si et seulement si $u_n-v_n\to0$. Donc
+ $$e^{u_n}\sim e^{v_n}\iff\lim_{n\to\infty}(u_n-v_n)=0 .$$
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{553}
 \titre{exo7 553}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite définie par une relation de récurrence}
 \cpge{mpsi-mp2i.nombres-reels-suites.c, pcsi.nombres-reels-suites.b, ptsi.nombres-reels-suites.b, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, bcpst1.suites-reelles, bcpst1.limites-continuite.c}
@@ -22,16 +23,41 @@ vraies ou fausses~:
 }
 \begin{enumerate}
     \item \question{Si $f$ est croissante, alors $(u_n)$ est croissante.}
+    \reponse{
+     \textbf{Faux.} Pour $f(x)=\frac x2$, croissante, et $a=1$, $u_n=\frac{1}{2^n}$ est décroissante. (Si $f$ est croissante, $(u_n)$ est monotone, mais son sens dépend du signe de $u_1-u_0$.)
+    }
     \item \question{Si $(u_n)$ est croissante, alors $f$ est 
 croissante.}
+    \reponse{
+     \textbf{Faux.} Pour $f(x)=1-x$ et $a=\frac12$, la suite est constante, donc croissante au sens large, alors que $f$ est décroissante. Même avec une suite strictement croissante, on n'a d'information sur $f$ qu'aux points $u_n$ : $f$ peut être quelconque ailleurs.
+    }
     \item \question{Si $(u_n)$ est croissante et $f$ monotone, alors $f$ est 
 croissante.}
+    \reponse{
+     \textbf{Faux} au sens large : l'exemple précédent, où $f$ est monotone décroissante et $(u_n)$ constante, le montre.
+
+     C'est \textbf{vrai} si $(u_n)$ est strictement croissante : $u_0<u_1$ et $f(u_0)=u_1<u_2=f(u_1)$, donc $f$, qui est monotone, est croissante.
+    }
     \item \question{Si $(u_n)$ converge vers une limite~$l$, alors $l$ est point fixe 
 de~$f$.}
+    \reponse{
+     \textbf{Faux} si $f$ n'est pas continue en $l$. Soit $f(x)=\frac x2$ pour $x>0$ et $f(0)=1$. Pour $a=1$, $u_n=\frac{1}{2^n}\to0$, mais $f(0)=1\neq0$.
+
+     C'est vrai si $f$ est continue en $l$ : on passe à la limite dans $u_{n+1}=f(u_n)$.
+    }
     \item \question{Si $f$ est dérivable, alors $(u_n)$ est bornée.}
+    \reponse{
+     \textbf{Vrai}, et la dérivabilité n'y est pour rien : $f$ est à valeurs dans $[0,1]$, donc $u_n\in[0,1]$ pour tout $n$.
+    }
     \item \question{Si le graphe de~$f$ est au dessus de la droite d'équation $y=x$, 
 alors $(u_n)$ est croissante.}
+    \reponse{
+     \textbf{Vrai.} L'hypothèse signifie que $f(x)\geq x$ pour tout $x\in[0,1]$. Donc $u_{n+1}=f(u_n)\geq u_n$ pour tout $n$.
+    }
     \item \question{Si $(u_n)$ converge vers un point fixe~$l$ de~$f$, alors $f$ est 
 continue en~$l$.}
+    \reponse{
+     \textbf{Faux.} Soit $f\left(\frac12\right)=\frac12$ et $f(x)=0$ pour $x\neq\frac12$. Pour $a=\frac12$, la suite est constante et converge vers le point fixe $\frac12$, mais $f$ n'est pas continue en ce point.
+    }
 \end{enumerate}
 }

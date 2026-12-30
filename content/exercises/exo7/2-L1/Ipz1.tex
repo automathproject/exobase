@@ -2,10 +2,11 @@
 \exo7id{4685}
 \titre{exo7 4685}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-16}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Convergence}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, bcpst1.suites-reelles}
@@ -18,5 +19,10 @@
 Soient $(a_n)$, $(b_n)$ deux suites convergeant vers $a,b$.
 Montrer que $\frac {a_0b_n + a_1b_{n-1} + \dots + a_nb_0}{n+1}
 \xrightarrow[n\to\infty]{} ab$.
+}
+\reponse{
+ Soit $M$ un majorant de $|b_n|$ (une suite convergente est bornée). On écrit $a_kb_{n-k}-ab=(a_k-a)b_{n-k}+a(b_{n-k}-b)$. Donc
+ $$\left|\frac{1}{n+1}\sum_{k=0}^{n}a_kb_{n-k}-ab\right|\leq\frac{M}{n+1}\sum_{k=0}^{n}|a_k-a|+\frac{|a|}{n+1}\sum_{k=0}^{n}|b_k-b|$$
+ (dans la seconde somme, on a remplacé $n-k$ par $k$). Comme $|a_k-a|\to0$ et $|b_k-b|\to0$, leurs moyennes tendent vers $0$ d'après le théorème de Cesàro. D'où le résultat.
 }
 }

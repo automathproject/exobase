@@ -2,10 +2,11 @@
 \exo7id{1199}
 \titre{exo7 1199}
 \auteur{legall}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Convergence}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c, bcpst1.suites-reelles}
@@ -21,13 +22,35 @@ Soit $  (u_n)_{n\in { \Nn}}  $ une suite de nombres r\'eels et $
 \begin{enumerate}
     \item \question{Montrer que si $  (u_n)_{n\geq 1}  $ converge vers $  \ell   ,$ alors
 $  (v_n)_{n\geq 1}  $ converge vers $  \ell   .$ La r\'eciproque est elle vraie~?}
+    \reponse{
+     Soit $\varepsilon>0$ et $N$ tel que $|u_k-\ell|\leq\frac\varepsilon2$ pour $k>N$. Posons $C=\sum_{k=1}^{N}|u_k-\ell|$. Pour $n>N$,
+     $$|v_n-\ell|=\left|\frac1n\sum_{k=1}^{n}(u_k-\ell)\right|\leq\frac Cn+\frac{n-N}{n}\times\frac\varepsilon2\leq\frac Cn+\frac\varepsilon2,$$
+     et le second membre est inférieur à $\varepsilon$ pour $n\geq\frac{2C}{\varepsilon}$. Donc $v_n\to\ell$.
+
+     \textbf{La réciproque est fausse} : pour $u_n=(-1)^n$, $|v_n|\leq\frac1n\to0$, mais $(u_n)$ diverge.
+    }
     \item \question{Calculer $  \displaystyle{ \lim_{n \rightarrow +\infty } \sum _{k=1}^n \frac{k+1 }{ 2nk+k}}  .$}
+    \reponse{
+     On factorise : $\frac{k+1}{2nk+k}=\frac{1}{2n+1}\times\frac{k+1}{k}=\frac{1}{2n+1}\left(1+\frac1k\right)$. Donc
+     $$\sum_{k=1}^{n}\frac{k+1}{2nk+k}=\frac{n}{2n+1}\times\frac1n\sum_{k=1}^{n}\left(1+\frac1k\right).$$
+     Comme $1+\frac1k\to1$, la moyenne tend vers $1$ d'après la question 1. La limite cherchée est $\frac12$.
+    }
     \item \question{Soit $  (a_n)_{n\geq 0}  $ une suite telle que
 $  \displaystyle{ \lim_{n\rightarrow +\infty}(a_{n+1}-a_n)=\ell }  .$ Prouver que $
 \displaystyle{\lim_{n\rightarrow +\infty}\frac{a_n}{ n}=\ell}  .$}
+    \reponse{
+     Posons $u_k=a_k-a_{k-1}$ pour $k\geq1$. Alors $u_k\to\ell$ et $\frac{u_1+\dots+u_n}{n}=\frac{a_n-a_0}{n}$. D'après la question 1, $\frac{a_n-a_0}{n}\to\ell$, et comme $\frac{a_0}{n}\to0$, $\frac{a_n}{n}\to\ell$.
+    }
     \item \question{Soit $  (u_n)_{n\geq 1}  $ une suite strictement positive telle
 que $  \displaystyle{\lim_{n\rightarrow
 +\infty}\frac{u_{n+1}}{ u_n}=\ell}  .$ D\'emontrer que
 $  \displaystyle{\lim_{n\rightarrow +\infty}(u_n)^{1/n} =\ell }  .$}
+    \reponse{
+     Posons $a_n=\ln u_n$. Alors $a_{n+1}-a_n=\ln\frac{u_{n+1}}{u_n}$.
+
+     \textbf{Si $\ell>0$}, $a_{n+1}-a_n\to\ln\ell$, donc $\frac{\ln u_n}{n}\to\ln\ell$ d'après la question 3 et, par continuité de l'exponentielle, $(u_n)^{1/n}\to\ell$.
+
+     \textbf{Si $\ell=0$}, $a_{n+1}-a_n\to-\infty$. Le théorème de Cesàro est encore vrai pour une limite infinie : pour tout $A>0$, $a_{n+1}-a_n\leq-2A$ à partir d'un rang $N$, donc $a_n\leq a_N-2A(n-N)$ et $\frac{a_n}{n}\leq-A$ pour $n$ assez grand. Donc $\frac{\ln u_n}{n}\to-\infty$ et $(u_n)^{1/n}\to0$.
+    }
 \end{enumerate}
 }

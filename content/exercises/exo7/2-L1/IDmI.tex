@@ -2,10 +2,11 @@
 \exo7id{4679}
 \titre{exo7 4679}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-16}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Convergence}
 \cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.procedes-sommatoires-discrets.b, pcsi.series-numeriques.b, ptsi.series-numeriques.b, bcpst1.suites-reelles}
@@ -18,6 +19,20 @@
     \item \question{On pose $u_n = \frac 1{0!} + \frac 1{1!} + \dots + \frac 1{n!}$.
   }
     \item \question{Montrer que la suite $(u_n)$ est convergente.}
+    \reponse{
+     La suite est croissante, car $u_{n+1}-u_n=\frac{1}{(n+1)!}>0$. Pour $k\geq1$, $k!\geq2^{k-1}$, donc
+     $$u_n\leq1+\sum_{k=1}^{n}\frac{1}{2^{k-1}}=1+2\left(1-\frac{1}{2^n}\right)<3 .$$
+     Croissante et majorée, la suite converge.
+    }
     \item \question{Calculer le nombre $e = \lim_{n\to\infty}u_n$ {\`a} $10^{-7}$ pr{\`e}s.}
+    \reponse{
+     \textbf{Majoration de l'erreur.} Pour $p>n$,
+     $$u_p-u_n=\frac{1}{(n+1)!}\left(1+\frac{1}{n+2}+\dots+\frac{1}{(n+2)\cdots p}\right)\leq\frac{1}{(n+1)!}\sum_{j=0}^{+\infty}\frac{1}{(n+1)^j}=\frac{1}{n\times n!}.$$
+     En faisant tendre $p$ vers $+\infty$, $0\leq e-u_n\leq\frac{1}{n\times n!}$.
+
+     \textbf{Calcul.} Pour $n=10$, $\frac{1}{10\times10!}<2{,}8\times10^{-8}$, ce qui suffit. On trouve $u_{10}=2{,}718\,281\,801\ldots$, donc
+     $$2{,}718\,281\,80<e<2{,}718\,281\,83 .$$
+     À $10^{-7}$ près, $e\approx2{,}718\,281\,8$.
+    }
 \end{enumerate}
 }

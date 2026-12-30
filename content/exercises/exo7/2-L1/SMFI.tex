@@ -2,10 +2,11 @@
 \exo7id{546}
 \titre{exo7 546}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite définie par une relation de récurrence}
 \cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.nombres-reels-suites.f, pcsi.nombres-reels-suites.e, ptsi.nombres-reels-suites.e, bcpst1.suites-reelles}
@@ -17,5 +18,14 @@
 \question{
 Étudier la suite définie par $u_0=0$ et 
 $u_{n+1}=\frac{-u_n^2-u_n+24}{6}$ pour $n\geq 0$.
+}
+\reponse{
+ Posons $f(x)=\frac{24-x-x^2}{6}$. Sur $\left[0,+\infty\right[$, $f$ est strictement décroissante. On calcule $u_1=4$ et $u_2=\frac23$. L'intervalle $[0,4]$ est stable, car $f([0,4])=\left[\frac23,4\right]$. Donc $f\circ f$ est croissante sur $[0,4]$.
+
+ \textbf{Points fixes de} $f$ dans $[0,4]$ : $x^2+7x-24=0$, soit $c=\frac{-7+\sqrt{145}}{2}\approx2{,}52$.
+
+ \textbf{Points fixes de} $f\circ f$. Soit $y=f(x)$ et $x=f(y)$ avec $x\neq y$. En soustrayant, $6(y-x)=(y-x)(1+x+y)$, donc $x+y=5$. En ajoutant, $6(x+y)=48-(x+y)-(x^2+y^2)$, donc $x^2+y^2=13$ et $xy=6$. On trouve $\{x,y\}=\{2,3\}$, et en effet $f(2)=3$, $f(3)=2$. Les points fixes de $f\circ f$ dans $[0,4]$ sont $2$, $c$ et $3$.
+
+ \textbf{Conclusion.} $u_0=0<u_2=\frac23$ et $f\circ f$ est croissante, donc $(u_{2n})$ est croissante. Elle est majorée par $2$, car $f\circ f(2)=2$. Elle converge vers un point fixe de $f\circ f$ dans $[0,2]$, donc vers $2$. Par continuité, $u_{2n+1}=f(u_{2n})\to f(2)=3$. La suite $(u_n)$ \textbf{diverge} : elle a deux valeurs d'adhérence, $2$ et $3$.
 }
 }

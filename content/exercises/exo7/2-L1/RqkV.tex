@@ -2,10 +2,11 @@
 \exo7id{560}
 \titre{exo7 560}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite définie par une relation de récurrence}
 \cpge{mpsi-mp2i.nombres-reels-suites.c, pcsi.nombres-reels-suites.b, ptsi.nombres-reels-suites.b, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, bcpst1.logique-ensembles-raisonnement.c, bcpst1.suites-reelles}
@@ -20,12 +21,25 @@ $$x_0=1 \quad\mbox{et} \quad x_{n+1}= \sqrt{2x_n+1}.$$
 }
 \begin{enumerate}
     \item \question{Montrer que $x_n$ est supérieur ou égal à~$1$ pour tout~$n$.}
+    \reponse{
+     Par récurrence : $x_0=1$, et si $x_n\geq1$, $x_{n+1}=\sqrt{2x_n+1}\geq\sqrt3\geq1$.
+    }
     \item \question{Montrer que si $(x_n)$ converge, sa limite $l$ vérifie
 $$l= \sqrt{2l+1}.$$}
+    \reponse{
+     Si $x_n\to l$, alors $x_{n+1}\to l$ et, comme la fonction $x\mapsto\sqrt{2x+1}$ est continue sur $\left[1,+\infty\right[$, $\sqrt{2x_n+1}\to\sqrt{2l+1}$. Par unicité de la limite, $l=\sqrt{2l+1}$.
+    }
     \item \question{$l$ étant définie par l'égalité de 2), est-il
 possible de trouver $k\in\mathopen]0,1\mathclose[$ tel que
 $$\vert x_n-l\vert \leq k \vert x_{n-1}-l\vert.$$
 Si oui en déduire que $\vert x_n-l\vert \leq k^n \vert x_0-l\vert$.
 Conclure.}
+    \reponse{
+     L'égalité $l=\sqrt{2l+1}$ donne $l^2-2l-1=0$ avec $l\geq0$, donc $l=1+\sqrt2$. Pour $n\geq1$,
+     $$|x_n-l|=\left|\sqrt{2x_{n-1}+1}-\sqrt{2l+1}\right|=\frac{2|x_{n-1}-l|}{x_n+l}\leq\frac{2}{1+l}|x_{n-1}-l|,$$
+     car $x_n\geq1$. On peut donc prendre $k=\frac{2}{1+l}=\frac{2}{2+\sqrt2}=2-\sqrt2\approx0{,}59$, qui est bien dans $\left]0,1\right[$.
+
+     Par récurrence, $|x_n-l|\leq k^n|x_0-l|$. Comme $k^n\to0$, la suite $(x_n)$ converge vers $l=1+\sqrt2$.
+    }
 \end{enumerate}
 }

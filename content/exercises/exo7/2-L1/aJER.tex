@@ -2,6 +2,7 @@
 \exo7id{1202}
 \titre{exo7 1202}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
@@ -22,11 +23,12 @@ strictement positifs et $u_{n + 1}
 \begin{enumerate}
     \item \question{Montrer que $\lim (\dfrac{u_{n + 1}}{u_n})$ existe et la d\'eterminer. Que
 remarquez-vous ?}
-    \item \question{Soit $a_n = \dfrac{u_{n + 1}}{u_n}$. Exprimer $a_{n + 1}$ en fonction de $a_n$.}
-    \item \question{Montrer que $a_{2n}$ et $a_{2n + 1}$ sont adjacentes.}
-    \item \question{D\'eterminer un rationnel $r$ tel que $\left|r-\frac{1 + \sqrt 5}2\right|< 10^{-3}$.}
-\reponse{
-L'équation caractéristique est :
+    \reponse{
+L'équation caractéristique $r^2-r-1=0$ a pour racines $\lambda=\frac{1-\sqrt5}{2}$ et $\mu=\frac{1+\sqrt5}{2}$, donc $u_n=\alpha\lambda^n+\beta\mu^n$. Les conditions initiales donnent $\beta=\frac{u_1-\lambda u_0}{\mu-\lambda}$, qui est strictement positif, car $\lambda<0$, $u_0>0$ et $u_1>0$. Comme $\left|\frac\lambda\mu\right|<1$,
+$$\frac{u_{n+1}}{u_n}=\frac{\alpha\lambda^{n+1}+\beta\mu^{n+1}}{\alpha\lambda^n+\beta\mu^n}=\frac{\alpha\lambda\left(\frac\lambda\mu\right)^n+\beta\mu}{\alpha\left(\frac\lambda\mu\right)^n+\beta}\to\mu=\frac{1+\sqrt5}{2}.$$
+La limite est le nombre d'or. On remarque qu'elle ne dépend pas de $u_0$ et $u_1$.
+
+\textbf{Détail du calcul dans le cas $u_0=u_1=1$ (suite de Fibonacci).} L'équation caractéristique est :
 $$r^2-r-1=0$$
 dont les solution sont $\lambda = \frac{1-\sqrt5}{2}$ et $\mu =
 \frac{1+\sqrt5}{2}$. Donc $u_n$ est de la forme
@@ -41,6 +43,24 @@ obtenons $\alpha = \frac{1}{\sqrt5}\frac{\sqrt5-1}{2}=
 \frac{1}{\sqrt5}\frac{1+\sqrt5}{2}= \frac{1}{\sqrt5}(\mu)$. Nous
 écrivons donc pour finir :
 $$u_n = \frac{1}{\sqrt5}\big( \mu^{n+1}-\lambda^{n+1}\big).$$
-}
+    }
+    \item \question{Soit $a_n = \dfrac{u_{n + 1}}{u_n}$. Exprimer $a_{n + 1}$ en fonction de $a_n$.}
+    \reponse{
+Tous les termes sont strictement positifs, donc $a_{n+1}=\frac{u_{n+2}}{u_{n+1}}=\frac{u_{n+1}+u_n}{u_{n+1}}=1+\frac{1}{a_n}$.
+    }
+    \item \question{Montrer que $a_{2n}$ et $a_{2n + 1}$ sont adjacentes.}
+    \reponse{
+Soit $g(x)=1+\frac1x$, strictement décroissante sur $\left]0,+\infty\right[$, de point fixe $\mu$. Alors $g\circ g$ est croissante et
+$$g(g(x))-x=\frac{2x+1}{x+1}-x=-\frac{x^2-x-1}{x+1},$$
+qui est positif si $0<x<\mu$ et négatif si $x>\mu$.
+
+Si $a_0<\mu$, par récurrence $a_{2n}<\mu<a_{2n+1}$, donc $(a_{2n})$ est croissante et $(a_{2n+1})$ est décroissante. Si $a_0>\mu$, c'est l'inverse. (Si $a_0=\mu$, les deux suites sont constantes.) D'après la question 1, $a_{2n+1}-a_{2n}\to\mu-\mu=0$. Les deux suites sont adjacentes.
+    }
+    \item \question{D\'eterminer un rationnel $r$ tel que $\left|r-\frac{1 + \sqrt 5}2\right|< 10^{-3}$.}
+    \reponse{
+Prenons $u_0=u_1=1$ : la suite est $1,1,2,3,5,8,13,21,34,55,89,\dots$ D'après la question 3, $\frac{1+\sqrt5}{2}$ est compris entre deux quotients consécutifs. Or
+$$\left|\frac{89}{55}-\frac{55}{34}\right|=\frac{|89\times34-55^2|}{55\times34}=\frac{1}{1870}<10^{-3}.$$
+Donc $r=\dfrac{55}{34}\approx1{,}6176$ convient.
+    }
 \end{enumerate}
 }

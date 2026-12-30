@@ -2,10 +2,11 @@
 \exo7id{599}
 \titre{exo7 599}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite récurrente linéaire}
 \cpge{mpsi-mp2i.nombres-reels-suites.c, pcsi.nombres-reels-suites.b, ptsi.nombres-reels-suites.b, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c, bcpst1.suites-reelles}
@@ -21,6 +22,20 @@ $\lim\limits_{n\rightarrow \infty }u_{n}=l$) :
 \begin{enumerate}
     \item \question{dans le cas o\`{u} $\lim\limits_{n\rightarrow \infty }v_{n}=l $ et
 $$u_{n+1}-u_{n}=O(\frac{1}{n}),$$}
+    \reponse{
+     On note $v_n=\frac{u_1+\dots+u_n}{n}$. Quitte à retrancher $l$, on suppose $l=0$. Il existe $C>0$ tel que $|u_{k+1}-u_k|\leq\frac Ck$ pour tout $k\geq1$. Donc, pour $k>n$, $|u_k-u_n|\leq\frac{C(k-n)}{n}$.
+
+     Soit $m>n$. On écrit
+     $$mv_m-nv_n=\sum_{k=n+1}^{m}u_k=(m-n)u_n+\sum_{k=n+1}^{m}(u_k-u_n),$$
+     donc
+     $$|u_n|\leq\frac{m|v_m|+n|v_n|}{m-n}+\frac{C(m-n)}{n}.$$
+     Soit $\delta\in\left]0,1\right]$, et $m=n+E(\delta n)$. Pour $n\geq\frac2\delta$, $\frac{\delta n}{2}\leq m-n\leq\delta n$ et $m\leq2n$. En notant $\varepsilon_n=\sup_{k\geq n}|v_k|$, qui tend vers $0$,
+     $$|u_n|\leq\frac{3n\varepsilon_n}{\delta n/2}+C\delta=\frac{6\varepsilon_n}{\delta}+C\delta .$$
+     Soit $\varepsilon>0$. On choisit $\delta$ tel que $C\delta\leq\frac\varepsilon2$, puis $N$ tel que $\frac{6\varepsilon_n}{\delta}\leq\frac\varepsilon2$ pour $n\geq N$. Alors $|u_n|\leq\varepsilon$ pour $n$ assez grand, donc $u_n\to0$.
+    }
     \item \question{dans le cas o\`{u} $(u_{n})_{n\in \Nn}$ est croissante.}
+    \reponse{
+     Si $(u_n)$ est croissante, elle a une limite $L$, finie ou égale à $+\infty$. D'après le théorème de Cesàro (vrai aussi pour une limite infinie), $v_n\to L$. Par unicité de la limite, $L=l$. Donc $u_n\to l$.
+    }
 \end{enumerate}
 }

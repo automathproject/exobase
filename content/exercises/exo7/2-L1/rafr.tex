@@ -2,6 +2,7 @@
 \exo7id{4680}
 \titre{exo7 4680}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-16}
 \isIndication{false}
@@ -20,13 +21,27 @@ On pose $u_n = \frac {1\times 3\times 5 \times \dots \times (2n-1)}
 }
 \begin{enumerate}
     \item \question{Exprimer $u_n$ {\`a} l'aide de factorielles.}
+    \reponse{
+$u_n = \frac {(2n)!}{4^n(n!)^2}$.
+
+En effet, on multiplie le numérateur et le dénominateur par $2\times4\times\dots\times(2n)=2^nn!$. Le numérateur devient $(2n)!$ et le dénominateur $\left(2^nn!\right)^2=4^n(n!)^2$.
+    }
     \item \question{Montrer que la suite $(u_n)$ est convergente.}
+    \reponse{
+$u_n>0$ et $\frac{u_{n+1}}{u_n}=\frac{2n+1}{2n+2}<1$. La suite est décroissante et minorée par $0$ : elle converge.
+    }
     \item \question{Soit $v_n = (n+1)u_n^2$. Montrer que la suite $(v_n)$ converge.
     Que pouvez-vous en d{\'e}duire pour $\lim_{n\to\infty}u_n$ ?}
+    \reponse{
+$$\frac{v_{n+1}}{v_n}=\frac{n+2}{n+1}\left(\frac{2n+1}{2n+2}\right)^2=\frac{(n+2)(2n+1)^2}{4(n+1)^3}=\frac{4n^3+12n^2+9n+2}{4n^3+12n^2+12n+4}<1 .$$
+La suite $(v_n)$ est décroissante et positive, donc elle converge. Par conséquent $u_n^2=\frac{v_n}{n+1}\to0$, et $\lim_{n\to\infty}u_n=0$.
+    }
     \item \question{On note $\alpha = \lim_{n\to\infty}v_n$. En {\'e}tudiant la suite $(nu_n^2)$,
     montrer que $\alpha > 0$.}
-\reponse{
-$u_n = \frac {(2n)!}{4^n(n!)^2}$.
-}
+    \reponse{
+Posons $w_n=nu_n^2$ pour $n\geq1$. Alors
+$$\frac{w_{n+1}}{w_n}=\frac{n+1}{n}\left(\frac{2n+1}{2n+2}\right)^2=\frac{(2n+1)^2}{4n(n+1)}=\frac{4n^2+4n+1}{4n^2+4n}>1 .$$
+La suite $(w_n)$ est croissante. De plus $v_n-w_n=u_n^2\to0$, donc $w_n\to\alpha$. Ainsi $\alpha\geq w_1=u_1^2=\frac14>0$. (On peut montrer que $\alpha=\frac1\pi$. Donc $u_n\sim\sqrt{\frac\alpha n}$.)
+    }
 \end{enumerate}
 }

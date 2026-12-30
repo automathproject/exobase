@@ -2,10 +2,11 @@
 \exo7id{1211}
 \titre{exo7 1211}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite de Cauchy}
 \module{Analyse}
@@ -22,5 +23,14 @@ En déduire que la suite $(x_n)$ est une suite de Cauchy.
 
 Combien de termes faut-il calculer pour obtenir une valeur approchée
 de $\lim x_n$ à $10^{-10}$ près si on suppose $a=1/2$, $b=5$, $x_0=1$~?
+}
+\reponse{
+ \textbf{Inégalité.} La fonction $f:x\mapsto a\sin x+b$ vérifie $|f'(x)|=a|\cos x|\leq a$, donc $|f(x)-f(y)|\leq a|x-y|$. Par récurrence, $|x_{p+1}-x_p|=|f(x_p)-f(x_{p-1})|\leq a|x_p-x_{p-1}|\leq\dots\leq a^p|x_1-x_0|$.
+
+ \textbf{Suite de Cauchy.} Pour $q>p$,
+ $$|x_q-x_p|\leq\sum_{k=p}^{q-1}|x_{k+1}-x_k|\leq|x_1-x_0|\sum_{k=p}^{q-1}a^k\leq\frac{a^p}{1-a}|x_1-x_0| .$$
+ Le second membre ne dépend pas de $q$ et tend vers $0$ quand $p\to+\infty$ : la suite est de Cauchy, donc elle converge.
+
+ \textbf{Nombre de termes.} En faisant tendre $q$ vers $+\infty$, $|\lim x_n-x_p|\leq\frac{a^p}{1-a}|x_1-x_0|$. Pour $a=\frac12$, $b=5$ et $x_0=1$, $x_1=5+\frac{\sin1}{2}\approx5{,}421$ et $|x_1-x_0|\approx4{,}421$. Il suffit que $\frac{4{,}421}{2^{p-1}}\leq10^{-10}$, soit $2^p\geq8{,}85\times10^{10}$. Comme $2^{36}\approx6{,}9\times10^{10}$ et $2^{37}\approx1{,}37\times10^{11}$, $p=37$ convient : il suffit de calculer jusqu'à $x_{37}$. (C'est une majoration : la convergence réelle est plus rapide.)
 }
 }

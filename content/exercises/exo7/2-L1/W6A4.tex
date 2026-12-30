@@ -2,10 +2,11 @@
 \exo7id{554}
 \titre{exo7 554}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite définie par une relation de récurrence}
 \cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.suites-reelles, bcpst1.limites-continuite.c}
@@ -17,5 +18,22 @@
 \question{
 Étudier la suite définie par $u_{n+1}= (1-u_n)^2$ (discuter 
 suivant les valeurs de $u_0$).
+}
+\reponse{
+ Posons $f(x)=(1-x)^2$. Les points fixes vérifient $x^2-3x+1=0$ :
+ $$\alpha=\frac{3-\sqrt5}{2}\approx0{,}38,\qquad\beta=\frac{3+\sqrt5}{2}\approx2{,}62 .$$
+ Comme $f(2-x)=f(x)$, le comportement ne dépend que de $|u_0-1|$. On suppose donc $u_0\geq1$ ou $u_0\in[0,1]$. Notons $\varphi=\beta-1=\frac{1+\sqrt5}{2}$.
+
+ \textbf{Si} $|u_0-1|>\varphi$, on se ramène à $u_0>\beta$. Sur $\left]\beta,+\infty\right[$, $f$ est croissante et $f(x)-x=x^2-3x+1>0$. La suite est croissante et n'a pas de point fixe comme limite : $u_n\to+\infty$.
+
+ \textbf{Si} $|u_0-1|=\varphi$, $u_n=\beta$ pour $n\geq1$ : la suite converge vers $\beta$.
+
+ \textbf{Si} $u_0\in[0,1]$. $f$ est une bijection décroissante de $[0,1]$ sur lui-même, donc $f\circ f$ est croissante, et
+ $$f(f(x))-x=x^2(2-x)^2-x=x(x-1)(x^2-3x+1).$$
+ Cette expression est négative sur $\left]0,\alpha\right[$ et positive sur $\left]\alpha,1\right[$. Donc, si $u_0\in\left[0,\alpha\right[$, $(u_{2n})$ décroît vers $0$ et $u_{2n+1}=f(u_{2n})\to1$. Si $u_0\in\left]\alpha,1\right]$, c'est l'inverse. La suite diverge, sauf si $u_0=\alpha$, où elle est constante.
+
+ \textbf{Si} $1<u_0<\beta$. Tant que les termes restent dans $\left]1,\beta\right[$, la suite est strictement décroissante, car $f(x)<x$ sur $\left]\alpha,\beta\right[$. Elle ne peut pas y rester indéfiniment, puisqu'elle convergerait vers un point fixe de $\left[1,\beta\right[$. Il existe donc un rang $p$ tel que $u_p\in[0,1]$, et on est ramené au cas précédent.
+
+ \textbf{Conclusion.} La suite tend vers $+\infty$ si $|u_0-1|>\varphi$ et converge vers $\beta$ si $|u_0-1|=\varphi$. Si $|u_0-1|<\varphi$, elle diverge avec $0$ et $1$ pour valeurs d'adhérence, sauf si l'un des termes est égal à $\alpha$, auquel cas elle est constante à partir de ce rang (par exemple pour $u_0=\alpha$, $u_0=2-\alpha$ ou $u_0=1+\sqrt\alpha=\varphi$).
 }
 }

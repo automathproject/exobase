@@ -2,10 +2,11 @@
 \exo7id{4694}
 \titre{exo7 4694}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-16}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Convergence}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.c, pcsi.nombres-reels-suites.b, ptsi.nombres-reels-suites.b, bcpst1.suites-reelles}
@@ -18,5 +19,16 @@
 Soit $(u_n)$ une suite de r{\'e}els strictement positifs convergeant vers 0.
 Montrer qu'il existe une bijection $\sigma : {\N} \to {\N}$ telle que
 la suite $(u_{\sigma(n)})$ converge vers $0$ en d{\'e}croissant.
+}
+\reponse{
+ Remarquons d'abord que, pour tout $\varepsilon>0$, l'ensemble $\{p\in\N\ :\ u_p\geq\varepsilon\}$ est fini, puisque $u_p\to0$. Par conséquent, si $A$ est une partie infinie de $\N$, $\{u_p\ :\ p\in A\}$ a un plus grand élément : en prenant $q\in A$ et $\varepsilon=u_q>0$, il n'y a qu'un nombre fini d'indices tels que $u_p\geq u_q$.
+
+ \textbf{Construction.} On définit $\sigma(n)$ par récurrence : $\sigma(n)$ est le plus petit indice de $A_n=\N\setminus\{\sigma(0),\dots,\sigma(n-1)\}$ où $u$ atteint son maximum sur $A_n$.
+
+ \textbf{La suite $(u_{\sigma(n)})$ est décroissante}, car $A_{n+1}\subset A_n$.
+
+ \textbf{$\sigma$ est injective} par construction. \textbf{Elle est surjective} : si un indice $p$ n'était jamais choisi, on aurait $p\in A_n$ pour tout $n$, donc $u_{\sigma(n)}\geq u_p$ pour tout $n$. Il y aurait une infinité d'indices $q$ tels que $u_q\geq u_p>0$, ce qui est impossible.
+
+ \textbf{Limite.} Soit $\varepsilon>0$. Comme $\sigma$ est injective, il n'y a qu'un nombre fini d'entiers $n$ tels que $u_{\sigma(n)}\geq\varepsilon$. Donc $u_{\sigma(n)}\to0$.
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{4682}
 \titre{exo7 4682}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-16}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Convergence}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, bcpst1.suites-reelles}
@@ -19,8 +20,23 @@ Soit $(u_n)$ une suite r{\'e}elle. On pose $v_n = \frac {u_1 + \dots + u_n}n$.
 }
 \begin{enumerate}
     \item \question{Montrer que si $u_n \xrightarrow[n\to\infty]{} 0$, alors $v_n \xrightarrow[n\to\infty]{} 0$.}
+    \reponse{
+     Soit $\varepsilon>0$ et $N$ tel que $|u_k|\leq\frac\varepsilon2$ pour $k>N$. Pour $n>N$,
+     $$|v_n|\leq\frac{|u_1|+\dots+|u_N|}{n}+\frac{|u_{N+1}|+\dots+|u_n|}{n}\leq\frac Cn+\frac\varepsilon2,$$
+     avec $C=|u_1|+\dots+|u_N|$, qui ne dépend pas de $n$. Pour $n\geq\frac{2C}{\varepsilon}$, $|v_n|\leq\varepsilon$. Donc $v_n\to0$.
+    }
     \item \question{Montrer que si $u_n \xrightarrow[n\to\infty]{} \ell$, alors $v_n \xrightarrow[n\to\infty]{} \ell$.
      ($\ell \in \overline{\R}$)}
+    \reponse{
+     \textbf{Si $\ell\in\R$}, on applique la question 1 à la suite $(u_n-\ell)$, dont la moyenne est $v_n-\ell$. Donc $v_n\to\ell$.
+
+     \textbf{Si $\ell=+\infty$}, soit $A>0$ et $N$ tel que $u_k\geq2A+2$ pour $k>N$. Pour $n>N$, avec $C=u_1+\dots+u_N$,
+     $$v_n\geq\frac Cn+\frac{n-N}{n}(2A+2).$$
+     Le membre de droite tend vers $2A+2$, donc $v_n\geq A$ pour $n$ assez grand, et $v_n\to+\infty$. Pour $\ell=-\infty$, on considère $(-u_n)$.
+    }
     \item \question{Donner un exemple o{\`u} $(v_n)$ converge mais $(u_n)$ diverge.}
+    \reponse{
+     Soit $u_n=(-1)^n$. La suite diverge, mais $u_1+\dots+u_n$ vaut $-1$ ou $0$, donc $|v_n|\leq\frac1n$ et $v_n\to0$.
+    }
 \end{enumerate}
 }

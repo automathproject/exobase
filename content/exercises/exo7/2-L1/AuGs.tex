@@ -2,10 +2,11 @@
 \exo7id{544}
 \titre{exo7 544}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite définie par une relation de récurrence}
 \cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, bcpst1.suites-reelles, bcpst1.derivation.b}
@@ -16,5 +17,12 @@
 \contenu{
 \question{
 Étudier la suite définie par $u_{n+1}= \cos u_n$ et $u_0=-8$.
+}
+\reponse{
+ On a $u_1=\cos(-8)\in[-1,1]$, donc $u_2=\cos u_1\in I=[\cos1,1]$. Comme $\cos$ est décroissante sur $[0,1]$, $\cos(I)\subset[\cos1,1]$ : $I$ est stable, et $u_n\in I$ pour $n\geq2$.
+
+ La fonction $x\mapsto\cos x-x$ est continue, strictement décroissante sur $I$, positive en $\cos1$ et négative en $1$. Donc $\cos$ a un unique point fixe $c$ dans $I$. Sur $I$, $|\cos'x|=\sin x\leq\sin1<0{,}85$. D'après l'inégalité des accroissements finis, pour $n\geq2$,
+ $$|u_{n+1}-c|\leq0{,}85\,|u_n-c|,\qquad\text{donc}\qquad|u_n-c|\leq0{,}85^{n-2}|u_2-c|\to0 .$$
+ La suite converge vers $c\approx0{,}7391$, unique solution de $\cos x=x$.
 }
 }

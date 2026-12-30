@@ -2,6 +2,7 @@
 \exo7id{3072}
 \titre{exo7 3072}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-08}
 \isIndication{false}
@@ -20,6 +21,12 @@ pas la s{\'e}quence 13 en nu\-m{\'e}\-ra\-tion d{\'e}cimale.
 }
 \begin{enumerate}
     \item \question{Montrer que $T_{n+2} = 10T_{n+1} - T_n$.}
+    \reponse{
+     Soit $n\geq1$. Un nombre de $n+2$ chiffres sans la séquence $13$ s'obtient en ajoutant à droite un chiffre à un nombre de $n+1$ chiffres sans cette séquence. Il y a $10T_{n+1}$ nombres ainsi formés. Parmi eux, ceux qui contiennent $13$ sont ceux qui se terminent par $13$.
+
+     Un tel nombre s'écrit $\overline{N13}$, où $N$ est un nombre de $n$ chiffres sans la séquence $13$. Réciproquement, si $N$ est un tel nombre, $\overline{N1}$ ne contient pas $13$, car l'ajout d'un $1$ ne crée pas cette séquence. Il y a donc $T_n$ nombres à retirer, et
+     $$T_{n+2}=10T_{n+1}-T_n .$$
+    }
     \item \question{Calculer $T_n$ en fonction de $n$.}
 \reponse{
 $6T_n = \bigl(3+\sqrt6\bigr)\bigl(5+2\sqrt6\bigr)^n

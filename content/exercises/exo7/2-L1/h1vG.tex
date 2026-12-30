@@ -2,10 +2,11 @@
 \exo7id{534}
 \titre{exo7 534}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Convergence}
 \cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, bcpst1.limites-continuite.d, bcpst1.suites-reelles}
@@ -18,5 +19,12 @@
 Montrer que pour $n\geq1$, l'équation $x^n+x^{n-1}+x^2+x-{n+1 \over n}=0$
 admet une unique racine positive~; on la note $u_n$.
 Étudier la suite $(u_n)$.
+}
+\reponse{
+ Notons $f_n(x)=x^n+x^{n-1}+x^2+x-\frac{n+1}{n}$. Sur $\left[0,+\infty\right[$, $f_n$ est continue et strictement croissante. De plus $f_n(0)<0$ (pour $n=1$, $f_1(0)=1-2=-1$) et $f_n(1)=4-\frac{n+1}{n}\geq2>0$. Donc $f_n$ s'annule exactement une fois sur $\left[0,+\infty\right[$, en $u_n\in\left]0,1\right[$.
+
+ \textbf{Limite.} De $u_n^2+u_n\leq\frac{n+1}{n}\leq\frac32$ pour $n\geq2$, on tire $u_n\leq q=\frac{-1+\sqrt7}{2}<0{,}83$. Donc $0\leq u_n^n+u_n^{n-1}\leq2q^{n-1}\to0$, et
+ $$u_n^2+u_n=1+\frac1n-u_n^n-u_n^{n-1}\to1 .$$
+ Comme $u_n\geq0$, $u_n=\frac{-1+\sqrt{1+4(u_n^2+u_n)}}{2}$. La suite converge donc vers $\dfrac{\sqrt5-1}{2}\approx0{,}618$.
 }
 }

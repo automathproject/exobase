@@ -2,10 +2,11 @@
 \exo7id{1905}
 \titre{exo7 1905}
 \auteur{maillot}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite dans Rn}
 \cpge{mpsi-mp2i.nombres-reels-suites.c, pcsi.nombres-reels-suites.b, ptsi.nombres-reels-suites.b, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, bcpst1.suites-reelles, bcpst1.limites-continuite.c}
@@ -25,5 +26,14 @@ $$||x_n-x_{n+1}||\rightarrow 0.$$
 
 Indication. Montrer qu'il suffit de prouver que $a=b$ dans
 $[a,b]=A$. Si $a<b$ montrer  que la suite est stationnaire.
+}
+\reponse{
+ \textbf{Sens direct.} Si $x_n\to\ell$, alors $x_n-x_{n+1}\to\ell-\ell=0$.
+
+ \textbf{Réciproque.} Supposons $|x_n-x_{n+1}|\to0$. La suite est bornée, donc l'ensemble $A$ de ses valeurs d'adhérence est un segment $[a,b]$ (exercice précédent). Une suite bornée qui n'a qu'une valeur d'adhérence converge : il suffit de montrer que $a=b$.
+
+ \textbf{Tout point de $A$ est fixe par} $f$. Si $x_{\varphi(n)}\to c$, alors $x_{\varphi(n)+1}=f(x_{\varphi(n)})\to f(c)$ par continuité, et $x_{\varphi(n)+1}-x_{\varphi(n)}\to0$, donc $f(c)=c$.
+
+ \textbf{Supposons} $a<b$. Le milieu de $[a,b]$ est une valeur d'adhérence, donc il existe $n$ tel que $x_n\in\left]a,b\right[$. Alors $x_n\in A$ est fixe par $f$, donc $x_{n+1}=f(x_n)=x_n$ : la suite est constante à partir du rang $n$, et $A$ est réduit à un point. C'est une contradiction, donc $a=b$.
 }
 }

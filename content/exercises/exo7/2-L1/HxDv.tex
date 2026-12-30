@@ -2,10 +2,11 @@
 \exo7id{573}
 \titre{exo7 573}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suites équivalentes, suites négligeables}
 \cpge{mpsi-mp2i.nombres-reels-suites.a, pcsi.raisonnement-vocabulaire-ensembliste.c, ptsi.raisonnement-vocabulaire-ensembliste.c, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.g, bcpst1.nombres-reels, bcpst1.suites-reelles}
@@ -19,6 +20,14 @@ Soit $x$ un r\'eel.
 }
 \begin{enumerate}
     \item \question{D\'eterminer la limite de $u_n = \dfrac{E (x) + E (2x) + \ldots + E (nx)}{n^2}$.}
+    \reponse{
+     Pour tout $k$, $kx-1<E(kx)\leq kx$. En sommant pour $k$ de $1$ à $n$, puis en divisant par $n^2$,
+     $$\frac{n+1}{2n}x-\frac1n<u_n\leq\frac{n+1}{2n}x .$$
+     Les deux membres extrêmes tendent vers $\frac x2$. Donc $u_n\to\dfrac x2$.
+    }
     \item \question{En d\'eduire que $\Qq$ est dense dans $\Rr$.}
+    \reponse{
+     Soit $x\in\Rr$. Le nombre $2u_n$ est rationnel, car c'est le quotient de deux entiers, et $2u_n\to x$. Tout réel est donc limite d'une suite de rationnels : $\Qq$ est dense dans $\Rr$.
+    }
 \end{enumerate}
 }

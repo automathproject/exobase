@@ -2,10 +2,11 @@
 \exo7id{535}
 \titre{exo7 535}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Convergence}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.procedes-sommatoires-discrets.a, pcsi.series-numeriques.a, ptsi.series-numeriques.a, mpsi-mp2i.procedes-sommatoires-discrets.b, pcsi.series-numeriques.b, ptsi.series-numeriques.b, bcpst1.suites-reelles, bcpst2.series-reelles}
@@ -24,6 +25,14 @@ $n$-ième pas est~:
 }
 \begin{enumerate}
     \item \question{$1/n$ mètre~?}
+    \reponse{
+     \textbf{Non.} S'il fait tous ses pas dans la même direction, sa distance au point de départ après $n$ pas est $1+\frac12+\dots+\frac1n$, qui tend vers $+\infty$. Il s'éloigne alors de toute position donnée. On ne peut donc rien garantir.
+    }
     \item \question{$1/n^2$ mètre~?}
+    \reponse{
+     \textbf{Oui.} Notons $M_n$ sa position après $n$ pas. Pour $p>n\geq1$, par l'inégalité triangulaire,
+     $$M_nM_p\leq\sum_{k=n+1}^{p}\frac{1}{k^2}\leq\sum_{k=n+1}^{p}\frac{1}{k(k-1)}=\frac1n-\frac1p<\frac1n .$$
+     Dès la fin de la première seconde ($n=1$), il restera donc toujours à moins d'un mètre de $M_1$. De plus la suite $(M_n)$ est de Cauchy, donc elle converge : ses positions se rapprochent d'un point limite.
+    }
 \end{enumerate}
 }

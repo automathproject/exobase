@@ -2,10 +2,11 @@
 \exo7id{575}
 \titre{exo7 575}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suites équivalentes, suites négligeables}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d, bcpst1.suites-reelles, bcpst1.suites-reelles-usuelles}
@@ -18,5 +19,14 @@
 Calculer suivant les valeurs de $x$~:
 $$\lim_{n\to\infty}\Bigl\lbrack
 \lim_{m\to\infty}\lbrack\cos(n!\pi x)\rbrack^{2m}\Bigr\rbrack.$$
+}
+\reponse{
+ Pour un réel $t$, $\left(\cos(\pi t)\right)^{2m}\to1$ quand $m\to\infty$ si $t$ est entier, car alors $|\cos(\pi t)|=1$. Si $t$ n'est pas entier, $|\cos(\pi t)|<1$ et la limite est $0$. On applique cela à $t=n!x$.
+
+ \textbf{Si $x$ est rationnel}, $x=\frac pq$ avec $q\geq1$. Pour $n\geq q$, $q$ divise $n!$, donc $n!x$ est entier et la limite intérieure vaut $1$. La limite cherchée est $1$.
+
+ \textbf{Si $x$ est irrationnel}, $n!x$ n'est jamais entier, donc la limite intérieure vaut $0$ pour tout $n$. La limite cherchée est $0$.
+
+ On obtient la fonction indicatrice de $\Q$.
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{585}
 \titre{exo7 585}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suites équivalentes, suites négligeables}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.c, pcsi.nombres-reels-suites.b, ptsi.nombres-reels-suites.b, bcpst1.suites-reelles}
@@ -19,5 +20,14 @@ Soit $(u_{n})_{n\in \Nn}$ une suite born\'{e}e.\ On pose $v_{n}=u_{n+1}-u_{n}$ e
 $w_{n}=v_{n+1}-v_{n}$, et on suppose que $(w_{n})_{n\in \Nn} $ converge. Montrer que
 $\lim\limits_{n\rightarrow \infty }w_{n}=0$, puis que
 $\lim\limits_{n\rightarrow \infty }v_{n}=0.$
+}
+\reponse{
+ Soit $M$ tel que $|u_n|\leq M$ pour tout $n$, et $\omega=\lim w_n$.
+
+ \textbf{$\omega=0$.} Supposons $\omega>0$. À partir d'un certain rang, $v_{n+1}-v_n=w_n\geq\frac\omega2$, donc $v_n\to+\infty$. Alors $u_{n+1}-u_n=v_n\geq1$ à partir d'un certain rang, donc $u_n\to+\infty$ : c'est contraire à l'hypothèse. Si $\omega<0$, on considère $(-u_n)$. Donc $\omega=0$.
+
+ \textbf{$v_n\to0$.} Soit $\varepsilon>0$. Choisissons un entier $p$ tel que $p\frac\varepsilon2>2M$, puis $N$ tel que $|w_n|\leq\frac{\varepsilon}{2p}$ pour $n\geq N$. Supposons qu'il existe $n\geq N$ tel que $v_n\geq\varepsilon$. Pour $0\leq k<p$, $v_{n+k}\geq\varepsilon-k\frac{\varepsilon}{2p}\geq\frac\varepsilon2$. En sommant,
+ $$u_{n+p}-u_n=\sum_{k=0}^{p-1}v_{n+k}\geq p\frac\varepsilon2>2M,$$
+ ce qui est impossible, car $|u_{n+p}-u_n|\leq2M$. Donc $v_n<\varepsilon$ pour $n\geq N$. En appliquant ce résultat à $(-u_n)$, $v_n>-\varepsilon$. Donc $v_n\to0$.
 }
 }

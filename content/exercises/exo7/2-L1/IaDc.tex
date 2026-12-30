@@ -2,10 +2,11 @@
 \exo7id{562}
 \titre{exo7 562}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite définie par une relation de récurrence}
 \cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, bcpst1.suites-reelles-usuelles, bcpst1.suites-reelles}
@@ -29,10 +30,24 @@ a deux points fixes distincts, $\alpha$ et~$\beta$, on peut
 $\frac{u_n-\alpha}{u_n-\beta} = k\frac{u_{n-1}-\alpha}{u_{n-1}-\beta}$. 
 Calculer $\frac{u_n-\alpha}{u_n-\beta}$ en fonction de
 $\frac{u_1-\alpha}{u_1-\beta}$.}
+    \reponse{
+     Notons $h(x)=\frac{ax+b}{cx+d}$. Comme $h$ a deux points fixes distincts, on a $c\neq0$ (le cas affine n'en donne qu'un) et $ad-bc\neq0$. Un calcul direct donne, pour $x$ et $x'$ différents de $-\frac dc$,
+     $$h(x)-h(x')=\frac{(ad-bc)(x-x')}{(cx+d)(cx'+d)}.$$
+     Avec $x'=\alpha=h(\alpha)$, puis $x'=\beta=h(\beta)$, et en faisant le quotient,
+     $$\frac{h(x)-\alpha}{h(x)-\beta}=k\,\frac{x-\alpha}{x-\beta}\qquad\text{avec}\qquad k=\frac{c\beta+d}{c\alpha+d}.$$
+     Pour $x=u_{n-1}$, c'est la relation demandée. La suite de ces quotients est géométrique, donc
+     $$\frac{u_n-\alpha}{u_n-\beta}=k^{n-1}\,\frac{u_1-\alpha}{u_1-\beta}.$$
+    }
     \item \question{Montrer que si la transformation homographique a un seul point fixe
 $\gamma$, on peut mettre la relation (\ref{eq1}) sous la forme~:
 $\frac{1}{u_n-\gamma} = \frac{1}{u_{n-1}-\gamma}+k$.
 Calculer $\frac{1}{u_n-\gamma}$ en fonction de~$u_1$.}
+    \reponse{
+     On suppose $c\neq0$. Les points fixes sont les solutions de $cx^2+(d-a)x-b=0$. S'il n'y en a qu'un, $\gamma=\frac{a-d}{2c}$, donc $c\gamma+d=\frac{a+d}{2}$, et la nullité du discriminant $(a-d)^2+4bc=0$ donne $(c\gamma+d)^2=\frac{(a+d)^2}{4}=ad-bc$. La formule de la question 1 donne alors
+     $$\frac{1}{h(x)-\gamma}=\frac{(cx+d)(c\gamma+d)}{(ad-bc)(x-\gamma)}=\frac{cx+d}{(c\gamma+d)(x-\gamma)}=\frac{c(x-\gamma)+(c\gamma+d)}{(c\gamma+d)(x-\gamma)}=\frac{1}{x-\gamma}+k,$$
+     avec $k=\frac{c}{c\gamma+d}=\frac{2c}{a+d}$. On a donc une suite arithmétique, et
+     $$\frac{1}{u_n-\gamma}=\frac{1}{u_1-\gamma}+(n-1)k .$$
+    }
     \item \question{Utiliser la méthode précédente pour étudier les suites $(u_n)$
 définies par~:
 \begin{center}
@@ -48,5 +63,16 @@ d) $\displaystyle u_{n+1}=\frac{2u_n-1}{u_n+4}$.
 
 Discuter suivant les valeurs de $u_1$~; préciser pour quelles valeurs de $u_1$
 chaque suite est définie.}
+    \reponse{
+     \textbf{a)} Les points fixes vérifient $x^2-x-2=0$ : $\alpha=2$, $\beta=-1$ et $k=\frac{-1+3}{2+3}=\frac25$. Si $u_1=-1$, la suite est constante. Sinon, $w_n=\frac{u_n-2}{u_n+1}=\left(\frac25\right)^{n-1}w_1\to0$, donc $u_n\to2$. La suite est définie si aucun terme ne vaut $-3$, c'est-à-dire si $w_n\neq\frac52$. Il faut donc $w_1\neq\left(\frac52\right)^m$, soit $u_1\neq\dfrac{2+(5/2)^m}{1-(5/2)^m}$ pour tout $m\geq1$.
+
+     \textbf{b)} Les points fixes vérifient $x^2=-1$ : $\alpha=i$, $\beta=-i$ et $k=\frac{-i-3}{i-3}=\frac{(3+i)^2}{10}=\frac{4+3i}{5}$, de module $1$ et différent de $1$. Si $u_1=\pm i$, la suite est constante. Sinon, elle ne converge pas : sa limite serait l'un des points fixes $\pm i$, donc $|w_n|$ tendrait vers $0$ ou $+\infty$, alors que $|w_n|=|w_1|$ est constant.
+
+     Pour $u_1$ réel, on peut écrire $u_1=\tan\varphi$. Comme $u_{n+1}=\frac{u_n+\frac13}{1-\frac{u_n}{3}}$, on a $u_n=\tan\left(\varphi+(n-1)\delta\right)$ avec $\delta=\Arctan\frac13$. La suite est définie si aucun terme ne vaut $3=\tan\left(\frac\pi2-\delta\right)$, soit $u_1\neq\tan\left(\frac\pi2-m\delta\right)$ pour tout $m\geq1$.
+
+     \textbf{c)} Les points fixes vérifient $x^2-4x+3=0$ : $\alpha=3$, $\beta=1$ et $k=\frac{1+1}{3+1}=\frac12$. Si $u_1=1$, la suite est constante. Sinon, $w_n=\frac{u_n-3}{u_n-1}=\frac{w_1}{2^{n-1}}\to0$, donc $u_n\to3$. Il faut éviter $u_n=-1$, soit $w_n=2$ : la suite est définie si $w_1\neq2^m$, soit $u_1\neq\dfrac{3-2^m}{1-2^m}$ pour tout $m\geq1$.
+
+     \textbf{d)} L'équation $x^2+2x+1=0$ donne un seul point fixe, $\gamma=-1$, et $k=\frac{2}{2+4}=\frac13$. Si $u_1=-1$, la suite est constante. Sinon, $\frac{1}{u_n+1}=\frac{1}{u_1+1}+\frac{n-1}{3}\to+\infty$, donc $u_n\to-1$. Il faut éviter $u_n=-4$, soit $\frac{1}{u_n+1}=-\frac13$ : la suite est définie si $\frac{1}{u_1+1}\neq-\frac m3$, soit $u_1\neq-1-\frac3m$ pour tout $m\geq1$.
+    }
 \end{enumerate}
 }

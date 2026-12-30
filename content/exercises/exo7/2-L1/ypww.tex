@@ -2,10 +2,11 @@
 \exo7id{504}
 \titre{exo7 504}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Convergence}
 \cpge{mpsi-mp2i.nombres-reels-suites.c, pcsi.nombres-reels-suites.b, ptsi.nombres-reels-suites.b, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, bcpst1.suites-reelles}
@@ -19,17 +20,142 @@
 }
     \item \question{$\displaystyle u_n = \frac{n^2-25}{2n^2+1}$\qquad
 (prendre 2~cm comme unité sur $Oy$)}
+    \reponse{
+     \begin{center}
+     \begin{tikzpicture}[xscale=0.6,yscale=1.4]
+     \draw[->] (0,0) -- (15.5,0) node[below] {$n$};
+     \draw[->] (0,-2.6) -- (0,1) node[left] {$u_n$};
+     \draw[dashed,gray] (0,0.5) -- (15.3,0.5) node[right] {$\frac12$};
+     \foreach \n in {2,3,...,15} \fill[blue] (\n,{(\n*\n-25)/(2*\n*\n+1)}) circle [x radius=0.1,y radius=0.043];
+     \foreach \n in {5,10,15} \draw (\n,0.05) -- (\n,-0.05) node[below] {\small $\n$};
+     \foreach \y in {-2,-1} \draw (0.1,\y) -- (-0.1,\y) node[left] {\small $\y$};
+     \end{tikzpicture}
+     \end{center}
+     Les deux premiers points sont hors du cadre : $u_0=-25$ et $u_1=-8$. On lit $u_5=0$. La suite est croissante et tend vers $\frac12$.
+    }
     \item \question{$u_n= (-1)^n$}
+    \reponse{
+     \begin{center}
+     \begin{tikzpicture}[xscale=0.6,yscale=1]
+     \draw[->] (0,0) -- (12.5,0) node[below] {$n$};
+     \draw[->] (0,-1.4) -- (0,1.5) node[left] {$u_n$};
+     \foreach \n in {0,2,...,12} \fill[blue] (\n,1) circle [x radius=0.1,y radius=0.06];
+     \foreach \n in {1,3,...,11} \fill[blue] (\n,-1) circle [x radius=0.1,y radius=0.06];
+     \foreach \n in {5,10} \draw (\n,0.07) -- (\n,-0.07) node[below] {\small $\n$};
+     \draw (0,1) node[left] {\small $1$}; \draw (0.1,-1) -- (-0.1,-1) node[left] {\small $-1$};
+     \end{tikzpicture}
+     \end{center}
+     La suite prend alternativement les valeurs $1$ et $-1$ : elle est bornée et divergente.
+    }
     \item \question{$\displaystyle u_n =\frac{1}{n}\cos n \qquad
 v_n=\frac{1}{n} \vert\cos n\vert$ \qquad($n$ en radians)}
+    \reponse{
+     \begin{center}
+     \begin{tikzpicture}[xscale=0.6,yscale=3]
+     \draw[->] (0,0) -- (15.5,0) node[below] {$n$};
+     \draw[->] (0,-0.5) -- (0,0.7);
+     \foreach \n in {1,2,...,15} {\draw[red] (\n,{abs(cos(deg(\n)))/\n}) circle [x radius=0.17,y radius=0.034]; \fill[blue] (\n,{cos(deg(\n))/\n}) circle [x radius=0.09,y radius=0.018];}
+     \foreach \n in {5,10,15} \draw (\n,0.02) -- (\n,-0.02) node[below] {\small $\n$};
+     \draw (0.1,0.5) -- (-0.1,0.5) node[left] {\small $0{,}5$};
+     \end{tikzpicture}
+     \end{center}
+     Les points bleus représentent $(u_n)$ et les cercles rouges $(v_n)$. Les deux coïncident quand $\cos n\geq0$ et sont symétriques par rapport à l'axe des abscisses sinon. Les deux suites tendent vers $0$, car $|u_n|=v_n\leq\frac1n$.
+    }
     \item \question{$u_n = \cos n$}
+    \reponse{
+     \begin{center}
+     \begin{tikzpicture}[xscale=0.42,yscale=1.3]
+     \draw[->] (0,0) -- (25.7,0) node[below] {$n$};
+     \draw[->] (0,-1.2) -- (0,1.3) node[left] {$u_n$};
+     \draw[gray,dashed] (0,1) -- (25,1); \draw[gray,dashed] (0,-1) -- (25,-1);
+     \foreach \n in {0,1,...,25} \fill[blue] (\n,{cos(deg(\n))}) circle [x radius=0.14,y radius=0.045];
+     \foreach \n in {5,10,15,20,25} \draw (\n,0.05) -- (\n,-0.05) node[below] {\small $\n$};
+     \draw (0,1) node[left] {\small $1$}; \draw (0,-1) node[left] {\small $-1$};
+     \end{tikzpicture}
+     \end{center}
+     La suite est bornée, à valeurs dans $[-1,1]$. Elle oscille sans être périodique, et elle diverge.
+    }
     \item \question{$u_1=1$~; $u_2=2$~; $u_3=3$~; $u_4=-1$~; $u_n=2$ pour $n\ge 5$.}
+    \reponse{
+     \begin{center}
+     \begin{tikzpicture}[xscale=0.7,yscale=0.8]
+     \draw[->] (0,0) -- (11.5,0) node[below] {$n$};
+     \draw[->] (0,-1.5) -- (0,3.6) node[left] {$u_n$};
+     \foreach \n/\y in {1/1,2/2,3/3,4/-1,5/2,6/2,7/2,8/2,9/2,10/2,11/2} \fill[blue] (\n,\y) circle [x radius=0.1,y radius=0.0875];
+     \foreach \n in {1,2,3,5,10} \draw (\n,0.08) -- (\n,-0.08) node[below] {\small $\n$};
+     \foreach \y in {-1,1,2,3} \draw (0.08,\y) -- (-0.08,\y) node[left] {\small $\y$};
+     \end{tikzpicture}
+     \end{center}
+     La suite est constante à partir du rang $5$ : elle converge vers $2$.
+    }
     \item \question{$\displaystyle u_n=\frac{(-1)^n}{n^2+1}$ \qquad
 (prendre 10 cm comme unité sur $Oy$)}
+    \reponse{
+     \begin{center}
+     \begin{tikzpicture}[xscale=0.8,yscale=3]
+     \draw[->] (0,0) -- (8.6,0) node[below] {$n$};
+     \draw[->] (0,-0.65) -- (0,1.15) node[left] {$u_n$};
+     \foreach \n/\y in {0/1,1/-0.5,2/0.2,3/-0.1,4/0.0588,5/-0.0385,6/0.027,7/-0.02,8/0.0154} \fill[blue] (\n,\y) circle [x radius=0.08,y radius=0.0213];
+     \foreach \n in {2,4,6,8} \draw (\n,-0.02) node[below] {\small $\n$};
+     \draw (0,1) node[left] {\small $1$}; \draw (0.06,-0.5) -- (-0.06,-0.5) node[left] {\small $-0{,}5$};
+     \end{tikzpicture}
+     \end{center}
+     Les points sont alternativement au-dessus et au-dessous de l'axe, et s'en rapprochent : la suite converge vers $0$.
+    }
     \item \question{$\displaystyle u_n= \cos\frac{n\pi}{6}$}
+    \reponse{
+     \begin{center}
+     \begin{tikzpicture}[xscale=0.42,yscale=1.3]
+     \draw[->] (0,0) -- (25.7,0) node[below] {$n$};
+     \draw[->] (0,-1.2) -- (0,1.3) node[left] {$u_n$};
+     \draw[gray,domain=0:24.5,samples=150] plot (\x,{cos(30*\x)});
+     \foreach \n in {0,1,...,24} \fill[blue] (\n,{cos(30*\n)}) circle [x radius=0.14,y radius=0.045];
+     \foreach \n in {6,12,18,24} \draw (\n,0.05) -- (\n,-0.05) node[below] {\small $\n$};
+     \draw (0,1) node[left] {\small $1$}; \draw (0.12,-1) -- (-0.12,-1) node[left] {\small $-1$};
+     \end{tikzpicture}
+     \end{center}
+     La suite est périodique de période $12$. Elle prend les valeurs $\pm1$, $\pm\frac{\sqrt3}{2}$, $\pm\frac12$ et $0$, et elle diverge.
+    }
     \item \question{$\displaystyle u_n = \sin\frac{1}{\sqrt{n}}$ \qquad
 (prendre 1 cm comme unité sur $Oy$)}
+    \reponse{
+     \begin{center}
+     \begin{tikzpicture}[xscale=0.5,yscale=2.5]
+     \draw[->] (0,0) -- (20.7,0) node[below] {$n$};
+     \draw[->] (0,-0.1) -- (0,1) node[left] {$u_n$};
+     \foreach \n in {1,2,...,20} \fill[blue] (\n,{sin(deg(1/sqrt(\n)))}) circle [x radius=0.12,y radius=0.024];
+     \foreach \n in {5,10,15,20} \draw (\n,0.025) -- (\n,-0.025) node[below] {\small $\n$};
+     \draw (0.12,0.5) -- (-0.12,0.5) node[left] {\small $0{,}5$};
+     \end{tikzpicture}
+     \end{center}
+     La suite est décroissante et tend lentement vers $0$ : $u_n\sim\frac{1}{\sqrt n}$. (On a agrandi l'axe des ordonnées pour la lisibilité.)
+    }
     \item \question{$u_n = n^2+1$}
+    \reponse{
+     \begin{center}
+     \begin{tikzpicture}[xscale=1,yscale=0.09]
+     \draw[->] (0,0) -- (7,0) node[below] {$n$};
+     \draw[->] (0,0) -- (0,42) node[left] {$u_n$};
+     \foreach \n in {0,1,...,6} \fill[blue] (\n,{\n*\n+1}) circle [x radius=0.06,y radius=0.667];
+     \foreach \n in {1,2,...,6} \draw (\n,0.7) -- (\n,-0.7) node[below] {\small $\n$};
+     \foreach \y in {10,20,30} \draw (0.06,\y) -- (-0.06,\y) node[left] {\small $\y$};
+     \end{tikzpicture}
+     \end{center}
+     Les points sont sur la parabole d'équation $y=x^2+1$. La suite tend vers $+\infty$.
+    }
     \item \question{$\displaystyle u_n=\frac{1}{n+(-1)^n\sqrt{n}}$ \quad(pour $n\ge 2$)}
+    \reponse{
+     \begin{center}
+     \begin{tikzpicture}[xscale=0.6,yscale=3.5]
+     \draw[->] (0,0) -- (15.5,0) node[below] {$n$};
+     \draw[->] (0,-0.08) -- (0,0.95) node[left] {$u_n$};
+     \foreach \n in {2,4,...,14} \fill[blue] (\n,{1/(\n+sqrt(\n))}) circle [x radius=0.1,y radius=0.0171];
+     \foreach \n in {3,5,...,15} \fill[blue] (\n,{1/(\n-sqrt(\n))}) circle [x radius=0.1,y radius=0.0171];
+     \foreach \n in {5,10,15} \draw (\n,0.02) -- (\n,-0.02) node[below] {\small $\n$};
+     \draw (0.1,0.5) -- (-0.1,0.5) node[left] {\small $0{,}5$};
+     \end{tikzpicture}
+     \end{center}
+     La suite est positive et tend vers $0$, car $u_n\sim\frac1n$. Les premiers termes montrent qu'elle n'est pas monotone : ceux de rang impair sont plus grands que leurs voisins.
+    }
 \end{enumerate}
 }

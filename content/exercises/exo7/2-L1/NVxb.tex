@@ -2,10 +2,11 @@
 \exo7id{600}
 \titre{exo7 600}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite récurrente linéaire}
 \cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c, bcpst1.suites-reelles, bcpst1.limites-continuite.b}
@@ -22,5 +23,12 @@ u_{n}.$
 \emph{Indication} : on montrera que $\lim\limits_{n\rightarrow \infty
 }v_{n+1}-v_{n}=1, $ on en d\'{e}duira un \'{e}quivalent de $v_{n} $ puis de
 $u_{n}.$
+}
+\reponse{
+ Par récurrence, $u_n>0$, donc la suite est définie et croissante. Si elle convergeait vers $\ell\geq1$, on aurait $\ell=\ell+\frac2\ell$, ce qui est impossible. Donc $u_n\to+\infty$.
+
+ Posons $v_n=\frac{u_n^2}{4}$. Alors
+ $$v_{n+1}-v_n=\frac14\left(\left(u_n+\frac{2}{u_n}\right)^2-u_n^2\right)=\frac14\left(4+\frac{4}{u_n^2}\right)=1+\frac{1}{u_n^2}\to1 .$$
+ D'après le théorème de Cesàro, $\frac{v_n-v_0}{n}=\frac1n\sum_{k=0}^{n-1}(v_{k+1}-v_k)\to1$, donc $v_n\sim n$. Comme $u_n>0$, $u_n=2\sqrt{v_n}\sim2\sqrt n$.
 }
 }

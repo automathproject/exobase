@@ -2,10 +2,11 @@
 \exo7id{557}
 \titre{exo7 557}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite définie par une relation de récurrence}
 \cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, bcpst1.suites-reelles, bcpst1.derivation.b}
@@ -17,8 +18,18 @@
 \begin{enumerate}
     \item \question{Étudier la suite définie par récurrence par $u_0=a$ et $u_{n+1}=\cos
 u_n$, où $a$ est un nombre réel donné.}
+    \reponse{
+     Pour tout $a$, $u_1=\cos a\in[-1,1]$, donc $u_n\in I=[\cos1,1]$ pour $n\geq2$ : en effet $\cos([-1,1])=I$ et $\cos(I)\subset I$, car $I\subset[-1,1]$. La fonction $x\mapsto\cos x-x$ est continue et strictement décroissante sur $I$, positive en $\cos1$ et négative en $1$ : elle s'annule en un unique point $c$.
+
+     Sur $I$, $|\cos'x|=\sin x\leq k=\sin1<1$. D'après l'inégalité des accroissements finis, pour $n\geq2$,
+     $$|u_n-c|\leq k^{n-2}|u_2-c|\leq k^{n-2}.$$
+     La suite converge donc vers $c\approx0{,}739$, quel que soit $a$.
+    }
     \item \question{Étudier la suite définie pour
 $n\geq1$ par $u_n=\underbrace{\cos(\cos(\cos(\cdots(\cos}
 _{n \; \rm fois\; cos} n)\cdots)))$.}
+    \reponse{
+     $u_n$ est le terme de rang $n$ de la suite de la question 1 pour $a=n$. La majoration obtenue, $|u_n-c|\leq(\sin1)^{n-2}$ pour $n\geq2$, ne dépend pas de $a$ : elle s'applique ici. Donc $u_n\to c$, l'unique solution de $\cos x=x$.
+    }
 \end{enumerate}
 }

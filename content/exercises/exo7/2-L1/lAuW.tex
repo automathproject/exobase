@@ -2,10 +2,11 @@
 \exo7id{580}
 \titre{exo7 580}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suites équivalentes, suites négligeables}
 \cpge{mpsi-mp2i.nombres-reels-suites.c, pcsi.nombres-reels-suites.b, ptsi.nombres-reels-suites.b, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c, bcpst1.suites-reelles, bcpst1.limites-continuite.b}
@@ -17,5 +18,14 @@
 \question{
 \'Etudier la suite d\'{e}finie par r\'{e}currence :
 $$u_{0}=a>0,u_{n+1}=\sqrt{1+u_{n}.}$$
+}
+\reponse{
+ Posons $f(x)=\sqrt{1+x}$, strictement croissante sur $\left[0,+\infty\right[$. Son point fixe positif vérifie $x^2-x-1=0$ : c'est $\varphi=\frac{1+\sqrt5}{2}$. Pour $x\geq0$, $f(x)-x$ est du signe de $1+x-x^2$, donc positif si $x<\varphi$ et négatif si $x>\varphi$.
+ \begin{itemize}
+ \item Si $0<a<\varphi$, par récurrence $0<u_n<\varphi$, et la suite est croissante.
+ \item Si $a=\varphi$, la suite est constante.
+ \item Si $a>\varphi$, $u_n>\varphi$, et la suite est décroissante.
+ \end{itemize}
+ Dans tous les cas, la suite est monotone et bornée, et sa limite est un point fixe de $f$, continue. Donc $u_n\to\varphi=\dfrac{1+\sqrt5}{2}$.
 }
 }

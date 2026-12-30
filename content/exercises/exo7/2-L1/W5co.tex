@@ -2,10 +2,11 @@
 \exo7id{597}
 \titre{exo7 597}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Suite}
 \sousChapitre{Suite récurrente linéaire}
 \cpge{mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c}
@@ -17,5 +18,13 @@
 \question{
 Donner un exemple de suites $(u_{n})_{n\in \Nn}$ et $(v_{n})_{n\in \Nn} $ telles
 que $u_{n}=O(v_{n}) $ mais qu'on n'ait ni $u_{n}=o(v_{n}), $ ni   $v_{n}=O(u_{n}).$
+}
+\reponse{
+ Prenons $v_n=1$ pour tout $n$, $u_n=0$ si $n$ est pair et $u_n=1$ si $n$ est impair.
+ \begin{itemize}
+ \item $|u_n|\leq|v_n|$, donc $u_n=O(v_n)$.
+ \item $\frac{u_n}{v_n}=u_n$ ne tend pas vers $0$, donc $u_n$ n'est pas un $o(v_n)$.
+ \item Si l'on avait $|v_n|\leq C|u_n|$ à partir d'un certain rang, on aurait $1\leq0$ pour $n$ pair : $v_n$ n'est pas un $O(u_n)$.
+ \end{itemize}
 }
 }
