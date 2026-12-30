@@ -1,0 +1,31 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.101, p. 1010
+\uuid{dFs2}
+\titre{Matrices triangulaires inférieures et supérieures semblables}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Changement de base, matrice de passage}
+\theme{matrices semblables, matrice triangulaire, matrice élémentaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.changements-bases.b, mpsi-mp2i.changements-bases.c, pcsi.matrices-applications-lineaires.c, ptsi.matrices-applications-lineaires.c, mpsi-mp2i.matrices-applications-lineaires.a, pcsi.matrices-applications-lineaires.a, ptsi.matrices-applications-lineaires.a}
+
+\contenu{
+\texte{On considère la matrice $P=\begin{pmatrix}0&\dots&0&1\\0&\dots&1&0\\\vdots&&&\vdots\\1&0&\dots&0\end{pmatrix}\in\mathcal{M}_n(\mathbb{K})$.}
+\begin{enumerate}
+\item \question{Montrer que la matrice $P$ est inversible et calculer son inverse $P^{-1}$.}
+\reponse{Soit $E=\mathbb{K}^n$ et $e=(e_1,\dots,e_n)$ la base canonique de $E$. Alors il existe un unique $u\in\mathcal{L}(E)$ tel que $\operatorname{Mat}_e(u)=P$. On a pour tout $i\in\llbracket1,n\rrbracket$, $u(e_i)=e_{n-i+1}$ et $u^2(e_i)=e_i$, donc $P^2=I_n$. Par conséquent, $P\in\mathrm{GL}_n(\mathbb{K})$ et $P^{-1}=P$.}
+\item \question{Pour une matrice $A\in\mathcal{M}_n(\mathbb{K})$, calculer la matrice $PAP$.}
+\reponse{
+Puisque $P=\displaystyle\sum_{k=1}^nE_{k,n-k+1}$,
+\[
+PAP=\sum_{1\leqslant i,j,k,l\leqslant n}a_{ij}E_{k,n-k+1}E_{ij}E_{n-l+1,l}=\sum_{i,j,k,l}a_{ij}\delta_{n+1-k,i}\delta_{j,n+1-l}E_{k,l}=\sum_{k,l}a_{n+1-k,n+1-l}E_{kl}
+\]
+La matrice $PAP$ s'obtient en faisant deux symétries de $A$ par rapport aux deux diagonales.
+}
+\item \question{En déduire qu'une matrice triangulaire inférieure est semblable à une matrice triangulaire supérieure.}
+\reponse{Puisque $P^{-1}=P$, $PAP^{-1}$ est une matrice triangulaire supérieure lorsque $A$ est une matrice triangulaire inférieure.}
+\end{enumerate}
+}

@@ -1,0 +1,90 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.107, p. 931
+\uuid{Xxhm}
+\titre{Opérateur de différence et sommes alternées de binomiaux}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, polynômes, noyau, surjectivité, formule du binôme}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.applications-lineaires.b, mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.b, pcsi.applications-lineaires.d, ptsi.applications-lineaires.b, ptsi.applications-lineaires.d, mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a, mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a}
+
+\contenu{
+\begin{enumerate}
+\item \texte{Soient $n\in\mathbb{N}^*$ et
+\[
+\Delta:\left\{\begin{array}{ccc}\mathbb{C}_{n+1}[X] & \longrightarrow & \mathbb{C}_n[X]\\ P & \longmapsto & P(X+1)-P(X)\end{array}\right.
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $\Delta$ est bien définie puis que c'est une application linéaire.}
+\reponse{
+Soit $P=a_{n+1}X^{n+1}+\dots+a_0\in\mathbb{C}_{n+1}[X]$. Montrons que $\Delta(P)\in\mathbb{C}_n[X]$. On a :
+\[
+\begin{aligned}
+\Delta(P)&=\left(a_{n+1}(X+1)^{n+1}+\dots+a_1(X+1)+a_0\right)-\left(a_{n+1}X^{n+1}+\dots+a_1X+a_0\right)\\
+&=\left(a_{n+1}X^{n+1}+\underbrace{\dots}_{\text{termes de degré }\leqslant n}\right)-\left(a_{n+1}X^{n+1}+\underbrace{\dots}_{\text{termes de degré }\leqslant n}\right)
+\end{aligned}
+\]
+donc $\deg\Delta(P)\leqslant n$ et $\Delta(P)\in\mathbb{C}_n[X]$. Par ailleurs, si $P,Q\in\mathbb{C}_{n+1}[X]$ et si $\alpha,\beta\in\mathbb{C}$ alors :
+\[
+\begin{aligned}
+\Delta(\alpha P+\beta Q)&=(\alpha P+\beta Q)(X+1)-(\alpha P+\beta Q)(X)\\
+&=\alpha(P(X+1)-P(X))+\beta(Q(X+1)-Q(X))\\
+&=\alpha\Delta(P)+\beta\Delta(Q)
+\end{aligned}
+\]
+donc $\Delta$ est linéaire.
+}
+\item \question{Déterminer le noyau de $\Delta$.}
+\reponse{
+Soit $P=a_mX^m+\dots+a_0$ un polynôme de degré $m\geqslant1$ de $\mathbb{C}_{n+1}[X]$, avec $m\leqslant n+1$. On a donc : $a_m\neq0$. Supposons que $P\in\operatorname{Ker}\Delta$. Alors $P$ vérifie $P(X+1)=P(X)$ ce qui amène :
+\[
+a_m(X+1)^m+\dots+a_0=a_mX^m+\dots+a_0.
+\]
+Le coefficient du terme de degré $m-1$ de $P(X+1)$ est $ma_m+a_{m-1}$ et celui de $P$ est $a_{m-1}$. Les deux polynômes étant égaux, il en est de même de leurs coefficients, ce qui amène $ma_m=0$ et contredit $a_m\neq0$. On en déduit que tout polynôme de $\operatorname{Ker}\Delta$ est constant. Réciproquement, on vérifie que tout polynôme constant est élément du noyau de $\Delta$ et donc $\boxed{\operatorname{Ker}\Delta=\mathbb{C}_0[X]}$.
+}
+\item \question{En déduire que $\Delta$ est surjective.}
+\reponse{D'après la formule du rang, $\dim\operatorname{Im}\Delta=(n+2)-1=n+1$ et comme $\dim\mathbb{C}_n[X]=n+1$, il vient $\operatorname{Im}\Delta=\mathbb{C}_n[X]$. $\Delta$ est donc surjective.}
+\end{enumerate}
+\item \texte{On considère maintenant $E=\mathbb{C}[X]$ et
+\[
+\Delta:\left\{\begin{array}{ccc}E & \longrightarrow & E\\ P & \longmapsto & P(X+1)-P(X)\end{array}\right.
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $\Delta$ est un endomorphisme de $E$ et que pour tout polynôme $P$ non constant, $\deg(\Delta(P))=\deg P-1$.}
+\reponse{
+On montre de la même façon que précédemment que $\Delta$ est linéaire. Si $P$ est de degré $m\geqslant1$ et de coefficient dominant $a_m$, le calcul précédent montre que $\deg\Delta(P)\leqslant m-1$ et que le coefficient de degré $m-1$ de $\Delta(P)$ est $ma_m\neq0$. Donc $\deg(\Delta(P))=m-1$.
+}
+\item \question{Déterminer $\operatorname{Im}\Delta$.}
+\reponse{Montrons que $\Delta$ est surjective. Soit $P\in\mathbb{C}[X]$ et $n\in\mathbb{N}^*$ tel que $\deg P\leqslant n$. Par application de la partie précédente, $\Delta_{|\mathbb{C}_{n+1}[X]}:\mathbb{C}_{n+1}[X]\to\mathbb{C}_n[X]$ est surjective. Comme $P\in\mathbb{C}_n[X]$ il existe $Q\in\mathbb{C}_{n+1}[X]$ tel que $\Delta(Q)=P$. On en déduit que $\Delta$ est surjective et que $\boxed{\operatorname{Im}\Delta=\mathbb{C}[X]}$.}
+\item \question{Soient $P\in\mathbb{C}[X]$ et $n\in\mathbb{N}$. Montrer que :
+\[
+\Delta^n(P)=(-1)^n\sum_{k=0}^n(-1)^k\binom{n}{k}P(X+k)
+\]
+}
+\reponse{
+Introduisons l'application $\delta:\left\{\begin{array}{ccc}E & \longrightarrow & E\\ P & \longmapsto & P(X+1)\end{array}\right.$. On vérifie facilement que $\delta$ est un endomorphisme de $E$ et que $\Delta=\delta-\mathrm{id}$. De plus, pour tout $k\in\mathbb{N}$, $\delta^k(P(X))=P(X+k)$. Comme les endomorphismes $\delta$ et $\mathrm{id}$ commutent, la formule du binôme donne, pour tout $n\in\mathbb{N}$ :
+\[
+\Delta^n=(\delta-\mathrm{id})^n=\sum_{k=0}^n\binom{n}{k}(-1)^{n-k}\delta^k=(-1)^n\sum_{k=0}^n\binom{n}{k}(-1)^k\delta^k
+\]
+donc pour tout $P\in E$ :
+\[
+\Delta^n(P)=(-1)^n\sum_{k=0}^n\binom{n}{k}(-1)^kP(X+k).
+\]
+}
+\item \question{En déduire que si $\deg P<n$ alors on a : $\displaystyle\sum_{k=0}^n(-1)^k\binom{n}{k}P(k)=0$.}
+\reponse{
+Pour tout polynôme non constant de $\mathbb{C}[X]$, $\deg\Delta(P)=\deg P-1$, et $\Delta(P)=0$ si $P$ est constant. On en déduit que si $\deg P<n$ alors $\Delta^n(P)=0$ et en évaluant en $0$ la relation établie dans la question précédente, on obtient :
+\[
+\boxed{\sum_{k=0}^n(-1)^k\binom{n}{k}P(k)=0}
+\]
+}
+\end{enumerate}
+\end{enumerate}
+}

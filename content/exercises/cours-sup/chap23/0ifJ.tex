@@ -1,0 +1,55 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.2, p. 851
+\uuid{0ifJ}
+\titre{Sous-espaces de l'espace des fonctions continues}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Définition, sous-espace}
+\theme{sous-espace vectoriel, fonctions continues, combinaison linéaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.espaces-vectoriels.b, pcsi.espaces-vectoriels.b, ptsi.espaces-vectoriels.b}
+
+\contenu{
+\texte{On considère $E=\mathcal{C}^0(\mathbb{R},\mathbb{R})$ l'ensemble des fonctions continues définies sur $\mathbb{R}$ et à valeurs dans $\mathbb{R}$. Indiquer parmi les ensembles suivants lesquels sont des sous-espaces vectoriels de $\mathcal{C}^0(\mathbb{R},\mathbb{R})$.}
+\begin{enumerate}
+\item \question{L'ensemble $F_1$ des fonctions polynomiales de degré $n$ où $n\in\mathbb{N}$.}
+\reponse{
+L'ensemble $F_1$ est clairement une partie de $E$ car toute fonction polynomiale est continue sur $\mathbb{R}$. Elle ne contient par contre pas la fonction nulle car le polynôme correspondant est de degré $-\infty$. Ce n'est donc pas un sous-espace vectoriel de $E$.
+}
+\item \question{L'ensemble $F_2$ des fonctions polynomiales de degré au plus $n$ où $n\in\mathbb{N}$ et à coefficients dans $\mathbb{R}$.}
+\reponse{
+$F_2$ est clairement une partie de $E$. Il est évident que $F_2$ est non vide et qu'une combinaison linéaire de polynômes de degré $\leqslant n$ est encore un polynôme de degré $\leqslant n$ donc $F_2$ est un sous-espace vectoriel de $E$.
+}
+\item \question{L'ensemble $F_3$ des fonctions dérivables sur $\mathbb{R}$.}
+\reponse{
+Toute fonction dérivable sur $\mathbb{R}$ est continue sur $\mathbb{R}$ donc $F_3\subset E$. $F_3$ est par ailleurs non vide et une combinaison linéaire de fonctions dérivables est encore dérivable donc $F_3$ est un sous-espace vectoriel de $E$.
+}
+\item \question{L'ensemble $F_4$ des fonctions $f$ telles qu'il existe $k\in\mathbb{R}$ tel que $f$ est $k$-lipschitzienne.}
+\reponse{
+Toute fonction $k$-lipschitzienne est continue (et même uniformément continue) sur $\mathbb{R}$ donc $F_4$ est bien une partie de $E$. Elle contient la fonction nulle. Si on considère une fonction $f_1$ $k_1$-lipschitzienne et une fonction $f_2$ $k_2$-lipschitzienne sur $\mathbb{R}$ avec $k_1,k_2\in\mathbb{R}_+$ et si $\alpha_1,\alpha_2\in\mathbb{R}$ alors, pour tout $x,x'\in\mathbb{R}$, on a, par application de l'inégalité triangulaire :
+\[
+\left|(\alpha_1f_1+\alpha_2f_2)(x)-(\alpha_1f_1+\alpha_2f_2)(x')\right|\leqslant\left(|\alpha_1|k_1+|\alpha_2|k_2\right)|x-x'|
+\]
+et donc $\alpha_1f_1+\alpha_2f_2$ est $\left(|\alpha_1|k_1+|\alpha_2|k_2\right)$-lipschitzienne. $F_4$ est donc bien un sous-espace vectoriel de $E$.
+}
+\item \question{L'ensemble $F_5$ des fonctions $f$ dérivables sur $\mathbb{R}$ telles que $f(0)=1$.}
+\reponse{
+La fonction nulle n'est pas élément de $F_5$ donc $F_5$ n'est pas un sous-espace vectoriel de $E$.
+}
+\item \question{L'ensemble $F_6$ des fonctions $f$ dérivables sur $\mathbb{R}$ telles que $f(0)=0$.}
+\reponse{
+L'inclusion de $F_6$ dans $E$ est évidente car toute fonction dérivable sur $\mathbb{R}$ est continue sur $\mathbb{R}$. $F_6$ est clairement non vide, la fonction identiquement nulle en est un élément. Par ailleurs, une combinaison linéaire de fonctions dérivables nulles en $0$ est encore dérivable et nulle en $0$ donc $F_6$ est bien un sous-espace vectoriel de $E$.
+}
+\item \question{L'ensemble $F_7$ des fonctions $f\in\mathcal{C}^1(\mathbb{R})$ solutions de $y'-y=0$.}
+\reponse{
+$F_7$ est non vide car la fonction nulle sur $\mathbb{R}$ est $\mathcal{C}^1$ sur $\mathbb{R}$ et solution de l'équation différentielle $y'-y=0$. Toute fonction $\mathcal{C}^1$ sur $\mathbb{R}$ est continue sur $\mathbb{R}$ donc $F_7$ est bien une partie de $E$. On vérifie de plus que toute combinaison linéaire de fonctions $\mathcal{C}^1$ sur $\mathbb{R}$ solutions de l'équation différentielle est encore $\mathcal{C}^1$ sur $\mathbb{R}$ et solution de l'équation différentielle. $F_7$ est donc un sous-espace vectoriel de $E$.
+}
+\item \question{L'ensemble $F_8$ des fonctions $f\in\mathcal{C}^1(\mathbb{R})$ solutions de $y'-y=t$.}
+\reponse{
+La fonction identiquement nulle n'est pas solution de $y'-y=t$ donc $F_8$ n'est pas un sous-espace vectoriel de $E$.
+}
+\end{enumerate}
+}

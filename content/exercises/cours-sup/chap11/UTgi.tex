@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.49, p. 452
+\uuid{UTgi}
+\titre{Bijectivité d'une fonction continue dilatante}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : théorie}
+\theme{théorème des valeurs intermédiaires, bijection, théorème de la limite monotone}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c}
+
+\contenu{
+\question{
+Soit une fonction $f:\mathbb{R}\to\mathbb{R}$ continue et croissante. On suppose qu'il existe un réel $a>0$ tel que
+\[
+\forall(x,y)\in\mathbb{R}^2,\quad|f(x)-f(y)|\geqslant a|x-y|
+\]
+Montrer que la fonction $f$ est bijective.
+}
+\reponse{
+\begin{enumerate}
+\item Montrons que $f$ est injective : soient deux réels $(x,y)\in\mathbb{R}^2$ tels que $f(x)=f(y)$. Alors
+\[
+|x-y|\leqslant\frac{1}{a}|f(x)-f(y)|\leqslant0
+\]
+et donc $x=y$.
+\item Montrons que la fonction $f$ n'est pas majorée. Par l'absurde : si $f$ était majorée alors d'après le théorème de la limite monotone, elle tendrait vers une limite finie $l$ lorsque
+$x\to+\infty$. Mais alors, il existerait $c>0$ tel que $\forall x\geqslant c$, $l-1\leqslant f(x)\leqslant l$. On aurait alors,
+\[
+\forall x\geqslant c,\quad|f(x)-f(c)|\geqslant a|x-c|\Longrightarrow|x-c|\leqslant\frac{1}{a}|f(x)-f(c)|\leqslant\frac{1}{a}
+\]
+ce qui est impossible car pour $x$ assez grand, $|x-c|>\dfrac{1}{a}$. On montre de même que $f$ n'est pas minorée.
+\item Par conséquent, la fonction $f$ est surjective. En effet, soit $t\in\mathbb{R}$. Comme $\displaystyle\lim_{x\to+\infty}f(x)=+\infty$ et $\displaystyle\lim_{x\to-\infty}f(x)=-\infty$, il existe $(a,b)\in\mathbb{R}^2$
+tels que $f(a)\leqslant t\leqslant f(b)$. Mais alors d'après le théorème des valeurs intermédiaires, $\exists c\in[a,b]$ tel que $f(c)=t$.
+\end{enumerate}
+}
+}

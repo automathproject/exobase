@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.60, p. 561
+\uuid{f8gH}
+\titre{Inégalité entre moments d'une fonction}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{intégrale, inégalité de Cauchy-Schwarz}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\question{
+Soit une fonction $f$ continue sur le segment $[0,1]$. Pour un entier $k\in\mathbb{N}$, on note
+\[
+I_k=\int_0^1x^k\left|f(x)\right|\,\mathrm{d}x
+\]
+Montrer que pour $(p,q)\in\mathbb{N}^2$, on a $I_{p+q}^2\leqslant I_{2p}I_{2q}$.
+}
+\reponse{
+Soit $(p,q)\in\mathbb{N}^2$. On utilise l'inégalité de Cauchy-Schwarz :
+\[
+\begin{aligned}
+I_{p+q}^2 & =\left(\int_0^1x^{p+q}\left|f(x)\right|\,\mathrm{d}x\right)^2=\left(\int_0^1x^p\sqrt{\left|f(x)\right|}x^q\sqrt{\left|f(x)\right|}\,\mathrm{d}x\right)^2\\
+& \leqslant\int_0^1x^{2p}\left|f(x)\right|\,\mathrm{d}x\int_0^1x^{2q}\left|f(x)\right|\,\mathrm{d}x=I_{2p}I_{2q}
+\end{aligned}
+\]
+}
+}

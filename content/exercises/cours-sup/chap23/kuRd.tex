@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.41, p. 862
+\uuid{kuRd}
+\titre{Supplémentaires d'un hyperplan}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Somme directe}
+\theme{hyperplan, sous-espaces supplémentaires}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d, mpsi-mp2i.espaces-vectoriels.b, pcsi.espaces-vectoriels.b, ptsi.espaces-vectoriels.b}
+
+\contenu{
+\question{Soit $n\geqslant2$ un entier. Dans $E=\mathbb{R}^n$ on considère
+\[
+H=\left\{(x_1,\dots,x_n)\in E\mid x_1+\cdots+x_n=0\right\}
+\]
+Montrer que $H$ est un sous-espace vectoriel de $E$ et trouver un supplémentaire de $H$. Le supplémentaire trouvé est-il unique ?}
+\indication{Faire un dessin de $H$ lorsque $n=2$ et $n=3$.}
+\reponse{
+On montre sans problème que $H$ est un sous-espace vectoriel. Considérons $a=(1,\dots,1)\in\mathbb{R}^n$. Alors $a\notin H$. Montrons que $E=\operatorname{Vect}(a)\oplus H$.
+\begin{itemize}
+\item $\boxed{\operatorname{Vect}(a)\cap H=\{0\}}$ : Soit $x\in\operatorname{Vect}(a)\cap H$ : il existe $\lambda\in\mathbb{R}$, tel que $x=\lambda a=(\lambda,\dots,\lambda)$. Mais comme $x\in H$, $n\lambda=0$ d'où $\lambda=0$ et $x=0$.
+\item $\boxed{E=\operatorname{Vect}(a)+H}$ : Soit $x=(x_1,\dots,x_n)\in E$. En supposant le problème résolu, il existe $\lambda\in\mathbb{R}$ et $h\in H$ tels que $x=\lambda a+h$. Alors il faut que $x-\lambda a=(x_1-\lambda,\dots,x_n-\lambda)\in H$ et donc que $\lambda=\dfrac{x_1+\cdots+x_n}{n}$.
+
+Posons donc $\lambda=\dfrac{x_1+\cdots+x_n}{n}$ et $h=x-\lambda a$. On vérifie que $x=\lambda a+h$ et que $h\in H$, $\lambda a\in\operatorname{Vect}(a)$.
+\end{itemize}
+Le supplémentaire trouvé n'est pas unique (faire un dessin dans $\mathbb{R}^3$) : il suffit de prendre un vecteur $a\notin H$ et alors $E=\operatorname{Vect}(a)\oplus H$.
+}
+}

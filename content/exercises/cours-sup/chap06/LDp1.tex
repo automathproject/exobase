@@ -1,0 +1,89 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 6.18, p. 264
+\uuid{LDp1}
+\titre{Courbe polaire invariante par rotation d'un quart de tour}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Courbes planes}
+\sousChapitre{Coordonnées polaires}
+\theme{courbe polaire, asymptote, rotation, taux d'accroissement, équivalents}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{pt.fonctions-vectorielles-courbes.b, pt.fonctions-vectorielles-courbes.c}
+
+\contenu{
+\question{
+Construire la courbe polaire
+\[
+\rho=1-\tan2\theta
+\]
+}
+\reponse{
+\begin{enumerate}
+\item \textbf{Domaine de définition :} le domaine de définition de $\rho$ est
+$D_\rho=\mathbb{R}\setminus\{\pi/4+k\pi/2\mid k\in\mathbb{Z}\}$.
+\item \textbf{Restriction du domaine d'étude :} comme $\tan$ est $\pi$-périodique, $\rho$ est $\pi/2$-périodique et il suffit de
+travailler sur un intervalle de longueur $\pi/2$. On travaillera sur $I=[0,\pi/2]\setminus\{\pi/4\}$ et on complétera la courbe par
+les rotations de centre $O$ et d'angles $\pi/2$, $\pi$ et $3\pi/2$.
+\item \textbf{Variations de $\rho$ :} pour tout $\theta\in I$, $\rho'(\theta)=-2\left(1+\tan^22\theta\right)$ donc $\rho$ est
+décroissante sur $\left[0,\pi/4\right[$ et sur $\left]\pi/4,\pi/2\right]$.
+\[
+\begin{array}{|c|ccccccc|}
+\hline
+\theta & 0 & & \frac{\pi}{8} & & \frac{\pi}{4} & & \frac{\pi}{2}\\
+\hline
+\rho'(\theta) & -2 & - & -4 & - & \| & - & -2\\
+\hline
+\rho(\theta) & 1 & \searrow & 0 & \searrow & {-\infty}\;\|\;{+\infty} & \searrow & 1\\
+\hline
+\end{array}
+\]
+\item \textbf{Point stationnaire :} la courbe ne présente pas de point stationnaire.
+\item \textbf{Étude de la branche infinie} lorsque $\theta\to\pi/4$ : un point de la courbe a pour coordonnées
+$M(\theta)=\left(x(\theta),y(\theta)\right)$ où $x(\theta)=\rho(\theta)\cos\theta$ et $y(\theta)=\rho(\theta)\sin\theta$. On calcule
+$y(\theta)/x(\theta)=\tan\theta\xrightarrow[\theta\to\pi/4]{}1$. Puis
+\[
+\begin{aligned}
+y(\theta)-x(\theta) & =\frac{(\cos2\theta-\sin2\theta)(\sin\theta-\cos\theta)}{\cos2\theta}\\
+& =-2\,\frac{\cos\left(2\theta+\frac{\pi}{4}\right)\cos\left(\theta+\frac{\pi}{4}\right)}{\cos2\theta}\\
+& =-\cos\left(2\theta+\frac{\pi}{4}\right)\,\frac{\cos\left(\theta+\frac{\pi}{4}\right)-\cos\frac{\pi}{2}}{\theta+\frac{\pi}{4}-\frac{\pi}{2}}\,\frac{2\theta-\frac{\pi}{2}}{\cos2\theta-\cos\frac{\pi}{2}}\xrightarrow[\theta\to\pi/4]{}\frac{\sqrt{2}}{2}
+\end{aligned}
+\]
+en reconnaissant deux taux d'accroissement. Donc la droite $y=x+\sqrt{2}/2$ est asymptote à la courbe quand $\theta\to\pi/4$. Si on
+sait utiliser les équivalents, c'est un peu plus simple :
+\[
+\cos\left(\theta+\frac{\pi}{4}\right)=\sin\left(\frac{\pi}{4}-\theta\right)\underset{\theta\to\pi/4}{\sim}\frac{\pi}{4}-\theta\quad\text{et}\quad\cos2\theta=\sin\left(\frac{\pi}{2}-2\theta\right)\underset{\theta\to\pi/4}{\sim}\frac{\pi}{2}-2\theta
+\]
+donc par produit d'équivalents :
+\[
+y(\theta)-x(\theta)\underset{\theta\to\pi/4}{\sim}-\cos\left(2\theta+\frac{\pi}{4}\right)\xrightarrow[\theta\to\pi/4]{}\frac{\sqrt{2}}{2}.
+\]
+On montre de plus que la courbe est en dessous de l'asymptote quand $\theta\to\pi/4^-$ et au-dessus quand $\theta\to\pi/4^+$ : en
+posant $h=\theta-\pi/4$,
+\[
+y(\theta)-x(\theta)=\frac{\cos2h+\sin2h}{\sqrt{2}\cos h}=\frac{\sqrt{2}}{2}(1+2h)+o(h).
+\]
+\item \textbf{Représentation graphique} (en trait épais, la partie étudiée sur $I$) :
+\begin{center}
+\begin{tikzpicture}[>=latex,]
+\draw[->] (-3.8,0) -- (3.8,0);
+\draw[->] (0,-3.8) -- (0,3.8);
+\foreach \k in {-3,-2,2,3} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-3,-2,2,3} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,domain=54:127.5,samples=120,smooth] plot ({(1-tan(2*\x))*cos(\x)},{(1-tan(2*\x))*sin(\x)});
+\draw[red,domain=144:217.5,samples=120,smooth] plot ({(1-tan(2*\x))*cos(\x)},{(1-tan(2*\x))*sin(\x)});
+\draw[red,domain=234:307.5,samples=120,smooth] plot ({(1-tan(2*\x))*cos(\x)},{(1-tan(2*\x))*sin(\x)});
+\draw[red,domain=324:397.5,samples=120,smooth] plot ({(1-tan(2*\x))*cos(\x)},{(1-tan(2*\x))*sin(\x)});
+\draw[red,very thick,domain=0:38,samples=60,smooth] plot ({(1-tan(2*\x))*cos(\x)},{(1-tan(2*\x))*sin(\x)});
+\draw[red,very thick,domain=54:90,samples=60,smooth] plot ({(1-tan(2*\x))*cos(\x)},{(1-tan(2*\x))*sin(\x)});
+\draw[blue,dashed] (-3.6,-2.893) -- (2.9,3.607);
+\draw[blue,dashed] (-2.9,-3.607) -- (3.6,2.893);
+\draw[blue,dashed] (-3.6,2.893) -- (2.9,-3.607);
+\draw[blue,dashed] (-2.9,3.607) -- (3.6,-2.893);
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+}
+}

@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 26.36, p. 1043
+\uuid{iEva}
+\titre{Fonctions multiplicatives sur les matrices}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Forme multilinéaire}
+\theme{déterminant, matrices équivalentes, matrice nilpotente, matrice inversible}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.determinants.d, pcsi.determinants.c, ptsi.determinants.a, mpsi-mp2i.matrices-applications-lineaires.b, pcsi.matrices-applications-lineaires.b, ptsi.matrices-applications-lineaires.b}
+
+\contenu{
+\question{Soit $f:\mathcal{M}_n(\mathbb{R})\to\mathbb{R}$ une fonction non nulle vérifiant $f(0)=0$ et
+\[
+\forall(A,B)\in\mathcal{M}_n(\mathbb{R})^2,\quad f(AB)=f(A)f(B)
+\]
+Montrer que
+\[
+f(A)=0\Longleftrightarrow\det(A)=0
+\]
+}
+\reponse{
+Il existe $A$ telle que $f(A)\neq0$ ; comme $f(A)=f(A)f(I_n)$, on a $f(I_n)\neq0$.
+
+Si $\det(A)\neq0$, $A$ est inversible et $f(A)f(A^{-1})=f(I_n)\neq0$, donc $f(A)\neq0$.
+
+Si $\det(A)=0$, le rang $r$ de $A$ est inférieur ou égal à $n-1$. La matrice $N=E_{1,2}+E_{2,3}+\cdots+E_{r,r+1}$ (nulle si $r=0$) est aussi de rang $r$, donc $A$ et $N$ sont équivalentes : il existe $P$ et $Q$ inversibles telles que $A=PNQ$. Or $N$ est nilpotente : $N^n=0$, donc $f(N)^n=f(0)=0$ et $f(N)=0$. Finalement $f(A)=f(P)f(N)f(Q)=0$.
+}
+}

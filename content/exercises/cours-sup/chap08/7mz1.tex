@@ -1,0 +1,65 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.14, p. 319
+\uuid{7mz1}
+\titre{Inégalité arithmético-géométrique par la récurrence de Cauchy}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Récurrence}
+\theme{inégalité arithmético-géométrique, récurrence de Cauchy}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a, pcsi.raisonnement-vocabulaire-ensembliste.a, ptsi.raisonnement-vocabulaire-ensembliste.a}
+
+\contenu{
+\texte{
+On se propose de démontrer la propriété
+\[
+P_n:\ \forall(a_1,a_2,\ldots,a_n)\in\mathbb{R}_+^n,\ \left(\frac{a_1+a_2+\ldots+a_n}{n}\right)^n\geqslant a_1a_2\cdots a_n.
+\]
+Il existe de nombreuses démonstrations de cette inégalité (arithmético-géométrique). Celle-ci, due à Cauchy, utilise la récurrence de façon
+peu ordinaire.
+}
+\begin{enumerate}
+\item \question{Démontrer $P_n$ lorsque l'un au moins des $a_k$ est nul. Par la suite on supposera que tous les $a_k$ sont strictement positifs.}
+\reponse{
+Le produit $a_1a_2\cdots a_n$ est nul alors que $\dfrac{a_1+a_2+\ldots+a_n}{n}$ est positif ainsi que ses puissances.
+}
+
+\item \question{Démontrer $P_2$.}
+\reponse{
+$0\leqslant\left(\sqrt{a_1}-\sqrt{a_2}\right)^2=a_1+a_2-2\sqrt{a_1a_2}$. Donc $\dfrac{a_1+a_2}{2}\geqslant\sqrt{a_1a_2}$ d'où le résultat en
+élevant au carré.
+}
+
+\item \question{Par récurrence, démontrer $P_n$ lorsque $n$ est une puissance de deux.}
+\reponse{
+On démontre que $P_{2^m}\Longrightarrow P_{2^{m+1}}$. Soit donc $a_1,a_2,\ldots,a_{2^{m+1}}$, $2^{m+1}$ nombres (strictement) positifs.
+\[
+\begin{aligned}
+\left(\frac{a_1+a_2+\ldots+a_{2^{m+1}}}{2^{m+1}}\right)^{2^{m+1}} & =\left(\left[\frac{\dfrac{a_1+a_2+\ldots+a_{2^m}}{2^m}+\dfrac{a_{2^m+1}+a_{2^m+2}+\ldots+a_{2^{m+1}}}{2^m}}{2}\right]^2\right)^{2^m}\\
+& \geqslant\left(\frac{a_1+a_2+\ldots+a_{2^m}}{2^m}\times\frac{a_{2^m+1}+a_{2^m+2}+\ldots+a_{2^{m+1}}}{2^m}\right)^{2^m}\\
+& =\left(\frac{a_1+a_2+\ldots+a_{2^m}}{2^m}\right)^{2^m}\times\left(\frac{a_{2^m+1}+a_{2^m+2}+\ldots+a_{2^{m+1}}}{2^m}\right)^{2^m}\\
+& \geqslant a_1a_2\cdots a_{2^m}\times a_{2^m+1}a_{2^m+2}\cdots a_{2^{m+1}}
+\end{aligned}
+\]
+Ce qu'il fallait vérifier. On a utilisé $P_2$ puis deux fois $P_{2^m}$.
+}
+
+\item \question{
+Démontrer $P_n$ en toute généralité. L'idée de Cauchy est de compléter la suite $a_k$ par des termes tous égaux à la moyenne arithmétique des
+$a_k$, afin d'avoir un nombre de termes égal à une puissance de deux.
+}
+\reponse{
+Soit $n$ un entier, et $2^m\geqslant n$. On pose $M=\dfrac{a_1+a_2+\ldots+a_n}{n}$ soit $a_1+a_2+\ldots+a_n=nM$ et on considère la suite $b_k$
+définie par $b_k=a_k$ pour $k\leqslant n$ et $b_k=M$ sinon. On a
+$b_1+b_2+\ldots+b_{2^m}=b_1+b_2+\ldots+b_n+(2^m-n)M=nM+(2^m-n)M=2^mM$. Résultat prévisible : on ne change pas la moyenne arithmétique en
+rajoutant des termes égaux à cette moyenne arithmétique.
+
+D'après $P_{2^m}$ on a $M^{2^m}\geqslant b_1b_2\cdots b_n\times M^{2^m-n}$ donc en divisant par $M^{2^m-n}>0$ puisque les $a_k$ sont
+strictement positifs, $M^n\geqslant a_1a_2\cdots a_n$, ce qu'il fallait vérifier.
+}
+\end{enumerate}
+}

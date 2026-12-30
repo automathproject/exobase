@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.58, p. 990
+\uuid{kpj1}
+\titre{Puissances d'une matrice de Jordan}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{puissances d'une matrice, matrice nilpotente, formule du binôme}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.a, mpsi-mp2i.calcul-matriciel-systemes.e, pcsi.calcul-matriciel-systemes-lineaires.a, pcsi.calcul-matriciel-systemes-lineaires.d, ptsi.calcul-matriciel-systemes-lineaires.a, ptsi.calcul-matriciel-systemes-lineaires.d}
+
+\contenu{
+\begin{enumerate}
+\item \question{Soit la matrice $J=\begin{pmatrix}0&0&\dots&\dots&0\\1&0&&&\vdots\\0&1&\ddots&&\vdots\\\vdots&\ddots&\ddots&\ddots&\vdots\\0&\dots&0&1&0\end{pmatrix}\in\mathcal{M}_n(\mathbb{K})$. Calculer les matrices $J^2$ et $J^m$ pour tout entier $m\in\mathbb{N}$.}
+\reponse{
+On a $J^2=\begin{pmatrix}0&0&\dots&\dots&0\\0&0&&&\vdots\\1&0&\ddots&&\vdots\\\vdots&\ddots&\ddots&\ddots&\vdots\\0&\dots&1&0&0\end{pmatrix}$. On déduit donc $J^2$ de $J$ « en baissant d'un cran la diagonale de $1$ dans la matrice ». On déduit $J^3$ de $J^2$ par le même procédé et ainsi de suite. On obtient alors $J^{n-1}=\begin{pmatrix}0&0&\dots&0\\\vdots&&&\vdots\\0&&&\vdots\\1&0&\dots&0\end{pmatrix}$, $J^n=0$ et $J^m=0$ pour tout $m\geqslant n$.
+}
+\item \question{Calculer les puissances de la matrice $A=\begin{pmatrix}a&0&\dots&\dots&0\\b&a&&&\vdots\\0&b&\ddots&&\vdots\\\vdots&\ddots&\ddots&a&0\\0&\dots&0&b&a\end{pmatrix}\in\mathcal{M}_n(\mathbb{K})$. Les matrices de cette forme sont appelées \emph{matrices de Jordan}.}
+\reponse{
+On remarque que $A=aI_n+bJ$. Comme $I_n$ et $J$ commutent, on peut appliquer la formule du binôme. On obtient pour tout $m\in\mathbb{N}$ :
+\[
+(aI_n+bJ)^m=\sum_{k=0}^m\binom{m}{k}a^{m-k}b^kJ^k
+\]
+La matrice $A^m$ est donc triangulaire inférieure. Ses coefficients situés $k$ rangs sous la diagonale, $0\leqslant k\leqslant n-1$, valent tous $\dbinom{m}{k}a^{m-k}b^k$ si $k\leqslant m$, et $0$ si $k>m$. En particulier, si $m\geqslant n-1$,
+\[
+A^m=\begin{pmatrix}a^m&0&\dots&\dots&0\\\binom{m}{1}a^{m-1}b&a^m&\ddots&&\vdots\\\binom{m}{2}a^{m-2}b^2&\ddots&\ddots&\ddots&\vdots\\\vdots&\ddots&\ddots&\ddots&0\\\binom{m}{n-1}a^{m-n+1}b^{n-1}&\dots&\binom{m}{2}a^{m-2}b^2&\binom{m}{1}a^{m-1}b&a^m\end{pmatrix}
+\]
+}
+\end{enumerate}
+}

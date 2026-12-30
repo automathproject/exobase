@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.50, p. 452
+\uuid{JAXX}
+\titre{Suite des solutions de f(x) égal à une puissance de x}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : théorie}
+\theme{théorème des valeurs intermédiaires, suite implicite, théorème de la limite monotone, bijection}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d}
+
+\contenu{
+\texte{Soit $f:[0,1]\to[0,1]$ une fonction continue.}
+\begin{enumerate}
+\item \question{Montrer que $\forall n\in\mathbb{N}^*$, il existe $a_n\in[0,1]$ tel que $f(a_n)=a_n^n$.}
+\reponse{
+Soit $n>0$. Posons $g_n:\left\{\begin{array}{ccc}[0,1] & \longrightarrow & \mathbb{R}\\ x & \longmapsto & f(x)-x^n\end{array}\right.$. Alors la fonction $g_n$ est continue sur $[0,1]$ et $g_n(0)=f(0)\geqslant0$, $g_n(1)=f(1)-1\leqslant0$. D'après le théorème des valeurs
+intermédiaires, il existe $a_n\in[0,1]$ tel que $g_n(a_n)=0$ et donc $f(a_n)=a_n^n$.
+}
+
+\item \question{
+On suppose maintenant que $f$ est décroissante strictement. Montrer que pour tout $n\in\mathbb{N}^*$, le réel $a_n\in[0,1]$ trouvé dans la question précédente est unique à vérifier
+$f(a_n)=a_n^n$ et étudier la suite $(a_n)$.
+}
+\reponse{
+Si $f$ est continue et strictement décroissante, alors pour tout $n\in\mathbb{N}^*$, $g_n$ est continue et strictement décroissante également. Par conséquent, $g_n$ réalise une bijection de
+$[0,1]$ vers $\left[f(1)-1,f(0)\right]$. Comme $0\in\left[f(1)-1,f(0)\right]$, $0$ possède un unique antécédent $a_n$ par $g_n$. Calculons
+$g_{n+1}(a_n)=f(a_n)-a_n^{n+1}=a_n^n-a_n^{n+1}=a_n^n(1-a_n)\geqslant0$ (car $g_n(a_n)=0\Longrightarrow f(a_n)=a_n^n$). Comme $g_{n+1}$ est décroissante, $a_n\leqslant a_{n+1}$ (par l'absurde, si
+$a_{n+1}<a_n$, on aurait $0=g_{n+1}(a_{n+1})>g_{n+1}(a_n)\geqslant0$).
+
+La suite $(a_n)$ est croissante et majorée par $1$, elle converge donc d'après le théorème de la limite monotone vers un réel $l\in[0,1]$. Si l'on avait $l<1$, comme
+$0\leqslant a_n^n\leqslant l^n$, on aurait $f(a_n)=a_n^n\xrightarrow[n\to+\infty]{}0$, donc $f(l)=0$ par continuité de $f$ ; la fonction $f$ étant strictement décroissante, on aurait $f(1)<f(l)=0$, ce qui est
+impossible. Donc $\boxed{a_n\xrightarrow[n\to+\infty]{}1}$.
+}
+\end{enumerate}
+}

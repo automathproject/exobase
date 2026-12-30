@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.46, p. 499
+\uuid{GcC4}
+\titre{Formule des trapèzes corrigée par le théorème de Rolle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Théorème de Rolle et accroissements finis}
+\theme{théorème de Rolle, fonction auxiliaire, dérivées successives}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c}
+
+\contenu{
+\question{
+Soit $f\in\mathcal{C}^5\left([a,b]\right)$. Montrer qu'il existe $c\in\left]a,b\right[$ tel que
+\[
+f(b)=f(a)+\frac{b-a}{2}\left(f'(a)+f'(b)\right)-\frac{(b-a)^2}{12}\left(f''(b)-f''(a)\right)+\frac{(b-a)^5}{720}f^{(5)}(c)
+\]
+}
+\reponse{
+On utilise la fonction auxiliaire
+\[
+\varphi(x)=f(x)-f(a)-\frac{x-a}{2}\left(f'(x)+f'(a)\right)+\frac{(x-a)^2}{12}\left(f''(x)-f''(a)\right)-\frac{(x-a)^5}{720}K
+\]
+où $K$ est une constante choisie en sorte que $\varphi(b)=0$. On calcule, pour tout $x\in[a,b]$ :
+\[
+\begin{aligned}
+\varphi'(x) & =\frac{1}{2}\left(f'(x)-f'(a)\right)-\frac{x-a}{2}f''(x)+\frac{x-a}{6}\left(f''(x)-f''(a)\right)+\frac{(x-a)^2}{12}f^{(3)}(x)-\frac{(x-a)^4}{144}K\\
+\varphi''(x) & =\frac{1}{6}\left(f''(x)-f''(a)\right)-\frac{x-a}{6}f^{(3)}(x)+\frac{(x-a)^2}{12}f^{(4)}(x)-\frac{(x-a)^3}{36}K\\
+\varphi^{(3)}(x) & =\frac{(x-a)^2}{12}\left(f^{(5)}(x)-K\right)
+\end{aligned}
+\]
+En particulier, $\varphi(a)=\varphi'(a)=\varphi''(a)=0$. Comme $\varphi(a)=\varphi(b)=0$, le théorème de Rolle donne $c_1\in\left]a,b\right[$ tel que $\varphi'(c_1)=0$. Appliqué à
+$\varphi'$ sur $[a,c_1]$, il donne $c_2\in\left]a,c_1\right[$ tel que $\varphi''(c_2)=0$, puis, appliqué à $\varphi''$ sur $[a,c_2]$, il donne $c\in\left]a,c_2\right[$ tel que
+$\varphi^{(3)}(c)=0$. Comme $c\neq a$, on en déduit que $K=f^{(5)}(c)$, et l'égalité $\varphi(b)=0$ est la formule demandée.
+}
+}

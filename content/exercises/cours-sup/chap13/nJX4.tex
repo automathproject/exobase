@@ -1,0 +1,61 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.93, p. 576
+\uuid{nJX4}
+\titre{Développement asymptotique d'une suite d'intégrales}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Autre}
+\theme{intégrale, intégration par parties, développement asymptotique}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\texte{
+Pour tout $n\in\mathbb{N}$, on considère la suite de terme général :
+\[
+I_n=\int_0^1\frac{1}{1+x^n}\,\mathrm{d}x
+\]
+}
+\begin{enumerate}
+\item \question{
+Montrer que
+\[
+\forall n\in\mathbb{N}^*,\quad\int_0^1\frac{x^n}{1+x^n}\,\mathrm{d}x=\frac{\ln2}{n}-\frac{1}{n}\int_0^1\ln\left(1+x^n\right)\,\mathrm{d}x
+\]
+}
+\reponse{
+Soit $n\in\mathbb{N}^*$. En effectuant une intégration par parties, on obtient :
+\[
+\begin{aligned}
+\int_0^1\frac{x^n}{1+x^n}\,\mathrm{d}x & =\int_0^1\frac{x\cdot x^{n-1}}{1+x^n}\,\mathrm{d}x\\
+& =\left[\frac{x}{n}\ln\left(1+x^n\right)\right]_0^1-\frac{1}{n}\int_0^1\ln\left(1+x^n\right)\,\mathrm{d}x\\
+& =\frac{\ln2}{n}-\frac{1}{n}\int_0^1\ln\left(1+x^n\right)\,\mathrm{d}x
+\end{aligned}
+\]
+}
+
+\item \question{
+En déduire que
+\[
+I_n=1-\frac{\ln2}{n}+\underset{n\to+\infty}{o}\left(\frac{1}{n}\right).
+\]
+}
+\reponse{
+On en déduit que :
+\[
+\begin{aligned}
+I_n & =\int_0^1\frac{1}{1+x^n}\,\mathrm{d}x=\int_0^1\,\mathrm{d}x-\int_0^1\frac{x^n}{1+x^n}\,\mathrm{d}x\\
+& =1-\frac{\ln2}{n}+\frac{1}{n}\int_0^1\ln\left(1+x^n\right)\,\mathrm{d}x
+\end{aligned}
+\]
+Donc : $n\left(I_n-1+\dfrac{\ln2}{n}\right)=\displaystyle\int_0^1\ln\left(1+x^n\right)\,\mathrm{d}x$. Mais, d'après l'inégalité : $\forall x\in\left]-1,+\infty\right[$, $\ln(1+x)\leqslant x$, on obtient :
+\[
+0\leqslant\int_0^1\ln\left(1+x^n\right)\,\mathrm{d}x\leqslant\int_0^1x^n\,\mathrm{d}x=\frac{1}{n+1}\xrightarrow[n\to+\infty]{}0
+\]
+ce qui prouve que : $\boxed{I_n=1-\dfrac{\ln2}{n}+\underset{n\to+\infty}{o}\left(\dfrac{1}{n}\right)}$.
+}
+\end{enumerate}
+}

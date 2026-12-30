@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 20.18, p. 749
+\uuid{6aGs}
+\titre{Puissances de 1 + √2 et entiers premiers entre eux}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Nombres premiers, nombres premiers entre eux}
+\theme{formule du binôme, théorème de Bézout, irrationalité de √2}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.arithmetique-entiers.c}
+
+\contenu{
+\question{Soit un entier $n\in\mathbb{N}^*$. Montrer qu'il existe $\left(a_n,b_n\right)\in\mathbb{Z}^2$ tels que $\left(1+\sqrt{2}\right)^n=a_n+\sqrt{2}b_n$. Montrer ensuite que les entiers $a_n$ et $b_n$ sont premiers entre eux.}
+\reponse{
+Par le binôme :
+\[
+\left(1+\sqrt{2}\right)^n=\sum_{k=0}^n\binom{n}{k}\sqrt{2}^k=\sum_{p=0}^{\lfloor n/2\rfloor}\binom{n}{2p}2^p+\sqrt{2}\sum_{p=0}^{\lfloor(n-1)/2\rfloor}\binom{n}{2p+1}2^p
+\]
+Il suffit de poser
+\[
+a_n=\sum_{p=0}^{\lfloor n/2\rfloor}\binom{n}{2p}2^p\quad b_n=\sum_{p=0}^{\lfloor(n-1)/2\rfloor}\binom{n}{2p+1}2^p
+\]
+De la même façon, on montre l'existence de $\left(c_n,d_n\right)\in\mathbb{Z}^2$ tels que $\left(\sqrt{2}-1\right)^n=c_n+\sqrt{2}d_n$. En effectuant le produit,
+\[
+1=\left(\sqrt{2}-1\right)^n\left(\sqrt{2}+1\right)^n=a_nc_n+2b_nd_n+\sqrt{2}\left(b_nc_n+d_na_n\right)
+\]
+Mais puisque $\sqrt{2}$ est irrationnel (autrement dit, dans le $\mathbb{Q}$-espace vectoriel $\mathbb{R}$, le système $\left(1,\sqrt{2}\right)$ est libre), il vient que $b_nc_n+a_nd_n=0$ et donc on obtient une relation de Bézout entre les entiers $a_n$ et $b_n$ :
+\[
+c_na_n+2d_nb_n=1
+\]
+ce qui montre que les entiers $a_n$ et $b_n$ sont premiers entre eux.
+}
+}

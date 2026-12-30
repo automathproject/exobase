@@ -1,0 +1,44 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.3, p. 774
+\uuid{jrnq}
+\titre{Coefficients de trois produits de sommes géométriques}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Définition, degré, produit}
+\theme{polynômes, produit, coefficients}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a}
+
+\contenu{
+\texte{Déterminer les coefficients de}
+\begin{enumerate}
+\item \question{$(1+X+X^2+\cdots+X^n)^2$.}
+\reponse{
+En développant $(1+X+X^2+\cdots+X^n)\times(1+X+X^2+\cdots+X^n)=\displaystyle\sum_{k=0}^{2n}a_kX^k$, on trouve $a_k=k+1$ pour $0\leqslant k\leqslant n$ et $a_k=2n+1-k$ pour $n\leqslant k\leqslant2n$.
+}
+
+\item \question{$(1-X+X^2-\cdots+(-1)^nX^n)^2$.}
+\reponse{
+D'après le résultat précédent, en composant par le polynôme $-X$, on trouve :
+\[
+(1-X+X^2-\cdots+(-1)^nX^n)^2=\sum_{k=0}^n(-1)^k(k+1)X^k+\sum_{k=n+1}^{2n}(-1)^k(2n+1-k)X^k.
+\]
+}
+
+\item \question{$(1+X+X^2+\cdots+X^n)(1-X+X^2-\cdots+(-1)^nX^n)$.}
+\reponse{
+Si $k\leqslant n$, le coefficient $a_k$ de $X^k$ est $(-1)^k(1-1+1-\cdots)$ sachant qu'il y a $k+1$ termes dans la parenthèse. Donc $a_k=1$ lorsque $k$ est pair et $a_k=0$ lorsque $k$ est impair. Maintenant, lorsque $n\leqslant k\leqslant2n$, on écrit $k=n+\ell$ et le coefficient de $X^k$ est $(-1)^\ell+(-1)^{\ell+1}+\cdots+(-1)^n$, soit $n-\ell+1$ termes. Là encore, si $n-\ell+1$ est pair, tous les termes s'annulent et le coefficient $a_k$ est nul. Cela se produit lorsque $n-(k-n)+1$ est pair, c'est-à-dire lorsque $k$ est impair. Sinon, lorsque $k$ est pair, $a_k$ est égal au premier (ou au dernier) terme de la somme, à savoir $(-1)^\ell=(-1)^{k-n}=(-1)^n$ puisque $k$ est pair.
+
+Exemples : pour $n=4$, pair, $(1+X+X^2+X^3+X^4)(1-X+X^2-X^3+X^4)=1+X^2+X^4+X^6+X^8$.
+
+Pour $n=5$, impair,
+\[
+(1+X+X^2+X^3+X^4+X^5)(1-X+X^2-X^3+X^4-X^5)=1+X^2+X^4-X^6-X^8-X^{10}.
+\]
+}
+\end{enumerate}
+}

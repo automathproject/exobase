@@ -1,0 +1,75 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 20.21, p. 751
+\uuid{z8vk}
+\titre{Propriétés arithmétiques de la suite de Fibonacci}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Pgcd, ppcm, algorithme d'Euclide}
+\theme{suite de Fibonacci, PGCD, algorithme d'Euclide, nombres premiers}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.arithmetique-entiers.b, mpsi-mp2i.arithmetique-entiers.c, mpsi-mp2i.arithmetique-entiers.d}
+
+\contenu{
+\texte{On considère la suite de Fibonacci définie par
+\[
+u_0=0,\ u_1=1,\text{ et }\forall n\in\mathbb{N},\ u_{n+2}=u_{n+1}+u_n
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $\forall n\geqslant1$, $u_{n+1}u_{n-1}-u_n^2=(-1)^n$.}
+\reponse{
+La propriété est vraie au rang $1$ : $u_2u_0-u_1^2=-1$. On conclut par récurrence, en écrivant
+\[
+u_{n+2}u_n-u_{n+1}^2=\left(u_{n+1}+u_n\right)u_n-u_{n+1}^2=u_{n+1}\left(u_n-u_{n+1}\right)+u_n^2=-u_{n+1}u_{n-1}+u_n^2=(-1)^{n+1}
+\]
+}
+
+\item \question{Montrer que deux termes consécutifs de la suite de Fibonacci sont premiers entre eux.}
+\reponse{
+L'identité précédente fournit une identité de Bézout entre $u_n$ et $u_{n+1}$.
+}
+
+\item \question{Montrer que $\forall n\in\mathbb{N}$, $\forall p\in\mathbb{N}^*$,
+\[
+u_{n+p}=u_nu_{p-1}+u_{n+1}u_p
+\]
+et en déduire que
+\[
+u_n\wedge u_p=u_n\wedge u_{n+p}
+\]
+}
+\reponse{
+Par récurrence sur $p$. La formule est vraie pour $p=1$ et tout $n$, car $u_0=0$ et $u_1=1$. Si elle est vraie au rang $p$ pour tout $n$, on écrit $u_{n+p+1}=u_{(n+1)+p}$ et on remarque que
+\[
+\begin{aligned}
+u_{n+p+1}&=u_{n+1}u_{p-1}+u_{n+2}u_p\\
+&=u_{n+1}u_{p-1}+\left(u_{n+1}+u_n\right)u_p\\
+&=u_{n+1}\left(u_{p-1}+u_p\right)+u_nu_p\\
+&=u_{n+1}u_{p+1}+u_nu_p
+\end{aligned}
+\]
+De la relation précédente, tout entier qui divise $u_n$ et $u_p$ divise $u_{n+p}$ et tout entier qui divise $u_n$ et $u_{n+p}$ divise le produit $u_{n+1}u_p$, mais comme il est premier avec $u_{n+1}$, il divise $u_p$. Donc
+\[
+u_n\wedge u_p=u_n\wedge u_{n+p}
+\]
+}
+
+\item \question{Montrer que $\forall(n,m)\in\mathbb{N}^2$,
+\[
+u_n\wedge u_m=u_{n\wedge m}
+\]
+}
+\reponse{
+On applique le résultat précédent en faisant tourner l'algorithme d'Euclide : si $n=qm+r$ est la division euclidienne de $n$ par $m$, on obtient $u_n\wedge u_m=u_m\wedge u_r$ en appliquant $q$ fois l'égalité précédente. En itérant jusqu'au reste nul, $u_n\wedge u_m=u_{n\wedge m}\wedge u_0=u_{n\wedge m}$.
+}
+
+\item \question{Montrer que pour tout entier $n\geqslant5$, si $u_n$ est un nombre premier, alors $n$ est un nombre premier. La réciproque est-elle vraie ?}
+\reponse{
+Soit $n$ un entier supérieur à $5$, tel que $u_n$ soit premier. Si $n$ n'était pas premier, il aurait un diviseur propre $d\geqslant3$. Mais alors $u_n$ serait divisible par $u_d$ (car $u_n\wedge u_d=u_{n\wedge d}=u_d$) avec $2\leqslant u_d<u_n$, ce qui est impossible. La réciproque est fausse avec $n=19$, et $u_{19}=4181=37\times113$.
+}
+\end{enumerate}
+}

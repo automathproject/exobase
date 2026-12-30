@@ -1,0 +1,31 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.98, p. 927
+\uuid{5WOS}
+\titre{Base du dual et isomorphisme}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Autre}
+\theme{forme linéaire, espace dual, base, isomorphisme}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.applications-lineaires.e, pcsi.applications-lineaires.f, mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.d, ptsi.applications-lineaires.d}
+
+\contenu{
+\question{Soient $E$ un $\mathbb{K}$-espace vectoriel de dimension finie $n$ et soient $f_1,\dots,f_n\in\mathcal{L}(E,\mathbb{K})$ $n$ formes linéaires sur $E$. Montrer que la famille $f=(f_1,\dots,f_n)$ est une base de $\mathcal{L}(E,\mathbb{K})$ si et seulement si l'application
+\[
+\theta:\left\{\begin{array}{ccc}E & \longrightarrow & \mathbb{K}^n\\ x & \longmapsto & (f_1(x),\dots,f_n(x))\end{array}\right.
+\]
+est un isomorphisme.}
+\reponse{
+\begin{itemize}
+\item $\boxed{\Rightarrow}$ Supposons que $f$ est une base de $\mathcal{L}(E,\mathbb{K})$. Soit $x\in\operatorname{Ker}\theta$. Alors $f_1(x)=\dots=f_n(x)=0$. Par l'absurde, supposons que $x\neq0$. Considérons un supplémentaire $H$ à $\operatorname{Vect}(x)$ dans $E$ et considérons la forme linéaire $\varphi$ donnée par $\varphi_{|H}=0$ et $\varphi(x)=1$. Comme $f$ est une base de $\mathcal{L}(E,\mathbb{K})$, il existe $\alpha_1,\dots,\alpha_n\in\mathbb{K}$ tels que $\varphi=\displaystyle\sum_{i=1}^n\alpha_if_i$. Mais alors $\varphi(x)=\displaystyle\sum_{i=1}^n\alpha_if_i(x)=0$ et on aboutit à une absurdité. Donc $x=0$ et $\operatorname{Ker}\theta=\{0\}$. Donc $\theta$ est injective. Comme $\dim E=\dim\mathbb{K}^n=n$, $\theta$ est un isomorphisme.
+\item $\boxed{\Leftarrow}$ Prouvons la réciproque par contraposée. Si $f$ n'est pas une base de $\mathcal{L}(E,\mathbb{K})$, qui est de dimension $n$, alors $f$ est liée. Montrons que $\theta$ n'est pas surjective. Un des vecteurs de $f$ peut s'écrire comme combinaison linéaire des autres. Supposons, quitte à renuméroter les vecteurs de $f$, que ce soit le dernier. Alors il existe $\lambda_1,\dots,\lambda_{n-1}\in\mathbb{K}$ tels que $f_n=\displaystyle\sum_{i=1}^{n-1}\lambda_if_i$. Si $x\in E$ alors
+\[
+\theta(x)=\left(f_1(x),\dots,f_{n-1}(x),\sum_{i=1}^{n-1}\lambda_if_i(x)\right)\in\operatorname{Vect}(\varepsilon_1,\dots,\varepsilon_{n-1})
+\]
+où, pour tout $i\in\llbracket1,n-1\rrbracket$, $\varepsilon_i$ est le vecteur de $\mathbb{K}^n$ dont la $i$-ème composante est $1$, la dernière est $\lambda_i$ et les autres sont nulles. Alors $\dim\operatorname{Im}\theta\leqslant n-1$ et $\theta$ n'est pas surjective donc n'est pas un isomorphisme.
+\end{itemize}
+}
+}

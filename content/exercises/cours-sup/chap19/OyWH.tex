@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.19, p. 723
+\uuid{OyWH}
+\titre{Caractérisation d'un groupe par la résolution d'équations}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Groupe, sous-groupe}
+\theme{groupe, élément neutre, loi associative}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\texte{Soit un ensemble $E$ non vide muni d'une loi de composition interne $\star$ associative telle que :
+\[
+\forall(a,b)\in E^2,\quad\exists(x,y)\in E^2,\quad b=a\star x=y\star a
+\]
+}
+\question{Montrer que $(E,\star)$ est un groupe.}
+\indication{Pour trouver un élément neutre, considérer $a=b=a_1$, ce qui donne l'existence de $(e,f)\in E^2$ vérifiant la propriété de l'énoncé. Considérer ensuite $b\in E$, et montrer que $b\star e=b$, $f\star b=b$. Montrer ensuite que $e=f$.}
+\reponse{
+\begin{itemize}
+\item On sait déjà que la loi est associative.
+\item Élément neutre : soit un élément $a_1\in E$. En prenant $a=b=a_1$, on sait qu'il existe $(e,f)\in E^2$ tels que $a_1=a_1\star e=f\star a_1$. Montrons que $e$ est neutre. Soit $b\in E$. Il existe $(x,y)\in E^2$ tel que $b=a_1\star x=y\star a_1$. Alors
+\[
+\begin{aligned}
+b\star e&=\left(y\star a_1\right)\star e=y\star\left(a_1\star e\right)=y\star a_1=b\\
+f\star b&=f\star\left(a_1\star x\right)=\left(f\star a_1\right)\star x=a_1\star x=b
+\end{aligned}
+\]
+On a donc montré que $\forall x\in E$, $x\star e=x$ et $f\star x=x$. En particulier, si $x=f$, $f\star e=f$ et si $x=e$, $f\star e=e$. On en déduit que $e=f$ et donc que $\forall x\in E$, $e\star x=x\star e=x$ : $e$ est l'élément neutre pour $\star$.
+\item Soit un élément $X\in E$. Montrons que cet élément admet un symétrique. En prenant $b=e$ et $a=X$, il existe $(x,y)\in E^2$ tels que $e=X\star x=y\star X$. Il suffit de montrer que $x=y$. Écrivons
+\[
+y=y\star e=y\star(X\star x)=(y\star X)\star x=e\star x=x
+\]
+Donc $x=y$ est le symétrique de $X$.
+\end{itemize}
+}
+}

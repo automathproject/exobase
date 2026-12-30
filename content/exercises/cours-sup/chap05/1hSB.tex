@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 5.15, p. 221
+\uuid{1hSB}
+\titre{Équation du second ordre à paramètre et résonance}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Résolution d'équation différentielle du deuxième ordre}
+\theme{équation différentielle linéaire du second ordre, équation caractéristique, paramètre, racine double}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.c, pcsi.techniques-calcul-primitives.c, ptsi.techniques-calcul-primitives.c}
+
+\contenu{
+\question{
+Soit $m\in\mathbb{R}$. Résoudre l'équation différentielle (solutions réelles) :
+\[
+my''-(1+m^2)y'+my=xe^x
+\]
+}
+\reponse{
+L'équation caractéristique est $(r-m)(mr-1)=0$. Il faut distinguer le cas $m=0$ et le cas $m\neq0$. Pour chercher une solution
+particulière, il faut distinguer le cas où $m=1$ des autres cas.
+
+En posant $y=ue^x$, l'équation devient
+\[
+mu''-(1-m)^2u'-(1-m)^2u=x.
+\]
+Si $m\neq1$, $u(x)=\dfrac{1-x}{(1-m)^2}$ en est une solution. Si $m=1$, elle s'écrit $u''=x$ et $u(x)=\dfrac{x^3}{6}$ convient.
+On en déduit les solutions, avec $A,B\in\mathbb{R}$ :
+\begin{itemize}
+\item si $m=0$, l'équation est du premier ordre et $y(x)=(1-x)e^x+A$ ;
+\item si $m\notin\{-1,0,1\}$, $y(x)=\dfrac{1-x}{(1-m)^2}e^x+Ae^{mx}+Be^{x/m}$ ;
+\item si $m=-1$, $-1$ est racine double et $y(x)=\dfrac{1-x}{4}e^x+(Ax+B)e^{-x}$ ;
+\item si $m=1$, $1$ est racine double et $y(x)=\left(\dfrac{x^3}{6}+Ax+B\right)e^x$.
+\end{itemize}
+}
+}

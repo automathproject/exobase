@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 1.15, p. 46
+\uuid{DfJw}
+\titre{Somme arithmético-géométrique d'une racine de l'unité}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Racine n-ieme}
+\theme{racines de l'unité, somme, télescopage}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-complexes.f, pcsi.nombres-complexes.f, ptsi.nombres-complexes.f, mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a}
+
+\contenu{
+\question{
+Soit $\omega$ une racine $n$-ième de l'unité différente de $1$. On pose
+\[
+S=\sum_{k=0}^{n-1}(k+1)\,\omega^k.
+\]
+Déterminer une valeur de $S$.
+}
+\indication{On pourra calculer $(1-\omega)S$.}
+\reponse{
+\[
+\begin{aligned}
+(1-\omega)S & =(1-\omega)\sum_{k=0}^{n-1}(k+1)\,\omega^k\\
+& =\sum_{k=0}^{n-1}(k+1)\left(\omega^k-\omega^{k+1}\right)\\
+& =(1-\omega)+2\left(\omega-\omega^2\right)+3\left(\omega^2-\omega^3\right)+\ldots+n\left(\omega^{n-1}-\omega^n\right)\\
+& =\underbrace{1+\omega+\omega^2+\ldots+\omega^{n-1}}_{=0}-n\omega^n\quad\text{par télescopage}\\
+& =-n
+\end{aligned}
+\]
+et $\boxed{S=\frac{n}{\omega-1}}$.
+}
+}

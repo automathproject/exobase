@@ -1,0 +1,49 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.51, p. 332
+\uuid{kGry}
+\titre{Relation de Pascal généralisée avec deux éléments distingués}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Binôme de Newton et combinaison}
+\theme{dénombrement, coefficients binomiaux, formule de Pascal}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.denombrement.a, mpsi-mp2i.denombrement.b, pcsi.denombrement.a, pcsi.denombrement.b, ptsi.denombrement.a, ptsi.denombrement.b}
+
+\contenu{
+\question{
+Soit $E$ un ensemble fini de cardinal $n\geqslant3$ et $(a,b)\in E^2$ avec $a\neq b$. Soit $2\leqslant p\leqslant n$. Dénombrer les parties de $E$ à $p$
+éléments contenant $a$ et $b$, contenant $a$ uniquement, $b$ uniquement, ni $a$ ni $b$. En déduire une relation sur les coefficients binomiaux.
+Redémontrer cette relation par le calcul :
+\[
+\binom{n}{p}=\binom{n-2}{p-2}+2\binom{n-2}{p-1}+\binom{n-2}{p}
+\]
+}
+\reponse{
+Choisir une partie de $E$ à $p$ éléments contenant $a$ et $b$ revient à choisir $p-2$ éléments parmi $n-2$. Il y a donc $\dbinom{n-2}{p-2}$ choix
+possibles. De la même façon, il y a $\dbinom{n-2}{p-1}$ choix possibles pour une partie de $E$ à $p$ éléments contenant $a$ et pas $b$ (ou contenant $b$
+et pas $a$). Et il y a $\dbinom{n-2}{p}$ choix possibles pour une partie de $E$ à $p$ éléments ne contenant ni $a$ ni $b$.
+
+Il y a par ailleurs $\dbinom{n}{p}$ choix possibles pour une partie de $E$ à $p$ éléments. Mais pour choisir une partie de $E$ à $p$ éléments, on peut
+choisir une partie :
+\begin{itemize}
+\item contenant $a$ et $b$ ;
+\item ou alors une partie de $E$ contenant $a$ et pas $b$ ;
+\item ou alors une partie de $E$ contenant $b$ et pas $a$ ;
+\item ou alors une partie de $E$ ne contenant ni $a$ ni $b$ ;
+\end{itemize}
+ce qui amène : $\dbinom{n}{p}=\dbinom{n-2}{p-2}+2\dbinom{n-2}{p-1}+\dbinom{n-2}{p}$. Prouvons cette égalité par le calcul, pour $p\leqslant n-2$ (les cas
+$p=n-1$ et $p=n$ sont immédiats) :
+\[
+\begin{aligned}
+\binom{n-2}{p-2}+2\binom{n-2}{p-1}+\binom{n-2}{p} & =\frac{(n-2)!}{(p-2)!\,(n-p)!}+2\,\frac{(n-2)!}{(p-1)!\,(n-p-1)!}+\frac{(n-2)!}{p!\,(n-p-2)!}\\
+& =\frac{p(p-1)(n-2)!+2p(n-p)(n-2)!+(n-p)(n-p-1)(n-2)!}{p!\,(n-p)!}\\
+& =\frac{\left(n^2-n\right)(n-2)!}{p!\,(n-p)!}\\
+& =\binom{n}{p}
+\end{aligned}
+\]
+}
+}

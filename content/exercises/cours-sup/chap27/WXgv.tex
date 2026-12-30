@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.18, p. 1073
+\uuid{WXgv}
+\titre{Majoration de la norme d'une combinaison linéaire}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace euclidien, espace normé}
+\sousChapitre{Produit scalaire, norme}
+\theme{inégalité de Cauchy-Schwarz, norme, combinaison linéaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.espaces-prehilbertiens.b, pcsi.espaces-prehilbertiens.b}
+
+\contenu{
+\question{Soit $E$ un espace euclidien, et $x_1,\dots,x_n\in E$, $\alpha_1,\dots,\alpha_n\in\mathbb{R}$. Montrer que
+\[
+\left\|\alpha_1x_1+\cdots+\alpha_nx_n\right\|^2\leqslant\left(\sum_{i=1}^n|\alpha_i|^2\right)\left(\sum_{i=1}^n\left\|x_i\right\|^2\right)
+\]
+}
+\reponse{
+On développe :
+\[
+\begin{aligned}
+\left\|\alpha_1x_1+\cdots+\alpha_nx_n\right\|^2&=\left(\sum_{i=1}^n\alpha_ix_i\ \middle|\ \sum_{j=1}^n\alpha_jx_j\right)=\sum_{i,j=1}^n\alpha_i\alpha_j(x_i\mid x_j)\\
+&\leqslant\sum_{i,j=1}^n|\alpha_i\alpha_j|\,|(x_i\mid x_j)|\leqslant\sum_{i,j=1}^n|\alpha_i\alpha_j|\,\left\|x_i\right\|\,\left\|x_j\right\|,
+\end{aligned}
+\]
+grâce à l'inégalité de Cauchy-Schwarz. Maintenant, soit $S=\{1,\dots,n\}^2$, on a $\displaystyle\sum_{i,j=1}^n|\alpha_i\alpha_j|\,\left\|x_i\right\|\,\left\|x_j\right\|=\sum_{\sigma\in S}u_\sigma v_\sigma$ en posant, pour $\sigma=(i,j)\in S$, $u_\sigma=|\alpha_i|\,\left\|x_j\right\|$ et $v_\sigma=|\alpha_j|\,\left\|x_i\right\|$. En utilisant l'inégalité de Cauchy-Schwarz, cette fois dans $\mathbb{R}^{n^2}$, on a
+\[
+\sum_{\sigma\in S}u_\sigma v_\sigma\leqslant\left(\sum_{\sigma\in S}u_\sigma^2\right)^{1/2}\left(\sum_{\sigma\in S}v_\sigma^2\right)^{1/2}.
+\]
+Or $\displaystyle\sum_{\sigma\in S}u_\sigma^2=\sum_{\sigma\in S}v_\sigma^2=\sum_{i=1}^n\sum_{j=1}^n|\alpha_i|^2\left\|x_j\right\|^2$. D'où l'inégalité demandée.
+}
+}

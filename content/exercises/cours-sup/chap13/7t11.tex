@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.97, p. 579
+\uuid{7t11}
+\titre{Limite de la norme n d'une fonction continue positive}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Autre}
+\theme{intégrale, limite, borne supérieure, continuité}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\question{
+Soit deux réels $a,b\in\mathbb{R}$ tels que $a<b$ et une fonction $f:[a,b]\to\mathbb{R}$ continue et positive. Déterminer la limite de la suite de terme général
+\[
+I_n=\left[\int_a^bf^n(x)\,\mathrm{d}x\right]^{\frac{1}{n}}
+\]
+}
+\indication{On étudiera d'abord le cas où $f$ est une fonction constante.}
+\reponse{
+Si $f$ est une fonction constante de valeur $c\in\mathbb{R}_+$ alors $I_n=\left(c^n(b-a)\right)^{\frac{1}{n}}=c(b-a)^{\frac{1}{n}}\xrightarrow[n\to+\infty]{}c$.
+
+Montrons que, dans le cas général, si $M=\sup_{[a,b]}f$ alors $I_n\xrightarrow[n\to+\infty]{}M$. Remarquons que $M$ existe bien car $f$ est continue sur le segment $[a,b]$. Ce maximum est de plus atteint en un
+point $x_0\in[a,b]$. Si $M=0$, $f$ est nulle et le résultat est évident ; on suppose donc $M>0$. Soit $\varepsilon\in\left]0,M\right[$. Il existe $\eta>0$ tel que pour tout
+$x\in\left]x_0-\eta,x_0+\eta\right[\cap[a,b]$, $M-\varepsilon\leqslant f(x)\leqslant M$. Notons $\delta>0$ la longueur de l'intervalle $J=\left]x_0-\eta,x_0+\eta\right[\cap[a,b]$. Comme $f$ est
+positive sur $[a,b]$, il vient pour tout $n\in\mathbb{N}^*$ :
+\[
+(M-\varepsilon)^n\delta\leqslant\int_J\left(f(x)\right)^n\,\mathrm{d}x\leqslant\int_a^b\left(f(x)\right)^n\,\mathrm{d}x\leqslant M^n(b-a)
+\]
+et donc
+\[
+(M-\varepsilon)\delta^{1/n}\leqslant I_n\leqslant M(b-a)^{1/n}.
+\]
+Comme $\delta^{1/n}\xrightarrow[n\to+\infty]{}1$ et $(b-a)^{1/n}\xrightarrow[n\to+\infty]{}1$, le membre de gauche tend vers $M-\varepsilon$ et celui de droite vers $M$. Il existe donc un rang $N$ tel que pour tout
+$n\geqslant N$ : $M-2\varepsilon\leqslant I_n\leqslant M+\varepsilon$. En résumé, on a montré que pour $n\geqslant N$, $|I_n-M|\leqslant2\varepsilon$ donc $\boxed{I_n\xrightarrow[n\to+\infty]{}M}$.
+}
+}

@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.43, p. 556
+\uuid{ADuE}
+\titre{Primitive avec la racine de 6 + x − x²}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégrale abélienne}
+\theme{changement de variable, trinôme, primitive}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\question{
+Calculer
+\[
+I=\int\frac{\mathrm{d}x}{x\sqrt{6+x-x^2}}
+\]
+}
+\reponse{
+On se place sur $\left]-2,0\right[$ ou sur $\left]0,3\right[$. En écrivant $6+x-x^2=(x+2)(3-x)$,
+\[
+I=\int\frac{\mathrm{d}x}{x(3-x)\sqrt{\dfrac{x+2}{3-x}}}
+\]
+en effectuant ensuite le changement de variables $y=\sqrt{\dfrac{x+2}{3-x}}$, $x=\dfrac{3y^2-2}{y^2+1}$ et $3-x=\dfrac{5}{y^2+1}$, $\mathrm{d}x=\dfrac{10y}{\left(y^2+1\right)^2}\,\mathrm{d}y$,
+\[
+I=\int\frac{2\,\mathrm{d}y}{3y^2-2}=\frac{2}{3}\int\frac{\mathrm{d}y}{y^2-\frac{2}{3}}
+\]
+et finalement,
+\[
+\boxed{I=\frac{\sqrt{6}}{6}\ln\left|\frac{\sqrt{\dfrac{x+2}{3-x}}-\sqrt{\dfrac{2}{3}}}{\sqrt{\dfrac{x+2}{3-x}}+\sqrt{\dfrac{2}{3}}}\right|+C}
+\]
+}
+}

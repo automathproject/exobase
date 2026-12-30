@@ -1,0 +1,56 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.39, p. 329
+\uuid{2up5}
+\titre{Mains de poker dans un jeu de 32 cartes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Cardinal}
+\theme{dénombrement, combinaisons, jeu de cartes}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.denombrement.b, pcsi.denombrement.b, ptsi.denombrement.b}
+
+\contenu{
+\texte{
+Au poker, on distribue des mains de $5$ cartes provenant d'un jeu de $32$ cartes. Déterminer le nombre de mains qui comportent exactement :
+}
+\begin{enumerate}
+\item \question{Une paire (c'est-à-dire deux cartes de même hauteur).}
+\reponse{
+Il y a $8$ possibilités pour la hauteur de la paire et il faut choisir $2$ cartes dans cette hauteur. Pour les $3$ cartes manquantes, il faut
+les choisir en sorte de ne pas reformer de paire, c'est-à-dire dans des hauteurs différentes et il faut choisir une couleur pour chacune de ces
+hauteurs. On trouve alors : $8\times\dbinom{4}{2}\times\dbinom{7}{3}\times4^3$.
+}
+
+\item \question{Deux paires (mais pas un carré ni un brelan).}
+\reponse{
+Il faut choisir les hauteurs des $2$ paires ce qui fait $\dbinom{8}{2}$ possibilités. On forme ensuite les deux paires. Il faut enfin choisir
+la cinquième carte dans les $6$ hauteurs restantes. Au total, il y a $\dbinom{8}{2}\times\dbinom{4}{2}\times\dbinom{4}{2}\times24$ mains
+possibles.
+}
+
+\item \question{Un brelan (c'est-à-dire trois cartes de même hauteur mais pas un full).}
+\reponse{
+Pour former un brelan, on choisit une hauteur puis $3$ cartes dans cette hauteur. On complète la main par $2$ cartes prises dans les $7$ hauteurs
+restantes mais dans des hauteurs différentes, ce qui correspond à $\dbinom{7}{2}\times4^2$ possibilités. Il y a alors
+$8\times\dbinom{4}{3}\times\dbinom{7}{2}\times4^2$ mains contenant des brelans.
+}
+
+\item \question{Un full (c'est-à-dire un brelan et une paire).}
+\reponse{
+Il y a $8\times\dbinom{4}{3}$ possibilités pour former le brelan. Pour la paire, on choisit une hauteur parmi les $7$ restantes et on choisit deux
+couleurs parmi $4$. Il y a donc $8\times\dbinom{4}{3}\times7\times\dbinom{4}{2}$ full possibles.
+}
+
+\item \question{Un carré (c'est-à-dire quatre cartes de même hauteur).}
+\reponse{De manière analogue, il y a $8\times28$ mains contenant un carré.}
+
+\item \question{Une couleur (c'est-à-dire cinq cartes de la même couleur).}
+\reponse{
+On choisit une couleur puis $5$ cartes dans cette couleur. Cela donne $4\times\dbinom{8}{5}$ mains possibles.
+}
+\end{enumerate}
+}

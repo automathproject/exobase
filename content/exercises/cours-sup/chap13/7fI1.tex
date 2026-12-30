@@ -1,0 +1,55 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.85, p. 572
+\uuid{7fI1}
+\titre{Lemme de Gronwall}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{théorème fondamental de l'analyse, inégalité, équation différentielle}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d}
+
+\contenu{
+\texte{
+Soient deux fonctions $f$ et $g$ continues et positives sur l'intervalle $\left[0,+\infty\right[$. On suppose que
+\[
+\forall x\geqslant0,\quad f(x)\leqslant C+\int_0^xf(t)g(t)\,\mathrm{d}t
+\]
+où $C$ est une constante strictement positive.
+}
+\begin{enumerate}
+\item \question{
+Montrer que
+\[
+\forall x\geqslant0,\quad f(x)\leqslant C\exp\left(\int_0^xg(t)\,\mathrm{d}t\right).
+\]
+C'est le \emph{lemme de Gronwall}, très utile pour étudier des équations différentielles.
+}
+\indication{Introduire la fonction $\varphi(x)=C+\displaystyle\int_0^xf(t)g(t)\,\mathrm{d}t$ et calculer sa dérivée.}
+\reponse{
+Introduisons la fonction $\varphi$ donnée pour tout $x\in\left[0,+\infty\right[$ par $\varphi(x)=C+\displaystyle\int_0^xf(t)g(t)\,\mathrm{d}t$. D'après le théorème fondamental, la fonction $\varphi$ est dérivable et en
+utilisant l'hypothèse, pour tout $x\geqslant0$, il vient que
+\[
+\varphi'(x)=f(x)g(x)\leqslant g(x)\varphi(x)
+\]
+Introduisons alors la fonction $\psi(x)=e^{-\int_0^xg(t)\,\mathrm{d}t}\varphi(x)$. On a
+\[
+\psi'(x)=e^{-\int_0^xg(t)\,\mathrm{d}t}\left(\varphi'(x)-g(x)\varphi(x)\right)\leqslant0
+\]
+Donc $\psi$ est décroissante sur $\left[0,+\infty\right[$ et donc puisque $\psi(0)=C$,
+\[
+\forall x\geqslant0,\quad\psi(x)\leqslant C\quad\text{donc}\quad f(x)\leqslant\varphi(x)\leqslant Ce^{\int_0^xg(t)\,\mathrm{d}t}
+\]
+}
+
+\item \question{Que peut-on dire si $f(x)\leqslant\displaystyle\int_0^xf(t)g(t)\,\mathrm{d}t$ pour tout $x\geqslant0$ ?}
+\reponse{
+L'hypothèse de la question précédente est alors vérifiée pour toute constante $C>0$, donc $0\leqslant f(x)\leqslant Ce^{\int_0^xg(t)\,\mathrm{d}t}$ pour tout $C>0$. En faisant tendre $C$ vers $0$, on trouve
+que $f$ est nulle sur $\left[0,+\infty\right[$.
+}
+\end{enumerate}
+}

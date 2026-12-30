@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.119, p. 588
+\uuid{ab2L}
+\titre{Somme de Riemann et racine d'une homographie}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Somme de Riemann}
+\theme{somme de Riemann, limite de suite, changement de variable, homographie}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.d, pcsi.integration.c, ptsi.integration.c}
+
+\contenu{
+\question{
+Étudier la suite de terme général
+\[
+u_n=\sum_{k=1}^n\frac{1}{n+k}\sqrt{\frac{k}{k+n}}
+\]
+}
+\reponse{
+On reconnaît une somme de Riemann :
+\[
+u_n=\frac{1}{n}\sum_{k=1}^nf\left(\frac{k}{n}\right)\text{ où }f:\left\{\begin{array}{ccc}[0,1] & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \dfrac{1}{1+x}\sqrt{\dfrac{x}{1+x}}\end{array}\right.
+\]
+avec la fonction $f$ qui est continue sur le segment $[0,1]$. Par conséquent, la suite $(u_n)$ converge vers
+\[
+I=\int_0^1\frac{1}{1+x}\sqrt{\frac{x}{1+x}}\,\mathrm{d}x
+\]
+C'est une intégrale d'une fraction rationnelle en $x$ et en la racine d'une homographie qui se calcule grâce au changement de variables $t=\sqrt{\dfrac{x}{1+x}}$. On trouve alors :
+$x=\dfrac{t^2}{1-t^2}=-1+\dfrac{1}{1-t^2}$, $\mathrm{d}x=\dfrac{2t\,\mathrm{d}t}{\left(1-t^2\right)^2}$ et
+\[
+\begin{aligned}
+I & =\int_0^{1/\sqrt{2}}\left(1-t^2\right)t\frac{2t\,\mathrm{d}t}{\left(1-t^2\right)^2}=\int_0^{1/\sqrt{2}}\frac{2t^2\,\mathrm{d}t}{1-t^2}\\
+& =-2\times\frac{1}{\sqrt{2}}+\int_0^{1/\sqrt{2}}\frac{\mathrm{d}t}{1-t}+\int_0^{1/\sqrt{2}}\frac{\mathrm{d}t}{1+t}=\boxed{-\sqrt{2}+\ln\frac{\sqrt{2}+1}{\sqrt{2}-1}}
+\end{aligned}
+\]
+}
+}

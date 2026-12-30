@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.67, p. 458
+\uuid{3EOt}
+\titre{Continuité uniforme d'une fonction ayant une limite finie}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : théorie}
+\theme{continuité uniforme, théorème de Heine, limite de fonction}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.a}
+
+\contenu{
+\question{
+Soit une fonction $f:\left[0,+\infty\right[\to\mathbb{R}$ continue sur $\left[0,+\infty\right[$ telle que
+\[
+f(x)\xrightarrow[x\to+\infty]{}l\in\mathbb{R}
+\]
+Montrer que la fonction $f$ est uniformément continue sur $\left[0,+\infty\right[$.
+}
+\reponse{
+Soit $\varepsilon>0$. Comme $f(x)\xrightarrow[x\to+\infty]{}l$, il existe $A>0$ tel que $\forall x\geqslant A$, $|f(x)-l|\leqslant\varepsilon/2$. La fonction $f$ est continue sur le segment $[0,A+1]$ et donc
+d'après le théorème de Heine, est uniformément continue sur ce segment. Donc il existe $\eta>0$ tel que
+\[
+\forall(x,y)\in[0,A+1]^2,\ |x-y|\leqslant\eta\Longrightarrow|f(x)-f(y)|\leqslant\varepsilon
+\]
+Posons $\eta'=\min(\eta,1)$. Soit maintenant $(x,y)\in\left[0,+\infty\right[^2$ tels que $|x-y|\leqslant\eta'$. Étudions les cas suivants :
+\begin{itemize}
+\item si $(x,y)\in[0,A+1]^2$, on a bien puisque $|x-y|\leqslant\eta$, $|f(x)-f(y)|\leqslant\varepsilon$ ;
+\item sinon, l'un des deux réels, par exemple $y$, est dans $\left[A+1,+\infty\right[$. Comme $|x-y|\leqslant\eta'\leqslant1$, on a $x,y\in\left[A,+\infty\right[$ et donc
+\[
+|f(x)-f(y)|=\left|\left[f(x)-l\right]+\left[l-f(y)\right]\right|\leqslant|f(x)-l|+|f(y)-l|\leqslant\varepsilon/2+\varepsilon/2=\varepsilon
+\]
+\end{itemize}
+Donc dans tous les cas, $|f(x)-f(y)|\leqslant\varepsilon$. La fonction est bien uniformément continue.
+}
+}

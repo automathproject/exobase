@@ -1,0 +1,55 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.4, p. 435
+\uuid{H3mj}
+\titre{Calculs de limites de fonctions (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Limite de fonctions}
+\theme{limite de fonction, limite à gauche, limite à droite, quantité conjuguée}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a}
+
+\contenu{
+\texte{Déterminer les limites suivantes :}
+\begin{enumerate}
+\item \question{$\displaystyle\lim_{x\to+\infty}\frac{x\cos\left(e^x\right)}{x^2+1}$}
+\reponse{
+Pour tout $x\in\mathbb{R}_+$, $0\leqslant\left|\dfrac{x\cos\left(e^x\right)}{x^2+1}\right|\leqslant\dfrac{x}{x^2+1}$ donc par application du théorème des gendarmes
+$\displaystyle\lim_{x\to+\infty}\frac{x\cos\left(e^x\right)}{x^2+1}=\boxed{0}$.
+}
+
+\item \question{$\displaystyle\lim_{x\to1^+}\ln x\ln\left(\ln x\right)$}
+\reponse{$\ln x\ln\left(\ln x\right)=X\ln X$ avec $X=\ln x\xrightarrow[x\to1^+]{}0$ donc $\displaystyle\lim_{x\to1^+}\ln x\ln\left(\ln x\right)=\boxed{0}$.}
+
+\item \question{$\displaystyle\lim_{x\to0}2x-1+\frac{\sqrt{x^2}}{x}$}
+\reponse{
+\[
+2x-1+\frac{\sqrt{x^2}}{x}=2x-1+\frac{|x|}{x}=
+\begin{cases}
+2x-1+1 & \text{si }x\in\mathbb{R}_+^*\\
+2x-1-1 & \text{si }x\in\mathbb{R}_-^*
+\end{cases}
+\]
+donc $\displaystyle\lim_{x\to0^+}2x-1+\frac{\sqrt{x^2}}{x}=\boxed{0}$ et $\displaystyle\lim_{x\to0^-}2x-1+\frac{\sqrt{x^2}}{x}=\boxed{-2}$. La fonction n'admet pas de limite en $0$.
+}
+
+\item \question{$\displaystyle\lim_{x\to+\infty}\ln\left(1+x^2e^{-x}\right)$}
+\reponse{$x^2e^{-x}\xrightarrow[x\to+\infty]{}0$ donc par composition de limites : $\displaystyle\lim_{x\to+\infty}\ln\left(1+x^2e^{-x}\right)=\boxed{0}$.}
+
+\item \question{$\displaystyle\lim_{x\to0}\frac{\sqrt{2+x}-\sqrt{2-x}}{x}$}
+\reponse{
+\[
+\frac{\sqrt{2+x}-\sqrt{2-x}}{x}=\frac{\left(\sqrt{2+x}-\sqrt{2-x}\right)\left(\sqrt{2+x}+\sqrt{2-x}\right)}{x\left(\sqrt{2+x}+\sqrt{2-x}\right)}=\frac{2x}{x\left(\sqrt{2+x}+\sqrt{2-x}\right)}\xrightarrow[x\to0]{}\boxed{\frac{\sqrt{2}}{2}}.
+\]
+}
+
+\item \question{$\displaystyle\lim_{x\to0}\frac{\ln(1+x)}{x}$}
+\reponse{
+On reconnaît le taux d'accroissement de $x\longmapsto\ln(1+x)$ en $0$. Cette fonction étant dérivable en $0$, on obtient :
+$\dfrac{\ln(1+x)}{x}=\dfrac{\ln(1+x)-\ln1}{x-0}\xrightarrow[x\to0]{}\boxed{1}$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,72 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 7.2, p. 284
+\uuid{P10Q}
+\titre{Sections planes d'un cône de révolution}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Conique}
+\sousChapitre{Conique}
+\theme{conique, cône de révolution, intersection, équation du second degré, discriminant}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{pt.courbes-implicites-plan.b}
+
+\contenu{
+\texte{
+On considère un cône de révolution de sommet $S$, d'axe $\mathscr{D}$ et on note $\alpha\in\left]0,\pi/2\right[$ une mesure de l'angle
+entre cet axe et une génératrice du cône. On va étudier l'intersection entre ce cône et un plan $\mathscr{P}$ de l'espace.
+}
+\begin{enumerate}
+\item \question{Dans un repère orthonormal direct de l'espace fixé, déterminer une équation cartésienne du cône.}
+\reponse{
+On note $\overrightarrow{u}(a,b,c)$ un vecteur directeur unitaire de $\mathscr{D}$. Un point $M$ est élément du cône si et seulement si
+$\left|\overrightarrow{SM}\cdot\overrightarrow{u}\right|=\left\|\overrightarrow{SM}\right\|\cos\alpha$ ce qui amène, en élevant au carré, l'équation cartésienne :
+\[
+\left(a(x-x_S)+b(y-y_S)+c(z-z_S)\right)^2=\left((x-x_S)^2+(y-y_S)^2+(z-z_S)^2\right)\cos^2\alpha.
+\]
+}
+
+\item \question{
+On choisit un repère orthonormal direct de l'espace en sorte qu'une équation cartésienne de $\mathscr{P}$ soit $z=0$. Écrire une
+équation cartésienne de l'intersection $\mathscr{I}$ du cône et du plan et reconnaître l'équation algébrique d'une courbe du plan de
+degré $2$.
+}
+\reponse{
+Avec $z=0$, l'équation précédente devient :
+\[
+\left(a(x-x_S)+b(y-y_S)-cz_S\right)^2=\left((x-x_S)^2+(y-y_S)^2+z_S^2\right)\cos^2\alpha
+\]
+et en développant, on trouve une expression de la forme :
+\[
+\left(a^2-\cos^2\alpha\right)x^2+2abxy+\left(b^2-\cos^2\alpha\right)y^2+dx+ey+f=0
+\]
+où $d,e,f\in\mathbb{R}$. On reconnaît l'équation d'une courbe algébrique du plan de degré $2$.
+}
+
+\item \question{
+On note $\beta\in\left]0,\pi/2\right[$ l'angle entre le plan $\mathscr{P}$ et l'axe $\mathscr{D}$ du cône. Montrer que
+$\cos^2\beta=a^2+b^2$.
+}
+\reponse{
+Notons $\overrightarrow{u_0}$ le projeté orthogonal du vecteur $\overrightarrow{u}$ sur le plan $\mathscr{P}$. Comme $\overrightarrow{u}=(a,b,c)$, les coordonnées de $\overrightarrow{u_0}$ sont
+$(a,b,0)$. Mais $\overrightarrow{u}\cdot\overrightarrow{u_0}=\left\|\overrightarrow{u}\right\|\left\|\overrightarrow{u_0}\right\|\cos\beta$ et il vient $a^2+b^2=\sqrt{a^2+b^2}\cos\beta$ d'où
+l'égalité.
+}
+
+\item \question{Conclure en comparant $\alpha$ et $\beta$.}
+\reponse{
+On calcule le discriminant de cette équation :
+\[
+\Delta=\left(a^2-\cos^2\alpha\right)\left(b^2-\cos^2\alpha\right)-a^2b^2=\cos^2\alpha\left(\cos^2\alpha-\left(a^2+b^2\right)\right)=\cos^2\alpha\left(\cos^2\alpha-\cos^2\beta\right).
+\]
+Comme $\alpha$ et $\beta$ sont compris entre $0$ et $\pi/2$, le signe de $\Delta$ est donné par $\cos\alpha-\cos\beta$.
+\begin{itemize}
+\item Si $\alpha<\beta$ alors $\mathscr{I}$ est une ellipse, un point ou l'ensemble vide.
+\item Si $\alpha=\beta$ alors $\mathscr{I}$ est une parabole, une droite, la réunion de deux droites parallèles ou l'ensemble vide.
+\item Si $\alpha>\beta$ alors $\mathscr{I}$ est une hyperbole ou la réunion de deux droites sécantes.
+\end{itemize}
+}
+\end{enumerate}
+}

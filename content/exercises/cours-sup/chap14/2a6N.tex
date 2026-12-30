@@ -1,0 +1,69 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.40, p. 623
+\uuid{2a6N}
+\titre{Équivalents de suites}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Equivalents}
+\theme{suite, équivalent, développement limité}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c}
+
+\contenu{
+\texte{Déterminer un équivalent des suites dont le terme général est donné par :}
+\begin{enumerate}
+\item \question{$u_n=(n+1)^{\frac{1}{n+1}}-n^{\frac{1}{n}}$}
+\reponse{
+On utilise le développement limité à l'ordre $1$ de $\exp$ en $0$ et le fait que $\dfrac{\ln n}{n}\xrightarrow[n\to+\infty]{}0$. Il existe des suites $\left(\gamma_n\right)$, $\left(\widetilde{\gamma}_n\right)$ toutes deux convergentes vers $0$ telles que :
+\[
+\begin{aligned}
+(n+1)^{\frac{1}{n+1}}-n^{\frac{1}{n}}&=e^{\frac{\ln(n+1)}{n+1}}-e^{\frac{\ln n}{n}}\\
+&=1+\frac{\ln(n+1)}{n+1}+\gamma_n\frac{\ln(n+1)}{n+1}-1-\frac{\ln n}{n}+\widetilde{\gamma}_n\frac{\ln n}{n}\\
+&=\frac{\ln n}{n+1}-\frac{\ln n}{n}+\frac{\ln(1+1/n)}{n+1}+\gamma_n\frac{\ln(n+1)}{n+1}+\widetilde{\gamma}_n\frac{\ln n}{n}\\
+&=-\frac{\ln n}{n(n+1)}+\frac{\ln(1+1/n)}{n+1}+\gamma_n\frac{\ln(n+1)}{n+1}+\widetilde{\gamma}_n\frac{\ln n}{n}
+\end{aligned}
+\]
+Il n'est pas difficile de voir que $\dfrac{\ln(1+1/n)}{n+1}\sim\dfrac{1}{n^2}$ et donc $\dfrac{\ln(1+1/n)}{n+1}$ est négligeable par rapport au terme $\dfrac{\ln n}{n(n+1)}$.
+
+Mais qu'en est-il des autres termes ? Pour le savoir, il faut aller plus loin dans le développement limité : $e^x=1+x+\dfrac{x^2}{2}+\underset{x\to0}{O}\left(x^3\right)$. Comme $\dfrac{\ln(n+1)}{n+1}\sim\dfrac{\ln n}{n}$, il vient :
+\[
+\begin{aligned}
+u_n&=\frac{\ln(n+1)}{n+1}-\frac{\ln n}{n}+\frac{\ln^2(n+1)}{2(n+1)^2}-\frac{\ln^2n}{2n^2}+O\left(\frac{\ln^3n}{n^3}\right)\\
+&=\frac{\ln n}{n+1}-\frac{\ln n}{n}+\frac{\ln(1+1/n)}{n+1}+\frac{\ln^2(n+1)-\ln^2n}{2(n+1)^2}+\frac{\ln^2n}{2(n+1)^2}-\frac{\ln^2n}{2n^2}+O\left(\frac{\ln^3n}{n^3}\right)
+\end{aligned}
+\]
+Maintenant, en notant que $\ln(n+1)-\ln n\sim\dfrac{1}{n}$ :
+\begin{itemize}
+\item $\dfrac{\ln n}{n+1}-\dfrac{\ln n}{n}\sim-\dfrac{\ln n}{n^2}$.
+\item $\dfrac{\ln(1+1/n)}{n+1}\sim\dfrac{1}{n^2}=o\left(\dfrac{\ln n}{n^2}\right)$.
+\item $\dfrac{\ln^2(n+1)-\ln^2n}{2(n+1)^2}\sim\dfrac{\ln(n+1)+\ln n}{2n(n+1)^2}=o\left(\dfrac{\ln n}{n^2}\right)$.
+\item $\dfrac{\ln^2n}{2(n+1)^2}-\dfrac{\ln^2n}{2n^2}\sim-\dfrac{\ln^2n}{n^3}=o\left(\dfrac{\ln n}{n^2}\right)$.
+\item $O\left(\dfrac{\ln^3n}{n^3}\right)=o\left(\dfrac{\ln n}{n^2}\right)$ car $\dfrac{\ln^2n}{n}\xrightarrow[n\to+\infty]{}0$.
+\end{itemize}
+Finalement, on a bien $\boxed{u_n\sim-\dfrac{\ln n}{n^2}}$.
+}
+
+\item \question{$u_n=2\sqrt{n}-\sqrt{n+1}-\sqrt{n-1}$}
+\reponse{
+Comme $\sqrt{1+x}=1+\dfrac{1}{2}x-\dfrac{1}{8}x^2+\underset{x\to0}{o}\left(x^2\right)$ et que $\sqrt{1-x}=1-\dfrac{1}{2}x-\dfrac{1}{8}x^2+\underset{x\to0}{o}\left(x^2\right)$, on a :
+\[
+\begin{aligned}
+2\sqrt{n}-\sqrt{n+1}-\sqrt{n-1}&=\sqrt{n}\left(2-\sqrt{1+\frac{1}{n}}-\sqrt{1-\frac{1}{n}}\right)\\
+&=\sqrt{n}\left(\frac{1}{4}\cdot\frac{1}{n^2}+\underset{n\to+\infty}{o}\left(\frac{1}{n^2}\right)\right)\underset{n\to+\infty}{\sim}\boxed{\frac{1}{4}\cdot\frac{1}{n^{\frac{3}{2}}}}
+\end{aligned}
+\]
+}
+
+\item \question{$u_n=\dfrac{\ln(n+1)-\ln n}{\sqrt{n+1}-\sqrt{n}}$}
+\reponse{
+Comme $\ln(1+x)=x+\underset{x\to0}{o}\left(x\right)$ et que $\sqrt{1+x}=1+\dfrac{1}{2}x+\underset{x\to0}{o}\left(x\right)$ :
+\[
+\frac{\ln(n+1)-\ln n}{\sqrt{n+1}-\sqrt{n}}=\frac{\ln\left(1+\frac{1}{n}\right)}{\sqrt{n}\left(\sqrt{1+\frac{1}{n}}-1\right)}=\frac{1}{\sqrt{n}}\,\frac{\frac{1}{n}+\underset{n\to+\infty}{o}\left(\frac{1}{n}\right)}{\frac{1}{2n}+\underset{n\to+\infty}{o}\left(\frac{1}{n}\right)}\underset{n\to+\infty}{\sim}\boxed{\frac{2}{\sqrt{n}}}
+\]
+}
+\end{enumerate}
+}

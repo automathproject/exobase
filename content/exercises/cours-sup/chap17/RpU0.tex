@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.34, p. 685
+\uuid{RpU0}
+\titre{Minimum sur toute droite sans minimum local}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonction de plusieurs variables}
+\sousChapitre{Extremums locaux}
+\theme{extremum local, contre-exemple, restriction à une droite}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-deux-variables.d, pcsi.fonctions-deux-variables.d, ptsi.fonctions-deux-variables.d}
+
+\contenu{
+\texte{Soit $f(x,y)=\left(x^2-y\right)\left(3x^2-y\right)$.}
+\begin{enumerate}
+\item \question{Démontrer que la restriction de $f$ à toute droite passant par $(0,0)$ admet en ce point un minimum (local).}
+\reponse{
+Soit $\theta$ l'angle polaire d'une droite passant par $(0,0)$ : $x=t\cos\theta$, $y=t\sin\theta$. On a
+\[
+\begin{aligned}
+g_{\theta}(t)=f(t\cos\theta,t\sin\theta)&=\left(t^2\cos^2\theta-t\sin\theta\right)\left(3t^2\cos^2\theta-t\sin\theta\right)\\
+&=t^2\left(3t^2\cos^4\theta-4t\cos^2\theta\sin\theta+\sin^2\theta\right).
+\end{aligned}
+\]
+\begin{itemize}
+\item Si $\sin\theta\neq0$, alors $g_{\theta}(t)\geqslant0$ au voisinage de $0$. C'est bien dire que $g_{\theta}$ admet un minimum local en $0$.
+\item Sinon $g_{\theta}(t)=3t^4$ admet aussi un minimum local en $0$.
+\end{itemize}
+}
+
+\item \question{$f$ admet-elle un minimum en $(0,0)$ ?}
+\reponse{
+Non ! $f\left(x,2x^2\right)=-x^4$ admet un maximum local en $0$.
+}
+\end{enumerate}
+}

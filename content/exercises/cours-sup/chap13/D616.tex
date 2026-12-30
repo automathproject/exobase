@@ -1,0 +1,66 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.10, p. 543
+\uuid{D616}
+\titre{Primitives par parties (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégration par parties}
+\theme{intégration par parties, primitive}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\texte{Déterminer les primitives suivantes après avoir déterminé sur quel intervalle elles sont définies :}
+\begin{enumerate}
+\item \question{$\displaystyle\int x\operatorname{ch}^2x\,\mathrm{d}x$}
+\reponse{
+On vérifie à chaque fois que les fonctions considérées sont bien de classe $\mathcal{C}^1$ sur les intervalles $I$ considérés et on effectue des intégrations par parties. Sur $I=\mathbb{R}$ :
+comme $\operatorname{ch}^2x=\dfrac{\operatorname{ch}2x+1}{2}$, $\displaystyle\int\operatorname{ch}^2x\,\mathrm{d}x=\dfrac{x}{2}+\dfrac{\operatorname{sh}2x}{4}+C$ et
+\[
+\begin{aligned}
+\int x\operatorname{ch}^2x\,\mathrm{d}x & =\frac{x^2}{2}+\frac{x\operatorname{sh}2x}{4}-\int\left(\frac{x}{2}+\frac{\operatorname{sh}2x}{4}\right)\,\mathrm{d}x\\
+& =\frac{x^2}{2}+\frac{x\operatorname{sh}2x}{4}-\frac{x^2}{4}-\frac{\operatorname{ch}2x}{8}+C=\frac{x^2}{4}+\frac{x\operatorname{sh}2x}{4}-\frac{\operatorname{ch}2x}{8}+C.
+\end{aligned}
+\]
+}
+
+\item \question{$\displaystyle\int x\ln(x+1)\,\mathrm{d}x$}
+\reponse{
+Sur $I=\left]-1,+\infty\right[$ :
+\[
+\int x\ln(x+1)\,\mathrm{d}x=\frac{1}{2}\left(x^2\ln(x+1)-\int\frac{x^2}{x+1}\,\mathrm{d}x\right)=\frac{1}{2}\left(x^2\ln(x+1)-\frac{x^2}{2}+x-\ln(x+1)\right)+C.
+\]
+}
+
+\item \question{$\displaystyle\int\operatorname{argth} x\,\mathrm{d}x$}
+\reponse{Sur $I=\left]-1,1\right[$ : $\displaystyle\int\operatorname{argth} x\,\mathrm{d}x=x\operatorname{argth} x-\displaystyle\int\frac{x}{1-x^2}\,\mathrm{d}x=x\operatorname{argth} x+\dfrac{1}{2}\ln\left(1-x^2\right)+C$.}
+
+\item \question{$\displaystyle\int\operatorname{ch} x\cos x\,\mathrm{d}x$}
+\reponse{
+Sur $I=\mathbb{R}$ : on effectue deux intégrations par parties successives :
+\[
+\int\operatorname{ch} x\cos x\,\mathrm{d}x=\cos x\operatorname{sh} x+\int\operatorname{sh} x\sin x\,\mathrm{d}x=\cos x\operatorname{sh} x+\sin x\operatorname{ch} x-\int\cos x\operatorname{ch} x\,\mathrm{d}x.
+\]
+On en déduit que : $\displaystyle\int\cos x\operatorname{ch} x\,\mathrm{d}x=\dfrac{1}{2}\left(\cos x\operatorname{sh} x+\sin x\operatorname{ch} x\right)+C$.
+}
+
+\item \question{$\displaystyle\int\frac{x}{\cos^2x}\,\mathrm{d}x$}
+\reponse{
+Sur $I=\left]-\dfrac{\pi}{2},\dfrac{\pi}{2}\right[$ : $\displaystyle\int\frac{x}{\cos^2x}\,\mathrm{d}x=x\tan x-\displaystyle\int\tan x\,\mathrm{d}x=x\tan x+\ln\left|\cos x\right|+C$.
+}
+
+\item \question{$\displaystyle\int x\ln^2x\,\mathrm{d}x$}
+\reponse{
+Sur $I=\mathbb{R}_+^*$ : on effectue deux intégrations par parties successives :
+\[
+\begin{aligned}
+\int x\ln^2x\,\mathrm{d}x & =\frac{1}{2}x^2\ln^2x-\int x\ln x\,\mathrm{d}x=\frac{1}{2}x^2\ln^2x-\frac{1}{2}x^2\ln x+\frac{1}{2}\int x\,\mathrm{d}x\\
+& =\frac{1}{2}\left(x^2\ln^2x-x^2\ln x+\frac{x^2}{2}\right)+C.
+\end{aligned}
+\]
+}
+\end{enumerate}
+}

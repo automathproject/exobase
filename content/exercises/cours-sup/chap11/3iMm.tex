@@ -1,0 +1,46 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.35, p. 447
+\uuid{3iMm}
+\titre{Domaine de définition et prolongement par continuité (1)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : pratique}
+\theme{prolongement par continuité, domaine de définition, équivalent}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b}
+
+\contenu{
+\texte{Pour chacune des fonctions suivantes, déterminer où elle est définie, déterminer là où elle est continue, puis la prolonger par continuité, quand c'est possible, là où elle n'est pas définie.}
+\begin{enumerate}
+\item \question{$f(x)=\dfrac{\left(\sqrt{1-x^2}-1\right)\sin x}{\arctan x}$}
+\reponse{
+$f$ est définie sur $I=[-1,1]\setminus\{0\}$. $f$ est continue sur $I$ comme produit et quotient de fonctions continues sur $I$. De plus :
+$f(x)\underset{x\to0}{\sim}\dfrac{-x\,\frac{x^2}{2}}{x}=-\dfrac{x^2}{2}\xrightarrow[x\to0]{}0$. On peut prolonger $f$ par continuité en $0$ en posant $f(0)=0$.
+}
+
+\item \question{$f(x)=\sqrt{x}\cos\left(\dfrac{1}{x}\right)-\dfrac{1}{1-x}$}
+\reponse{
+$f$ est définie sur $I=\mathbb{R}_+^*\setminus\{1\}$. $f$ est continue sur $I$ comme produit, somme et composée de fonctions continues. En appliquant le théorème des gendarmes, on montre que
+$\sqrt{x}\cos\left(\dfrac{1}{x}\right)\xrightarrow[x\to0^+]{}0$ et donc que $f(x)\xrightarrow[x\to0^+]{}-1$. On prolonge $f$ par continuité à droite de $0$ en posant $f(0)=-1$. Comme
+$|f(x)|\xrightarrow[x\to1]{}+\infty$, $f$ n'est pas prolongeable par continuité en $1$.
+}
+
+\item \question{$f(x)=\dfrac{x^2\ln x}{\sin x}$}
+\reponse{
+$f$ est définie sur $I=\mathbb{R}_+^*\setminus\pi\mathbb{N}^*$. Par opérations sur les fonctions continues, $f$ est continue sur $I$. De plus
+$\dfrac{x^2\ln x}{\sin x}\underset{x\to0^+}{\sim}x\ln x\xrightarrow[x\to0^+]{}0$ donc $f$ est prolongeable par continuité à droite de $0$ en posant $f(0)=0$. $f$ est par contre divergente en tout
+$x\in\pi\mathbb{N}^*$.
+}
+
+\item \question{$f(x)=\dfrac{1}{(1-x)\operatorname{sh} x}-\dfrac{1}{\operatorname{sh} x}$}
+\reponse{
+$f$ est définie sur $I=\mathbb{R}\setminus\{0,1\}$. Par opérations sur les fonctions continues, $f$ est continue sur $I$. Pour tout $x\in I$, $f(x)=\dfrac{x}{(1-x)\operatorname{sh} x}$ donc
+$f(x)\underset{x\to0}{\sim}\dfrac{1}{1-x}\xrightarrow[x\to0]{}1$. On peut alors prolonger $f$ par continuité en $0$ en posant : $f(0)=1$. On a aussi : $f(x)\underset{x\to1}{\sim}\dfrac{1}{(1-x)\operatorname{sh}1}$ qui est divergente en $1$.
+$f$ n'est donc pas prolongeable par continuité en $1$.
+}
+\end{enumerate}
+}

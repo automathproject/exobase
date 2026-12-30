@@ -1,0 +1,49 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.32, p. 326
+\uuid{m5En}
+\titre{Sommation sur une colonne du triangle de Pascal}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Binôme de Newton et combinaison}
+\theme{coefficients binomiaux, formule de Pascal, triangle de Pascal, récurrence}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a, mpsi-mp2i.denombrement.b, pcsi.denombrement.b, ptsi.denombrement.b, mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a, pcsi.raisonnement-vocabulaire-ensembliste.a, ptsi.raisonnement-vocabulaire-ensembliste.a}
+
+\contenu{
+\texte{
+Soient $n,m\in\mathbb{N}$ avec $m\leqslant n$.
+}
+\begin{enumerate}
+\item \question{
+Vérifier que
+\[
+\sum_{k=0}^n\binom{k}{m}=\binom{n+1}{m+1}
+\]
+}
+\reponse{
+On effectue une récurrence sur $n$. Si $n=0$ alors $m=0$ et comme $\binom{0}{0}=\binom{1}{1}=1$ la formule est vérifiée au rang $0$. Soit
+$n\in\mathbb{N}$. Supposons que pour tout $m\in\llbracket0,n\rrbracket$, on a $\displaystyle\sum_{k=0}^n\binom{k}{m}=\binom{n+1}{m+1}$.
+Prouvons la formule au rang $n+1$. Soit $m\in\llbracket0,n\rrbracket$. On a :
+\[
+\begin{aligned}
+\sum_{k=0}^{n+1}\binom{k}{m} & =\binom{m}{m}+\binom{m+1}{m}+\ldots+\binom{n}{m}+\binom{n+1}{m}\\
+& =\binom{n+1}{m+1}+\binom{n+1}{m}\quad\text{d'après l'hypothèse de récurrence}\\
+& =\binom{n+2}{m+1}\quad\text{d'après la relation de Pascal}
+\end{aligned}
+\]
+Si $m=n+1$ alors la formule est trivialement vraie. On a donc prouvé que pour tout $m\in\llbracket0,n+1\rrbracket$,
+$\displaystyle\sum_{k=0}^{n+1}\binom{k}{m}=\binom{n+2}{m+1}$. Le résultat découle alors du théorème de récurrence.
+}
+
+\item \question{Interpréter cette formule dans le triangle de Pascal.}
+\reponse{
+On considère le terme diagonal du triangle de Pascal à l'intersection de la $(m+1)$-ème ligne et de la $(m+1)$-ème colonne. Il s'agit de
+$\binom{m}{m}$. On lui additionne les $k$ termes situés juste en dessous ($k\in\mathbb{N}$). Cette somme est égale au coefficient situé à
+l'intersection de la $(m+2)$-ème colonne et de la $(m+k+2)$-ème ligne, c'est-à-dire à $\binom{m+k+1}{m+1}$.
+}
+\end{enumerate}
+}

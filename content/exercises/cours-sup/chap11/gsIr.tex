@@ -1,0 +1,26 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.53, p. 453
+\uuid{gsIr}
+\titre{Point fixe d'une fonction de pente asymptotique inférieure à 1}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : théorie}
+\theme{théorème des valeurs intermédiaires, point fixe, limite de fonction}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c}
+
+\contenu{
+\question{
+Soit une fonction $f:\left[0,+\infty\right[\to\mathbb{R}$ continue telle que $\forall x\geqslant0$, $f(x)\geqslant0$. On suppose que $\dfrac{f(x)}{x}\xrightarrow[x\to+\infty]{}l$ avec $0<l<1$. Montrer que la
+fonction $f$ admet un point fixe.
+}
+\reponse{
+Considérons un réel $k\in\mathbb{R}$ tel que $l<k<1$. Comme $\dfrac{f(x)}{x}\xrightarrow[x\to+\infty]{}l$, il existe $A>0$ tel que $\forall x\geqslant A$, $\dfrac{f(x)}{x}\leqslant k$. Donc pour
+$x\geqslant A$, $f(x)\leqslant kx$. Considérons la fonction $\varphi$ définie sur $\left[0,+\infty\right[$ par $\varphi(x)=f(x)-x$. On a $\varphi(0)=f(0)\geqslant0$, et puisque
+$\varphi(x)\leqslant(k-1)x$ pour $x\geqslant A$, et que $(k-1)<0$, $\varphi(x)\xrightarrow[x\to+\infty]{}-\infty$. Donc il existe $B>A$ tel que $\varphi(B)<0$. En utilisant le théorème des valeurs
+intermédiaires entre $0$ et $B$, on montre l'existence d'un zéro de la fonction $\varphi$ et donc d'un point fixe de la fonction $f$.
+}
+}

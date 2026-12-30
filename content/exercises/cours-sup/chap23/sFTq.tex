@@ -1,0 +1,31 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.104, p. 881
+\uuid{sFTq}
+\titre{Perturbation de l'identité par une forme linéaire}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Autre}
+\theme{forme linéaire, endomorphisme, noyau, injectivité}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.applications-lineaires.e, pcsi.applications-lineaires.f, mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b}
+
+\contenu{
+\question{Soit $E$ un espace vectoriel et $a$ un vecteur de $E$. Soit $\varphi$ une forme linéaire sur $E$. On définit $u(x)=x+\varphi(x)a$. Vérifier que $u$ est un endomorphisme de $E$, puis calculer $u^2$. À quelle condition $u$ est-elle injective ?}
+\reponse{
+Soient $\alpha,\alpha'\in\mathbb{K}$ et $x,x'\in E$. Par linéarité de $\varphi$
+\[
+u(\alpha x+\alpha'x')=\alpha x+\alpha'x'+\varphi(\alpha x+\alpha'x')a=\alpha(x+\varphi(x)a)+\alpha'(x'+\varphi(x')a)=\alpha u(x)+\alpha'u(x')
+\]
+donc $u$ est linéaire.
+
+Soit $x\in E$.
+\[
+u^2(x)=u(x+\varphi(x)a)=u(x)+\varphi(x)u(a)=x+\varphi(x)a+\varphi(x)(a+\varphi(a)a)=x+(2+\varphi(a))\varphi(x)a
+\]
+L'application $u$ est injective si et seulement si son noyau est réduit au vecteur nul de $E$. Mais $u(x)=0\Longleftrightarrow x+\varphi(x)a=0\Longleftrightarrow x=-\varphi(x)a$. Donc un vecteur $x$ est élément du noyau de $u$ si et seulement s'il existe $\alpha\in\mathbb{K}$ tel que $x=\alpha a$ et $\varphi(x)=-\alpha$. On a alors $\alpha\varphi(a)=-\alpha$ ce qui s'écrit aussi $\alpha(1+\varphi(a))=0$. Pour que le noyau de $u$ ne soit pas trivial, il faut donc que $\varphi(a)=-1$, et dans ce cas, $a\neq0$ et $u(a)=a+\varphi(a)a=0$ : $u$ n'est pas injective. En conclusion, $\boxed{u\text{ est injective si et seulement si }\varphi(a)\neq-1}$.
+}
+}

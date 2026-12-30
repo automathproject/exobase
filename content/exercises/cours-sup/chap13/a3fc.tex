@@ -1,0 +1,69 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.68, p. 564
+% Mise à jour : édition du 2 juillet 2013, exercice 13.67, p. 580
+\uuid{a3fc}
+\titre{Limites d'intégrales à bornes variables}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{intégrale, limite, théorème des gendarmes, intégration par parties}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\texte{Déterminer les limites suivantes :}
+\begin{enumerate}
+\item \question{$\displaystyle\lim_{x\to0}\displaystyle\int_{-2x}^{2x}\cos\left(t^4\right)\,\mathrm{d}t$}
+\reponse{
+Soit $x\geqslant0$. Pour tout $t\in[-2x,2x]$, $-1\leqslant\cos\left(t^4\right)\leqslant1$ donc $\displaystyle\int_{-2x}^{2x}-\,\mathrm{d}t\leqslant\displaystyle\int_{-2x}^{2x}\cos\left(t^4\right)\,\mathrm{d}t\leqslant\displaystyle\int_{-2x}^{2x}\,\mathrm{d}t$, ce qui
+amène : $-4x\leqslant\displaystyle\int_{-2x}^{2x}\cos\left(t^4\right)\,\mathrm{d}t\leqslant4x$. Comme $x\longmapsto\displaystyle\int_{-2x}^{2x}\cos\left(t^4\right)\,\mathrm{d}t$ est impaire, on conclut par application du théorème des gendarmes :
+$\displaystyle\lim_{x\to0}\displaystyle\int_{-2x}^{2x}\cos\left(t^4\right)\,\mathrm{d}t=0$.
+}
+
+\item \question{$\displaystyle\lim_{x\to+\infty}\displaystyle\int_x^{2x}\frac{\cos\left(\frac{1}{t}\right)}{t^2}\,\mathrm{d}t$}
+\reponse{
+Soit $x\in\mathbb{R}_+^*$. Pour tout $t\in[x,2x]$, $-\dfrac{1}{t^2}\leqslant\dfrac{\cos\left(\frac{1}{t}\right)}{t^2}\leqslant\dfrac{1}{t^2}$ donc
+$\dfrac{1}{2x}-\dfrac{1}{x}\leqslant\displaystyle\int_x^{2x}\frac{\cos\left(\frac{1}{t}\right)}{t^2}\,\mathrm{d}t\leqslant\dfrac{1}{x}-\dfrac{1}{2x}$ et par application du théorème des gendarmes,
+$\displaystyle\lim_{x\to+\infty}\displaystyle\int_x^{2x}\frac{\cos\left(\frac{1}{t}\right)}{t^2}\,\mathrm{d}t=0$.
+
+Cette question est aussi faisable en calculant directement une primitive de $t\mapsto\cos(1/t)/t^2$.
+}
+
+\item \question{$\displaystyle\lim_{x\to+\infty}\displaystyle\int_x^{3x}\frac{e^{-t}}{t}\,\mathrm{d}t$}
+\reponse{
+Soit $x\in\mathbb{R}_+^*$. Pour tout $t\in[x,3x]$, $\dfrac{e^{-3x}}{t}\leqslant\dfrac{e^{-t}}{t}\leqslant\dfrac{e^{-x}}{t}$ donc
+$e^{-3x}\ln3\leqslant\displaystyle\int_x^{3x}\frac{e^{-t}}{t}\,\mathrm{d}t\leqslant e^{-x}\ln3$ et par application du théorème des gendarmes : $\displaystyle\lim_{x\to+\infty}\displaystyle\int_x^{3x}\frac{e^{-t}}{t}\,\mathrm{d}t=0$.
+}
+
+\item \question{$\displaystyle\lim_{x\to+\infty}\displaystyle\int_x^{x^2}\frac{1}{\ln t}\,\mathrm{d}t$}
+\reponse{
+Soit $x>1$. Pour tout $t\in\left[x,x^2\right]$, $\dfrac{1}{\ln\left(x^2\right)}\leqslant\dfrac{1}{\ln t}$ donc
+$\dfrac{x^2-x}{\ln\left(x^2\right)}\leqslant\displaystyle\int_x^{x^2}\frac{1}{\ln t}\,\mathrm{d}t$ et, par comparaison : $\displaystyle\lim_{x\to+\infty}\displaystyle\int_x^{x^2}\frac{1}{\ln t}\,\mathrm{d}t=+\infty$.
+}
+
+\item \question{$\displaystyle\lim_{x\to-\infty}\displaystyle\int_x^{2x}\frac{e^{\frac{1}{t}}}{t}\,\mathrm{d}t$}
+\reponse{
+Soit $x\in\mathbb{R}_-^*$. Pour tout $t\in[2x,x]$, $\dfrac{1}{x}\leqslant\dfrac{1}{t}\leqslant\dfrac{1}{2x}$ donc
+$\dfrac{e^{\frac{1}{x}}}{-t}\leqslant\dfrac{e^{\frac{1}{t}}}{-t}\leqslant\dfrac{e^{\frac{1}{2x}}}{-t}$. Comme
+$\displaystyle\int_x^{2x}\frac{e^{\frac{1}{t}}}{t}\,\mathrm{d}t=\displaystyle\int_{2x}^x\frac{e^{\frac{1}{t}}}{-t}\,\mathrm{d}t$ et $\displaystyle\int_{2x}^x\frac{\mathrm{d}t}{-t}=\ln2$, on obtient
+$e^{\frac{1}{x}}\ln2\leqslant\displaystyle\int_x^{2x}\frac{e^{\frac{1}{t}}}{t}\,\mathrm{d}t\leqslant e^{\frac{1}{2x}}\ln2$ et par application du théorème des gendarmes :
+$\displaystyle\lim_{x\to-\infty}\displaystyle\int_x^{2x}\frac{e^{\frac{1}{t}}}{t}\,\mathrm{d}t=\ln2$.
+}
+
+\item \question{$\displaystyle\lim_{x\to+\infty}\displaystyle\int_x^{2x}\frac{\cos t}{t}\,\mathrm{d}t$}
+\indication{Penser à une intégration par parties.}
+\reponse{
+Soit $x\in\mathbb{R}_+^*$. En effectuant une intégration par parties, on obtient :
+\[
+\int_x^{2x}\frac{\cos t}{t}\,\mathrm{d}t=\left[\frac{\sin t}{t}\right]_x^{2x}+\int_x^{2x}\frac{\sin t}{t^2}\,\mathrm{d}t.
+\]
+Il est clair que : $\dfrac{\sin2x}{2x}-\dfrac{\sin x}{x}\xrightarrow[x\to+\infty]{}0$. Par ailleurs, pour tout $t\in[x,2x]$,
+$-\dfrac{1}{t^2}\leqslant\dfrac{\sin t}{t^2}\leqslant\dfrac{1}{t^2}$ donc $\dfrac{1}{2x}-\dfrac{1}{x}\leqslant\displaystyle\int_x^{2x}\frac{\sin t}{t^2}\,\mathrm{d}t\leqslant\dfrac{1}{x}-\dfrac{1}{2x}$ et d'après le
+théorème des gendarmes, $\displaystyle\int_x^{2x}\frac{\sin t}{t^2}\,\mathrm{d}t\xrightarrow[x\to+\infty]{}0$. On a ainsi montré que : $\displaystyle\lim_{x\to+\infty}\displaystyle\int_x^{2x}\frac{\cos t}{t}\,\mathrm{d}t=0$.
+}
+\end{enumerate}
+}

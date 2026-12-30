@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.14, p. 856
+\uuid{Hzpt}
+\titre{Sommes et intersections de sous-espaces vectoriels}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Définition, sous-espace}
+\theme{sous-espace vectoriel, somme, intersection, loi modulaire, contre-exemple}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.espaces-vectoriels.b, mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.b, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.b, ptsi.espaces-vectoriels.d}
+
+\contenu{
+\texte{Soit un $\mathbb{K}$-espace vectoriel $E$ et quatre sous-espaces vectoriels $A$, $B$, $C$ et $D$ de $E$.}
+\begin{enumerate}
+\item \question{Montrer que $(A\cap B)+(A\cap C)\subset A\cap(B+C)$. A-t-on toujours égalité ?}
+\reponse{
+Considérons $z\in(A\cap B)+(A\cap C)$. Il existe $x\in A\cap B$ et $y\in A\cap C$ tels que $z=x+y$. Mais comme $x,y\in A$ et que $A$ est un sous-espace vectoriel, $z\in A$. Comme $x\in B$ et $y\in C$, $z=x+y\in B+C$. En conclusion, $z\in A\cap(B+C)$.
+
+L'égalité est fausse en général : dans $E=\mathbb{R}^2$, avec $A=\operatorname{Vect}((1,1))$, $B=\operatorname{Vect}((1,0))$ et $C=\operatorname{Vect}((0,1))$, on a $A\cap B=A\cap C=\{0\}$ alors que $A\cap(B+C)=A$.
+}
+\item \question{Montrer que $A+\left(B\cap(A+C)\right)=(A+B)\cap(A+C)$.}
+\reponse{
+$A$ et $B\cap(A+C)$ sont inclus dans $A+B$ et dans $A+C$, donc leur somme aussi, ce qui prouve une première inclusion.
+
+Réciproquement, soit $x\in(A+B)\cap(A+C)$. Il existe $a\in A$ et $b\in B$ tels que $x=a+b$. Alors $b=x-a$ est élément de $A+C$, puisque $x\in A+C$ et $a\in A$. Donc $b\in B\cap(A+C)$ et $x\in A+\left(B\cap(A+C)\right)$.
+}
+\item \question{Montrer que $A\cap\left(B+(A\cap C)\right)=(A\cap B)+(A\cap C)$.}
+\reponse{
+D'après la première question, $(A\cap B)+(A\cap C)=(A\cap B)+(A\cap(A\cap C))\subset A\cap\left(B+(A\cap C)\right)$.
+
+Réciproquement, soit $x\in A\cap\left(B+(A\cap C)\right)$. Il existe $b\in B$ et $c\in A\cap C$ tels que $x=b+c$. Alors $b=x-c$ est élément de $A$, donc $b\in A\cap B$ et $x\in(A\cap B)+(A\cap C)$.
+}
+\item \question{Montrer que $A\cap B=C\cap D\Longrightarrow\left(A+(B\cap C)\right)\cap\left(A+(B\cap D)\right)=A$.}
+\reponse{
+Supposons que $A\cap B=C\cap D$. $A$ est clairement inclus dans le membre de gauche. Réciproquement, soit $x$ un élément de ce membre. Il existe $a,a'\in A$, $u\in B\cap C$ et $v\in B\cap D$ tels que $x=a+u=a'+v$. Alors $u-v=a'-a$ est élément de $A\cap B$, donc de $D$. Comme $v\in D$, on a aussi $u\in D$, donc $u\in C\cap D=A\cap B\subset A$. Donc $x=a+u\in A$.
+}
+\end{enumerate}
+}

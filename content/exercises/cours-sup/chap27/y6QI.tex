@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.32, p. 1076
+\uuid{y6QI}
+\titre{Endomorphismes antisymétriques}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Endomorphisme particulier}
+\sousChapitre{Autres endomorphismes normaux}
+\theme{endomorphisme antisymétrique, noyau, image, orthogonalité}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.espaces-prehilbertiens.c, pcsi.espaces-prehilbertiens.c, mpsi-mp2i.espaces-prehilbertiens.a, pcsi.espaces-prehilbertiens.a}
+
+\contenu{
+\texte{Soit $E$ un espace préhilbertien réel. Soit $f:E\to E$ une application.}
+\begin{enumerate}
+\item \question{Montrer l'équivalence :
+\[
+\left(\forall x,y\in E,\ (f(x)\mid y)=-(x\mid f(y))\right)\Longleftrightarrow\left(f\text{ est linéaire et }\forall x\in E,\ (f(x)\mid x)=0\right)
+\]
+}
+\reponse{
+Supposons la première propriété vérifiée. Avec $y=x$, $(f(x)\mid x)=-(x\mid f(x))$ donc $(f(x)\mid x)=0$. Soient $x,x',y\in E$ et $\lambda,\mu\in\mathbb{R}$. On a $(f(\lambda x+\mu x')\mid y)=-(\lambda x+\mu x'\mid f(y))=(\lambda f(x)+\mu f(x')\mid y)$. Donc $f(\lambda x+\mu x')-\lambda f(x)-\mu f(x')$ est orthogonal à tout vecteur $y$ : il est nul et $f$ est linéaire.
+
+Réciproquement, soient $x,y\in E$. On a $0=(f(x+y)\mid x+y)=(f(x)\mid x)+(f(x)\mid y)+(f(y)\mid x)+(f(y)\mid y)=(f(x)\mid y)+(f(y)\mid x)$.
+}
+\item \question{On suppose dans la suite que $f$ vérifie ces propriétés. On suppose dans cette question $E$ euclidien. Que peut-on dire de la matrice de $f$ dans une base orthonormale $e$ ?}
+\reponse{Son coefficient d'indice $(i,j)$ est $(e_i\mid f(e_j))=-(f(e_i)\mid e_j)$, opposé du coefficient d'indice $(j,i)$ : la matrice est antisymétrique.}
+\item \question{Montrer que $\operatorname{Ker} f$ et $\operatorname{Im} f$ sont orthogonaux.}
+\reponse{Soit $x\in\operatorname{Ker} f$ et $y=f(z)\in\operatorname{Im} f$. On a $(x\mid y)=(x\mid f(z))=-(f(x)\mid z)=0$.}
+\item \question{Montrer que $\operatorname{Ker} f=\operatorname{Ker}(f\circ f)$.}
+\reponse{L'inclusion $\operatorname{Ker} f\subset\operatorname{Ker}(f\circ f)$ est évidente. Si $f\circ f(x)=0$, on calcule $\left\|f(x)\right\|^2=-(x\mid f\circ f(x))=0$, donc $f(x)=0$.}
+\end{enumerate}
+}

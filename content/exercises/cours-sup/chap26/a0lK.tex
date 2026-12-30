@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 26.9, p. 1037
+\uuid{a0lK}
+\titre{Dérangements pairs et impairs}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{dérangement, déterminant, signature}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b, mpsi-mp2i.groupe-symetrique.b}
+
+\contenu{
+\texte{Soit $n\geqslant2$.}
+\begin{enumerate}
+\item \question{Calculer le déterminant de la matrice de $\mathcal{M}_n(\mathbb{R})$
+\[
+A=\begin{pmatrix}0&1&\dots&1\\1&0&\ddots&\vdots\\\vdots&\ddots&\ddots&1\\1&\dots&1&0\end{pmatrix}
+\]
+}
+\reponse{Avec l'opération $C_1\leftarrow C_1+C_2+\cdots+C_n$, on factorise $(n-1)$ dans la première colonne. Ensuite pour $i\in\llbracket2,n\rrbracket$, $C_i\leftarrow C_i-C_1$ fait apparaître des zéros et on trouve que $\det(A)=(-1)^{n-1}(n-1)$.}
+\item \question{On dit qu'une permutation $\sigma\in\mathfrak{S}_n$ est un \emph{dérangement} lorsque $\forall i\in\llbracket1,n\rrbracket$, $\sigma(i)\neq i$. Y a-t-il plus de dérangements de signature $+1$ que de dérangements de signature $-1$ ?}
+\reponse{
+Avec la formule du déterminant,
+\[
+\det(A)=\sum_{\sigma\in\mathfrak{S}_n}\varepsilon(\sigma)a_{\sigma(1),1}\dots a_{\sigma(n),n}
+\]
+si $\sigma$ n'est pas un dérangement, il existe $i\in\llbracket1,n\rrbracket$ tel que $\sigma(i)=i$ et alors $a_{\sigma(i),i}=0$. En notant $\mathcal{D}_n$ l'ensemble des dérangements, $d_n^+$ le nombre de dérangements pairs et $d_n^-$ le nombre de dérangements impairs,
+\[
+\det(A)=\sum_{\sigma\in\mathcal{D}_n}\varepsilon(\sigma)=d_n^+-d_n^-
+\]
+Lorsque $n$ est impair, comme $\det(A)>0$, il y a plus de dérangements pairs que d'impairs et lorsque $n$ est pair, c'est le contraire.
+}
+\end{enumerate}
+}

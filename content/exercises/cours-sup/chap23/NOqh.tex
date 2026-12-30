@@ -1,0 +1,27 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.75, p. 873
+\uuid{NOqh}
+\titre{Stationnarité des noyaux et des images itérés}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, noyaux itérés, images itérées, récurrence}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b}
+
+\contenu{
+\texte{Soit $E$ un $\mathbb{K}$-espace vectoriel, $p\in\mathbb{N}^*$ et $f\in\mathcal{L}(E)$.}
+\begin{enumerate}
+\item \question{Montrer que $\operatorname{Ker} f=\operatorname{Ker} f^2\Longrightarrow\operatorname{Ker} f=\operatorname{Ker} f^n$ pour $n\geqslant2$.}
+\reponse{
+On effectue un raisonnement par récurrence. La propriété est, par hypothèse, vraie au rang $2$. Supposons qu'elle est vraie au rang $n$ pour $n\geqslant2$ et prouvons-la au rang $n+1$. On sait déjà que $\operatorname{Ker} f\subset\operatorname{Ker} f^{n+1}$. Si $x\in\operatorname{Ker} f^{n+1}$ alors $f^n(f(x))=0$ et donc $f(x)\in\operatorname{Ker} f^n=\operatorname{Ker} f$. Donc $f^2(x)=0$ et $x\in\operatorname{Ker} f^2=\operatorname{Ker} f$. La propriété est alors aussi vraie au rang $n+1$. On termine en appliquant le théorème de récurrence.
+}
+\item \question{Montrer que $\operatorname{Im} f^p=\operatorname{Im} f^{p+1}\Longrightarrow\operatorname{Im} f^n=\operatorname{Im} f^p$ pour $n\geqslant p$.}
+\reponse{
+Montrons par une récurrence sur $n\geqslant p+1$ que $\operatorname{Im} f^n=\operatorname{Im} f^p$. La propriété est vraie par hypothèse au rang $p+1$. Soit $n\geqslant p+1$. Supposons que $\operatorname{Im} f^n=\operatorname{Im} f^p$ et montrons que $\operatorname{Im} f^{n+1}=\operatorname{Im} f^p$. On a toujours $\operatorname{Im} f^{n+1}\subset\operatorname{Im} f^p$. Si $y\in\operatorname{Im} f^p$ alors, comme $\operatorname{Im} f^p=\operatorname{Im} f^{p+1}$, il existe $x'\in E$ tel que $y=f^{p+1}(x')=f(f^p(x'))$. Mais d'après l'hypothèse de récurrence, il existe $x''\in E$ tel que $f^n(x'')=f^p(x')$. Donc $y=f(f^n(x''))=f^{n+1}(x'')$ et donc $\operatorname{Im} f^p\subset\operatorname{Im} f^{n+1}$. On termine en appliquant le théorème de récurrence.
+}
+\end{enumerate}
+}

@@ -1,0 +1,39 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.71, p. 919
+\uuid{9qgn}
+\titre{Endomorphisme de noyau et d'image imposés}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, noyau, image, théorème du rang, base}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.c, mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.c, pcsi.applications-lineaires.d, ptsi.applications-lineaires.c, ptsi.applications-lineaires.d}
+
+\contenu{
+\question{Soit un $\mathbb{K}$-espace vectoriel $E$ de dimension finie $n$ et deux sous-espaces vectoriels $E_1,E_2$ de $E$. Montrer que :
+\[
+\left(\exists u\in\mathcal{L}(E)\text{ tel que }\operatorname{Ker} u=E_1\text{ et }\operatorname{Im} u=E_2\right)\Longleftrightarrow(\dim E=\dim E_1+\dim E_2)
+\]
+}
+\indication{Pour la réciproque, construire une base de $E$ en complétant une base de $E_1$. Définir alors $u$ en se donnant l'image de cette base.}
+\reponse{
+\begin{itemize}
+\item $\boxed{\Rightarrow}$ Le sens direct est une conséquence directe de la formule du rang : $\dim E=\dim\operatorname{Ker} u+\operatorname{rg} u=\dim E_1+\dim E_2$.
+\item $\boxed{\Leftarrow}$ Si $E_1=\{0\}$, alors $\dim E_2=\dim E$ donc $E_2=E$. En posant $u=\mathrm{id}$, on vérifie que $u$ convient. De même si $E_2=\{0\}$, $u=0$ convient. Supposons maintenant que $E_1\neq\{0\}$ et $E_2\neq\{0\}$. Alors, il existe une base $(e_1,\dots,e_p)$ de $E_1$ (où $p=\dim E_1$). Complétons cette base en une base de $E$ : $e=(e_1,\dots,e_p,e_{p+1},\dots,e_n)$. Comme $\dim E_2=n-p$, il existe une base de $E_2$ de la forme $(f_{p+1},\dots,f_n)$. Définissons alors $u$ en se donnant l'image de la base $e$ :
+\[
+\forall i\in\llbracket1,p\rrbracket,\ u(e_i)=0,\quad\forall i\in\llbracket p+1,n\rrbracket,\ u(e_i)=f_i
+\]
+Alors, $\forall x\in E_1$, $u(x)=0$ donc $E_1\subset\operatorname{Ker} u$. Soit $x\in\operatorname{Ker} u$, décomposons $x$ dans $e$.
+\[
+x=x_1e_1+\cdots+x_pe_p+x_{p+1}e_{p+1}+\cdots+x_ne_n
+\]
+$u(x)=x_{p+1}f_{p+1}+\cdots+x_nf_n=0$. Mais comme la famille $(f_{p+1},\dots,f_n)$ est libre, il vient que $x_{p+1}=\cdots=x_n=0$ et donc que $x\in E_1$.
+
+D'autre part, $\operatorname{Im} u=\operatorname{Vect}(u(e_1),\dots,u(e_n))=\operatorname{Vect}(f_{p+1},\dots,f_n)=E_2$.
+\end{itemize}
+}
+}

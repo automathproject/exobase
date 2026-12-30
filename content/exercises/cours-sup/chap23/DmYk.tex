@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.4, p. 853
+\uuid{DmYk}
+\titre{Sous-espaces de fonctions sur un segment}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Définition, sous-espace}
+\theme{sous-espace vectoriel, fonctions, intégrale}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.espaces-vectoriels.b, pcsi.espaces-vectoriels.b, ptsi.espaces-vectoriels.b}
+
+\contenu{
+\texte{On note $E=\mathcal{F}([0,1],\mathbb{R})$ l'ensemble des fonctions définies sur $[0,1]$ à valeurs dans $\mathbb{R}$. Les parties suivantes sont-elles des sous-espaces vectoriels de $E$ ?}
+\begin{enumerate}
+\item \question{$F_1=\left\{f\in\mathcal{C}^1([0,1],\mathbb{R})\mid f'(0)=f'(1)\right\}$}
+\reponse{
+$F_1$ est clairement un sous-ensemble de $E$. $F_1$ est non vide car il contient la fonction nulle. Soient $f,g\in F_1$, $\alpha,\beta\in\mathbb{R}$. Une combinaison linéaire de fonctions $\mathcal{C}^1$ sur $[0,1]$ est encore $\mathcal{C}^1$ sur $[0,1]$ et $(\alpha f+\beta g)'(0)=(\alpha f+\beta g)'(1)$. $F_1$ est donc bien un sous-espace vectoriel de $E$.
+}
+\item \question{$F_2=\left\{f\in\mathcal{C}^0([0,1],\mathbb{R})\mid\forall x\in[0,1],\ f(x)\geqslant0\right\}$}
+\reponse{
+Une combinaison linéaire de fonctions positives n'est pas forcément positive : la fonction constante égale à $1$ est dans $F_2$ mais pas son opposée. Il s'ensuit que $F_2$ n'est pas un sous-espace vectoriel de $E$.
+}
+\item \question{$F_3=\left\{f\in\mathcal{C}^0([0,1],\mathbb{R})\mid\displaystyle\int_0^1f(t)\,\mathrm{d}t=1\right\}$}
+\reponse{
+L'intégrale entre $0$ et $1$ de la fonction nulle est nulle. Cette fonction n'est donc pas élément de $F_3$ et $F_3$ ne peut être un sous-espace vectoriel de $E$.
+}
+\item \question{$F_4=\left\{f\in\mathcal{C}^0([0,1],\mathbb{R})\mid\displaystyle\int_0^1f(t)\,\mathrm{d}t=0\right\}$}
+\reponse{
+$F_4$ est clairement une partie non vide de $E$. De plus, si $f,g\in F_4$, $\alpha,\beta\in\mathbb{R}$ alors $\alpha f+\beta g$ est continue et, par linéarité de l'intégrale : $\displaystyle\int_0^1(\alpha f+\beta g)(t)\,\mathrm{d}t=\alpha\int_0^1f(t)\,\mathrm{d}t+\beta\int_0^1g(t)\,\mathrm{d}t=0$. $F_4$ est donc bien stable par combinaison linéaire et c'est bien un sous-espace vectoriel de $E$.
+}
+\end{enumerate}
+}

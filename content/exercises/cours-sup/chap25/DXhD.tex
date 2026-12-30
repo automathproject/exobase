@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.21, p. 976
+\uuid{DXhD}
+\titre{Rang de trois familles de vecteurs de l'espace}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Noyau, image}
+\theme{rang, famille de vecteurs, pivot de Gauss}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.changements-bases.b, mpsi-mp2i.matrices-applications-lineaires.b, pcsi.matrices-applications-lineaires.b, ptsi.matrices-applications-lineaires.b, mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.d, ptsi.applications-lineaires.d}
+
+\contenu{
+\texte{Calculer le rang des familles de vecteurs $v=(v_1,v_2,v_3)$ de $\mathbb{R}^3$ suivantes avec :}
+\begin{enumerate}
+\item \question{$v_1=(1,2,0)$, $v_2=(0,1,0)$, $v_3=(1,1,1)$.}
+\reponse{On a très clairement une base de $\mathbb{R}^3$. Le rang est $3$.}
+\item \question{$v_1=(1,1,0)$, $v_2=(0,1,1)$, $v_3=(1,2,1)$.}
+\reponse{$v_1$ et $v_2$ forment une famille libre. $v_3=v_1+v_2$. Le rang est $2$.}
+\item \question{$v_1=(1,1,1)$, $v_2=(1,2,1)$, $v_3=(1,-1,1)$.}
+\reponse{
+Le rang de la famille $v$ est le rang de la matrice $\begin{pmatrix}1&1&1\\1&2&-1\\1&1&1\end{pmatrix}$. En opérant sur les lignes, on obtient :
+\[
+\operatorname{rg}\begin{pmatrix}1&1&1\\1&2&-1\\1&1&1\end{pmatrix}\underset{\substack{L_2\leftarrow L_2-L_1\\L_3\leftarrow L_3-L_1}}{=}\operatorname{rg}\begin{pmatrix}1&1&1\\0&1&-2\\0&0&0\end{pmatrix}=2.
+\]
+Le rang est donc $2$ : on a $v_3=3v_1-2v_2$.
+}
+\end{enumerate}
+}

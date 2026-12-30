@@ -1,0 +1,46 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.79, p. 1000
+\uuid{r41d}
+\titre{Matrices magiques d'ordre 3}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Autre}
+\theme{matrice symétrique, matrice antisymétrique, somme directe, forme linéaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.espaces-vectoriels.b, pcsi.espaces-vectoriels.b, ptsi.espaces-vectoriels.b, mpsi-mp2i.calcul-matriciel-systemes.a, mpsi-mp2i.calcul-matriciel-systemes.e, pcsi.calcul-matriciel-systemes-lineaires.a, pcsi.calcul-matriciel-systemes-lineaires.d, ptsi.calcul-matriciel-systemes-lineaires.a, ptsi.calcul-matriciel-systemes-lineaires.d, mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d}
+
+\contenu{
+\texte{Une matrice $A=(a_{ij})$ de $\mathcal{M}_3(\mathbb{R})$ est dite magique si elle vérifie les $4$ conditions suivantes :
+\begin{enumerate}
+\item Pour tout $j\in\{1,2,3\}$, on a : $\displaystyle\sum_{i=1}^3a_{ij}=0$.
+\item Pour tout $i\in\{1,2,3\}$, on a : $\displaystyle\sum_{j=1}^3a_{ij}=0$.
+\item On a : $\displaystyle\sum_{i=1}^3a_{ii}=0$.
+\item $a_{13}+a_{22}+a_{31}=0$.
+\end{enumerate}
+On notera $\mathcal{M}$ l'ensemble des matrices magiques.}
+\begin{enumerate}
+\item \question{Montrer que l'ensemble des matrices magiques possède une structure de $\mathbb{R}$-espace vectoriel.}
+\reponse{$\mathcal{M}$ est l'intersection des noyaux de huit formes linéaires. C'est donc un sous-espace vectoriel de $\mathcal{M}_3(\mathbb{R})$ comme intersection de sous-espaces vectoriels.}
+\item \question{Montrer que si $M\in\mathcal{M}$ alors ${}^t\!M\in\mathcal{M}$.}
+\reponse{C'est clair, les rôles des formes linéaires $A\longmapsto\displaystyle\sum_{i=1}^3a_{ik}$ et $A\longmapsto\displaystyle\sum_{i=1}^3a_{ki}$ étant échangés.}
+\item \question{Caractériser les matrices magiques antisymétriques et les matrices magiques symétriques. On notera $\mathcal{A}$ l'ensemble des matrices magiques antisymétriques et $\mathcal{S}$ l'ensemble des matrices magiques symétriques.}
+\reponse{
+Soit $A\in\mathcal{A}$. On a $a_{11}=a_{22}=a_{33}=0$. En posant $a=a_{13}$ on obtient $A=\begin{pmatrix}0&-a&a\\a&0&-a\\-a&a&0\end{pmatrix}$ et
+\[
+\mathcal{A}=\left\{\begin{pmatrix}0&-a&a\\a&0&-a\\-a&a&0\end{pmatrix}\ \middle|\ a\in\mathbb{R}\right\}.
+\]
+Soit $A\in\mathcal{S}$. En posant $a=a_{13}$ on obtient $a_{31}=a$ et $a_{22}=-2a$. On pose $b=a_{12}$ d'où $a_{21}=b$, $a_{11}=-a-b$, $a_{33}=b+3a$, $a_{23}=a_{32}=2a-b$. La somme de la troisième colonne donne $6a=0$. Donc
+\[
+\mathcal{S}=\left\{\begin{pmatrix}-b&b&0\\b&0&-b\\0&-b&b\end{pmatrix}\ \middle|\ b\in\mathbb{R}\right\}.
+\]
+}
+\item \question{Prouver que $\mathcal{A}\oplus\mathcal{S}=\mathcal{M}$.}
+\reponse{$\mathcal{M}_3(\mathbb{R})$ est la somme directe de l'espace des matrices symétriques et de l'espace des matrices antisymétriques, donc $\mathcal{A}$ et $\mathcal{S}$ sont en somme directe. De plus, si $M\in\mathcal{M}$, alors $M=\frac12(M+{}^t\!M)+\frac12(M-{}^t\!M)$ et, d'après les deux premières questions, ces deux matrices sont magiques. Donc $\mathcal{A}\oplus\mathcal{S}=\mathcal{M}$.}
+\item \question{Interpréter le résultat obtenu.}
+\reponse{On en déduit que $\mathcal{M}=\left\{\begin{pmatrix}-b&b-a&a\\a+b&0&-a-b\\-a&a-b&b\end{pmatrix}\ \middle|\ (a,b)\in\mathbb{R}^2\right\}$ : c'est un espace vectoriel de dimension $2$.}
+\end{enumerate}
+}

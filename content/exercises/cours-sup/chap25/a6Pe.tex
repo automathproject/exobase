@@ -1,0 +1,29 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.74, p. 998
+\uuid{a6Pe}
+\titre{Groupe de Lorentz}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Groupe, sous-groupe}
+\theme{sous-groupe, matrice inversible, fonctions hyperboliques}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.a, pcsi.calcul-matriciel-systemes-lineaires.a, ptsi.calcul-matriciel-systemes-lineaires.a, mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\question{Soit $c>0$. Pour $x\in\left]-c,c\right[$, on pose
+\[
+M(x)=\frac{1}{\sqrt{1-\frac{x^2}{c^2}}}\begin{pmatrix}1&\dfrac xc\\\dfrac xc&1\end{pmatrix}.
+\]
+Démontrer que l'ensemble de ces matrices est un sous-groupe de $\mathrm{GL}_2(\mathbb{R})$.}
+\reponse{
+On pose $\varphi=\operatorname{argth}\left(\dfrac xc\right)$, soit $x=c\operatorname{th}\varphi$. Or $1-\operatorname{th}^2\varphi=\dfrac{1}{\operatorname{ch}^2\varphi}$. Donc $\dfrac{1}{\sqrt{1-\frac{x^2}{c^2}}}=\operatorname{ch}\varphi$ et $\dfrac{x}{c}\cdot\dfrac{1}{\sqrt{1-\frac{x^2}{c^2}}}=\operatorname{sh}\varphi$. Donc $M(x)=\begin{pmatrix}\operatorname{ch}\varphi&\operatorname{sh}\varphi\\\operatorname{sh}\varphi&\operatorname{ch}\varphi\end{pmatrix}$, de déterminant $1$. En posant $\theta=\operatorname{argth}\left(\dfrac yc\right)$, on a
+\[
+M(x)M(y)=\begin{pmatrix}\operatorname{ch}(\varphi+\theta)&\operatorname{sh}(\varphi+\theta)\\\operatorname{sh}(\varphi+\theta)&\operatorname{ch}(\varphi+\theta)\end{pmatrix}=M\left(c\operatorname{th}(\varphi+\theta)\right).
+\]
+De plus $M(0)=I_2$ et $M(x)M(-x)=I_2$. On obtient bien un sous-groupe du groupe des matrices inversibles. On l'appelle le groupe de Lorentz.
+}
+}

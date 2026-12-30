@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.51, p. 865
+% Mise à jour : édition du 2 juillet 2013, exercice 23.48, p. 894
+\uuid{SFse}
+\titre{Interpolation d'un polynôme de degré 2 en trois points}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{application linéaire, polynômes, isomorphisme, interpolation}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.a, pcsi.applications-lineaires.a, ptsi.applications-lineaires.a}
+
+\contenu{
+\texte{Soit $\theta:\left\{\begin{array}{ccc}\mathbb{R}_2[X] & \longrightarrow & \mathbb{R}^3\\ P & \longmapsto & (P(0),P(1),P(2))\end{array}\right.$}
+\begin{enumerate}
+\item \question{Prouver que $\theta\in\mathcal{L}\left(\mathbb{R}_2[X],\mathbb{R}^3\right)$.}
+\reponse{On vérifie facilement que $\theta$ est linéaire.}
+\item \question{Montrer que $\theta$ est injective.}
+\indication{Un polynôme de degré $n\geqslant0$ admet au plus $n$ racines.}
+\reponse{
+Montrons que $\theta$ est injective. Soit $P\in\operatorname{Ker}\theta$. On a donc à la fois : $\deg P\leqslant2$ et $P(0)=P(1)=P(2)=0$. Le polynôme $P$ est donc un polynôme de degré $\leqslant2$ qui admet au moins $3$ racines. Ceci n'est possible que si $P=0$. Donc $\operatorname{Ker}\theta=\{0\}$ et $\theta$ est injective.
+}
+\item \question{Montrer que $\theta$ est surjective.}
+\reponse{
+Avec les outils de la dimension finie, il est très facile de montrer que $\theta$ est surjective grâce à la formule du rang et à un raisonnement sur les dimensions des espaces ici considérés. Sans ces résultats, il faut procéder à la main : soit $(s,t,u)\in\mathbb{R}^3$. On cherche un polynôme $P=aX^2+bX+c$ tel que $(P(0),P(1),P(2))=(s,t,u)$. Ceci amène le système :
+\[
+\begin{cases}c=s\\a+b+c=t\\4a+2b+c=u\end{cases}
+\]
+qui admet comme unique solution : $(a,b,c)=\left(\dfrac{s}{2}-t+\dfrac{u}{2},-\dfrac{3s}{2}+2t-\dfrac{u}{2},s\right)$. L'application $\theta$ est donc surjective. On peut aussi écrire $\theta(aX^2+bX+c)=(c,a+b+c,4a+2b+c)$, d'où $\operatorname{Im}\theta=\operatorname{Vect}((0,1,4),(0,1,2),(1,1,1))=\mathbb{R}^3$, car ces trois vecteurs ne sont pas coplanaires. En résumé, $\theta$ est un isomorphisme de $\mathbb{R}_2[X]$ dans $\mathbb{R}^3$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.13, p. 607
+\uuid{tmh2}
+\titre{Développement limité de arcsin((1 + x)/(2 + x))}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Calculs}
+\theme{développement limité, primitivation, arcsinus}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b}
+
+\contenu{
+\texte{Déterminer le développement limité à l'ordre $2$ en $0$ de la fonction définie par :}
+\question{
+\[
+\arcsin\left(\frac{1+x}{2+x}\right)
+\]
+}
+\reponse{
+La fonction $f:x\longmapsto\arcsin\left(\dfrac{1+x}{2+x}\right)$ est $\mathcal{C}^1$ au voisinage de $0$ et, au voisinage de $0$, on a :
+\[
+\begin{aligned}
+f'(x)&=\frac{1}{(2+x)\sqrt{3+2x}}\\
+&=\frac{1}{2\sqrt{3}}\cdot\frac{1}{1+\frac{x}{2}}\cdot\frac{1}{\sqrt{1+\frac{2}{3}x}}\\
+&=\frac{1}{2\sqrt{3}}\left(1-\frac{1}{2}x+\underset{x\to0}{o}\left(x\right)\right)\left(1-\frac{1}{3}x+\underset{x\to0}{o}\left(x\right)\right)\\
+&=\frac{1}{2\sqrt{3}}\left(1-\frac{5}{6}x+\underset{x\to0}{o}\left(x\right)\right)
+\end{aligned}
+\]
+donc par primitivation :
+\[
+\boxed{\arcsin\left(\frac{1+x}{2+x}\right)=\frac{\pi}{6}+\frac{1}{2\sqrt{3}}\left(x-\frac{5}{12}x^2+\underset{x\to0}{o}\left(x^2\right)\right)}
+\]
+}
+}

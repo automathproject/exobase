@@ -1,0 +1,57 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.96, p. 878
+\uuid{q1bq}
+\titre{Composée de deux projecteurs qui commutent}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Morphismes particuliers}
+\theme{projecteur, commutation, noyau, image}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b, mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d}
+
+\contenu{
+\texte{Soit un $\mathbb{K}$-espace vectoriel $E$ et deux projecteurs $p$, $q$ de $E$ vérifiant :
+\[
+p\circ q=q\circ p
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $p\circ q$ est un projecteur.}
+\reponse{
+Calculons
+\[
+(p\circ q)^2=p\circ q\circ p\circ q=p\circ p\circ q\circ q=p^2\circ q^2=p\circ q
+\]
+Donc $p\circ q$ est un projecteur.
+}
+\item \question{Montrer que $\operatorname{Im}(p\circ q)=\operatorname{Im} p\cap\operatorname{Im} q$.}
+\reponse{
+$\operatorname{Im}(p\circ q)\subset\operatorname{Im} p\cap\operatorname{Im} q$ : soit $y\in\operatorname{Im}(p\circ q)$. $\exists x\in E$ tel que $y=p\circ q(x)$. Comme $y=p(q(x))$, $y\in\operatorname{Im} p$. Mais puisque $p\circ q=q\circ p$, on a également $y=q(p(x))\in\operatorname{Im} q$. Donc $y\in\operatorname{Im} p\cap\operatorname{Im} q$.
+
+$\operatorname{Im} p\cap\operatorname{Im} q\subset\operatorname{Im}(p\circ q)$. Utilisons la caractérisation de l'image d'un projecteur : Soit $x\in\operatorname{Im} p\cap\operatorname{Im} q$. Alors $p(x)=q(x)=x$. Alors $p\circ q(x)=p(q(x))=p(x)=x$ et par conséquent, $x\in\operatorname{Im}(p\circ q)$.
+}
+\item \question{Montrer que $\operatorname{Ker}(p\circ q)=\operatorname{Ker} p+\operatorname{Ker} q$.}
+\reponse{
+Montrons $\operatorname{Ker} p+\operatorname{Ker} q\subset\operatorname{Ker}(p\circ q)$ : Soit $x\in\operatorname{Ker} p+\operatorname{Ker} q$ ; $\exists(x_p,x_q)\in\operatorname{Ker} p\times\operatorname{Ker} q$ tels que
+\[
+x=x_p+x_q
+\]
+Alors
+\[
+p\circ q(x)=p(q(x_p)+q(x_q))=p(q(x_p))=q(p(x_p))=q(0)=0
+\]
+donc $x\in\operatorname{Ker}(p\circ q)$.
+
+Montrons que $\operatorname{Ker}(p\circ q)\subset\operatorname{Ker} p+\operatorname{Ker} q$. Soit $x\in\operatorname{Ker}(p\circ q)$. Posons $x_p=q(x)$ et $x_q=x-q(x)$. On a bien $x=x_p+x_q$ et
+\[
+\begin{aligned}
+p(x_p)=p\circ q(x)=0&\Longrightarrow x_p\in\operatorname{Ker} p\\
+q(x-q(x))=q(x)-q^2(x)=q(x)-q(x)=0&\Longrightarrow x_q\in\operatorname{Ker} q
+\end{aligned}
+\]
+}
+\end{enumerate}
+}

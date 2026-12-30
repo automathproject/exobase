@@ -1,0 +1,51 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.4, p. 804
+\uuid{cm36}
+\titre{Décomposition en éléments simples dans R(X)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Fraction rationnelle}
+\theme{décomposition en éléments simples, éléments de seconde espèce, racines de l'unité}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f, mpsi-mp2i.nombres-complexes.d, pcsi.nombres-complexes.d, ptsi.nombres-complexes.d}
+
+\contenu{
+\texte{Décomposer dans $\mathbb{R}(X)$ les fractions rationnelles suivantes.}
+\begin{enumerate}
+\item \question{$F(X)=\dfrac{1}{X^{2n}-1}$, $n\in\mathbb{N}^*$}
+\reponse{
+Les pôles complexes, simples, sont les racines $2n$-ièmes de l'unité, et la décomposition sur $\mathbb{C}$ est $F(X)=\dfrac{1}{2n}\displaystyle\sum_{k=-n}^{n-1}\frac{\exp\left(\frac{2ik\pi}{2n}\right)}{X-\exp\left(\frac{2ik\pi}{2n}\right)}$. On regroupe les pôles conjugués qui correspondent aux valeurs de $k$ opposées. Restent $k=-n$ (pôle $-1$) et $k=0$ (pôle $1$). Enfin
+\[
+\frac{\exp\left(\frac{2ik\pi}{2n}\right)}{X-\exp\left(\frac{2ik\pi}{2n}\right)}+\frac{\exp\left(-\frac{2ik\pi}{2n}\right)}{X-\exp\left(-\frac{2ik\pi}{2n}\right)}=\frac{2\cos\left(\frac{k\pi}{n}\right)X-2}{X^2-2\cos\left(\frac{k\pi}{n}\right)X+1}.
+\]
+Donc
+\[
+\frac{1}{X^{2n}-1}=\frac{1}{2n}\left(-\frac{1}{X+1}+\frac{1}{X-1}+\sum_{k=1}^{n-1}\frac{2\cos\left(\frac{k\pi}{n}\right)X-2}{X^2-2\cos\left(\frac{k\pi}{n}\right)X+1}\right).
+\]
+}
+
+\item \question{$G(X)=\dfrac{1}{(X^2+X+1)^2}$}
+\reponse{
+Cet exercice est une blague récurrente. On a vu des générations d'hypotaupins s'escrimer en vain pour obtenir une décomposition en éléments simples de cette pauvre fraction. Et pour cause : il n'y a rien à faire, $G(X)$ est déjà un élément simple !
+}
+
+\item \question{$H(X)=\dfrac{X}{(X^2+1)^2(X-1)^2}$}
+\reponse{
+On écrit la décomposition a priori : $H(X)=\dfrac{AX+B}{(X^2+1)^2}+\dfrac{CX+D}{X^2+1}+\dfrac{E}{(X-1)^2}+\dfrac{F}{X-1}$. On s'occupe de la partie polaire relative au pôle $1$. On pose $y=x-1$, $H(1+y)=\dfrac{1+y}{\left((1+y)^2+1\right)^2y^2}$. On détermine un développement limité à l'ordre $1$ de $\dfrac{1+y}{\left((1+y)^2+1\right)^2}=\dfrac{1+y}{4(1+y)^2}+o(y)=\dfrac{1}{4}(1-y)+o(y)$. D'où $E=\dfrac{1}{4}$ et $F=-\dfrac{1}{4}$.
+
+Calcul de $A$ et $B$ : on multiplie par $(X^2+1)^2$ et on calcule la valeur des deux membres en $i$. $Ai+B=\dfrac{i}{(i-1)^2}=\dfrac{i}{-2i}=-\dfrac{1}{2}$. D'où $A=0$ et $B=-\dfrac{1}{2}$.
+
+Calcul de $C$ et $D$ : on soustrait $-\dfrac{1}{2}\dfrac{1}{(X^2+1)^2}$ à chaque membre. Or
+\[
+\frac{X}{(X^2+1)^2(X-1)^2}+\frac{1}{2}\frac{1}{(X^2+1)^2}=\frac{1}{2(X^2+1)^2}\left(\frac{X^2+1}{(X-1)^2}\right)=\frac{1}{2(X^2+1)(X-1)^2}.
+\]
+Maintenant on multiplie par $X^2+1$ et on calcule la valeur des deux membres en $i$. $Ci+D=\dfrac{1}{2(i-1)^2}=\dfrac{1}{-4i}=\dfrac{i}{4}$. D'où $C=\dfrac{1}{4}$ et $D=0$. Finalement,
+\[
+\frac{X}{(X^2+1)^2(X-1)^2}=-\frac{1/2}{(X^2+1)^2}+\frac{X/4}{X^2+1}+\frac{1/4}{(X-1)^2}-\frac{1/4}{X-1}.
+\]
+}
+\end{enumerate}
+}

@@ -1,0 +1,44 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 4.8, p. 181
+\uuid{TeAz}
+\titre{Une équation avec une double puissance de x}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Etude de fonctions}
+\theme{équation, étude de fonction, puissance, exponentielle, tableau de variations}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.a, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.c}
+
+\contenu{
+\texte{
+Soit un entier $n>1$. On considère l'équation
+\[
+x^{x^n}=n
+\]
+}
+\begin{enumerate}
+\item \question{Montrer qu'il existe une unique solution à cette équation.}
+\reponse{
+Étudions à $n$ fixé la fonction définie par
+\[
+f(x)=x^{x^n}-n=e^{x^n\ln x}-n
+\]
+Elle est définie sur $I=\left]0,+\infty\right[$, dérivable sur cet intervalle et $\forall x\in I$,
+\[
+f'(x)=x^{n-1}e^{x^n\ln x}\left[n\ln x+1\right]
+\]
+La dérivée s'annule en un seul point $x_0=e^{-1/n}<1$. On en déduit en écrivant le tableau de variations de $f$ que $f$
+présente un minimum en $x_0$ avec $f(x_0)=e^{-1/(en)}-n$. Par conséquent, puisque $f(x)\xrightarrow[x\to0^+]{}1-n<0$, et que
+$f(x)\xrightarrow[x\to+\infty]{}+\infty$, la fonction ne s'annule qu'une fois en un point $x_1>x_0$.
+}
+
+\item \question{Déterminer cette unique solution.}
+\reponse{
+Puisque $f(n^{1/n})=0$, on en déduit que la seule solution de l'équation vaut $n^{1/n}$.
+}
+\end{enumerate}
+}

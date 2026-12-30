@@ -1,0 +1,43 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 14.14, p. 625
+\uuid{dgzu}
+\titre{Développement limité de tan par primitivations successives}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Calculs}
+\theme{développement limité, tangente, primitive}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b}
+
+\contenu{
+\begin{enumerate}
+\item \question{Calculer $\displaystyle\int_0^x\left(1+\tan^2t\right)\mathrm{d}t$ pour $x\in\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$.}
+\reponse{On a $\displaystyle\int_0^x\left(1+\tan^2t\right)\mathrm{d}t=\tan x$.}
+\item \question{Déterminer le développement limité à l'ordre $10$ en $0$ de $x\mapsto\tan x$.}
+\reponse{
+On va se servir de deux arguments : la primitivation fait gagner un ordre ; pour les fonctions paires ou impaires, la moitié des coefficients sont nuls, ce qui permet de gagner aussi un ordre. Par ailleurs, la fonction tangente admet des développements limités en $0$ à tous ordres. On a donc successivement, en intégrant puis en élevant au carré :
+\[
+\begin{aligned}
+1+\tan^2x&=1+o(x)\\
+\tan x&=x+o\left(x^2\right)\\
+1+\tan^2x&=1+x^2+o\left(x^3\right)\\
+\tan x&=x+\frac{x^3}{3}+o\left(x^4\right)\\
+1+\tan^2x&=1+x^2+\frac{2x^4}{3}+o\left(x^5\right)\\
+\tan x&=x+\frac{x^3}{3}+\frac{2x^5}{15}+o\left(x^6\right)\\
+1+\tan^2x&=1+x^2+\frac{2x^4}{3}+\frac{4x^6}{15}+\frac{x^6}{9}+o\left(x^7\right)\\
+\tan x&=x+\frac{x^3}{3}+\frac{2x^5}{15}+\frac{17x^7}{315}+o\left(x^8\right)\\
+1+\tan^2x&=1+x^2+\frac{2x^4}{3}+\frac{17x^6}{45}+\frac{34x^8}{315}+\frac{4x^8}{45}+o\left(x^9\right)
+\end{aligned}
+\]
+et finalement
+\[
+\boxed{\tan x=x+\frac{x^3}{3}+\frac{2x^5}{15}+\frac{17x^7}{315}+\frac{62x^9}{2835}+o\left(x^{10}\right)}
+\]
+On pourrait continuer, mais les calculs de $\tan^2x$ deviennent vite fastidieux. En revanche, on peut ainsi démontrer par récurrence que tous les coefficients d'indice impair sont strictement positifs (ceux de $\tan^2x$ sont des sommes de produits de coefficients précédents), c'est-à-dire que $\tan^{(2n+1)}(0)>0$ pour tout $n\in\mathbb{N}$.
+}
+\end{enumerate}
+}

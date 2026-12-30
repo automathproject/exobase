@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.25, p. 551
+\uuid{5PjO}
+\titre{Changement de variable laissant les bornes invariantes (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Changement de variables}
+\theme{changement de variable, intégrale, symétrie, arctangente}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\question{
+Calculer en utilisant un bon changement de variables l'intégrale
+\[
+I=\int_0^\pi\frac{x\sin x}{1+\cos^2x}\,\mathrm{d}x
+\]
+}
+\indication{Comment laisser les fonctions $\sin x$, $\cos^2x$ et les bornes invariantes ?}
+\reponse{
+On effectue le changement de variables $\begin{cases}t=\pi-x\\\mathrm{d}t=-\,\mathrm{d}x\end{cases}$. On trouve que
+\[
+I=-\int_0^\pi\frac{(-\pi+t)\sin t}{1+\cos^2t}\,\mathrm{d}t
+\]
+et donc que $2I=\displaystyle\int_0^\pi\frac{\pi\sin t}{1+\cos^2t}\,\mathrm{d}t$. On effectue ensuite le changement de variables $\begin{cases}u=\cos t\\\mathrm{d}u=-\sin t\,\mathrm{d}t\end{cases}$ et on trouve finalement que
+\[
+I=-\frac{1}{2}\int_1^{-1}\frac{\pi}{1+u^2}\,\mathrm{d}u=-\frac{\pi}{2}\left[\arctan u\right]_1^{-1}=\boxed{\frac{\pi^2}{4}}.
+\]
+}
+}

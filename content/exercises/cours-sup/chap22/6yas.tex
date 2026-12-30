@@ -1,0 +1,67 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.7, p. 805
+\uuid{6yas}
+\titre{Dérivées successives par décomposition en éléments simples}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Fraction rationnelle}
+\theme{dérivées successives, décomposition en éléments simples, arctangente}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f, mpsi-mp2i.derivabilite.d, pcsi.derivabilite.d, ptsi.derivabilite.d, mpsi-mp2i.nombres-complexes.b, pcsi.nombres-complexes.b, ptsi.nombres-complexes.b, mpsi-mp2i.nombres-complexes.d, pcsi.nombres-complexes.d, ptsi.nombres-complexes.d}
+
+\contenu{
+\begin{enumerate}
+\item \question{Soit $f$ la fonction $\arctan$. Décomposer $f'(x)$ dans $\mathbb{C}(X)$, puis utiliser cette décomposition pour calculer explicitement $f^{(n)}(x)$ pour $n\geqslant1$. En déduire les zéros de $f^{(n)}$.}
+\reponse{
+$f'(x)=\dfrac{1}{x^2+1}=\dfrac{1}{2i}\left[\dfrac{1}{x-i}-\dfrac{1}{x+i}\right]$. En dérivant $n-1$ fois cette égalité, on obtient
+\[
+f^{(n)}(x)=\frac{(-1)^{n-1}(n-1)!}{2i}\left[\frac{1}{(x-i)^n}-\frac{1}{(x+i)^n}\right]=\frac{(-1)^{n-1}(n-1)!}{2i}\frac{(x+i)^n-(x-i)^n}{(x^2+1)^n}.
+\]
+Le polynôme $P_n(X)=\dfrac{1}{2i}\left((X+i)^n-(X-i)^n\right)$ est réel, de degré $n-1$. Son coefficient dominant égale $n$. Les racines sont les solutions de $(x+i)^n=(x-i)^n$, soit $x+i=\exp\left(\dfrac{2ik\pi}{n}\right)(x-i)$, $k=0,\dots,n-1$, soit pour $k=1,\dots,n-1$,
+\[
+x=i\frac{\exp\left(\frac{2ik\pi}{n}\right)+1}{\exp\left(\frac{2ik\pi}{n}\right)-1}=i\frac{\exp\left(\frac{ik\pi}{n}\right)+\exp\left(-\frac{ik\pi}{n}\right)}{\exp\left(\frac{ik\pi}{n}\right)-\exp\left(-\frac{ik\pi}{n}\right)}=\operatorname{cotan}\left(\frac{k\pi}{n}\right).
+\]
+Ces $n-1$ racines sont distinctes car la fonction $\operatorname{cotan}$ est strictement décroissante sur $]0,\pi[$. Ce sont donc les $n-1$ racines de $P_n$. Donc
+\[
+f^{(n)}(x)=\frac{(-1)^{n-1}n!}{(x^2+1)^n}\prod_{k=1}^{n-1}\left(x-\operatorname{cotan}\left(\frac{k\pi}{n}\right)\right).
+\]
+}
+
+\item \question{Calculer les dérivées successives de $F=\dfrac{1}{1-2X\cos\theta+X^2}$.}
+\reponse{
+On suppose d'abord $\theta\not\equiv0\ [\pi]$. $F(X)=\dfrac{1}{2i\sin\theta}\left(\dfrac{1}{X-e^{i\theta}}-\dfrac{1}{X-e^{-i\theta}}\right)$. Donc
+\[
+F^{(n-1)}(X)=\frac{(-1)^{n-1}(n-1)!}{2i\sin\theta}\left[\frac{\left(X-e^{-i\theta}\right)^n-\left(X-e^{i\theta}\right)^n}{\left(1-2X\cos\theta+X^2\right)^n}\right].
+\]
+Le polynôme $\left(X-e^{-i\theta}\right)^n-\left(X-e^{i\theta}\right)^n$ est de degré $n-1$. Ses racines sont les solutions de $\left(z-e^{-i\theta}\right)^n=\left(z-e^{i\theta}\right)^n$ soit $z-e^{-i\theta}=e^{2ik\pi/n}\left(z-e^{i\theta}\right)$, soit $z\left(1-e^{2ik\pi/n}\right)=e^{-i\theta}-e^{i\theta}e^{2ik\pi/n}$, soit
+\[
+z=\frac{e^{-i(\theta+k\pi/n)}-e^{i(\theta+k\pi/n)}}{e^{-ik\pi/n}-e^{ik\pi/n}}=\frac{\sin(\theta+k\pi/n)}{\sin(k\pi/n)},\quad k=1,\dots,n-1.
+\]
+Comme le coefficient dominant de $\left(X-e^{-i\theta}\right)^n-\left(X-e^{i\theta}\right)^n$ égale $n\left(e^{i\theta}-e^{-i\theta}\right)=2in\sin\theta$ on en déduit que
+\[
+F^{(n-1)}(X)=\frac{(-1)^{n-1}n!\displaystyle\prod_{k=1}^{n-1}\left(X-\frac{\sin(\theta+k\pi/n)}{\sin(k\pi/n)}\right)}{\left(1-2X\cos\theta+X^2\right)^n}.
+\]
+Si $\theta\equiv0\ [\pi]$, $F(X)=\dfrac{1}{(X-\varepsilon)^2}$ avec $\varepsilon=\cos\theta=\pm1$, et $F^{(n-1)}(X)=\dfrac{(-1)^{n-1}n!}{(X-\varepsilon)^{n+1}}$ : la formule précédente reste valable.
+}
+
+\item \question{Calculer les dérivées successives de $G=\dfrac{1-X\cos\theta}{1-2X\cos\theta+X^2}$.}
+\reponse{
+Comme $1-X\cos\theta=-\dfrac{1}{2}\left[e^{i\theta}\left(X-e^{-i\theta}\right)+e^{-i\theta}\left(X-e^{i\theta}\right)\right]$, on a
+\[
+G(X)=-\frac{1}{2}\left(\frac{e^{i\theta}}{X-e^{i\theta}}+\frac{e^{-i\theta}}{X-e^{-i\theta}}\right).
+\]
+Donc, pour $n\in\mathbb{N}$,
+\[
+G^{(n)}(X)=\frac{(-1)^{n+1}n!}{2}\frac{e^{i\theta}\left(X-e^{-i\theta}\right)^{n+1}+e^{-i\theta}\left(X-e^{i\theta}\right)^{n+1}}{\left(1-2X\cos\theta+X^2\right)^{n+1}}.
+\]
+En développant par la formule du binôme et en regroupant les exponentielles conjuguées, on obtient
+\[
+G^{(n)}(X)=\frac{(-1)^{n+1}n!}{\left(1-2X\cos\theta+X^2\right)^{n+1}}\sum_{k=0}^{n+1}(-1)^k\binom{n+1}{k}\cos\left((k-1)\theta\right)X^{n+1-k}.
+\]
+}
+\end{enumerate}
+}

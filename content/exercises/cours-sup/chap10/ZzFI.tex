@@ -1,0 +1,66 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.9, p. 373
+\uuid{ZzFI}
+\titre{Convergence de six suites (4)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{limite de suite, théorème des gendarmes, quantité conjuguée, suites extraites}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c}
+
+\contenu{
+\texte{Étudier la convergence des suites suivantes, données par leur terme général :}
+\begin{enumerate}
+\item \question{$u_n=\dfrac{e^{-n\cos^2n}}{n+1}$}
+\reponse{
+Pour tout $n\in\mathbb{N}$, $-n\leqslant-n\cos^2n\leqslant0$ et donc :
+$\dfrac{e^{-n}}{n+1}\leqslant\dfrac{e^{-n\cos^2n}}{n+1}\leqslant\dfrac{1}{n+1}$. Mais
+$\displaystyle\lim_{n\to+\infty}\frac{e^{-n}}{n+1}=\lim_{n\to+\infty}\frac{1}{n+1}=0$. Par application du théorème des gendarmes, $u_n\xrightarrow[n\to+\infty]{}0$.
+}
+
+\item \question{$u_n=\sqrt{n^2-n}-\sqrt{n^2+1}$}
+\reponse{
+\[
+\begin{aligned}
+u_n & =\sqrt{n^2-n}-\sqrt{n^2+1}=\frac{\left(\sqrt{n^2-n}-\sqrt{n^2+1}\right)\left(\sqrt{n^2-n}+\sqrt{n^2+1}\right)}{\sqrt{n^2-n}+\sqrt{n^2+1}}\\
+& =-\frac{n+1}{\sqrt{n^2-n}+\sqrt{n^2+1}}=-\frac{n}{n}\,\frac{1+\frac{1}{n}}{\sqrt{1-\frac{1}{n}}+\sqrt{1+\frac{1}{n^2}}}\xrightarrow[n\to+\infty]{}-\frac{1}{2}
+\end{aligned}
+\]
+par opérations sur les limites.
+}
+
+\item \question{$u_n=\dfrac{\sin(n^2)}{n}$}
+\reponse{
+Pour tout $n\in\mathbb{N}^*$, $-\dfrac{1}{n}\leqslant\dfrac{\sin(n^2)}{n}\leqslant\dfrac{1}{n}$ donc par application du théorème des gendarmes,
+$u_n\xrightarrow[n\to+\infty]{}0$.
+}
+
+\item \question{$u_n=\sqrt{n^4+n^2}-n^2-n$}
+\reponse{
+\[
+\begin{aligned}
+u_n & =\sqrt{n^4+n^2}-n^2-n=\frac{\left(\sqrt{n^4+n^2}-n^2-n\right)\left(\sqrt{n^4+n^2}+n^2+n\right)}{\sqrt{n^4+n^2}+n^2+n}\\
+& =\frac{-2n^3}{\sqrt{n^4+n^2}+n^2+n}=\frac{n^3}{n^2}\,\frac{-2}{\sqrt{1+\frac{1}{n^2}}+1+\frac{1}{n}}\xrightarrow[n\to+\infty]{}-\infty
+\end{aligned}
+\]
+par opérations sur les limites.
+}
+
+\item \question{$u_n=\dfrac{2+4(-1)^n}{n}$}
+\reponse{
+Pour tout $n\in\mathbb{N}^*$, $-\dfrac{2}{n}\leqslant\dfrac{2+4(-1)^n}{n}\leqslant\dfrac{6}{n}$ et
+$\displaystyle\lim_{n\to+\infty}-\frac{2}{n}=\lim_{n\to+\infty}\frac{6}{n}=0$. Par application du théorème des gendarmes, $u_n\xrightarrow[n\to+\infty]{}0$.
+}
+
+\item \question{$u_n=\sin\left(\dfrac{n\pi}{2}\right)$}
+\reponse{
+Pour tout $n\in\mathbb{N}$, $u_{2n}=\sin(n\pi)=0$ et $u_{2n+1}=(-1)^n$. On extrait ainsi de $(u_n)$ deux suites de natures différentes. Par conséquent, $(u_n)$
+diverge.
+}
+\end{enumerate}
+}

@@ -1,0 +1,67 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.88, p. 574
+\uuid{Oy2t}
+\titre{Étude de l'intégrale de cos(t)/t entre x et 2x}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{théorème fondamental de l'analyse, prolongement par continuité, intégration par parties, dérivabilité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d, mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c}
+
+\contenu{
+\texte{
+Soit la fonction définie par
+\[
+g(x)=\int_x^{2x}\frac{\cos t}{t}\,\mathrm{d}t
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que la fonction $g$ est définie et dérivable sur $\mathbb{R}^*$.}
+\reponse{
+La fonction $f:\left\{\begin{array}{ccc}\mathbb{R}^* & \longrightarrow & \mathbb{R}\\ t & \longmapsto & \cos t/t\end{array}\right.$ est continue sur $\mathbb{R}^*$ par opérations sur les fonctions continues. D'après le théorème fondamental, elle admet une primitive $F$ sur
+chacun des intervalles $\mathbb{R}_-^*$ et $\mathbb{R}_+^*$ et pour tout $x\in\mathbb{R}^*$, $g(x)=F(2x)-F(x)$. On en déduit que $g$ est définie et dérivable sur $\mathbb{R}^*$.
+}
+
+\item \question{Étudier la parité de $g$.}
+\reponse{
+Pour tout $x\in\mathbb{R}^*$, $g(-x)=\displaystyle\int_{-x}^{-2x}\frac{\cos t}{t}\,\mathrm{d}t=\displaystyle\int_x^{2x}\frac{\cos(-u)}{u}\,\mathrm{d}u=g(x)$ donc $g$ est paire. On étudiera donc $g$ sur $\mathbb{R}_+^*$.
+}
+
+\item \question{Montrer que pour tout $x\in[0,\pi/2]$, $1-x^2\leqslant\cos x\leqslant1$.}
+\reponse{
+Soit $x\in\left]0,\pi/2\right]$. La fonction $t\longmapsto\cos t$ est dérivable sur $[0,x]$ donc d'après l'inégalité des accroissements finis :
+$x\inf_{t\in\left]0,x\right[}(-\sin t)\leqslant\cos x-1\leqslant x\sup_{t\in\left]0,x\right[}(-\sin t)$ et, comme $0\leqslant\sin t\leqslant t\leqslant x$ pour tout $t\in[0,x]$, il vient :
+$-x^2\leqslant\cos x-1\leqslant0$. L'encadrement est évident pour $x=0$.
+}
+
+\item \question{Prolonger $g$ par continuité en $0$.}
+\reponse{
+Soit $x\in\left]0,\pi/4\right]$. D'après la question précédente, on a pour tout $t\in[x,2x]$ : $\dfrac{1-t^2}{t}\leqslant\dfrac{\cos t}{t}\leqslant\dfrac{1}{t}$ donc
+$\ln2-2x^2+x^2/2\leqslant g(x)\leqslant\ln2$ et d'après le théorème des gendarmes $g(x)\xrightarrow[x\to0^+]{}\ln2$. Comme $g$ est paire, on la prolonge par continuité en $0$ en posant $g(0)=\ln2$.
+}
+
+\item \question{Montrer que $g$ ainsi prolongée est dérivable en $0$.}
+\reponse{
+Pour tout $x\in\mathbb{R}_+^*$
+\[
+g'(x)=2F'(2x)-F'(x)=\frac{\cos2x}{x}-\frac{\cos x}{x}=\frac{\cos2x-1}{x}-\frac{\cos x-1}{x}
+\]
+mais $\cos2x-1\underset{x\to0^+}{\sim}-2x^2$ donc $\dfrac{\cos2x-1}{x}\xrightarrow[x\to0^+]{}0$ et $1-\cos x\underset{x\to0^+}{\sim}x^2/2$ donc $\dfrac{\cos x-1}{x}\xrightarrow[x\to0^+]{}0$. On en déduit que $g'(x)\xrightarrow[x\to0^+]{}0$ et donc, d'après le
+théorème de la limite de la dérivée et par parité, que $g$ est dérivable en $0$ de nombre dérivé $g'(0)=0$.
+}
+
+\item \question{Trouver $\displaystyle\lim_{x\to+\infty}g(x)$.}
+\reponse{
+Soit $x>0$. En intégrant par parties :
+\[
+g(x)=\left[\frac{\sin t}{t}\right]_x^{2x}+\int_x^{2x}\frac{\sin t}{t^2}\,\mathrm{d}t=\frac{\sin2x}{2x}-\frac{\sin x}{x}+\int_x^{2x}\frac{\sin t}{t^2}\,\mathrm{d}t
+\]
+et $\left|\displaystyle\int_x^{2x}\frac{\sin t}{t^2}\,\mathrm{d}t\right|\leqslant\displaystyle\int_x^{2x}\frac{\mathrm{d}t}{t^2}=\dfrac{1}{2x}$. On en déduit que $\displaystyle\lim_{x\to+\infty}g(x)=0$.
+}
+\end{enumerate}
+}

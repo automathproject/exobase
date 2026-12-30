@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 5.23, p. 224
+\uuid{ahCk}
+\titre{Changement de variable t = arcsin x}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Résolution d'équation différentielle du deuxième ordre}
+\theme{changement de variable, équation différentielle linéaire du second ordre, arcsinus}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.c, pcsi.techniques-calcul-primitives.c, ptsi.techniques-calcul-primitives.c}
+
+\contenu{
+\question{
+Résoudre l'équation différentielle :
+\[
+(E):\quad(1-x^2)y''-xy'+9y=0
+\]
+d'inconnue $y:\left]-1,1\right[\longrightarrow\mathbb{R}$ supposée deux fois dérivable. On pourra utiliser le changement de
+variable défini par $t=\arcsin x$.
+}
+\reponse{
+Soit $y$ une solution de $(E)$ sur $\left]-1,1\right[$. Posons $z(t)=y(\sin t)$. Comme $y$ est deux fois dérivable, il en est
+de même de $z$ et on a :
+\[
+\begin{cases}
+y(x) & =z(\arcsin x)\\
+y'(x) & =\dfrac{1}{\sqrt{1-x^2}}z'(\arcsin x)\\
+y''(x) & =\dfrac{x}{\left(1-x^2\right)^{\frac{3}{2}}}z'(\arcsin x)+\dfrac{1}{1-x^2}z''(\arcsin x)
+\end{cases}.
+\]
+Comme $y$ est solution de la première équation, $z$ est solution de : $f''+9f=0$. Par conséquent, il existe
+$(A,B)\in\mathbb{R}^2$ tel que $z:t\mapsto A\cos3t+B\sin3t$. La fonction $y$ est alors donnée par :
+$y:x\mapsto A\cos(3\arcsin x)+B\sin(3\arcsin x)$. Réciproquement, on vérifie que les fonctions de cette forme sont solutions
+de l'équation sur $\left]-1,1\right[$.
+}
+}

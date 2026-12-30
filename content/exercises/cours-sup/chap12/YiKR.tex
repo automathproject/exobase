@@ -1,0 +1,43 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.25, p. 491
+\uuid{YiKR}
+\titre{Dérivée n-ième d'une puissance de x fois ln x}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Calculs}
+\theme{dérivée n-ième, formule de Leibniz, logarithme, coefficients binomiaux}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.derivabilite.d, pcsi.derivabilite.d, ptsi.derivabilite.d}
+
+\contenu{
+\question{
+On considère la fonction $f:\left]0,+\infty\right[\longrightarrow\mathbb{R}$ définie par $f(x)=x^{n-1}\ln x$ où $n\in\mathbb{N}^*$. Calculer $f^{(n)}$.
+}
+\reponse{
+La fonction $f$ est de classe $\mathcal{C}^\infty$ sur l'intervalle $\left]0,+\infty\right[$ comme produit de fonctions $\mathcal{C}^\infty$. Notons $g$ la fonction définie par
+$g(x)=x^{n-1}$ et $h$ la fonction définie par $h(x)=\ln(x)$. D'après la formule de Leibniz, pour $x>0$,
+\[
+f^{(n)}(x)=\sum_{k=0}^n\binom{n}{k}g^{(k)}(x)h^{(n-k)}(x)
+\]
+Mais on montre facilement que pour $k\leqslant n-1$,
+\[
+g^{(k)}(x)=\frac{(n-1)!}{(n-k-1)!}x^{n-1-k}
+\]
+et que $g^{(n)}=0$, puis que $\forall k\geqslant1$,
+\[
+h^{(k)}(x)=(-1)^{k-1}\frac{(k-1)!}{x^k}
+\]
+Donc
+\[
+\begin{aligned}
+f^{(n)}(x) & =\sum_{k=0}^{n-1}\binom{n}{k}\frac{(n-1)!}{(n-k-1)!}x^{n-1-k}(-1)^{n-k-1}\frac{(n-k-1)!}{x^{n-k}}\\
+& =\frac{(-1)^{n-1}(n-1)!}{x}\sum_{k=0}^{n-1}\binom{n}{k}(-1)^k\\
+& =\frac{(-1)^{n-1}(n-1)!}{x}\left[(1-1)^n-(-1)^n\right]\\
+& =\boxed{\frac{(n-1)!}{x}}
+\end{aligned}
+\]
+}
+}

@@ -1,0 +1,39 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice C3.12, p. 1203
+\uuid{U0qy}
+\titre{Primitive d'une fraction rationnelle à pôles complexes doubles}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Fraction rationnelle}
+\theme{primitive, fraction rationnelle, éléments simples}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f}
+
+\contenu{
+\question{Calculer $F(x)=\displaystyle\int\dfrac{\,\mathrm{d}x}{x(x^2+x+1)^2}$.}
+\reponse{
+Décomposons la fraction rationnelle en éléments simples :
+\[
+\frac{1}{X(X^2+X+1)^2}=\frac1X-\frac{1+X}{X^2+X+1}-\frac{1+X}{(X^2+X+1)^2}
+\]
+On primitive chacun des éléments simples. Pour calculer la dernière primitive, procéder dans l'ordre :
+\begin{enumerate}
+\item Éliminer le $x$ du numérateur :
+\[
+\begin{aligned}
+\int\frac{x+1}{(x^2+x+1)^2}\,\mathrm{d}x&=\frac12\int\frac{2x+1}{(x^2+x+1)^2}\,\mathrm{d}x+\frac12\int\frac{\,\mathrm{d}x}{(x^2+x+1)^2}\\
+&=-\frac{1}{2(x^2+x+1)}+\frac12\int\frac{\,\mathrm{d}x}{(x^2+x+1)^2}.
+\end{aligned}
+\]
+\item Par réduction du trinôme et un changement de variable, se ramener à $\displaystyle\int\dfrac{\,\mathrm{d}y}{(y^2+1)^2}$.
+\item On calcule cette dernière primitive en intégrant par parties $\displaystyle\int\dfrac{\,\mathrm{d}y}{y^2+1}$.
+\end{enumerate}
+On trouve finalement,
+\[
+\int\frac{\,\mathrm{d}x}{x(x^2+x+1)^2}=\frac{-x+1}{3(x^2+x+1)}-\frac{5}{3\sqrt3}\arctan\left(\frac{2x+1}{\sqrt3}\right)+\ln\left(\frac{|x|}{\sqrt{x^2+x+1}}\right)
+\]
+}
+}

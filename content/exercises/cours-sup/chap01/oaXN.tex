@@ -1,0 +1,50 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 1.37, p. 56
+\uuid{oaXN}
+\titre{Image du cercle unité par (z+1)/(z−1)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Géométrie}
+\theme{nombres complexes de module 1, imaginaire pur, angle moitié, triangle inscrit}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-complexes.b, pcsi.nombres-complexes.b, ptsi.nombres-complexes.b, mpsi-mp2i.nombres-complexes.c, pcsi.nombres-complexes.c, ptsi.nombres-complexes.c, mpsi-mp2i.nombres-complexes.h, pcsi.nombres-complexes.h, ptsi.nombres-complexes.h}
+
+\contenu{
+\texte{
+Soit $z\in\mathbb{U}\setminus\{1\}$. Montrer que :
+\[
+\frac{z+1}{z-1}\in i\mathbb{R}.
+\]
+On pourra prouver cette propriété par trois méthodes différentes :
+}
+\begin{enumerate}
+\item \question{Une méthode algébrique utilisant les propriétés du groupe $\mathbb{U}$.}
+\reponse{
+Comme $z\in\mathbb{U}\setminus\{1\}$, on a : $z^{-1}=\bar{z}$ et
+\[
+\frac{z+1}{z-1}=\frac{(z+1)\overline{(z-1)}}{|z-1|^2}=\frac{\bar{z}-z}{|z-1|^2}=-2i\frac{\operatorname{Im}(z)}{|z-1|^2}\in i\mathbb{R}.
+\]
+}
+
+\item \question{Une méthode utilisant la factorisation par l'angle moitié.}
+\reponse{
+Comme $z\in\mathbb{U}\setminus\{1\}$, il existe $\theta\in\left]0,2\pi\right[$ tel que : $z=e^{i\theta}$. Par
+factorisation par l'angle moitié :
+\[
+\frac{z+1}{z-1}=\frac{e^{i\theta}+1}{e^{i\theta}-1}=\frac{e^{i\frac{\theta}{2}}\left(e^{i\frac{\theta}{2}}+e^{-i\frac{\theta}{2}}\right)}{e^{i\frac{\theta}{2}}\left(e^{i\frac{\theta}{2}}-e^{-i\frac{\theta}{2}}\right)}=-i\frac{\cos\frac{\theta}{2}}{\sin\frac{\theta}{2}}=-i\operatorname{cotan}\frac{\theta}{2}\in i\mathbb{R}.
+\]
+}
+
+\item \question{Une méthode géométrique.}
+\reponse{
+Si $A$ est le point du plan complexe d'affixe $z$, $B$ celui d'affixe $1$ et $C$ celui d'affixe $-1$, $ABC$ est un
+triangle inscrit dans le cercle unité et $BC$ est un diamètre de ce cercle. Par application du théorème de la médiane,
+$ABC$ est donc rectangle en $A$ et $\arg\left(\dfrac{z+1}{z-1}\right)\equiv\frac{\pi}{2}\ [\pi]$. On en déduit que
+$\dfrac{z+1}{z-1}$ est un imaginaire pur.
+}
+\end{enumerate}
+}

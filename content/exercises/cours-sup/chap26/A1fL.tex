@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 26.41, p. 1044
+\uuid{A1fL}
+\titre{Matrices à coefficients entiers d'inverse à coefficients entiers}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Applications}
+\theme{comatrice, déterminant, matrice inversible, sous-groupe}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.f, mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\begin{enumerate}
+\item \question{Soit une matrice $A\in\mathcal{M}_n(\mathbb{R})$ à coefficients entiers relatifs. Montrer l'équivalence
+\[
+\underset{(i)}{\left(A\text{ inversible et }A^{-1}\text{ a ses coefficients dans }\mathbb{Z}\right)}\Longleftrightarrow\underset{(ii)}{\left(\det(A)=\pm1\right)}
+\]
+}
+\reponse{
+\begin{itemize}
+\item $(i)\Longrightarrow(ii)$. Comme $\det(A),\det(A^{-1})\in\mathbb{Z}$, et que $\det(A^{-1})=\dfrac{1}{\det(A)}\in\mathbb{Z}$, on doit avoir $\det(A)=\pm1$.
+\item $(ii)\Longrightarrow(i)$. On utilise la formule
+\[
+A^{-1}=\frac{1}{\det(A)}\,{}^t\!\operatorname{com}(A)
+\]
+Comme tous les cofacteurs $\Delta_{ij}$ de $A$ sont des entiers, et que $\det(A)=\pm1$, on voit que les coefficients de $A^{-1}$ sont entiers.
+\end{itemize}
+}
+\item \question{Démontrer que $\mathrm{GL}_n(\mathbb{Z})=\{M\in\mathcal{M}_n(\mathbb{Z})\mid\det(M)\in\{-1,1\}\}$ est un sous-groupe de $\mathrm{GL}_n(\mathbb{R})$.}
+\reponse{$\mathrm{GL}_n(\mathbb{Z})\subset\mathrm{GL}_n(\mathbb{R})$ car $\det(M)\neq0$ pour tout $M\in\mathrm{GL}_n(\mathbb{Z})$. $I_n\in\mathrm{GL}_n(\mathbb{Z})$. Si $M,N\in\mathrm{GL}_n(\mathbb{Z})$, $MN$ est à coefficients entiers et $\det(MN)=\det(M)\det(N)=\pm1$, donc $MN\in\mathrm{GL}_n(\mathbb{Z})$. Enfin si $M\in\mathrm{GL}_n(\mathbb{Z})$, $M^{-1}$ est à coefficients entiers d'après la première question, et $\det(M^{-1})=\pm1$, donc $M^{-1}\in\mathrm{GL}_n(\mathbb{Z})$.}
+\end{enumerate}
+}

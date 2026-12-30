@@ -1,0 +1,64 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 5.19, p. 222
+\uuid{JWwK}
+\titre{Résolution guidée de y'' + y/(2x²) = 0}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Résolution d'équation différentielle du deuxième ordre}
+\theme{équation différentielle linéaire du second ordre, changement de variable, équation d'Euler}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.c, pcsi.techniques-calcul-primitives.c, ptsi.techniques-calcul-primitives.c}
+
+\contenu{
+\texte{
+On se propose de résoudre sur $\mathbb{R}_+^*$ l'équation différentielle :
+\[
+(E):y''+\frac{1}{2x^2}y=0.
+\]
+}
+\begin{enumerate}
+\item \texte{Soit $y$ une solution du problème. On pose pour tout $t\in\mathbb{R}$ : $z(t)=y\left(e^t\right)e^{-\frac{t}{2}}$.}
+\begin{enumerate}
+\item \question{Exprimer $y(x)$ en fonction de $z(\ln(x))$ pour tout $x>0$.}
+\reponse{
+Soit $t\in\mathbb{R}$ et $x\in\mathbb{R}_+^*$ tels que $t=\ln x$. Si $z(t)=y\left(e^t\right)e^{-\frac{t}{2}}$ alors
+$y(x)=\sqrt{x}\,z(\ln x)$.
+}
+
+\item \question{En déduire que la fonction $t\mapsto z(t)$ vérifie sur $\mathbb{R}$ une équation $(E')$ d'ordre $2$ à coefficients constants.}
+\reponse{
+Pour $x\in\mathbb{R}_+^*$, on déduit de l'égalité précédente que :
+\[
+y'(x)=\frac{1}{\sqrt{x}}\left(\frac{1}{2}z(\ln x)+z'(\ln x)\right)\quad\text{et}\quad y''(x)=\frac{1}{x\sqrt{x}}\left(z''(\ln x)-\frac{1}{4}z(\ln x)\right)
+\]
+Remplaçant dans $(E)$, on obtient, pour tout $t\in\mathbb{R}$ :
+\[
+(E'):z''(t)+\frac{1}{4}z(t)=0
+\]
+qui est une équation du second ordre à coefficients constants.
+}
+
+\item \question{Résoudre $(E')$.}
+\reponse{
+Appliquant le cours, ses solutions sont les fonctions :
+\[
+z:\left\{\begin{array}{ccc}\mathbb{R} & \longrightarrow & \mathbb{R}\\ t & \longmapsto & \alpha\cos\frac{t}{2}+\beta\sin\frac{t}{2}\end{array}\right.
+\]
+où $\alpha,\beta\in\mathbb{R}$.
+}
+\end{enumerate}
+
+\item \question{Résoudre $(E)$.}
+\reponse{
+On en déduit que les solutions de $(E)$ sont les fonctions :
+\[
+y:\left\{\begin{array}{ccc}\mathbb{R}_+^* & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \sqrt{x}\left(\alpha\cos\frac{\ln x}{2}+\beta\sin\frac{\ln x}{2}\right)\end{array}\right.
+\]
+où $\alpha,\beta\in\mathbb{R}$.
+}
+\end{enumerate}
+}

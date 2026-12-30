@@ -1,0 +1,27 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.38, p. 821
+\uuid{ym9A}
+\titre{Théorème de Gauss-Lucas}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Fraction rationnelle}
+\theme{dérivée logarithmique, barycentre, racines du polynôme dérivé}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d, mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f, mpsi-mp2i.nombres-complexes.a, pcsi.nombres-complexes.a, ptsi.nombres-complexes.a}
+
+\contenu{
+\question{Démontrer que si $P\in\mathbb{C}[X]$ n'est pas constant, les racines de $P'$ sont des barycentres à coefficients positifs ou nuls des racines de $P$. Quelle propriété connue cela généralise-t-il ?}
+\reponse{
+Soit $a_1,\dots,a_n$ les racines de $P$ d'ordres de multiplicités respectifs $\alpha_1,\dots,\alpha_n$. On a $\dfrac{P'}{P}=\displaystyle\sum_{k=1}^n\frac{\alpha_k}{X-a_k}$.
+
+Soit $z$ une racine de $P'$. Si $z$ est aussi racine de $P$ (c'est-à-dire si $z$ est racine multiple de $P$) il n'y a rien à démontrer.
+
+Sinon $\dfrac{P'(z)}{P(z)}=\displaystyle\sum_{k=1}^n\frac{\alpha_k}{z-a_k}=0$. Donc en conjuguant, $\displaystyle\sum_{k=1}^n\frac{\alpha_k}{\overline{z}-\overline{a_k}}=0$ soit $\displaystyle\sum_{k=1}^n\frac{\alpha_k}{|z-a_k|^2}(z-a_k)=0$. C'est bien dire que $z$ est barycentre des $(a_k)_{1\leqslant k\leqslant n}$ avec les coefficients $\mu_k=\dfrac{\alpha_k}{|z-a_k|^2}$ qui sont strictement positifs.
+
+Cela généralise le fait que, si $P$ est un polynôme réel scindé sur $\mathbb{R}$, les racines de $P'$ sont réelles et comprises entre la plus petite et la plus grande racine de $P$ (conséquence du théorème de Rolle).
+}
+}

@@ -1,0 +1,114 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.41, p. 496
+\uuid{X9kM}
+\titre{Règle de l'Hospital}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Théorème de Rolle et accroissements finis}
+\theme{théorème de Rolle, accroissements finis généralisés, limite de fonction, équivalent}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c}
+
+\contenu{
+\begin{enumerate}
+\item \question{
+Soient $a,b$ deux réels distincts et soient $f$ et $g$ deux fonctions continues sur $[a,b]$ et dérivables sur $\left]a,b\right[$. Montrer qu'il existe $c\in\left]a,b\right[$ tel que
+\[
+f'(c)\left(g(b)-g(a)\right)=g'(c)\left(f(b)-f(a)\right)
+\]
+}
+\reponse{
+Introduisons la fonction
+\[
+\theta:\left\{\begin{array}{ccc}[a,b] & \longrightarrow & \mathbb{R}\\ x & \longmapsto & f(x)\left(g(b)-g(a)\right)-g(x)\left(f(b)-f(a)\right)\end{array}\right.
+\]
+On montre que $\theta$ est continue sur $[a,b]$ et dérivable sur $\left]a,b\right[$ en utilisant les théorèmes d'opérations. On vérifie par un calcul simple que
+$\theta(a)=\theta(b)=f(a)g(b)-f(b)g(a)$. On peut alors appliquer le théorème de Rolle : il existe $c\in\left]a,b\right[$ tel que
+$\theta'(c)=f'(c)\left(g(b)-g(a)\right)-g'(c)\left(f(b)-f(a)\right)=0$ d'où le résultat.
+}
+
+\item \question{
+En déduire la \textbf{règle de l'Hospital} : soient $\alpha>0$, $x_0\in\mathbb{R}$, $V=\left]x_0-\alpha,x_0+\alpha\right[$ et $f,g:V\to\mathbb{R}$ telles que :
+\begin{itemize}
+\item (H1) les fonctions $f$ et $g$ sont continues sur $V$ ;
+\item (H2) les fonctions $f$ et $g$ sont dérivables sur $V\setminus\{x_0\}$ ;
+\item (H3) $f(x_0)=g(x_0)=0$ ;
+\item (H4) la fonction $g$ ne s'annule pas sur $V\setminus\{x_0\}$ ;
+\item (H5) $\displaystyle\lim_{x\to x_0}\frac{f'(x)}{g'(x)}=l\in\mathbb{R}$.
+\end{itemize}
+Alors $\displaystyle\lim_{x\to x_0}\frac{f(x)}{g(x)}=l$.
+}
+\reponse{
+Pour tout $x\in V\setminus\{x_0\}$, $f$ et $g$ sont continues sur le segment d'extrémités $x$ et $x_0$ et dérivables en tout point strictement compris entre $x$ et $x_0$. D'après le résultat
+de la première question appliqué à ce segment, il existe $c_x$ strictement compris entre $x$ et $x_0$ tel que
+\[
+\frac{f(x)}{g(x)}=\frac{f(x)-f(x_0)}{g(x)-g(x_0)}=\frac{f'(c_x)}{g'(c_x)}.
+\]
+Notons que ce dernier quotient est défini, d'après l'hypothèse (H5), si on prend $x$ suffisamment proche de $x_0$. Mais $c_x\xrightarrow[x\to x_0]{}x_0$ et $\dfrac{f'(c_x)}{g'(c_x)}\xrightarrow[x\to x_0]{}l$ donc
+$\displaystyle\lim_{x\to x_0}\frac{f(x)}{g(x)}=l$.
+}
+
+\item \question{
+En déduire les limites suivantes :
+\begin{enumerate}
+\item $\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}$.
+\item $\displaystyle\lim_{x\to0}\frac{x-\sin x}{x^3}$.
+\item $\displaystyle\lim_{x\to0}\frac{\ln(1+x)-x}{x^2}$.
+\item $\displaystyle\lim_{x\to0}\left(1-\cos x\right)\operatorname{cotan} x$.
+\end{enumerate}
+}
+\reponse{
+On vérifie que les fonctions $f$ et $g$ suivantes vérifient les hypothèses de la règle de l'Hospital sur un voisinage adéquat $V$ de $0$ puis on applique cette règle.
+\begin{enumerate}
+\item On pose $f:x\longmapsto1-\cos x$ et $g:x\longmapsto x^2$. Ces deux fonctions sont définies sur $\mathbb{R}$ et $g$ ne s'annule qu'en $0$ ; $f$ et $g$ sont dérivables et on a :
+$f'(x)=\sin x$, $g'(x)=2x$ et pour $x\neq0$, $\dfrac{f'(x)}{g'(x)}=\dfrac{\sin x}{2x}\xrightarrow[x\to0]{}\dfrac{1}{2}$ donc $\boxed{\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac{1}{2}}$.
+\item On pose $f:x\longmapsto x-\sin x$ et $g:x\longmapsto x^3$. Ces deux fonctions sont définies sur $V=\mathbb{R}$. Pour $x\in V$, on a : $f'(x)=1-\cos x$, $g'(x)=3x^2$ et pour $x\neq0$,
+$\dfrac{f'(x)}{g'(x)}=\dfrac{1-\cos x}{3x^2}\underset{x\to0}{\sim}\dfrac{\frac{x^2}{2}}{3x^2}=\dfrac{1}{6}$ donc $\boxed{\displaystyle\lim_{x\to0}\frac{x-\sin x}{x^3}=\frac{1}{6}}$.
+\item On pose $f:x\longmapsto\ln(1+x)-x$ et $g:x\longmapsto x^2$. Ces deux fonctions sont définies sur $V=\left]-1,1\right[$. Pour $x\in V$, on a : $f'(x)=-\dfrac{x}{1+x}$, $g'(x)=2x$ et,
+pour $x\neq0$, $\dfrac{f'(x)}{g'(x)}=-\dfrac{x}{2(1+x)x}\xrightarrow[x\to0]{}-\dfrac{1}{2}$ donc $\boxed{\displaystyle\lim_{x\to0}\frac{\ln(1+x)-x}{x^2}=-\frac{1}{2}}$.
+\item On pose $f:x\longmapsto1-\cos x$ et $g:x\longmapsto\tan x$. Ces deux fonctions sont définies sur $V=\left]-\dfrac{\pi}{2},\dfrac{\pi}{2}\right[$. Pour $x\in V$, on a : $f'(x)=\sin x$,
+$g'(x)=1+\tan^2x$ et $\dfrac{f'(x)}{g'(x)}=\dfrac{\sin x}{1+\tan^2x}\xrightarrow[x\to0]{}0$ donc $\boxed{\displaystyle\lim_{x\to0}\left(1-\cos x\right)\operatorname{cotan} x=0}$.
+\end{enumerate}
+}
+
+\item \question{
+Une généralisation de l'équivalent $f(x)-f(0)\underset{x\to0}{\sim}f'(0)x$, valable si $f'(0)\neq0$ :
+\begin{enumerate}
+\item Déduire de la règle de l'Hospital que si $f$ est une application de classe $\mathcal{C}^2$ dans un voisinage de $0$ telle que $f''(0)\neq0$ alors
+\[
+f(x)-\left(f(0)+xf'(0)\right)\underset{x\to0}{\sim}\frac{f''(0)}{2}x^2
+\]
+\item Généraliser ce résultat à une application $f$ de classe $\mathcal{C}^n$ dans un voisinage de $0$ telle que $f^{(n)}(0)\neq0$.
+\end{enumerate}
+}
+\reponse{
+\begin{enumerate}
+\item On suppose que $f$ est définie sur un voisinage $V$ de $x_0=0$. Introduisons les fonctions :
+\[
+f_1:\left\{\begin{array}{ccc}V & \longrightarrow & \mathbb{R}\\ x & \longmapsto & f(x)-\left(f(0)+xf'(0)\right)\end{array}\right.\quad\text{et}\quad f_2:\left\{\begin{array}{ccc}V & \longrightarrow & \mathbb{R}\\ x & \longmapsto & x^2\end{array}\right.
+\]
+Comme $f$ est de classe $\mathcal{C}^2$ sur $V$, ces deux fonctions vérifient les quatre premières hypothèses de la règle de l'Hospital. De plus, si $x\in V\setminus\{0\}$ alors
+\[
+\frac{f_1'(x)}{f_2'(x)}=\frac{1}{2}\frac{f'(x)-f'(0)}{x}\xrightarrow[x\to0]{}\frac{f''(0)}{2}
+\]
+car on reconnaît le taux d'accroissement de $f'$ en $0$. On en déduit, d'après la règle de l'Hospital, que
+\[
+\frac{f_1(x)}{f_2(x)}=\frac{f(x)-\left(f(0)+xf'(0)\right)}{x^2}\xrightarrow[x\to0]{}\frac{f''(0)}{2}
+\]
+et comme $f''(0)\neq0$ alors $f(x)-\left(f(0)+xf'(0)\right)\underset{x\to0}{\sim}\dfrac{f''(0)}{2}x^2$.
+\item On généralise ce résultat, par récurrence sur $n$, en considérant les fonctions :
+\[
+f_1:\left\{\begin{array}{ccc}V & \longrightarrow & \mathbb{R}\\ x & \longmapsto & f(x)-\left(f(0)+xf'(0)+\frac{x^2}{2}f''(0)+\dots+\frac{x^{n-1}}{(n-1)!}f^{(n-1)}(0)\right)\end{array}\right.\quad\text{et}\quad f_2:\left\{\begin{array}{ccc}V & \longrightarrow & \mathbb{R}\\ x & \longmapsto & x^n\end{array}\right.
+\]
+et en effectuant un travail identique (la fonction $f_1'$ est de la même forme, avec $f'$ à la place de $f$ et $n-1$ à la place de $n$). On montre alors que :
+\[
+\boxed{f(x)-\left(f(0)+xf'(0)+\frac{x^2}{2}f''(0)+\dots+\frac{x^{n-1}}{(n-1)!}f^{(n-1)}(0)\right)\underset{x\to0}{\sim}\frac{f^{(n)}(0)}{n!}x^n}.
+\]
+\end{enumerate}
+}
+\end{enumerate}
+}

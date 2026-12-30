@@ -1,0 +1,86 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.26, p. 977
+\uuid{jklX}
+\titre{Sept déterminants sous forme factorisée}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{déterminant, factorisation, déterminant de Vandermonde, trigonométrie}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b}
+
+\contenu{
+\texte{Calculer, sous forme factorisée, les déterminants suivants, où $a,b,c$ sont trois réels :}
+\begin{enumerate}
+\item \question{$\begin{vmatrix}a-b-c&2a&2a\\2b&b-c-a&2b\\2c&2c&c-a-b\end{vmatrix}$}
+\reponse{
+\[
+\begin{aligned}
+\begin{vmatrix}a-b-c&2a&2a\\2b&b-c-a&2b\\2c&2c&c-a-b\end{vmatrix}&\underset{L_1\leftarrow L_1+L_2+L_3}{=}\begin{vmatrix}a+b+c&a+b+c&a+b+c\\2b&b-c-a&2b\\2c&2c&c-a-b\end{vmatrix}\\
+&=(a+b+c)\begin{vmatrix}1&1&1\\2b&b-c-a&2b\\2c&2c&c-a-b\end{vmatrix}\\
+&\underset{\substack{C_2\leftarrow C_2-C_1\\C_3\leftarrow C_3-C_1}}{=}(a+b+c)\begin{vmatrix}1&0&0\\2b&-b-c-a&0\\2c&0&-c-a-b\end{vmatrix}=\boxed{(a+b+c)^3}
+\end{aligned}
+\]
+}
+\item \question{$\begin{vmatrix}0&a&b\\a&0&c\\b&c&0\end{vmatrix}$}
+\reponse{$\begin{vmatrix}0&a&b\\a&0&c\\b&c&0\end{vmatrix}=\boxed{2abc}$ par application de la règle de Sarrus.}
+\item \question{$\begin{vmatrix}1+a&a&a\\b&1+b&b\\c&c&1+c\end{vmatrix}$}
+\reponse{
+\[
+\begin{aligned}
+\begin{vmatrix}1+a&a&a\\b&1+b&b\\c&c&1+c\end{vmatrix}&\underset{L_1\leftarrow L_1+L_2+L_3}{=}\begin{vmatrix}1+a+b+c&1+a+b+c&1+a+b+c\\b&1+b&b\\c&c&1+c\end{vmatrix}\\
+&=(1+a+b+c)\begin{vmatrix}1&1&1\\b&1+b&b\\c&c&1+c\end{vmatrix}\\
+&\underset{\substack{C_2\leftarrow C_2-C_1\\C_3\leftarrow C_3-C_1}}{=}(1+a+b+c)\begin{vmatrix}1&0&0\\b&1&0\\c&0&1\end{vmatrix}=\boxed{1+a+b+c}
+\end{aligned}
+\]
+}
+\item \question{$\begin{vmatrix}a&b&c\\c&a&b\\b&c&a\end{vmatrix}$}
+\reponse{
+\[
+\begin{aligned}
+\begin{vmatrix}a&b&c\\c&a&b\\b&c&a\end{vmatrix}&\underset{C_1\leftarrow C_1+C_2+C_3}{=}\begin{vmatrix}a+b+c&b&c\\a+b+c&a&b\\a+b+c&c&a\end{vmatrix}=(a+b+c)\begin{vmatrix}1&b&c\\1&a&b\\1&c&a\end{vmatrix}\\
+&\underset{\substack{L_2\leftarrow L_2-L_1\\L_3\leftarrow L_3-L_1}}{=}(a+b+c)\begin{vmatrix}1&b&c\\0&a-b&b-c\\0&c-b&a-c\end{vmatrix}=(a+b+c)\left(a^2+b^2+c^2-ab-ac-bc\right)\\
+&=\boxed{\frac12(a+b+c)\left((a-b)^2+(a-c)^2+(b-c)^2\right)}
+\end{aligned}
+\]
+}
+\item \question{$\begin{vmatrix}1&a&a^2\\1&b&b^2\\1&c&c^2\end{vmatrix}$ (appelé déterminant de Vandermonde).}
+\reponse{
+\[
+\begin{aligned}
+\begin{vmatrix}1&a&a^2\\1&b&b^2\\1&c&c^2\end{vmatrix}&\underset{\substack{L_2\leftarrow L_2-L_1\\L_3\leftarrow L_3-L_1}}{=}\begin{vmatrix}1&a&a^2\\0&b-a&b^2-a^2\\0&c-a&c^2-a^2\end{vmatrix}=(b-a)(c-a)\begin{vmatrix}1&a&a^2\\0&1&b+a\\0&1&c+a\end{vmatrix}\\
+&\underset{L_3\leftarrow L_3-L_2}{=}(b-a)(c-a)\begin{vmatrix}1&a&a^2\\0&1&b+a\\0&0&c-b\end{vmatrix}=\boxed{(b-a)(c-a)(c-b)}
+\end{aligned}
+\]
+}
+\item \question{$\begin{vmatrix}a+b&b+c&c+a\\a^2+b^2&b^2+c^2&c^2+a^2\\a^3+b^3&b^3+c^3&c^3+a^3\end{vmatrix}$}
+\reponse{
+\[
+\begin{aligned}
+\begin{vmatrix}a+b&b+c&c+a\\a^2+b^2&b^2+c^2&c^2+a^2\\a^3+b^3&b^3+c^3&c^3+a^3\end{vmatrix}&\underset{C_1\leftarrow C_1-C_2-C_3}{=}\begin{vmatrix}-2c&b+c&c+a\\-2c^2&b^2+c^2&c^2+a^2\\-2c^3&b^3+c^3&c^3+a^3\end{vmatrix}=-2\begin{vmatrix}c&b+c&c+a\\c^2&b^2+c^2&c^2+a^2\\c^3&b^3+c^3&c^3+a^3\end{vmatrix}\\
+&\underset{\substack{C_2\leftarrow C_2-C_1\\C_3\leftarrow C_3-C_1}}{=}-2\begin{vmatrix}c&b&a\\c^2&b^2&a^2\\c^3&b^3&a^3\end{vmatrix}=-2abc\begin{vmatrix}1&1&1\\c&b&a\\c^2&b^2&a^2\end{vmatrix}\\
+&=-2abc(b-c)(a-c)(a-b)=\boxed{2abc(b-a)(c-a)(c-b)}
+\end{aligned}
+\]
+car on reconnaît un déterminant de Vandermonde.
+}
+\item \question{$\begin{vmatrix}1&\sin a&\cos a\\1&\sin b&\cos b\\1&\sin c&\cos c\end{vmatrix}$}
+\reponse{
+\[
+\begin{aligned}
+&\begin{vmatrix}1&\sin a&\cos a\\1&\sin b&\cos b\\1&\sin c&\cos c\end{vmatrix}\\
+&\quad\underset{\substack{L_2\leftarrow L_2-L_1\\L_3\leftarrow L_3-L_1}}{=}\begin{vmatrix}1&\sin a&\cos a\\0&\sin b-\sin a&\cos b-\cos a\\0&\sin c-\sin a&\cos c-\cos a\end{vmatrix}\\
+&=\begin{vmatrix}2\cos\frac{b+a}{2}\sin\frac{b-a}{2}&-2\sin\frac{b+a}{2}\sin\frac{b-a}{2}\\2\cos\frac{c+a}{2}\sin\frac{c-a}{2}&-2\sin\frac{c+a}{2}\sin\frac{c-a}{2}\end{vmatrix}\\
+&=-4\sin\frac{b-a}{2}\sin\frac{c-a}{2}\begin{vmatrix}\cos\frac{b+a}{2}&\sin\frac{b+a}{2}\\\cos\frac{c+a}{2}&\sin\frac{c+a}{2}\end{vmatrix}\\
+&=4\sin\frac{b-a}{2}\sin\frac{c-a}{2}\left(\sin\frac{a+b}{2}\cos\frac{a+c}{2}-\sin\frac{a+c}{2}\cos\frac{a+b}{2}\right)\\
+&=4\sin\frac{b-a}{2}\sin\frac{c-a}{2}\sin\left(\frac{a+b}{2}-\frac{a+c}{2}\right)\\
+&=\boxed{4\sin\frac{b-a}{2}\sin\frac{c-a}{2}\sin\frac{b-c}{2}}
+\end{aligned}
+\]
+}
+\end{enumerate}
+}

@@ -1,0 +1,51 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice B2.13, p. 1203
+\uuid{D5Lx}
+\titre{Déterminant trigonométrique et alignement}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{déterminant, trigonométrie, tangente de l'arc moitié}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b}
+
+\contenu{
+\question{Soit $\alpha_1,\alpha_2,\alpha_3$ trois réels, différents de $\pi$ modulo $2\pi$. Calculer
+\[
+D=\begin{vmatrix}1&\cos\alpha_1&\tan(\alpha_1/2)\\1&\cos\alpha_2&\tan(\alpha_2/2)\\1&\cos\alpha_3&\tan(\alpha_3/2)\end{vmatrix}
+\]
+Démontrer que si $\alpha_1+\alpha_2+\alpha_3=\pi$ alors $D=0$.}
+\reponse{
+Soit $t_k=\tan\dfrac{\alpha_k}{2}$. On a $\cos\alpha_k=\dfrac{1-t_k^2}{1+t_k^2}$ donc, en posant $\pi_0=\left(1+t_1^2\right)\left(1+t_2^2\right)\left(1+t_3^2\right)$,
+\[
+D=\frac{1}{\pi_0}\begin{vmatrix}1+t_1^2&1-t_1^2&t_1\left(1+t_1^2\right)\\1+t_2^2&1-t_2^2&t_2\left(1+t_2^2\right)\\1+t_3^2&1-t_3^2&t_3\left(1+t_3^2\right)\end{vmatrix}=\frac{1}{\pi_0}\begin{vmatrix}1+t_1^2&2&t_1+t_1^3\\1+t_2^2&2&t_2+t_2^3\\1+t_3^2&2&t_3+t_3^3\end{vmatrix}
+\]
+en ajoutant la première colonne à la deuxième. Maintenant, on soustrait la première ligne des deux autres :
+\[
+D=\frac{1}{\pi_0}\begin{vmatrix}1+t_1^2&2&t_1+t_1^3\\t_2^2-t_1^2&0&t_2-t_1+t_2^3-t_1^3\\t_3^2-t_1^2&0&t_3-t_1+t_3^3-t_1^3\end{vmatrix}=\frac{(t_2-t_1)(t_3-t_1)}{\pi_0}\begin{vmatrix}1+t_1^2&2&t_1+t_1^3\\t_2+t_1&0&1+t_2^2+t_1^2+t_1t_2\\t_3+t_1&0&1+t_3^2+t_1^2+t_1t_3\end{vmatrix}
+\]
+On développe par rapport à la deuxième colonne, puis on soustrait la première ligne de la seconde :
+\[
+\begin{aligned}
+D&=-2\,\frac{(t_2-t_1)(t_3-t_1)}{\pi_0}\begin{vmatrix}t_2+t_1&1+t_2^2+t_1^2+t_1t_2\\t_3+t_1&1+t_3^2+t_1^2+t_1t_3\end{vmatrix}\\
+&=-2\,\frac{(t_2-t_1)(t_3-t_1)(t_3-t_2)}{\pi_0}\begin{vmatrix}t_2+t_1&1+t_2^2+t_1^2+t_1t_2\\1&t_3+t_2+t_1\end{vmatrix}\\
+&=-2\,\frac{(t_2-t_1)(t_3-t_1)(t_3-t_2)}{\pi_0}\left[(t_2+t_1)(t_3+t_2+t_1)-\left(1+t_2^2+t_1^2+t_1t_2\right)\right]
+\end{aligned}
+\]
+soit
+\[
+\boxed{D=2\,\frac{(t_2-t_1)(t_3-t_1)(t_3-t_2)}{\left(1+t_1^2\right)\left(1+t_2^2\right)\left(1+t_3^2\right)}\left(1-t_1t_2-t_2t_3-t_3t_1\right)}
+\]
+Posons $\theta_k=\dfrac{\alpha_k}{2}$. En développant $\cos(\theta_1+\theta_2+\theta_3)$, on trouve
+\[
+\cos(\theta_1+\theta_2+\theta_3)=\cos\theta_1\cos\theta_2\cos\theta_3\left(1-t_1t_2-t_2t_3-t_3t_1\right)
+\]
+Si $\alpha_1+\alpha_2+\alpha_3=\pi$, on a $\cos(\theta_1+\theta_2+\theta_3)=\cos\dfrac{\pi}{2}=0$. Comme les $\cos\theta_k$ sont non nuls, on en déduit que $1-t_1t_2-t_2t_3-t_3t_1=0$ et par suite $D=0$.
+
+Cela signifie que les points de paramètres $\alpha_k$ avec $\alpha_1+\alpha_2+\alpha_3=\pi$ sont alignés sur la courbe $x=\cos t$, $y=\tan\dfrac{t}{2}$.
+}
+}

@@ -1,0 +1,49 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 18.29, p. 707
+\uuid{zchq}
+\titre{Centre de gravité d'une plaque limitée par une cardioïde}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Intégration}
+\sousChapitre{Intégrale multiple}
+\theme{centre de gravité, cardioïde, coordonnées polaires, intégrales de Wallis}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+
+\contenu{
+\texte{On rappelle que le centre de gravité d'une plaque $S$ de densité massique $\sigma$ est le point $G$ tel que $M\,\overrightarrow{OG}=\displaystyle\iint_S\sigma\,\overrightarrow{OM}\,\mathrm{d}x\,\mathrm{d}y$ avec $M=\displaystyle\iint_S\sigma\,\mathrm{d}x\,\mathrm{d}y$.}
+\question{Déterminer le centre de gravité d'une plaque homogène limitée par une cardioïde.}
+\reponse{
+Notons $\sigma$ la densité massique constante de la plaque et $D$ le domaine qu'elle occupe. La cardioïde a pour équation polaire
+\[
+\rho=a(1+\cos\theta)
+\]
+Déterminons la masse de la plaque :
+\[
+M=\iint_D\sigma\,\mathrm{d}x\,\mathrm{d}y.
+\]
+En passant en coordonnées polaires, on trouve (en posant $\varphi=\theta/2$) :
+\[
+M=2\sigma\int_0^{\pi}\int_0^{a(1+\cos\theta)}\rho\,\mathrm{d}\rho\,\mathrm{d}\theta=8a^2\sigma\int_0^{\pi/2}\cos^4\varphi\,\mathrm{d}\varphi=8a^2\sigma I_4
+\]
+en utilisant les intégrales de Wallis :
+\[
+I_n=\int_0^{\pi/2}\cos^n\varphi\,\mathrm{d}\varphi
+\]
+qui vérifient la relation de récurrence
+\[
+\forall n\geqslant2,\quad\frac{I_n}{I_{n-2}}=\frac{n-1}{n}
+\]
+Par symétrie, le centre de gravité de la plaque se trouve sur l'axe $(Ox)$, et son abscisse est donnée par
+\[
+x_G=\frac{1}{M}\iint_D\sigma x\,\mathrm{d}x\,\mathrm{d}y
+\]
+En passant en coordonnées polaires :
+\[
+x_G=\frac{1}{8a^2I_4}\times2\int_0^{\pi}\int_0^{a(1+\cos\theta)}\rho^2\cos\theta\,\mathrm{d}\rho\,\mathrm{d}\theta=\frac{4a}{3}\times\frac{I_6}{I_4}\left(2\frac{I_8}{I_6}-1\right)=\frac{4a}{3}\times\frac{5}{6}\times\frac{3}{4}=\frac{5a}{6}.
+\]
+On a bien sûr $y_G=0$.
+}
+}

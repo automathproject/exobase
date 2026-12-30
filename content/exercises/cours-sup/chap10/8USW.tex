@@ -1,0 +1,73 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.62, p. 392
+\uuid{8USW}
+\titre{Équivalents simples de six suites (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suites équivalentes, suites négligeables}
+\theme{équivalent, quantité conjuguée, croissances comparées}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c}
+
+\contenu{
+\texte{Donner des équivalents simples lorsque $n$ tend vers $+\infty$ pour les suites de terme général :}
+\begin{enumerate}
+\item \question{$u_n=\dfrac{1}{n-1}-\dfrac{1}{n+1}$}
+\reponse{
+\[
+u_n=\frac{1}{n-1}-\frac{1}{n+1}=\frac{2}{(n-1)(n+1)}=\frac{2}{n^2}\,\frac{1}{\left(1-\frac{1}{n}\right)\left(1+\frac{1}{n}\right)}\underset{n\to+\infty}{\sim}\boxed{\frac{2}{n^2}}
+\]
+car
+$\dfrac{1}{\left(1-\frac{1}{n}\right)\left(1+\frac{1}{n}\right)}\xrightarrow[n\to+\infty]{}1$.
+}
+
+\item \question{$u_n=\sqrt{n+1}-\sqrt{n-1}$}
+\reponse{
+\[
+\begin{aligned}
+u_n & =\sqrt{n+1}-\sqrt{n-1}=\frac{\left(\sqrt{n+1}-\sqrt{n-1}\right)\left(\sqrt{n+1}+\sqrt{n-1}\right)}{\sqrt{n+1}+\sqrt{n-1}}\\
+& =\frac{2}{\sqrt{n+1}+\sqrt{n-1}}=\frac{2}{\sqrt{n}\left(\sqrt{1+\frac{1}{n}}+\sqrt{1-\frac{1}{n}}\right)}\underset{n\to+\infty}{\sim}\boxed{\frac{1}{\sqrt{n}}}
+\end{aligned}
+\]
+car $\dfrac{2}{\sqrt{1+\frac{1}{n}}+\sqrt{1-\frac{1}{n}}}\xrightarrow[n\to+\infty]{}1$.
+}
+
+\item \question{$u_n=\dfrac{\ln(n+1)-\ln n}{\tan\frac{1}{n}}$}
+\reponse{
+$u_n=\dfrac{\ln(n+1)-\ln n}{\tan\frac{1}{n}}\underset{n\to+\infty}{\sim}\dfrac{\ln(n+1)-\ln n}{\frac{1}{n}}=n\ln\left(1+\dfrac{1}{n}\right)\underset{n\to+\infty}{\sim}\boxed{1}$ par quotient et produit
+d'équivalents.
+}
+
+\item \question{$u_n=\dfrac{\ln(n^2+1)}{n+1}$}
+\reponse{
+\[
+u_n=\frac{\ln(n^2+1)}{n+1}=\frac{\ln n^2+\ln\left(1+\frac{1}{n^2}\right)}{n+1}=\frac{\ln n^2}{n}\,\frac{1+\dfrac{\ln\left(1+\frac{1}{n^2}\right)}{\ln n^2}}{1+\dfrac{1}{n}}\underset{n\to+\infty}{\sim}\boxed{\frac{2\ln n}{n}}
+\]
+car $\ln\left(1+\dfrac{1}{n^2}\right)\underset{n\to+\infty}{\sim}\dfrac{1}{n^2}$ et donc
+$\dfrac{1+\dfrac{\ln\left(1+\frac{1}{n^2}\right)}{\ln n^2}}{1+\dfrac{1}{n}}\xrightarrow[n\to+\infty]{}1$.
+}
+
+\item \question{$u_n=n\sin\dfrac{1}{n^2}$}
+\reponse{$u_n=n\sin\dfrac{1}{n^2}\underset{n\to+\infty}{\sim}n\,\dfrac{1}{n^2}=\boxed{\dfrac{1}{n}}$ par produit d'équivalents.}
+
+\item \question{$u_n=\dfrac{\left(\sin\frac{1}{n}\right)^{\sin\frac{1}{n}}-1}{\left(\tan\frac{1}{n}\right)^{\tan\frac{1}{n}}-1}$}
+\reponse{
+Considérons
+\[
+a_n=\left(\sin\frac{1}{n}\right)^{\sin\frac{1}{n}}-1=e^{\sin\frac{1}{n}\ln\sin\frac{1}{n}}-1.
+\]
+Comme $x\ln x\xrightarrow[x\to0]{}0$ et que $\sin\dfrac{1}{n}\xrightarrow[n\to+\infty]{}0$, il vient que : $\sin\dfrac{1}{n}\ln\sin\dfrac{1}{n}\xrightarrow[n\to+\infty]{}0$ et donc
+$a_n\underset{n\to+\infty}{\sim}\sin\dfrac{1}{n}\ln\sin\dfrac{1}{n}\underset{n\to+\infty}{\sim}\dfrac{\ln\sin\frac{1}{n}}{n}$. On montre de même que
+\[
+b_n=\left(\tan\frac{1}{n}\right)^{\tan\frac{1}{n}}-1\underset{n\to+\infty}{\sim}\frac{\ln\tan\frac{1}{n}}{n}.
+\]
+Comme $u_n=a_n/b_n$, il vient :
+\[
+u_n\underset{n\to+\infty}{\sim}\frac{\ln\sin\frac{1}{n}}{\ln\tan\frac{1}{n}}=\frac{\ln\sin\frac{1}{n}}{\ln\sin\frac{1}{n}-\ln\cos\frac{1}{n}}=\frac{1}{1-\dfrac{\ln\cos\frac{1}{n}}{\ln\sin\frac{1}{n}}}\underset{n\to+\infty}{\sim}\boxed{1}.
+\]
+}
+\end{enumerate}
+}

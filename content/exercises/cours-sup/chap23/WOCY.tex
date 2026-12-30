@@ -1,0 +1,51 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.1, p. 851
+\uuid{WOCY}
+\titre{Lois inhabituelles : espaces vectoriels ou non}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Définition, sous-espace}
+\theme{espace vectoriel, loi de composition interne, loi externe}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.espaces-vectoriels.a, pcsi.espaces-vectoriels.a, ptsi.espaces-vectoriels.a}
+
+\contenu{
+\texte{Les ensembles suivants sont-ils des espaces vectoriels sur $\mathbb{R}$ ?}
+\begin{enumerate}
+\item \question{$\left(\mathbb{R}_+^*,\oplus,\otimes\right)$ où :
+\[
+\oplus:\left\{\begin{array}{ccc}\mathbb{R}_+^*\times\mathbb{R}_+^* & \longrightarrow & \mathbb{R}_+^*\\ (a,b) & \longmapsto & a\oplus b=ab\end{array}\right.\qquad\otimes:\left\{\begin{array}{ccc}\mathbb{R}\times\mathbb{R}_+^* & \longrightarrow & \mathbb{R}_+^*\\ (\lambda,a) & \longmapsto & \lambda\otimes a=a^\lambda\end{array}\right.
+\]
+}
+\reponse{
+Vérifions les différents axiomes.
+
+$\oplus$ admet $1$ comme élément neutre et si $a,b\in\mathbb{R}_+^*$, il est clair que $a\oplus b^{-1}\in\mathbb{R}_+^*$. Donc $\mathbb{R}_+^*$ est un sous-groupe du groupe commutatif $(\mathbb{R}^*,\times)$ et $\left(\mathbb{R}_+^*,\oplus\right)$ admet alors bien une structure de groupe commutatif.
+
+Soient $\alpha,\beta\in\mathbb{R}$ et $x,y\in\mathbb{R}_+^*$. On vérifie que :
+\begin{itemize}
+\item $(\alpha+\beta)\otimes x=x^{\alpha+\beta}=x^\alpha x^\beta=\alpha\otimes x\oplus\beta\otimes x$
+\item $(\alpha\times\beta)\otimes x=x^{\alpha\beta}=\left(x^\beta\right)^\alpha=\alpha\otimes(\beta\otimes x)$
+\item $\alpha\otimes(x\oplus y)=(xy)^\alpha=x^\alpha y^\alpha=\alpha\otimes x\oplus\alpha\otimes y$.
+\item $1\otimes x=x^1=x$.
+\end{itemize}
+C'est donc un espace vectoriel sur $\mathbb{R}$.
+}
+
+\item \question{$\left(\mathbb{R}^2,\oplus,\otimes\right)$ où :
+\[
+\oplus:\left\{\begin{array}{ccc}\mathbb{R}^2\times\mathbb{R}^2 & \longrightarrow & \mathbb{R}^2\\ ((a,b),(a',b')) & \longmapsto & (a,b)\oplus(a',b')=(a+a',b+b')\end{array}\right.
+\]
+\[
+\otimes:\left\{\begin{array}{ccc}\mathbb{R}\times\mathbb{R}^2 & \longrightarrow & \mathbb{R}^2\\ (\lambda,(a,b)) & \longmapsto & \lambda\otimes(a,b)=(\lambda a,b)\end{array}\right.
+\]
+}
+\reponse{
+La loi externe n'est pas distributive par rapport à l'addition des scalaires. En effet $(1+2)\otimes(1,2)=(3,2)$ et $1\otimes(1,2)\oplus2\otimes(1,2)=(1,2)\oplus(2,2)=(3,4)$. Ce n'est donc pas un espace vectoriel.
+}
+\end{enumerate}
+}

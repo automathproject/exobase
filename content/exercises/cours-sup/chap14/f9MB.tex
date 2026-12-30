@@ -1,0 +1,59 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.37, p. 622
+\uuid{f9MB}
+\titre{Développements d'une intégrale entre x et x²}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\theme{développement limité, développement asymptotique, intégrale fonction de ses bornes}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.analyse-asymptotique.d, pcsi.analyse-asymptotique.d, mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d}
+
+\contenu{
+\texte{Considérons la fonction définie par l'intégrale
+\[
+f(x)=\int_x^{x^2}\frac{\,\mathrm{d}t}{\sqrt{1+t^4}}
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $f$ est définie et de classe $\mathcal{C}^{\infty}$ sur $\mathbb{R}$.}
+\reponse{
+La fonction $g:t\longmapsto1/\sqrt{1+t^4}$ est définie et continue sur $\mathbb{R}$. D'après le théorème fondamental, elle admet une primitive $G$ sur $\mathbb{R}$. De plus $G$ est de classe $\mathcal{C}^{\infty}$ sur $\mathbb{R}$ (car $g$ l'est) et pour tout $x\in\mathbb{R}$ :
+\[
+f(x)=G\left(x^2\right)-G(x).
+\]
+On en déduit que $f$ est définie et de classe $\mathcal{C}^{\infty}$ sur $\mathbb{R}$ et que pour tout $x\in\mathbb{R}$,
+\[
+f'(x)=\frac{2x}{\sqrt{1+x^8}}-\frac{1}{\sqrt{1+x^4}}.
+\]
+}
+
+\item \question{Déterminer le développement limité à l'ordre $10$ en $0$ de la fonction $f$.}
+\reponse{
+La fonction $f'$ est de classe $\mathcal{C}^9$ sur $\mathbb{R}$ et en primitivant le développement limité à l'ordre $9$ de $f'$ en $0$ :
+\[
+f'(x)=-1+2x+\frac{x^4}{2}-\frac{3x^8}{8}-x^9+o\left(x^9\right),
+\]
+on obtient le développement limité à l'ordre $10$ de $f$ (avec $f(0)=0$) :
+\[
+f(x)=-x+x^2+\frac{x^5}{10}-\frac{x^9}{24}-\frac{x^{10}}{10}+o\left(x^{10}\right)
+\]
+}
+
+\item \question{Déterminer un développement asymptotique de la fonction $f$ au voisinage de $+\infty$ à la précision $1/x^{10}$.}
+\reponse{
+Soit $x>0$ et posons ensuite $X=\dfrac{1}{x}$. On a
+\[
+f(X)=\int_{1/x}^{1/x^2}\frac{1}{\sqrt{1+t^4}}\,\mathrm{d}t=\int_x^{x^2}\frac{-1}{u^2}\,\frac{u^2}{\sqrt{1+u^4}}\,\mathrm{d}u=-f(x)
+\]
+en effectuant le changement de variables $u=\dfrac{1}{t}$. On trouve qu'au voisinage de $+\infty$,
+\[
+f(x)=\frac{1}{x}-\frac{1}{x^2}-\frac{1}{10x^5}+\frac{1}{24x^9}+\frac{1}{10x^{10}}+o\left(x^{-10}\right)
+\]
+}
+\end{enumerate}
+}

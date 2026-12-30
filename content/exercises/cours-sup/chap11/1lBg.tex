@@ -1,0 +1,48 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.68, p. 458
+\uuid{1lBg}
+\titre{Limite d'une moyenne alternée}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : théorie}
+\theme{continuité uniforme, théorème de Heine, somme alternée, limite de suite}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.integration.a, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c}
+
+\contenu{
+\question{
+Soit une fonction $f:[0,1]\to\mathbb{R}$ continue. On définit la suite de terme général
+\[
+u_n=\frac{1}{n}\sum_{k=0}^{n-1}(-1)^kf\left(\frac{k}{n}\right)
+\]
+Montrer que cette suite converge vers $0$.
+}
+\reponse{
+Soit $\varepsilon>0$. Comme la fonction $f$ est continue sur le segment $[0,1]$, elle est uniformément continue d'après le théorème de Heine. Donc il existe $\eta>0$ tel que
+\[
+\forall(x,y)\in[0,1]^2,\ |x-y|\leqslant\eta\Longrightarrow|f(x)-f(y)|\leqslant\varepsilon
+\]
+Posons $N=E(1/\eta)+1$. Soit $n\in\mathbb{N}$ tel que $n\geqslant N$. Écrivons $u_n$ en groupant deux termes successifs. Lorsque $n$ est pair ($n=2p$), on peut écrire
+\[
+u_n=\frac{1}{n}\sum_{k=0}^{p-1}\left[f\left(\frac{2k}{n}\right)-f\left(\frac{2k+1}{n}\right)\right]
+\]
+Or puisque $n\geqslant N$, $|(2k+1)/n-2k/n|\leqslant\eta$ et par conséquent,
+\[
+|u_n|\leqslant\frac{1}{n}\sum_{k=0}^{p-1}\varepsilon=\frac{\varepsilon}{2}\leqslant\varepsilon
+\]
+Lorsque $n$ est impair, il reste un terme solitaire, que l'on peut majorer en introduisant $M=\displaystyle\sup_{x\in[0,1]}|f(x)|$ (la fonction $f$ est continue sur le segment $[0,1]$ donc $M$
+existe). Notons $n=2p+1$. Alors
+\[
+u_n=\frac{1}{n}\sum_{k=0}^{p-1}\left[f\left(\frac{2k}{n}\right)-f\left(\frac{2k+1}{n}\right)\right]+\frac{1}{n}f\left(\frac{n-1}{n}\right)
+\]
+et donc
+\[
+|u_n|\leqslant\frac{\varepsilon}{2}+\frac{M}{n}
+\]
+Il existe un rang $N'\geqslant N$ tel que $\dfrac{M}{n}\leqslant\dfrac{\varepsilon}{2}$ pour $n\geqslant N'$, et ici aussi, lorsque $n\geqslant N'$, $|u_n|\leqslant\varepsilon$.
+}
+}

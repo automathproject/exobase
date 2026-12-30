@@ -1,0 +1,60 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 20.19, p. 750
+\uuid{7vJw}
+\titre{Triplets pythagoriciens}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Pgcd, ppcm, algorithme d'Euclide}
+\theme{équation de Pythagore, équation diophantienne, carrés parfaits}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.arithmetique-entiers.c, mpsi-mp2i.arithmetique-entiers.d, mpsi-mp2i.arithmetique-entiers.e}
+
+\contenu{
+\texte{Le but de cet exercice est de déterminer l'ensemble $E$ des triplets $(x,y,z)\in\left(\mathbb{N}^*\right)^3$ vérifiant l'équation de Pythagore :
+\[
+x^2+y^2=z^2
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que pour tout couple $(a,b)\in\left(\mathbb{N}^*\right)^2$ tel que $a>b$, le triplet $\left(a^2-b^2,2ab,a^2+b^2\right)$ appartient à l'ensemble $E$. Donner $3$ éléments distincts de l'ensemble $E$.}
+\reponse{
+Les trois entiers sont strictement positifs et, par un calcul simple, $\left(a^2-b^2\right)^2+(2ab)^2=a^4+2a^2b^2+b^4=\left(a^2+b^2\right)^2$. En prenant $(a,b)=(2,1)$, $(3,2)$ et $(3,1)$, on obtient les triplets $(3,4,5)$, $(5,12,13)$ et $(8,6,10)$.
+}
+
+\item \question{Dans cette question et les trois suivantes, on considère un triplet $(x,y,z)\in E$ vérifiant $x\wedge y=1$. Montrer qu'alors $x\wedge z=1$ et $y\wedge z=1$.}
+\reponse{
+Si $x$ et $z$ avaient un diviseur premier commun $d$, $d$ diviserait $y^2=z^2-x^2$, donc $d$ diviserait $y$, ce qui est impossible car $x\wedge y=1$. Donc $x\wedge z=1$. De même, $y\wedge z=1$.
+}
+
+\item \question{Montrer que les entiers $x$ et $y$ ne sont pas de même parité.}
+\reponse{
+Si $x$ et $y$ étaient pairs, $2\mid x\wedge y$, impossible. Si on suppose $x$ impair, et $y$ impair, alors $x^2+y^2\equiv2\pmod4$, ce qui est impossible car le carré d'un entier est congru à $0$ (s'il est pair) ou à $1$ (s'il est impair) modulo $4$.
+}
+
+\item \question{On suppose par exemple que $x$ est impair et que $y$ est pair. Montrer qu'il existe deux entiers non nuls $(p,q)\in\left(\mathbb{N}^*\right)^2$ premiers entre eux tels que
+\[
+x=p-q,\ z=p+q,\ y^2=4pq
+\]
+}
+\reponse{
+Posons $p=(z+x)/2$ et $q=(z-x)/2$. Ce sont des entiers car $z$ et $x$ sont impairs. Ils sont strictement positifs car $z>x$. Comme $x\wedge z=1$, d'après Bézout, il existe $(u,v)\in\mathbb{Z}^2$ tels que $ux+vz=1$, mais alors $(u+v)p+(v-u)q=1$ ce qui montre que $p\wedge q=1$. Alors $4pq=z^2-x^2=y^2$.
+}
+
+\item \question{Montrer que $p$ et $q$ sont des carrés parfaits.}
+\reponse{
+Comme $p\wedge q=1$, ils n'ont pas de facteurs premiers en commun dans leur décomposition. Comme $pq=\left(\dfrac{y}{2}\right)^2$ est un carré, tous les exposants dans la décomposition de $p$ et $q$ sont pairs, ce qui montre que $p$ et $q$ sont des carrés.
+}
+
+\item \question{En déduire l'ensemble $E$.}
+\reponse{
+Soit $(x,y,z)\in E$. En posant $\delta=x\wedge y$, $x=\delta x'$, $y=\delta y'$, on a $\delta^2\left(x'^2+y'^2\right)=z^2$ et donc $\delta^2\mid z^2$ ; par conséquent, $\delta\mid z$ (comme on le voit en examinant la décomposition en facteurs premiers) et il existe $z'\in\mathbb{N}^*$ tel que $z=\delta z'$. Alors $x'^2+y'^2=z'^2$ avec $x'\wedge y'=1$. D'après les questions précédentes, un et un seul des entiers $x'$, $y'$ est impair. Si c'est $x'$, il existe $(a,b)\in\left(\mathbb{N}^*\right)^2$ tels que $p=a^2$, $q=b^2$, donc $x'=a^2-b^2$, $z'=a^2+b^2$ et $y'=\sqrt{4a^2b^2}=2ab$, d'où $(x,y,z)=\delta\left(a^2-b^2,2ab,a^2+b^2\right)$. Si c'est $y'$, on échange les rôles de $x$ et $y$. On a donc montré (avec la première question pour la réciproque) que
+\[
+E=\left\{\delta\left(a^2-b^2,2ab,a^2+b^2\right),\ \delta\left(2ab,a^2-b^2,a^2+b^2\right)\ ;\ (a,b)\in\left(\mathbb{N}^*\right)^2,\ a>b,\ \delta\in\mathbb{N}^*\right\}
+\]
+}
+\end{enumerate}
+}

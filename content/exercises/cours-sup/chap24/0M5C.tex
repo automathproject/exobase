@@ -1,0 +1,44 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.30, p. 908
+\uuid{0M5C}
+\titre{Un espace vectoriel sur les rationnels}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Base}
+\theme{espace vectoriel, nombres rationnels, irrationalité, base}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.dimension-finie.a, mpsi-mp2i.dimension-finie.b, pcsi.dimension-finie.a, pcsi.dimension-finie.b, ptsi.dimension-finie.a, ptsi.dimension-finie.b, mpsi-mp2i.espaces-vectoriels.a, pcsi.espaces-vectoriels.a, ptsi.espaces-vectoriels.a, mpsi-mp2i.espaces-vectoriels.b, pcsi.espaces-vectoriels.b, ptsi.espaces-vectoriels.b}
+
+\contenu{
+\begin{enumerate}
+\item \question{Vérifier que $\mathbb{R}$ muni de l'addition et de la multiplication par un rationnel est un $\mathbb{Q}$-espace vectoriel.}
+\reponse{On vérifie facilement que $\mathbb{R}$ muni de l'addition et de la multiplication par un rationnel vérifie les axiomes définissant un $\mathbb{Q}$-espace vectoriel.}
+\item \question{Montrer que
+\[
+E=\left\{a+b\sqrt{2}+c\sqrt{3}\mid(a,b,c)\in\mathbb{Q}^3\right\}
+\]
+est un $\mathbb{Q}$-espace vectoriel.}
+\reponse{
+Pour répondre à la question, il suffit de montrer que $E$ est un sous-espace vectoriel de $\mathbb{R}$. $E$ est clairement non vide et si $\alpha,\alpha'\in\mathbb{Q}$, $u=a+b\sqrt{2}+c\sqrt{3}\in E$ et $u'=a'+b'\sqrt{2}+c'\sqrt{3}\in E$ alors
+\[
+\alpha u+\alpha'u'=(\alpha a+\alpha'a')+(\alpha b+\alpha'b')\sqrt{2}+(\alpha c+\alpha'c')\sqrt{3}\in E.
+\]
+L'ensemble $E$ est bien un sous-espace vectoriel de $\mathbb{R}$. On peut aussi remarquer que $E=\operatorname{Vect}\left(1,\sqrt{2},\sqrt{3}\right)$.
+}
+\item \question{Trouver une base de $E$.}
+\reponse{
+Montrons que la famille $e=\left(1,\sqrt{2},\sqrt{3}\right)$ est libre. Elle engendre clairement $E$. Soient $a,b,c\in\mathbb{Q}$ tels que $a+b\sqrt{2}+c\sqrt{3}=0$. Alors $c\sqrt{3}=-\left(a+b\sqrt{2}\right)$ et en élevant au carré $3c^2=a^2+2b^2+2ab\sqrt{2}$.
+\begin{itemize}
+\item Si $a$ et $b$ sont nuls, on a forcément $c=0$.
+\item Si $a=0$ et $b\neq0$ alors $3c^2=2b^2$ et $c/b=\pm\sqrt{2/3}$ ce qui n'est pas possible car $c/b\in\mathbb{Q}$.
+\item Si $a\neq0$ et $b=0$ alors $3c^2=a^2$ et $c/a=\pm\sqrt{3}/3$ ce qui n'est pas possible pour la même raison que précédemment.
+\item Si $a,b\neq0$ alors $\sqrt{2}=\left(3c^2-a^2-2b^2\right)/(2ab)$ ce qui n'est pas possible car $\sqrt{2}\notin\mathbb{Q}$.
+\end{itemize}
+En conclusion, $a=b=c=0$ et la famille est libre. On a ainsi trouvé une base de $E$ qui est de dimension $3$.
+}
+\end{enumerate}
+}

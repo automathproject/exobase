@@ -1,0 +1,91 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.49, p. 387
+% Mise à jour : édition du 2 juillet 2013, exercice 10.49, p. 399
+\uuid{0Zo8}
+\titre{Série harmonique et constante d'Euler}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{série harmonique, suites adjacentes, constante d'Euler, logarithme}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.nombres-reels-suites.f, pcsi.nombres-reels-suites.e, ptsi.nombres-reels-suites.e, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c}
+
+\contenu{
+\texte{
+Pour tout $n\in\mathbb{N}^*$, on pose
+\[
+H_n=\sum_{k=1}^n\frac{1}{k}.
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $\forall n\in\mathbb{N}^*,\quad H_{2n}-H_n\geqslant\dfrac{1}{2}$.}
+\reponse{
+Soit $n\in\mathbb{N}^*$.
+\[
+H_{2n}-H_n=\frac{1}{n+1}+\frac{1}{n+2}+\ldots+\frac{1}{2n}\geqslant\frac{1}{2n}+\ldots+\frac{1}{2n}=\frac{n}{2n}=\frac{1}{2}
+\]
+}
+
+\item \question{En déduire que $H_n\xrightarrow[n\to+\infty]{}+\infty$.}
+\reponse{
+La suite $(H_n)$ est clairement croissante. Par application du théorème de la limite monotone, on peut affirmer que soit elle converge vers un réel $l$ soit elle tend vers
+$+\infty$. Si $(H_n)$ convergeait vers un réel $l$ alors il en serait de même de toute suite extraite et donc $H_{2n}\xrightarrow[n\to+\infty]{}l$. Par opérations sur les limites, on
+aurait alors :
+\[
+0=l-l=\lim_{n\to+\infty}\left(H_{2n}-H_n\right)\geqslant\frac{1}{2}
+\]
+ce qui est absurde. Par conséquent $(H_n)$ diverge, et $H_n\xrightarrow[n\to+\infty]{}+\infty$.
+}
+
+\item \question{Prouver l'inégalité : $\forall t\in\left]-1,+\infty\right[,\quad\ln(1+t)\leqslant t$.}
+\reponse{
+Il suffit d'étudier la fonction $f:\left\{\begin{array}{ccc}\left]-1,+\infty\right[ & \longrightarrow & \mathbb{R}\\ t & \longmapsto & \ln(1+t)-t\end{array}\right.$, qui admet en $0$ un maximum égal à $0$.
+}
+
+\item \question{
+On introduit les suites de terme général, pour tout $n\in\mathbb{N}^*$ :
+\[
+u_n=H_n-\ln(n+1)\quad\text{et}\quad v_n=H_n-\ln n
+\]
+Montrer que $(u_n)$ et $(v_n)$ sont adjacentes.
+}
+\reponse{
+Soit $n\in\mathbb{N}^*$.
+\[
+\begin{aligned}
+u_{n+1}-u_n & =H_{n+1}-\ln(n+2)-H_n+\ln(n+1)=\frac{1}{n+1}-\ln\frac{n+2}{n+1}\\
+& =\frac{1}{n+1}-\ln\left(1+\frac{1}{n+1}\right)\geqslant\frac{1}{n+1}-\frac{1}{n+1}=0
+\end{aligned}
+\]
+donc $(u_n)$ est croissante. De la même façon :
+\[
+v_{n+1}-v_n=\frac{1}{n+1}+\ln\frac{n}{n+1}=\frac{1}{n+1}+\ln\left(1-\frac{1}{n+1}\right)\leqslant\frac{1}{n+1}-\frac{1}{n+1}=0
+\]
+et $(v_n)$ est décroissante. De plus :
+\[
+0\leqslant v_n-u_n=\ln\frac{n+1}{n}=\ln\left(1+\frac{1}{n}\right)\leqslant\frac{1}{n}\xrightarrow[n\to+\infty]{}0
+\]
+Les deux suites sont donc bien adjacentes et elles convergent vers une même limite $\gamma\in\mathbb{R}$.
+}
+
+\item \question{
+Montrer qu'il existe un réel $\gamma\in\left]0,1\right[$ tel que :
+\[
+H_n=\ln n+\gamma+\underset{n\to+\infty}{o}(1)
+\]
+Le réel $\gamma$ est appelé \textbf{constante d'Euler} et cette égalité donne les deux premiers termes du développement asymptotique de $H_n$.
+}
+\reponse{
+Pour tout $n\in\mathbb{N}^*$, $u_n\leqslant\gamma\leqslant v_n$. Comme $u_1=1-\ln2>0$ et $v_2=\dfrac{3}{2}-\ln2<1$ (car $\ln2>\dfrac{1}{2}$), on a nécessairement
+$\gamma\in\left]0,1\right[$. Par ailleurs, comme $(v_n)$ admet $\gamma$ comme limite,
+\[
+H_n-\ln n-\gamma=v_n-\gamma\xrightarrow[n\to+\infty]{}0
+\]
+et donc : $\boxed{H_n=\ln n+\gamma+\underset{n\to+\infty}{o}(1)}$.
+}
+\end{enumerate}
+}

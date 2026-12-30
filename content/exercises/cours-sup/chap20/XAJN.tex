@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 20.25, p. 752
+\uuid{XAJN}
+\titre{Si a puissance n plus 1 est premier, n est une puissance de 2}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Nombres premiers, nombres premiers entre eux}
+\theme{nombres premiers, nombres de Fermat, factorisation}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.arithmetique-entiers.d}
+
+\contenu{
+\texte{On s'intéresse aux nombres premiers de la forme $a^n+1$.}
+\begin{enumerate}
+\item \question{Prouver que pour tout $x\in\mathbb{C}$ et tout entier naturel impair $p$,
+\[
+x^p+1=(x+1)\left(1-x+x^2-\cdots+x^{p-1}\right)
+\]
+}
+\reponse{
+On développe le second membre de l'égalité et on simplifie par télescopage.
+}
+
+\item \question{Soit $a\in\mathbb{N}$, $a\geqslant2$ et $n\in\mathbb{N}^*$ tels que $a^n+1$ est premier. Montrer qu'il existe $k\in\mathbb{N}$ tel que $n=2^k$.}
+\reponse{
+On va effectuer un raisonnement par contraposée. On suppose que $n$ n'est de la forme $n=2^k$ pour aucun $k\in\mathbb{N}$. Alors $n$ est de la forme $pq$ avec $p>2$ premier et $q\in\mathbb{N}^*$. On écrit alors
+\[
+a^n+1=a^{pq}+1=\left(a^q\right)^p+1=\left(a^q+1\right)\left(1-a^q+\left(a^q\right)^2-\cdots+\left(a^q\right)^{p-1}\right)
+\]
+et on remarque que les deux facteurs de ce produit sont strictement plus grands que $1$, car $1<a^q+1<a^{pq}+1$. Donc $a^n+1$ n'est pas premier.
+}
+
+\item \question{Que penser de l'affirmation : $\forall n\in\mathbb{N},\quad2^{2^n}+1$ est premier ?}
+\reponse{
+Elle est fausse. Avec un logiciel de calcul formel, on montre que $2^{2^5}+1=641\times6700417$.
+}
+\end{enumerate}
+}

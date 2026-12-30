@@ -1,0 +1,83 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.4, p. 599
+\uuid{dcIR}
+\titre{Calculs de développements limités en 0 (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Calculs}
+\theme{développement limité, produit, quotient, primitivation}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b}
+
+\contenu{
+\texte{Déterminer les développements limités des fonctions suivantes en $x_0=0$ à l'ordre indiqué :}
+\begin{enumerate}
+\item \question{$\left(e^x-1\right)(\sin x-x)$ à l'ordre $6$}
+\reponse{
+Par produit de développements limités :
+\[
+\begin{aligned}
+\left(e^x-1\right)(\sin x-x)&=\left(x+\frac{x^2}{2!}+\frac{x^3}{3!}\right)\left(-\frac{x^3}{3!}+\frac{x^5}{5!}\right)+\underset{x\to0}{o}\left(x^6\right)\\
+&=\boxed{-\frac{1}{6}x^4-\frac{1}{12}x^5-\frac{7}{360}x^6+\underset{x\to0}{o}\left(x^6\right)}
+\end{aligned}
+\]
+}
+
+\item \question{$\dfrac{1}{\cos x}$ à l'ordre $6$}
+\reponse{
+Par composition de développements limités :
+\[
+\frac{1}{\cos x}=\frac{1}{1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}-\dfrac{x^6}{6!}+\underset{x\to0}{o}\left(x^6\right)}=\boxed{1+\frac{x^2}{2}+\frac{5}{24}x^4+\frac{61}{720}x^6+\underset{x\to0}{o}\left(x^6\right)}
+\]
+}
+
+\item \question{$\ln\left(\dfrac{\sin x}{x}\right)$ à l'ordre $4$}
+\reponse{
+Par quotient de développements limités : $\dfrac{\sin x}{x}=1-\dfrac{x^2}{6}+\dfrac{x^4}{120}+\underset{x\to0}{o}\left(x^4\right)$ et donc par composition de développements limités, on a :
+\[
+\begin{aligned}
+\ln\left(\frac{\sin x}{x}\right)&=\ln\left(1-\frac{x^2}{6}+\frac{x^4}{120}+\underset{x\to0}{o}\left(x^4\right)\right)\\
+&=\left(-\frac{x^2}{6}+\frac{x^4}{120}\right)-\frac{1}{2}\left(-\frac{x^2}{6}+\frac{x^4}{120}\right)^2+\underset{x\to0}{o}\left(x^4\right)\\
+&=\boxed{-\frac{x^2}{6}-\frac{x^4}{180}+\underset{x\to0}{o}\left(x^4\right)}
+\end{aligned}
+\]
+}
+
+\item \question{$\tan x$ à l'ordre $5$}
+\reponse{
+On a prouvé dans la question 2 que $\dfrac{1}{\cos x}=1+\dfrac{x^2}{2}+\dfrac{5}{24}x^4+\underset{x\to0}{o}\left(x^5\right)$ donc, par produit de développements limités :
+\[
+\begin{aligned}
+\tan x&=\frac{\sin x}{\cos x}\\
+&=\left(x-\frac{x^3}{6}+\frac{x^5}{120}+\underset{x\to0}{o}\left(x^5\right)\right)\left(1+\frac{x^2}{2}+\frac{5}{24}x^4+\underset{x\to0}{o}\left(x^5\right)\right)\\
+&=\boxed{x+\frac{x^3}{3}+\frac{2}{15}x^5+\underset{x\to0}{o}\left(x^5\right)}
+\end{aligned}
+\]
+}
+
+\item \question{$\arcsin x$ à l'ordre $5$}
+\reponse{
+Utilisant les formules usuelles : $\dfrac{1}{\sqrt{1-x^2}}=1+\dfrac{x^2}{2}+\dfrac{3}{8}x^4+\underset{x\to0}{o}\left(x^4\right)$ et donc par primitivation :
+\[
+\boxed{\arcsin x=x+\frac{x^3}{6}+\frac{3}{40}x^5+\underset{x\to0}{o}\left(x^5\right)}
+\]
+}
+
+\item \question{$\dfrac{\ln(1+x)}{e^x-1}$ à l'ordre $3$}
+\reponse{
+Par quotient de développements limités :
+\[
+\begin{aligned}
+\frac{\ln(1+x)}{e^x-1}&=\frac{x-\dfrac{x^2}{2}+\dfrac{x^3}{3}-\dfrac{x^4}{4}+\underset{x\to0}{o}\left(x^4\right)}{x+\dfrac{x^2}{2}+\dfrac{x^3}{6}+\dfrac{x^4}{24}+\underset{x\to0}{o}\left(x^4\right)}\\
+&=\frac{1-\dfrac{x}{2}+\dfrac{x^2}{3}-\dfrac{x^3}{4}+\underset{x\to0}{o}\left(x^3\right)}{1+\left(\dfrac{x}{2}+\dfrac{x^2}{6}+\dfrac{x^3}{24}+\underset{x\to0}{o}\left(x^3\right)\right)}\\
+&=\left(1-\frac{x}{2}+\frac{x^2}{3}-\frac{x^3}{4}+\underset{x\to0}{o}\left(x^3\right)\right)\left(1-\frac{x}{2}+\frac{x^2}{12}+\underset{x\to0}{o}\left(x^3\right)\right)\\
+&=\boxed{1-x+\frac{2}{3}x^2-\frac{11}{24}x^3+\underset{x\to0}{o}\left(x^3\right)}
+\end{aligned}
+\]
+}
+\end{enumerate}
+}

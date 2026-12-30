@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 1.27, p. 51
+\uuid{gbIW}
+\titre{Somme des carrés des cosinus de multiples de pi/9}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Trigonométrie}
+\theme{linéarisation, racines de l'unité, formules d'Euler}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-complexes.c, pcsi.nombres-complexes.c, ptsi.nombres-complexes.c, mpsi-mp2i.nombres-complexes.f, pcsi.nombres-complexes.f, ptsi.nombres-complexes.f, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d}
+
+\contenu{
+\question{
+Calculer la somme
+\[
+S=\sum_{k=1}^{4}\cos^2\frac{k\pi}{9}
+\]
+}
+\reponse{
+Pour tout $x\in\mathbb{R}$, $\cos^2x=\dfrac{1+\cos2x}{2}$ et donc, d'après les formules d'Euler :
+\[
+S=\sum_{k=1}^{4}\cos^2\frac{k\pi}{9}=\frac{1}{2}\sum_{k=1}^{4}\left(1+\cos\frac{2k\pi}{9}\right)=2+\frac{1}{4}\sum_{k=1}^{4}\left(e^{\frac{2ik\pi}{9}}+e^{-\frac{2ik\pi}{9}}\right)=2+\frac{1}{4}\sum_{k=1}^{8}e^{\frac{2ik\pi}{9}}
+\]
+la dernière égalité étant conséquence du fait que
+$e^{-\frac{i2\pi}{9}}=e^{\frac{i2\times8\times\pi}{9}}$, $e^{-\frac{i2\times2\times\pi}{9}}=e^{\frac{i2\times7\pi}{9}}$,
+$e^{-\frac{i2\times3\times\pi}{9}}=e^{\frac{i2\times6\pi}{9}}$ et
+$e^{-\frac{i2\times4\times\pi}{9}}=e^{\frac{i2\times5\times\pi}{9}}$ (Dessiner les racines $9$-ièmes de l'unité sur un
+dessin !). On trouve alors que :
+\[
+S=\frac{7}{4}+\frac{1}{4}\sum_{k=0}^{8}e^{\frac{2ik\pi}{9}}=\boxed{\frac{7}{4}}
+\]
+par application du cours.
+}
+}

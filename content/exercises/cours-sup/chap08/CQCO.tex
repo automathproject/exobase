@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.10, p. 316
+\uuid{CQCO}
+\titre{Multiple d'une puissance de 2 écrit avec des 1 et des 2}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Récurrence}
+\theme{récurrence, divisibilité, numération}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a, pcsi.raisonnement-vocabulaire-ensembliste.a, ptsi.raisonnement-vocabulaire-ensembliste.a}
+
+\contenu{
+\question{
+Démontrer que $\forall n\in\mathbb{N}$, il existe un entier multiple de $2^n$ qui ne s'écrit qu'avec des « 1 » et des « 2 ».
+}
+\reponse{
+Soit $n\in\mathbb{N}$, on considère la proposition $H_n$ : il existe un entier $M_n$ multiple de $2^n$ qui ne s'écrit qu'avec des « 1 » et des
+« 2 ». De plus pour $n\geqslant1$, $M_n$ peut être choisi avec $n$ chiffres.
+
+$H_0,H_1,H_2,H_3$ sont vraies, il suffit de prendre $M_0=1$, $M_1=2$, $M_2=12$, $M_3=112$.
+
+Montrons que $H_n\Longrightarrow H_{n+1}$ pour $n\geqslant1$. On cherche $M_{n+1}$ sous la forme $M_{n+1}=M_n+k10^n$ avec $k\in\{1,2\}$.
+$M_{n+1}$ a bien $n+1$ chiffres. D'après $H_n$ on peut écrire $M_n=p2^n$.
+\begin{itemize}
+\item Si $p$ est pair, $p=2p'$, alors on choisit $M_{n+1}=M_n+2\times10^n=2p'2^n+5^n2^{n+1}=\left(p'+5^n\right)2^{n+1}$.
+\item Si $p$ est impair, $p=2p'+1$, alors on choisit $M_{n+1}=M_n+10^n=(2p'+1)2^n+5^n2^n=\left(2p'+1+5^n\right)2^n$. Or $2p'+1+5^n$ est pair
+en tant que somme de deux nombres impairs, on peut donc l'écrire $2p'+1+5^n=2q$ avec $q\in\mathbb{N}$ et donc on a bien $M_{n+1}=q2^{n+1}$.
+\end{itemize}
+
+\textbf{Remarque :} si on prend un chiffre pair non nul et un chiffre impair, par exemple $3$ et $6$, on peut toujours trouver un entier $M_n$
+multiple de $2^n$ qui ne s'écrit qu'avec des « 3 » et des « 6 » et ce pour tout entier $n$.
+}
+}

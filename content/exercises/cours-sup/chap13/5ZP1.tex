@@ -1,0 +1,65 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.89, p. 574
+\uuid{5ZP1}
+\titre{Suite des intégrales de x puissance n sur 1 + x²}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Autre}
+\theme{intégrale, suite monotone, intégration par parties, équivalent}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\texte{On considère la suite de terme général $I_n=\displaystyle\int_0^1\frac{x^n}{1+x^2}\,\mathrm{d}x$.}
+\begin{enumerate}
+\item \question{Calculer $I_0$, $I_1$ et $I_2$.}
+\reponse{
+On trouve : $I_0=\dfrac{\pi}{4}$, $I_1=\ln\sqrt{2}$ et $I_2=1-\dfrac{\pi}{4}$.
+}
+
+\item \question{Étudier la monotonie de $(I_n)$.}
+\reponse{
+Pour tout $x\in[0,1]$ et $n\in\mathbb{N}$, on a : $x^{n+1}\leqslant x^n$, ce qui amène : $\dfrac{x^{n+1}}{1+x^2}\leqslant\dfrac{x^n}{1+x^2}$ et donc $I_{n+1}\leqslant I_n$. On en déduit que
+$(I_n)$ est décroissante.
+}
+
+\item \question{En déduire que $(I_n)$ est convergente.}
+\reponse{
+Comme la fonction $x\longmapsto\dfrac{x^n}{1+x^2}$ est positive sur $[0,1]$, on a : $I_n\geqslant0$ pour tout $n\in\mathbb{N}$. La suite $(I_n)$ est donc minorée par $0$. On a montré qu'elle est
+décroissante. On applique le théorème de la limite monotone, on en déduit qu'elle est convergente et que sa limite est positive ou nulle.
+}
+
+\item \question{
+Prouver que :
+\[
+\forall n\in\mathbb{N},\quad0\leqslant I_n\leqslant\frac{1}{n+1}.
+\]
+}
+\reponse{
+Pour tout $x\in[0,1]$ et $n\in\mathbb{N}$, on a : $\dfrac{x^n}{1+x^2}\leqslant x^n$. Donc : $I_n\leqslant\displaystyle\int_0^1x^n\,\mathrm{d}x=\dfrac{1}{n+1}$. On a de plus montré précédemment que $I_n\geqslant0$.
+}
+
+\item \question{En déduire la limite de $(I_n)$.}
+\reponse{D'après le théorème des gendarmes, on en déduit que $I_n\xrightarrow[n\to+\infty]{}0$.}
+
+\item \question{
+En déduire un équivalent de la suite
+\[
+J_n=\int_0^1x^n\ln\left(1+x^2\right)\,\mathrm{d}x
+\]
+}
+\reponse{
+Soit $n\in\mathbb{N}$. Une intégration par parties livre :
+\[
+\begin{aligned}
+J_n & =\left[\frac{x^{n+1}}{n+1}\ln\left(1+x^2\right)\right]_0^1-\int_0^1\frac{x^{n+1}}{n+1}\frac{2x}{1+x^2}\,\mathrm{d}x\\
+& =\frac{\ln2}{n+1}-\frac{2}{n+1}I_{n+2}=\frac{\ln2}{n+1}\left(1-\frac{2}{\ln2}I_{n+2}\right).
+\end{aligned}
+\]
+Comme $I_{n+2}\xrightarrow[n\to+\infty]{}0$, il vient que $\boxed{J_n\underset{n\to+\infty}{\sim}\dfrac{\ln2}{n+1}}$.
+}
+\end{enumerate}
+}

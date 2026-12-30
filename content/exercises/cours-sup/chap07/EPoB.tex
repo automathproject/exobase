@@ -1,0 +1,61 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 7.19, p. 293
+\uuid{EPoB}
+\titre{Réduction d'une conique : ellipse par rotation}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Conique}
+\sousChapitre{Ellipse}
+\theme{conique, ellipse, rotation, excentricité, foyer, directrice}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{pt.courbes-implicites-plan.b}
+
+\contenu{
+\question{
+On considère dans le repère canonique la courbe d'équation
+\[
+2x^2+y^2+\sqrt{3}xy-1=0
+\]
+Déterminer sa nature, puis tracer cette courbe en précisant le centre et l'excentricité.
+}
+\reponse{
+Le discriminant de cette courbe est $\Delta=2\times1-\left(\frac{\sqrt{3}}{2}\right)^2=\frac{5}{4}>0$. La courbe est une ellipse ou est
+réduite à un point ou vide. Il n'y a pas de terme linéaire à éliminer. Afin de faire disparaître le terme en $xy$, on effectue une rotation
+d'angle $\theta$ et de centre $O$ : $\begin{cases}x=\cos\theta X-\sin\theta Y\\ y=\sin\theta X+\cos\theta Y\end{cases}$. Le coefficient
+devant $XY$ est
+\[
+\begin{aligned}
+\sqrt{3}\left(\cos^2\theta-\sin^2\theta\right)-2\cos\theta\sin\theta & =\sqrt{3}\cos2\theta-\sin2\theta\\
+& =2\left(\frac{\sqrt{3}}{2}\cos2\theta-\frac{1}{2}\sin2\theta\right)\\
+& =2\cos\left(2\theta+\frac{\pi}{6}\right)
+\end{aligned}
+\]
+qui s'annule par exemple pour $\theta=-\pi/3$. Pour cette valeur de $\theta$, l'équation de la courbe devient
+\[
+\frac{X^2}{2}+\frac{Y^2}{\frac{2}{5}}-1=0
+\]
+La courbe est une ellipse de centre $O$, de demi-axes $a=\sqrt{2}$ et $b=\sqrt{2/5}$, d'excentricité $e=2\sqrt{5}/5$. Dans le nouveau repère,
+l'équation des directrices est $X=\pm\dfrac{\sqrt{10}}{2}$ et les foyers ont pour coordonnées :
+$\left(\pm\dfrac{2}{5}\sqrt{10},0\right)$.
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=1.5]
+\draw[->] (-2,0) -- (2.2,0);
+\draw[->] (0,-2.4) -- (0,2.4);
+\foreach \k in {-1,1} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-2,-1,1,2} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\begin{scope}[shift={(0,0)},rotate=-60]
+\draw[red,thick] (0,0) ellipse (1.41421 and 0.63246);
+\draw[dashdotted] (-2.2,0) -- (2.2,0);
+\draw[dashdotted] (0,-1.5) -- (0,1.5);
+\draw[blue] (1.58114,-1.4) -- (1.58114,1.4);
+\draw[blue] (-1.58114,-1.4) -- (-1.58114,1.4);
+\fill (1.26491,0) circle (1.5pt);
+\fill (-1.26491,0) circle (1.5pt);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+}
+}

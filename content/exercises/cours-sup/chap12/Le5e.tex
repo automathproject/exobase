@@ -1,0 +1,48 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.61, p. 506
+\uuid{Le5e}
+\titre{Convexité de ln(1 + exp x) et inégalité sur des produits}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Fonctions convexes}
+\theme{convexité, inégalité de Jensen, moyenne géométrique}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.convexite.a, mpsi-mp2i.convexite.b, pcsi.derivabilite.e}
+
+\contenu{
+\begin{enumerate}
+\item \question{Montrer que la fonction définie sur $\mathbb{R}$ par $f(x)=\ln\left(1+e^x\right)$ est convexe.}
+\reponse{
+La fonction $f$ est deux fois dérivable sur $\mathbb{R}$ et pour tout $x\in\mathbb{R}$,
+\[
+\begin{aligned}
+f'(x) & =\frac{e^x}{1+e^x}\\
+f''(x) & =\frac{e^x}{\left(1+e^x\right)^2}\geqslant0
+\end{aligned}
+\]
+Donc la fonction $f$ est convexe sur $\mathbb{R}$.
+}
+
+\item \question{
+En déduire que
+\[
+\forall n\in\mathbb{N}^*,\quad\forall(x_1,\dots,x_n)\in\left]0,+\infty\right[^n,\quad1+\left(\prod_{k=1}^nx_k\right)^{1/n}\leqslant\prod_{k=1}^n\left(1+x_k\right)^{1/n}.
+\]
+}
+\reponse{
+Soit $n\in\mathbb{N}^*$ et $(x_1,\dots,x_n)\in\left]0,+\infty\right[^n$. Définissons $(y_1,\dots,y_n)\in\mathbb{R}^n$, par $y_i=\ln(x_i)$ pour tout $i\in\llbracket1,n\rrbracket$ (d'où
+$e^{y_i}=x_i$). En écrivant l'inégalité de convexité généralisée
+\[
+f\left(\frac{y_1+\dots+y_n}{n}\right)\leqslant\frac{f(y_1)+\dots+f(y_n)}{n}
+\]
+on trouve
+\[
+\ln\left(1+e^{\frac{y_1+\dots+y_n}{n}}\right)\leqslant\frac{1}{n}\ln\left(1+e^{y_1}\right)+\dots+\frac{1}{n}\ln\left(1+e^{y_n}\right).
+\]
+En prenant l'exponentielle, qui est croissante sur son domaine de définition, on trouve l'inégalité souhaitée.
+}
+\end{enumerate}
+}

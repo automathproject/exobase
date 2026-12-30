@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 4.24, p. 190
+\uuid{d8Ou}
+\titre{Une relation entre arcsin √x et arcsin(2x−1)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonctions circulaires et hyperboliques inverses}
+\sousChapitre{Fonctions circulaires inverses}
+\theme{arcsinus, fonction de dérivée nulle, trigonométrie}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.b, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.c, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d}
+
+\contenu{
+\question{
+Montrer que
+\[
+\forall x\in[0,1],\quad\arcsin\sqrt{x}=\frac{\pi}{4}+\frac{1}{2}\arcsin(2x-1)
+\]
+Retrouver ensuite ce résultat par la trigonométrie.
+}
+\indication{On pourra poser $x=\sin^2u$.}
+\reponse{
+Soit $f(x)=\arcsin\sqrt{x}-\dfrac{1}{2}\arcsin(2x-1)$. $f$ est bien définie sur $[0,1]$ car $-1\leqslant2x-1\leqslant1$. Elle
+est continue sur $[0,1]$, dérivable sur $\left]0,1\right[$ et
+\[
+f'(x)=\frac{1}{\sqrt{1-x}}\frac{1}{2\sqrt{x}}-\frac{1}{\sqrt{1-(2x-1)^2}}=\frac{1}{2\sqrt{x-x^2}}-\frac{1}{\sqrt{4x-4x^2}}=0
+\]
+Cette fonction est donc constante sur l'intervalle $[0,1]$. En faisant $x=0$, on trouve que $f(0)=\dfrac{\pi}{4}$.
+
+On retrouve ce résultat car on peut poser $x=\sin^2u$ lorsque $x\in[0,1]$, avec $u\in\left[0,\frac{\pi}{2}\right]$. Alors
+\[
+\arcsin(2x-1)=\arcsin(-\cos2u)=-\arcsin(\cos2u)=\arccos(\cos2u)-\frac{\pi}{2}=2u-\frac{\pi}{2}
+\]
+et $\arcsin\sqrt{x}=\arcsin\sin u=u$.
+}
+}

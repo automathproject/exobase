@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.32, p. 620
+\uuid{15wb}
+\titre{Branches infinies de x arctan(x/(x − 1))}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\theme{branche infinie, asymptote, développement asymptotique, arctangente}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.analyse-asymptotique.d, pcsi.analyse-asymptotique.d}
+
+\contenu{
+\texte{Étudier les branches infinies de la courbe}
+\question{
+\[
+y=x\arctan\left(\frac{x}{x-1}\right)
+\]
+}
+\reponse{
+Introduisons la fonction $f:x\longmapsto x\arctan\left(\dfrac{x}{x-1}\right)$. Elle est définie sur $\mathbb{R}\setminus\{1\}$.
+
+Quand $x\to1^+$, $\dfrac{x}{x-1}\to+\infty$ donc $f(x)\xrightarrow[x\to1^+]{}\dfrac{\pi}{2}$ ; de même $f(x)\xrightarrow[x\to1^-]{}-\dfrac{\pi}{2}$. La courbe n'a donc pas de branche infinie en $1$.
+
+On vérifie facilement que $\lim_{+\infty}f=+\infty$. Étudions la branche infinie quand $x\to+\infty$. À cette fin, formons un développement asymptotique de $f$ en posant $X=1/x$. On obtient :
+\[
+f\left(\frac{1}{X}\right)=\frac{1}{X}\arctan\frac{1}{1-X}=\frac{\pi}{4X}+\frac{1}{2}+\frac{X}{4}+\underset{X\to0}{o}\left(X\right)\quad\text{ou encore}\quad f(x)=\frac{\pi}{4}x+\frac{1}{2}+\frac{1}{4x}+\underset{x\to+\infty}{o}\left(\frac{1}{x}\right).
+\]
+On en déduit que la droite d'équation $y=\dfrac{\pi}{4}x+\dfrac{1}{2}$ est asymptote à la courbe en $+\infty$ et que la courbe est située au-dessus. Le même développement est valable en $-\infty$ : la droite est aussi asymptote à la courbe en $-\infty$, et la courbe est située en dessous.
+}
+}

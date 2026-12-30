@@ -1,0 +1,49 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.92, p. 576
+\uuid{OoNM}
+\titre{Suite des intégrales de x² fois une puissance de ln x}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Autre}
+\theme{intégrale, suite monotone, intégration par parties, équivalent}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\texte{On considère la suite de terme général $I_n=\displaystyle\int_1^ex^2\left(\ln x\right)^n\,\mathrm{d}x$ où $n\in\mathbb{N}^*$.}
+\begin{enumerate}
+\item \question{Étudier la monotonie de $(I_n)$.}
+\reponse{
+Pour tout $n\in\mathbb{N}^*$ et $x\in[1,e]$, $\ln x\in[0,1]$ et $x^2\ln^{n+1}x\leqslant x^2\ln^nx$. On passe à l'intégrale et cette inégalité amène $I_{n+1}\leqslant I_n$. $(I_n)$ est donc
+décroissante.
+}
+
+\item \question{En déduire que $(I_n)$ est convergente.}
+\reponse{
+Comme, pour tout $n\in\mathbb{N}^*$, $x\longmapsto x^2\ln^nx$ est positive sur $[1,e]$, la suite $(I_n)$ est positive. Elle est donc minorée par $0$ et on a montré qu'elle est décroissante. D'après
+le théorème de la limite monotone, elle est convergente et sa limite est positive ou nulle.
+}
+
+\item \question{Trouver une relation de récurrence entre $I_{n+1}$ et $I_n$.}
+\reponse{
+On effectue une intégration par parties, on montre que pour tout $n\in\mathbb{N}^*$ :
+\[
+\begin{aligned}
+I_{n+1} & =\int_1^ex^2\ln^{n+1}x\,\mathrm{d}x\\
+& =\left[\frac{x^3}{3}\ln^{n+1}x\right]_1^e-\int_1^e(n+1)\frac{x^3}{3}\frac{\ln^nx}{x}\,\mathrm{d}x\\
+& =\frac{1}{3}\left(e^3-(n+1)I_n\right)
+\end{aligned}
+\]
+}
+
+\item \question{En déduire la limite de $(I_n)$ ainsi qu'un équivalent simple de $I_n$.}
+\reponse{
+On sait que $(I_n)$ admet une limite $\ell\geqslant0$. Supposons que $\ell\neq0$. Alors, en passant à la limite dans la relation de récurrence, on obtient une contradiction, car
+$(n+1)I_n\xrightarrow[n\to+\infty]{}+\infty$. Donc $\ell=0$. Toujours d'après la relation de récurrence, pour tout $n\in\mathbb{N}^*$, on a : $I_n=\dfrac{1}{n+1}\left(e^3-3I_{n+1}\right)$. Comme
+$I_{n+1}\xrightarrow[n\to+\infty]{}0$, il vient : $\boxed{I_n\underset{n\to+\infty}{\sim}\dfrac{e^3}{n+1}}$.
+}
+\end{enumerate}
+}

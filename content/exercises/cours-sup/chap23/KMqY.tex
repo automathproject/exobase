@@ -1,0 +1,31 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.95, p. 878
+\uuid{KMqY}
+\titre{Inversibilité d'un projecteur décalé}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Morphismes particuliers}
+\theme{projecteur, automorphisme, polynôme annulateur, sous-espaces supplémentaires}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b}
+
+\contenu{
+\question{Soit un projecteur $p$ d'un $\mathbb{K}$-espace vectoriel $E$. Montrer que
+\[
+\forall\lambda\in\mathbb{K}\setminus\{0,1\},\quad p-\lambda\,\mathrm{id}\in\mathrm{GL}(E)
+\]
+}
+\indication{On fera deux démonstrations. Pour la première, utiliser la relation polynomiale $p\circ p=p$. Pour la deuxième, écrire que $E=\operatorname{Ker} p\oplus\operatorname{Im} p$, et résoudre l'équation $(p-\lambda\,\mathrm{id})(x)=y$, en décomposant sur $\operatorname{Ker} p$ et $\operatorname{Im} p$ les vecteurs $x$ et $y$.}
+\reponse{
+\textbf{Première démonstration.} On a $p\circ p=p$, donc $p^2-p=0$, et alors $(p-\lambda\,\mathrm{id})\circ(p+(\lambda-1)\mathrm{id})+\lambda(\lambda-1)\mathrm{id}=0$ donc si $\lambda\notin\{0,1\}$, on peut écrire
+\[
+(p-\lambda\,\mathrm{id})\circ\left[\frac{-1}{\lambda(\lambda-1)}\left(p+(\lambda-1)\mathrm{id}\right)\right]=\mathrm{id}
+\]
+et, comme ces deux endomorphismes commutent, ceci montre que $(p-\lambda\,\mathrm{id})$ est inversible.
+
+\textbf{Deuxième démonstration.} Soit $y\in E$. On décompose $y=y_1+y_2$ avec $y_1\in\operatorname{Ker} p$ et $y_2\in\operatorname{Im} p$. Soit $x=x_1+x_2\in E$, avec $x_1\in\operatorname{Ker} p$ et $x_2\in\operatorname{Im} p$. Alors $(p-\lambda\,\mathrm{id})(x)=y$ si et seulement si $x_2-\lambda(x_1+x_2)=y_1+y_2$, si et seulement si $-\lambda x_1=y_1$ et $(1-\lambda)x_2=y_2$ (on a utilisé le fait que la somme est directe et donc que la décomposition est unique). On trouve une unique solution $x_1=-\dfrac{1}{\lambda}y_1$ et $x_2=\dfrac{1}{1-\lambda}y_2$, c'est-à-dire qu'il existe un unique antécédent à $y$ par l'application $(p-\lambda\,\mathrm{id})$. Cette application est donc bijective.
+}
+}

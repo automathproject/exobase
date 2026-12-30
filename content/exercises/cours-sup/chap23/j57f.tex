@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.55, p. 866
+\uuid{j57f}
+\titre{Noyau d'un opérateur différentiel}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, noyau, équation différentielle linéaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.applications-lineaires.a, mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.a, pcsi.applications-lineaires.b, ptsi.applications-lineaires.a, ptsi.applications-lineaires.b, mpsi-mp2i.primitives-equations-differentielles.c, pcsi.techniques-calcul-primitives.c, ptsi.techniques-calcul-primitives.c}
+
+\contenu{
+\texte{Soit
+\[
+\varphi:\left\{\begin{array}{ccc}\mathcal{C}^\infty(\mathbb{R},\mathbb{R}) & \longrightarrow & \mathcal{C}^\infty(\mathbb{R},\mathbb{R})\\ f & \longmapsto & f''-2f'+f\end{array}\right.
+\]
+}
+\begin{enumerate}
+\item \question{Prouver que $\varphi$ est un endomorphisme.}
+\reponse{
+Soient $\alpha,\beta\in\mathbb{R}$, $f,g\in\mathcal{C}^\infty(\mathbb{R},\mathbb{R})$. Utilisant la linéarité de la dérivation :
+\[
+\begin{aligned}
+\varphi(\alpha f+\beta g)&=(\alpha f+\beta g)''-2(\alpha f+\beta g)'+(\alpha f+\beta g)\\
+&=\alpha(f''-2f'+f)+\beta(g''-2g'+g)=\alpha\varphi(f)+\beta\varphi(g).
+\end{aligned}
+\]
+$\varphi$ est bien linéaire.
+}
+\item \question{Calculer $\operatorname{Ker}\varphi$.}
+\reponse{
+Soit $f\in\mathcal{C}^\infty(\mathbb{R},\mathbb{R})$. $f\in\operatorname{Ker}\varphi$ si et seulement si $f''-2f'+f=0$. En appliquant le théorème de résolution des équations différentielles linéaires du second ordre à coefficients constants, on obtient : $\operatorname{Ker}\varphi=\operatorname{Vect}\left(t\mapsto te^t,t\mapsto e^t\right)$.
+}
+\item \question{$\varphi$ est-elle injective ?}
+\reponse{Il est alors clair que $\varphi$ n'est pas injective.}
+\end{enumerate}
+}

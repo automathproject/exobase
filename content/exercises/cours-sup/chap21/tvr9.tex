@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.4, p. 774
+% Mise à jour : édition du 2 juillet 2013, exercice 21.4, p. 800
+\uuid{tvr9}
+\titre{Somme des k(n − k) par les polynômes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Définition, degré, produit}
+\theme{polynômes, dérivation, somme des carrés}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a, mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d}
+
+\contenu{
+\question{Calculer $S=(n-1)+(n-2)\times2+\cdots+2(n-2)+(n-1)$.}
+\indication{On pourra proposer deux solutions : une première par un calcul direct, une seconde en s'intéressant au polynôme $P=\displaystyle\sum_{k=0}^nX^k$ et plus précisément à $\left(P'\right)^2$ et à la dérivée seconde de $P^2$.}
+\reponse{
+\textbf{Première méthode.} Tout d'abord un calcul sans malice :
+\[
+\begin{aligned}
+S&=\sum_{k=1}^nk(n-k)=n\sum_{k=1}^nk-\sum_{k=1}^nk^2=n\frac{n(n+1)}{2}-\frac{n(n+1)(2n+1)}{6}\\
+&=\frac{n(n+1)}{6}\left[3n-2n-1\right]=\frac{n(n+1)(n-1)}{6}.
+\end{aligned}
+\]
+Mais où sont les polynômes ?
+
+\textbf{Seconde méthode.} Soit $P=\displaystyle\sum_{k=0}^nX^k$, on a $P'=\displaystyle\sum_{k=1}^nkX^{k-1}$ et $P''=\displaystyle\sum_{k=2}^nk(k-1)X^{k-2}$. $S$ est le coefficient de $X^{n-2}$ dans le polynôme $\left(P'\right)^2$. Par ailleurs, $\left(P^2\right)'=2PP'$ et $\left(P^2\right)''=2P'^2+2PP''$.
+
+Le coefficient de $X^n$ dans $P^2$ est $n+1$. En dérivant deux fois, le coefficient de $X^{n-2}$ dans $\left(P^2\right)''$ est $(n+1)n(n-1)$. D'autre part, le coefficient de $X^{n-2}$ dans $PP''$ est
+\[
+\sum_{k=2}^nk(k-1)=\sum_{k=1}^nk^2-\sum_{k=1}^nk=\frac{n(n+1)(2n+1)}{6}-\frac{n(n+1)}{2}=\frac{(n+1)n(n-1)}{3}.
+\]
+On en déduit $2S=(n+1)n(n-1)-\dfrac{2(n+1)n(n-1)}{3}=\dfrac{(n+1)n(n-1)}{3}$. On retrouve bien le même résultat.
+}
+}

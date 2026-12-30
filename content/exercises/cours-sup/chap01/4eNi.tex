@@ -1,0 +1,57 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 1.40, p. 57
+\uuid{4eNi}
+\titre{Trois triangles équilatéraux inscrits dans un cercle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Géométrie}
+\theme{triangle équilatéral, milieu, rotation, racines cubiques de l'unité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-complexes.f, pcsi.nombres-complexes.f, ptsi.nombres-complexes.f, mpsi-mp2i.nombres-complexes.h, pcsi.nombres-complexes.h, ptsi.nombres-complexes.h}
+
+\contenu{
+\texte{
+Dans le plan muni d'un repère orthonormé direct $(O,\overrightarrow{i},\overrightarrow{j})$, on considère un cercle de
+centre $O$ sur lequel on place, dans le sens trigonométrique direct, $6$ points distincts $A,B,C,D,E$ et $F$ de façon à ce
+que les triangles $OAB$, $OCD$ et $OEF$ soient équilatéraux. On note $M,N$ et $P$ les milieux respectifs de $[BC]$,
+$[DE]$ et $[FA]$. On veut montrer que $MNP$ est équilatéral.
+}
+\begin{enumerate}
+\item \question{Effectuer un dessin à la règle et au compas.}
+
+\item \question{On note $z$, $z'$ et $z''$ les affixes respectives de $A,C$ et $E$. Donner les affixes $z_B$, $z_D$ et $z_F$ des points $B$, $D$ et $F$ en fonction de $z$, $z'$ et $z''$.}
+\reponse{
+Le triangle $OAB$ est équilatéral. Par conséquent, $\boxed{z_B=e^{i\frac{\pi}{3}}z}$. De même, on montre que
+$\boxed{z_D=e^{i\frac{\pi}{3}}z'}$ et $\boxed{z_F=e^{i\frac{\pi}{3}}z''}$.
+}
+
+\item \question{Donner les affixes $z_M$, $z_N$ et $z_P$ des points $M,N$ et $P$ en fonction de $z$, $z'$ et $z''$.}
+\reponse{
+Comme $M$ est le milieu de $[BC]$, $z_M=\frac{z_B+z_C}{2}=\boxed{\frac{e^{i\frac{\pi}{3}}z+z'}{2}}$. De même, on montre
+que : $z_N=\boxed{\frac{e^{i\frac{\pi}{3}}z'+z''}{2}}$ et que $z_P=\boxed{\frac{e^{i\frac{\pi}{3}}z''+z}{2}}$.
+}
+
+\item \question{Conclure (on pourra utiliser le fait qu'un triangle dont les sommets ont pour affixes $a$, $b$ et $c$ est équilatéral si et seulement si $j$ ou $j^2$ est racine du polynôme $aX^2+bX+c$).}
+\reponse{
+On utilise le critère rappelé dans l'énoncé, avec le polynôme $z_PX^2+z_NX+z_M$. Pour montrer que $MNP$ est équilatéral, il suffit de montrer que
+$z_M+jz_N+j^2z_P=0$. On a :
+\[
+\begin{aligned}
+z_M+jz_N+j^2z_P & =\frac{1}{2}\left(e^{i\frac{\pi}{3}}z+z'+j\left(e^{i\frac{\pi}{3}}z'+z''\right)+j^2\left(e^{i\frac{\pi}{3}}z''+z\right)\right)\\
+& =\frac{1}{2}\left(\underbrace{\left(e^{i\frac{\pi}{3}}+j^2\right)}_{\alpha}z+\underbrace{\left(1+je^{i\frac{\pi}{3}}\right)}_{\beta}z'+\underbrace{\left(j+j^2e^{i\frac{\pi}{3}}\right)}_{\gamma}z''\right)
+\end{aligned}
+\]
+mais
+\begin{itemize}
+\item $j^2=-(1+j)=-e^{i\frac{\pi}{3}}$ donc $\alpha=0$.
+\item $je^{i\frac{\pi}{3}}=j(1+j)=j+j^2=-1$ donc $\beta=0$.
+\item $j^2e^{i\frac{\pi}{3}}=j^2(1+j)=j^2+1=-j$ donc $\gamma=0$.
+\end{itemize}
+ce qui prouve le résultat.
+}
+\end{enumerate}
+}

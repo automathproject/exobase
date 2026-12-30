@@ -1,0 +1,65 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 7.17, p. 292
+\uuid{dj9r}
+\titre{Réduction d'une conique : ellipse d'axes parallèles aux axes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Conique}
+\sousChapitre{Ellipse}
+\theme{conique, ellipse, changement de repère, foyer, directrice, excentricité}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{pt.courbes-implicites-plan.b}
+
+\contenu{
+\question{
+On considère la courbe $\mathscr{E}$ d'équation :
+\[
+x^2+4y^2+4x-8y+4=0
+\]
+Déterminer sa nature et préciser ses éléments géométriques.
+}
+\reponse{
+Le discriminant de la courbe vaut $4$. La courbe est donc une ellipse ou est réduite à un point ou vide. On effectue un changement
+d'origine du repère défini par les formules
+\[
+\begin{cases}
+x & =X+\alpha\\
+y & =Y+\beta
+\end{cases}
+\]
+pour éliminer les termes en $x$ et $y$. On choisit à cette fin $\alpha$ et $\beta$ avec
+\[
+\begin{cases}
+2\alpha+4 & =0\\
+8\beta-8 & =0
+\end{cases}
+\]
+c'est-à-dire $\alpha=-2$ et $\beta=1$. L'origine du nouveau repère est $\Omega(-2,1)$ et dans ce nouveau repère l'équation devient
+\[
+\frac{X^2}{4}+Y^2=1
+\]
+On reconnaît l'équation d'une ellipse de centre $\Omega$ et de demi-axes $a=2$ et $b=1$. Dans les nouvelles coordonnées, les foyers sont
+$F(c,0)$ et $F'(-c,0)$ avec $c=\sqrt{a^2-b^2}=\sqrt{3}$. Les directrices $\mathscr{D}$ et $\mathscr{D}'$ admettent comme équations
+respectives : $X=a^2/c$ et $X=-a^2/c$ avec $a^2/c=4\sqrt{3}/3$. Enfin l'excentricité de l'ellipse est $e=c/a=\sqrt{3}/2$.
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=1.2]
+\draw[->] (-5,0) -- (1.2,0);
+\draw[->] (0,-1) -- (0,3);
+\foreach \k in {-4,-3,-2,-1} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {1,2} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\begin{scope}[shift={(-2,1)},rotate=0]
+\draw[red,thick] (0,0) ellipse (2 and 1);
+\draw[dashdotted] (-2.7,0) -- (2.7,0);
+\draw[dashdotted] (0,-1.7) -- (0,1.7);
+\draw[blue] (2.3094,-1.6) -- (2.3094,1.6);
+\draw[blue] (-2.3094,-1.6) -- (-2.3094,1.6);
+\fill (1.7321,0) circle (1.5pt);
+\fill (-1.7321,0) circle (1.5pt);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+}
+}

@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 24.100, p. 958
+\uuid{OOPw}
+\titre{Instabilité numérique d'une récurrence linéaire}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suite définie par une relation de récurrence}
+\theme{suite récurrente linéaire, erreur d'arrondi, programmation}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g}
+
+\contenu{
+\texte{Programmer la suite définie par $u_0=1$, $u_1=\dfrac{1-\sqrt{5}}{2}$ et, pour tout $n\in\mathbb{N}$, $u_{n+2}=u_{n+1}+u_n$.}
+\begin{enumerate}
+\item \question{Que valent $u_{20}$, $u_{50}$, $u_{100}$ ?}
+\reponse{En calculant en double précision, on trouve par exemple comme valeurs approchées $u_{20}\simeq6{,}61\times10^{-5}$, $u_{50}\simeq-6{,}8\times10^{-7}$ et $u_{100}\simeq-19242$.}
+\item \question{Trouvez-vous les mêmes résultats que votre voisin ?}
+\reponse{Pour des raisons qui apparaîtront plus tard, il n'y a pas de raison de trouver la même chose pour $u_{50}$ et $u_{100}$, sauf à travailler avec le même logiciel sur le même type de matériel.}
+\item \question{Démontrer que pour tout $n\in\mathbb{N}$, $u_n=u_1^n$.}
+\reponse{Le réel $u_1$ est racine de $X^2-X-1$, donc $u_1^{n+2}=u_1^{n+1}+u_1^n$. Les deux suites $(u_n)$ et $\left(u_1^n\right)$ vérifient la même relation de récurrence d'ordre $2$ et coïncident sur les deux premiers termes. Elles sont donc égales.}
+\item \question{Les résultats sont-ils en accord avec ceux des questions précédentes ? Pourquoi ?}
+\reponse{On a $u_{100}=u_1^{100}\simeq1{,}26\times10^{-21}$, à comparer avec $-19242$ trouvé précédemment. Nous sommes ici en présence d'un cas où les accumulations d'erreurs d'arrondis provoquent à coup sûr ce phénomène.
+
+Les suites solutions de $u_{n+2}=u_{n+1}+u_n$ sont de la forme $ar_1^n+br_2^n$, avec $r_1=\dfrac{1-\sqrt{5}}{2}$ et $r_2=\dfrac{1+\sqrt{5}}{2}$, où $a$ et $b$ sont déterminés par les conditions initiales $u_0$ et $u_1$. Une petite erreur sur $u_0$ et $u_1$ entraîne une petite erreur sur $a$ et $b$. Mais cette erreur sur $b$ fait que $b$ se retrouve non nul, ici en l'occurrence strictement négatif, au lieu d'être nul et, de ce fait, comme $r_2>1$, la suite programmée tend vers $-\infty$. De fait, dès que l'on trouve deux termes consécutifs de la suite qui sont de même signe, la suite va tendre vers $-\infty$ (ou $+\infty$).}
+\end{enumerate}
+}

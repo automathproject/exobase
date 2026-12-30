@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.27, p. 492
+\uuid{AD0o}
+\titre{Somme des carrés des coefficients binomiaux par dérivation}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Calculs}
+\theme{dérivée n-ième, formule de Leibniz, coefficients binomiaux, coefficient dominant}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.derivabilite.d, pcsi.derivabilite.d, ptsi.derivabilite.d}
+
+\contenu{
+\question{
+Soit la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=x^n(1-x)^n$. Calculer sa dérivée $n$-ième et en déduire la valeur de la somme :
+\[
+S_n=\sum_{k=0}^n\binom{n}{k}^2
+\]
+}
+\reponse{
+Posons $g:x\longmapsto x^n$ et $h:x\longmapsto(1-x)^n$. Rappelons que pour tout $k\in\llbracket0,n\rrbracket$, $g^{(k)}(x)=\dfrac{n!}{(n-k)!}x^{n-k}$. On en déduit que pour tout
+$k\in\llbracket0,n\rrbracket$, $g^{(n-k)}(x)=\dfrac{n!}{k!}x^k$ et que $h^{(k)}(x)=(-1)^k\dfrac{n!}{(n-k)!}(1-x)^{n-k}$. En utilisant la formule de Leibniz, on trouve alors que :
+\[
+\begin{aligned}
+f^{(n)}(x) & =\sum_{k=0}^n\binom{n}{k}g^{(n-k)}(x)h^{(k)}(x)=\sum_{k=0}^n(-1)^k\binom{n}{k}\frac{n!}{k!}\frac{n!}{(n-k)!}x^k(1-x)^{n-k}\\
+& =n!\sum_{k=0}^n(-1)^k\binom{n}{k}^2x^k(1-x)^{n-k}
+\end{aligned}
+\]
+Remarquons que $f^{(n)}$ est un polynôme de degré $n$. Le coefficient de son terme dominant est :
+\[
+n!\sum_{k=0}^n\binom{n}{k}^2(-1)^k(-1)^{n-k}=(-1)^nn!\sum_{k=0}^n\binom{n}{k}^2=(-1)^nn!S_n
+\]
+Comme la fonction $f$ est une fonction polynomiale de degré $(2n)$ et de coefficient dominant $(-1)^n$, en la dérivant $n$ fois, le coefficient de $x^n$ dans $f^{(n)}(x)$ vaut aussi
+\[
+(-1)^n(2n)(2n-1)\dots(n+1)=(-1)^n\frac{(2n)!}{n!}
+\]
+On en déduit que $\boxed{S_n=\dbinom{2n}{n}}$.
+}
+}

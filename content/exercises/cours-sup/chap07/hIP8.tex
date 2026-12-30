@@ -1,0 +1,91 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 7.11, p. 288
+\uuid{hIP8}
+\titre{Cordes d'une ellipse tangentes à une ellipse homothétique}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Conique}
+\sousChapitre{Ellipse}
+\theme{ellipse, tangente, corde, paramétrage, trigonométrie}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{pt.courbes-implicites-plan.b}
+
+\contenu{
+\texte{
+On considère, dans le plan rapporté à un repère orthonormal, deux ellipses :
+\[
+\begin{aligned}
+\mathscr{E}:\ & \frac{x^2}{4a^2}+\frac{y^2}{4b^2}=1\\
+\mathscr{E}':\ & \frac{x^2}{a^2}+\frac{y^2}{b^2}=1
+\end{aligned}
+\]
+}
+\begin{enumerate}
+\item \question{
+On considère une droite $\mathscr{D}$ d'équation $ux+vy+w=0$. Écrire une condition nécessaire et suffisante pour que $\mathscr{D}$ soit
+tangente à $\mathscr{E}'$.
+}
+\reponse{
+Si la droite $\mathscr{D}$ est tangente à l'ellipse, il existe un point $M_0\left|\begin{matrix}x_0\\y_0\end{matrix}\right.$ de l'ellipse tel que la droite $\mathscr{D}$ soit
+la droite d'équation
+\[
+\frac{xx_0}{a^2}+\frac{yy_0}{b^2}=1
+\]
+Les deux équations cartésiennes de droite sont proportionnelles, donc $w\neq0$ et on doit avoir
+\[
+x_0=-\frac{a^2u}{w}\qquad y_0=-\frac{b^2v}{w}
+\]
+et comme le point $M_0$ est sur l'ellipse, une condition nécessaire est que
+\[
+a^2u^2+b^2v^2=w^2
+\]
+Réciproquement, si cette condition est vérifiée, alors $w\neq0$ et il suffit de poser $x_0=-a^2u/w$ et $y_0=-b^2v/w$, de vérifier que ce
+point appartient à l'ellipse, et que la tangente à l'ellipse en ce point est la droite $\mathscr{D}$.
+}
+
+\item \question{
+On décide de paramétrer l'ellipse $\mathscr{E}$. On considère alors deux points distincts de $\mathscr{E}$, $P(\theta)$ et $Q(\alpha)$, de
+paramètres $\theta$ et $\alpha$. Trouver une relation entre $\theta$ et $\alpha$ pour que la droite $(PQ)$ soit tangente à l'ellipse
+$\mathscr{E}'$.
+}
+\reponse{
+Paramétrons l'ellipse :
+\[
+\begin{cases}
+x=2a\cos\theta\\
+y=2b\sin\theta
+\end{cases}
+\]
+Soit $P\left|\begin{matrix}2a\cos\theta\\2b\sin\theta\end{matrix}\right.$ et $Q\left|\begin{matrix}2a\cos\alpha\\2b\sin\alpha\end{matrix}\right.$ deux points de l'ellipse $\mathscr{E}$. La droite passant par ces
+deux points a pour équation cartésienne
+\[
+\begin{vmatrix}X-2a\cos\theta & 2a(\cos\alpha-\cos\theta)\\ Y-2b\sin\theta & 2b(\sin\alpha-\sin\theta)\end{vmatrix}=0
+\]
+Mais en utilisant la trigonométrie, puisque
+\[
+\cos\alpha-\cos\theta=-2\sin\left((\alpha+\theta)/2\right)\sin\left((\alpha-\theta)/2\right)
+\]
+et que
+\[
+\sin\alpha-\sin\theta=2\sin\left((\alpha-\theta)/2\right)\cos\left((\alpha+\theta)/2\right)
+\]
+on trouve en développant ce déterminant et en simplifiant par $4\sin\left((\alpha-\theta)/2\right)\neq0$
+\[
+b\cos\left(\tfrac{\alpha+\theta}{2}\right)X+a\sin\left(\tfrac{\alpha+\theta}{2}\right)Y-2ab\left(\cos\left(\tfrac{\alpha+\theta}{2}\right)\cos\theta+\sin\left(\tfrac{\alpha+\theta}{2}\right)\sin\theta\right)=0
+\]
+où la dernière parenthèse vaut $\cos\left((\alpha-\theta)/2\right)$. La condition pour que cette droite soit tangente à la petite ellipse
+s'écrit alors
+\[
+a^2b^2\cos^2\left((\alpha+\theta)/2\right)+a^2b^2\sin^2\left((\alpha+\theta)/2\right)=4a^2b^2\cos^2\left((\alpha-\theta)/2\right)
+\]
+et après simplifications, on trouve que
+\[
+\left|\cos\left((\alpha-\theta)/2\right)\right|=1/2
+\]
+Donc $\alpha=\theta+2\pi/3+2k\pi$ ou alors $\alpha=\theta-2\pi/3+2k\pi$, avec $k\in\mathbb{Z}$.
+}
+\end{enumerate}
+}

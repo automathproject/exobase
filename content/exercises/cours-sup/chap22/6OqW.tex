@@ -1,0 +1,81 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.48, p. 825
+\uuid{6OqW}
+\titre{Méthode de Ramanujan pour un système polynomial}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Fraction rationnelle}
+\theme{système non linéaire, développement limité, décomposition en éléments simples, nombre complexe j}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b}
+
+\contenu{
+\texte{Méthode de Ramanujan pour résoudre le système suivant :
+\[
+\sum_{k=1}^nx_ky_k^p=a_p\qquad p\in\{0,\dots,2n-1\}
+\]
+des $2n$ inconnues $(x_k)_{1\leqslant k\leqslant n}$ et $(y_k)_{1\leqslant k\leqslant n}$.
+\begin{itemize}
+\item On considère $\varphi(u)=\dfrac{x_1}{1-uy_1}+\cdots+\dfrac{x_n}{1-uy_n}$.
+\item Son développement limité à l'ordre $2n-1$ en zéro est $\varphi(u)=a_0+a_1u+\cdots+a_{2n-1}u^{2n-1}+o(u^{2n-1})$.
+\item On réduit $\varphi$ au même dénominateur : $\varphi(u)=\dfrac{A_1+A_2u+\cdots+A_nu^{n-1}}{1+B_1u+\cdots+B_nu^n}$. D'où
+\[
+\left(1+B_1u+\cdots+B_nu^n\right)\left(a_0+\cdots+a_{2n-1}u^{2n-1}+o(u^{2n-1})\right)=A_1+\cdots+A_nu^{n-1}.
+\]
+\item On résout un système pour trouver les $B_k$ puis les $A_k$. On a donc enfin l'expression de $\varphi$.
+\item On décompose $\varphi$ en éléments simples. Dans le cas où $\varphi$ ainsi obtenue n'admet que des pôles simples on obtient l'unique $2n$-uplet solution du système (à l'ordre près des couples $(x_k,y_k)$).
+\end{itemize}
+}
+\question{Application : résoudre dans $\mathbb{C}$
+\[
+\left\{\begin{aligned}
+x+y+z+t&=2\\
+px+qy+rz+st&=1\\
+p^2x+q^2y+r^2z+s^2t&=7\\
+p^3x+q^3y+r^3z+s^3t&=-2\\
+p^4x+q^4y+r^4z+s^4t&=15\\
+p^5x+q^5y+r^5z+s^5t&=-23\\
+p^6x+q^6y+r^6z+s^6t&=50\\
+p^7x+q^7y+r^7z+s^7t&=-95
+\end{aligned}\right.
+\]
+}
+\reponse{
+On écrit a priori la fraction
+\[
+\varphi(u)=\frac{A_1+A_2u+A_3u^2+A_4u^3}{1+B_1u+B_2u^2+B_3u^3+B_4u^4}=2+u+7u^2-2u^3+15u^4-23u^5+50u^6-95u^7+o(u^7).
+\]
+En multipliant par le dénominateur et en identifiant les coefficients, on obtient :
+\[
+\left\{\begin{aligned}
+A_1&=2\\
+A_2&=1+2B_1\\
+A_3&=7+B_1+2B_2\\
+A_4&=-2+7B_1+B_2+2B_3
+\end{aligned}\right.
+\qquad
+\left\{\begin{aligned}
+-2B_1+7B_2+B_3+2B_4&=-15\\
+15B_1-2B_2+7B_3+B_4&=23\\
+-23B_1+15B_2-2B_3+7B_4&=-50\\
+50B_1-23B_2+15B_3-2B_4&=95
+\end{aligned}\right.
+\]
+La résolution du deuxième système fournit : $B_1=0$, $B_2=-2$, $B_3=3$, $B_4=-2$. Le premier système fournit ensuite $A_1=2$, $A_2=1$, $A_3=3$, $A_4=2$. On obtient donc $\varphi(u)=\dfrac{2+u+3u^2+2u^3}{1-2u^2+3u^3-2u^4}$. Au dénominateur $1$ et $-1/2$ sont des racines (plus ou moins) évidentes et $1-2u^2+3u^3-2u^4=-2(u-1)\left(u+\frac{1}{2}\right)(u^2-u+1)$. Donc $\varphi(u)=\dfrac{a}{u-1}+\dfrac{b}{u+\frac{1}{2}}+\dfrac{c}{u+j}+\dfrac{d}{u+j^2}$. On trouve alors $a=-\dfrac{8}{3}$, $b=\dfrac{8}{21}$,
+\[
+c=\frac{2-j+3j^2-2}{-2(-j-1)\left(-j+\frac{1}{2}\right)(-j+j^2)}=\frac{-3-4j}{-1-5j}=\frac{8-11j}{21},\qquad d=\overline{c}=\frac{8-11j^2}{21}.
+\]
+Comme $\dfrac{c}{u+j}=\dfrac{c/j}{1+j^2u}$, on trouve alors
+\[
+x=\frac{8}{3},\quad y=\frac{16}{21},\quad z=\frac{1}{j}\,\frac{8-11j}{21}=\frac{-11+8j^2}{21},\quad t=\frac{-11+8j}{21},
+\]
+\[
+p=1,\quad q=-2,\quad r=-j^2,\quad s=-j
+\]
+ou toute permutation des lettres $(x,y,z,t)$ avec la permutation correspondante des lettres $(p,q,r,s)$.
+}
+}

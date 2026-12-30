@@ -1,0 +1,44 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 5.26, p. 225
+\uuid{dK5L}
+\titre{Raccord en −1 et en 1}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Raccordement de solutions}
+\theme{raccordement de solutions, équation différentielle linéaire du premier ordre, variation de la constante}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.b, pcsi.techniques-calcul-primitives.b, ptsi.techniques-calcul-primitives.b}
+
+\contenu{
+\question{
+Résoudre l'équation différentielle
+\[
+(E)\quad(x^2-1)y'-xy+3(x-x^3)=0
+\]
+sur un intervalle $I\subset\mathbb{R}$.
+}
+\reponse{
+Soit $I_1=\left]-\infty,-1\right[$, $I_2=\left]-1,1\right[$ et $I_3=\left]1,+\infty\right[$. Sur chacun de ces intervalles,
+l'équation est équivalente à l'équation normalisée
+\[
+(E'):\quad y'-\frac{x}{x^2-1}y=3x
+\]
+L'ensemble des solutions de l'équation homogène associée est
+\[
+\left\{x\mapsto C\sqrt{\left|x^2-1\right|}\mid C\in\mathbb{R}\right\}
+\]
+On recherche ensuite une solution particulière de la forme $y(x)=C(x)\sqrt{\left|x^2-1\right|}$ avec
+$C'(x)=\dfrac{3x}{\sqrt{\left|x^2-1\right|}}$, soit $C(x)=3\displaystyle\int\frac{x}{\sqrt{\varepsilon(x^2-1)}}\,\mathrm{d}x=3\varepsilon\sqrt{\varepsilon(x^2-1)}$
+où $\varepsilon=+1$ sur $I_1$ et $I_3$, $\varepsilon=-1$ sur $I_2$. On trouve $y(x)=3(x^2-1)$ comme solution particulière. Donc
+la solution générale de $(E)$ sur $I_k$ s'écrit
+\[
+y(x)=3(x^2-1)+C\sqrt{\left|x^2-1\right|}
+\]
+Sur un intervalle $I$ contenant $1$ ou $-1$, puisque la fonction $\sqrt{\left|x^2-1\right|}$ n'est pas dérivable en $1$ et
+$-1$, la seule solution de $(E)$ est la fonction $y(x)=3(x^2-1)$.
+}
+}

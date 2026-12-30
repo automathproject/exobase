@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.60, p. 455
+\uuid{tGiR}
+\titre{Suite des puissances d'un quotient de fonctions continues}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : théorie}
+\theme{continuité sur un segment, théorème des bornes, suite géométrique, théorème des gendarmes}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c}
+
+\contenu{
+\question{
+Soient deux fonctions continues $f$ et $g$ sur le segment $[0,1]$ vérifiant :
+\[
+\forall x\in[0,1],\quad0<f(x)<g(x)
+\]
+On considère une suite $(x_n)$ telle que $\forall n\in\mathbb{N}$, $x_n\in[0,1]$ et l'on définit la suite $(a_n)$ par
+\[
+a_n=\left(\frac{f(x_n)}{g(x_n)}\right)^n
+\]
+Déterminer la limite de la suite $(a_n)$.
+}
+\indication{En utilisant le fait que $[0,1]$ est un segment, montrer que $\dfrac{f(x)}{g(x)}\leqslant k<1$ sur $[0,1]$.}
+\reponse{
+La fonction $\varphi(x)=\dfrac{f(x)}{g(x)}$ est continue sur le segment $[0,1]$. Elle est donc bornée et atteint ses bornes sur ce segment : il existe $x_0\in[0,1]$ tel que
+$\displaystyle\sup_{x\in[0,1]}\frac{f(x)}{g(x)}=\frac{f(x_0)}{g(x_0)}=k<1$. Donc
+\[
+\forall x\in[0,1],\quad0<\frac{f(x)}{g(x)}\leqslant k<1
+\]
+Alors $\forall n\in\mathbb{N}$, $0\leqslant a_n\leqslant k^n$ et comme $k<1$, la suite géométrique $(k^n)$ converge vers $0$. D'après le théorème des gendarmes, la suite $(a_n)$ converge vers
+$\boxed{0}$.
+}
+}

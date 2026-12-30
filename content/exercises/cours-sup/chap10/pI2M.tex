@@ -1,0 +1,66 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.68, p. 397
+% Mise à jour : édition du 2 juillet 2013, exercice 10.67, p. 408
+\uuid{pI2M}
+\titre{Limites à l'aide d'équivalents (3)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suites équivalentes, suites négligeables}
+\theme{équivalent, exponentielle, quantité conjuguée, suite géométrique}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c}
+
+\contenu{
+\texte{Utiliser des équivalents ou des croissances comparées pour étudier la convergence des suites suivantes.}
+\begin{enumerate}
+\item \question{$u_n=n^2\left(\sqrt{1-\dfrac{1}{n^2}}-1\right)$}
+\reponse{
+$u_n=n^2\left(\sqrt{1-\dfrac{1}{n^2}}-1\right)=n^2\left(\left(1-\dfrac{1}{n^2}\right)^{\frac{1}{2}}-1\right)\underset{n\to+\infty}{\sim}n^2\times\dfrac{-1}{2n^2}\xrightarrow[n\to+\infty]{}\boxed{-\dfrac{1}{2}}$. On peut aussi utiliser les
+quantités conjuguées.
+}
+
+\item \question{$u_n=\left(\dfrac{n}{n-x}\right)^n$ où $x\in\mathbb{R}$.}
+\reponse{
+La suite est définie à partir d'un certain rang ($n\geqslant E(x)+1$). Écrivons-la sous forme exponentielle :
+\[
+u_n=e^{n\ln\left(\frac{n}{n-x}\right)}=e^{-n\ln\left(\frac{n-x}{n}\right)}=e^{-n\ln\left(1-\frac{x}{n}\right)}
+\]
+Si $x\neq0$, comme $\dfrac{x}{n}\xrightarrow[n\to+\infty]{}0$, on peut utiliser les équivalents classiques et alors $-n\ln\left(1-\dfrac{x}{n}\right)\underset{n\to+\infty}{\sim}x$ et donc $u_n\xrightarrow[n\to+\infty]{}\boxed{e^x}$. Si $x=0$,
+$u_n=1=e^0$ et le résultat est encore vrai.
+}
+
+\item \question{$u_n=\left(1+\dfrac{a}{n}\right)^n$ où $a\in\mathbb{R}$.}
+\reponse{
+$u_n=\left(1+\dfrac{a}{n}\right)^n=e^{n\ln\left(1+\frac{a}{n}\right)}$ mais, si $a\neq0$, $n\ln\left(1+\dfrac{a}{n}\right)\underset{n\to+\infty}{\sim}n\,\dfrac{a}{n}=a$ donc $u_n\xrightarrow[n\to+\infty]{}\boxed{e^a}$ ; le
+résultat est encore vrai si $a=0$.
+}
+
+\item \question{$u_n=\left(\dfrac{2n-1}{2n+1}\right)^n$}
+\reponse{
+Pour tout $n\geqslant1$,
+\[
+u_n=\left(\frac{2n-1}{2n+1}\right)^n=e^{n\ln\frac{2n-1}{2n+1}}=e^{n\ln\left(1-\frac{2}{2n+1}\right)}
+\]
+mais $n\ln\left(1-\dfrac{2}{2n+1}\right)\underset{n\to+\infty}{\sim}-\dfrac{2n}{2n+1}\xrightarrow[n\to+\infty]{}-1$ donc $u_n\xrightarrow[n\to+\infty]{}\boxed{1/e}$.
+}
+
+\item \question{$u_n=\sqrt{n+\sqrt{n+\sqrt{n}}}-\sqrt{n}$}
+\reponse{
+En utilisant les quantités conjuguées, puis en factorisant en haut et en bas par $\sqrt{n}$, on trouve que $\forall n>0$,
+\[
+u_n=\frac{\sqrt{1+\frac{1}{\sqrt{n}}}}{\sqrt{1+\sqrt{\frac{1}{n}+\frac{1}{n^{3/2}}}}+1}\xrightarrow[n\to+\infty]{}\boxed{\frac{1}{2}}
+\]
+}
+
+\item \question{$u_n=\dfrac{2^{n+4}-5^{n+4}}{2^n-5^n}$}
+\reponse{
+$u_n=\dfrac{2^{n+4}-5^{n+4}}{2^n-5^n}=\dfrac{5^{n+4}}{5^n}\,\dfrac{\left(\frac{2}{5}\right)^{n+4}-1}{\left(\frac{2}{5}\right)^n-1}$ mais
+$\left(\left(\dfrac{2}{5}\right)^n\right)$ et $\left(\left(\dfrac{2}{5}\right)^{n+4}\right)$ sont des suites géométriques de raison $\dfrac{2}{5}\in\left]-1,1\right[$ et donc
+elles convergent vers $0$. On obtient alors $u_n\xrightarrow[n\to+\infty]{}\boxed{5^4}$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,52 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 26.14, p. 1038
+\uuid{iMZ3}
+\titre{Deux déterminants proches de Vandermonde}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{déterminant de Vandermonde, polynôme, continuité}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b}
+
+\contenu{
+\texte{Soient $a,b,c,d\in\mathbb{R}$. Calculer les déterminants suivants en utilisant un déterminant de Vandermonde :}
+\begin{enumerate}
+\item \question{$\Delta_1=\begin{vmatrix}1&1&1&1\\a&b&c&d\\a^2&b^2&c^2&d^2\\bcd&acd&abd&abc\end{vmatrix}$}
+\reponse{
+Supposons dans un premier temps que $abcd\neq0$. Alors
+\[
+\begin{aligned}
+\Delta_1&=\frac{1}{abcd}\det(aC_1,bC_2,cC_3,dC_4)=\frac{1}{abcd}\begin{vmatrix}a&b&c&d\\a^2&b^2&c^2&d^2\\a^3&b^3&c^3&d^3\\abcd&abcd&abcd&abcd\end{vmatrix}\\
+&=(-1)^3\begin{vmatrix}1&1&1&1\\a&b&c&d\\a^2&b^2&c^2&d^2\\a^3&b^3&c^3&d^3\end{vmatrix}
+\end{aligned}
+\]
+c'est un Vandermonde et $\Delta_1=-(d-a)(d-b)(d-c)(c-a)(c-b)(b-a)$.
+
+Si on suppose que $abcd=0$, considérons $f(\varepsilon)=\Delta_1(a+\varepsilon,b+\varepsilon,c+\varepsilon,d+\varepsilon)$ avec $\varepsilon\neq0$ assez petit. On utilise la formule précédente qui est une fonction continue en $\varepsilon$. Lorsque $\varepsilon\to0$, on retrouve l'expression de $\Delta_1$. C'est une astuce classique à retenir.
+}
+\item \question{$\Delta_2=\begin{vmatrix}1&a&a^2&a^4\\1&b&b^2&b^4\\1&c&c^2&c^4\\1&d&d^2&d^4\end{vmatrix}$}
+\indication{Introduire
+\[
+P(x)=\begin{vmatrix}1&x&x^2&x^3&x^4\\1&a&a^2&a^3&a^4\\1&b&b^2&b^3&b^4\\1&c&c^2&c^3&c^4\\1&d&d^2&d^3&d^4\end{vmatrix}
+\]
+}
+\reponse{
+On calcule le Vandermonde
+\[
+\begin{aligned}
+P(x)&=V(x,a,b,c,d)\\
+&=(x-a)(x-b)(x-c)(x-d)(d-a)(d-b)(d-c)(c-a)(c-b)(b-a)
+\end{aligned}
+\]
+et en développant $P(x)$ par rapport à la première ligne, on s'aperçoit que $\Delta_2$ est l'opposé du coefficient en $x^3$ de $P(x)$. On obtient donc
+\[
+\boxed{\Delta_2=(a+b+c+d)(d-a)(d-b)(d-c)(c-a)(c-b)(b-a)}.
+\]
+}
+\end{enumerate}
+}

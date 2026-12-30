@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.15, p. 486
+\uuid{2HcT}
+\titre{Fonction dont la dérivée se comporte comme 1/x}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Théorème de Rolle et accroissements finis}
+\theme{dérivée, limite de fonction, fonction auxiliaire, comparaison}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a, mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c}
+
+\contenu{
+\question{Soit $f:\mathbb{R}\longrightarrow\mathbb{R}$ une fonction dérivable et telle que $xf'(x)\xrightarrow[x\to+\infty]{}1$. Montrer que $f(x)\xrightarrow[x\to+\infty]{}+\infty$.}
+\reponse{
+Soit $0<\varepsilon<1$. Comme $xf'(x)\xrightarrow[x\to+\infty]{}1$, il existe $A\in\mathbb{R}_+^*$ tel que si $x\geqslant A$ alors
+\[
+\frac{1-\varepsilon}{x}\leqslant f'(x).
+\]
+La fonction $g:x\longmapsto f(x)-(1-\varepsilon)\ln x$ est donc dérivable sur $\left[A,+\infty\right[$, de dérivée positive : elle est croissante. Mais alors, pour $X\geqslant A$,
+$g(X)\geqslant g(A)$, ce qui amène
+\[
+f(X)\geqslant f(A)+(1-\varepsilon)\left(\ln X-\ln A\right).
+\]
+Comme $1-\varepsilon>0$, le second membre tend vers $+\infty$ et on en déduit par comparaison que $f(x)\xrightarrow[x\to+\infty]{}+\infty$.
+}
+}

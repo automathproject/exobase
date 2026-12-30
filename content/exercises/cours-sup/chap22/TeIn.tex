@@ -1,0 +1,39 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.8, p. 806
+\uuid{TeIn}
+\titre{Inégalités de Newton pour un polynôme à racines réelles simples}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Fraction rationnelle}
+\theme{dérivée logarithmique, décomposition en éléments simples, théorème de Rolle, inégalité}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f, mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c}
+
+\contenu{
+\texte{Soit un polynôme $P=\displaystyle\sum_{k=0}^na_kX^k$ de degré $n$ à coefficients réels n'admettant que des racines réelles simples.}
+\begin{enumerate}
+\item \question{Décomposer en éléments simples la fraction rationnelle $F=\dfrac{P'}{P}$.}
+\reponse{
+Comme les racines $(x_k)_{1\leqslant k\leqslant n}$ de $P$ sont simples on peut écrire $\dfrac{P'(X)}{P(X)}=\displaystyle\sum_{k=1}^n\frac{\lambda_k}{X-x_k}$. On calcule $\lambda_k=\dfrac{P'(x_k)}{P'(x_k)}=1$, d'où $\dfrac{P'(X)}{P(X)}=\displaystyle\sum_{k=1}^n\frac{1}{X-x_k}$.
+}
+
+\item \question{En déduire que $\forall x\in\mathbb{R}$, $P''(x)P(x)\leqslant P'(x)^2$.}
+\reponse{
+On dérive les deux membres (en dehors des pôles) pour obtenir $\dfrac{P''(x)P(x)-P'(x)^2}{P^2(x)}=-\displaystyle\sum_{k=1}^n\frac{1}{(x-x_k)^2}<0$. L'inégalité reste vraie pour les racines de $P$.
+}
+
+\item \question{En déduire que le polynôme $(P')^2-PP''$ n'a aucune racine réelle.}
+\reponse{
+D'après l'inégalité stricte précédente, les seules racines réelles de $(P')^2-PP''$ ne peuvent être que les racines de $P$. Mais si $x_k$ est racine de $(P')^2-PP''$, alors $x_k$ serait aussi racine de $P'$ et donc racine double de $P$ ce qui est impossible.
+}
+
+\item \question{Vérifier que $\forall k\in\llbracket1,n-1\rrbracket$, $a_{k-1}a_{k+1}\leqslant a_k^2$.}
+\reponse{
+D'après le théorème de Rolle, $P'$ est aussi un polynôme à coefficients réels n'admettant que des racines réelles simples. Il en est de même de la dérivée $(k-1)$-ième de $P$. On en déduit que $\forall x\in\mathbb{R}$, $P^{(k+1)}(x)P^{(k-1)}(x)\leqslant P^{(k)}(x)^2$. En particulier pour $x=0$, $P^{(k+1)}(0)P^{(k-1)}(0)\leqslant P^{(k)}(0)^2$, soit $(k+1)!\,a_{k+1}(k-1)!\,a_{k-1}\leqslant(k!)^2a_k^2$ donc $a_{k+1}a_{k-1}\leqslant a_k^2\dfrac{k}{k+1}\leqslant a_k^2$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,108 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 4.13, p. 184
+\uuid{HZ7B}
+\titre{Dérivabilité de sinus et cosinus par des aires}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Calculs}
+\theme{sinus, cosinus, tangente, encadrement, limite, dérivabilité, cercle trigonométrique}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.b, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.c, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d}
+
+\contenu{
+\texte{
+On a tracé le cercle trigonométrique dans un repère orthonormé direct. L'angle $\alpha$ est mesuré en radians. Les triangles
+$OAH$ et $OBC$ sont rectangles respectivement en $H$ et $C$. On rappelle que l'aire du secteur angulaire $OAC$ est
+$\alpha/2$.
+
+\begin{tikzpicture}[>=latex,scale=4]
+\draw[->] (0,0) -- (1.8,0);
+\draw[->] (0,0) -- (0,1.3);
+\draw[dashed] (30:1) arc (30:105:1);
+\draw[dashed] (0:1) arc (0:-15:1);
+\draw[very thick] (30:1) arc (30:0:1);
+\draw[very thick] (0,0) -- (1,0) -- (1,0.57735) -- cycle;
+\draw[very thick] (30:1) -- (0.86603,0);
+\draw[->] (0.5,0) arc (0:30:0.5);
+\node at (15:0.57) {$\alpha$};
+\node[below] at (0,0) {$O$};
+\node[below] at (0.86603,0) {$H$};
+\node[below right] at (1,0) {$C$};
+\node[above] at (0.86,0.52) {$A$};
+\node[above] at (1,0.57735) {$B$};
+\end{tikzpicture}
+}
+\begin{enumerate}
+\item \question{Calculer l'aire du triangle $OAC$. En déduire que : $\forall\alpha\in\left]0,\pi/2\right]$, $0<\sin\alpha<\alpha$.}
+\reponse{
+L'aire du triangle $OAC$ est donnée par $\frac{OC\times AH}{2}=\frac{\sin\alpha}{2}$. Si $\alpha\in\left]0,\pi/2\right]$
+alors le triangle $OAC$ n'est pas plat et son aire est strictement positive donc $\sin\alpha>0$. Par ailleurs, le triangle
+$OAC$ est strictement inclus dans le secteur angulaire $OAC$ et donc $\frac{\sin\alpha}{2}<\frac{\alpha}{2}$ ce qui prouve la
+seconde inégalité.
+}
+
+\item \question{Montrer que pour $\alpha\in\left]0,\pi/2\right]$, on a $1>\cos^2\alpha>1-\alpha^2$. En déduire que $\lim\limits_{\alpha\to0}\cos\alpha=1$.}
+\reponse{
+Soit $\alpha\in\left]0,\pi/2\right]$. On utilise la question précédente. De $0<\sin\alpha<\alpha$, on tire
+$0<\sin^2\alpha<\alpha^2$ car la fonction $x\mapsto x^2$ est croissante sur $\mathbb{R}_+$. Donc
+$1>1-\sin^2\alpha>1-\alpha^2$ ce qui donne finalement $1>\cos^2\alpha>1-\alpha^2$. Si $\alpha\to0$, on en déduit grâce au
+théorème des gendarmes que $\lim\limits_{\alpha\to0}\cos\alpha=1$.
+}
+
+\item \question{Calculer l'aire du triangle $OBC$. En déduire les inégalités : $\forall\alpha\in\left]0,\pi/2\right[$, $\sin\alpha<\alpha<\tan\alpha$.}
+\reponse{
+L'aire du triangle $OBC$ est $\frac{OC\times BC}{2}=\frac{\tan\alpha}{2}$. Comme le triangle $OAC$ est strictement inclus
+dans le secteur $OAC$ et que ce secteur est strictement inclus dans le triangle $OBC$, on en déduit que
+$\sin\alpha<\alpha<\tan\alpha$.
+}
+
+\item \question{Déduire des questions précédentes que $\lim\limits_{\alpha\to0}\dfrac{\sin\alpha}{\alpha}=1$ et que $\lim\limits_{\alpha\to0}\dfrac{\tan\alpha}{\alpha}=1$. On prouve ainsi que $\sin$ et $\tan$ sont dérivables en $0$. Expliquer pourquoi.}
+\reponse{
+Soit $\alpha\in\left]0,\pi/2\right[$. On déduit de l'inégalité de la question 1 que $0<\frac{\sin\alpha}{\alpha}<1$. De même,
+de $\tan\alpha>\alpha$, on tire $\sin\alpha>\alpha\cos\alpha$ et donc :
+\[
+1>\frac{\sin\alpha}{\alpha}>\cos\alpha\xrightarrow[\alpha\to0^+]{}1.
+\]
+Par le théorème des gendarmes, on en déduit que $\lim\limits_{\alpha\to0^+}\dfrac{\sin\alpha}{\alpha}=1$. En $0^-$, on trouve
+la même limite par parité. La seconde limite est alors évidente, puisque
+$\dfrac{\tan\alpha}{\alpha}=\dfrac{\sin\alpha}{\alpha}\times\dfrac{1}{\cos\alpha}$. On reconnaît que
+$\frac{\sin\alpha}{\alpha}$ est le taux d'accroissement de $\sin$ en $0$. Il admet alors une limite quand $\alpha\to0$ et
+$\sin$ est dérivable en $0$ de dérivée égale à $1$. Idem pour $\tan$.
+}
+
+\item \question{Pour $\alpha\in\left[0,\pi/2\right]$, établir les inégalités :
+\[
+0\leqslant\cos^2\alpha\leqslant\cos\alpha,\quad0\leqslant1-\cos\alpha\leqslant\sin^2\alpha\quad\text{et}\quad0\leqslant1-\cos\alpha\leqslant\alpha^2.
+\]}
+\reponse{
+On sait que $0\leqslant\cos\alpha\leqslant1$ donc en multipliant par $\cos\alpha$ qui est positif, on obtient la première
+inégalité. On en déduit que $1\geqslant1-\cos^2\alpha\geqslant1-\cos\alpha$ et donc la seconde inégalité. La dernière en
+découle en utilisant que $\sin\alpha\leqslant\alpha$.
+}
+
+\item \question{En déduire $\lim\limits_{\alpha\to0}\dfrac{1-\cos\alpha}{\alpha}$.}
+\reponse{
+On divise la dernière inégalité par $\alpha\in\left]0,\pi/2\right]$ :
+\[
+0\leqslant\frac{1-\cos\alpha}{\alpha}\leqslant\frac{\alpha^2}{\alpha}=\alpha\xrightarrow[\alpha\to0^+]{}0
+\]
+donc $\lim\limits_{\alpha\to0^+}\frac{1-\cos\alpha}{\alpha}=0$. Par parité, il s'ensuit que
+$\lim\limits_{\alpha\to0}\frac{1-\cos\alpha}{\alpha}=0$.
+}
+
+\item \question{En déduire $\lim\limits_{h\to0}\dfrac{\cos(\alpha+h)-\cos\alpha}{h}$ et $\lim\limits_{h\to0}\dfrac{\sin(\alpha+h)-\sin\alpha}{h}$. Quelle propriété importante de $\cos$ et $\sin$ vient-on de prouver ?}
+\reponse{
+Grâce aux formules d'addition et aux questions précédentes :
+\[
+\frac{\cos(\alpha+h)-\cos\alpha}{h}=\cos\alpha\,\frac{\cos h-1}{h}-\sin\alpha\,\frac{\sin h}{h}\xrightarrow[h\to0]{}-\sin\alpha
+\]
+On reconnaît dans le premier terme de la ligne précédente le taux d'accroissement de $\cos$ en $\alpha$. On a prouvé qu'il
+tend vers $-\sin\alpha$ quand $h\to0$. Donc $\cos$ est dérivable en $\alpha$ de dérivée $-\sin\alpha$. On procède de même pour
+$\sin$.
+}
+\end{enumerate}
+}

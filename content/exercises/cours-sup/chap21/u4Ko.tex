@@ -1,0 +1,48 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.32, p. 783
+\uuid{u4Ko}
+\titre{Division par un trinôme trigonométrique}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Division euclidienne}
+\theme{divisibilité de polynômes, exponentielle complexe, partie imaginaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.b, pcsi.polynomes.b, ptsi.polynomes.b, mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.nombres-complexes.b, pcsi.nombres-complexes.b, ptsi.nombres-complexes.b, mpsi-mp2i.nombres-complexes.c, pcsi.nombres-complexes.c, ptsi.nombres-complexes.c}
+
+\contenu{
+\question{Soit $\theta\in\mathbb{R}$ et $n$ un entier supérieur ou égal à $2$. Vérifier que $X^n\sin\theta-X\sin n\theta+\sin(n-1)\theta$ est divisible dans $\mathbb{C}[X]$ par $X^2-2X\cos\theta+1$ et calculer le quotient.}
+\reponse{
+Si $\sin\theta=0$, le dividende est nul et il n'y a rien à démontrer. Sinon, les racines de $X^2-2X\cos\theta+1$ sont $e^{i\theta}$ et $e^{-i\theta}$, distinctes. Vérifions qu'elles sont aussi racines du dividende. Pour $e^{i\theta}$ :
+\[
+\begin{aligned}
+&e^{in\theta}\frac{e^{i\theta}-e^{-i\theta}}{2i}-e^{i\theta}\frac{e^{in\theta}-e^{-in\theta}}{2i}+\frac{e^{i(n-1)\theta}-e^{-i(n-1)\theta}}{2i}\\
+&=\frac{1}{2i}\left[e^{i(n+1)\theta}-e^{i(n-1)\theta}-e^{i(n+1)\theta}+e^{-i(n-1)\theta}+e^{i(n-1)\theta}-e^{-i(n-1)\theta}\right]=0.
+\end{aligned}
+\]
+Comme le dividende est un polynôme réel, le conjugué de $e^{i\theta}$ est aussi racine.
+
+En posant la division, les premiers termes du quotient sont $X^{n-2}\sin\theta$, puis $X^{n-3}\sin2\theta$ (car $2\sin\theta\cos\theta=\sin2\theta$), puis $X^{n-4}\sin3\theta$ (car $2\sin2\theta\cos\theta-\sin\theta=\sin3\theta$). On peut donc supposer que le quotient est $X^{n-2}\sin\theta+X^{n-3}\sin2\theta+\cdots+\sin(n-1)\theta$. En remarquant que $\sin x=\operatorname{Im}\left(e^{ix}\right)$, on est amené à calculer
+\[
+\begin{aligned}
+&\left(X^{n-2}e^{i\theta}+X^{n-3}e^{2i\theta}+\cdots+e^{i(n-1)\theta}\right)\left(X-e^{i\theta}\right)\\
+&=e^{i\theta}\left(X^{n-2}+X^{n-3}e^{i\theta}+\cdots+e^{i(n-2)\theta}\right)\left(X-e^{i\theta}\right)\\
+&=e^{i\theta}\left(X^{n-1}-e^{i(n-1)\theta}\right)=e^{i\theta}X^{n-1}-e^{in\theta}.
+\end{aligned}
+\]
+En multipliant le résultat précédent par $X-e^{-i\theta}$,
+\[
+\left(X^{n-2}e^{i\theta}+X^{n-3}e^{2i\theta}+\cdots+e^{i(n-1)\theta}\right)\left(X^2-2X\cos\theta+1\right)=e^{i\theta}X^n-e^{in\theta}X-X^{n-1}+e^{i(n-1)\theta}.
+\]
+En prenant les parties imaginaires des deux membres, on a bien le résultat annoncé : le quotient est
+\[
+\boxed{X^{n-2}\sin\theta+X^{n-3}\sin2\theta+\cdots+\sin(n-1)\theta}.
+\]
+La partie imaginaire d'un polynôme $P$, c'est bien sûr le polynôme $\dfrac{1}{2i}\left(P-\overline{P}\right)$.
+
+Remarque : on a aussi démontré que $X^n\cos\theta-X^{n-1}-X\cos n\theta+\cos(n-1)\theta$ est divisible par $X^2-2X\cos\theta+1$ et que le quotient est $X^{n-2}\cos\theta+X^{n-3}\cos2\theta+\cdots+\cos(n-1)\theta$.
+}
+}

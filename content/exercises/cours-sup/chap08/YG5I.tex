@@ -1,0 +1,57 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.11, p. 317
+\uuid{YG5I}
+\titre{Une inégalité sur n réels de [0 ; 1]}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Récurrence}
+\theme{récurrence, inégalité, fonction affine}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a, pcsi.raisonnement-vocabulaire-ensembliste.a, ptsi.raisonnement-vocabulaire-ensembliste.a}
+
+\contenu{
+\question{
+Soit $n\geqslant2$, $x_1,x_2,\ldots,x_n\in[0;1]$. Démontrer que
+\[
+\frac{x_1}{1+x_2x_3\cdots x_n}+\frac{x_2}{1+x_1x_3\cdots x_n}+\ldots+\frac{x_n}{1+x_1x_2\cdots x_{n-1}}\leqslant n-1.
+\]
+}
+\reponse{
+On pose
+\[
+F(x_1;x_2;\ldots;x_n)=\frac{x_1}{1+x_2x_3\cdots x_n}+\frac{x_2}{1+x_1x_3\cdots x_n}+\ldots+\frac{x_n}{1+x_1x_2\cdots x_{n-1}}.
+\]
+Comme $x_1\leqslant1$ on a $x_1x_2x_3\cdots x_n\leqslant x_2x_3\cdots x_n$ donc
+$\dfrac{x_1}{1+x_2x_3\cdots x_n}\leqslant\dfrac{x_1}{1+x_1x_2x_3\cdots x_n}$. De même pour les autres quotients et on a alors
+\[
+F(x_1;x_2;\ldots;x_n)\leqslant\frac{x_1+x_2+\ldots+x_n}{1+x_1x_2x_3\cdots x_n}.
+\]
+On démontre ensuite par récurrence, pour tout entier $n\geqslant2$, la propriété $H_n$ : pour tous $x_1;x_2;\ldots;x_n\in[0;1]$,
+$x_1+x_2+\cdots+x_n\leqslant(n-1)\left(1+x_1x_2\ldots x_n\right)$.
+
+La propriété est vraie pour $n=2$ : $(1-x_1)(1-x_2)\geqslant0$, soit $1-x_1-x_2+x_1x_2\geqslant0$ soit $1+x_1x_2\geqslant x_1+x_2$.
+
+Supposons qu'elle soit vraie pour l'entier $n-1$. On fixe $x_1,x_2,\ldots,x_{n-1}\in[0;1]$, et on considère la fonction affine
+\[
+G(x_n)=x_1+x_2+\cdots+x_n-(n-1)\left(1+x_1x_2\ldots x_n\right).
+\]
+Elle prend son maximum sur $[0;1]$ en $0$ ou en $1$. $G(0)=x_1+x_2+\cdots+x_{n-1}-(n-1)\leqslant0$ et
+\[
+\begin{aligned}
+G(1) & =x_1+x_2+\cdots+x_{n-1}+1-(n-1)\left(1+x_1x_2\ldots x_{n-1}\right)\\
+& =\underbrace{x_1+x_2+\cdots+x_{n-1}-(n-2)\left(1+x_1x_2\ldots x_{n-1}\right)}_{\leqslant0\ (H_{n-1})}+1-\left(1+x_1x_2\ldots x_{n-1}\right)\\
+& \leqslant-x_1x_2\ldots x_{n-1}\\
+& \leqslant0
+\end{aligned}
+\]
+donc pour tout $x_n\in[0;1]$, $G(x_n)\leqslant0$, ce qui prouve $H_n$.
+
+Pour finir, on obtient, en divisant par $1+x_1x_2\ldots x_n$ :
+\[
+\frac{x_1+x_2+\ldots+x_n}{1+x_1x_2x_3\cdots x_n}\leqslant n-1.
+\]
+}
+}

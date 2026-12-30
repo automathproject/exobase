@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.18, p. 679
+\uuid{rL8N}
+\titre{Classe C¹ de (x sin y − y sin x)/(x² + y²)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonction de plusieurs variables}
+\sousChapitre{Différentiabilité}
+\theme{continuité, dérivées partielles, classe C¹, développement limité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-deux-variables.b, pcsi.fonctions-deux-variables.b, ptsi.fonctions-deux-variables.b, mpsi-mp2i.fonctions-deux-variables.a, pcsi.fonctions-deux-variables.a, ptsi.fonctions-deux-variables.a}
+
+\contenu{
+\texte{Soit la fonction de deux variables $f:\mathbb{R}^2\to\mathbb{R}$ définie par $f(x,y)=\dfrac{x\sin y-y\sin x}{x^2+y^2}$ lorsque $(x,y)\neq(0,0)$ et $f(0,0)=0$.}
+\question{Étudier la continuité de $f$, l'existence et la continuité des dérivées partielles de $f$. La fonction $f$ est-elle de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$ ?}
+\reponse{
+Continuité de $f$ en $(0,0)$ : en faisant un développement limité de $\sin$, on trouve
+\[
+|f(x,y)|=\left|\frac{xy^3(1+o(y))-yx^3(1+o(x))}{6\left(x^2+y^2\right)}\right|\leqslant|xy|\frac{C\left(x^2+y^2\right)}{6\left(x^2+y^2\right)}\leqslant\frac{C}{12}\left(x^2+y^2\right)\leqslant C'\|(x,y)\|^2
+\]
+où $C,C'\in\mathbb{R}$. On a utilisé le fait que $o(x)$, $o(y)$ sont des fonctions majorées sur un voisinage de $0$, et que $|xy|\leqslant\dfrac{x^2+y^2}{2}$ (on aurait pu également passer en coordonnées polaires en examinant l'homogénéité du numérateur et du dénominateur). Donc $f$ est continue en $(0,0)$. D'après les théorèmes généraux, $f$ est continue en $(x,y)\neq(0,0)$.
+
+Pour $(x,y)\neq(0,0)$, on calcule
+\[
+\dfrac{\partial f}{\partial x}(x,y)=\frac{\sin y-y\cos x}{x^2+y^2}-\frac{2x(x\sin y-y\sin x)}{\left(x^2+y^2\right)^2}
+\]
+et de même pour $\dfrac{\partial f}{\partial y}$.
+
+Les dérivées partielles sont continues sur $\mathbb{R}^2\setminus\{(0,0)\}$, et lorsque $(x,y)\to(0,0)$, en faisant un développement limité de $\sin$ et $\cos$,
+\[
+\dfrac{\partial f}{\partial x}(x,y)=\frac{-y^3+3x^2y+y^3\varepsilon(y)+yx^2\varepsilon(x)}{6\left(x^2+y^2\right)}-\frac{x^2y\left(x^2(1+\varepsilon(x))-y^2(1+\varepsilon(y))\right)}{3\left(x^2+y^2\right)^2}
+\]
+et en passant en coordonnées polaires, cette quantité tend vers $0$ lorsque $(x,y)\to(0,0)$. De plus,
+\[
+\frac{f(t,0)-f(0,0)}{t}=0
+\]
+et donc $\dfrac{\partial f}{\partial x}(0,0)=0$, donc $f$ admet une dérivée partielle par rapport à $x$ qui est continue en $(0,0)$. On traite de même la dérivée partielle par rapport à $y$ et donc $f$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$.
+}
+}

@@ -1,0 +1,39 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.28, p. 552
+\uuid{HRed}
+\titre{Intégrale de la racine de x(1 − x)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégrale abélienne}
+\theme{changement de variable, intégrale, aire d'un disque}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\question{
+Calculer l'intégrale
+\[
+I=\int_0^1\sqrt{x(1-x)}\,\mathrm{d}x
+\]
+}
+\reponse{
+On peut écrire $x(1-x)=-\left(x^2-x\right)=-\left(\left(x-\dfrac{1}{2}\right)^2-\dfrac{1}{4}\right)$. Donc
+\[
+I=\int_0^1\sqrt{\frac{1}{4}-\left(x-\frac{1}{2}\right)^2}\,\mathrm{d}x
+\]
+et en posant $y=x-\dfrac{1}{2}$, $\mathrm{d}y=\mathrm{d}x$,
+\[
+I=\int_{-\frac{1}{2}}^{\frac{1}{2}}\sqrt{\frac{1}{4}-y^2}\,\mathrm{d}y=\frac{1}{2}\int_{-\frac{1}{2}}^{\frac{1}{2}}\sqrt{1-(2y)^2}\,\mathrm{d}y
+\]
+Par le changement de variables $z=2y$, $\mathrm{d}y=\dfrac{\mathrm{d}z}{2}$, puis $z=\sin t$,
+\[
+I=\frac{1}{4}\int_{-1}^1\sqrt{1-z^2}\,\mathrm{d}z=\frac{1}{4}\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}\cos^2t\,\mathrm{d}t=\boxed{\frac{\pi}{8}}
+\]
+On peut retrouver ce résultat en étudiant la courbe $y=\sqrt{x(1-x)}$ : $y^2=x(1-x)$ donc $x^2+y^2-x=0$, $\left(x-\dfrac{1}{2}\right)^2+y^2=\dfrac{1}{4}$. C'est le demi-cercle centré en
+$\left(\dfrac{1}{2},0\right)$ de rayon $\dfrac{1}{2}$. L'intégrale cherchée est donc la demi-aire d'un disque de rayon $\dfrac{1}{2}$ qui vaut $\dfrac{\pi}{8}$.
+}
+}

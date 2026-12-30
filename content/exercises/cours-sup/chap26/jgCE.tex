@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 26.15, p. 1039
+% Mise à jour : édition du 2 juillet 2013, exercice 26.11, p. 1072
+\uuid{jgCE}
+\titre{Déterminant développé par multilinéarité}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{déterminant, multilinéarité, déterminant de Vandermonde}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b}
+
+\contenu{
+\question{Calculer le déterminant $D=\begin{vmatrix}a+b&b+c&c+a\\a^2+b^2&b^2+c^2&c^2+a^2\\a^3+b^3&b^3+c^3&c^3+a^3\end{vmatrix}$.}
+\reponse{
+\textbf{Première solution.} Soit $A=\begin{pmatrix}a\\a^2\\a^3\end{pmatrix}$, $B=\begin{pmatrix}b\\b^2\\b^3\end{pmatrix}$ et $C=\begin{pmatrix}c\\c^2\\c^3\end{pmatrix}$. En développant,
+\[
+\begin{aligned}
+D&=\begin{vmatrix}A+B&B+C&C+A\end{vmatrix}\\
+&=\begin{vmatrix}A&B&C\end{vmatrix}+\begin{vmatrix}A&B&A\end{vmatrix}+\begin{vmatrix}A&C&C\end{vmatrix}+\begin{vmatrix}A&C&A\end{vmatrix}\\
+&\quad+\begin{vmatrix}B&B&C\end{vmatrix}+\begin{vmatrix}B&B&A\end{vmatrix}+\begin{vmatrix}B&C&C\end{vmatrix}+\begin{vmatrix}B&C&A\end{vmatrix}\\
+&=\begin{vmatrix}A&B&C\end{vmatrix}+\begin{vmatrix}B&C&A\end{vmatrix}=2\begin{vmatrix}A&B&C\end{vmatrix}.
+\end{aligned}
+\]
+En mettant $abc$ en facteur, on trouve un déterminant de Vandermonde, et donc $D=2abc(c-a)(c-b)(b-a)$.
+
+\textbf{Seconde solution.} On écrit
+\[
+\begin{pmatrix}a+b&b+c&c+a\\a^2+b^2&b^2+c^2&c^2+a^2\\a^3+b^3&b^3+c^3&c^3+a^3\end{pmatrix}=\begin{pmatrix}a&b&c\\a^2&b^2&c^2\\a^3&b^3&c^3\end{pmatrix}\begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix}.
+\]
+On a
+\[
+\begin{vmatrix}a&b&c\\a^2&b^2&c^2\\a^3&b^3&c^3\end{vmatrix}=abc\begin{vmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{vmatrix}=abc(c-a)(c-b)(b-a),
+\]
+toujours grâce au déterminant de Vandermonde, et $\begin{vmatrix}1&0&1\\1&1&0\\0&1&1\end{vmatrix}=2$. D'où le résultat.
+}
+}

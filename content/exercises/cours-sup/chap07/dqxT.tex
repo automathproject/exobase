@@ -1,0 +1,57 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 7.24, p. 296
+\uuid{dqxT}
+\titre{Réduction d'une équation du second degré : cercle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Géométrie affine euclidienne}
+\sousChapitre{Géométrie affine euclidienne du plan}
+\theme{cercle, équation du second degré, changement de repère}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{pt.courbes-implicites-plan.b}
+
+\contenu{
+\question{
+On considère dans le repère canonique la courbe d'équation
+\[
+2x^2-3x+2y^2+4y-3=0
+\]
+Déterminer sa nature, puis tracer cette courbe en précisant le centre et le rayon.
+}
+\reponse{
+On calcule le discriminant $\Delta=4$. La courbe est une ellipse ou alors réduite à un point ou vide. Par un changement d'origine du repère
+défini par les formules
+\[
+\begin{cases}
+x & =X+\alpha\\
+y & =Y+\beta
+\end{cases}
+\]
+pour éliminer les termes en $x$ et $y$, on choisit $\alpha$ et $\beta$ avec
+\[
+\begin{cases}
+4\alpha-3 & =0\\
+\beta+1 & =0
+\end{cases}
+\]
+c'est-à-dire $\alpha=\frac{3}{4}$ et $\beta=-1$. L'origine du nouveau repère est $\Omega\left(\frac{3}{4},-1\right)$ et dans ce nouveau
+repère l'équation devient
+\[
+X^2+Y^2-\frac{49}{16}=0
+\]
+On reconnaît l'équation d'un cercle de centre $\Omega$ et de rayon $\frac{7}{4}$.
+\begin{center}
+\begin{tikzpicture}[>=latex,]
+\draw[->] (-1.6,0) -- (3,0);
+\draw[->] (0,-3.2) -- (0,1.4);
+\foreach \k in {-1,1,2} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-2,-1,1} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick] (0.75,-1) circle (1.75);
+\fill (0.75,-1) circle (1.5pt) node[right] {$\Omega$};
+\end{tikzpicture}
+\end{center}
+}
+}

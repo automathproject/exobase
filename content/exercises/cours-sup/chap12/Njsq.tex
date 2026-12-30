@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.22, p. 489
+\uuid{Njsq}
+\titre{Une fonction de classe C² sur [0, 1]}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Calculs}
+\theme{classe C2, limite de la dérivée, exponentielle, sinus}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.derivabilite.d, pcsi.derivabilite.d, ptsi.derivabilite.d, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a}
+
+\contenu{
+\question{
+Soit
+\[
+f:\left\{\begin{array}{ccc}[0,1] & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \begin{cases}x\sin\left(\dfrac{e^{-\frac{1}{x}}}{x}\right) & \text{si }x\neq0\\0 & \text{si }x=0\end{cases}\end{array}\right.
+\]
+Est-ce que $f$ est de classe $\mathcal{C}^1$, $\mathcal{C}^2$ sur $[0,1]$ ?
+}
+\reponse{
+La fonction $f$ est de classe $\mathcal{C}^2$ sur $\left]0,1\right]$ par opérations sur les fonctions de classe $\mathcal{C}^2$. Étudions la dérivabilité en $0$. Soit
+$x\in\left]0,1\right]$. Le taux d'accroissement de $f$ en $0$ est
+\[
+\Delta_f(x)=\frac{x\sin\left(\dfrac{e^{-\frac{1}{x}}}{x}\right)}{x}=\sin\left(\frac{e^{-\frac{1}{x}}}{x}\right)\underset{x\to0^+}{\sim}\frac{e^{-\frac{1}{x}}}{x}\xrightarrow[x\to0^+]{}0
+\]
+car, en posant $X=1/x$, $\dfrac{e^{-\frac{1}{x}}}{x}=Xe^{-X}\xrightarrow[X\to+\infty]{}0$. Donc $f$ est dérivable en $0$ et $f'(0)=0$. Par ailleurs, toujours pour $x\in\left]0,1\right]$ :
+\[
+f'(x)=\frac{1}{x^2}\left(x^2\sin\left(\frac{e^{-1/x}}{x}\right)+(1-x)e^{-1/x}\cos\left(\frac{e^{-1/x}}{x}\right)\right)
+\]
+et il vient facilement que $f'(x)\xrightarrow[x\to0^+]{}0$, $f'$ est aussi continue en $0$. Calculons $f''$. On a :
+\[
+f''(x)=-\frac{(1-x)^2e^{-2/x}}{x^5}\sin\left(\frac{e^{-1/x}}{x}\right)+\frac{e^{-1/x}}{x^4}(-2x+1)\cos\left(\frac{e^{-1/x}}{x}\right)\xrightarrow[x\to0^+]{}0
+\]
+donc $f'$ est dérivable à droite en $0$ d'après le théorème de la limite de la dérivée et $f''$ est continue en $0$. En conclusion $f$ est de classe $\mathcal{C}^2$ sur $[0,1]$.
+}
+}

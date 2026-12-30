@@ -1,0 +1,39 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.39, p. 687
+\uuid{4Cbb}
+\titre{Équation des ondes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Equations aux dérivées partielles}
+\theme{équation aux dérivées partielles, équation des ondes, changement de variables}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mp-mpi.calcul-differentiel-optimisation, pt.fonctions-deux-trois-variables.e, pc.fonctions-plusieurs-variables, psi.fonctions-plusieurs-variables}
+
+\contenu{
+\texte{Soit $c>0$. En utilisant le changement de variables $\begin{cases}u=x+ct\\v=x-ct\end{cases}$, déterminer les fonctions $f:(x,t)\longmapsto f(x,t)$ de $\mathbb{R}^2$ dans $\mathbb{R}$, de classe $\mathcal{C}^2$ sur $\mathbb{R}^2$ solutions de l'équation aux dérivées partielles :}
+\question{
+\[
+\dfrac{\partial^2f}{\partial x^2}=\frac{1}{c^2}\dfrac{\partial^2f}{\partial t^2}
+\]
+}
+\reponse{
+On pose $g(u,v)=f(x,t)$. On a $\dfrac{\partial f}{\partial x}=\dfrac{\partial g}{\partial u}+\dfrac{\partial g}{\partial v}$ et $\dfrac{\partial f}{\partial t}=c\dfrac{\partial g}{\partial u}-c\dfrac{\partial g}{\partial v}$. Donc :
+\[
+\begin{aligned}
+\dfrac{\partial^2f}{\partial x^2}&=\dfrac{\partial^2g}{\partial u^2}+\dfrac{\partial^2g}{\partial v\partial u}+\dfrac{\partial^2g}{\partial u\partial v}+\dfrac{\partial^2g}{\partial v^2}\\
+\dfrac{\partial^2f}{\partial t^2}&=c^2\dfrac{\partial^2g}{\partial u^2}-c^2\dfrac{\partial^2g}{\partial v\partial u}-c^2\dfrac{\partial^2g}{\partial u\partial v}+c^2\dfrac{\partial^2g}{\partial v^2}.
+\end{aligned}
+\]
+Il vient alors, d'après le théorème de Schwarz,
+\[
+\dfrac{\partial^2f}{\partial x^2}-\frac{1}{c^2}\dfrac{\partial^2f}{\partial t^2}=4\dfrac{\partial^2g}{\partial v\partial u}.
+\]
+On est donc amené à résoudre $\dfrac{\partial^2g}{\partial v\partial u}=0$. En intégrant par rapport à $v$ on en déduit que $\dfrac{\partial g}{\partial u}$ ne dépend pas de $v$, c'est donc une fonction de $u$ seul : $\dfrac{\partial g}{\partial u}=\varphi_1(u)$. On intègre par rapport à $u$ : $g(u,v)=\varphi(u)+\psi(v)$, où $\varphi$ est une primitive de $\varphi_1$ et $\psi$ est une « constante d'intégration ». En traduisant dans $(x,t)$, on a alors $f(x,t)=\varphi(x+ct)+\psi(x-ct)$, avec $\varphi$ et $\psi$ de classe $\mathcal{C}^2$ sur $\mathbb{R}$. On vérifie que ces fonctions conviennent.
+
+On connaît l'interprétation physique. L'équation s'appelle l'équation des ondes. La constante $c$ est la célérité de l'onde dans le milieu, $\psi$ désigne l'onde incidente et $\varphi$ l'onde réfléchie. Ces deux ondes dépendent des conditions aux limites.
+}
+}

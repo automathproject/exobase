@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.39, p. 449
+\uuid{r83a}
+\titre{La fonction indicatrice des rationnels est discontinue partout}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : pratique}
+\theme{continuité, densité, nombres rationnels, suite}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b}
+
+\contenu{
+\question{
+Soit la fonction
+\[
+f:\left\{\begin{array}{ccc}\mathbb{R} & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \begin{cases}1 & \text{si }x\in\mathbb{Q}\\0 & \text{si }x\not\in\mathbb{Q}\end{cases}\end{array}\right.
+\]
+Montrer que la fonction $f$ est discontinue en tout point $x_0\in\mathbb{R}$.
+}
+\reponse{
+Soit $x\in\mathbb{R}$. Puisque $\mathbb{Q}$ est dense dans $\mathbb{R}$,
+\[
+\forall\varepsilon>0,\ \exists a\in\mathbb{Q}\ :\quad|x-a|\leqslant\varepsilon
+\]
+Soit $n\in\mathbb{N}^*$. Pour $\varepsilon=\dfrac{1}{n}$, on trouve $a_n\in\mathbb{Q}$ tel que $|x-a_n|\leqslant\dfrac{1}{n}$. On construit ainsi une suite $(a_n)$ de rationnels vérifiant :
+$\forall n\geqslant1$, $|x-a_n|\leqslant\dfrac{1}{n}$. La suite $(a_n)$ converge vers $x$. De la même façon, puisque $\mathbb{R}\setminus\mathbb{Q}$ est dense dans $\mathbb{R}$, on construit
+une suite $(b_n)$ de nombres irrationnels qui converge vers $x$. Mais alors si l'on suppose que $f$ est continue au point $x$, $\forall n\geqslant1$, $f(a_n)=1$ et donc
+$f(a_n)\xrightarrow[n\to+\infty]{}1$, mais puisque $f$ est continue au point $x$, $f(a_n)\xrightarrow[n\to+\infty]{}f(x)$, ce qui montre que $f(x)=1$. D'autre part, $\forall n\geqslant1$, $f(b_n)=0$ et
+$f(b_n)\xrightarrow[n\to+\infty]{}f(x)$ ce qui montre que $f(x)=0$, une absurdité. Par conséquent, la fonction $f$ n'est pas continue au point $x$.
+}
+}

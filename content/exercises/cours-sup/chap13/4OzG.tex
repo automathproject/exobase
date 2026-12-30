@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.101, p. 581
+\uuid{4OzG}
+\titre{Convergence de la suite des intégrales de sin(t)/t}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Autre}
+\theme{intégrale, suites adjacentes, suites extraites, changement de variable}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.nombres-reels-suites.f, pcsi.nombres-reels-suites.e, ptsi.nombres-reels-suites.e}
+
+\contenu{
+\question{
+Étudier la suite $(u_n)_{n\in\mathbb{N}^*}$ de terme général :
+\[
+u_n=\int_\pi^{n\pi}\frac{\sin t}{t}\,\mathrm{d}t
+\]
+}
+\indication{On commencera par déterminer le signe de $u_{n+1}-u_n$, puis $u_{n+2}-u_n$ et l'on s'intéressera ensuite aux deux suites extraites $u_{2n}$ et $u_{2n+1}$.}
+\reponse{
+Soit $n\in\mathbb{N}^*$. On calcule grâce au changement de variables $u=t-n\pi$,
+\[
+u_{n+1}-u_n=\int_{n\pi}^{(n+1)\pi}\frac{\sin t}{t}\,\mathrm{d}t=(-1)^n\int_0^\pi\frac{\sin u}{u+n\pi}\,\mathrm{d}u
+\]
+Alors
+\[
+u_{n+2}-u_n=(-1)^n\int_0^\pi\frac{\pi\sin u}{(u+n\pi)(u+(n+1)\pi)}\,\mathrm{d}u
+\]
+Puisque pour tout $u\in[0,\pi]$, $\dfrac{\pi\sin u}{(u+n\pi)(u+(n+1)\pi)}\geqslant0$, on en déduit que $u_{2n+2}-u_{2n}\geqslant0$ et $u_{2n+3}-u_{2n+1}\leqslant0$. Donc $(u_{2p})$ est croissante et
+$(u_{2p+1})$ est décroissante. Comme de plus,
+\[
+|u_{2n+1}-u_{2n}|\leqslant\int_0^\pi\frac{|\sin u|}{u+2n\pi}\,\mathrm{d}u\leqslant\frac{1}{2n}\xrightarrow[n\to+\infty]{}0
+\]
+on en déduit que les deux suites extraites $(u_{2n})$ et $(u_{2n+1})$ sont adjacentes, et donc qu'elles convergent vers la même limite $l$. Par conséquent, la suite $(u_n)$ converge également vers
+$l$.
+}
+}

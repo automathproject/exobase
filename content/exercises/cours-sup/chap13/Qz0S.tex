@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.99, p. 580
+\uuid{Qz0S}
+\titre{Équivalent de ln(n!) par comparaison à une intégrale}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Autre}
+\theme{intégrale, comparaison série-intégrale, équivalent, factorielle}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\begin{enumerate}
+\item \question{Soit un entier $k\geqslant1$. Encadrer l'intégrale $I_k=\displaystyle\int_k^{k+1}\ln t\,\mathrm{d}t$.}
+\reponse{
+Soit $k\in\mathbb{N}^*$. Comme la fonction logarithme est croissante sur $\mathbb{R}_+^*$, pour tout $t\in[k,k+1]$, on a : $\ln k\leqslant\ln t\leqslant\ln(k+1)$ et il vient que pour tout
+$k\geqslant1$, $\ln k\leqslant I_k\leqslant\ln(k+1)$.
+}
+
+\item \question{En déduire un équivalent de la suite de terme général $u_n=\ln n!$.}
+\reponse{
+Soit $n\in\mathbb{N}$, $n\geqslant2$. En sommant l'inégalité de droite pour $1\leqslant k\leqslant n-1$ et celle de gauche pour $2\leqslant k\leqslant n$, on trouve que
+\[
+\int_1^n\ln t\,\mathrm{d}t\leqslant\ln n!\leqslant\int_2^{n+1}\ln t\,\mathrm{d}t
+\]
+et puisque $x\longmapsto x\ln x-x$ est une primitive de $\ln$ sur $\left[1,+\infty\right[$, on obtient l'encadrement suivant :
+\[
+n\ln n-n+1\leqslant\ln n!\leqslant(n+1)\ln(n+1)-(n+1)-2\ln2+2
+\]
+et l'on démontre ensuite facilement en divisant cette inégalité par $n\ln n$ que $\left(\ln n!\right)/(n\ln n)$ est encadrée par deux suites qui convergent vers $1$. Par conséquent,
+$\boxed{\ln(n!)\underset{n\to+\infty}{\sim}n\ln n}$.
+}
+\end{enumerate}
+}

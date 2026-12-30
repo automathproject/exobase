@@ -1,0 +1,51 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.72, p. 872
+\uuid{gbPw}
+\titre{Composition à gauche par un endomorphisme}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, composition, injectivité, bijectivité, supplémentaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b, mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d}
+
+\contenu{
+\texte{Soit $E$ un $\mathbb{K}$-espace vectoriel et $g\in\mathcal{L}(E)$. On définit :
+\[
+\varphi:\left\{\begin{array}{ccc}\mathcal{L}(E) & \longrightarrow & \mathcal{L}(E)\\ f & \longmapsto & g\circ f\end{array}\right.
+\]
+On admettra que dans un espace vectoriel, tout sous-espace vectoriel admet un supplémentaire.}
+\begin{enumerate}
+\item \question{Montrer que $\varphi$ est linéaire.}
+\reponse{Facile.}
+\item \question{Montrer que $\varphi$ est injective si et seulement si $g$ est injective.}
+\reponse{
+\begin{itemize}
+\item $\boxed{\Rightarrow}$ Supposons que $\varphi$ est injective. Soit $x\in E$ tel que $g(x)=0$. Par l'absurde, supposons que $x\neq0$. Posons $F=\operatorname{Vect}(x)$ et considérons un supplémentaire $G$ de $F$ dans $E$. Considérons aussi l'application linéaire $f\in\mathcal{L}(E)$ définie sur $E=F\oplus G$ par : pour tous $\alpha\in\mathbb{K}$ et $y\in G$, $f(\alpha x+y)=\alpha x$ (projection sur $F$ parallèlement à $G$).
+
+Alors $\varphi(f)=g\circ f=0=\varphi(0)$. Comme $\varphi$ est injective, il vient que $f=0$ ce qui n'est pas possible puisque $f(x)=x$. Donc $x=0$ et $g$ est injective.
+\item $\boxed{\Leftarrow}$ Réciproquement, si $g$ est injective et s'il existe $f\in\mathcal{L}(E)$ telle que $\varphi(f)=0$ alors pour tout $x\in E$, $g\circ f(x)=0$ et donc pour tout $x\in E$, $f(x)\in\operatorname{Ker} g=\{0\}$. Il vient alors que $\forall x\in E$, $f(x)=0$ autrement dit que $f=0$. En conclusion $\varphi$ est injective.
+\end{itemize}
+}
+\item \question{Montrer que $\varphi$ est bijective si et seulement si $g$ est bijective.}
+\reponse{
+\begin{itemize}
+\item $\boxed{\Rightarrow}$ Supposons que $\varphi$ est bijective. D'après la question précédente, $g$ est injective. Comme $\varphi$ est surjective, il existe $f\in\mathcal{L}(E)$ tel que $\varphi(f)=\mathrm{id}$. Soit $y\in E$. On a $g(f(y))=y$ et $y\in\operatorname{Im} g$. On a prouvé que $g$ est surjective, donc bijective.
+\item $\boxed{\Leftarrow}$ Si $g$ est bijective, montrons qu'il en est de même de $\varphi$. On sait déjà que $\varphi$ est injective. Il reste à montrer qu'elle est surjective. Soit $f\in\mathcal{L}(E)$. Comme $g$ est bijective, pour tout $x\in E$, il existe un unique $x_f\in E$ tel que $g(x_f)=f(x)$. On définit ainsi une application $f_0:\left\{\begin{array}{ccc}E & \longrightarrow & E\\ x & \longmapsto & x_f\end{array}\right.$. Cette application est linéaire. En effet, si $x,x'\in E$ et $\alpha,\alpha'\in\mathbb{K}$ alors $f_0(\alpha x+\alpha'x')=(\alpha x+\alpha'x')_f$ avec $(\alpha x+\alpha'x')_f$ tel que
+\[
+\begin{aligned}
+g\left((\alpha x+\alpha'x')_f\right)&=f(\alpha x+\alpha'x')&&\text{par définition de }(\alpha x+\alpha'x')_f\\
+&=\alpha f(x)+\alpha'f(x')&&\text{par linéarité de }f\\
+&=\alpha g(x_f)+\alpha'g(x'_f)&&\text{par définition de }x_f\text{ et }x'_f\\
+&=g(\alpha x_f+\alpha'x'_f)&&\text{par linéarité de }g
+\end{aligned}
+\]
+donc par injectivité de $g$, $(\alpha x+\alpha'x')_f=\alpha x_f+\alpha'x'_f$ et $f_0(\alpha x+\alpha'x')=\alpha f_0(x)+\alpha'f_0(x')$. On en déduit que $f_0\in\mathcal{L}(E)$. De plus, par construction, $g\circ f_0=f$ et $\varphi$ est bien surjective.
+\end{itemize}
+}
+\end{enumerate}
+}

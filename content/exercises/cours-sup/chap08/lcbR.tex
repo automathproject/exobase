@@ -1,0 +1,81 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.27, p. 324
+\uuid{lcbR}
+\titre{Huit sommes de coefficients binomiaux}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Binôme de Newton et combinaison}
+\theme{formule du binôme, dérivation, intégration, somme}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a, mpsi-mp2i.denombrement.b, pcsi.denombrement.b, ptsi.denombrement.b}
+
+\contenu{
+\texte{
+Calculer pour tout $n\in\mathbb{N}^*$ :
+}
+\begin{enumerate}
+\item \question{$A_n=\displaystyle\sum_{k=0}^n\binom{n}{k}$}
+\reponse{
+Soit $n\in\mathbb{N}^*$. Pour tout $x\in\mathbb{R}$, par application de la formule du binôme de Newton, on a l'égalité :
+\[
+(\star):\quad(1+x)^n=\sum_{k=0}^n\binom{n}{k}x^k.
+\]
+En utilisant $(\star)$ avec $x=1$, on obtient : $\boxed{A_n=2^n}$.
+}
+
+\item \question{$B_n=\displaystyle\sum_{k=0}^nk\binom{n}{k}$}
+\reponse{
+En dérivant les deux membres de l'égalité $(\star)$, on obtient
+$n(1+x)^{n-1}=\displaystyle\sum_{k=1}^nk\binom{n}{k}x^{k-1}$ et donc, avec $x=1$ il vient $\boxed{B_n=n2^{n-1}}$.
+}
+
+\item \question{$C_n=\displaystyle\sum_{k=0}^nk^2\binom{n}{k}$}
+\reponse{
+En dérivant une seconde fois les deux membres de l'égalité $(\star)$, on obtient :
+$n(n-1)(1+x)^{n-2}=\displaystyle\sum_{k=2}^nk(k-1)\binom{n}{k}x^{k-2}$ et donc, si $x=1$, on a
+$n(n-1)2^{n-2}=\displaystyle\sum_{k=0}^n\left(k^2-k\right)\binom{n}{k}=C_n-B_n$. On obtient alors
+$C_n=n(n-1)2^{n-2}+n2^{n-1}=\boxed{n(n+1)2^{n-2}}$
+}
+
+\item \question{$D_n=\displaystyle\sum_{k=0}^n(-1)^k\binom{n}{k}$}
+\reponse{
+En appliquant $(\star)$ avec $x=-1$, on obtient $\boxed{D_n=0}$.
+}
+
+\item \question{$E_n=\displaystyle\sum_{k=0}^n\binom{2n}{2k}$}
+\reponse{
+On a l'égalité $E_n=\dfrac{A_{2n}+D_{2n}}{2}$ et donc $\boxed{E_n=2^{2n-1}}$.
+}
+
+\item \question{$F_n=\displaystyle\sum_{k=0}^{n-1}\binom{2n}{2k+1}$}
+\reponse{
+On a aussi $E_n+F_n=A_{2n}$ ce qui amène $\boxed{F_n=2^{2n-1}}$.
+}
+
+\item \question{$G_n=\displaystyle\sum_{k=0}^n(-1)^kk\binom{n}{k}$}
+\reponse{
+On remplace $x$ par $-x$ dans $(\star)$. On obtient :
+\[
+(\star\star):\quad(1-x)^n=\sum_{k=0}^n\binom{n}{k}(-1)^kx^k.
+\]
+Puis on dérive les deux membres de cette égalité et on trouve
+\[
+-n(1-x)^{n-1}=\sum_{k=1}^n\binom{n}{k}(-1)^kkx^{k-1}
+\]
+de quoi on tire, avec $x=1$, $\boxed{G_n=0}$ si $n\geqslant2$, et $G_1=-1$.
+}
+
+\item \question{$H_n=\displaystyle\sum_{k=0}^n\frac{(-1)^k}{k+1}\binom{n}{k}$}
+\reponse{
+Intégrons maintenant les deux membres de $(\star\star)$ entre $0$ et $1$, on trouve
+\[
+\left[-\frac{(1-x)^{n+1}}{n+1}\right]_0^1=\left[\sum_{k=0}^n\binom{n}{k}(-1)^k\frac{x^{k+1}}{k+1}\right]_0^1
+\]
+et on obtient $\boxed{H_n=\dfrac{1}{n+1}}$.
+}
+\end{enumerate}
+}

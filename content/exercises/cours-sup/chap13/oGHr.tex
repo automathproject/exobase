@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.106, p. 584
+\uuid{oGHr}
+\titre{Exponentielle comme limite de sommes par la formule de Taylor}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Formule de Taylor}
+\theme{formule de Taylor avec reste intégral, exponentielle, série exponentielle}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.integration.f, pcsi.integration.e, ptsi.integration.e}
+
+\contenu{
+\begin{enumerate}
+\item \question{
+Montrer que pour tout $n\in\mathbb{N}$ et pour tout $x\in\mathbb{R}$, on a :
+\[
+\left|e^x-\sum_{k=0}^n\frac{x^k}{k!}\right|\leqslant\frac{|x|^{n+1}e^{|x|}}{(n+1)!}
+\]
+}
+\reponse{
+Soit $x\in\mathbb{R}^*$ (le cas $x=0$ est évident). On applique la formule de Taylor avec reste intégral entre $0$ et $x$ à la fonction $\exp$ qui est $\mathcal{C}^\infty$ sur $\mathbb{R}$ :
+\[
+e^x=\sum_{k=0}^n\frac{x^k}{k!}+\int_0^x\frac{(x-t)^ne^t}{n!}\,\mathrm{d}t.
+\]
+Mais, pour $t$ entre $0$ et $x$, $e^t\leqslant e^{|x|}$ et $x-t$ garde un signe constant, donc
+\[
+\left|\int_0^x\frac{(x-t)^ne^t}{n!}\,\mathrm{d}t\right|\leqslant e^{|x|}\left|\int_0^x\frac{(x-t)^n}{n!}\,\mathrm{d}t\right|=e^{|x|}\left|\frac{x^{n+1}}{(n+1)!}\right|=\frac{|x|^{n+1}e^{|x|}}{(n+1)!}
+\]
+et on en déduit l'inégalité annoncée.
+}
+
+\item \question{En déduire $\displaystyle\lim_{n\to+\infty}\displaystyle\sum_{k=0}^n\frac{x^k}{k!}$.}
+\reponse{
+Comme $\dfrac{|x|^{n+1}e^{|x|}}{(n+1)!}\xrightarrow[n\to+\infty]{}0$, par le théorème des gendarmes $\left|e^x-\displaystyle\sum_{k=0}^n\frac{x^k}{k!}\right|\xrightarrow[n\to+\infty]{}0$ et
+$\boxed{\displaystyle\sum_{k=0}^n\frac{x^k}{k!}\xrightarrow[n\to+\infty]{}e^x}$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,81 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 6.17, p. 263
+\uuid{EILb}
+\titre{Courbe polaire à deux asymptotes parallèles}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Courbes planes}
+\sousChapitre{Coordonnées polaires}
+\theme{courbe polaire, asymptote, symétrie centrale, passage au pôle}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{pt.fonctions-vectorielles-courbes.b, pt.fonctions-vectorielles-courbes.c}
+
+\contenu{
+\question{
+Construire la courbe polaire
+\[
+\rho=\frac{\sin\theta}{\sin\theta-\cos\theta}
+\]
+}
+\reponse{
+\begin{itemize}
+\item \textbf{Domaine de définition :} le domaine de définition de $\rho$ est
+$D_\rho=\mathbb{R}\setminus\{\pi/4+k\pi\ ;\ k\in\mathbb{Z}\}$. Remarquons que
+\[
+\forall\theta\in D_\rho,\quad\rho(\theta)=-\frac{\sqrt{2}}{2}\,\frac{\sin\theta}{\cos(\theta+\pi/4)}.
+\]
+\item \textbf{Restriction du domaine d'étude :} soit $\theta\in D_\rho$. $\rho(\theta+2\pi)=\rho(\theta)$, donc
+$M(\theta+2\pi)=M(\theta)$. On n'étudie la courbe que sur un intervalle de la forme $[\alpha,\alpha+2\pi]$. De plus,
+$\rho(\theta+\pi)=\rho(\theta)$ : le point $M(\theta+\pi)$ est le symétrique du point $M(\theta)$ par rapport à l'origine. Il suffit
+de faire l'étude sur l'intervalle $I=[0,\pi]\setminus\{\pi/4\}$ et de compléter la courbe par une symétrie par rapport au pôle.
+\item \textbf{Variations de $\rho$ :} pour tout $\theta\in I$
+\[
+\rho'(\theta)=-\frac{1}{(\cos\theta-\sin\theta)^2}
+\]
+donc $\rho$ est décroissante sur $\left[0,\pi/4\right[$ et sur $\left]\pi/4,\pi\right]$.
+\[
+\begin{array}{|c|ccccc|}
+\hline
+\theta & 0 & & \frac{\pi}{4} & & \pi\\
+\hline
+\rho'(\theta) & -1 & - & \| & - & -1\\
+\hline
+\rho(\theta) & 0 & \searrow & {-\infty}\;\|\;{+\infty} & \searrow & 0\\
+\hline
+\end{array}
+\]
+\item \textbf{Point stationnaire :} $\rho$ s'annule en $\theta=0$ ou en $\theta=\pi$ en changeant de signe. Le passage au pôle
+correspond à un point ordinaire à tangente horizontale.
+\item \textbf{Étude de la branche infinie} lorsque $\theta\to\pi/4$ : un point de la courbe a pour coordonnées
+$M(\theta)=\left(x(\theta),y(\theta)\right)$ où $x(\theta)=\rho(\theta)\cos\theta$ et $y(\theta)=\rho(\theta)\sin\theta$. On calcule
+$y(\theta)/x(\theta)=\tan\theta\xrightarrow[\theta\to\pi/4]{}1$. Puis
+\[
+y(\theta)-x(\theta)=\frac{\sin\theta(\sin\theta-\cos\theta)}{\sin\theta-\cos\theta}=\sin\theta\xrightarrow[\theta\to\pi/4]{}\frac{\sqrt{2}}{2}
+\]
+donc la droite $y=x+\sqrt{2}/2$ est asymptote à la courbe quand $\theta\to\pi/4$. On aurait aussi pu procéder ainsi : on fait l'étude
+dans le repère polaire $\mathscr{R}_{\pi/4}$. Dans ce repère, le point $M(\theta)$ a pour ordonnée
+$Y(\theta)=\rho(\theta)\sin(\theta-\pi/4)$, et en posant $h=\theta-\pi/4$, on trouve que
+\[
+\widetilde{Y}(h)=Y(\pi/4+h)=\frac{1}{2}\cos h(1+\tan h)=\frac{1}{2}+\frac{h}{2}+o(h)
+\]
+Par conséquent, il y a une droite asymptote horizontale, d'équation $Y=\frac{1}{2}$ dans le repère polaire $\mathscr{R}_{\pi/4}$, et
+lorsque $\theta\to\pi/4^-$, la courbe arrive sous l'asymptote, et lorsque $\theta\to\pi/4^+$, elle arrive au-dessus.
+\item \textbf{Représentation graphique :}
+\begin{center}
+\begin{tikzpicture}[>=latex,]
+\draw[->] (-3.6,0) -- (3.6,0);
+\draw[->] (0,-3.6) -- (0,3.6);
+\foreach \k in {-3,-2,-1,1,2,3} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-3,-2,-1,1,2,3} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick,domain=54.5:215,samples=150,smooth] plot ({(sin(\x)/(sin(\x)-cos(\x)))*cos(\x)},{(sin(\x)/(sin(\x)-cos(\x)))*sin(\x)});
+\draw[red,thick,domain=234.5:395,samples=150,smooth] plot ({(sin(\x)/(sin(\x)-cos(\x)))*cos(\x)},{(sin(\x)/(sin(\x)-cos(\x)))*sin(\x)});
+\draw[blue,dashed] (-3.5,-2.793) -- (2.8,3.507);
+\draw[blue,dashed] (-2.8,-3.507) -- (3.5,2.793);
+\end{tikzpicture}
+\end{center}
+\end{itemize}
+}
+}

@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.68, p. 798
+\uuid{1QCQ}
+\titre{Trois complexes de module 1 et de somme nulle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{racines cubiques de l'unité, relations coefficients-racines, triangle équilatéral}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.f, pcsi.polynomes.e, ptsi.polynomes.e, mpsi-mp2i.nombres-complexes.b, pcsi.nombres-complexes.b, ptsi.nombres-complexes.b, mpsi-mp2i.nombres-complexes.d, pcsi.nombres-complexes.d, ptsi.nombres-complexes.d}
+
+\contenu{
+\question{Résoudre dans $\mathbb{C}$,
+\[
+\begin{cases}z_1+z_2+z_3=0\\|z_1|=|z_2|=|z_3|=1\\z_1z_2z_3=1\end{cases}
+\]
+}
+\reponse{
+Il est clair que les racines cubiques de l'unité $1$, $j$ et $j^2$ sont un triplet de solutions. Soient trois complexes $(z_1,z_2,z_3)$ vérifiant les conditions. Ils sont racines du polynôme
+\[
+P(X)=(X-z_1)(X-z_2)(X-z_3)=X^3-(z_1+z_2+z_3)X^2+(z_1z_2+z_1z_3+z_2z_3)X-z_1z_2z_3
+\]
+Mais puisque $|z_1|=|z_2|=|z_3|=1$, et que $z_1z_2z_3=1$,
+\[
+z_1z_2+z_1z_3+z_2z_3=\frac{1}{z_3}+\frac{1}{z_2}+\frac{1}{z_1}=\overline{z_3}+\overline{z_2}+\overline{z_1}=\overline{z_1+z_2+z_3}=0.
+\]
+Par conséquent, les complexes $z_1$, $z_2$, $z_3$ sont racines du polynôme $P(X)=X^3-1$. Ce sont donc les racines cubiques de l'unité : $\{z_1,z_2,z_3\}=\{1,j,j^2\}$.
+
+Sinon, en considérant les points $M_k$ d'affixes respectives $z_k$, l'égalité $z_1+z_2+z_3=0$ se traduit par : $O$ est le centre de gravité de $M_1M_2M_3$. Comme on a $|z_1|=|z_2|=|z_3|=1$, $O$ est aussi le centre du cercle circonscrit. Les médianes sont donc aussi médiatrices, donc $M_1M_2M_3$ est équilatéral. Quitte à changer la numérotation, il existe $\alpha$ tel que $z_k=\exp\left(i\alpha+\dfrac{2ik\pi}{3}\right)$. La troisième égalité $z_1z_2z_3=1$ dit alors que $\left(e^{i\alpha}\right)^3=1$, ce qu'il fallait vérifier.
+}
+}

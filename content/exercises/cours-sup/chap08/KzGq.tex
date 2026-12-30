@@ -1,0 +1,44 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.19, p. 321
+\uuid{KzGq}
+\titre{Produit de cosinus d'angles doublés}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Propriétés de R}
+\sousChapitre{Autre}
+\theme{produit, trigonométrie, duplication, télescopage}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d}
+
+\contenu{
+\texte{
+Le but de cet exercice est de calculer, pour tout $x\in\mathbb{R}$ et $n\in\mathbb{N}^*$, le produit
+\[
+P(x)=\prod_{k=0}^n\cos\left(2^kx\right)
+\]
+}
+\begin{enumerate}
+\item \question{Traiter le cas où $x=0\ [\pi]$.}
+\reponse{
+Soit $n\in\mathbb{N}^*$. Si $x=0\ [2\pi]$, il est clair que $P(x)=1$. Sinon, si $x=\pi\ [2\pi]$ alors $\cos x=-1$ et, pour tout
+$k\in\mathbb{N}^*$, $2^kx=0\ [2\pi]$ donc $P(x)=-1$.
+}
+
+\item \question{Pour $x\neq0\ [\pi]$ simplifier $\sin(x)P(x)$ et calculer $P(x)$.}
+\reponse{
+Soit $x\neq0\ [\pi]$. On a, grâce aux formules de trigonométrie :
+\[
+\begin{aligned}
+\sin x\,P(x) & =\sin x\cos x\cos(2x)\cdots\cos\left(2^nx\right)\\
+& =\frac{1}{2}\sin(2x)\cos(2x)\cdots\cos\left(2^nx\right)\\
+& =\frac{1}{2^2}\sin\left(2^2x\right)\cos\left(2^2x\right)\cdots\cos\left(2^nx\right)\\
+& =\ldots=\frac{1}{2^{n+1}}\sin\left(2^{n+1}x\right)
+\end{aligned}
+\]
+Comme $x\neq0\ [\pi]$ : $\boxed{P(x)=\dfrac{\sin\left(2^{n+1}x\right)}{2^{n+1}\sin x}}$
+}
+\end{enumerate}
+}

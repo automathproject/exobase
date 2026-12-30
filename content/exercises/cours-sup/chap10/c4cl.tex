@@ -1,0 +1,45 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.74, p. 399
+\uuid{c4cl}
+\titre{Équivalent d'une puissance n-ième de tangente}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suites équivalentes, suites négligeables}
+\theme{équivalent, tangente, formules d'addition, exponentielle}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c}
+
+\contenu{
+\question{
+Trouver un équivalent simple de la suite de terme général
+\[
+u_n=\left[\tan\left(\frac{\pi}{3}+\frac{1}{n}\right)\right]^n
+\]
+}
+\reponse{
+Sous forme exponentielle, pour $n\geqslant2$ :
+\[
+u_n=e^{n\ln\left(\tan\left(\frac{\pi}{3}+\frac{1}{n}\right)\right)}
+\]
+puis avec les formules d'addition :
+\[
+\tan\left(\frac{\pi}{3}+\frac{1}{n}\right)=\frac{\sqrt{3}+\tan\left(\frac{1}{n}\right)}{1-\sqrt{3}\tan\left(\frac{1}{n}\right)}=\sqrt{3}\,\frac{1+\frac{\sqrt{3}}{3}\tan\left(\frac{1}{n}\right)}{1-\sqrt{3}\tan\left(\frac{1}{n}\right)}=\sqrt{3}\left(1+\frac{4\frac{\sqrt{3}}{3}\tan\left(\frac{1}{n}\right)}{1-\sqrt{3}\tan\left(\frac{1}{n}\right)}\right)
+\]
+donc
+\[
+u_n=e^{n\ln\sqrt{3}}e^{a_n}=\left(\sqrt{3}\right)^ne^{a_n}\quad\text{où}\quad a_n=n\ln\left(1+\frac{4\frac{\sqrt{3}}{3}\tan\left(\frac{1}{n}\right)}{1-\sqrt{3}\tan\left(\frac{1}{n}\right)}\right).
+\]
+On cherche alors la limite de $(a_n)$. Avec les équivalents usuels :
+\[
+a_n\underset{n\to+\infty}{\sim}n\,\frac{4\frac{\sqrt{3}}{3}\tan\left(\frac{1}{n}\right)}{1-\sqrt{3}\tan\left(\frac{1}{n}\right)}\underset{n\to+\infty}{\sim}4n\,\frac{\sqrt{3}}{3}\,\frac{1}{n}=4\,\frac{\sqrt{3}}{3}
+\]
+donc $a_n\xrightarrow[n\to+\infty]{}4\sqrt{3}/3$. Il vient alors par composition de limites : $e^{a_n}\xrightarrow[n\to+\infty]{}e^{\frac{4\sqrt{3}}{3}}$ donc
+\[
+\boxed{u_n\underset{n\to+\infty}{\sim}\left(\sqrt{3}\right)^ne^{\frac{4\sqrt{3}}{3}}}
+\]
+}
+}

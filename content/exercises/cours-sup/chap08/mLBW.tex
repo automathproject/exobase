@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.54, p. 334
+\uuid{mLBW}
+\titre{Somme des cardinaux des réunions de deux parties}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Cardinal}
+\theme{dénombrement, parties d'un ensemble, formule du binôme, somme}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.denombrement.a, mpsi-mp2i.denombrement.b, pcsi.denombrement.a, pcsi.denombrement.b, ptsi.denombrement.a, ptsi.denombrement.b}
+
+\contenu{
+\question{
+Soit $E$ un ensemble fini de cardinal $n\in\mathbb{N}^*$. Calculer
+\[
+\sum_{(X,Y)\in\mathscr{P}(E)^2}|X\cup Y|
+\]
+}
+\reponse{
+Soit $k\in\llbracket0,n\rrbracket$. Déterminons le nombre de couples $(X,Y)$ tels que $|X\cup Y|=k$. Il y a $\dbinom{n}{k}$ choix possibles pour l'ensemble
+$X\cup Y$. Une fois $Z=X\cup Y$ fixé, il y a $\dbinom{k}{p}$ choix possibles pour la partie $X\subset Z$ de cardinal fixé $p\in\llbracket0,k\rrbracket$.
+
+Une fois la partie $X$ fixée, la partie $Y$ doit contenir $Z\setminus X$. Il y a autant de parties $Y$ possibles que de choix de parties de $X$,
+c'est-à-dire $2^p$.
+
+Au total, il y a $\displaystyle\sum_{p=0}^k\binom{k}{p}2^p=3^k$ choix possibles pour le couple $(X,Y)$ tel que $X\cup Y=Z$. La somme cherchée vaut donc
+\[
+S=\sum_{k=0}^nk\binom{n}{k}3^k=3n\sum_{k=1}^n\binom{n-1}{k-1}3^{k-1}=\boxed{3n\times4^{n-1}}
+\]
+}
+}

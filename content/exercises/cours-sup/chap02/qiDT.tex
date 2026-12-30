@@ -1,0 +1,75 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 2.44, p. 104
+\uuid{qiDT}
+\titre{Puissance d'un point par rapport à un cercle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie affine euclidienne}
+\sousChapitre{Géométrie affine euclidienne du plan}
+\theme{puissance d'un point, cercle, mesure algébrique, triangles semblables, angle inscrit}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{ptsi.geometrie-plan.b, ptsi.geometrie-plan.e}
+
+\contenu{
+\question{
+Puissance d'un point par rapport à un cercle.
+
+Soit $M$ un point et $\mathscr{C}$ un cercle de centre $O$. Une droite $\Delta$ passant par $M$ coupe $\mathscr{C}$ en deux
+points $A$ et $B$, éventuellement confondus si $\Delta$ est tangente à $\mathscr{C}$.
+
+Démontrer que $\overline{MA}.\overline{MB}$ ne dépend pas de la droite $\Delta$ choisie.
+}
+\reponse{
+\begin{center}
+\begin{tikzpicture}
+\coordinate (O) at (0,0);
+\coordinate (M) at (-3.2,0);
+\coordinate (A) at (-1.956,0.416);
+\coordinate (B) at (1.312,1.510);
+\coordinate (A') at (-1.993,-0.170);
+\coordinate (B') at (1.869,-0.712);
+\draw[red,thick] (O) circle (2);
+\draw[blue,thick] (-4.528,-0.444) -- (2.869,2.031);
+\draw[blue,thick] (-4.586,0.195) -- (3.138,-0.891);
+\draw (A) -- (B') (B) -- (A');
+\foreach \p in {O,M,A,B,A',B'} \fill (\p) circle (1.8pt);
+\node[below right] at (O) {$O$};
+\node[below] at (-3.1,-0.1) {$M$};
+\node[above left] at (A) {$A$};
+\node[above] at (1.4,1.6) {$B$};
+\node[below left] at (A') {$A'$};
+\node[below right] at (B') {$B'$};
+\end{tikzpicture}
+\end{center}
+
+Soit $I$ le milieu de $[AB]$.
+\[
+\begin{aligned}
+\overline{MA}.\overline{MB} & =\overrightarrow{MA}.\overrightarrow{MB}\\
+& =\left(\overrightarrow{MI}+\overrightarrow{IB}\right).\left(\overrightarrow{MI}+\overrightarrow{IA}\right)\\
+& =MI^2+\overrightarrow{MI}.\left(\underbrace{\overrightarrow{IA}+\overrightarrow{IB}}_{\vec{0}}\right)+\overrightarrow{IA}.\overrightarrow{IB}\\
+& =MI^2-IA^2
+\end{aligned}
+\]
+Maintenant, comme $(OI)$ est la médiatrice de $[AB]$, on a : $MI^2=MO^2-IO^2$ et $IA^2=OA^2-OI^2$. D'où
+$\overline{MA}.\overline{MB}=MO^2-IO^2-(OA^2-OI^2)=MO^2-R^2$.
+
+Ce nombre s'appelle la puissance du point $M$ par rapport au cercle $\mathscr{C}$.
+
+Rappelons la méthode utilisée en classe de seconde :
+
+Les triangles $MBA'$ et $MAB'$ sont semblables. En effet ils ont l'angle $\widehat{AMA'}$ en commun. De plus les angles
+$\widehat{MBA'}$ et $\widehat{MB'A}$ sont inscrits dans le même cercle et interceptent le même arc
+$\overset{\frown}{A'A}$. Ils sont donc égaux.
+
+On en déduit :
+\[
+\frac{MA'}{MA}=\frac{MB}{MB'}\quad\text{d'où }MA.MB=MA'.MB'.
+\]
+L'inconvénient de cette méthode est qu'il faut distinguer tous les cas de figure : $M$ à l'intérieur, à l'extérieur, sur le
+cercle $\mathscr{C}$. Triangles aplatis, etc.
+}
+}

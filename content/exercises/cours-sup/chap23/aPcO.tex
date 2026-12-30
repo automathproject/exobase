@@ -1,0 +1,24 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.87, p. 876
+\uuid{aPcO}
+\titre{Somme de deux endomorphismes inversible}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Morphismes particuliers}
+\theme{endomorphisme, noyau, image, sous-espaces supplémentaires, automorphisme}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b, mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d}
+
+\contenu{
+\question{Soient $E$ un $\mathbb{K}$-espace vectoriel et deux endomorphismes $(f,g)\in\mathcal{L}(E)^2$ tels que $E=\operatorname{Ker} f\oplus\operatorname{Ker} g=\operatorname{Im} f\oplus\operatorname{Im} g$. Montrer que $(f+g)\in\mathrm{GL}(E)$.}
+\reponse{
+\begin{itemize}
+\item Montrons que $\operatorname{Ker}(f+g)=\{0_E\}$. Soit $x\in\operatorname{Ker}(f+g)$. Comme $E=\operatorname{Ker} f+\operatorname{Ker} g$, il existe $(x_1,x_2)\in\operatorname{Ker} f\times\operatorname{Ker} g$ tels que $x=x_1+x_2$. Alors $f(x)=f(x_2)$ et $g(x)=g(x_1)$. Comme $(f+g)(x)=0$, on en déduit que $f(x_2)+g(x_1)=0$, c'est-à-dire $f(x_2)=-g(x_1)\in\operatorname{Im} f\cap\operatorname{Im} g$. Mais puisque la somme $\operatorname{Im} f+\operatorname{Im} g$ est directe, $\operatorname{Im} f\cap\operatorname{Im} g=\{0_E\}$ et donc $f(x_2)=g(x_1)=0_E$ ce qui montre que $f(x)=g(x)=0_E$, c'est-à-dire $x\in\operatorname{Ker} f\cap\operatorname{Ker} g$. Mais puisque la somme $\operatorname{Ker} f+\operatorname{Ker} g$ est directe, finalement $x=0_E$.
+\item Montrons que $E=\operatorname{Im}(f+g)$. Soit $y\in E$. Comme $E=\operatorname{Im} f+\operatorname{Im} g$, il existe $(a,b)\in E^2$ tels que $y=f(a)+g(b)$. Mais comme $E=\operatorname{Ker} f+\operatorname{Ker} g$, il existe $(a_1,a_2)$ et $(b_1,b_2)$ dans $\operatorname{Ker} f\times\operatorname{Ker} g$ tels que $a=a_1+a_2$ et $b=b_1+b_2$. Alors $f(a)=f(a_2)$ et $g(b)=g(b_1)$. Posons $x=a_2+b_1$. On calcule $(f+g)(x)=f(a_2)+g(a_2)+f(b_1)+g(b_1)=f(a_2)+g(b_1)=y$.
+\end{itemize}
+}
+}

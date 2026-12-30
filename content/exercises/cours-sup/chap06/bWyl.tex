@@ -1,0 +1,74 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 6.1, p. 247
+\uuid{bWyl}
+\titre{Mouvement circulaire et mouvement à accélération centrale}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Courbes planes}
+\sousChapitre{Courbes paramétrées}
+\theme{fonction vectorielle, dérivation d'un produit scalaire, dérivation d'un déterminant, cinématique}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mp-mpi.fonctions-vectorielles.a, mp-mpi.fonctions-vectorielles.b, pc.fonctions-vectorielles, psi.fonctions-vectorielles, pt.fonctions-vectorielles-courbes.a}
+
+\contenu{
+\texte{
+On considère le mouvement d'un point $M(t)$ dans le plan euclidien $\mathscr{P}$, muni d'un repère orthonormé direct
+$(O,\overrightarrow{\imath},\overrightarrow{\jmath})$, au cours du temps. On suppose que ce mouvement est décrit par une fonction vectorielle
+$\overrightarrow{f}:I\longrightarrow\mathscr{P}$ de classe $\mathscr{C}^2$ et ne s'annulant pas, appelée vecteur position du point $M$. On a
+donc :
+\[
+\forall t\in I,\quad\overrightarrow{OM(t)}=\overrightarrow{f}(t)
+\]
+On appellera vecteur vitesse et vecteur accélération du point $M$ à l'instant $t$ les vecteurs $\overrightarrow{v}(t)=\overrightarrow{f}'(t)$ et
+$\overrightarrow{a}(t)=\overrightarrow{f}''(t)$.
+}
+\begin{enumerate}
+\item \question{
+On suppose que le mouvement du point $M$ est circulaire de centre $O$, c'est-à-dire que $t\mapsto\left\|\overrightarrow{OM(t)}\right\|$ est
+constante. Montrer qu'alors les vecteurs position et vitesse sont orthogonaux pour tout $t\in I$.
+}
+\reponse{
+Considérons $\theta_1:\left\{\begin{array}{ccc}I & \longrightarrow & \mathbb{R}\\ t & \longmapsto & \left\|\overrightarrow{f}(t)\right\|\end{array}\right.$. Cette application est de classe $\mathscr{C}^2$ sur $I$ car
+c'est le cas de $\overrightarrow{f}$ et parce que $\overrightarrow{f}$ ne s'annule pas sur $I$. Pour tout $t\in I$ :
+\[
+\theta_1'(t)=\frac{\left\langle\overrightarrow{f}'(t)\mid\overrightarrow{f}(t)\right\rangle}{\left\|\overrightarrow{f}(t)\right\|}=0
+\]
+ce qui amène : $\left\langle\overrightarrow{f}'(t)\mid\overrightarrow{f}(t)\right\rangle=0$. Les vecteurs $\overrightarrow{OM(t)}$ et $\overrightarrow{v}(t)$ sont donc bien orthogonaux.
+}
+
+\item \question{
+On suppose maintenant que le mouvement du point $M(t)$ est à accélération de centre $O$, ce qui signifie qu'à chaque instant,
+son vecteur accélération est colinéaire à son vecteur position. Montrer alors que
+$t\mapsto\det\left(\overrightarrow{OM(t)},\overrightarrow{v}(t)\right)$ est constante.
+}
+\reponse{
+L'application $\theta_2:\left\{\begin{array}{ccc}I & \longrightarrow & \mathbb{R}\\ t & \longmapsto & \det\left(\overrightarrow{f}(t),\overrightarrow{v}(t)\right)\end{array}\right.$ est de classe $\mathscr{C}^1$ sur $I$ et pour tout
+$t\in I$ :
+\[
+\theta_2'(t)=\det\left(\overrightarrow{v}(t),\overrightarrow{v}(t)\right)+\det\left(\overrightarrow{f}(t),\overrightarrow{a}(t)\right)=0.
+\]
+Donc $\theta_2$ est constante.
+}
+
+\item \question{
+Montrer que si le mouvement du point $M$ est à la fois circulaire et à accélération de centre $O$ alors il est uniforme
+(c'est-à-dire que la norme de son vecteur vitesse est constante).
+}
+\reponse{
+Si le mouvement est à la fois circulaire et à accélération de centre $O$ alors, pour tout $t\in I$, le vecteur vitesse
+$\overrightarrow{v}(t)$ est orthogonal au vecteur position $\overrightarrow{OM(t)}$. L'angle formé par ces deux vecteurs est congru à $\pi/2$ modulo $\pi$,
+donc :
+\[
+\begin{aligned}
+\left|\det\left(\overrightarrow{OM(t)},\overrightarrow{v}(t)\right)\right| & =\left\|\overrightarrow{OM(t)}\right\|\left\|\overrightarrow{v}(t)\right\|\left|\sin\left(\widehat{\overrightarrow{OM(t)},\overrightarrow{v}(t)}\right)\right|\\
+& =\left\|\overrightarrow{OM(t)}\right\|\left\|\overrightarrow{v}(t)\right\|
+\end{aligned}
+\]
+Comme ce déterminant et $\left\|\overrightarrow{OM(t)}\right\|$ ne dépendent pas du temps, on en déduit que $\left\|\overrightarrow{v}(t)\right\|$ est aussi
+indépendant du temps.
+}
+\end{enumerate}
+}

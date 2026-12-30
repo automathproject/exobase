@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.47, p. 386
+\uuid{xO8a}
+\titre{Suites adjacentes et inverses de factorielles}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{suites adjacentes, factorielle, nombre e}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d}
+
+\contenu{
+\texte{Montrer que les suites suivantes $(u_n)$ et $(v_n)$, données par leur terme général pour $n\in\mathbb{N}^*$, sont adjacentes :}
+\begin{enumerate}
+\item \question{$u_n=\displaystyle\sum_{i=0}^n\frac{1}{i!}\quad\text{et}\quad v_n=u_n+\frac{1}{n!}$}
+\reponse{
+La suite $(u_n)$ est clairement croissante et $u_n-v_n\xrightarrow[n\to+\infty]{}0$. Il reste à montrer que $(v_n)$ est décroissante. Soit $n\in\mathbb{N}^*$. On a
+\[
+v_{n+1}-v_n=u_{n+1}-u_n+\frac{1}{(n+1)!}-\frac{1}{n!}=2\,\frac{1}{(n+1)!}-\frac{1}{n!}=\frac{1-n}{(n+1)!}\leqslant0
+\]
+et donc $(v_n)$ est décroissante.
+}
+
+\item \question{$u_n=\displaystyle\sum_{i=0}^n\frac{1}{i!}\quad\text{et}\quad v_n=u_n+\frac{1}{n\,n!}$}
+\reponse{
+La suite $(u_n)$ est clairement croissante et $u_n-v_n\xrightarrow[n\to+\infty]{}0$. Montrons que $(v_n)$ est décroissante. Soit $n\in\mathbb{N}^*$. On a :
+\[
+\begin{aligned}
+v_{n+1}-v_n & =u_{n+1}-u_n+\frac{1}{(n+1)(n+1)!}-\frac{1}{n\,n!}=\frac{1}{(n+1)!}+\frac{1}{(n+1)(n+1)!}-\frac{1}{n\,n!}\\
+& =\frac{n(n+1)+n-(n+1)^2}{n(n+1)(n+1)!}=-\frac{1}{n(n+1)(n+1)!}<0.
+\end{aligned}
+\]
+}
+\end{enumerate}
+}

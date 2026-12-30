@@ -1,0 +1,51 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.44, p. 822
+\uuid{CKj7}
+\titre{Coefficients associés à un pôle double sans quotient}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Fraction rationnelle}
+\theme{décomposition en éléments simples, pôle double, formule de Taylor}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d, mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f}
+
+\contenu{
+\question{Soit $F(X)=\dfrac{U(X)}{V(X)}$. On suppose que $a$ est un pôle double de $F$. Exprimer les coefficients associés à ce pôle double en ne calculant pas de quotient de $V$ par $(X-a)^2$.}
+\reponse{
+On a $V(X)=(X-a)^2Q(X)$ avec $Q(a)\neq0$. Donc
+\[
+F(X)=\frac{U(X)}{(X-a)^2Q(X)}=\frac{\lambda}{X-a}+\frac{\mu}{(X-a)^2}+\frac{P(X)}{Q(X)}
+\]
+En multipliant par $(X-a)^2$ et en faisant $x=a$, on trouve que $\mu=\dfrac{U(a)}{Q(a)}$. Il s'agit de trouver $Q(a)$ en fonction de $V$. Par Taylor, comme $V(a)=V'(a)=0$ :
+\[
+V(X)=(X-a)^2\left[\frac{V''(a)}{2}+(X-a)T(X)\right]
+\]
+Donc $Q(a)=\dfrac{V''(a)}{2}$. Alors
+\[
+\boxed{\mu=\frac{2U(a)}{V''(a)}}
+\]
+En retranchant,
+\[
+\frac{U(X)-\mu Q(X)}{(X-a)^2Q(X)}=\frac{\lambda}{X-a}+\frac{P(X)}{Q(X)}
+\]
+Si l'on note $H(X)=U(X)-\mu Q(X)$, alors $H(a)=0$. Donc $H$ est divisible par $(X-a)$ :
+\[
+H(X)=(X-a)\theta(X)
+\]
+En multipliant alors par $(X-a)$ et en faisant $x=a$, on trouve
+\[
+\lambda=\frac{\theta(a)}{Q(a)}
+\]
+En utilisant encore Taylor, $\theta(a)=H'(a)=U'(a)-\mu Q'(a)$. Mais puisque
+\[
+Q(X)=\frac{V''(a)}{2}+(X-a)\frac{V'''(a)}{6}+(X-a)^2Z(X),\qquad Q'(a)=\frac{V'''(a)}{6}.
+\]
+Finalement,
+\[
+\boxed{\lambda=\frac{6U'(a)V''(a)-2U(a)V'''(a)}{3\left(V''(a)\right)^2}}
+\]
+}
+}

@@ -1,0 +1,66 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 3.3, p. 135
+\uuid{wxWR}
+\titre{Identité de Jacobi et identités sur le produit vectoriel}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie de l'espace}
+\sousChapitre{Produit scalaire, produit vectoriel, déterminant}
+\theme{produit vectoriel, produit mixte, identité de Jacobi, double produit vectoriel}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{ptsi.geometrie-espace.b, ptsi.geometrie-espace.c, ptsi.geometrie-espace.d}
+
+\contenu{
+\texte{
+On rapporte l'espace à une base orthonormale directe. Soient quatre vecteurs $\overrightarrow{a}$, $\overrightarrow{b}$, $\overrightarrow{c}$, $\overrightarrow{d}$ de l'espace.
+}
+\begin{enumerate}
+\item \question{Montrer l'identité de Jacobi :
+\[
+\overrightarrow{a}\wedge(\overrightarrow{b}\wedge\overrightarrow{c})+\overrightarrow{b}\wedge(\overrightarrow{c}\wedge\overrightarrow{a})+\overrightarrow{c}\wedge(\overrightarrow{a}\wedge\overrightarrow{b})=\overrightarrow{0}
+\]}
+\reponse{
+Utilisons la formule du double produit vectoriel :
+\[
+\begin{aligned}
+& \overrightarrow{a}\wedge(\overrightarrow{b}\wedge\overrightarrow{c})+\overrightarrow{b}\wedge(\overrightarrow{c}\wedge\overrightarrow{a})+\overrightarrow{c}\wedge(\overrightarrow{a}\wedge\overrightarrow{b})\\
+& =(\overrightarrow{a}.\overrightarrow{c})\overrightarrow{b}-(\overrightarrow{a}.\overrightarrow{b})\overrightarrow{c}+(\overrightarrow{b}.\overrightarrow{a})\overrightarrow{c}-(\overrightarrow{b}.\overrightarrow{c})\overrightarrow{a}+(\overrightarrow{c}.\overrightarrow{b})\overrightarrow{a}-(\overrightarrow{c}.\overrightarrow{a})\overrightarrow{b}\\
+& =\overrightarrow{0}
+\end{aligned}
+\]
+}
+
+\item \question{Montrer que
+\[
+(\overrightarrow{a}\wedge\overrightarrow{b}).(\overrightarrow{c}\wedge\overrightarrow{d})=\begin{vmatrix}\overrightarrow{a}.\overrightarrow{c} & \overrightarrow{a}.\overrightarrow{d}\\ \overrightarrow{b}.\overrightarrow{c} & \overrightarrow{b}.\overrightarrow{d}\end{vmatrix}
+\]}
+\reponse{
+\[
+\begin{aligned}
+\langle\overrightarrow{a}\wedge\overrightarrow{b}\mid\overrightarrow{c}\wedge\overrightarrow{d}\rangle & =\det(\overrightarrow{a},\overrightarrow{b},\overrightarrow{c}\wedge\overrightarrow{d})\quad\text{par définition du produit mixte}\\
+& =\det(\overrightarrow{b},\overrightarrow{c}\wedge\overrightarrow{d},\overrightarrow{a})\quad\text{car le déterminant est invariant par permutation circulaire}\\
+& =\langle\overrightarrow{b}\wedge\left(\overrightarrow{c}\wedge\overrightarrow{d}\right)\mid\overrightarrow{a}\rangle\\
+& =\langle\langle\overrightarrow{b}\mid\overrightarrow{d}\rangle\overrightarrow{c}-\langle\overrightarrow{b}\mid\overrightarrow{c}\rangle\overrightarrow{d}\mid\overrightarrow{a}\rangle\quad\text{d'après la formule du double produit vectoriel}\\
+& =\langle\overrightarrow{b}\mid\overrightarrow{d}\rangle\langle\overrightarrow{c}\mid\overrightarrow{a}\rangle-\langle\overrightarrow{b}\mid\overrightarrow{c}\rangle\langle\overrightarrow{d}\mid\overrightarrow{a}\rangle\quad\text{par bilinéarité du produit scalaire}\\
+& =\begin{vmatrix}\langle\overrightarrow{a}\mid\overrightarrow{c}\rangle & \langle\overrightarrow{a}\mid\overrightarrow{d}\rangle\\ \langle\overrightarrow{b}\mid\overrightarrow{c}\rangle & \langle\overrightarrow{b}\mid\overrightarrow{d}\rangle\end{vmatrix}
+\end{aligned}
+\]
+}
+
+\item \question{Montrer que
+\[
+(\overrightarrow{a}\wedge\overrightarrow{b})\wedge(\overrightarrow{c}\wedge\overrightarrow{d})=\det(\overrightarrow{a},\overrightarrow{b},\overrightarrow{d})\overrightarrow{c}-\det(\overrightarrow{a},\overrightarrow{b},\overrightarrow{c})\overrightarrow{d}
+\]}
+\reponse{
+Utilisons à nouveau la formule du double produit vectoriel :
+\[
+\begin{aligned}
+(\overrightarrow{a}\wedge\overrightarrow{b})\wedge(\overrightarrow{c}\wedge\overrightarrow{d}) & =\left(\left(\overrightarrow{a}\wedge\overrightarrow{b}\right).\overrightarrow{d}\right)\overrightarrow{c}-\left(\left(\overrightarrow{a}\wedge\overrightarrow{b}\right).\overrightarrow{c}\right)\overrightarrow{d}\\
+& =\det(\overrightarrow{a},\overrightarrow{b},\overrightarrow{d})\overrightarrow{c}-\det(\overrightarrow{a},\overrightarrow{b},\overrightarrow{c})\overrightarrow{d}
+\end{aligned}
+\]
+}
+\end{enumerate}
+}

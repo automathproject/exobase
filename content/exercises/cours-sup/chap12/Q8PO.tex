@@ -1,0 +1,109 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.58, p. 504
+\uuid{Q8PO}
+\titre{Suite récurrente et inégalité des accroissements finis (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suite définie par une relation de récurrence}
+\theme{suite récurrente, point fixe, inégalité des accroissements finis, valeur approchée}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g}
+
+\contenu{
+\texte{
+On considère l'application $f$ et la suite $(u_n)$ définies par :
+\[
+f:\left\{\begin{array}{ccc}\mathbb{R}_+ & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \dfrac{e^x}{x+2}\end{array}\right.\quad\text{et}\quad\begin{cases}u_0\in\left]0,1\right[\\\forall n\in\mathbb{N},\quad u_{n+1}=f(u_n)\end{cases}
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que l'intervalle $\left]0,1\right[$ est stable par $f$.}
+\reponse{
+La fonction $f$ est dérivable sur $\mathbb{R}_+$ comme quotient de telles fonctions. De plus, pour tout $x\in\mathbb{R}_+$, $f'(x)=\dfrac{e^x(1+x)}{(2+x)^2}$ donc $f$ est strictement
+croissante sur $\mathbb{R}_+$. Comme $f(0)=1/2$ et que $f(1)=e/3<1$ on en déduit que $f\left(\left]0,1\right[\right)\subset\left]0,1\right[$.
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=4.5]
+\draw[->] (-0.2,0) -- (1.3,0);
+\draw[->] (0,-0.15) -- (0,1.2);
+\foreach \k in {1} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {1} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick,domain=-0.1:1.15,samples=120,smooth] plot ({\x},{exp(\x)/(\x+2)});
+\draw[blue,dashed] (-0.1,-0.1) -- (1.1,1.1);
+\draw[dashed,gray] (0.2,0) -- (0.2,0.5552);
+\draw[dashed,gray] (0.2,0.5552) -- (0.5552,0.5552);
+\fill (0.2,0.5552) circle (0.012);
+\draw[dashed,gray] (0.5552,0.5552) -- (0.5552,0.6819);
+\draw[dashed,gray] (0.5552,0.6819) -- (0.6819,0.6819);
+\fill (0.5552,0.6819) circle (0.012);
+\draw[dashed,gray] (0.6819,0.6819) -- (0.6819,0.7374);
+\draw[dashed,gray] (0.6819,0.7374) -- (0.7374,0.7374);
+\fill (0.6819,0.7374) circle (0.012);
+\draw[dashed,gray] (0.7374,0.7374) -- (0.7374,0.7637);
+\draw[dashed,gray] (0.7374,0.7637) -- (0.7637,0.7637);
+\fill (0.7374,0.7637) circle (0.012);
+\draw[dashed,gray] (0.7637,0.7637) -- (0.7637,0.7766);
+\draw[dashed,gray] (0.7637,0.7766) -- (0.7766,0.7766);
+\fill (0.7637,0.7766) circle (0.012);
+\draw[dashed,gray] (0.7766,0.7766) -- (0.7766,0.783);
+\draw[dashed,gray] (0.7766,0.783) -- (0.783,0.783);
+\fill (0.7766,0.783) circle (0.012);
+\draw[dotted] (0.5552,0) -- (0.5552,0.6819);
+\draw[dotted] (0.6819,0) -- (0.6819,0.7374);
+\node[below] at (0.2000,0) {\footnotesize $u_0$};
+\node[below] at (0.5552,0) {\footnotesize $u_1$};
+\node[below] at (0.6819,0) {\footnotesize $u_2$};
+\end{tikzpicture}
+\end{center}
+}
+
+\item \question{En déduire que $\forall n\in\mathbb{N}$, $u_n\in\left]0,1\right[$ (et donc que $(u_n)$ est bien définie).}
+\reponse{
+Par définition, $u_0\in\left]0,1\right[$. Soit $n\in\mathbb{N}$. Supposons que $u_n\in\left]0,1\right[$. Comme $\left]0,1\right[$ est stable par $f$, il vient que
+$u_{n+1}=f(u_n)\in\left]0,1\right[$. On prouve ainsi la propriété par récurrence. On a de plus clairement pour tout $n\in\mathbb{N}$, $u_n\neq-2$ donc $(u_n)$ est bien définie.
+}
+
+\item \question{Montrer que $f$ admet un unique point fixe $\alpha$ dans l'intervalle $\left]0,1\right[$.}
+\reponse{
+Un réel $x\in\left]0,1\right[$ est un point fixe de $f$ si et seulement s'il annule la fonction
+\[
+\theta:\left\{\begin{array}{ccc}[0,1] & \longrightarrow & \mathbb{R}\\ x & \longmapsto & e^x-x(x+2)\end{array}\right.
+\]
+Par opérations sur les fonctions continues, $\theta$ est continue sur $[0,1]$. De plus, $\theta(0)=1>0$ et $\theta(1)=e-3<0$ donc d'après le théorème des valeurs intermédiaires, $\theta$
+admet un zéro sur $\left]0,1\right[$. On montre facilement que pour tout $x\in[0,1]$, $\theta'(x)=e^x-2-2x$ et $\theta''(x)=e^x-2$. Donc $\theta'$ est strictement décroissante sur
+$[0,\ln2]$ puis strictement croissante sur $[\ln2,1]$. Comme $\theta'(0)=-1<0$ et $\theta'(1)=e-4<0$, $\theta'$ est strictement négative sur $[0,1]$ et $\theta$ est strictement décroissante
+sur $[0,1]$. On peut alors affirmer que le zéro de $\theta$ sur $\left]0,1\right[$, c'est-à-dire le point fixe de $f$, est unique. On le note $\alpha$.
+}
+
+\item \question{Prouver que : $\forall n\in\mathbb{N}$, $\left|u_{n+1}-\alpha\right|\leqslant\left(\dfrac{2e}{9}\right)^n$.}
+\reponse{
+Soit $n\in\mathbb{N}^*$. La fonction $f$ est continue et dérivable sur le segment d'extrémités $u_{n-1}$ et $\alpha$, inclus dans $\left]0,1\right[$. D'après l'inégalité des accroissements
+finis :
+\[
+\begin{aligned}
+\left|u_n-\alpha\right| & \leqslant\sup_{x\in\left]0,1\right[}\left|f'(x)\right|\left|u_{n-1}-\alpha\right|\\
+& \leqslant\frac{2e}{9}\left|u_{n-1}-\alpha\right|
+\end{aligned}
+\]
+car $f'$ est strictement croissante sur $[0,1]$, avec $f'(1)=\dfrac{2e}{9}$. Par une récurrence facile, on en déduit que
+\[
+\left|u_n-\alpha\right|\leqslant\left(\frac{2e}{9}\right)^n\left|u_0-\alpha\right|.
+\]
+Mais comme $u_0,\alpha\in\left]0,1\right[$, on a : $\left|u_0-\alpha\right|\leqslant1$ ; de plus $\dfrac{2e}{9}<1$, donc
+$\left|u_{n+1}-\alpha\right|\leqslant\left(\dfrac{2e}{9}\right)^{n+1}\leqslant\left(\dfrac{2e}{9}\right)^n$ et on obtient l'inégalité proposée.
+}
+
+\item \question{Conclure.}
+\reponse{On déduit de cette dernière inégalité et du théorème des gendarmes que $\boxed{u_n\xrightarrow[n\to+\infty]{}\alpha}$.}
+
+\item \question{Donner une valeur approchée de $\alpha$ à $10^{-3}$ près.}
+\reponse{
+On utilise l'inégalité $\left|u_n-\alpha\right|\leqslant\left(2e/9\right)^n$. On cherche pour quelles valeurs de $n$, $\left(2e/9\right)^n\leqslant10^{-3}$. On passe au logarithme et on
+trouve $n\geqslant\dfrac{3\ln10}{2\ln3-\ln2-1}\simeq13{,}7$. Donc il suffit de calculer $u_{14}$ pour connaître $\alpha$ à la précision requise. On trouve $\alpha\simeq0{,}789$ à $10^{-3}$
+près. Ceci est valable quelle que soit la valeur prise au départ pour $u_0$ !
+}
+\end{enumerate}
+}

@@ -1,0 +1,60 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.60, p. 506
+\uuid{ISol}
+\titre{Divergence de la somme des 1/(k ln k)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Théorème de Rolle et accroissements finis}
+\theme{inégalité des accroissements finis, logarithme, télescopage, divergence}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c}
+
+\contenu{
+\begin{enumerate}
+\item \question{Étudier la fonction $f:\left\{\begin{array}{ccc}\left]1,+\infty\right[ & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \frac{1}{x\ln x}\end{array}\right.$.}
+\reponse{
+La fonction $f$ est dérivable sur $\left]1,+\infty\right[$ par opérations sur les fonctions dérivables. De plus, pour tout $x\in\left]1,+\infty\right[$, on a
+$f'(x)=-\dfrac{1+\ln x}{x^2\ln^2x}$. La fonction $f'$ est strictement négative sur $\left]1,+\infty\right[$ et $f$ est strictement décroissante sur son domaine de définition. On montre par
+ailleurs facilement que $f(x)\xrightarrow[x\to1^+]{}+\infty$ et que $f(x)\xrightarrow[x\to+\infty]{}0$.
+}
+
+\item \question{
+Démontrer que pour tout entier $n\geqslant2$, on a :
+\[
+\frac{1}{(n+1)\ln(n+1)}\leqslant\ln\left(\ln(n+1)\right)-\ln\left(\ln n\right)\leqslant\frac{1}{n\ln n}.
+\]
+}
+\reponse{
+Soit $n\geqslant2$. Introduisons la fonction $\theta:\left\{\begin{array}{ccc}[n,n+1] & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \ln\left(\ln x\right)\end{array}\right.$. Soit $x\in[n,n+1]$. Comme $n\geqslant2$, on a : $x\geqslant2$ et donc $\ln x>0$. La
+fonction $\theta$ est donc bien définie. Elle est de plus dérivable sur son domaine de définition par opérations sur les fonctions dérivables et $\theta'(x)=\dfrac{1}{x\ln x}=f(x)$. D'après
+la question précédente, $f$ est strictement décroissante ; d'après l'inégalité des accroissements finis appliquée à $\theta$ sur le segment $[n,n+1]$, il vient que
+\[
+\frac{1}{(n+1)\ln(n+1)}\leqslant\ln\left(\ln(n+1)\right)-\ln\left(\ln n\right)\leqslant\frac{1}{n\ln n}.
+\]
+}
+
+\item \question{
+En déduire que la suite $(u_n)$ de terme général
+\[
+u_n=\frac{1}{2\ln2}+\frac{1}{3\ln3}+\dots+\frac{1}{n\ln n}
+\]
+définie pour tout entier $n\geqslant2$ diverge vers $+\infty$ quand $n$ tend vers $+\infty$.
+}
+\reponse{
+Soit $n\geqslant2$. D'après la question précédente, on a : $1/(2\ln2)\geqslant\ln\left(\ln3\right)-\ln\left(\ln2\right)$, $1/(3\ln3)\geqslant\ln\left(\ln4\right)-\ln\left(\ln3\right)$, …,
+$1/(n\ln n)\geqslant\ln\left(\ln(n+1)\right)-\ln\left(\ln n\right)$. On somme alors ces $n-1$ inégalités et on trouve par télescopage que :
+\[
+\begin{aligned}
+u_n & =\frac{1}{2\ln2}+\frac{1}{3\ln3}+\dots+\frac{1}{n\ln n}\\
+& \geqslant\left(\ln\left(\ln3\right)-\ln\left(\ln2\right)\right)+\left(\ln\left(\ln4\right)-\ln\left(\ln3\right)\right)+\dots+\left(\ln\left(\ln(n+1)\right)-\ln\left(\ln n\right)\right)\\
+& =\ln\left(\ln(n+1)\right)-\ln\left(\ln2\right).
+\end{aligned}
+\]
+On conclut par comparaison : $\boxed{u_n\xrightarrow[n\to+\infty]{}+\infty}$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.40, p. 785
+\uuid{eG1Q}
+\titre{Polynôme de degré 5 à racines triples imposées}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{racine triple, système linéaire, identification}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d}
+
+\contenu{
+\question{Trouver $P\in\mathbb{R}_5[X]$ tel que $-1$ soit racine triple de $P+1$ et que $1$ soit racine triple de $P-1$.}
+\reponse{
+Soit $P$ un polynôme répondant aux hypothèses de l'énoncé. Alors il existe $S=aX^2+bX+c\in\mathbb{R}_2[X]$ et $T=dX^2+eX+f\in\mathbb{R}_2[X]$ tels que
+\[
+P=(X+1)^3S-1=(X-1)^3T+1.
+\]
+On développe ces expressions et on identifie les termes de même degré. On obtient le système :
+\[
+\begin{cases}a=d\\3a+b=e-3d\\3a+3b+c=f-3e+3d\\a+3b+3c=-3f+3e-d\\b+3c=3f-e\\c-1=-f+1\end{cases}
+\]
+dont l'unique solution est $a=\dfrac{3}{8}$, $b=-\dfrac{9}{8}$, $c=1$, $d=\dfrac{3}{8}$, $e=\dfrac{9}{8}$, $f=1$. On en déduit que
+\[
+P=(X+1)^3\left(\frac{3}{8}X^2-\frac{9}{8}X+1\right)-1=\boxed{\frac{3}{8}X^5-\frac{5}{4}X^3+\frac{15}{8}X}.
+\]
+Réciproquement, on vérifie que ce polynôme est solution de notre problème.
+}
+}

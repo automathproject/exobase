@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.26, p. 378
+\uuid{rSxF}
+\titre{Deux suites définies par la partie entière de nx}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{partie entière, encadrement, théorème des gendarmes}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.a, pcsi.raisonnement-vocabulaire-ensembliste.c, ptsi.raisonnement-vocabulaire-ensembliste.c}
+
+\contenu{
+\question{
+Soit $x\in\mathbb{R}^*$. Étudier les suites de terme général
+\[
+u_n=\frac{E(nx)}{n}\quad\text{et}\quad v_n=\frac{E(nx)}{x}
+\]
+}
+\reponse{
+Pour tout $n\in\mathbb{N}$, on a : $E(nx)\leqslant nx<E(nx)+1$ ce qui amène : $nx-1<E(nx)\leqslant nx$. Alors, pour tout $n\in\mathbb{N}^*$, on obtient
+l'encadrement suivant de $u_n$ :
+\[
+x-\frac{1}{n}<u_n\leqslant x.
+\]
+On conclut grâce au théorème des gendarmes que $(u_n)$ converge vers $x$. L'étude de $(v_n)$ est similaire, mais il faut distinguer deux cas :
+\begin{enumerate}
+\item Si $x>0$, alors
+\[
+v_n>n-\frac{1}{x}
+\]
+et donc $(v_n)$ diverge vers $+\infty$ par comparaison.
+\item Si $x<0$, alors
+\[
+E(nx)\leqslant nx\Longrightarrow\frac{E(nx)}{x}\geqslant n
+\]
+(on change le sens des inégalités en les divisant par un réel négatif !). Ici aussi, $(v_n)$ diverge vers $+\infty$.
+\end{enumerate}
+}
+}

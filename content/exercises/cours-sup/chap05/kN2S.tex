@@ -1,0 +1,43 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 5.10, p. 219
+\uuid{kN2S}
+\titre{Équation homogène à coefficient périodique}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Résolution d'équation différentielle du premier ordre}
+\theme{équation différentielle linéaire du premier ordre, fonction périodique, théorème fondamental de l'analyse}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.b, pcsi.techniques-calcul-primitives.b, ptsi.techniques-calcul-primitives.b}
+
+\contenu{
+\question{
+On considère une fonction $a:\mathbb{R}\to\mathbb{R}$ continue et $T$-périodique. Montrer que pour toute solution non nulle
+$\varphi$ de l'équation différentielle
+\[
+(E):y'-a(x)y=0
+\]
+il existe un unique réel $\alpha$ tel que la fonction définie par $\psi(x)=e^{-\alpha x}\varphi(x)$ soit $T$-périodique.
+
+(Cet exercice utilise le théorème fondamental de l'analyse.)
+}
+\reponse{
+Soit une solution $\varphi$ de l'équation différentielle. Pour tout $x\in\mathbb{R}$, on a
+\[
+\varphi(x)=\varphi(0)e^{\int_0^xa(t)\,\mathrm{d}t}
+\]
+Soit $\alpha\in\mathbb{R}$. La fonction $\psi$ donnée par $\psi(x)=e^{-\alpha x}\varphi(x)$ vérifie alors
+\[
+\frac{\psi(x+T)}{\psi(x)}=e^{-\alpha T+\int_x^{x+T}a(t)\,\mathrm{d}t}
+\]
+Mais la fonction définie par $A(x)=\int_x^{x+T}a(t)\,\mathrm{d}t$ est de classe $\mathscr{C}^1$ sur $\mathbb{R}$ d'après le
+théorème fondamental, et $\forall x\in\mathbb{R}$, $A'(x)=a(x+T)-a(x)=0$. Par conséquent,
+$\dfrac{\psi(x+T)}{\psi(x)}=e^{-\alpha T+\int_0^Ta(t)\,\mathrm{d}t}$. On doit donc avoir
+\[
+\alpha=\frac{1}{T}\int_0^Ta(t)\,\mathrm{d}t
+\]
+et on vérifie réciproquement que $\psi$ est $T$-périodique.
+}
+}

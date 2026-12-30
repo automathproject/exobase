@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.75, p. 920
+\uuid{tQMT}
+\titre{Endomorphismes commutant avec tous les autres}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Morphismes particuliers}
+\theme{homothétie, endomorphisme, commutation, projection}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.applications-lineaires.c, pcsi.applications-lineaires.c, ptsi.applications-lineaires.c, mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b, mpsi-mp2i.espaces-vectoriels.c, pcsi.espaces-vectoriels.c, ptsi.espaces-vectoriels.c}
+
+\contenu{
+\texte{Soient $E$ un $\mathbb{K}$-espace vectoriel de dimension finie $n\geqslant2$.}
+\begin{enumerate}
+\item \question{Démontrer que les homothéties sont les seuls endomorphismes $f$ de $E$ tels que :
+\[
+\forall x\in E,\quad(x,f(x))\text{ est une famille liée.}
+\]
+}
+\reponse{
+Les homothéties vérifient clairement la propriété indiquée. Réciproquement, considérons un endomorphisme $f$ de $E$ tel que $\forall x\in E$, $(x,f(x))$ est une famille liée. Montrons que $f$ est une homothétie. Pour tout $x\in E$ non nul, il existe un scalaire $\lambda_x$ tel que $f(x)=\lambda_xx$. Fixons un vecteur $x\neq0$ de $E$ et posons $\lambda=\lambda_x$. Soit $y\in E$ non nul.
+
+Si $x$ et $y$ sont non colinéaires, il existe $\lambda_y,\lambda_{x+y}$ tels que :
+\[
+f(x+y)=\lambda_{x+y}(x+y)=f(x)+f(y)=\lambda x+\lambda_yy.
+\]
+Alors, comme : $(\lambda_{x+y}-\lambda)x+(\lambda_{x+y}-\lambda_y)y=0$ il vient que $\lambda_{x+y}=\lambda_y=\lambda$. Si $x$ et $y$ sont colinéaires, alors il existe $\alpha\in\mathbb{K}$ tel que $y=\alpha x$ et
+\[
+f(y)=f(\alpha x)=\alpha f(x)=\alpha\lambda x=\lambda y.
+\]
+On a ainsi montré que pour tout vecteur $y\in E$, $f(y)=\lambda y$. $f$ est donc une homothétie de rapport $\lambda$.
+}
+\item \question{En déduire que les homothéties sont les seuls endomorphismes de $E$ qui commutent avec tout autre endomorphisme.}
+\indication{Pour tout $x\in E$ non nul, on pourra considérer une projection sur $\operatorname{Vect}(x)$.}
+\reponse{
+Considérons $f$ un endomorphisme de $E$ qui commute avec tous les endomorphismes de $E$. Soit $x$ un vecteur non nul de $E$ et soit $\Pi$ la projection de $E$ sur $\operatorname{Vect}(x)$ parallèlement à un supplémentaire donné de $\operatorname{Vect}(x)$ dans $E$ (qui existe car $E$ est de dimension finie). Comme $f$ et $\Pi$ commutent, on a : $\Pi(f(x))=f(\Pi(x))=f(x)$. Donc comme $\Pi(f(x))\in\operatorname{Vect}(x)$, $f(x)$ et $x$ sont liés. $x$ étant quelconque non nul, ce résultat est vrai pour tout $x\in E\setminus\{0\}$. Ce résultat est aussi clairement vérifié par le vecteur nul. D'après la première question, on peut affirmer que $f$ est une homothétie. Réciproquement, une homothétie commute avec tous les endomorphismes de $E$.
+}
+\end{enumerate}
+}

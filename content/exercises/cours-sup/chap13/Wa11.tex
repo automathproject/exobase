@@ -1,0 +1,63 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.83, p. 570
+\uuid{Wa11}
+\titre{Valeur moyenne de f sur [−x, x]}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{théorème fondamental de l'analyse, prolongement par continuité, dérivabilité, formule de Taylor-Young}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a}
+
+\contenu{
+\texte{
+Soit $f:\mathbb{R}\to\mathbb{R}$ une fonction de classe $\mathcal{C}^1$ et $g:\mathbb{R}^*\to\mathbb{R}$ définie par :
+\[
+\forall x\neq0,\quad g(x)=\frac{1}{2x}\int_{-x}^xf(t)\,\mathrm{d}t.
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $g$ peut être prolongée par continuité en $0$. On appellera encore $g$ la fonction ainsi définie sur $\mathbb{R}$.}
+\reponse{
+Comme $f$ est continue sur $\mathbb{R}$, elle admet, d'après le théorème fondamental de l'analyse, une primitive $F$ sur $\mathbb{R}$. Comme $f$ est $\mathcal{C}^1$ sur $\mathbb{R}$, $F$ est
+$\mathcal{C}^2$ sur $\mathbb{R}$. De plus, pour tout $x\in\mathbb{R}^*$,
+\[
+g(x)=\frac{F(x)-F(-x)}{2x}=\frac{1}{2}\left(\frac{F(x)-F(0)}{x}+\frac{F(-x)-F(0)}{-x}\right)\xrightarrow[x\to0]{}F'(0)=f(0)
+\]
+car $F$ est dérivable en $0$ de dérivée $f(0)$. Donc on peut prolonger $g$ par continuité en $0$ en posant $g(0)=f(0)$.
+}
+
+\item \question{Montrer que $g$ est dérivable sur $\mathbb{R}^*$ et calculer $g'(x)$ pour tout $x\in\mathbb{R}^*$.}
+\reponse{
+En utilisant ce qui a été fait dans la question précédente, on peut écrire pour tout $x\in\mathbb{R}^*$ :
+\[
+g(x)=\frac{F(x)-F(-x)}{2x}
+\]
+avec $F$ qui est de classe $\mathcal{C}^2$ sur $\mathbb{R}$. Donc $g$ est de classe $\mathcal{C}^2$ sur $\mathbb{R}^*$ par opérations sur les fonctions de classe $\mathcal{C}^2$ sur
+$\mathbb{R}^*$. En particulier, $g$ est dérivable sur $\mathbb{R}^*$ et si $x\in\mathbb{R}^*$ :
+\[
+\begin{aligned}
+g'(x) & =\frac{2x\left(F'(x)+F'(-x)\right)-2\left(F(x)-F(-x)\right)}{4x^2}\\
+& =\frac{x\left(f(x)+f(-x)\right)-\left(F(x)-F(-x)\right)}{2x^2}=\frac{f(x)+f(-x)-2g(x)}{2x}.
+\end{aligned}
+\]
+}
+
+\item \question{Montrer que $g$ est dérivable en $0$ et calculer $g'(0)$.}
+\reponse{
+Calculons le taux d'accroissement $\Delta$ de $g$ en $0$. Soit $x\in\mathbb{R}^*$ :
+\[
+\Delta(x)=\frac{g(x)-g(0)}{x}=\frac{1}{x}\left(\frac{F(x)-F(-x)}{2x}-f(0)\right).
+\]
+Comme $F$ est de classe $\mathcal{C}^2$ sur $\mathbb{R}$, d'après la formule de Taylor-Young :
+\[
+F(x)=F(0)+xf(0)+\frac{x^2}{2}f'(0)+\underset{x\to0}{o}\left(x^2\right)\quad\text{et}\quad F(-x)=F(0)-xf(0)+\frac{x^2}{2}f'(0)+\underset{x\to0}{o}\left(x^2\right)
+\]
+donc $F(x)-F(-x)=2xf(0)+\underset{x\to0}{o}\left(x^2\right)$ et $\Delta(x)=\underset{x\to0}{o}(1)\xrightarrow[x\to0]{}0$. Donc $g$ est dérivable en $0$ et $\boxed{g'(0)=0}$, résultat prévisible puisque $g$ est paire.
+}
+\end{enumerate}
+}

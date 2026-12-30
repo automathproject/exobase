@@ -1,0 +1,66 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.20, p. 442
+\uuid{ehqK}
+\titre{Limites à l'aide d'équivalents (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Fonctions équivalentes, fonctions négligeables}
+\theme{équivalent, limite de fonction, exponentielle, croissances comparées}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\texte{Déterminer lorsqu'elles existent les limites en le nombre indiqué des fonctions suivantes :}
+\begin{enumerate}
+\item \question{$f(x)=\dfrac{\sqrt{1+\ln(1+x\ln x)}-1}{\sin x\ln x}$ en $x=0^+$.}
+\reponse{
+$f(x)=\dfrac{\sqrt{1+\ln(1+x\ln x)}-1}{\sin x\ln x}\underset{x\to0^+}{\sim}\dfrac{1}{2}\,\dfrac{x\ln x}{\sin x\ln x}$ car $x\ln x\xrightarrow[x\to0^+]{}0$ et $f(x)\underset{x\to0^+}{\sim}\dfrac{1}{2}$. Donc
+$f(x)\xrightarrow[x\to0^+]{}\boxed{\dfrac{1}{2}}$.
+}
+
+\item \question{$f(x)=\left(1+\dfrac{a}{x}\right)^x$ en $x=+\infty$ et pour $a\in\mathbb{R}$.}
+\reponse{
+$f(x)=\left(1+\dfrac{a}{x}\right)^x=e^{x\ln\left(1+\frac{a}{x}\right)}$ mais, si $a\neq0$, $x\ln\left(1+\dfrac{a}{x}\right)\underset{x\to+\infty}{\sim}a$ donc par opérations sur les limites :
+$f(x)\xrightarrow[x\to+\infty]{}\boxed{e^a}$. Le résultat est encore vrai si $a=0$.
+}
+
+\item \question{$f(x)=\left(1+\sin\dfrac{\ln x}{x}\right)^{\frac{x}{\ln x}}$ en $x=+\infty$.}
+\reponse{
+$f(x)=\left(1+\sin\dfrac{\ln x}{x}\right)^{\frac{x}{\ln x}}=e^{\frac{x}{\ln x}\ln\left(1+\sin\frac{\ln x}{x}\right)}$ mais $\sin\dfrac{\ln x}{x}\xrightarrow[x\to+\infty]{}0$ donc
+\[
+\frac{x\ln\left(1+\sin\frac{\ln x}{x}\right)}{\ln x}\underset{x\to+\infty}{\sim}\frac{x\sin\frac{\ln x}{x}}{\ln x}\underset{x\to+\infty}{\sim}\frac{\ln x}{\ln x}=1
+\]
+donc $f(x)\xrightarrow[x\to+\infty]{}\boxed{e}$.
+}
+
+\item \question{$f(x)=\dfrac{\arctan(x-1)}{x^2-1}-\dfrac{\sin\left(e^{(x-1)}-1\right)}{\ln x}$ en $x=1$.}
+\reponse{
+Posons $X=x-1$. D'une part : $\dfrac{\arctan(x-1)}{x^2-1}=\dfrac{\arctan(x-1)}{(x-1)(x+1)}=\dfrac{\arctan X}{X(X+2)}\underset{X\to0}{\sim}\dfrac{X}{2X}=\dfrac{1}{2}$. D'autre part :
+\[
+\frac{\sin\left(e^{(x-1)}-1\right)}{\ln x}=\frac{\sin\left(e^X-1\right)}{\ln(1+X)}\underset{X\to0}{\sim}\frac{e^X-1}{X}\underset{X\to0}{\sim}\frac{X}{X}=1
+\]
+donc $\dfrac{\sin\left(e^{(x-1)}-1\right)}{\ln x}\xrightarrow[x\to1]{}1$ et $f(x)\xrightarrow[x\to1]{}\boxed{-\dfrac{1}{2}}$.
+}
+
+\item \question{$f(x)=\left(\operatorname{ch} x\right)^{\frac{1}{\arcsin^2x}}$ en $x=0$.}
+\reponse{
+$f(x)=\left(\operatorname{ch} x\right)^{\frac{1}{\arcsin^2x}}=e^{\frac{\ln\operatorname{ch} x}{\arcsin^2x}}=e^{\frac{\ln\left(1+(\operatorname{ch} x-1)\right)}{\arcsin^2x}}$ et
+$\ln\left(1+(\operatorname{ch} x-1)\right)\underset{x\to0}{\sim}\operatorname{ch} x-1\underset{x\to0}{\sim}\dfrac{x^2}{2}$ donc $\dfrac{\ln\left(1+(\operatorname{ch} x-1)\right)}{\arcsin^2x}\underset{x\to0}{\sim}\dfrac{x^2}{2x^2}=\dfrac{1}{2}$. On en déduit que
+$f(x)\xrightarrow[x\to0]{}\boxed{\sqrt{e}}$.
+}
+
+\item \question{$f(x)=\dfrac{x^{\frac{x+1}{x}}-x}{\ln\left(1+x^2\right)}$ en $x=+\infty$.}
+\reponse{
+\[
+\begin{aligned}
+\frac{x^{\frac{x+1}{x}}-x}{\ln\left(1+x^2\right)} & =x\,\frac{x^{\frac{1}{x}}-1}{\ln\left(1+x^2\right)}=x\,\frac{e^{\frac{\ln x}{x}}-1}{\ln\left(1+x^2\right)}\underset{x\to+\infty}{\sim}x\,\frac{\frac{\ln x}{x}}{\ln\left(1+x^2\right)}=\frac{\ln x}{\ln\left(1+x^2\right)}\\
+& =\frac{\ln x}{\ln x^2+\ln\left(1+\frac{1}{x^2}\right)}=\frac{1}{2+\dfrac{\ln\left(1+\frac{1}{x^2}\right)}{\ln x}}\xrightarrow[x\to+\infty]{}\boxed{\frac{1}{2}}.
+\end{aligned}
+\]
+}
+\end{enumerate}
+}

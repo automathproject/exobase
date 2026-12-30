@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.71, p. 399
+\uuid{JiIf}
+\titre{Équivalent d'une somme de deux racines carrées}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suites équivalentes, suites négligeables}
+\theme{équivalent, négligeabilité, racine carrée}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c}
+
+\contenu{
+\question{
+Trouver un équivalent de
+\[
+u_n=\sqrt{\sqrt{n+1}-\sqrt{n}}+\sqrt{\frac{1}{n+1}-\frac{1}{n+2}}
+\]
+}
+\reponse{
+Écrivons
+\[
+u_n=a_n+b_n
+\]
+avec $a_n=\sqrt{\sqrt{n+1}-\sqrt{n}}$ et $b_n=\sqrt{\dfrac{1}{n+1}-\dfrac{1}{n+2}}$. On trouve les équivalents
+\[
+b_n=\sqrt{\frac{1}{(n+1)(n+2)}}\underset{n\to+\infty}{\sim}\frac{1}{n}
+\]
+\[
+a_n=n^{\frac{1}{4}}\left(\left(1+\frac{1}{n}\right)^{\frac{1}{2}}-1\right)^{\frac{1}{2}}\underset{n\to+\infty}{\sim}\frac{1}{\sqrt{2}n^{\frac{1}{4}}}
+\]
+car $\left(1+\dfrac{1}{n}\right)^{\frac{1}{2}}-1\underset{n\to+\infty}{\sim}\dfrac{1}{2n}$.
+
+Donc $u_n=a_n+b_n$ avec $b_n=\underset{n\to+\infty}{o}(a_n)$ et il vient que $u_n\underset{n\to+\infty}{\sim}a_n\underset{n\to+\infty}{\sim}\boxed{\dfrac{1}{\sqrt{2}n^{\frac{1}{4}}}}$.
+}
+}

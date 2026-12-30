@@ -1,0 +1,69 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 3.21, p. 144
+% Mise à jour : édition du 2 juillet 2013, exercice 3.21, p. 148
+\uuid{ClCc}
+\titre{Condition pour que deux droites soient concourantes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie de l'espace}
+\sousChapitre{Droites de l'espace}
+\theme{droites concourantes, système linéaire, paramètre, équation cartésienne d'un plan}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{ptsi.geometrie-espace.c, ptsi.geometrie-espace.e}
+
+\contenu{
+\texte{
+On considère dans l'espace muni d'un repère $\mathscr{R}$, les deux droites d'équations :
+\[
+(D)\begin{cases}x-z-a & =0\\ y+3z+1 & =0\end{cases}\quad(D')\begin{cases}x+2y+z-2b & =0\\ 3x+3y+2z-7 & =0\end{cases}
+\]
+où $(a,b)\in\mathbb{R}^2$.
+}
+\begin{enumerate}
+\item \question{Montrer qu'elles ne sont pas parallèles.}
+\reponse{
+On trouve un vecteur directeur de $D$ : $\overrightarrow{d}=(1,-3,1)$ et de $D'$ : $\overrightarrow{d'}=(1,1,-3)$. Ils ne sont pas colinéaires et donc les droites ne
+sont pas parallèles.
+}
+
+\item \question{Trouver une condition nécessaire et suffisante sur $(a,b)$ pour que les deux droites soient concourantes. Former alors l'équation cartésienne de leur plan.}
+\reponse{
+On détermine un point $A$ de $D$. On suppose que $x=a$ et on reporte dans le système définissant $D$. Il vient
+$\begin{cases}z & =0\\ y+3z+1 & =0\end{cases}$ et donc $A(a,-1,0)$. On fait de même pour $D'$. On suppose que $y=b$ et on reporte dans le
+système définissant $D'$. Il vient $\begin{cases}x+z & =0\\ 3x+3b+2z-7 & =0\end{cases}$ donc $A'(7-3b,b,3b-7)\in D'$. Les deux droites
+n'étant pas parallèles, elles sont sécantes si et seulement si $\det\left(\overrightarrow{d},\overrightarrow{d'},\overrightarrow{AA'}\right)=0$, c'est-à-dire si et seulement si
+$-8a-8b+32=0$, ce qui s'écrit aussi $\boxed{a+b=4}$.
+
+On pourrait aussi procéder ainsi. Les deux droites sont concourantes si et seulement si le système de $4$ équations à $3$ inconnues est compatible. On écrit :
+\[
+\begin{aligned}
+\begin{cases}
+x-z & =a\\
+y+3z & =-1\\
+x+2y+z & =2b\\
+3x+3y+2z & =7
+\end{cases}
+& \Longleftrightarrow
+\begin{cases}
+x-z & =a\\
+y+3z & =-1\\
+2y+2z & =2b-a\quad(L_3-L_1)\\
+3y+5z & =7-3a\quad(L_4-3L_1)
+\end{cases}\\
+& \Longleftrightarrow
+\begin{cases}
+x-z & =a\\
+y+3z & =-1\\
+-2z & =b-\frac{a}{2}+1\quad\left(\frac{L_3}{2}-L_2\right)\\
+-4z & =10-3a\quad(L_4-3L_2)
+\end{cases}
+\end{aligned}
+\]
+Donc le système est compatible si et seulement si $2\left(b-\frac{a}{2}+1\right)=10-3a$ c'est-à-dire si et seulement si
+$\boxed{a+b=4}$. L'équation de leur plan est alors $\boxed{2x+y+z-2a+1=0}$.
+}
+\end{enumerate}
+}

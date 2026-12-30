@@ -1,0 +1,47 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.40, p. 384
+\uuid{ESlu}
+\titre{Limite du produit des quotients d'impairs par des pairs}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{théorème de la limite monotone, produit, suite auxiliaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d}
+
+\contenu{
+\texte{
+On pose, pour tout $n\in\mathbb{N}^*$,
+\[
+u_n=\frac{1\times3\times5\times\ldots\times(2n-1)}{2\times4\times6\times\ldots\times(2n)}.
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $(u_n)$ converge.}
+\reponse{
+Soit $n\in\mathbb{N}^*$. On vérifie facilement que
+\[
+\frac{u_{n+1}}{u_n}=\frac{2n+1}{2n+2}<1
+\]
+et $(u_n)$, à termes strictement positifs, est donc décroissante. $(u_n)$ est de plus minorée par $0$. Il s'ensuit d'après le théorème de la limite monotone, que
+$(u_n)$ est convergente.
+}
+
+\item \question{On considère, pour tout $n\in\mathbb{N}^*$, la suite $(v_n)$ de terme général : $v_n=(n+1)u_n^2$. Montrer que $(v_n)$ converge.}
+\reponse{
+Soit $n\in\mathbb{N}^*$.
+\[
+\frac{v_{n+1}}{v_n}=\frac{n+2}{n+1}\left(\frac{u_{n+1}}{u_n}\right)^2=\frac{n+2}{n+1}\,\frac{(2n+1)^2}{2^2(n+1)^2}=\frac{4n^3+12n^2+9n+2}{4n^3+12n^2+12n+4}\leqslant1
+\]
+et $(v_n)$ est décroissante. Elle est aussi minorée par $0$ et comme précédemment, on peut alors affirmer qu'elle est convergente.
+}
+
+\item \question{En déduire la limite de $(u_n)$.}
+\reponse{
+En partant de l'égalité $v_n=(n+1)u_n^2$, on obtient que $u_n=\sqrt{\dfrac{v_n}{n+1}}$. Comme $(v_n)$ converge, il vient $\boxed{\lim u_n=0}$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,50 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 4.15, p. 185
+\uuid{1mgk}
+\titre{Formule de Machin}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonctions circulaires et hyperboliques inverses}
+\sousChapitre{Fonctions circulaires inverses}
+\theme{arctangente, formules d'addition, tangente, formule de Machin}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d}
+
+\contenu{
+\begin{enumerate}
+\item \question{Montrer que $\frac{\pi}{4}=\arctan\frac{1}{2}+\arctan\frac{1}{3}$.}
+\reponse{
+Notons $\alpha=\arctan\frac{1}{2}+\arctan\frac{1}{3}$. En utilisant les formules d'addition pour la tangente :
+\[
+\tan(\alpha)=\frac{\frac{1}{2}+\frac{1}{3}}{1-\frac{1}{2}\times\frac{1}{3}}=1.
+\]
+De plus $0\leqslant\alpha\leqslant\pi$, donc nécessairement $\alpha=\frac{\pi}{4}$.
+}
+
+\item \question{Pour tout $x\in\mathbb{R}\setminus\left(\left(\frac{\pi}{8}+\frac{\pi}{4}\mathbb{Z}\right)\cup\left(\frac{\pi}{2}+\pi\mathbb{Z}\right)\right)$, exprimer $\tan(4x)$ en fonction de $\tan x$.}
+\reponse{
+Soit $x\in\mathbb{R}\setminus\left(\left(\frac{\pi}{8}+\frac{\pi}{4}\mathbb{Z}\right)\cup\left(\frac{\pi}{2}+\pi\mathbb{Z}\right)\right)$.
+Toujours par application des formules d'addition, on montre que :
+\[
+\tan(4x)=\frac{4\tan(x)-4\left(\tan(x)\right)^3}{1-6\left(\tan(x)\right)^2+\left(\tan(x)\right)^4}
+\]
+}
+
+\item \question{En déduire la formule de Machin :
+\[
+\frac{\pi}{4}=4\arctan\frac{1}{5}-\arctan\frac{1}{239}
+\]}
+\reponse{
+Par application de cette dernière formule, on trouve que : $\tan\left(4\arctan\frac{1}{5}\right)=\frac{120}{119}$. Donc, une
+fois encore grâce aux formules d'addition, si on note $\beta=4\arctan\frac{1}{5}-\arctan\frac{1}{239}$, on trouve :
+\[
+\tan\beta=\frac{\tan\left(4\arctan\frac{1}{5}\right)-\tan\left(\arctan\frac{1}{239}\right)}{1+\tan\left(4\arctan\frac{1}{5}\right)\tan\left(\arctan\frac{1}{239}\right)}
+=\frac{\frac{120}{119}-\frac{1}{239}}{1+\frac{120}{119}\times\frac{1}{239}}=1
+\]
+et donc comme dans la première question, on montre que $\beta=\frac{\pi}{4}$, ce qui démontre la formule de Machin.
+}
+\end{enumerate}
+}

@@ -1,0 +1,53 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 2.14, p. 91
+\uuid{fCna}
+\titre{Deux droites parallèles liées à une sécante d'un triangle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie du plan}
+\sousChapitre{Droites}
+\theme{repère affine, droites parallèles, déterminant, intersection de droites}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{ptsi.geometrie-plan.a, ptsi.geometrie-plan.c, ptsi.geometrie-plan.d}
+
+\contenu{
+\question{
+Dans le plan, on considère trois points $A$, $B$ et $C$ non alignés. Une droite $\mathscr{D}$ coupe les droites $(BC)$,
+$(AC)$ et $(AB)$ en $A'$, $B'$ et $C'$ respectivement. Par $A'$ on mène les parallèles à $(AB)$ et $(AC)$ qui coupent
+respectivement aux points $E$ et $F$ la parallèle à $(BC)$ menée par $A$. Montrer que les droites $(B'E)$ et $(C'F)$ sont
+parallèles.
+}
+\indication{Le problème est indépendant du repère choisi, à vous donc de choisir un bon repère…}
+\reponse{
+Faire un dessin !
+\begin{itemize}
+\item \textbf{Choix du repère :} $\mathscr{R}=(A,\overrightarrow{AB},\overrightarrow{AC})$. Dans ce repère, $A\left|\begin{matrix}0\\0\end{matrix}\right.$, $B\left|\begin{matrix}1\\0\end{matrix}\right.$, $C\left|\begin{matrix}0\\1\end{matrix}\right.$. Comme $B'$
+est sur la droite $(AC)$, il existe $b\in\mathbb{R}$ tel que $B'\left|\begin{matrix}0\\b\end{matrix}\right.$. De même, il existe $c\in\mathbb{R}$ tel que
+$C'\left|\begin{matrix}c\\0\end{matrix}\right.$.
+\item \textbf{Équation cartésienne de la droite} $\mathscr{D}=(B'C')$ : un point $M\left|\begin{matrix}x\\y\end{matrix}\right.$ est sur cette droite si et
+seulement si $\det(\overrightarrow{B'M},\overrightarrow{B'C'})=0$, c'est-à-dire $\boxed{(B'C'):bx+cy-bc=0}$.
+\item On calcule de même l'équation de la droite $(BC)$ et l'on trouve $\boxed{(BC):x+y-1=0}$.
+\item \textbf{Coordonnées de} $A'\left|\begin{matrix}x\\y\end{matrix}\right.$ : puisque $A'$ est sur la droite $(B'C')$ et sur $(BC)$, ses coordonnées vérifient
+le système $\begin{cases}x+y & =1\\ bx+cy & =bc\end{cases}$. On en tire
+$\boxed{A'\left|\begin{matrix}\dfrac{c(1-b)}{c-b}\\\dfrac{b(1-c)}{b-c}\end{matrix}\right.}$. On remarque que le cas où $b=c$ correspond à une droite
+$\mathscr{D}$ parallèle à $(BC)$ ce qui est exclu par l'énoncé.
+\item \textbf{Équation cartésienne de la droite} $\mathscr{D}'$, \textbf{parallèle à} $(BC)$ \textbf{passant par} $A$ : on
+trouve $\boxed{\mathscr{D}':x+y=0}$.
+\item \textbf{Coordonnées de} $E$ : il existe $\lambda\in\mathbb{R}$ tel que $E=A'+\lambda\overrightarrow{AB}$, c'est-à-dire
+$\begin{cases}x & =\dfrac{c(1-b)}{c-b}+\lambda\\ y & =\dfrac{b(1-c)}{b-c}\end{cases}$. Puisque $E\in\mathscr{D}'$, $x+y=0$
+et on en tire que $\boxed{E\left|\begin{matrix}\dfrac{b(1-c)}{c-b}\\-\dfrac{b(1-c)}{c-b}\end{matrix}\right.}$.
+\item \textbf{Coordonnées de} $F$ : de la même façon, en écrivant $F=A'+\lambda\overrightarrow{AC}$, on trouve que
+$\boxed{F\left|\begin{matrix}\dfrac{c(1-b)}{c-b}\\-\dfrac{c(1-b)}{c-b}\end{matrix}\right.}$.
+\item Pour montrer que $(B'E)$ et $(C'F)$ sont parallèles, calculons
+$\boxed{\overrightarrow{B'E}\left|\begin{matrix}\dfrac{b(1-c)}{c-b}\\\dfrac{b(b-1)}{c-b}\end{matrix}\right.}$ et $\boxed{\overrightarrow{C'F}\left|\begin{matrix}\dfrac{c(1-c)}{c-b}\\-\dfrac{c(1-b)}{c-b}\end{matrix}\right.}$.
+Ensuite, calculons le déterminant
+\[
+\det(\overrightarrow{B'E},\overrightarrow{C'F})=\frac{1}{(c-b)^2}\left[-bc(1-c)(1-b)-bc(b-1)(1-c)\right]=0
+\]
+après simplifications. Le résultat est montré.
+\end{itemize}
+}
+}

@@ -1,0 +1,43 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.6, p. 775
+\uuid{d77r}
+\titre{Équations polynomiales résolues par le degré (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Définition, degré, produit}
+\theme{polynômes, degré, équation polynomiale}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a}
+
+\contenu{
+\texte{Trouver tous les polynômes $P\in\mathbb{C}[X]$ vérifiant :}
+\begin{enumerate}
+\item \question{$P(X^2)=XP(X)$.}
+\reponse{
+Le polynôme nul est solution de l'équation. Soit $P$ un polynôme non nul vérifiant l'égalité. On a : $2\deg P=\deg P+1$ ce qui n'est possible que si $\deg P=1$. $P$ est donc de la forme $P=aX+b$ avec $a,b\in\mathbb{C}$. Mais $P$ doit vérifier : $aX^2+b=X(aX+b)$ et donc on a : $b=0$. Réciproquement, on vérifie que les polynômes de la forme $aX$ avec $a\in\mathbb{C}$ sont solutions de l'équation.
+}
+
+\item \question{$P(X)^2=XP(X+1)$.}
+\reponse{
+Le polynôme nul est solution de l'équation. Soit $P$ un polynôme non nul vérifiant l'égalité. On a : $2\deg P=\deg P+1$ ce qui n'est possible que si $\deg P=1$. $P$ est donc de la forme $P=aX+b$ avec $a,b\in\mathbb{C}$. Mais $P$ doit vérifier : $(aX+b)^2=X\left(a(X+1)+b\right)$ ce qui n'est possible que si $a=b=0$. Seul le polynôme nul est solution de l'équation.
+}
+
+\item \question{$P(X)-P(X-1)=X^2$.}
+\reponse{
+Soit $P$ un polynôme solution de l'équation. Comme $\deg\left(P(X)-P(X-1)\right)=\deg P-1$, on a : $\deg P-1=2$ et donc $\deg P=3$. On pose $P_1=P-P(0)$. $P_1$ est aussi une solution et est de la forme $P_1=aX^3+bX^2+cX$ avec $a,b,c\in\mathbb{C}$. En injectant dans l'égalité, on trouve alors $P_1=\dfrac{1}{3}X^3+\dfrac{1}{2}X^2+\dfrac{1}{6}X$ qui est l'unique solution de l'équation s'annulant en $0$. On obtient toutes les solutions de l'équation en ajoutant les termes constants : $\boxed{P=\dfrac{1}{3}X^3+\dfrac{1}{2}X^2+\dfrac{1}{6}X+d}$, $d\in\mathbb{C}$.
+}
+
+\item \question{$(X+3)P(X)=XP(X+1)$.}
+\reponse{
+On vérifie que le polynôme nul est solution de l'équation. Soit $P=a_nX^n+\cdots+a_0\in\mathbb{C}[X]$ un polynôme non nul de degré $n\in\mathbb{N}$ solution de l'équation. On identifie les coefficients des termes de degré $n$ dans l'égalité $(X+3)P(X)=XP(X+1)$ et on obtient : $na_n=3a_n$. Comme $a_n\neq0$, nécessairement $n=3$ et $\deg P=3$. Cherchons alors les polynômes de la forme $P=aX^3+bX^2+cX+d\in\mathbb{C}[X]$ solutions de l'équation. On obtient le système
+\[
+\begin{cases}b-3a=0\\2c-a-b=0\\d=0\end{cases}
+\]
+qui admet comme ensemble solution $\{(a,3a,2a,0)\mid a\in\mathbb{C}\}$. Les polynômes solutions de l'équation sont alors les $a\left(X^3+3X^2+2X\right)$, $a\in\mathbb{C}$.
+}
+\end{enumerate}
+}

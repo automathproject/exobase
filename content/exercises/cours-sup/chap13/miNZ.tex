@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.15, p. 544
+\uuid{miNZ}
+\titre{Intégrale de x puissance n fois la racine de 1 − x}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégration par parties}
+\theme{intégration par parties, relation de récurrence, factorielle}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\question{
+Calculer pour un entier $n\in\mathbb{N}$, l'intégrale
+\[
+I_n=\int_0^1x^n\sqrt{1-x}\,\mathrm{d}x
+\]
+}
+\reponse{
+Soit $n\geqslant1$, en intégrant par parties (dériver $x^n$), on trouve que
+\[
+I_n=\left[-\frac{2}{3}x^n(1-x)^{3/2}\right]_0^1+\int_0^1\frac{2n}{3}x^{n-1}(1-x)^{3/2}\,\mathrm{d}x=\frac{2n}{3}\int_0^1x^{n-1}(1-x)\sqrt{1-x}\,\mathrm{d}x=\frac{2n}{3}\left(I_{n-1}-I_n\right)
+\]
+d'où la relation de récurrence :
+\[
+I_n=\frac{2n}{2n+3}I_{n-1}=\dots=\frac{(2n)(2n-2)\dots2}{(2n+3)(2n+1)\dots5}I_0
+\]
+et puisque $I_0=\dfrac{2}{3}$, on obtient finalement
+\[
+\boxed{I_n=\frac{2^{2n+2}n!(n+1)!}{(2n+3)!}}
+\]
+}
+}

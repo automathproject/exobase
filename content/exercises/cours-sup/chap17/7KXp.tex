@@ -1,0 +1,54 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.43, p. 688
+\uuid{7KXp}
+\titre{Démonstration du théorème de Schwarz}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonction de plusieurs variables}
+\sousChapitre{Différentielle seconde}
+\theme{théorème de Schwarz, dérivées partielles d'ordre 2, accroissements finis}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.fonctions-deux-variables.b, pcsi.fonctions-deux-variables.b, ptsi.fonctions-deux-variables.b, mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, mp-mpi.calcul-differentiel-optimisation}
+
+\contenu{
+\texte{Soit $f$ une application de classe $\mathcal{C}^1$ définie sur un ouvert $U\subset\mathbb{R}^2$, à valeurs dans $\mathbb{R}$, et admettant sur $U$ des dérivées partielles d'ordre $2$ continues.
+Soit $(a,b)\in U$. Soient $h$ et $k$ deux réels non nuls assez petits pour que le rectangle de sommets $(a,b)$, $(a+h,b)$, $(a+h,b+k)$ et $(a,b+k)$ soit inclus dans $U$. On pose
+\[
+\Delta=f(a+h,b+k)-f(a+h,b)-f(a,b+k)+f(a,b).
+\]
+On introduit $F$ et $G$ données par :
+\[
+F(x)=f(x,b+k)-f(x,b)\quad\text{et}\quad G(y)=f(a+h,y)-f(a,y).
+\]
+}
+\begin{enumerate}
+\item \question{En remarquant que $\Delta=F(a+h)-F(a)=G(b+k)-G(b)$, démontrer qu'il existe $\left(\theta_1,\theta_2,\theta_3,\theta_4\right)\in[0,1]^4$ tels que
+\[
+\Delta=hk\dfrac{\partial^2f}{\partial y\partial x}\left(a+\theta_1h,b+\theta_2k\right)=kh\dfrac{\partial^2f}{\partial x\partial y}\left(a+\theta_3h,b+\theta_4k\right).
+\]
+}
+\reponse{
+On a bien $F(a+h)-F(a)=f(a+h,b+k)-f(a+h,b)-f(a,b+k)+f(a,b)=\Delta$. D'après l'égalité des accroissements finis, il existe $\zeta$ compris entre $a$ et $a+h$ tel que $F(a+h)-F(a)=hF'(\zeta)$. On peut écrire $\zeta=a+\theta_1h$, avec $\theta_1\in[0,1]$. D'autre part, $F'(x)=\dfrac{\partial f}{\partial x}(x,b+k)-\dfrac{\partial f}{\partial x}(x,b)$. Donc on peut écrire
+\[
+\Delta=h\dfrac{\partial f}{\partial x}\left(a+\theta_1h,b+k\right)-h\dfrac{\partial f}{\partial x}\left(a+\theta_1h,b\right)=d_1(b+k)-d_1(b),
+\]
+en posant $d_1(y)=h\dfrac{\partial f}{\partial x}\left(a+\theta_1h,y\right)$. Là encore, d'après l'égalité des accroissements finis, il existe $\xi$ compris entre $b$ et $b+k$ tel que $d_1(b+k)-d_1(b)=kd_1'(\xi)$. De nouveau on peut écrire $\xi=b+\theta_2k$, avec $\theta_2\in[0,1]$ et
+\[
+d_1'(y)=h\dfrac{\partial}{\partial y}\left(\dfrac{\partial f}{\partial x}\right)\left(a+\theta_1h,y\right)=h\dfrac{\partial^2f}{\partial y\partial x}\left(a+\theta_1h,y\right).
+\]
+On a donc bien $\Delta=hk\dfrac{\partial^2f}{\partial y\partial x}\left(a+\theta_1h,b+\theta_2k\right)$. De façon symétrique, on trouve $\left(\theta_3,\theta_4\right)\in[0,1]^2$ tels que $\Delta=G(b+k)-G(b)=kh\dfrac{\partial^2f}{\partial x\partial y}\left(a+\theta_3h,b+\theta_4k\right)$, ce qui achève d'établir l'égalité demandée.
+}
+
+\item \question{Après simplification par $hk$, on fait tendre $(h,k)$ vers $(0,0)$. Quel résultat obtient-on ?}
+\reponse{
+On a donc $\dfrac{\partial^2f}{\partial y\partial x}\left(a+\theta_1h,b+\theta_2k\right)=\dfrac{\partial^2f}{\partial x\partial y}\left(a+\theta_3h,b+\theta_4k\right)$. Par continuité, $\dfrac{\partial^2f}{\partial y\partial x}(x,y)\xrightarrow[(x,y)\to(a,b)]{}\dfrac{\partial^2f}{\partial y\partial x}(a,b)$, donc
+\[
+\forall\varepsilon>0,\ \exists\eta_1>0,\quad\sqrt{u^2+v^2}<\eta_1\Longrightarrow\left|\dfrac{\partial^2f}{\partial y\partial x}(a+u,b+v)-\dfrac{\partial^2f}{\partial y\partial x}(a,b)\right|<\varepsilon.
+\]
+Mais si on a $\sqrt{h^2+k^2}<\eta_1$, a fortiori on a $\sqrt{\left(\theta_1h\right)^2+\left(\theta_2k\right)^2}<\eta_1$ et donc $\left|\dfrac{\Delta}{hk}-\dfrac{\partial^2f}{\partial y\partial x}(a,b)\right|<\varepsilon$. De même $\left|\dfrac{\Delta}{hk}-\dfrac{\partial^2f}{\partial x\partial y}(a,b)\right|<\varepsilon$ pour $\sqrt{h^2+k^2}<\eta_2$. Donc en prenant $\sqrt{h^2+k^2}<\inf\left(\eta_1,\eta_2\right)$ on obtient $\left|\dfrac{\partial^2f}{\partial y\partial x}(a,b)-\dfrac{\partial^2f}{\partial x\partial y}(a,b)\right|<2\varepsilon$, et ce pour tous les $\varepsilon>0$. Donc on a $\dfrac{\partial^2f}{\partial y\partial x}(a,b)=\dfrac{\partial^2f}{\partial x\partial y}(a,b)$. On en déduit le théorème de Schwarz.
+}
+\end{enumerate}
+}

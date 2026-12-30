@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.12, p. 485
+\uuid{cUSb}
+\titre{Dérivée symétrique en 0}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Calculs}
+\theme{dérivabilité, dérivée symétrique, développement limité, contre-exemple}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a}
+
+\contenu{
+\texte{
+Soit une fonction $f:\mathbb{R}\to\mathbb{R}$. On dit que cette fonction possède une dérivée symétrique en $0$ lorsque
+\[
+\lim_{h\to0}\frac{f(h)-f(-h)}{2h}\text{ existe et est finie.}
+\]
+}
+\begin{enumerate}
+\item \question{Si la fonction $f$ est dérivable en $0$, montrer qu'elle admet une dérivée symétrique en $0$ et la calculer.}
+\reponse{
+Calculons le développement limité à l'ordre $1$ de $f$ en $0$ :
+\[
+f(x)=f(0)+xf'(0)+x\varepsilon(x)
+\]
+avec $\varepsilon(x)\xrightarrow[x\to0]{}0$. Soit $h\neq0$. En écrivant cette égalité pour $x=h$ et pour $x=-h$, en soustrayant et en divisant par $2h$, on trouve que
+\[
+\frac{f(h)-f(-h)}{2h}=f'(0)+\frac{\varepsilon(h)+\varepsilon(-h)}{2}\xrightarrow[h\to0]{}f'(0)
+\]
+Donc la fonction $f$ admet une dérivée symétrique en $0$ qui vaut $f'(0)$.
+}
+
+\item \question{Si la fonction $f$ admet une dérivée symétrique en $0$, est-elle dérivable en $0$ ?}
+\reponse{
+La réciproque est fausse comme on le voit si $f(x)=|x|$ : $\forall h\neq0$, $\dfrac{f(h)-f(-h)}{2h}=0$ donc $f$ admet une dérivée symétrique en $0$ mais n'est pas dérivable en $0$ car
+$f'_g(0)=-1$ et $f'_d(0)=1$.
+}
+\end{enumerate}
+}

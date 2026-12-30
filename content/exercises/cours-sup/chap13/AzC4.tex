@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.77, p. 567
+\uuid{AzC4}
+\titre{Une somme d'intégrales constante par intervalles}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{théorème fondamental de l'analyse, dérivée, arctangente}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d}
+
+\contenu{
+\question{
+Montrer que la fonction définie par
+\[
+\varphi(x)=\int_{\frac{x-1}{x}}^{\frac{x}{x+1}}\frac{\mathrm{d}t}{t^2+1}+\int_1^{2x^2}\frac{\mathrm{d}t}{t^2+1}
+\]
+est constante sur chacun des intervalles qui composent son ensemble de définition.
+}
+\reponse{
+D'après le théorème fondamental, $\varphi$ est définie et dérivable sur les intervalles $I_1=\left]-\infty,-1\right[$, $I_2=\left]-1,0\right[$ et $I_3=\left]0,+\infty\right[$. On calcule sa
+dérivée sur chacun de ces intervalles :
+\[
+\begin{aligned}
+\varphi'(x) & =\frac{1}{\left(\frac{x}{x+1}\right)^2+1}\frac{1}{(x+1)^2}-\frac{1}{\left(\frac{x-1}{x}\right)^2+1}\frac{1}{x^2}+\frac{4x}{4x^4+1}\\
+& =\frac{1}{2x^2+2x+1}-\frac{1}{2x^2-2x+1}+\frac{4x}{4x^4+1}\\
+& =\frac{-4x}{4x^4+1}+\frac{4x}{4x^4+1}=0
+\end{aligned}
+\]
+On obtient donc la formule
+\[
+\arctan\left(\frac{x}{x+1}\right)-\arctan\left(\frac{x-1}{x}\right)+\arctan\left(2x^2\right)=\varepsilon\frac{\pi}{2}
+\]
+avec $\varepsilon=1$ sur $I_1$ et sur $I_3$ (faire tendre $x$ vers $-\infty$ et vers $+\infty$) et $\varepsilon=-1$ sur $I_2$ (faire tendre $x$ vers $0^-$).
+}
+}

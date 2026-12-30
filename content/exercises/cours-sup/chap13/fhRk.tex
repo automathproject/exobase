@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.107, p. 584
+\uuid{fhRk}
+\titre{Série harmonique alternée par la formule de Taylor}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Formule de Taylor}
+\theme{formule de Taylor avec reste intégral, logarithme, série harmonique alternée}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.integration.f, pcsi.integration.e, ptsi.integration.e}
+
+\contenu{
+\question{
+En appliquant la formule de Taylor avec reste intégral à la fonction $x\longmapsto\ln(1+x)$ entre $0$ et $1$, montrer que :
+\[
+1-\frac{1}{2}+\frac{1}{3}-\frac{1}{4}+\dots+\frac{(-1)^{n-1}}{n}\xrightarrow[n\to+\infty]{}\ln2
+\]
+}
+\reponse{
+La fonction $f:x\longmapsto\ln(1+x)$ est de classe $\mathcal{C}^\infty$ sur $[0,1]$. On montre facilement que $\forall n\in\mathbb{N}^*$, $\forall x\in[0,1]$,
+$f^{(n)}(x)=\dfrac{(-1)^{n-1}(n-1)!}{(1+x)^n}$. On applique alors la formule de Taylor avec reste intégral, en remarquant que $f(0)=0$ :
+\[
+\begin{aligned}
+\ln2 & =\sum_{k=1}^n\frac{1}{k!}(-1)^{k-1}(k-1)!+\int_0^1\frac{(1-t)^n}{n!}\frac{(-1)^nn!}{(1+t)^{n+1}}\,\mathrm{d}t\\
+& =1-\frac{1}{2}+\frac{1}{3}-\frac{1}{4}+\dots+\frac{(-1)^{n-1}}{n}+\int_0^1\frac{(-1)^n(1-t)^n}{(1+t)^n(1+t)}\,\mathrm{d}t.
+\end{aligned}
+\]
+Mais
+\[
+\left|\int_0^1\frac{(-1)^n(1-t)^n}{(1+t)^n(1+t)}\,\mathrm{d}t\right|=\int_0^1\frac{1}{1+t}\left(\frac{1-t}{1+t}\right)^n\,\mathrm{d}t\leqslant\int_0^1\frac{1}{(1+t)^{n+1}}\,\mathrm{d}t=\frac{1}{n}\left(1-\frac{1}{2^n}\right)\xrightarrow[n\to+\infty]{}0
+\]
+et on conclut par le théorème des gendarmes.
+}
+}

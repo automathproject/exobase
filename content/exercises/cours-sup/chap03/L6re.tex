@@ -1,0 +1,75 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 3.19, p. 143
+\uuid{L6re}
+\titre{Plans parallèles contenant deux droites données}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie de l'espace}
+\sousChapitre{Plans}
+\theme{plans parallèles, faisceau de plans, produit vectoriel, droites non coplanaires}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{ptsi.geometrie-espace.c, ptsi.geometrie-espace.e}
+
+\contenu{
+\question{
+On considère les droites
+\[
+\mathscr{D}:\begin{cases}x=z-1\\ y=2z+1\end{cases}
+\]
+\[
+\mathscr{D}':\begin{cases}y=2x+1\\ z=2x-1\end{cases}
+\]
+Montrer qu'il existe un unique couple de plans $(\mathscr{P},\mathscr{P}')$ tels que
+\[
+\mathscr{D}\subset\mathscr{P},\quad\mathscr{D}'\subset\mathscr{P}'\quad\mathscr{P}\,//\,\mathscr{P}'
+\]
+Déterminer une équation cartésienne de $\mathscr{P}$ et $\mathscr{P}'$.
+}
+\indication{On pourra utiliser la notion de faisceau de plans issu d'une droite, c'est-à-dire l'ensemble des plans contenant cette droite.}
+\reponse{
+Supposons qu'il existe deux plans $\mathscr{P}$ et $\mathscr{P}'$ vérifiant les conditions de l'énoncé. Comme
+$\mathscr{D}\subset\mathscr{P}$, $\mathscr{P}$ appartient au faisceau de plans issu de $\mathscr{D}$ et comme
+$\mathscr{D}'\subset\mathscr{P}'$, $\mathscr{P}'$ appartient au faisceau de plans issu de $\mathscr{D}'$. Il existe alors
+$\theta,\theta'\in\mathbb{R}$ tels que :
+\[
+\mathscr{P}:(x-z+1)+\theta(y-2z-1)=0
+\]
+\[
+\mathscr{P}':(y-2x-1)+\theta'(z-2x+1)=0
+\]
+(Les plans $y-2z-1=0$ et $z-2x+1=0$, qui ne s'écrivent pas sous cette forme, ne conviennent pas : le premier n'est pas
+parallèle à $\mathscr{D}'$ et le second n'est pas parallèle à $\mathscr{D}$.) On écrit l'équation cartésienne des plans
+vectoriels associés :
+\[
+P:x+\theta y-(1+2\theta)z=0
+\]
+\[
+P':-2(1+\theta')x+y+\theta'z=0
+\]
+Ces deux plans sont parallèles si et seulement si les vecteurs $\left|\begin{matrix}1\\\theta\\-(1+2\theta)\end{matrix}\right.$ et $\left|\begin{matrix}-2(1+\theta')\\1\\\theta'\end{matrix}\right.$
+sont colinéaires. En utilisant le produit vectoriel, la condition de parallélisme s'écrit donc :
+\[
+\begin{cases}
+\theta\theta'+2\theta+1 & =0\\
+2(1+2\theta)(1+\theta')-\theta' & =0\\
+1+2\theta(1+\theta') & =0
+\end{cases}
+\Longleftrightarrow
+\begin{cases}
+\theta\theta'+2\theta+1 & =0\\
+4\theta\theta'+4\theta+\theta'+2 & =0\\
+2\theta\theta'+2\theta+1 & =0
+\end{cases}
+\]
+En soustrayant la première et la troisième équation, on trouve $\theta\theta'=0$. Mais $\theta=0$ est impossible d'après la
+première équation, donc $\theta'=0$. Il vient alors $\theta=-1/2$. On trouve finalement :
+\[
+\boxed{\mathscr{P}:2x-y+3=0}\quad\text{et}\quad\boxed{\mathscr{P}':-2x+y-1=0}
+\]
+Réciproquement, on vérifie que les plans $\mathscr{P}$ et $\mathscr{P}'$ donnés par ces deux équations cartésiennes sont
+solutions du problème.
+}
+}

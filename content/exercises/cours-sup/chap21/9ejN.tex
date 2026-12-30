@@ -1,0 +1,104 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.56, p. 793
+\uuid{9ejN}
+\titre{Huit factorisations en produit d'irréductibles}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{factorisation, polynômes irréductibles, racines de l'unité}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.f, pcsi.polynomes.e, ptsi.polynomes.e, mpsi-mp2i.nombres-complexes.d, pcsi.nombres-complexes.d, ptsi.nombres-complexes.d}
+
+\contenu{
+\texte{Décomposer en produit de polynômes irréductibles dans $\mathbb{C}[X]$ puis dans $\mathbb{R}[X]$ les polynômes suivants :}
+\begin{enumerate}
+\item \question{$P_1=X^4-1$}
+\reponse{
+Dans $\mathbb{C}[X]$ : $P_1=\displaystyle\prod_{k=0}^3\left(X-e^{\frac{2ik\pi}{4}}\right)=\boxed{(X-1)(X+1)(X-i)(X+i)}$ et dans $\mathbb{R}[X]$, en appariant les deux racines complexes conjuguées : $P_1=\boxed{(X-1)(X+1)\left(X^2+1\right)}$.
+}
+
+\item \question{$P_2=X^5-1$}
+\reponse{
+Dans $\mathbb{C}[X]$ :
+\[
+P_2=\prod_{k=0}^4\left(X-e^{\frac{2ik\pi}{5}}\right)=\boxed{(X-1)\left(X-e^{\frac{2i\pi}{5}}\right)\left(X-e^{\frac{4i\pi}{5}}\right)\left(X-e^{\frac{6i\pi}{5}}\right)\left(X-e^{\frac{8i\pi}{5}}\right)}
+\]
+et dans $\mathbb{R}[X]$, en appariant les racines complexes conjuguées :
+\[
+P_2=\boxed{(X-1)\left(X^2-2X\cos\frac{2\pi}{5}+1\right)\left(X^2-2X\cos\frac{4\pi}{5}+1\right)}.
+\]
+}
+
+\item \question{$P_3=X^4+X^2+1$}
+\reponse{
+On a : $X^4+X^2+1=(X^2+1)^2-X^2=\boxed{(X^2+X+1)(X^2-X+1)}$. Les discriminants des deux polynômes de ce produit sont négatifs, donc c'est la décomposition de $P_3$ dans $\mathbb{R}[X]$. Par ailleurs :
+\[
+P_3=\boxed{\left(X+\frac{1+i\sqrt{3}}{2}\right)\left(X+\frac{1-i\sqrt{3}}{2}\right)\left(X-\frac{1+i\sqrt{3}}{2}\right)\left(X-\frac{1-i\sqrt{3}}{2}\right)}.
+\]
+}
+
+\item \question{$P_4=X^6+1$}
+\reponse{
+Les six racines sixièmes de $-1$ sont données par les complexes $e^{i\frac{(2k+1)\pi}{6}}$ avec $k\in\llbracket0,5\rrbracket$. La factorisation dans $\mathbb{C}$ de $P_4$ est donc :
+\[
+\boxed{\left(X-e^{i\pi/6}\right)\left(X-e^{-i\pi/6}\right)\left(X-e^{i5\pi/6}\right)\left(X-e^{-i5\pi/6}\right)(X-i)(X+i)}.
+\]
+En appariant les racines complexes conjuguées, on obtient la factorisation de $P_4$ sur $\mathbb{R}$ :
+\[
+P_4=\boxed{\left(X^2-\sqrt{3}X+1\right)\left(X^2+\sqrt{3}X+1\right)\left(X^2+1\right)}.
+\]
+}
+
+\item \question{$P_5=\left(X^2-X+1\right)^2+1$}
+\reponse{
+\[
+\begin{aligned}
+P_5&=\left(X^2-X+1\right)^2+1=\left(X^2-X+1+i\right)\left(X^2-X+1-i\right)\\
+&=(X-1+i)(X-i)(X-1-i)(X+i)\\
+&=\left(X^2-2X+2\right)\left(X^2+1\right)
+\end{aligned}
+\]
+}
+
+\item \question{$P_6=X^6-X^5+X^4-X^3+X^2-X+1$}
+\reponse{
+Comme $1-X^7=\left(1+X+\cdots+X^6\right)(1-X)$, on a, en substituant $-X$ à $X$, $(1+X)P_6=1+X^7$. Mais $1+X^7=\displaystyle\prod_{k=0}^6\left(X-e^{i(2k+1)\pi/7}\right)$ et le facteur obtenu pour $k=3$ est $X+1$. Donc
+\[
+P_6=\boxed{\prod_{\substack{k=0\\k\neq3}}^6\left(X-e^{i(2k+1)\pi/7}\right)}.
+\]
+On apparie les racines conjuguées pour obtenir la factorisation de $P_6$ dans $\mathbb{R}$. On obtient :
+\[
+\boxed{P_6=\left(X^2-2X\cos\frac{\pi}{7}+1\right)\left(X^2-2X\cos\frac{3\pi}{7}+1\right)\left(X^2-2X\cos\frac{5\pi}{7}+1\right)}
+\]
+}
+
+\item \question{$P_7=\left(X^2+1\right)^2+\left(X^2+X-1\right)^2$}
+\reponse{
+\[
+\begin{aligned}
+P_7&=\left(X^2+1\right)^2+\left(X^2+X-1\right)^2\\
+&=\left(X^2+X-1+i\left(X^2+1\right)\right)\left(X^2+X-1-i\left(X^2+1\right)\right)\\
+&=\left((1+i)X^2+X-1+i\right)\left((1-i)X^2+X-1-i\right)\\
+&=\boxed{2\left(X-\frac{1-i}{2}\right)(X+1-i)\left(X-\frac{1+i}{2}\right)(X+1+i)}
+\end{aligned}
+\]
+On en déduit la factorisation sur $\mathbb{R}$ : $P_7=\boxed{2\left(X^2-X+\dfrac{1}{2}\right)\left(X^2+2X+2\right)}$.
+}
+
+\item \question{$P_8=X^8+X^4+1$}
+\reponse{
+Comme dans la question 3, on commence par décomposer le polynôme bicarré $Y^4+Y^2+1$. On a : $Y^4+Y^2+1=(Y^2+1)^2-Y^2=(Y^2+Y+1)(Y^2-Y+1)$. Alors $P_8=(X^4+X^2+1)(X^4-X^2+1)$. On recommence pour ces deux polynômes bicarrés, avec $X^4-X^2+1=(X^2+1)^2-3X^2$. On obtient finalement que
+\[
+\boxed{P_8=(X^2+X+1)(X^2-X+1)(X^2+\sqrt{3}X+1)(X^2-\sqrt{3}X+1)}
+\]
+et on en déduit la factorisation de $P_8$ dans $\mathbb{C}$ : c'est le produit des huit facteurs
+\[
+\boxed{X-e^{\pm2i\pi/3},\quad X-e^{\pm i\pi/3},\quad X-e^{\pm5i\pi/6},\quad X-e^{\pm i\pi/6}}.
+\]
+}
+\end{enumerate}
+}

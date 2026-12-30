@@ -1,0 +1,58 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.6, p. 372
+\uuid{pbZy}
+\titre{Convergence de six suites (1)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{limite de suite, opérations sur les limites, théorème des gendarmes}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c}
+
+\contenu{
+\texte{Étudier la convergence des suites suivantes, données par leur terme général :}
+\begin{enumerate}
+\item \question{$u_n=\dfrac{\sin n}{n}$}
+\reponse{
+Pour tout réel $x$, $-1\leqslant\sin x\leqslant1$, donc pour tout $n\in\mathbb{N}^*$, $-\dfrac{1}{n}\leqslant\dfrac{\sin n}{n}\leqslant\dfrac{1}{n}$. D'après
+le théorème des gendarmes : $u_n\xrightarrow[n\to+\infty]{}0$.
+}
+
+\item \question{$u_n=\dfrac{n^2}{n(n-1)}+(0{,}7)^n$}
+\reponse{
+Soit $n\geqslant2$. $\dfrac{n^2}{n(n-1)}=\dfrac{n^2}{n^2}\,\dfrac{1}{1-\frac{1}{n}}\xrightarrow[n\to+\infty]{}1$ et $(0{,}7)^n\xrightarrow[n\to+\infty]{}0$ car il s'agit d'une suite
+géométrique de raison $0{,}7\in\left]-1,1\right[$. Donc par opérations sur les limites $u_n\xrightarrow[n\to+\infty]{}1$.
+}
+
+\item \question{$u_n=n^3+2n^2-5n+1$}
+\reponse{
+$u_n=n^3+2n^2-5n+1=n^3\left(1+\dfrac{2}{n}-\dfrac{5}{n^2}+\dfrac{1}{n^3}\right)\xrightarrow[n\to+\infty]{}+\infty$ par opérations sur les limites.
+}
+
+\item \question{$u_n=3^n-n^22^n$}
+\reponse{
+$u_n=3^n-n^22^n=3^n\left(1-\dfrac{n^2}{\left(\frac{3}{2}\right)^n}\right)\xrightarrow[n\to+\infty]{}+\infty$ par application des relations de comparaison et par opérations
+sur les limites.
+}
+
+\item \question{$u_n=(-1)^n$}
+\reponse{
+$u_{2n}=1\xrightarrow[n\to+\infty]{}1$ et $u_{2n+1}=-1\xrightarrow[n\to+\infty]{}-1$. On a ainsi extrait deux suites de la suite $(u_n)$ qui admettent des limites différentes. Donc
+$(u_n)$ diverge.
+}
+
+\item \question{$u_n=\sqrt{n^2+n}-\sqrt{n}$}
+\reponse{
+\[
+\begin{aligned}
+u_n & =\sqrt{n^2+n}-\sqrt{n}=\frac{\left(\sqrt{n^2+n}-\sqrt{n}\right)\left(\sqrt{n^2+n}+\sqrt{n}\right)}{\sqrt{n^2+n}+\sqrt{n}}\\
+& =\frac{n^2+n-n}{\sqrt{n^2+n}+\sqrt{n}}=\frac{n^2}{n}\,\frac{1}{\sqrt{1+\frac{1}{n}}+\frac{1}{\sqrt{n}}}\xrightarrow[n\to+\infty]{}+\infty
+\end{aligned}
+\]
+par opérations sur les limites.
+}
+\end{enumerate}
+}

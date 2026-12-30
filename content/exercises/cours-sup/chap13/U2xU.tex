@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.116, p. 587
+\uuid{U2xU}
+\titre{Somme de Riemann (5)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Somme de Riemann}
+\theme{somme de Riemann, limite de suite, intégrale, prolongement par continuité}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.integration.d, pcsi.integration.c, ptsi.integration.c}
+
+\contenu{
+\question{
+Déterminer la limite de la suite de terme général
+\[
+u_n=n\sum_{k=1}^n\frac{e^{-n/k}}{k^2}
+\]
+}
+\reponse{
+Soit $n\in\mathbb{N}^*$. On écrit :
+\[
+u_n=n\sum_{k=1}^n\frac{e^{-n/k}}{k^2}=\frac{1}{n}\sum_{k=1}^n\frac{n^2e^{-\frac{n}{k}}}{k^2}
+\]
+et on reconnaît une somme de Riemann. L'intégrale à calculer est $\displaystyle\int_0^1\frac{e^{-1/x}}{x^2}\,\mathrm{d}x$. La fonction $f:x\longmapsto\dfrac{e^{-1/x}}{x^2}$ est prolongeable par continuité en
+$0$ en posant $f(0)=0$ donc cette intégrale est bien définie. Une primitive de $f$ sur $\mathbb{R}_+^*$ est $x\longmapsto e^{-1/x}$, qui tend vers $0$ en $0^+$, donc l'intégrale vaut $1/e$. En
+conclusion $\boxed{u_n\xrightarrow[n\to+\infty]{}1/e}$.
+}
+}

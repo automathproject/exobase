@@ -1,0 +1,47 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 7.21, p. 295
+\uuid{OCgX}
+\titre{Réduction d'une conique : parabole par rotation}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Conique}
+\sousChapitre{Parabole}
+\theme{conique, parabole, rotation, foyer, directrice}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{pt.courbes-implicites-plan.b}
+
+\contenu{
+\question{
+On considère dans le repère canonique la courbe d'équation
+\[
+x^2+2xy+y^2+4\sqrt{2}(x-y)=0
+\]
+Déterminer sa nature (on effectuera une rotation de centre $O$ et d'angle $3\pi/4$), puis tracer cette courbe en précisant son sommet, son
+foyer et sa directrice.
+}
+\reponse{
+On calcule le discriminant $\Delta=0$. La courbe est une parabole, une droite, la réunion de deux droites parallèles ou l'ensemble vide. Par
+le changement de coordonnées suggéré, $x=-\frac{\sqrt{2}}{2}(X+Y)$ et $y=\frac{\sqrt{2}}{2}(X-Y)$, l'équation devient
+\[
+Y^2-4X=0.
+\]
+La courbe est donc une parabole de sommet $O$, de directrice la droite d'équation $X=-1$ et de foyer $F(1,0)$ dans le nouveau repère.
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=0.7]
+\draw[->] (-6,0) -- (3.5,0);
+\draw[->] (0,-3.5) -- (0,6);
+\foreach \k in {-6,-5,-4,-3,-2,2,3} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-3,-2,2,3,4,5} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\begin{scope}[shift={(0,0)},rotate=135]
+\draw[red,thick,domain=-4.6:4.6,samples=120,smooth] plot ({\x*\x/4},{\x});
+\draw[dashdotted] (-3.5,0) -- (5.5,0);
+\draw[blue] (-1,-4) -- (-1,4);
+\fill (1,0) circle (2pt);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+}
+}

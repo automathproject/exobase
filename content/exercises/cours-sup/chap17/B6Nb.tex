@@ -1,0 +1,27 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.14, p. 677
+\uuid{B6Nb}
+\titre{Continuité et dérivées partielles d'une fonction par morceaux}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonction de plusieurs variables}
+\sousChapitre{Dérivée partielle}
+\theme{fonction de deux variables, continuité, dérivées partielles}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.fonctions-deux-variables.b, pcsi.fonctions-deux-variables.b, ptsi.fonctions-deux-variables.b, mpsi-mp2i.fonctions-deux-variables.a, pcsi.fonctions-deux-variables.a, ptsi.fonctions-deux-variables.a}
+
+\contenu{
+\texte{Soit
+\[
+f(x,y)=\begin{cases}x^4 & \text{si }y>x^2\\y^2 & \text{si }y\leqslant x^2\end{cases}
+\]
+}
+\question{Étudier la continuité de $f$ et l'existence de dérivées partielles.}
+\reponse{
+Les problèmes de continuité ou de dérivées partielles ne peuvent se produire qu'en $\left(x,x^2\right)$, $x\in\mathbb{R}$. On a $f\left(x,x^2\right)=x^4$ et $f\left(x+h,x^2+k\right)=(x+h)^4$ ou $\left(x^2+k\right)^2$ suivant que $x^2+k>(x+h)^2$ ou non. Lorsque $(h,k)\to(0,0)$ ces deux expressions tendent vers $x^4$, donc $\displaystyle\lim_{(h,k)\to(0,0)}f\left(x+h,x^2+k\right)=f\left(x,x^2\right)$. Donc $f$ est continue en $\left(x,x^2\right)$, $x\in\mathbb{R}$, donc partout.
+
+Prenons $x>0$. La première fonction partielle $t\longmapsto f\left(t,x^2\right)$ a pour dérivée à gauche en $x$ $4x^3$ et pour dérivée à droite $0$. Il n'y a donc pas de première dérivée partielle. La deuxième fonction partielle $t\longmapsto f(x,t)$ a pour dérivée à gauche en $x^2$ $2x^2$ et pour dérivée à droite $0$. Il n'y a donc pas de deuxième dérivée partielle. Idem pour $\left(x,x^2\right)$ avec $x<0$. En $(0,0)$ les dérivées à droite et à gauche sont égales à zéro et donc $\dfrac{\partial f}{\partial x}(0,0)=\dfrac{\partial f}{\partial y}(0,0)=0$.
+}
+}

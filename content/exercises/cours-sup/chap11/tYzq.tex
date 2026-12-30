@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.16, p. 440
+\uuid{tYzq}
+\titre{Équivalents simples de fonctions (1)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Fonctions équivalentes, fonctions négligeables}
+\theme{équivalent, fonctions usuelles, changement de variable}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\texte{Déterminer un équivalent simple pour les fonctions suivantes au voisinage du point considéré :}
+\begin{enumerate}
+\item \question{$f(x)=\dfrac{\ln(1+\tan x)}{\sqrt{\sin x}}$ en $0^+$.}
+\reponse{$f(x)=\dfrac{\ln(1+\tan x)}{\sqrt{\sin x}}\underset{x\to0^+}{\sim}\dfrac{\tan x}{\sqrt{x}}\underset{x\to0^+}{\sim}\dfrac{x}{\sqrt{x}}=\boxed{\sqrt{x}}$}
+
+\item \question{$f(x)=\dfrac{\sqrt{x^3-1}}{\sqrt[3]{x^2+2}}$ en $+\infty$.}
+\reponse{$f(x)=\dfrac{x^{\frac{3}{2}}}{x^{\frac{2}{3}}}\,\dfrac{\sqrt{1-\frac{1}{x^3}}}{\sqrt[3]{1+\frac{2}{x^2}}}\underset{x\to+\infty}{\sim}\boxed{x^{\frac{5}{6}}}$}
+
+\item \question{$f(x)=\dfrac{1}{\cos x}-\tan x$ en $\dfrac{\pi}{2}$.}
+\reponse{
+En posant $X=x-\dfrac{\pi}{2}$,
+\[
+f(x)=\frac{1}{\cos x}-\tan x=\frac{1-\sin x}{\cos x}=\frac{1-\sin\left(X+\frac{\pi}{2}\right)}{\cos\left(X+\frac{\pi}{2}\right)}=\frac{1-\cos X}{-\sin X}\underset{X\to0}{\sim}-\frac{X}{2}.
+\]
+Donc $f(x)\underset{x\to\frac{\pi}{2}}{\sim}\boxed{-\dfrac{x}{2}+\dfrac{\pi}{4}}$.
+}
+
+\item \question{$f(x)=\cos(\sin x)$ en $0$.}
+\reponse{$f(x)\underset{x\to0}{\sim}\boxed{1}$ car $\cos(\sin x)\xrightarrow[x\to0]{}1$.}
+
+\item \question{$f(x)=x^x-1$ en $0^+$.}
+\reponse{$f(x)=x^x-1=e^{x\ln x}-1\underset{x\to0^+}{\sim}\boxed{x\ln x}$ car $x\ln x\xrightarrow[x\to0^+]{}0$.}
+
+\item \question{$f(x)=\dfrac{\cos(\pi x)}{\sqrt{x^2-2x+1}}$ en $1$.}
+\reponse{$\cos(\pi x)\underset{x\to1}{\sim}-1$ et $x^2-2x+1=(x-1)^2$ donc $f(x)\underset{x\to1}{\sim}\boxed{-\dfrac{1}{|x-1|}}$.}
+\end{enumerate}
+}

@@ -1,0 +1,60 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.11, p. 374
+\uuid{HfrD}
+\titre{Convergence de six suites (6)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{limite de suite, exponentielle, suites extraites, croissances comparées}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c}
+
+\contenu{
+\texte{Étudier la convergence des suites suivantes, données par leur terme général :}
+\begin{enumerate}
+\item \question{$u_n=\left(1+\dfrac{a}{n}\right)^n$ où $a\in\mathbb{R}$ et $n>0$.}
+\reponse{
+Si $a=0$, $u_n=1$. Sinon, pour $n$ assez grand, $u_n=\left(1+\dfrac{a}{n}\right)^n=e^{n\ln\left(1+\frac{a}{n}\right)}$. Mais
+$n\ln\left(1+\dfrac{a}{n}\right)=a\,\dfrac{\ln\left(1+\frac{a}{n}\right)}{\frac{a}{n}}$ et $\dfrac{\ln(1+x)}{x}\xrightarrow[x\to0]{}1$ donc :
+$n\ln\left(1+\dfrac{a}{n}\right)\xrightarrow[n\to+\infty]{}a$ et $u_n\xrightarrow[n\to+\infty]{}e^a$ (formule encore valable si $a=0$).
+}
+
+\item \question{$u_n=\left(\dfrac{1}{2}+\dfrac{1}{n}\right)^n$ où $n>0$.}
+\reponse{
+$u_n=\left(\dfrac{1}{2}+\dfrac{1}{n}\right)^n=e^{n\ln\left(\frac{1}{2}+\frac{1}{n}\right)}\xrightarrow[n\to+\infty]{}0$ par opérations sur les limites et car
+$\ln\left(\dfrac{1}{2}+\dfrac{1}{n}\right)\xrightarrow[n\to+\infty]{}\ln\dfrac{1}{2}<0$.
+}
+
+\item \question{$u_n=\sin\dfrac{2n\pi}{3}$}
+\reponse{
+\[
+u_n=\sin\frac{2n\pi}{3}=
+\begin{cases}
+0 & \text{si }3\mid n\\
+-\frac{\sqrt{3}}{2} & \text{si }3\mid n+1\\
+\frac{\sqrt{3}}{2} & \text{si }3\mid n+2
+\end{cases}
+\]
+On peut donc extraire de $(u_n)$ trois sous-suites qui convergent vers des valeurs différentes. Par conséquent, $(u_n)$ diverge.
+}
+
+\item \question{$u_n=\dfrac{4\times(0{,}5)^n-2}{(0{,}5)^n+3}$}
+\reponse{
+$u_n=\dfrac{4\times(0{,}5)^n-2}{(0{,}5)^n+3}\xrightarrow[n\to+\infty]{}-\dfrac{2}{3}$ par opérations sur les limites et car $\left((0{,}5)^n\right)$ est une suite
+géométrique de raison $0{,}5\in\left]-1,1\right[$.
+}
+
+\item \question{$u_n=\dfrac{n^5}{5^n}$}
+\reponse{$u_n=\dfrac{n^5}{5^n}\xrightarrow[n\to+\infty]{}0$ par croissances comparées.}
+
+\item \question{$u_n=2^n\sin\dfrac{\pi}{2^n}$}
+\reponse{
+On a $\dfrac{\sin x}{x}\xrightarrow[x\to0]{}1$ et $\dfrac{\pi}{2^n}\xrightarrow[n\to+\infty]{}0$ donc
+$u_n=2^n\sin\dfrac{\pi}{2^n}=\pi\,\dfrac{\sin\frac{\pi}{2^n}}{\frac{\pi}{2^n}}\xrightarrow[n\to+\infty]{}\pi$.
+}
+\end{enumerate}
+}

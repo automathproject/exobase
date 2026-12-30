@@ -1,0 +1,74 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 7.23, p. 296
+\uuid{JqOr}
+\titre{Réduction d'une conique : parabole d'axe vertical}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Conique}
+\sousChapitre{Parabole}
+\theme{conique, parabole, changement de repère, foyer, directrice}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{pt.courbes-implicites-plan.b}
+
+\contenu{
+\question{
+On considère dans le repère canonique la courbe d'équation
+\[
+x^2+3x+4y+1=0
+\]
+Déterminer sa nature, puis tracer cette courbe en précisant le sommet, le foyer et la directrice.
+}
+\reponse{
+On calcule le discriminant $\Delta=0$. La courbe est une parabole, une droite, la réunion de deux droites parallèles ou l'ensemble vide. Par
+un changement d'origine du repère défini par les formules
+\[
+\begin{cases}
+x & =X+\alpha\\
+y & =Y+\beta
+\end{cases}
+\]
+pour éliminer le terme en $x$ et le terme constant, on choisit $\alpha$ et $\beta$ avec
+\[
+\begin{cases}
+2\alpha+3 & =0\\
+\alpha^2+3\alpha+4\beta & =-1
+\end{cases}
+\]
+c'est-à-dire $\alpha=-\frac{3}{2}$ et $\beta=\frac{5}{16}$. L'origine du nouveau repère est $\Omega\left(-\frac{3}{2},\frac{5}{16}\right)$
+et dans ce nouveau repère l'équation devient
+\[
+X^2+4Y=0
+\]
+On effectue ensuite une rotation des axes d'angle $-\frac{\pi}{2}$ définie par
+\[
+\begin{cases}
+X & =v\\
+Y & =-u
+\end{cases}.
+\]
+L'équation devient alors dans ce nouveau repère
+\[
+v^2-4u=0
+\]
+donc c'est une parabole de paramètre $p=2$ et de sommet $\Omega$. Dans les coordonnées $(u,v)$, son foyer est $F(1,0)$ et sa directrice
+admet comme équation $u=-1$.
+\begin{center}
+\begin{tikzpicture}[>=latex,]
+\draw[->] (-6,0) -- (3.5,0);
+\draw[->] (0,-5) -- (0,2);
+\foreach \k in {-5,-4,-3,-2,-1,1,2,3} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-4,-3,-2,-1,1} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\begin{scope}[shift={(-1.5,0.3125)},rotate=0]
+\draw[red,thick,domain=-4.4:4.4,samples=120,smooth] plot ({\x},{-\x*\x/4});
+\draw[dashdotted] (0,-5) -- (0,1.5);
+\draw[blue] (-4.4,1) -- (4.8,1);
+\fill (0,-1) circle (1.5pt);
+\fill (0,0) circle (1.5pt) node[above right] {$\Omega$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+}
+}

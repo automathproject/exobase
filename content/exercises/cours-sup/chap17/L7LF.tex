@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.40, p. 687
+\uuid{L7LF}
+\titre{Équation aux dérivées partielles d'ordre 2 à coefficients constants}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Equations aux dérivées partielles}
+\theme{équation aux dérivées partielles, changement de variables, dérivées partielles d'ordre 2}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mp-mpi.calcul-differentiel-optimisation, pt.fonctions-deux-trois-variables.e, pc.fonctions-plusieurs-variables, psi.fonctions-plusieurs-variables}
+
+\contenu{
+\texte{En utilisant le changement de variables $\begin{cases}u=x\\v=x+y\end{cases}$, déterminer les fonctions $f:\left\{\begin{array}{ccc}\mathbb{R}^2 & \longrightarrow & \mathbb{R}\\ (x,y) & \longmapsto & f(x,y)\end{array}\right.$ de classe $\mathcal{C}^2$ sur $\mathbb{R}^2$ solutions de l'équation aux dérivées partielles :}
+\question{
+\[
+\dfrac{\partial^2f}{\partial x^2}-2\dfrac{\partial^2f}{\partial x\partial y}+\dfrac{\partial^2f}{\partial y^2}=0
+\]
+}
+\reponse{
+On pose $g(u,v)=f(x,y)$. On a $\dfrac{\partial f}{\partial x}=\dfrac{\partial g}{\partial u}+\dfrac{\partial g}{\partial v}$ et $\dfrac{\partial f}{\partial y}=\dfrac{\partial g}{\partial v}$. Donc
+\[
+\dfrac{\partial^2f}{\partial x^2}=\dfrac{\partial^2g}{\partial u^2}+2\dfrac{\partial^2g}{\partial v\partial u}+\dfrac{\partial^2g}{\partial v^2},\qquad\dfrac{\partial^2f}{\partial x\partial y}=\dfrac{\partial^2g}{\partial v\partial u}+\dfrac{\partial^2g}{\partial v^2}\quad\text{et}\quad\dfrac{\partial^2f}{\partial y^2}=\dfrac{\partial^2g}{\partial v^2}.
+\]
+Donc $\dfrac{\partial^2f}{\partial x^2}-2\dfrac{\partial^2f}{\partial x\partial y}+\dfrac{\partial^2f}{\partial y^2}=\dfrac{\partial^2g}{\partial u^2}$. Il vient que $\dfrac{\partial^2g}{\partial u^2}=0$, d'où $\dfrac{\partial g}{\partial u}=\varphi(v)$ et $g(u,v)=\varphi(v)u+\psi(v)$. En traduisant dans $(x,y)$, on a alors $f(x,y)=x\varphi(x+y)+\psi(x+y)$, avec $\varphi$ et $\psi$ de classe $\mathcal{C}^2$ sur $\mathbb{R}$. On vérifie réciproquement que de telles fonctions conviennent.
+}
+}

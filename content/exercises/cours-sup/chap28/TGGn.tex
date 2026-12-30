@@ -1,0 +1,59 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 28.18, p. 1142
+\uuid{TGGn}
+\titre{Composée de trois demi-tours de l'espace}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Géométrie affine euclidienne}
+\sousChapitre{Géométrie affine euclidienne de l'espace}
+\theme{demi-tour, vissage, perpendiculaire commune}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+
+\contenu{
+\question{Démontrer que si trois droites de l'espace admettent une perpendiculaire commune, alors la composée des trois demi-tours correspondants est un demi-tour. Étudier la réciproque.}
+\reponse{
+Une perpendiculaire commune à plusieurs droites est ici une droite qui coupe chacune d'elles à angle droit.
+
+\textbf{Composée de deux demi-tours.} On prend $D_1$ et $D_2$ deux droites et on considère les demi-tours correspondants $s_1$ et $s_2$. Deux droites de l'espace admettent une perpendiculaire commune (unique si les deux droites ne sont pas parallèles). Une telle perpendiculaire commune $\Delta$ coupe $D_1$ en $H_1$ et $D_2$ en $H_2$. Elle est globalement invariante par $s_2\circ s_1$. Sa (double) restriction est la composée des symétries de centres $H_1$ et $H_2$, c'est-à-dire la translation de vecteur $2\overrightarrow{H_1H_2}$. C'est le vecteur nul si $D_1$ et $D_2$ sont sécantes.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw (0,1) node[above right] {$D_1$} -- (4,1);
+\draw (0,0) node[below right] {$D_2$} -- (4,0);
+\draw[dashed] (2,1) -- (2,0);
+\fill (2,1) circle (1.5pt) node[above] {\footnotesize $H_1$};
+\fill (2,0) circle (1.5pt) node[below] {\footnotesize $H_2$};
+\draw (2,0.85) -- (2.15,0.85) -- (2.15,1);
+\draw (2,0.15) -- (2.15,0.15) -- (2.15,0);
+\begin{scope}[xshift=6cm,yshift=0cm]
+\coordinate (O) at (0,0);
+\draw (-1,-0.5) -- (4,2) node[right] {$D_1$};
+\draw (-0.5,-0.866) -- (1.7,2.944) node[right] {$D_2$};
+\draw[red,thick,->] (26.57:2.6) arc (26.57:93.43:2.6);
+\node[red] at (78:2.95) {\footnotesize $2\theta$};
+\draw[green!50!black] (26.57:0.7) arc (26.57:60:0.7);
+\node[green!50!black] at (43:0.95) {\footnotesize $\theta$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+En projetant sur un plan contenant les directions de $D_1$ et $D_2$, on obtient la composée de deux symétries orthogonales par rapport à des droites, donc une rotation d'angle $2\theta$ où $\theta$ désigne l'angle de $D_1$ à $D_2$. On trouve donc :
+\begin{itemize}
+\item si $D_1$ et $D_2$ ne sont pas coplanaires, un vissage d'axe $(H_1H_2)$, de vecteur $2\overrightarrow{H_1H_2}$ et d'angle $2\theta$ ;
+\item si $D_1$ et $D_2$ sont sécantes, une rotation d'angle $2\theta$ et d'axe perpendiculaire à $D_1$ et $D_2$, passant par leur point d'intersection ;
+\item si $D_1$ et $D_2$ sont parallèles, une translation de vecteur $2\overrightarrow{H_1H_2}$.
+\end{itemize}
+
+\textbf{Sens direct.} Si $D_1$, $D_2$ et $D_3$ admettent une perpendiculaire commune $\Delta$, cette perpendiculaire commune est globalement invariante par $s_3\circ s_2\circ s_1$. Sa (double) restriction est la composée d'une translation et d'une symétrie centrale, donc une symétrie centrale. Soit $A$ le centre de cette symétrie. Dans le plan passant par $A$ et perpendiculaire à $\Delta$, on a la composée d'une rotation et d'une symétrie orthogonale par rapport à une droite. C'est donc une symétrie orthogonale par rapport à une droite. Appelons-la $D$. $s_3\circ s_2\circ s_1$ est donc le demi-tour autour de $D$.
+
+\textbf{Réciproque.} Supposons que $s_3\circ s_2\circ s_1=s$, où $s$ est le demi-tour autour d'une droite $D$. Alors $s_2\circ s_1=s_3\circ s$.
+\begin{itemize}
+\item Si $D_1$ et $D_2$ ne sont pas parallèles, on a l'égalité de deux vissages ou rotations. Comme il y a unicité de l'axe, et que cet axe est une perpendiculaire commune à $D_1$ et $D_2$ d'une part et à $D_3$ et $D$ d'autre part, cet axe est une perpendiculaire commune à $D_1$, $D_2$ et $D_3$.
+\item Si $D_1=D_2$, une perpendiculaire commune à $D_1$ et $D_3$ convient.
+\item Si $D_1$ et $D_2$ sont parallèles et distinctes, et si $D_3$ ne leur est pas parallèle, $s_3\circ s$ est la translation de vecteur $2\overrightarrow{H_1H_2}\neq\overrightarrow{0}$, donc ce vecteur est orthogonal à $D_3$. Il est aussi orthogonal à $D_1$, donc il dirige la perpendiculaire commune à $D_1$ et $D_3$. Cette droite est contenue dans le plan de $D_1$ et $D_2$, donc elle coupe $D_2$ à angle droit : c'est une perpendiculaire commune à $D_1$, $D_2$ et $D_3$.
+\item Si $D_1$, $D_2$ et $D_3$ sont parallèles, $s_3\circ s_2\circ s_1$ est toujours un demi-tour : c'est la composée d'une translation de vecteur $\overrightarrow{v}$ orthogonal à $D_3$ et de $s_3$, donc le demi-tour autour de la droite $D_3-\frac{1}{2}\overrightarrow{v}$. Or les trois droites n'ont de perpendiculaire commune que si elles sont coplanaires.
+\end{itemize}
+Donc, en résumé, on a l'existence d'une perpendiculaire commune sauf dans le cas où les trois droites sont parallèles et non coplanaires : la réciproque est fausse dans ce seul cas.
+}
+}

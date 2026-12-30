@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 18.7, p. 699
+\uuid{N1B8}
+\titre{Intégrales doubles de x²/(x² + y²)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Intégration}
+\sousChapitre{Intégrale multiple}
+\theme{intégrale double, symétrie, coordonnées polaires}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+
+\contenu{
+\texte{Calculer les intégrales $\displaystyle\iint_T\frac{x^2}{x^2+y^2}\,\mathrm{d}x\,\mathrm{d}y$ et $\displaystyle\iint_D\frac{x^2}{x^2+y^2}\,\mathrm{d}x\,\mathrm{d}y$ où}
+\begin{enumerate}
+\item \question{$T=\left\{(x,y)\in\mathbb{R}^2\mid0\leqslant y\leqslant x,\ \dfrac{1}{2}\leqslant x\leqslant1\right\}$}
+\reponse{
+D'après le théorème de Fubini,
+\[
+\begin{aligned}
+\iint_T\frac{x^2}{x^2+y^2}\,\mathrm{d}x\,\mathrm{d}y&=\int_{1/2}^1\left(\int_0^x\frac{\,\mathrm{d}y}{1+\left(\frac{y}{x}\right)^2}\right)\,\mathrm{d}x=\int_{1/2}^1\left[x\arctan\frac{y}{x}\right]_0^x\,\mathrm{d}x\\
+&=\frac{\pi}{4}\int_{1/2}^1x\,\mathrm{d}x=\frac{\pi}{4}\times\frac{3}{8}=\frac{3\pi}{32}.
+\end{aligned}
+\]
+}
+
+\item \question{$D=\left\{(x,y)\in\mathbb{R}^2\mid\dfrac{1}{4}\leqslant x^2+y^2\leqslant1,\ x\geqslant0\right\}$}
+\reponse{
+On rend l'ensemble d'intégration symétrique, en utilisant les symétries par rapport à l'axe $Oy$ puis par rapport à la première bissectrice :
+\[
+\begin{aligned}
+\iint_D\frac{x^2}{x^2+y^2}\,\mathrm{d}x\,\mathrm{d}y&=\frac{1}{2}\iint_{\frac{1}{4}\leqslant x^2+y^2\leqslant1}\frac{x^2}{x^2+y^2}\,\mathrm{d}x\,\mathrm{d}y=\frac{1}{2}\iint_{\frac{1}{4}\leqslant x^2+y^2\leqslant1}\frac{y^2}{x^2+y^2}\,\mathrm{d}x\,\mathrm{d}y\\
+&=\frac{1}{4}\iint_{\frac{1}{4}\leqslant x^2+y^2\leqslant1}\frac{x^2+y^2}{x^2+y^2}\,\mathrm{d}x\,\mathrm{d}y=\frac{1}{4}\times\frac{3\pi}{4}=\frac{3\pi}{16}.
+\end{aligned}
+\]
+}
+\end{enumerate}
+}

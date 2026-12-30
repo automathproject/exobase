@@ -1,0 +1,49 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.8, p. 776
+\uuid{Y9lh}
+\titre{Majoration des coefficients d'un polynôme sur le cercle unité}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Définition, degré, produit}
+\theme{polynômes, racines de l'unité, inégalité triangulaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a, mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.nombres-complexes.d, pcsi.nombres-complexes.d, ptsi.nombres-complexes.d}
+
+\contenu{
+\texte{On considère un polynôme $P=a_0+a_1X+\cdots+a_nX^n\in\mathbb{C}[X]$ à coefficients complexes et l'on note
+\[
+M=\sup_{z\in\mathbb{C},\ |z|=1}\left|P(z)\right|
+\]
+}
+\begin{enumerate}
+\item \question{On note, pour tout $k\in\llbracket0,n\rrbracket$, $\omega_k$ les $n+1$ racines $(n+1)$-ièmes de l'unité. Pour $p\in\llbracket0,n\rrbracket$, calculer la somme
+\[
+S_p=\sum_{k=0}^n\omega_k^{-p}P\left(\omega_k\right)
+\]
+}
+\reponse{
+En notant $\omega=e^{\frac{2i\pi}{n+1}}$ et $\omega_k=\omega^k$,
+\[
+S_p=\sum_{k=0}^n\omega^{-kp}\sum_{j=0}^na_j\omega^{jk}=\sum_{j=0}^na_j\left(\sum_{k=0}^n\omega^{k(j-p)}\right)
+\]
+Mais
+\[
+\sum_{k=0}^n\left(\omega^{j-p}\right)^k=\begin{cases}n+1&\text{si }j=p\\0&\text{sinon}\end{cases}
+\]
+Par conséquent, $\forall p\in\llbracket0,n\rrbracket$, $S_p=(n+1)a_p$.
+}
+
+\item \question{En déduire que $\forall p\in\llbracket0,n\rrbracket$, $\left|a_p\right|\leqslant M$.}
+\reponse{
+Soit $p\in\llbracket0,n\rrbracket$. Avec l'inégalité triangulaire,
+\[
+\left|(n+1)a_p\right|=\left|\sum_{k=0}^n\omega_k^{-p}P\left(\omega_k\right)\right|\leqslant\sum_{k=0}^n\left|P\left(\omega_k\right)\right|\leqslant(n+1)M
+\]
+d'où le résultat.
+}
+\end{enumerate}
+}

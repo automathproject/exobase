@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.59, p. 915
+\uuid{EKRD}
+\titre{Supplémentaire commun à deux sous-espaces}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Somme directe}
+\theme{sous-espaces supplémentaires, dimension, base}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d, mpsi-mp2i.dimension-finie.c, pcsi.dimension-finie.c, ptsi.dimension-finie.c}
+
+\contenu{
+\texte{Soit $E$ un $\mathbb{K}$-espace vectoriel de dimension finie. On considère $F$ et $G$ deux sous-espaces vectoriels de $E$ de même dimension. Le but de cet exercice est de montrer que $F$ et $G$ admettent un supplémentaire commun.}
+\begin{enumerate}
+\item \question{Montrer que $F\cap G$ admet un supplémentaire $F'$ (resp. $G'$) dans $F$ (resp. dans $G$).}
+\reponse{$F\cap G$ est un sous-espace vectoriel de $F$ qui est de dimension finie car c'est le cas de $E$. Donc $F\cap G$ admet un supplémentaire $F'$ dans $F$. On fait de même pour $G'$.}
+\item \question{Montrer que $F'$ et $G'$ sont de même dimension.}
+\reponse{Comme $F=(F\cap G)\oplus F'$, il vient que $\dim F'=\dim F-\dim F\cap G$. De même, $\dim G'=\dim G-\dim F\cap G$. Le résultat s'ensuit alors du fait que $F$ et $G$ ont même dimension. On notera $p$ cette dimension.}
+\item \question{Montrer que $F'$ et $G'$ sont en somme directe.}
+\reponse{Soit $x\in F'\cap G'$. Alors comme $F'\subset F$ et que $G'\subset G$, $x\in F\cap G$. Mais $F'$ et $F\cap G$ sont supplémentaires donc $x=0$.}
+\item \question{En considérant une base de $F'$ et une base de $G'$, construire un supplémentaire commun à $F$ et $G$ dans $F+G$.}
+\reponse{
+Comme $F'$ et $G'$ sont de même dimension, ces deux sous-espaces admettent des bases $f=(f_1,\dots,f_p)$ pour $F'$ et $g=(g_1,\dots,g_p)$ pour $G'$. Considérons la famille $h=(h_1,\dots,h_p)$ où pour tout $i\in\llbracket1,p\rrbracket$, $h_i=f_i+g_i$. Montrons que la famille $h$ est libre. Soient $\alpha_1,\dots,\alpha_p\in\mathbb{K}$ tels que $\alpha_1h_1+\dots+\alpha_ph_p=0$. Alors le vecteur $v=\alpha_1f_1+\dots+\alpha_pf_p=-(\alpha_1g_1+\dots+\alpha_pg_p)$ est élément de $F'\cap G'$. D'après la question précédente, $v=0$. La famille $f$ étant libre, on en déduit que $\alpha_1=\dots=\alpha_p=0$ et donc que $h$ est libre. Posons $H=\operatorname{Vect}(h_1,\dots,h_p)$. Il est clair que $H\subset F+G$ et que $\dim H=p$.
+
+Montrons que $F\cap H=\{0\}$. Soit $x\in F\cap H$. Alors il existe $\alpha_1,\dots,\alpha_p\in\mathbb{K}$ tels que $x=\displaystyle\sum_{i=1}^p\alpha_ih_i$. Mais $\displaystyle\sum_{i=1}^p\alpha_ig_i=x-\sum_{i=1}^p\alpha_if_i\in F$ et donc le vecteur $\displaystyle\sum_{i=1}^p\alpha_ig_i\in F\cap G$ ce qui prouve que $\displaystyle\sum_{i=1}^p\alpha_ig_i=0$ car ce vecteur est aussi élément de $G'$. Comme la famille $g$ est libre, il vient que $\alpha_1=\dots=\alpha_p=0$ et donc $x=0$. $F$ et $H$ sont bien en somme directe. Comme $\dim(F+G)=\dim F+\dim G-\dim F\cap G=\dim F+p=\dim F+\dim H$, on a $F+G=F\oplus H$. On montre de même que $F+G=G\oplus H$.
+}
+\item \question{Répondre alors au problème initial.}
+\reponse{
+On considère un supplémentaire $\widetilde{H}$ de $F+G$ dans $E$. Il existe car $E$ est de dimension finie. Comme $H\subset F+G$, $H\cap\widetilde{H}=\{0\}$ et la somme $H\oplus\widetilde{H}$ est directe. Montrons que $H\oplus\widetilde{H}$ est un supplémentaire commun à $F$ et $G$ dans $E$. Soit $x\in F\cap(H\oplus\widetilde{H})$. Il existe $y\in H$ et $z\in\widetilde{H}$ tels que $x=y+z$. Alors $z=x-y\in(F+G)\cap\widetilde{H}=\{0\}$, donc $x=y\in F\cap H=\{0\}$. $F$ et $H\oplus\widetilde{H}$ sont donc en somme directe. De plus
+\[
+\dim\left(H\oplus\widetilde{H}\right)=\left(\dim(F+G)-\dim F\right)+\left(\dim E-\dim(F+G)\right)=\dim E-\dim F.
+\]
+Donc $E=F\oplus\left(H\oplus\widetilde{H}\right)$. On montre de même que $E=G\oplus\left(H\oplus\widetilde{H}\right)$.
+}
+\end{enumerate}
+}

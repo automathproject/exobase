@@ -1,0 +1,31 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.56, p. 559
+\uuid{k9bG}
+\titre{Formule de la moyenne généralisée}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{intégrale, théorème de la moyenne, théorème des valeurs intermédiaires}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b}
+
+\contenu{
+\question{
+Soient $f,g:[a,b]\to\mathbb{R}$ deux fonctions continues. On suppose que $g\geqslant0$. Montrer qu'il existe $c\in[a,b]$ tel que
+\[
+\int_a^bf(t)g(t)\,\mathrm{d}t=f(c)\int_a^bg(t)\,\mathrm{d}t
+\]
+}
+\reponse{
+Si $g$ est identiquement nulle sur $[a,b]$, la propriété est trivialement vérifiée. Supposons que ce ne soit pas le cas. Comme $g\geqslant0$ est continue, on peut affirmer que
+$\displaystyle\int_a^bg(t)\,\mathrm{d}t>0$. De plus :
+\[
+\inf_{[a,b]}f=\frac{\inf_{[a,b]}f\displaystyle\int_a^bg(t)\,\mathrm{d}t}{\displaystyle\int_a^bg(t)\,\mathrm{d}t}\leqslant\frac{\displaystyle\int_a^bf(t)g(t)\,\mathrm{d}t}{\displaystyle\int_a^bg(t)\,\mathrm{d}t}\leqslant\frac{\sup_{[a,b]}f\displaystyle\int_a^bg(t)\,\mathrm{d}t}{\displaystyle\int_a^bg(t)\,\mathrm{d}t}=\sup_{[a,b]}f.
+\]
+On en déduit que $\dfrac{\displaystyle\int_a^bf(t)g(t)\,\mathrm{d}t}{\displaystyle\int_a^bg(t)\,\mathrm{d}t}\in\left[\inf_{[a,b]}f,\sup_{[a,b]}f\right]$. Comme $f$ est continue, d'après le théorème des valeurs
+intermédiaires appliqué sur le segment $[a,b]$, il existe $c\in[a,b]$ tel que $f(c)=\dfrac{\displaystyle\int_a^bf(t)g(t)\,\mathrm{d}t}{\displaystyle\int_a^bg(t)\,\mathrm{d}t}$ et l'égalité est prouvée.
+}
+}

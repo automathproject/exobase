@@ -1,0 +1,39 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.87, p. 573
+\uuid{FXZc}
+\titre{Deux fonctions primitives l'une de l'autre}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{théorème fondamental de l'analyse, équation différentielle linéaire, classe C infini}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d, mpsi-mp2i.primitives-equations-differentielles.c, pcsi.techniques-calcul-primitives.c, ptsi.techniques-calcul-primitives.c}
+
+\contenu{
+\texte{
+Soient deux fonctions continues $f$ et $g$ sur $[0,1]$. On suppose que $\forall x\in[0,1]$,
+\[
+f(x)=\int_0^xg(t)\,\mathrm{d}t\quad\text{et}\quad g(x)=\int_0^xf(t)\,\mathrm{d}t
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $f$ et $g$ sont $\mathcal{C}^\infty$ ;}
+\reponse{
+Comme $f$ et $g$ sont continues sur $[0,1]$, d'après le théorème fondamental, elles admettent des primitives $F$ et $G$ sur $[0,1]$. On peut de plus supposer que ces primitives s'annulent en
+$0$. Remarquons que $F$ et $G$ sont éléments de $\mathcal{C}^1([0,1])$. Il vient alors pour tout $x\in[0,1]$ :
+\[
+f(x)=G(x)\quad\text{et}\quad g(x)=F(x).
+\]
+Mais alors $f$ et $g$ sont aussi éléments de $\mathcal{C}^1([0,1])$. Comme $f'=g$ et que $g'=f$, on montre par une récurrence facile que $f,g\in\mathcal{C}^\infty([0,1])$.
+}
+
+\item \question{Montrer que $f=g=0$.}
+\reponse{
+Comme $f'=g$ et que $g'=f$, $f$ est solution de l'équation différentielle : $y''-y=0$. Donc il existe $\alpha,\beta\in\mathbb{R}$ tels que $f:x\longmapsto\alpha e^x+\beta e^{-x}$. Mais comme
+$f(0)=0$ et que $f'(0)=g(0)=0$, il vient que $\alpha=\beta=0$. Donc $f=0$. Comme $f'=g$, il est clair que $g=0$ aussi.
+}
+\end{enumerate}
+}

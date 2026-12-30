@@ -1,0 +1,154 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.17, p. 545
+\uuid{WVpf}
+\titre{Intégrales de fractions rationnelles}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Fraction rationnelle}
+\theme{fraction rationnelle, décomposition en éléments simples, intégrale, arctangente}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f}
+
+\contenu{
+\texte{Calculer :}
+\begin{enumerate}
+\item \question{$\displaystyle\int_2^3\frac{1}{x(x-1)}\,\mathrm{d}x$}
+\reponse{
+$\dfrac{1}{x(x-1)}=\dfrac{-1}{x}+\dfrac{1}{x-1}$ donc $\displaystyle\int_2^3\frac{1}{x(x-1)}\,\mathrm{d}x=\left[-\ln|x|+\ln|x-1|\right]_2^3=\ln\left(\dfrac{4}{3}\right)$.
+}
+
+\item \question{$\displaystyle\int_2^3\frac{2x+1}{x^2-1}\,\mathrm{d}x$}
+\reponse{
+\[
+\int_2^3\frac{2x+1}{x^2-1}\,\mathrm{d}x=\frac{3}{2}\int_2^3\frac{1}{x-1}\,\mathrm{d}x+\frac{1}{2}\int_2^3\frac{1}{x+1}\,\mathrm{d}x=\frac{1}{2}\left[3\ln|x-1|+\ln|x+1|\right]_2^3=\frac{1}{2}\left(3\ln2+\ln4-\ln3\right)
+\]
+}
+
+\item \question{$\displaystyle\int_0^1\frac{x^2-1}{x^2+4x-5}\,\mathrm{d}x$}
+\reponse{
+Comme $x^2-1=(x-1)(x+1)$ et $x^2+4x-5=(x-1)(x+5)$, la fonction se prolonge par continuité en $1$ et
+\[
+\int_0^1\frac{x^2-1}{x^2+4x-5}\,\mathrm{d}x=\int_0^1\frac{x+1}{x+5}\,\mathrm{d}x=\int_0^1\left(1-\frac{4}{x+5}\right)\,\mathrm{d}x=\left[x-4\ln|x+5|\right]_0^1=1-4\ln6+4\ln5.
+\]
+}
+
+\item \question{$\displaystyle\int_0^{\frac{1}{2}}\frac{x+1}{\left(x^2+1\right)(x-2)}\,\mathrm{d}x$}
+\reponse{
+\[
+\begin{aligned}
+\int_0^{\frac{1}{2}}\frac{x+1}{\left(x^2+1\right)(x-2)}\,\mathrm{d}x & =\frac{3}{5}\int_0^{\frac{1}{2}}\frac{1}{x-2}\,\mathrm{d}x-\frac{3}{5}\int_0^{\frac{1}{2}}\frac{x+\frac{1}{3}}{x^2+1}\,\mathrm{d}x\\
+& =\left[\frac{3}{5}\ln|x-2|\right]_0^{\frac{1}{2}}-\frac{3}{5}\int_0^{\frac{1}{2}}\frac{x}{x^2+1}\,\mathrm{d}x-\frac{1}{5}\int_0^{\frac{1}{2}}\frac{1}{x^2+1}\,\mathrm{d}x\\
+& =\frac{3}{5}\ln\left(\frac{3}{4}\right)+\left[-\frac{3}{10}\ln\left(x^2+1\right)-\frac{1}{5}\arctan x\right]_0^{\frac{1}{2}}\\
+& =\frac{3}{5}\ln\left(\frac{3}{4}\right)-\frac{3}{10}\ln\left(\frac{5}{4}\right)-\frac{1}{5}\arctan\left(\frac{1}{2}\right)
+\end{aligned}
+\]
+}
+
+\item \question{$\displaystyle\int_0^1\frac{1}{\left(x^2+2x+5\right)(x+2)}\,\mathrm{d}x$}
+\reponse{
+On écrit la décomposition a priori $\dfrac{1}{(x+2)\left(x^2+2x+5\right)}=\dfrac{A}{x+2}+\dfrac{Bx+C}{x^2+2x+5}$.
+
+En multipliant les deux membres par $x+2$ et en faisant $x=-2$ on trouve $A=\dfrac{1}{4-4+5}=\dfrac{1}{5}$.
+
+En multipliant les deux membres par $x^2+2x+5$ et en faisant $x=-1+2i$ on trouve $B(-1+2i)+C=\dfrac{1}{-1+2i+2}=\dfrac{1-2i}{5}$. D'où $B=-\dfrac{1}{5}$ et $C=0$. Comme
+$x=\dfrac{1}{2}(2x+2)-1$ et $x^2+2x+5=(x+1)^2+4$ :
+\[
+\begin{aligned}
+\int_0^1\frac{\mathrm{d}x}{(x+2)\left(x^2+2x+5\right)} & =\frac{1}{5}\int_0^1\frac{\mathrm{d}x}{x+2}-\frac{1}{5}\int_0^1\frac{x\,\mathrm{d}x}{x^2+2x+5}\\
+& =\frac{1}{5}\int_0^1\frac{\mathrm{d}x}{x+2}-\frac{1}{10}\int_0^1\frac{2x+2}{x^2+2x+5}\,\mathrm{d}x+\frac{1}{5}\int_0^1\frac{\mathrm{d}x}{(x+1)^2+4}\\
+& =\frac{1}{10}\left[2\ln(x+2)-\ln\left(x^2+2x+5\right)+\arctan\left(\frac{x+1}{2}\right)\right]_0^1\\
+& =\frac{1}{10}\left(2\ln3-2\ln2-\ln8+\ln5+\frac{\pi}{4}-\arctan\frac{1}{2}\right)\\
+& =\frac{1}{10}\left(\ln\left(\frac{45}{32}\right)+\arctan\frac{1}{3}\right).
+\end{aligned}
+\]
+}
+
+\item \question{$\displaystyle\int_0^2\frac{x}{\left(x^2+x+1\right)(x+1)}\,\mathrm{d}x$}
+\reponse{
+On écrit la décomposition a priori $\dfrac{x}{(x+1)\left(x^2+x+1\right)}=\dfrac{A}{x+1}+\dfrac{Bx+C}{x^2+x+1}$.
+
+En multipliant les deux membres par $x+1$ et en faisant $x=-1$ on trouve $A=\dfrac{-1}{1-1+1}=-1$.
+
+En multipliant les deux membres par $x^2+x+1$ et en faisant $x=j$ on trouve $Bj+C=\dfrac{j}{j+1}=\dfrac{j\left(j^2+1\right)}{(j+1)\left(j^2+1\right)}=1+j$. D'où $B=1$ et $C=1$.
+\[
+\begin{aligned}
+\int_0^2\frac{x\,\mathrm{d}x}{(x+1)\left(x^2+x+1\right)} & =-\int_0^2\frac{\mathrm{d}x}{x+1}+\frac{1}{2}\int_0^2\frac{2x+1}{x^2+x+1}\,\mathrm{d}x+\frac{1}{2}\int_0^2\frac{\mathrm{d}x}{x^2+x+1}\\
+& =\left[-\ln(x+1)+\frac{1}{2}\ln\left(x^2+x+1\right)\right]_0^2+\frac{1}{2}\int_0^2\frac{\mathrm{d}x}{\left(x+\frac{1}{2}\right)^2+\frac{3}{4}}\\
+& =-\ln3+\frac{1}{2}\ln7+\frac{1}{2}\times\frac{4}{3}\int_0^2\frac{\mathrm{d}x}{\left(\frac{2x+1}{\sqrt{3}}\right)^2+1}
+\end{aligned}
+\]
+On pose $u=\dfrac{2x+1}{\sqrt{3}}$, $\mathrm{d}u=\dfrac{2\,\mathrm{d}x}{\sqrt{3}}$,
+\[
+\frac{1}{2}\times\frac{4}{3}\int_0^2\frac{\mathrm{d}x}{\left(\frac{2x+1}{\sqrt{3}}\right)^2+1}=\frac{\sqrt{3}}{3}\int_{\frac{1}{\sqrt{3}}}^{\frac{5}{\sqrt{3}}}\frac{\mathrm{d}u}{u^2+1}=\frac{\sqrt{3}}{3}\left(\arctan\left(\frac{5}{\sqrt{3}}\right)-\arctan\left(\frac{1}{\sqrt{3}}\right)\right)
+\]
+Maintenant
+\[
+\tan\left(\arctan\left(\frac{5}{\sqrt{3}}\right)-\arctan\left(\frac{1}{\sqrt{3}}\right)\right)=\frac{\frac{5}{\sqrt{3}}-\frac{1}{\sqrt{3}}}{1+\frac{5}{\sqrt{3}}\times\frac{1}{\sqrt{3}}}=\frac{\frac{4}{\sqrt{3}}}{1+\frac{5}{3}}=\frac{\sqrt{3}}{2}
+\]
+Comme ces deux arctangentes sont dans $\left]0,\dfrac{\pi}{2}\right[$, leur différence est dans $\left]-\dfrac{\pi}{2},\dfrac{\pi}{2}\right[$ et elle est donc égale à
+$\arctan\left(\dfrac{\sqrt{3}}{2}\right)$. Ainsi
+\[
+\int_0^2\frac{x\,\mathrm{d}x}{(x+1)\left(x^2+x+1\right)}=-\ln3+\frac{1}{2}\ln7+\frac{\sqrt{3}}{3}\arctan\left(\frac{\sqrt{3}}{2}\right).
+\]
+}
+
+\item \question{$\displaystyle\int_0^1\frac{1}{\left(x^2+x+1\right)^2}\,\mathrm{d}x$}
+\reponse{
+\[
+\begin{aligned}
+\int_0^1\frac{\mathrm{d}x}{\left(x^2+x+1\right)^2} & =\int_0^1\frac{\mathrm{d}x}{\left(\left(x+\frac{1}{2}\right)^2+\frac{3}{4}\right)^2}=\frac{16}{9}\int_0^1\frac{\mathrm{d}x}{\left(\left(\frac{2x+1}{\sqrt{3}}\right)^2+1\right)^2}\\
+& =\frac{16}{9}\times\frac{\sqrt{3}}{2}\int_{\frac{1}{\sqrt{3}}}^{\sqrt{3}}\frac{\mathrm{d}u}{\left(u^2+1\right)^2}
+\end{aligned}
+\]
+En posant $u=\tan\varphi$, $\mathrm{d}\varphi=\dfrac{\mathrm{d}u}{u^2+1}$, et comme $\arctan\dfrac{1}{\sqrt{3}}=\dfrac{\pi}{6}$ et $\arctan\sqrt{3}=\dfrac{\pi}{3}$ :
+\[
+\begin{aligned}
+\int_0^1\frac{\mathrm{d}x}{\left(x^2+x+1\right)^2} & =\frac{8\sqrt{3}}{9}\int_{\frac{\pi}{6}}^{\frac{\pi}{3}}\cos^2\varphi\,\mathrm{d}\varphi=\frac{4\sqrt{3}}{9}\left[\varphi+\frac{1}{2}\sin2\varphi\right]_{\frac{\pi}{6}}^{\frac{\pi}{3}}\\
+& =\frac{4\sqrt{3}}{9}\times\frac{\pi}{6}=\frac{2\pi\sqrt{3}}{27}.
+\end{aligned}
+\]
+}
+
+\item \question{$\displaystyle\int_0^{-1}\frac{1}{\left(x^2-3x+2\right)^2}\,\mathrm{d}x$}
+\reponse{
+\[
+\frac{1}{x-2}-\frac{1}{x-1}=\frac{1}{(x-2)(x-1)}.
+\]
+En élevant au carré,
+\[
+\begin{aligned}
+\frac{1}{\left(x^2-3x+2\right)^2} & =\frac{1}{(x-2)^2}+\frac{1}{(x-1)^2}-\frac{2}{(x-2)(x-1)}\\
+& =\frac{1}{(x-2)^2}+\frac{1}{(x-1)^2}-\frac{2}{x-2}+\frac{2}{x-1}.
+\end{aligned}
+\]
+D'où
+\[
+\begin{aligned}
+\int_0^{-1}\frac{\mathrm{d}x}{\left(x^2-3x+2\right)^2} & =\left[-\frac{1}{x-2}-\frac{1}{x-1}-2\ln(2-x)+2\ln(1-x)\right]_0^{-1}\\
+& =\frac{1}{3}+\frac{1}{2}-2\ln3+2\ln2-\frac{1}{2}-1+2\ln2\\
+& =-\frac{2}{3}+2\ln\left(\frac{4}{3}\right).
+\end{aligned}
+\]
+}
+
+\item \question{$\displaystyle\int_0^1\frac{x-1}{\left(x^2+1\right)^2(x+2)}\,\mathrm{d}x$}
+\reponse{
+La décomposition en éléments simples est
+\[
+\frac{x-1}{\left(x^2+1\right)^2(x+2)}=-\frac{3}{25}\frac{1}{x+2}+\frac{1}{25}\frac{3x-6}{x^2+1}+\frac{1}{5}\frac{3x-1}{\left(x^2+1\right)^2}.
+\]
+Le lecteur vérifiera que
+\[
+\int\frac{(x-1)\,\mathrm{d}x}{\left(x^2+1\right)^2(x+2)}=-\frac{3}{25}\ln|x+2|+\frac{3}{50}\ln\left(x^2+1\right)-\frac{17}{50}\arctan x-\frac{1}{10}\frac{x+3}{x^2+1}+C
+\]
+et que
+\[
+\int_0^1\frac{(x-1)\,\mathrm{d}x}{\left(x^2+1\right)^2(x+2)}=-\frac{3}{25}\ln3+\frac{9}{50}\ln2-\frac{17\pi}{200}+\frac{1}{10}.
+\]
+}
+\end{enumerate}
+}

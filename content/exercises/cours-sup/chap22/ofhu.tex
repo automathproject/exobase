@@ -1,0 +1,160 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.50, p. 827
+\uuid{ofhu}
+\titre{Solutions rationnelles d'une équation de Riccati (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Equations différentielles non linéaires}
+\theme{équation de Riccati, fraction rationnelle, équation différentielle, équation à variables séparables}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.b, pcsi.polynomes.b, ptsi.polynomes.b, mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d, mpsi-mp2i.polynomes-fractions-rationnelles.e, mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f, mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.primitives-equations-differentielles.b, pcsi.techniques-calcul-primitives.b, ptsi.techniques-calcul-primitives.b}
+
+\contenu{
+\texte{On considère l'équation différentielle $(**)$ : $y'+y^2+\dfrac{a}{x}y-1=0$.}
+\begin{enumerate}
+\item \question{Intégrer $(**)$ dans le cas où $a=0$.}
+\reponse{
+Lorsque $a=0$ on intègre l'équation à variables séparables $y'=1-y^2$. On obtient les solutions $y=\pm1$ ou $\dfrac{y'}{1-y^2}=1$ soit $\dfrac{1}{2}\ln\left|\dfrac{1+y}{1-y}\right|=x+C$ soit $\dfrac{1+y}{1-y}=Ke^{2x}$ ou encore $y=\dfrac{Ke^{2x}-1}{Ke^{2x}+1}$, $K$ étant une constante. Pour $K=0$ on retrouve la solution $y=-1$.
+}
+
+\item \question{On suppose $a\neq0$. Montrer que si l'on pose $y=\dfrac{1}{z}$, $z$ doit satisfaire à une équation différentielle que l'on formera. En conclure que l'on peut, pour étudier $(**)$, se borner au cas où $a$ est positif.}
+\reponse{
+En posant $y=\dfrac{1}{z}$, on obtient $y'=-\dfrac{z'}{z^2}$. Donc $-\dfrac{z'}{z^2}+\dfrac{1}{z^2}+\dfrac{a}{xz}-1=0$ soit $-z'+1+\dfrac{a}{x}z-z^2=0$ ou $z'+z^2-\dfrac{a}{x}z-1=0$. Donc si $y$ est solution pour un certain $a$, alors $z=\dfrac{1}{y}$ sera solution pour le $a$ opposé. (Remarque : pour $a=0$ les solutions qui correspondent à des $K$ opposés sont inverses.)
+}
+
+\item \texte{On suppose désormais $a>0$. On cherche des solutions $y=\dfrac{P(x)}{Q(x)}$ de $(**)$ avec $P$ et $Q$ premiers entre eux.}
+\question{Démontrer que $y$ est solution de $(**)$ si et seulement si $P$ et $Q$ vérifient $P'Q-PQ'+P^2+\dfrac{a}{X}PQ-Q^2=0$.}
+\reponse{
+En posant $y=\dfrac{P}{Q}$, on a $y'=\dfrac{P'Q-PQ'}{Q^2}$ d'où $\dfrac{P'Q-PQ'}{Q^2}+\dfrac{P^2}{Q^2}+\dfrac{a}{x}\dfrac{P}{Q}-1=0$ soit $P'Q-PQ'+P^2+\dfrac{a}{X}PQ-Q^2=0$.
+}
+
+\item \question{Démontrer que l'on a nécessairement :
+\begin{itemize}
+\item Le produit $P(X)Q(X)$ admet zéro comme racine.
+\item Un et un seul des polynômes $P$ et $Q$ s'annule en zéro.
+\item Les polynômes $P$ et $Q$ sont de même degré. On désigne par $n$ leur degré commun éventuel.
+\end{itemize}
+Démontrer que leurs coefficients dominants sont égaux ou opposés.}
+\reponse{
+On a donc $PQ=\dfrac{X}{a}\left[PQ'-P'Q-P^2+Q^2\right]$. Donc $0$ est racine du polynôme $PQ$. S'il était racine de $P$ et de $Q$, $X$ diviserait $P$ et $Q$ et donc $P$ et $Q$ ne seraient pas premiers entre eux.
+
+Supposons $p=\deg P>q=\deg Q$, on aurait alors
+\[
+\underbrace{P^2}_{\deg=2p}=\underbrace{PQ'-P'Q-\frac{a}{X}PQ+Q^2}_{\text{somme de polynômes de }\deg<2p}
+\]
+ce qui est impossible. De même supposons $p<q$. Cette fois on aurait
+\[
+\underbrace{Q^2}_{\deg=2q}=\underbrace{P'Q-PQ'+\frac{a}{X}PQ+P^2}_{\text{somme de polynômes de }\deg<2q}
+\]
+ce qui est également impossible. On a donc $p=q=n$. Maintenant $P^2-Q^2=PQ'-P'Q-\dfrac{a}{X}PQ$. Comme $\deg\left(PQ'-P'Q-\dfrac{a}{X}PQ\right)<2n$, on en déduit que $P^2$ et $Q^2$ ont même coefficient de degré $2n$, ce qu'il fallait démontrer.
+}
+
+\item \question{On suppose ici que $Q(0)=0$. Démontrer que $Q(X)-P'(X)$ est divisible par $P(X)$. En déduire qu'il existe $\varepsilon\in\{-1;1\}$ tel que
+\[
+\begin{aligned}
+Q(X)-P'(X)&=\varepsilon P(X)&&(1)\\
+P(X)-Q'(X)+\frac{a}{X}Q(X)&=\varepsilon Q(X)&&(2)\\
+P''(X)+2\varepsilon P'(X)&=\frac{a}{X}\left(P'(X)+\varepsilon P(X)\right)&&(3)\\
+a&=2n\quad(n\in\mathbb{N}^*)&&(4)
+\end{aligned}
+\]
+}
+\reponse{
+Si $X\mid Q$ alors $Q(Q-P')=P\left(P-Q'+a\dfrac{Q}{X}\right)$. Donc $P\mid Q(Q-P')$. Comme $P$ et $Q$ sont premiers entre eux, d'après le lemme de Gauss, $P\mid Q-P'$. Or $\deg(Q-P')=n$, donc $Q-P'=kP$, $k\in\mathbb{R}$. En regardant les termes de plus haut degré, dont les coefficients sont égaux ou opposés, on obtient $k=\varepsilon\in\{-1,1\}$ : c'est $(1)$.
+
+Dans l'égalité $Q(Q-P')=P\left(P-Q'+a\dfrac{Q}{X}\right)$, on remplace $Q-P'$ par $\varepsilon P$ et on obtient après simplification par $P$ : $\varepsilon Q=P-Q'+a\dfrac{Q}{X}$, c'est-à-dire $(2)$.
+
+D'après l'égalité $(1)$, on a $\dfrac{a}{X}(P'+\varepsilon P)=\dfrac{a}{X}Q=\varepsilon Q-P+Q'$ d'après $(2)$. Comme $\varepsilon Q-P=\varepsilon P'$ d'après $(1)$ et $Q'=P''+\varepsilon P'$ en dérivant $(1)$, on obtient bien $(3)$.
+
+Si on appelle $a_n$ le coefficient dominant de $P$, en regardant le coefficient de $X^n$ dans $X(P''+2\varepsilon P')=a(P'+\varepsilon P)$ on trouve $2\varepsilon a_nn=a\varepsilon a_n$ donc $2n=a$, soit $(4)$, puisque $\varepsilon a_n\neq0$.
+}
+
+\item \question{Si $P(0)=0$, alors il existe des propriétés analogues qu'on obtiendra soit en suivant une voie analogue à celle de la question précédente, soit simplement en transformant ces résultats. En conclure que l'hypothèse $P(0)=0$ ne peut être retenue.}
+\reponse{
+Si pour un certain $a$, on a $P(0)=0$, on obtient pour $a'=-a$ une solution $\dfrac{Q}{P}$ dont le dénominateur s'annule en $0$, puisqu'on échange les rôles de $P$ et de $Q$. Donc d'après $(4)$ on aurait $a'=2n$ soit $a=-2n$ ce qui est impossible.
+}
+
+\item \question{On se place dans le cas où $a$ est le double d'un entier naturel non nul (notons-le $n$). On se propose de démontrer qu'il existe un couple $(P,Q)$ satisfaisant aux conditions précédentes.
+
+Déterminer les polynômes $P$ qui satisfont à $(3)$ en calculant leurs coefficients grâce à une relation de récurrence. On désignera par $P_n(X)$ celui de ces polynômes qui est unitaire et qui correspond à $\varepsilon=+1$ et par $P_n^*$ celui, unitaire, qui correspond à $\varepsilon=-1$. Déterminer les polynômes $Q_n$ et $Q_n^*$ associés.}
+\reponse{
+On écrit $P=\displaystyle\sum a_kX^k$, $P'=\displaystyle\sum(k+1)a_{k+1}X^k$, $XP'=\displaystyle\sum ka_kX^k$, $P''=\displaystyle\sum k(k-1)a_kX^{k-2}$, et $XP''=\displaystyle\sum(k+1)ka_{k+1}X^k$. $(3)$ se traduit par $XP''+(2\varepsilon X-2n)P'-2n\varepsilon P=0$. Donc $(k+1)ka_{k+1}+2\varepsilon ka_k-2n(k+1)a_{k+1}-2n\varepsilon a_k=0$, soit $a_{k+1}(k+1)(k-2n)=-2\varepsilon(k-n)a_k$ ou encore $a_k=-\varepsilon\dfrac{(k+1)(2n-k)}{2(n-k)}a_{k+1}$ pour $k<n$. En partant de $a_n=1$, $a_{n-1}=-\varepsilon\dfrac{n(n+1)}{2}$,
+\[
+a_{n-k}=(-\varepsilon)^k\frac{n(n-1)\cdots(n-k+1)(n+1)(n+2)\cdots(n+k)}{2^kk!}=(-\varepsilon)^k\frac{(n+k)!}{2^k(n-k)!k!}.
+\]
+Finalement
+\[
+\boxed{P(X)=\sum_{k=0}^n(-\varepsilon)^k\frac{(n+k)!}{2^kk!(n-k)!}X^{n-k}}
+\]
+D'où
+\[
+\varepsilon P'(X)=\sum_{k=0}^{n-1}\varepsilon(-\varepsilon)^k\frac{(n+k)!}{2^kk!(n-k)!}(n-k)X^{n-k-1}=-\sum_{h=1}^n(-\varepsilon)^h\frac{(n+h-1)!}{2^{h-1}(h-1)!(n-h)!}X^{n-h}.
+\]
+D'après $(1)$, $Q=P'+\varepsilon P=\varepsilon(P+\varepsilon P')$, avec
+\[
+\begin{aligned}
+P+\varepsilon P'&=X^n+\sum_{k=1}^n(-\varepsilon)^k\frac{(n+k-1)!}{(n-k)!2^{k-1}(k-1)!}\left[\frac{n+k}{2k}-1\right]X^{n-k}\\
+&=\sum_{k=0}^{n-1}(-\varepsilon)^k\frac{(n+k-1)!}{(n-k-1)!2^kk!}X^{n-k}
+\end{aligned}
+\]
+car pour $k=n$ le coefficient est nul, ce qui est conforme avec le fait que $Q(0)=0$, et pour $k=0$, $\dfrac{(n-1)!}{(n-1)!}=1$. Donc
+\[
+Q_n(X)=\sum_{k=0}^{n-1}(-1)^k\frac{(n+k-1)!}{(n-k-1)!2^kk!}X^{n-k}\quad\text{et}\quad Q_n^*(X)=-\sum_{k=0}^{n-1}\frac{(n+k-1)!}{(n-k-1)!2^kk!}X^{n-k}.
+\]
+Réciproquement, $(1)$ et $(3)$ entraînent $(2)$, et en multipliant $(1)$ par $Q$ et $(2)$ par $P$ on obtient $Q(Q-P')=P\left(P-Q'+\dfrac{a}{X}Q\right)$ : $\dfrac{P}{Q}$ est solution de $(**)$. De plus $P$ et $Q$ sont premiers entre eux : une racine commune $z$ serait non nulle, puisque $P(0)\neq0$, et serait racine de $P$ et de $P'$, donc, d'après $(3)$ et ses dérivées successives, de toutes les dérivées de $P$, ce qui est impossible.
+}
+
+\item \question{On pose $f_n=P_n/Q_n$ et $f_n^*=P_n^*/Q_n^*$. Comparer $f_n(-x)$ et $f_n^*(x)$ pour $x\in\mathbb{R}^*$. Démontrer que
+\[
+f_n(X)-f_n^*(X)=\frac{Q_n'(X)}{Q_n(X)}-\frac{{Q_n^*}'(X)}{Q_n^*(X)}+2.
+\]
+(On pourra penser à $(2)$.)}
+\reponse{
+Soit $g(x)=-f_n(-x)$, on a $g'(x)=f_n'(-x)$. Or $f_n'(-x)+f_n^2(-x)+\dfrac{a}{-x}f_n(-x)-1=0$, on en déduit que $g'(x)+g^2(x)+\dfrac{a}{x}g(x)-1=0$. Donc $g$ est une fraction rationnelle solution de $y'+y^2+\dfrac{a}{x}y-1=0$. C'est donc soit $f_n$ soit $f_n^*$. Or $\displaystyle\lim_{x\to\pm\infty}f_n(x)=1$ et $\displaystyle\lim_{x\to\pm\infty}f_n^*(x)=-1$, on en déduit que $g(x)=-f_n(-x)=f_n^*(x)$ donc $f_n(-x)=-f_n^*(x)$.
+
+D'après $(2)$, en divisant par $Q$, on a $\dfrac{P}{Q}=\dfrac{Q'}{Q}-\dfrac{a}{x}+\varepsilon$. Donc
+\[
+\begin{aligned}
+f_n(x)-f_n^*(x)&=\frac{Q_n'(x)}{Q_n(x)}-\frac{a}{x}+1-\frac{{Q_n^*}'(x)}{Q_n^*(x)}+\frac{a}{x}+1\\
+&=\frac{Q_n'(x)}{Q_n(x)}-\frac{{Q_n^*}'(x)}{Q_n^*(x)}+2
+\end{aligned}
+\]
+ce qu'il fallait vérifier.
+}
+
+\item \question{Soit $y$ une solution de $(**)$. On pose $y=\dfrac{f_n-f_n^*z}{1-z}$. Donner une équation différentielle très simple vérifiée par $z$. Intégrer cette équation différentielle en $z$ à l'aide de $Q_n$ et $Q_n^*$. En déduire la solution générale de $(**)$ qui s'exprime très simplement à l'aide de $P_n$, $Q_n$, $P_n^*$, $Q_n^*$ et de la fonction exponentielle.}
+\reponse{
+On note, pour alléger, $f=f_n$ et $g=f_n^*$. On a $y=\dfrac{f-gz}{1-z}$ d'où
+\[
+y'=\frac{(f'-g'z-gz')(1-z)+(f-gz)z'}{(1-z)^2}=\frac{f'-(f'+g')z+g'z^2+(f-g)z'}{(1-z)^2}.
+\]
+L'équation $y'+y^2+\dfrac{a}{x}y-1=0$, multipliée par $(1-z)^2$, s'écrit
+\[
+f'-(f'+g')z+g'z^2+(f-g)z'+(f-gz)^2+\frac{a}{x}(f-gz)(1-z)-(1-z)^2=0.
+\]
+En regroupant les termes en $z$, $z'$ et $z^2$ :
+\[
+\begin{aligned}
+&f'+f^2+\frac{a}{x}f-1+z\left(-g'-f'-2fg-\frac{a}{x}(g+f)+2\right)\\
+&\qquad+z'(f-g)+z^2\left(g'+g^2+\frac{a}{x}g-1\right)=0.
+\end{aligned}
+\]
+Or $f'+f^2+\dfrac{a}{x}f-1=0$ et $g'+g^2+\dfrac{a}{x}g-1=0$ donc le coefficient de $z^2$ et le coefficient constant sont nuls et le coefficient de $z$ égale $f^2+g^2-2fg$. Donc l'égalité se simplifie en $z'(f-g)+z(f-g)^2=0$ donc $z'+z(f_n-f_n^*)=0$ ou encore $z'+z\left(\dfrac{Q_n'(x)}{Q_n(x)}-\dfrac{{Q_n^*}'(x)}{Q_n^*(x)}+2\right)=0$.
+
+Cette équation s'intègre en $z=K\dfrac{Q_n^*}{Q_n}e^{-2x}$. On obtient enfin
+\[
+\boxed{y=\frac{P_n-KP_n^*e^{-2x}}{Q_n-KQ_n^*e^{-2x}}}.
+\]
+On retrouve les solutions rationnelles pour $K=0$ et $K=\infty$.
+}
+
+\item \question{Intégrer $y'+y^2+\dfrac{2}{x}y-1=0$.}
+\reponse{
+On a $n=1$. C'est le degré des polynômes $P$ et $Q$. Pour $\varepsilon=1$, on a $P(X)=X+\alpha$ et $2XP'=2(P'+P)$ d'où $\alpha=-1$ et $P_1=X-1$. Pour $\varepsilon=-1$, on a $P(X)=X+\beta$ et $-2XP'=2(P'-P)$ d'où $\beta=1$ et $P_1^*=X+1$. On a tout de suite $Q_1=X$ et $Q_1^*=-X$. On obtient les solutions $y=\dfrac{x-1-K(x+1)e^{-2x}}{x\left(1+Ke^{-2x}\right)}$ pour un certain $K\in\mathbb{R}$, auxquelles s'ajoute $y=-\dfrac{x+1}{x}$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,49 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.82, p. 405
+\uuid{OK45}
+\titre{Racine carrée de la somme des termes précédents}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suite définie par une relation de récurrence}
+\theme{suite récurrente, théorème de la limite monotone, suite divergente vers l'infini}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g}
+
+\contenu{
+\texte{
+Soit $u_0>0$ et $(u_n)$ la suite définie par :
+\[
+\forall n\in\mathbb{N},\quad u_{n+1}=\sqrt{\sum_{k=0}^nu_k}
+\]
+}
+\begin{enumerate}
+\item \question{Trouver une relation de récurrence simple entre deux termes successifs $u_{n+1}$ et $u_n$ de la suite, pour $n\geqslant1$.}
+\reponse{
+On vérifie par récurrence que $\forall n\in\mathbb{N}$, $u_n>0$, ce qui permet de définir $u_{n+1}$. Donc la suite $(u_n)$ est bien définie. Remarquons que pour tout $n\in\mathbb{N}^*$
+\[
+u_{n+1}=\sqrt{\sum_{k=0}^{n-1}u_k+u_n}=\sqrt{u_n^2+u_n}
+\]
+Introduisons alors $f:\left\{\begin{array}{ccc}\mathbb{R}_+ & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \sqrt{x^2+x}\end{array}\right.$. On a affaire à une suite récurrente de la forme $u_{n+1}=f(u_n)$ à partir du rang $1$.
+}
+
+\item \question{Montrer que la suite $(u_n)$ est croissante à partir du rang $1$.}
+\reponse{
+Calculons alors pour $n\in\mathbb{N}^*$
+\[
+u_{n+1}-u_n=\sqrt{u_n^2+u_n}-u_n=\frac{u_n^2+u_n-u_n^2}{\sqrt{u_n^2+u_n}+u_n}=\frac{u_n}{\sqrt{u_n^2+u_n}+u_n}\geqslant0
+\]
+La suite $(u_n)$ est donc croissante à partir du rang $1$.
+}
+
+\item \question{Montrer que la suite $(u_n)$ diverge vers $+\infty$.}
+\reponse{
+Par l'absurde, si la suite $(u_n)$ convergeait vers $l\in\mathbb{R}$, alors $l$ devrait être un point fixe de $f$ et on devrait avoir $l=f(l)$, c'est-à-dire $l=\sqrt{l^2+l}$ et donc
+$l=0$. Mais c'est impossible car $u_1>0$ et $(u_n)$ est croissante à partir du rang $1$. D'après le théorème de la limite monotone, on en déduit que la suite $(u_n)$ diverge vers
+$+\infty$.
+}
+\end{enumerate}
+}

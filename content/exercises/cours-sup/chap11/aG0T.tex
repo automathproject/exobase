@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.73, p. 459
+\uuid{aG0T}
+\titre{Équation fonctionnelle du logarithme}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Autre}
+\theme{équation fonctionnelle, logarithme, densité, nombres rationnels}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b}
+
+\contenu{
+\question{
+On considère une fonction $f:\left]0,+\infty\right[\to\mathbb{R}$ continue au point $1$. On suppose que
+\[
+\forall(x,y)\in\left]0,+\infty\right[^2,\ f(xy)=f(x)+f(y)
+\]
+Déterminer toutes les fonctions $f$ vérifiant ces propriétés.
+}
+\reponse{
+Considérons une fonction $f$ vérifiant les propriétés de l'énoncé. Définissons alors la fonction
+\[
+g:\left\{\begin{array}{ccc}\mathbb{R} & \longrightarrow & \mathbb{R}\\ x & \longmapsto & f\circ\exp(x)\end{array}\right.
+\]
+La fonction $g$ est continue au point $0$ et vérifie
+\[
+\forall(x,y)\in\mathbb{R}^2,\ g(x+y)=g(x)+g(y)
+\]
+En prenant $x=y=0$, on montre que $g(0)=0$. Si $m\in\mathbb{N}^*$ alors, en posant $a=g(1)$, on a : $g(m)=ma$ et $a=g(1)=g\left(m\cdot\frac{1}{m}\right)=mg\left(\frac{1}{m}\right)$ donc
+$g\left(\dfrac{1}{m}\right)=\dfrac{a}{m}$ et pour tout $r\in\mathbb{Q}_+$, $g(r)=ar$. De plus, pour tout $x\in\mathbb{R}$, il est clair que comme $0=g(x-x)=g(x)+g(-x)$, alors $g(-x)=-g(x)$. Donc :
+$\forall r\in\mathbb{Q}$, $g(r)=ar$. Montrons que la fonction $g$ est continue sur $\mathbb{R}$. Soit $x_0\in\mathbb{R}$. Soit $h\in\mathbb{R}$. Puisque $g(x_0+h)=g(x_0)+g(h)$, on a
+\[
+|g(x_0+h)-g(x_0)|=|g(h)-g(0)|
+\]
+et la continuité en $x_0$ s'obtient facilement de la continuité de $g$ en $0$. Comme les rationnels sont denses dans $\mathbb{R}$, si $x\in\mathbb{R}$, il existe une suite $(r_n)$ de rationnels telle
+que $r_n\xrightarrow[n\to+\infty]{}x$. Mais comme $g$ est continue en $x$, il vient que $g(x)=g(\lim r_n)=\lim g(r_n)=\lim ar_n=ax$. Par conséquent, $\forall x\in\mathbb{R}$, $g(x)=ax$ et alors
+$\forall y\in\left]0,+\infty\right[$, $f(y)=a\ln y$. On vérifie réciproquement que toutes ces fonctions vérifient les conditions de l'énoncé.
+}
+}

@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.71, p. 459
+\uuid{B5r8}
+\titre{Équation fonctionnelle f(x²) = f(x)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Autre}
+\theme{équation fonctionnelle, continuité, suite récurrente}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b}
+
+\contenu{
+\question{
+Soit une fonction $f:\left[0,+\infty\right[\to\mathbb{R}$ continue sur l'intervalle $\left[0,+\infty\right[$ telle que
+\[
+\forall x\geqslant0,\quad f\left(x^2\right)=f(x)
+\]
+Déterminer la fonction $f$.
+}
+\indication{
+Soit $x>0$, considérer la suite récurrente
+\[
+u_0=x\text{ et }\forall n\in\mathbb{N},\quad u_{n+1}=\sqrt{u_n}
+\]
+}
+\reponse{
+La suite récurrente de l'énoncé s'étudie classiquement : si $x>0$, $u_n\xrightarrow[n\to+\infty]{}1$. Comme la fonction $f$ est supposée continue, si $x>0$, $f(u_n)\xrightarrow[n\to+\infty]{}f(1)$. Mais puisque
+$\forall n\in\mathbb{N}$, $f(u_{n+1})=f\left(u_{n+1}^2\right)=f(u_n)$, la suite $\left(f(u_n)\right)$ est constante. Par conséquent, $f(x)=f(1)$.
+
+On a montré que la fonction $f$ est constante sur $\left]0,+\infty\right[$. Ensuite, puisque la fonction $f$ est continue en $0$, $\displaystyle\lim_{x\to0}f(x)=f(0)$ et comme $\forall x>0$, $f(x)=f(1)$, il vient
+que $f(0)=f(1)$. Par conséquent les seules fonctions vérifiant l'hypothèse de l'énoncé sont les fonctions constantes.
+
+Réciproquement, les fonctions constantes conviennent.
+}
+}

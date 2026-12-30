@@ -1,0 +1,25 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.17, p. 973
+\uuid{jepA}
+\titre{Formes linéaires proportionnelles à la trace}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Autre}
+\theme{trace, forme linéaire, matrice élémentaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.changements-bases.c, pc.complements-espaces-vectoriels.c, psi.complements-espaces-vectoriels.c, pt.complements-algebre-lineaire.c, mpsi-mp2i.applications-lineaires.e, pcsi.applications-lineaires.f}
+
+\contenu{
+\question{Trouver toutes les formes linéaires $\varphi$ sur $\mathcal{M}_n(\mathbb{K})$ vérifiant
+\[
+\forall(A,B)\in\mathcal{M}_n(\mathbb{K})^2,\quad\varphi(AB)=\varphi(BA)
+\]
+}
+\reponse{
+Soit $\varphi$ une telle forme linéaire. Avec des matrices élémentaires, il vient pour tout $i,j,k,l\in\llbracket1,n\rrbracket$, $\varphi\left(E_{ij}E_{kl}-E_{kl}E_{ij}\right)=0$ soit $\varphi\left(\delta_{jk}E_{il}-\delta_{li}E_{kj}\right)=0$. Si $j=k$ et $i\neq l$ il s'ensuit que $\varphi(E_{il})=0$. Et si $j=k$ et $i=l$ alors $\varphi(E_{ii}-E_{jj})=0$. Donc $\varphi$ est nulle sur tous les vecteurs $E_{il}$ de la base canonique tels que $i\neq l$ et constante sur ceux tels que $i=l$. On en déduit que pour une matrice $A=(a_{ij})\in\mathcal{M}_n(\mathbb{K})$ alors $\varphi(A)=\gamma\displaystyle\sum_{i=1}^na_{ii}=\gamma\operatorname{Tr}(A)$ où $\gamma=\varphi(E_{11})$. Donc $\varphi\in\operatorname{Vect}(\operatorname{Tr})$. Réciproquement, si $\varphi$ est proportionnelle à la trace, alors $\varphi$ vérifie $\forall(A,B)\in\mathcal{M}_n(\mathbb{K})^2$, $\varphi(AB)=\varphi(BA)$.
+}
+}

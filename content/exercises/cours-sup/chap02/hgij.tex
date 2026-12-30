@@ -1,0 +1,68 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 2.25, p. 96
+% Mise à jour : édition du 2 juillet 2013, exercice 2.25, p. 99
+\uuid{hgij}
+\titre{Droite d'Euler d'un triangle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie affine dans le plan et dans l'espace}
+\sousChapitre{Propriétés des triangles}
+\theme{droite d'Euler, orthocentre, centre de gravité, cercle circonscrit, produit scalaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{ptsi.geometrie-plan.b, ptsi.geometrie-plan.c, ptsi.geometrie-plan.d}
+
+\contenu{
+\texte{
+Dans un triangle $ABC$ non équilatéral et non aplati, on considère l'orthocentre $H$, le centre $O$ du cercle circonscrit et
+le centre de gravité $G$.
+}
+\begin{enumerate}
+\item \question{Exprimer $\overrightarrow{OG}$ en fonction de $\overrightarrow{OA}$, $\overrightarrow{OB}$ et $\overrightarrow{OC}$.}
+\reponse{
+Comme $G$ est l'isobarycentre de $A$, $B$ et $C$, par la relation de Chasles, on obtient :
+$\overrightarrow{OG}=\frac{1}{3}\left(\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}\right)$.
+}
+
+\item \question{Soit $\overrightarrow{v}=3\overrightarrow{OG}-\overrightarrow{OH}$. Montrer que $\overrightarrow{v}$ est orthogonal à $\overrightarrow{AB}$.}
+\reponse{
+On appelle $I$ le milieu de $[AB]$. Il vient :
+\[
+\begin{aligned}
+\overrightarrow{v}.\overrightarrow{AB} & =\left(3\overrightarrow{OG}-\overrightarrow{OH}\right).\overrightarrow{AB}\\
+& =\left(\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}-\overrightarrow{OH}\right).\overrightarrow{AB}\\
+& =\left(\overrightarrow{HC}+\overrightarrow{OA}+\overrightarrow{OB}\right).\overrightarrow{AB}\\
+& =\underbrace{\overrightarrow{HC}.\overrightarrow{AB}}_{=0}+\left(\overrightarrow{OA}+\overrightarrow{OB}\right).\overrightarrow{AB}\quad\text{car }\overrightarrow{HC}\text{ dirige la hauteur issue de }C\\
+& =\left(\overrightarrow{OI}+\overrightarrow{IA}+\overrightarrow{OI}+\overrightarrow{IB}\right).\overrightarrow{AB}\\
+& =2\overrightarrow{OI}.\overrightarrow{AB}\quad\text{car }\overrightarrow{IA}=-\overrightarrow{IB}\\
+& =0\quad\text{car }\overrightarrow{OI}\text{ dirige la médiatrice du segment }[AB]
+\end{aligned}
+\]
+}
+
+\item \question{En déduire que $\overrightarrow{OH}=3\overrightarrow{OG}$. La droite passant par ces trois points est appelée \emph{droite d'Euler} du triangle $ABC$.}
+\reponse{
+En effectuant le même calcul, on pourrait montrer que $\overrightarrow{v}.\overrightarrow{AC}=0$. Par conséquent, le vecteur $\overrightarrow{v}$ est à la fois
+orthogonal à $\overrightarrow{AC}$ et $\overrightarrow{AB}$. Mais le triangle $ABC$ n'étant pas plat, ceci n'est possible que si $\overrightarrow{v}=\overrightarrow{0}$, c'est-à-dire
+seulement si $\overrightarrow{OH}=3\overrightarrow{OG}$. Le triangle n'étant pas équilatéral, on en déduit que les points $O$, $G$ et $H$ sont alignés.
+La droite portant ces trois points est appelée \textbf{droite d'Euler} du triangle $ABC$.
+
+Proposons une preuve calculatoire de cette propriété :
+
+Dans un repère orthonormé adapté, les coordonnées de $A$, $B$ et $C$ sont $A\left|\begin{matrix}a\\0\end{matrix}\right.$, $B\left|\begin{matrix}b\\0\end{matrix}\right.$, $C\left|\begin{matrix}0\\c\end{matrix}\right.$, le centre de
+gravité a pour coordonnées $\boxed{G\left|\begin{matrix}(a+b)/3\\c/3\end{matrix}\right.}$, les trois hauteurs ont pour équation cartésienne
+\[
+x=0,\quad-bx+cy+ab=0,\quad-ax+cy+ab=0
+\]
+d'où le point d'intersection des hauteurs : $\boxed{H\left|\begin{matrix}0\\-ab/c\end{matrix}\right.}$. Pour trouver le centre du cercle circonscrit, on peut
+chercher l'intersection des médiatrices ou résoudre $\|\overrightarrow{\Omega A}\|^2=\|\overrightarrow{\Omega B}\|^2=\|\overrightarrow{\Omega C}\|^2$ ce qui donne
+$\boxed{\Omega\left|\begin{matrix}(a+b)/2\\c/2+ab/2c\end{matrix}\right.}$. On calcule ensuite
+\[
+\det(\overrightarrow{HG},\overrightarrow{H\Omega})=\begin{vmatrix}(a+b)/3 & (a+b)/2\\ c/3+ab/c & c/2+3ab/2c\end{vmatrix}=0
+\]
+ce qui montre que ces trois points sont alignés.
+}
+\end{enumerate}
+}

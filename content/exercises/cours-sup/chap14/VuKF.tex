@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.43, p. 625
+\uuid{VuKF}
+\titre{Suites adjacentes et somme de cosinus}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\theme{suites adjacentes, développement limité, équivalent}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d}
+
+\contenu{
+\texte{Montrer que les suites suivantes $\left(u_n\right)$ et $\left(v_n\right)$, données par leur terme général, sont adjacentes (à partir d'un certain rang) :}
+\question{
+\[
+u_n=n-\left(\cos1+\cos\frac{1}{2}+\dots+\cos\frac{1}{n}\right)\quad\text{et}\quad v_n=u_n+\sin\frac{1}{n}
+\]
+}
+\reponse{
+La suite $\left(u_n\right)$ est clairement croissante, puisque $u_{n+1}-u_n=1-\cos\dfrac{1}{n+1}\geqslant0$, et $u_n-v_n\xrightarrow[n\to+\infty]{}0$. Reste à montrer que $\left(v_n\right)$ est décroissante. Soit $n\in\mathbb{N}^*$. On calcule en utilisant les développements limités usuels :
+\[
+\begin{aligned}
+v_{n+1}-v_n&=u_{n+1}-u_n+\sin\frac{1}{n+1}-\sin\frac{1}{n}\\
+&=n+1-n-\cos\frac{1}{n+1}+\sin\frac{1}{n+1}-\sin\frac{1}{n}\\
+&=1-\left(1-\frac{1}{2(n+1)^2}\right)+\frac{1}{n+1}-\frac{1}{n}+\underset{n\to+\infty}{o}\left(\frac{1}{n^2}\right)\\
+&=\frac{n+2n(n+1)-2(n+1)^2}{2n(n+1)^2}+\underset{n\to+\infty}{o}\left(\frac{1}{n^2}\right)\\
+&=-\frac{n+2}{2n(n+1)^2}+\underset{n\to+\infty}{o}\left(\frac{1}{n^2}\right)\underset{n\to+\infty}{\sim}-\frac{n+2}{2n(n+1)^2}
+\end{aligned}
+\]
+La suite $\left(v_{n+1}-v_n\right)$ est équivalente à une suite négative donc à partir d'un certain rang on a $v_{n+1}-v_n\leqslant0$. On montre ainsi que $\left(v_n\right)$ est décroissante à partir d'un certain rang. Les deux suites sont bien adjacentes et elles convergent vers une même limite.
+}
+}

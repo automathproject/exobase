@@ -1,0 +1,51 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.66, p. 995
+\uuid{Xwt2}
+\titre{Racine cubique de l'identité et coefficients binomiaux}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Matrice et application linéaire}
+\theme{matrice d'une application linéaire, coefficients binomiaux, polynômes, puissances d'une matrice}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.matrices-applications-lineaires.a, pcsi.matrices-applications-lineaires.a, ptsi.matrices-applications-lineaires.a, mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a}
+
+\contenu{
+\texte{Soit $n\in\mathbb{N}^*$ et $A\in\mathcal{M}_n(\mathbb{R})$ définie par $a_{ij}=(-1)^i\dbinom{n-j-1}{i}$ $(0\leqslant i,j\leqslant n-1)$.}
+\begin{enumerate}
+\item \question{Démontrer que $A^3=(-1)^{n-1}I_n$.}
+\indication{On pourra considérer $L:\left\{\begin{array}{ccc}\mathbb{R}_{n-1}[X] & \longrightarrow & \mathbb{R}_{n-1}[X]\\ P(X) & \longmapsto & (1-X)^{n-1}P\left(\frac{1}{1-X}\right)\end{array}\right.$.}
+\reponse{
+Remarquons que $L$ est bien linéaire, et que $L(X^k)=(1-X)^{n-1}\dfrac{1}{(1-X)^k}=(1-X)^{n-k-1}\in\mathbb{R}_{n-1}[X]$. $L$ est donc bien un endomorphisme.
+\[
+\begin{aligned}
+L^2(X^k)&=(1-X)^{n-1}\left(1-\frac{1}{1-X}\right)^{n-k-1}=(1-X)^{n-1}\left(\frac{-X}{1-X}\right)^{n-k-1}=(-X)^{n-k-1}(1-X)^k\\
+L^3(X^k)&=(1-X)^{n-1}\left(-\frac{1}{1-X}\right)^{n-k-1}\left(1-\frac{1}{1-X}\right)^k\\
+&=(1-X)^{n-1}\left(-\frac{1}{1-X}\right)^{n-k-1}\left(\frac{-X}{1-X}\right)^k=(-1)^{n-1}X^k
+\end{aligned}
+\]
+Donc $L^3=(-1)^{n-1}\mathrm{id}_{\mathbb{R}_{n-1}[X]}$.
+
+Enfin la matrice de $L$ dans la base naturelle de $\mathbb{R}_{n-1}[X]$ est donnée par ses vecteurs colonnes. La $j$-ième est donnée par
+\[
+L(X^j)=(1-X)^{n-j-1}=\sum_{i=0}^{n-j-1}(-1)^i\binom{n-j-1}{i}X^i=\sum_{i=0}^{n-1}(-1)^i\binom{n-j-1}{i}X^i.
+\]
+On retrouve donc bien la matrice $A$. On a donc bien $A^3=(-1)^{n-1}I_n$.
+}
+\item \question{En déduire que
+\[
+\sum_{k=0}^{n-1}\sum_{\ell=0}^{n-1}(-1)^{i+k+\ell}\binom{n-k-1}{i}\binom{n-\ell-1}{k}\binom{n-j-1}{\ell}=(-1)^{n-1}\delta_{ij}
+\]
+pour tout $(i,j)\in\llbracket0,n-1\rrbracket^2$.}
+\reponse{
+Le calcul de $B=A^3$ s'obtient par
+\[
+b_{ij}=\sum_{k=0}^{n-1}\sum_{\ell=0}^{n-1}a_{ik}a_{k\ell}a_{\ell j}=\sum_{k=0}^{n-1}\sum_{\ell=0}^{n-1}(-1)^i\binom{n-k-1}{i}(-1)^k\binom{n-\ell-1}{k}(-1)^\ell\binom{n-j-1}{\ell}.
+\]
+D'où le résultat.
+}
+\end{enumerate}
+}

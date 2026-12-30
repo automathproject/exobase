@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.48, p. 986
+\uuid{HSsS}
+\titre{Puissances d'une matrice par la formule du binôme}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{puissances d'une matrice, matrice nilpotente, formule du binôme}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.a, mpsi-mp2i.calcul-matriciel-systemes.e, pcsi.calcul-matriciel-systemes-lineaires.a, pcsi.calcul-matriciel-systemes-lineaires.d, ptsi.calcul-matriciel-systemes-lineaires.a, ptsi.calcul-matriciel-systemes-lineaires.d}
+
+\contenu{
+\texte{Soit $A=\begin{pmatrix}1&2&-1\\0&1&1\\0&0&1\end{pmatrix}$}
+\begin{enumerate}
+\item \question{Montrer que $A-I_3$ est nilpotente d'ordre $3$ (c'est-à-dire que $(A-I_3)^2\neq0$ et que $(A-I_3)^3=0$).}
+\reponse{Par un calcul direct, on montre que $B=A-I_3$ vérifie $B^3=0$ et $B^2\neq0$.}
+\item \question{En déduire, en utilisant la formule du binôme de Newton, $A^n$ pour tout $n\in\mathbb{N}$.}
+\reponse{
+Utilisant la formule du binôme, ce qui est valide car $I_3\times B=B\times I_3$, on obtient, pour $n\geqslant3$ :
+\[
+\begin{aligned}
+A^n&=(B+I_3)^n=\sum_{k=0}^n\binom{n}{k}B^k\\
+&=\binom{n}{0}B^0+\binom{n}{1}B^1+\binom{n}{2}B^2\\
+&=\begin{pmatrix}1&2n&n(n-2)\\0&1&n\\0&0&1\end{pmatrix}
+\end{aligned}
+\]
+Cette formule reste valable si $n=0,1,2$.
+}
+\end{enumerate}
+}

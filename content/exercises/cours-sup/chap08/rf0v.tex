@@ -1,0 +1,48 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.24, p. 323
+\uuid{rf0v}
+\titre{Formule du pion et somme pondérée de coefficients binomiaux}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Binôme de Newton et combinaison}
+\theme{coefficients binomiaux, formule du pion, somme}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a, mpsi-mp2i.denombrement.b, pcsi.denombrement.b, ptsi.denombrement.b}
+
+\contenu{
+\texte{
+Soit $(p,n)\in\mathbb{N}^2$ avec $p\in\llbracket0,n\rrbracket$.
+}
+\begin{enumerate}
+\item \question{Montrer que, si $p\geqslant1$ : $p\dbinom{n}{p}=n\dbinom{n-1}{p-1}$.}
+\reponse{
+\[
+p\binom{n}{p}=\frac{p\,n!}{(n-p)!\,p!}=\frac{n(n-1)!}{\left(n-1-(p-1)\right)!\,(p-1)!}=n\binom{n-1}{p-1}
+\]
+}
+
+\item \question{En déduire que, si $n\geqslant1$ : $\displaystyle\sum_{p=0}^np\binom{n}{p}=n2^{n-1}$.}
+\reponse{
+\[
+\sum_{p=0}^np\binom{n}{p}=\sum_{p=1}^nn\binom{n-1}{p-1}=n\sum_{p=1}^n\binom{n-1}{p-1}=n\sum_{p=0}^{n-1}\binom{n-1}{p}=n2^{n-1}
+\]
+}
+
+\item \question{Montrer que, pour $k\in\mathbb{N}$ : $\dbinom{n+k}{k}\dbinom{n}{p}=\dbinom{n+k}{p+k}\dbinom{p+k}{k}$.}
+\reponse{
+On a d'une part :
+\[
+\binom{n+k}{k}\binom{n}{p}=\frac{(n+k)!}{n!\,k!}\,\frac{n!}{(n-p)!\,p!}=\frac{(n+k)!}{(n-p)!\,p!\,k!}
+\]
+et d'autre part :
+\[
+\binom{n+k}{p+k}\binom{p+k}{k}=\frac{(n+k)!}{(n-p)!\,(p+k)!}\,\frac{(p+k)!}{p!\,k!}=\frac{(n+k)!}{(n-p)!\,p!\,k!}
+\]
+d'où l'égalité.
+}
+\end{enumerate}
+}

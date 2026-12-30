@@ -1,0 +1,54 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.103, p. 582
+\uuid{T5mF}
+\titre{Limite d'une intégrale par comparaison à une somme}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Autre}
+\theme{intégrale, comparaison série-intégrale, somme géométrique}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\texte{
+Pour $n\in\mathbb{N}$, on pose
+\[
+I_n=\int_0^1\frac{t^n-t^{2n}}{1-t}\,\mathrm{d}t
+\]
+}
+\begin{enumerate}
+\item \question{Justifier l'existence de $I_n$ pour $n\geqslant1$.}
+\reponse{
+Soit $t\in\left[0,1\right[$. Puisque $1-t^n=(1-t)\left(1+t+\dots+t^{n-1}\right)$,
+\[
+\frac{t^n-t^{2n}}{1-t}=t^n\left(1+t+\dots+t^{n-1}\right)=\sum_{k=n}^{2n-1}t^k
+\]
+Donc à $n$ fixé, la fonction à intégrer se prolonge en une fonction continue sur le segment $[0,1]$, donc l'intégrale $I_n$ existe.
+}
+
+\item \question{Déterminer la limite de la suite $(I_n)$.}
+\reponse{
+D'après ce calcul, on peut exprimer $I_n$ à l'aide d'une somme :
+\[
+I_n=\sum_{k=n}^{2n-1}\frac{1}{k+1}=\sum_{i=n+1}^{2n}\frac{1}{i}
+\]
+En encadrant pour $i\geqslant2$, $1/i$ par deux intégrales :
+\[
+\int_i^{i+1}\frac{\mathrm{d}t}{t}\leqslant\frac{1}{i}\leqslant\int_{i-1}^i\frac{\mathrm{d}t}{t}
+\]
+on obtient un encadrement de $I_n$ :
+\[
+\int_{n+1}^{2n+1}\frac{\mathrm{d}t}{t}\leqslant I_n\leqslant\int_n^{2n}\frac{\mathrm{d}t}{t}
+\]
+et donc
+\[
+\ln\frac{2n+1}{n+1}\leqslant I_n\leqslant\ln2.
+\]
+D'après le théorème des gendarmes, $\boxed{I_n\xrightarrow[n\to+\infty]{}\ln2}$.
+}
+\end{enumerate}
+}

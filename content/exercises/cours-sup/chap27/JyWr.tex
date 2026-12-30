@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.19, p. 1073
+\uuid{JyWr}
+\titre{Injection des entiers et série harmonique}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace euclidien, espace normé}
+\sousChapitre{Produit scalaire, norme}
+\theme{inégalité de Cauchy-Schwarz, injection, série harmonique, limite}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.espaces-prehilbertiens.b, pcsi.espaces-prehilbertiens.b}
+
+\contenu{
+\question{Soit $\Phi$ une injection de $\mathbb{N}^*$ dans $\mathbb{N}^*$. Démontrer que $\forall n\in\mathbb{N}^*$,
+\[
+\sum_{k=1}^n\frac{\Phi(k)}{k^2}\geqslant\sum_{k=1}^n\frac1k.
+\]
+En déduire que
+\[
+\lim_{n\to+\infty}\sum_{k=1}^n\frac{\Phi(k)}{k^2}=+\infty.
+\]
+}
+\reponse{
+On commence par écrire l'inégalité de Cauchy-Schwarz :
+\[
+\sum_{k=1}^n\frac1k=\sum_{k=1}^n\frac{\sqrt{\Phi(k)}}{k}\frac{1}{\sqrt{\Phi(k)}}\leqslant\left(\sum_{k=1}^n\frac{\Phi(k)}{k^2}\right)^{1/2}\times\left(\sum_{k=1}^n\frac{1}{\Phi(k)}\right)^{1/2}.
+\]
+Or $\displaystyle\sum_{k=1}^n\frac{1}{\Phi(k)}\leqslant\sum_{p=1}^n\frac1p$. En effet les $\Phi(k)$, $1\leqslant k\leqslant n$, sont $n$ entiers strictement positifs distincts : rangés dans l'ordre croissant, le $p$-ième est supérieur ou égal à $p$. On en déduit
+\[
+\sum_{k=1}^n\frac1k\leqslant\left(\sum_{k=1}^n\frac{\Phi(k)}{k^2}\right)^{1/2}\times\left(\sum_{p=1}^n\frac1p\right)^{1/2}
+\]
+et après simplification par $\left(\displaystyle\sum_{p=1}^n\frac1p\right)^{1/2}$ et en élevant au carré, on obtient le résultat.
+
+De plus, comme $\ln\left(1+\frac1k\right)\leqslant\frac1k$, on en déduit :
+\[
+\sum_{k=1}^n\frac{\Phi(k)}{k^2}\geqslant\sum_{k=1}^n\ln\left(1+\frac1k\right)=\ln(n+1)-\ln1=\ln(n+1).
+\]
+D'où le résultat.
+}
+}

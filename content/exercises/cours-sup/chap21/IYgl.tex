@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.51, p. 790
+\uuid{IYgl}
+\titre{Équation P(X²) = P(X)²}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{équation polynomiale, racines, racines de l'unité}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.nombres-complexes.d, pcsi.nombres-complexes.d, ptsi.nombres-complexes.d}
+
+\contenu{
+\question{Trouver tous les polynômes $P\in\mathbb{R}[X]$ vérifiant
+\[
+P(X^2)=\left(P(X)\right)^2
+\]
+}
+\reponse{
+Supposons $P$ non nul. Soit $\alpha\in\mathbb{C}$ une racine complexe de $P$. On montre par récurrence que $\forall k\in\mathbb{N}$, $\alpha^{2^k}$ est encore racine de $P$. Mais puisque $P$ n'admet qu'un nombre fini de racines, il est nécessaire qu'il existe deux entiers $k<l$ tels que
+\[
+\alpha^{2^k}=\alpha^{2^l}
+\]
+Par conséquent, $\alpha=0$ ou alors $\alpha^{2^l-2^k}=1$, et alors $|\alpha|=1$. On peut alors noter $\alpha=e^{i\theta}$ avec $\theta\in[0,2\pi[$.
+
+Comme $\left(P\left(e^{i\frac{\theta}{2}}\right)\right)^2=P\left(e^{i\theta}\right)=0$, alors $e^{i\frac{\theta}{2}}$ est encore racine. Par récurrence, on montre que $\forall k\in\mathbb{N}^*$, $e^{i\frac{\theta}{2^k}}$ est encore racine. La seule possibilité pour qu'il y ait un nombre fini de racines est que $\theta=0$, c'est-à-dire $\alpha=1$.
+
+Les seules racines possibles de $P$ sont donc $0$ et $1$. Donc $P=\lambda X^n(1-X)^p$, $\lambda\in\mathbb{R}^*$. Alors $P(X^2)=P(X)^2$ s'écrit $\lambda X^{2n}(1-X)^p(1+X)^p=\lambda^2X^{2n}(1-X)^{2p}$. Si $p\geqslant1$, $-1$ est racine du premier membre et pas du second, ce qui est impossible. Donc $p=0$, puis $\lambda=\lambda^2$ et nécessairement,
+\[
+\boxed{P=X^n}
+\]
+On vérifie réciproquement que les polynômes de la base canonique et le polynôme nul conviennent.
+}
+}

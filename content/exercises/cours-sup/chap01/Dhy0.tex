@@ -1,0 +1,63 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 1.4, p. 41
+\uuid{Dhy0}
+\titre{Factorisation par l'angle moitié}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Forme cartésienne, forme polaire}
+\theme{module, argument, angle moitié, exponentielle imaginaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-complexes.c, pcsi.nombres-complexes.c, ptsi.nombres-complexes.c, mpsi-mp2i.nombres-complexes.d, pcsi.nombres-complexes.d, ptsi.nombres-complexes.d}
+
+\contenu{
+\begin{enumerate}
+\item \question{Soit $\theta\in[-\pi,\pi]$. Déterminer le module et un argument de : $e^{i\theta}+1$ et $e^{i\theta}-1$.}
+\reponse{
+Par factorisation par les angles moitiés, on trouve :
+\[
+z=e^{i\theta}+1=e^{i\frac{\theta}{2}}\left(e^{i\frac{\theta}{2}}+e^{-i\frac{\theta}{2}}\right)=2\cos\frac{\theta}{2}\,e^{i\frac{\theta}{2}}.
+\]
+Il reste à étudier le signe de $\cos\frac{\theta}{2}$. Comme $\theta\in[-\pi,\pi]$, alors
+$\frac{\theta}{2}\in[-\pi/2,\pi/2]$ et $\cos\frac{\theta}{2}\geqslant 0$. Il vient donc :
+\[
+\boxed{|z|=2\cos\frac{\theta}{2}}\quad\text{et}\quad\boxed{\arg(z)=\frac{\theta}{2}\ [2\pi]}\quad\text{si }\theta\neq\pm\pi.
+\]
+On montre de même que si $z'=e^{i\theta}-1$ alors :
+\[
+z'=e^{i\frac{\theta}{2}}\left(e^{i\frac{\theta}{2}}-e^{-i\frac{\theta}{2}}\right)=2i\sin\frac{\theta}{2}\,e^{i\frac{\theta}{2}}=2\sin\frac{\theta}{2}\,e^{i\left(\frac{\theta}{2}+\frac{\pi}{2}\right)}.
+\]
+On étudie alors le signe de $\sin\frac{\theta}{2}$. Comme $\theta\in[-\pi,\pi]$, $\sin\theta/2\geqslant 0$ si
+$\theta\in[0,\pi]$ et $\sin\theta/2<0$ si $\theta\in\,]-\pi,0[$. Donc :
+\[
+\boxed{\left|z'\right|=2\left|\sin\frac{\theta}{2}\right|}
+\quad\text{et}\quad
+\boxed{\arg\left(z'\right)=\begin{cases}\dfrac{\theta+\pi}{2}\ [2\pi] & \text{si }\theta\in\,]0,\pi]\\[2mm] \dfrac{\theta+3\pi}{2}\ [2\pi] & \text{si }\theta\in\,]-\pi,0[\end{cases}}
+\]
+}
+
+\item \question{En déduire le module et un argument, pour $\theta\in\,]-\pi,\pi[\,\setminus\{0\}$, de :
+\[
+\frac{\cos\theta+i\sin\theta+1}{\cos\theta+i\sin\theta-1}.
+\]}
+\reponse{
+En utilisant les résultats de la question précédente, on obtient :
+\[
+Z=\frac{\cos\theta+i\sin\theta+1}{\cos\theta+i\sin\theta-1}=\frac{e^{i\theta}+1}{e^{i\theta}-1}
+=\frac{e^{i\frac{\theta}{2}}}{e^{i\frac{\theta}{2}}}\,\frac{2\cos\frac{\theta}{2}}{2i\sin\frac{\theta}{2}}
+=\operatorname{cotan}\frac{\theta}{2}\,e^{-i\frac{\pi}{2}}
+\]
+On obtient
+\[
+|Z|=|z|/\left|z'\right|=\boxed{\left|\operatorname{cotan}\frac{\theta}{2}\right|}
+\]
+et
+\[
+\arg(Z)=\arg(z)-\arg\left(z'\right)=\boxed{\begin{cases}-\pi/2\ [2\pi] & \text{si }\theta\in\,]0,\pi[\\ -\frac{3\pi}{2}\ [2\pi] & \text{si }\theta\in\,]-\pi,0[\end{cases}}.
+\]
+}
+\end{enumerate}
+}

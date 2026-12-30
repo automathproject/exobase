@@ -1,0 +1,44 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.83, p. 923
+\uuid{VWK9}
+\titre{Automorphisme intégral de l'espace des polynômes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, polynômes, intégrale, automorphisme}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.d, ptsi.applications-lineaires.d, mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\question{On note $E$ l'espace vectoriel $\mathbb{R}_n[X]$ des fonctions polynomiales de degré inférieur ou égal à $n$. On définit l'application
+\[
+f:\left\{\begin{array}{ccc}E & \longrightarrow & E\\ P & \longmapsto & Q\end{array}\right.
+\]
+où $Q$ est définie par :
+\[
+\forall x\in\mathbb{R},\quad Q(x)=\int_0^1(x+t)^nP(t)\,\mathrm{d}t
+\]
+Montrer que $f$ est un automorphisme de $E$.}
+\reponse{
+On vérifie d'abord que $f$ est bien définie. Si $P\in E$, en utilisant la formule du binôme, on obtient que $\forall x\in\mathbb{R}$,
+\[
+Q(x)=\sum_{k=0}^n\binom{n}{k}\left[\int_0^1t^{n-k}P(t)\,\mathrm{d}t\right]x^k
+\]
+ce qui montre que $f(P)$ est une fonction polynomiale de degré inférieur ou égal à $n$.
+
+Il est immédiat que $f$ est linéaire. Montrons l'injectivité de $f$ en vérifiant que $\operatorname{Ker} f=\{0\}$. Soit $P\in E$ tel que $f(P)=0$. D'après le calcul précédent,
+\[
+\forall k\in\llbracket0,n\rrbracket,\quad\int_0^1t^kP(t)\,\mathrm{d}t=0
+\]
+Comme $P(t)=\displaystyle\sum_{k=0}^na_kt^k$, on obtient alors que
+\[
+\int_0^1P^2(t)\,\mathrm{d}t=\sum_{k=0}^na_k\int_0^1t^kP(t)\,\mathrm{d}t=0
+\]
+Comme $P^2$ est continue et positive, $\forall t\in[0,1]$, $P(t)=0$, ce qui montre que le polynôme $P$ a une infinité de racines et est donc nul.
+
+Un endomorphisme injectif en dimension finie étant bijectif, $f$ est un automorphisme de $E$.
+}
+}

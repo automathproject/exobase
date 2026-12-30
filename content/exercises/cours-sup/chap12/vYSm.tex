@@ -1,0 +1,46 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.21, p. 488
+\uuid{vYSm}
+\titre{Classe d'une puissance de puissance prolongée par 1}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Calculs}
+\theme{dérivée seconde, classe C1, taux d'accroissement}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.derivabilite.d, pcsi.derivabilite.d, ptsi.derivabilite.d, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a}
+
+\contenu{
+\texte{
+Soit $f$ la fonction définie sur $\mathbb{R}$ par :
+\[
+f(x)=\begin{cases}\left(x^x\right)^x & \text{si }x>0\\1 & \text{si }x\leqslant0\end{cases}
+\]
+}
+\begin{enumerate}
+\item \question{Vérifier que $f$ est dérivable sur $\mathbb{R}$ et calculer $f'$.}
+\reponse{
+Pour tout $x\in\mathbb{R}_+^*$, $f(x)=e^{x^2\ln x}$. La fonction $f$ est dérivable sur $\mathbb{R}_+^*$ par opérations sur les fonctions dérivables, avec
+$f'(x)=\left(2x\ln x+x\right)e^{x^2\ln x}$. $f$ est par ailleurs clairement dérivable sur $\mathbb{R}_-^*$, de dérivée nulle. Étudions la dérivabilité de $f$ en $0$. Si
+$x\in\mathbb{R}_+^*$ : $\Delta(x)=\dfrac{f(x)-f(0)}{x-0}=\dfrac{e^{x^2\ln x}-1}{x}\underset{x\to0^+}{\sim}x\ln x\xrightarrow[x\to0^+]{}0$ car $x^2\ln x\xrightarrow[x\to0^+]{}0$. Donc $f$ est dérivable à droite en $0$ et
+$f'_d(0)=0$. Il est clair que $f$ est dérivable à gauche en $0$ et que $f'_g(0)=0$. $f$ est donc dérivable en $0$ et $f'(0)=0$. En résumé, $f$ est dérivable sur $\mathbb{R}$.
+}
+
+\item \question{La fonction $f$ est-elle de classe $\mathcal{C}^1$ sur $\mathbb{R}$ ?}
+\reponse{
+La fonction $f'$ est continue sur $\mathbb{R}^*$ par opérations sur les fonctions continues. De plus, si $x\in\mathbb{R}_+^*$ : $f'(x)=\left(2x\ln x+x\right)e^{x^2\ln x}\xrightarrow[x\to0^+]{}0$ par
+opérations sur les limites. Il est par ailleurs clair que $f'(x)\xrightarrow[x\to0^-]{}0$. $f'$ est donc continue sur $\mathbb{R}$ et $f\in\mathcal{C}^1\left(\mathbb{R}\right)$.
+}
+
+\item \question{La fonction $f$ est-elle deux fois dérivable sur $\mathbb{R}$ ?}
+\reponse{
+$f'$ est dérivable sur $\mathbb{R}^*$ par opérations sur les fonctions dérivables. En $0^+$ :
+\[
+\Delta(x)=\frac{f'(x)-f'(0)}{x-0}=\frac{\left(2x\ln x+x\right)e^{x^2\ln x}}{x}=\left(2\ln x+1\right)e^{x^2\ln x}\xrightarrow[x\to0^+]{}-\infty
+\]
+par opérations sur les limites et car $x^2\ln x\xrightarrow[x\to0^+]{}0$. $f$ n'est donc pas deux fois dérivable en $0$.
+}
+\end{enumerate}
+}

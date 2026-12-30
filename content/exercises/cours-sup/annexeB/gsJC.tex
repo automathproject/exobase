@@ -1,0 +1,57 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice B2.16, p. 1205
+\uuid{gsJC}
+\titre{Déterminant à deux valeurs et diagonale variable}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{déterminant, fonction affine, continuité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b}
+
+\contenu{
+\begin{enumerate}
+\item \question{Soit $a,b$ deux réels distincts, $x_1,\dots,x_n$ $n$ nombres réels. En ajoutant $x$ à chacun des éléments, calculer
+\[
+D_{a,b}=\begin{vmatrix}x_1&b&\dots&b&b\\a&x_2&\ddots&\dots&b\\a&a&x_3&\ddots&\vdots\\\vdots&\ddots&\ddots&\ddots&b\\a&\dots&\dots&a&x_n\end{vmatrix}
+\]}
+\reponse{
+Cet exercice illustre l'adage : plus une égalité comporte de variables, plus elle est facile à démontrer ! Ici, on cherche à calculer $D_{a,b}=D_{a,b}(0)$ avec
+\[
+D_{a,b}(x)=\begin{vmatrix}x_1+x&b+x&\dots&b+x&b+x\\a+x&x_2+x&\ddots&\dots&b+x\\a+x&a+x&x_3+x&\ddots&\vdots\\\vdots&\ddots&\ddots&\ddots&b+x\\a+x&\dots&\dots&a+x&x_n+x\end{vmatrix}
+\]
+$D_{a,b}(x)$ est un polynôme en $x$. En retranchant la première colonne de toutes les autres puis en développant par rapport à la première colonne, on voit que $D_{a,b}(x)$ est un polynôme en $x$ de degré inférieur ou égal à $1$, c'est-à-dire une fonction affine : $D_{a,b}(x)=\alpha x+\beta$.
+
+Maintenant, il suffit de déterminer la valeur de $D_{a,b}(x)$ en deux points distincts. Par exemple, en $-a$ et $-b$, on voit alors qu'on a à calculer le déterminant d'une matrice triangulaire. En posant $\Pi_t=\displaystyle\prod_{k=1}^n(x_k-t)$,
+\[
+D_{a,b}(-a)=\prod_{k=1}^n(x_k-a)=\Pi_a\quad\text{et}\quad D_{a,b}(-b)=\prod_{k=1}^n(x_k-b)=\Pi_b
+\]
+D'où
+\[
+\alpha=\frac{D_{a,b}(-a)-D_{a,b}(-b)}{b-a}=\frac{\Pi_a-\Pi_b}{b-a}
+\]
+La valeur qui nous intéresse est $\beta=D_{a,b}(0)=\Pi_a+a\alpha$, soit
+\[
+\boxed{D_{a,b}=\Pi_a-a\,\frac{\Pi_b-\Pi_a}{b-a}=\frac{b\,\Pi_a-a\,\Pi_b}{b-a}}
+\]
+}
+\item \question{Soit $a$ un réel, $x_1,\dots,x_n$ $n$ nombres réels. Calculer
+\[
+D_a=\begin{vmatrix}x_1&a&\dots&a&a\\a&x_2&\ddots&\dots&a\\a&a&x_3&\ddots&\vdots\\\vdots&\ddots&\ddots&\ddots&a\\a&\dots&\dots&a&x_n\end{vmatrix}
+\]}
+\reponse{
+$a$ étant fixé, la fonction $D:b\mapsto D_{a,b}$ est continue puisque c'est un polynôme en $b$. Donc, en notant $\Pi'_a$ la dérivée de $t\mapsto\Pi_t$ en $a$,
+\[
+D_a=D(a)=\lim_{b\to a}D(b)=\Pi_a-a\,\Pi'_a
+\]
+c'est-à-dire
+\[
+\boxed{D_a=\prod_{k=1}^n(x_k-a)+a\sum_{i=1}^n\prod_{\substack{1\leqslant k\leqslant n\\k\neq i}}(x_k-a)}
+\]
+}
+\end{enumerate}
+}

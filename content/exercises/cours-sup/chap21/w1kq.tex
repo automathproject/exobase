@@ -1,0 +1,70 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.13, p. 777
+\uuid{w1kq}
+\titre{Divisibilité et schéma de Horner}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Division euclidienne}
+\theme{schéma de Horner, divisibilité, quotient}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.b, pcsi.polynomes.b, ptsi.polynomes.b, mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c}
+
+\contenu{
+\texte{Prouver que le polynôme $A$ divise le polynôme $B$ et déterminer le quotient correspondant :}
+\begin{enumerate}
+\item \question{$A=X-1$ et $B=X^3+X^2-X-1$}
+\reponse{
+On utilise le schéma de Horner : chaque terme de la deuxième ligne est le produit par $1$ du terme précédent de la troisième, et la troisième ligne est la somme des deux premières.
+\[
+\begin{array}{c|cccc}
+&1&1&-1&-1\\
+\times1&&1&2&1\\ \hline
+&1&2&1&0
+\end{array}
+\]
+On trouve ainsi $B(1)=0$ et $X^3+X^2-X-1=(X-1)(X^2+2X+1)$.
+}
+
+\item \question{$A=X+2$ et $B=2X^3+5X^2+X-2$}
+\reponse{
+Idem.
+\[
+\begin{array}{c|cccc}
+&2&5&1&-2\\
+\times(-2)&&-4&-2&2\\ \hline
+&2&1&-1&0
+\end{array}
+\]
+Le zéro final montre que $A$ divise $B$. Les coefficients du quotient sont les autres termes de la dernière ligne. Le quotient est : $2X^2+X-1$.
+}
+
+\item \question{$A=X-i$ et $B=X^3-2iX^2-i$}
+\reponse{
+Idem.
+\[
+\begin{array}{c|cccc}
+&1&-2i&0&-i\\
+\times i&&i&1&i\\ \hline
+&1&-i&1&0
+\end{array}
+\]
+Le quotient est : $X^2-iX+1$.
+}
+
+\item \question{$A=X+1$ et $B=X^3+X^2-X-1$}
+\reponse{
+Idem.
+\[
+\begin{array}{c|cccc}
+&1&1&-1&-1\\
+\times(-1)&&-1&0&1\\ \hline
+&1&0&-1&0
+\end{array}
+\]
+Le quotient est : $X^2-1$.
+}
+\end{enumerate}
+}

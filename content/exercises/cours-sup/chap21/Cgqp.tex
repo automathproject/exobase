@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.44, p. 786
+\uuid{Cgqp}
+\titre{Racines multiples de P² + a²}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{théorème de Rolle, polynôme scindé, racine multiple}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d, mpsi-mp2i.polynomes-fractions-rationnelles.f, pcsi.polynomes.e, ptsi.polynomes.e, mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c}
+
+\contenu{
+\texte{Soit $P\in\mathbb{R}[X]$ un polynôme de degré $n>0$. On suppose que $P$ admet $n$ racines réelles distinctes.}
+\begin{enumerate}
+\item \question{Montrer que $P'$ admet $n-1$ racines réelles distinctes.}
+\reponse{
+Notons $\alpha_1,\dots,\alpha_n$ les racines de $P$ dans l'ordre croissant. Soit $i\in\llbracket1,n-1\rrbracket$. $P$ est continue et dérivable sur le segment $\left[\alpha_i,\alpha_{i+1}\right]$ et $P\left(\alpha_i\right)=P\left(\alpha_{i+1}\right)=0$. D'après le théorème de Rolle, il existe $c_i\in\left]\alpha_i,\alpha_{i+1}\right[$ tel que $P'\left(c_i\right)=0$. On démontre ainsi que $P'$ admet une racine $c_i\in\left]\alpha_i,\alpha_{i+1}\right[$ pour tout $i\in\llbracket1,n-1\rrbracket$. Donc $P'$ admet $n-1$ racines et ces racines sont toutes distinctes.
+}
+
+\item \question{En déduire que pour tout $a\in\mathbb{R}^*$, le polynôme $Q=P^2+a^2$ n'a pas de racines complexes multiples.}
+\reponse{
+Par l'absurde, s'il existe $\alpha\in\mathbb{C}$ tel que $Q(\alpha)=Q'(\alpha)=0$, on aurait
+\[
+\begin{cases}P^2(\alpha)+a^2=0\\2P(\alpha)P'(\alpha)=0\end{cases}
+\]
+et donc $\alpha$ n'est pas réel car $P^2(x)+a^2>0$ pour tout réel $x$. On ne peut pas avoir $P(\alpha)=0$ (car $P$ est scindé sur $\mathbb{R}$), et donc $P'(\alpha)=0$. Mais comme $P'$, de degré $n-1$, est scindé sur $\mathbb{R}$ d'après la première question, on aurait $\alpha\in\mathbb{R}$ ce qui est absurde.
+}
+\end{enumerate}
+}

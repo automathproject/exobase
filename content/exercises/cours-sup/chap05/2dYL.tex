@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 5.21, p. 223
+\uuid{2dYL}
+\titre{Équation d'Euler avec second membre x²}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Résolution d'équation différentielle du deuxième ordre}
+\theme{équation d'Euler, changement de variable, équation différentielle linéaire du second ordre}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.c, pcsi.techniques-calcul-primitives.c, ptsi.techniques-calcul-primitives.c}
+
+\contenu{
+\question{
+Résoudre sur $\mathbb{R}_+^*$ l'équation différentielle :
+\[
+(E):\quad x^2y''+3xy'+y=x^2
+\]
+en effectuant le changement de variable $t=\ln x$.
+}
+\reponse{
+Soit $y$ une solution de $(E)$ sur $\mathbb{R}_+^*$. Posons $z(t)=y\left(e^t\right)$. Comme $y$ est deux fois dérivable il en
+est de même de $z$ et on a :
+\[
+\begin{cases}
+z(t) & =y\left(e^t\right)\\
+z'(t) & =e^ty'\left(e^t\right)\\
+z''(t) & =e^ty'\left(e^t\right)+e^{2t}y''\left(e^t\right)
+\end{cases}.
+\]
+Comme $y$ est solution de la première équation, $z$ est solution de : $f''+2f'+f=e^{2t}$. Par conséquent, il existe
+$(A,B)\in\mathbb{R}^2$ tel que $z:t\mapsto(At+B)e^{-t}+\frac{1}{9}e^{2t}$. La fonction $y$ est alors donnée par :
+$y:x\mapsto\dfrac{A\ln x+B}{x}+\dfrac{x^2}{9}$. Réciproquement, on vérifie que les fonctions de cette forme sont solutions de
+l'équation sur $\left]0,+\infty\right[$.
+}
+}

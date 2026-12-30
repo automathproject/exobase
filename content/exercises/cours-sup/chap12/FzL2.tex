@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.65, p. 508
+\uuid{FzL2}
+\titre{Une fonction convexe majorée sur la droite réelle est constante}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Fonctions convexes}
+\theme{convexité, inégalité des trois pentes, raisonnement par l'absurde}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.convexite.a, mpsi-mp2i.convexite.b, pcsi.derivabilite.e}
+
+\contenu{
+\question{Soit $f:\mathbb{R}\to\mathbb{R}$ une fonction convexe majorée. Montrer que $f$ est constante.}
+\reponse{
+Prouvons le résultat par l'absurde. Si $f$ n'est pas constante, alors il existe deux réels $x<y$ tels que $f(x)\neq f(y)$. Étudions deux cas :
+\begin{enumerate}
+\item Si $f(x)<f(y)$ : soit $z>y$, d'après l'inégalité des trois pentes, on a :
+\[
+\frac{f(y)-f(x)}{y-x}\leqslant\frac{f(z)-f(x)}{z-x}
+\]
+d'où en notant $\Delta=\dfrac{f(y)-f(x)}{y-x}>0$,
+\[
+f(z)\geqslant(z-x)\Delta+f(x)\xrightarrow[z\to+\infty]{}+\infty
+\]
+ce qui est impossible car $f$ est majorée sur $\left[x,+\infty\right[$.
+\item Si $f(x)>f(y)$ : supposons cette fois-ci que $z<x$. D'après l'inégalité des trois pentes, on a :
+\[
+\frac{f(z)-f(x)}{z-x}\leqslant\frac{f(y)-f(x)}{y-x}
+\]
+et en notant $\Delta=\dfrac{f(y)-f(x)}{y-x}<0$, il vient :
+\[
+f(z)\geqslant f(x)+(z-x)\Delta\xrightarrow[z\to-\infty]{}+\infty
+\]
+ce qui est impossible car $f$ est majorée sur $\left]-\infty,x\right]$.
+\end{enumerate}
+Il ne peut alors exister $x<y$ tels que $f(x)\neq f(y)$. On en déduit que $f$ est constante.
+}
+}

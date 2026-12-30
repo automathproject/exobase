@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.2, p. 598
+\uuid{9bRK}
+\titre{Un développement limité d'ordre 2 sans dérivée seconde}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Calculs}
+\theme{développement limité, dérivée seconde, contre-exemple}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a}
+
+\contenu{
+\texte{Soit $f:\mathbb{R}\to\mathbb{R}$ définie par :
+\[
+f(x)=\begin{cases}x^3\sin\left(\dfrac{1}{x}\right) & \text{si }x\neq0\\0 & \text{si }x=0\end{cases}
+\]
+}
+\question{Montrer que $f$ admet un développement limité d'ordre $2$ en $0$ mais que $f$ n'est pas deux fois dérivable en $0$.}
+\reponse{
+On a : $\dfrac{f(x)}{x^2}=x\sin\left(\dfrac{1}{x}\right)\xrightarrow[x\to0]{}0$ d'après le théorème des gendarmes. Donc $f$ admet un développement limité d'ordre $2$ en $0$ donné par $f(x)=\underset{x\to0}{o}\left(x^2\right)$. En particulier, $f$ est dérivable en $0$ et $f'(0)=0$.
+Par contre, pour $x\neq0$, $f'(x)=3x^2\sin(1/x)-x\cos(1/x)$ et
+\[
+\frac{f'(x)-f'(0)}{x}=\frac{3x^2\sin(1/x)-x\cos(1/x)}{x}=3x\sin(1/x)-\cos(1/x)
+\]
+qui diverge quand $x$ tend vers $0$. Donc $f$ n'est pas deux fois dérivable en $0$.
+}
+}

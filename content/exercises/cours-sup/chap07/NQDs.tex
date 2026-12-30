@@ -1,0 +1,74 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 7.28, p. 300
+\uuid{NQDs}
+\titre{Courbe P(y) = P(x) pour un polynôme de degré 3}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Conique}
+\sousChapitre{Autre}
+\theme{conique, ellipse, excentricité, polynôme de degré 3, invariants}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{pt.courbes-implicites-plan.b}
+
+\contenu{
+\texte{
+On considère un polynôme de degré $3$ :
+\[
+P=X^3+\lambda X^2+\mu X+\delta
+\]
+et la courbe formée des points $M(x,y)$ d'équation
+\[
+\mathscr{C}:\ P(y)=P(x)
+\]
+Montrer que :
+}
+\begin{enumerate}
+\item \question{Si $\lambda^2-3\mu<0$, $\mathscr{C}$ est une droite à préciser.}
+\reponse{
+L'équation de $\mathscr{C}$ s'écrit en factorisant par $(y-x)$ :
+\[
+(y-x)\left(x^2+xy+y^2+\lambda(x+y)+\mu\right)=0
+\]
+La courbe contient la droite d'équation $y=x$ (première bissectrice). Intéressons-nous à la courbe du second degré. Par un changement de
+repère défini par les formules
+\[
+\begin{cases}
+x & =X+\alpha\\
+y & =Y+\beta
+\end{cases}
+\]
+on peut annuler les termes en $x$ et $y$ en choisissant $\alpha$ et $\beta$ solutions du système
+\[
+\begin{cases}
+2\alpha+\beta & =-\lambda\\
+\alpha+2\beta & =-\lambda
+\end{cases}
+\]
+c'est-à-dire $\alpha=\beta=-\lambda/3$. Dans ce nouveau repère, l'équation devient
+\[
+X^2+XY+Y^2=\frac{\lambda^2-3\mu}{3}
+\]
+Si $\lambda^2-3\mu<0$, cette courbe est vide, car $X^2+XY+Y^2=\left(X+\frac{Y}{2}\right)^2+\frac{3Y^2}{4}\geqslant0$. Donc $\mathscr{C}$
+est la droite d'équation $y=x$.
+}
+
+\item \question{
+Si $\lambda^2-3\mu>0$, $\mathscr{C}$ est la réunion d'une droite et d'une conique. On montrera que l'excentricité de cette conique est
+indépendante de $P$.
+}
+\reponse{
+On sait que par une rotation des axes, on peut trouver un nouveau repère dans lequel l'équation devient
+\[
+Au^2+Bv^2=\frac{\lambda^2-3\mu}{3}
+\]
+avec $\Delta=AB=1-1/4=3/4>0$ et $A+B=2$. On reconnaît une ellipse. $A$ et $B$ sont racines du trinôme $4T^2-8T+3=0$, c'est-à-dire
+$\{A,B\}=\{3/2,1/2\}$. L'équation réduite de l'ellipse s'écrit
+\[
+\frac{u^2}{a^2}+\frac{v^2}{b^2}=1\quad\text{avec}\quad\begin{cases}a^2 & =\dfrac{\lambda^2-3\mu}{3A}\\[2ex] b^2 & =\dfrac{\lambda^2-3\mu}{3B}\end{cases}
+\]
+Pour avoir $a>b$, on prend $A<B$. Alors l'excentricité vaut $e=c/a=\sqrt{1-b^2/a^2}=\sqrt{1-A/B}=\boxed{\sqrt{2/3}}$.
+}
+\end{enumerate}
+}

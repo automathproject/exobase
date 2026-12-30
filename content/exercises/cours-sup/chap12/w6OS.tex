@@ -1,0 +1,28 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.52, p. 501
+\uuid{w6OS}
+\titre{Accroissements finis logarithmiques}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Théorème de Rolle et accroissements finis}
+\theme{théorème des accroissements finis, logarithme, fonction auxiliaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c}
+
+\contenu{
+\question{
+Soit une fonction $f:[a,b]\to\mathbb{R}$ continue, ne s'annulant pas sur $[a,b]$ et dérivable sur $\left]a,b\right[$. Montrer qu'il existe $c\in\left]a,b\right[$ tel que
+\[
+\frac{f(a)}{f(b)}=e^{(a-b)\frac{f'(c)}{f(c)}}
+\]
+}
+\reponse{
+Introduisons la fonction $\theta:\left\{\begin{array}{ccc}[a,b] & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \ln\left|f(x)\right|\end{array}\right.$. Comme $f$ ne s'annule pas sur $[a,b]$, $\theta$ est bien définie et continue sur $[a,b]$. Par opérations sur les
+fonctions dérivables, $\theta$ est dérivable sur $\left]a,b\right[$. On applique le théorème des accroissements finis : il existe $c\in\left]a,b\right[$ tel que
+$\theta(b)-\theta(a)=\theta'(c)(b-a)$ ce qui amène $\ln\left|f(a)\right|-\ln\left|f(b)\right|=(a-b)f'(c)/f(c)$. On obtient la formule proposée en passant à l'exponentielle :
+$\dfrac{f(a)}{f(b)}=e^{(a-b)f'(c)/f(c)}$ (on peut supprimer les valeurs absolues car $f(a)$ et $f(b)$ sont de même signe : $f$ est continue et ne s'annule pas).
+}
+}

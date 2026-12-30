@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.17, p. 1073
+\uuid{vE1X}
+\titre{Base de vecteurs unitaires deux à deux à distance 1}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace euclidien, espace normé}
+\sousChapitre{Produit scalaire, norme}
+\theme{espace euclidien, base, produit scalaire, simplexe régulier}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.espaces-prehilbertiens.a, mpsi-mp2i.espaces-prehilbertiens.b, mpsi-mp2i.espaces-prehilbertiens.d, pcsi.espaces-prehilbertiens.a, pcsi.espaces-prehilbertiens.b, pcsi.espaces-prehilbertiens.d}
+
+\contenu{
+\question{Dans un espace euclidien $E$ de dimension $n$, montrer qu'il existe une base $e=(e_1,\dots,e_n)$ formée de vecteurs unitaires vérifiant :
+\[
+\forall(i,j)\in\llbracket1,n\rrbracket^2,\quad i\neq j\Longrightarrow\left\|e_i-e_j\right\|=1
+\]
+}
+\reponse{
+On remarque que $\left\|e_i-e_j\right\|^2=1+1-2(e_i\mid e_j)$, donc on doit avoir nécessairement $(e_i\mid e_j)=\dfrac12$ pour $i\neq j$.
+
+On considère une base orthonormale $(u_i)_{1\leqslant i\leqslant n}$. On cherche les $e_i$ sous la forme $e_i=bu_i+\displaystyle\sum_{j\neq i}au_j$. Pour $i\neq j$, on a $(e_i\mid e_j)=(n-2)a^2+2ab$ et $\left\|e_i\right\|^2=(n-1)a^2+b^2$. On cherche donc à résoudre en nombres réels
+\[
+\begin{cases}(n-2)a^2+2ab=\dfrac12\\(n-1)a^2+b^2=1\end{cases}
+\]
+Par soustraction on en déduit $b^2+a^2-2ab=\dfrac12$, donc on peut prendre par exemple $b=a+\dfrac{\sqrt2}{2}$, puis $na^2+a\sqrt2+\dfrac12=1$ donc on peut prendre
+\[
+a=\frac{-\sqrt2+\sqrt{2n+2}}{2n}\quad\text{et}\quad b=a+\frac{\sqrt2}{2}.
+\]
+Ces nombres conviennent : la deuxième équation est vérifiée, et la première aussi par soustraction.
+
+Enfin, la famille obtenue est libre, donc c'est une base : si $\displaystyle\sum_{i=1}^n\lambda_ie_i=0$, en effectuant le produit scalaire avec $e_k$ on trouve $\dfrac12\lambda_k+\dfrac12\displaystyle\sum_{i=1}^n\lambda_i=0$. Donc tous les $\lambda_k$ sont égaux à $-S$ où $S=\displaystyle\sum_{i=1}^n\lambda_i$, d'où $S=-nS$, $S=0$ et tous les $\lambda_k$ sont nuls.
+}
+}

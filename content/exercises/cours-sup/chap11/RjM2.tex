@@ -1,0 +1,48 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.64, p. 457
+\uuid{RjM2}
+\titre{Borne supérieure d'une famille affine de fonctions}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : théorie}
+\theme{fonction lipschitzienne, borne supérieure, théorème des bornes}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b}
+
+\contenu{
+\texte{
+On considère des fonctions réelles $f$ et $g$ définies et continues sur $[0,1]$. On définit une fonction $\varphi$ par :
+\[
+\varphi(t)=\sup_{x\in[0,1]}\left(f(x)+tg(x)\right).
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $\varphi$ est définie sur $\mathbb{R}$.}
+\reponse{
+Soit $t\in\mathbb{R}$. Comme $f$ et $g$ sont continues sur le segment $[0,1]$, la fonction $\theta:x\longmapsto f(x)+tg(x)$ est continue sur $[0,1]$. $\theta$ est donc bornée sur $[0,1]$ et atteint
+ses bornes. On note $x_t$ un réel élément de $[0,1]$ tel que $\theta(x_t)=\displaystyle\sup_{x\in[0,1]}\theta(x)$. On a alors : $\varphi(t)=\theta(x_t)$ et $\varphi$ est définie sur
+$\mathbb{R}$.
+}
+
+\item \question{Montrer que $\varphi$ est lipschitzienne sur $\mathbb{R}$.}
+\reponse{
+La fonction $g$ est continue sur le segment $[0,1]$, posons $M=\displaystyle\sup_{x\in[0,1]}|g(x)|$. Soient $t,t'\in\mathbb{R}$. Comme $\varphi(t')\geqslant f(x_t)+t'g(x_t)$, on a :
+\[
+\varphi(t)-\varphi(t')\leqslant f(x_t)+tg(x_t)-\left(f(x_t)+t'g(x_t)\right)=(t-t')g(x_t)\leqslant M|t-t'|
+\]
+et de même, en échangeant les rôles de $t$ et de $t'$,
+\[
+\varphi(t')-\varphi(t)\leqslant(t'-t)g(x_{t'})\leqslant M|t-t'|
+\]
+Donc
+\[
+|\varphi(t)-\varphi(t')|\leqslant M|t-t'|.
+\]
+On prouve ainsi que $\varphi$ est lipschitzienne de rapport $M$.
+}
+\end{enumerate}
+}

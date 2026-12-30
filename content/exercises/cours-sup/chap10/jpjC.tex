@@ -1,0 +1,49 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.46, p. 386
+\uuid{jpjC}
+\titre{Suite définie par la moyenne de deux termes consécutifs}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suite récurrente linéaire}
+\theme{suite récurrente double, suite géométrique, somme télescopique}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a, mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g}
+
+\contenu{
+\texte{
+Soit $(a,b)\in\mathbb{R}^2$. On considère la suite $(u_n)$ donnée par :
+\[
+\begin{cases}
+u_0=a,\quad u_1=b\\
+u_{n+2}=\frac{1}{2}(u_{n+1}+u_n)
+\end{cases}
+\]
+Pour tout $n\in\mathbb{N}$, posons de plus : $v_n=u_{n+1}-u_n$.
+}
+\begin{enumerate}
+\item \question{Montrer que $(v_n)$ est une suite géométrique.}
+\reponse{
+Soit $n\in\mathbb{N}$. On a :
+$v_{n+1}=u_{n+2}-u_{n+1}=\dfrac{1}{2}(u_{n+1}+u_n)-u_{n+1}=-\dfrac{1}{2}(u_{n+1}-u_n)=-\dfrac{1}{2}v_n$. La suite $(v_n)$ est donc une suite géométrique de raison
+$-\dfrac{1}{2}$. Son premier terme est $v_0=u_1-u_0=b-a$.
+}
+
+\item \question{Calculer, en fonction de $n$, la somme $S_n=\displaystyle\sum_{k=0}^{n-1}v_k$.}
+\reponse{
+On en déduit que pour tout $n\in\mathbb{N}$, $v_n=(b-a)\left(-\dfrac{1}{2}\right)^n$. Soit $n\in\mathbb{N}^*$. On calcule :
+\[
+S_n=(b-a)\frac{1-\left(-\frac{1}{2}\right)^n}{1+\dfrac{1}{2}}=\frac{2(b-a)}{3}\left(1-\left(-\frac{1}{2}\right)^n\right).
+\]
+}
+
+\item \question{En déduire, pour tout $n\in\mathbb{N}$, $u_n$ en fonction de $n$ ainsi que la limite de $(u_n)$.}
+\reponse{
+Par télescopage, on a aussi $S_n=\displaystyle\sum_{k=0}^{n-1}v_k=u_n-u_0$ et donc $u_n=\dfrac{2(b-a)}{3}\left(1-\left(-\dfrac{1}{2}\right)^n\right)+a$. On en déduit
+que $u_n\xrightarrow[n\to+\infty]{}\boxed{\dfrac{a+2b}{3}}$.
+}
+\end{enumerate}
+}

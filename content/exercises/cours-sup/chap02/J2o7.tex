@@ -1,0 +1,56 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 2.48, p. 107
+\uuid{J2o7}
+\titre{Points alignés construits à partir de deux diamètres}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie affine euclidienne}
+\sousChapitre{Géométrie affine euclidienne du plan}
+\theme{cercle, diamètre, points alignés, paramétrage du cercle}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{ptsi.geometrie-plan.c, ptsi.geometrie-plan.d, ptsi.geometrie-plan.e}
+
+\contenu{
+\question{
+Soient $[AB]$ et $[PQ]$ deux diamètres d'un cercle $\mathscr{C}$. Par le point $A$ on mène la parallèle à $(PQ)$ qui
+rencontre au point $C$ le cercle et en $I$ la droite joignant le point $Q$ au symétrique $P'$ de $P$ par rapport à $(AB)$.
+Soit $H$ le point de rencontre de la droite $(AQ)$ et de la perpendiculaire à $(AB)$ menée par le point $I$. Montrer que les
+points $P$, $C$ et $H$ sont alignés.
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\draw[blue,thick] (0,0) circle (1);
+\draw[red,thick] (-1.866,3.232) -- (-0.866,-0.5);
+\draw[red,thick] (-1.866,-0.5) -- (0.5,0.866);
+\draw[dotted,thick] (-1.866,3.232) -- (-1.866,-0.5) -- (0.866,-0.5);
+\draw[dotted,thick] (-0.866,-0.5) -- (0.866,0.5);
+\draw[dotted,thick,green!70!black] (-1.866,3.232) -- (0.866,0.5);
+\foreach \x/\y in {-1/0,1/0,0.866/0.5,-0.866/-0.5,0.866/-0.5,0.5/0.866,-1.866/-0.5,-1.866/3.232} \draw (\x-0.05,\y) -- (\x+0.05,\y) (\x,\y-0.05) -- (\x,\y+0.05);
+\node[left] at (-1.02,0.02) {$A$};
+\node[right] at (1,-0.1) {$B$};
+\node[above] at (0.5,0.9) {$C$};
+\node[above right] at (0.82,0.45) {$P$};
+\node[below] at (0.866,-0.55) {$P'$};
+\node[below] at (-0.866,-0.55) {$Q$};
+\node[below] at (-1.866,-0.55) {$I$};
+\node[above right] at (-1.866,3.232) {$H$};
+\end{tikzpicture}
+\end{center}
+}
+\reponse{
+On choisit un repère orthonormé en sorte que $A\left|\begin{matrix}-1\\0\end{matrix}\right.$, $B\left|\begin{matrix}1\\0\end{matrix}\right.$, $P\left|\begin{matrix}\cos\theta\\\sin\theta\end{matrix}\right.$,
+$Q\left|\begin{matrix}-\cos\theta\\-\sin\theta\end{matrix}\right.$, $P'\left|\begin{matrix}\cos\theta\\-\sin\theta\end{matrix}\right.$. On cherche $C$ sous la forme
+$C=A+\lambda\overrightarrow{OP}\left|\begin{matrix}-1+\lambda\cos\theta\\\lambda\sin\theta\end{matrix}\right.$ avec $\lambda\in\mathbb{R}$. Comme $x_C^2+y_C^2=1$, on trouve
+$\lambda=2\cos\theta$ et finalement $\boxed{C\left|\begin{matrix}\cos(2\theta)\\\sin(2\theta)\end{matrix}\right.}$. On cherche ensuite les coordonnées de
+$I=A+\lambda\overrightarrow{OP}$ avec $y_I=-\sin\theta$ ce qui donne $\lambda=-1$ et $\boxed{I\left|\begin{matrix}-(1+\cos\theta)\\-\sin\theta\end{matrix}\right.}$. Cherchons
+ensuite les coordonnées de $H=A+\lambda\overrightarrow{QA}$. Puisque $x_H=x_I$, on trouve que $\lambda=\dfrac{\cos\theta}{1-\cos\theta}$ et
+ensuite $\boxed{H\left|\begin{matrix}-(1+\cos\theta)\\\dfrac{\sin\theta\cos\theta}{1-\cos\theta}\end{matrix}\right.}$. Puisque
+\[
+\overrightarrow{HC}\left|\begin{matrix}\cos\theta(2\cos\theta+1)\\\sin\theta\cos\theta\dfrac{1-2\cos\theta}{1-\cos\theta}\end{matrix}\right.\quad
+\overrightarrow{HP}\left|\begin{matrix}2\cos\theta+1\\\sin\theta\dfrac{1-2\cos\theta}{1-\cos\theta}\end{matrix}\right.
+\]
+on voit que ces deux vecteurs sont colinéaires et donc les trois points $P$, $C$, $H$ sont alignés.
+}
+}

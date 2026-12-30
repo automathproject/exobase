@@ -1,0 +1,45 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.34, p. 447
+\uuid{p2KH}
+\titre{Continuité de fonctions définies par morceaux (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : pratique}
+\theme{continuité, limite de fonction, suite, théorème des gendarmes}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b}
+
+\contenu{
+\texte{Déterminer sur quel(s) intervalle(s) les fonctions suivantes sont continues :}
+\begin{enumerate}
+\item \question{$f:\left\{\begin{array}{ccc}\mathbb{R} & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \begin{cases}\dfrac{1-x^{n+1}}{1-x} & \text{si }x\neq1\\n+1 & \text{si }x=1\end{cases}\end{array}\right.$ avec $n\in\mathbb{N}$.}
+\reponse{
+$f$ est continue sur $\mathbb{R}\setminus\{1\}$ comme quotient de fonctions polynomiales. Si $x\neq1$, $\dfrac{1-x^{n+1}}{1-x}=1+x+x^2+\ldots+x^n\xrightarrow[x\to1]{}(n+1)=f(1)$ donc $f$ est aussi
+continue en $1$. En conclusion, $f$ est continue sur $\mathbb{R}$.
+}
+
+\item \question{$f:\left\{\begin{array}{ccc}\mathbb{R} & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \begin{cases}\sin\frac{1}{x} & \text{si }x\neq0\\0 & \text{si }x=0\end{cases}\end{array}\right.$}
+\reponse{
+$f$ est continue sur $\mathbb{R}^*$ comme composée de fonctions continues. $f$ n'est par contre pas continue en $0$. Considérons la suite de terme général : $u_n=\dfrac{2}{(2n+1)\pi}$ pour
+$n\in\mathbb{N}$. Cette suite converge vers $0$ quand $n$ tend vers $+\infty$ et pourtant la suite $\left(f(u_n)\right)=\left((-1)^n\right)$ est divergente car elle admet deux suites
+extraites qui convergent vers des limites différentes.
+}
+
+\item \question{$f:\left\{\begin{array}{ccc}\mathbb{R} & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \begin{cases}x\sin\frac{1}{x} & \text{si }x\neq0\\0 & \text{si }x=0\end{cases}\end{array}\right.$}
+\reponse{
+$f$ est continue sur $\mathbb{R}^*$ comme composée et produit de fonctions continues. De plus, pour tout $x\in\mathbb{R}^*$, $-|x|\leqslant x\sin\dfrac{1}{x}\leqslant|x|$ donc par application
+du théorème des gendarmes, $f(x)\xrightarrow[x\to0]{}0=f(0)$. On en déduit que $f$ est aussi continue en $0$. En conclusion, $f$ est continue sur $\mathbb{R}$.
+}
+
+\item \question{$f:\left\{\begin{array}{ccc}\mathbb{R} & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \begin{cases}\dfrac{1-x}{1-x^2} & \text{si }x\neq1\text{ et }x\neq-1\\\frac{1}{2} & \text{si }x=1\\0 & \text{si }x=-1\end{cases}\end{array}\right.$}
+\reponse{
+$f$ est continue sur $\mathbb{R}\setminus\{-1,1\}$ comme quotient de fonctions polynomiales. Mais, si $x\in\mathbb{R}\setminus\{-1,1\}$, $f(x)=\dfrac{1}{1+x}$ et donc
+$f(x)\xrightarrow[x\to1]{}\dfrac{1}{2}=f(1)$. $f$ est donc continue en $1$. Par contre $f(x)\xrightarrow[x\to-1^+]{}+\infty$ et $f(x)\xrightarrow[x\to-1^-]{}-\infty$ donc $f$ n'est pas continue en $x=-1$. En conclusion, $f$ est
+continue sur $\mathbb{R}\setminus\{-1\}$.
+}
+\end{enumerate}
+}

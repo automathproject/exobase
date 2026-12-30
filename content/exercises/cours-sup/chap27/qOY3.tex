@@ -1,0 +1,26 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.14, p. 1071
+\uuid{qOY3}
+\titre{Produit scalaire d'évaluation en trois points}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace euclidien, espace normé}
+\sousChapitre{Produit scalaire, norme}
+\theme{produit scalaire, polynômes, base orthonormale, procédé de Schmidt}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.espaces-prehilbertiens.a, mpsi-mp2i.espaces-prehilbertiens.d, pcsi.espaces-prehilbertiens.a, pcsi.espaces-prehilbertiens.d}
+
+\contenu{
+\question{Sur l'espace des polynômes à coefficients réels de degré inférieur ou égal à $2$, $E=\mathbb{R}_2[X]$, on définit
+\[
+(P\mid Q)=P(1)Q(1)+P(0)Q(0)+P(-1)Q(-1)
+\]
+Montrer qu'il s'agit d'un produit scalaire, et trouver une base orthonormale pour ce produit scalaire.}
+\reponse{
+La seule difficulté consiste à montrer que $(\cdot\mid\cdot)$ est défini. Si un polynôme $P\in\mathbb{R}_2[X]$ vérifie $(P\mid P)=0$, alors $P(1)=P(0)=P(-1)=0$, et donc le polynôme $P$ admet trois racines distinctes. Comme $\deg(P)\leqslant2$, $P=0$.
+
+Pour trouver une base orthonormale, on utilise l'algorithme de Schmidt en redressant la base canonique $(1,X,X^2)$ de $\mathbb{R}_2[X]$. On calcule $\left\|1\right\|=\sqrt3$ et donc $\varepsilon_1=\dfrac{1}{\sqrt3}$. Ensuite, on cherche $f_2$ sous la forme $f_2=X-\lambda\varepsilon_1$ avec la condition $(\varepsilon_1\mid f_2)=0$. On trouve que $\lambda=(X\mid\varepsilon_1)=\dfrac{1+0-1}{\sqrt3}=0$, d'où $f_2=X$ et puisque $\left\|X\right\|=\sqrt2$, $\varepsilon_2=\dfrac{X}{\sqrt2}$. Ensuite, on cherche $f_3=X^2-\lambda\varepsilon_1-\mu\varepsilon_2$ avec les conditions $\lambda=(X^2\mid\varepsilon_1)=\dfrac{2}{\sqrt3}$ et $\mu=(X^2\mid\varepsilon_2)=0$ d'où $f_3=X^2-\dfrac23$. En normalisant, on trouve $\varepsilon_3=\dfrac{\sqrt3}{\sqrt2}\left(X^2-\dfrac23\right)$.
+}
+}

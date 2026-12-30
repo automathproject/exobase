@@ -1,0 +1,63 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 15.6, p. 646
+\uuid{pX4w}
+\titre{Construction du centre de courbure d'une parabole}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Courbes planes}
+\sousChapitre{Propriétés métriques : longueur, courbure,...}
+\theme{parabole, normale, centre de courbure}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{pt.fonctions-vectorielles-courbes.d}
+
+\contenu{
+\texte{On considère dans le plan ramené à un repère orthonormé $\mathcal{R}$ la parabole d'équation
+\[
+(\mathcal{P}):y^2=2px
+\]
+et un point $M$ de cette parabole, distinct du sommet. On note $N$ l'intersection de la normale en $M$ à $\mathcal{P}$ et de l'axe $(Ox)$. On note $\mathcal{D}$ la parallèle à la tangente en $M$ à la parabole passant par le point $N$, et $Q$ l'intersection de la droite $\mathcal{D}$ avec la parallèle à $(Ox)$ passant par $M$.}
+\question{Montrer que le centre de courbure $I$ à la parabole en $M$ et le point $Q$ ont même abscisse.}
+\reponse{
+Paramétrons la parabole :
+\[
+\begin{cases}x(t)=t^2/(2p)\\y(t)=t\end{cases}
+\]
+On a donc $M\left|\begin{matrix}x_M=t^2/(2p)\\y_M=t\end{matrix}\right.$, avec $t\neq0$. Le vecteur $\overrightarrow{F}\,'(t)\left|\begin{matrix}t/p\\1\end{matrix}\right.$ dirige la tangente à $\mathcal{P}$ au point $M$ et donc le vecteur $\overrightarrow{u}\left|\begin{matrix}-1\\t/p\end{matrix}\right.$ dirige la normale à la parabole au point $M$.
+
+En notant $N\left|\begin{matrix}x_N\\y_N\end{matrix}\right.$, puisque $N=M+\lambda\overrightarrow{u}$, on obtient
+\[
+\begin{cases}x_N=t^2/(2p)-\lambda\\y_N=t+\lambda t/p\end{cases}
+\]
+d'où l'on tire, comme $y_N=0$, $\lambda=-p$ et
+\[
+N\left|\begin{matrix}\dfrac{t^2+2p^2}{2p}\\[2mm]0\end{matrix}\right.
+\]
+Notons $Q\left|\begin{matrix}x_Q\\y_Q\end{matrix}\right.$. Comme $Q=N+\lambda\overrightarrow{F}\,'(t)$, on tire
+\[
+\begin{cases}x_Q=\dfrac{t^2+2p^2}{2p}+\lambda\dfrac{t}{p}\\y_Q=\lambda\end{cases}
+\]
+et puisque $y_Q=y_M=t$, on obtient $\lambda=t$ d'où
+\[
+Q\left|\begin{matrix}\dfrac{3t^2+2p^2}{2p}\\[2mm]t\end{matrix}\right.
+\]
+Notons $I\left|\begin{matrix}x_I\\y_I\end{matrix}\right.$ le centre de courbure au point $M$ à la parabole. D'après le cours, on a
+\[
+x_I=x_M-\frac{\mathrm{d}s}{\mathrm{d}\alpha}\frac{\mathrm{d}y}{\mathrm{d}s}=x_M-\frac{\mathrm{d}t}{\mathrm{d}\alpha}\frac{\mathrm{d}y}{\mathrm{d}t}=x_M-\frac{\mathrm{d}t}{\mathrm{d}\alpha}
+\]
+(puisque $\dfrac{\mathrm{d}y}{\mathrm{d}t}=1$). Comme
+\[
+\tan\alpha=\frac{\mathrm{d}y/\mathrm{d}t}{\mathrm{d}x/\mathrm{d}t}=\frac{p}{t}
+\]
+en dérivant, on tire
+\[
+\frac{\mathrm{d}\alpha}{\mathrm{d}t}=-\frac{p}{p^2+t^2}
+\]
+et donc
+\[
+x_I=\frac{t^2}{2p}+\frac{t^2+p^2}{p}=\frac{3t^2+2p^2}{2p}=x_Q
+\]
+}
+}

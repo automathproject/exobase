@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 28.21, p. 1144
+\uuid{G5HZ}
+\titre{Caractérisations des triangles semblables}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie affine dans le plan et dans l'espace}
+\sousChapitre{Propriétés des triangles}
+\theme{triangles semblables, similitude, théorème d'Al-Kashi, théorème de Thalès}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-complexes.h, pcsi.nombres-complexes.h, ptsi.nombres-complexes.h}
+
+\contenu{
+\question{On dit que deux triangles $ABC$ et $A'B'C'$ du plan euclidien sont \emph{semblables} si leurs angles (géométriques) sont deux à deux égaux, c'est-à-dire si on a, quitte à échanger le nom des sommets, $\widehat{A}=\widehat{A'}$, $\widehat{B}=\widehat{B'}$ et $\widehat{C}=\widehat{C'}$. (Remarquons qu'il suffit que deux couples d'angles soient égaux pour que ce soit le cas du troisième.) Montrer l'équivalence des propriétés suivantes :
+\begin{enumerate}
+\item les triangles $ABC$ et $A'B'C'$ sont semblables ;
+\item les triangles $ABC$ et $A'B'C'$ ont leurs côtés proportionnels ;
+\item il existe une similitude (directe ou indirecte) qui envoie $ABC$ sur $A'B'C'$ ;
+\item $AB/A'B'=AC/A'C'$ et $\widehat{A}=\widehat{A'}$.
+\end{enumerate}}
+\reponse{
+\begin{itemize}
+\item $\boxed{1\Rightarrow2}$ Supposons que les triangles $ABC$ et $A'B'C'$ sont semblables. Donc $\widehat{A}=\widehat{A'}$, $\widehat{B}=\widehat{B'}$ et $\widehat{C}=\widehat{C'}$. En effectuant une translation suivie d'une rotation et, si nécessaire, d'une réflexion d'axe $(AB)$, on peut supposer que $A=A'$, que $B'\in\left[AB\right)$ et que $C$ et $C'$ sont du même côté de $(AB)$. Comme ces transformations conservent les longueurs et les angles géométriques, on a toujours $\widehat{BAC}=\widehat{B'AC'}$, donc $C'\in\left[AC\right)$. De plus, comme $\widehat{B}=\widehat{B'}$, les droites $(B'C')$ et $(BC)$ sont parallèles. Le théorème de Thalès permet alors d'écrire que $AB'/AB=AC'/AC=B'C'/BC$ et les triangles $ABC$ et $A'B'C'$ ont leurs côtés proportionnels.
+\item $\boxed{2\Rightarrow1}$ Si les triangles $ABC$ et $A'B'C'$ ont leurs côtés proportionnels et que $k=A'B'/AB=A'C'/AC=B'C'/BC$, alors, d'après la relation d'Al-Kashi,
+\[
+\cos\widehat{A'}=\frac{A'B'^2+A'C'^2-B'C'^2}{2\,A'B'\cdot A'C'}=\frac{k^2\left(AB^2+AC^2-BC^2\right)}{2k^2\,AB\cdot AC}=\cos\widehat{A}
+\]
+et de même pour les deux autres angles. Comme la mesure de ces angles est élément de $\left]0,\pi\right[$, on en déduit qu'ils sont égaux : $\widehat{A}=\widehat{A'}$, $\widehat{B}=\widehat{B'}$ et $\widehat{C}=\widehat{C'}$.
+\item $\boxed{2\Rightarrow3}$ On suppose que $k=A'B'/AB=A'C'/AC=B'C'/BC$. On considère la composée $s$ de la translation qui envoie $A$ sur $A'$, de la rotation de centre $A'$ qui amène l'image de $B$ sur $\left[A'B'\right)$ et de l'homothétie de centre $A'$ et de rapport $k$. C'est une similitude directe de rapport $k$ telle que $s(A)=A'$ et $s(B)=B'$. Posons $C_1=s(C)$. On a $A'C_1=k\,AC=A'C'$ et $B'C_1=k\,BC=B'C'$, donc $C_1$ et $C'$ sont les points d'intersection de deux mêmes cercles de centres $A'$ et $B'$ : soit $C_1=C'$, et $s$ envoie $ABC$ sur $A'B'C'$ ; soit $C_1$ est le symétrique de $C'$ par rapport à $(A'B')$, et la composée de $s$ et de la réflexion d'axe $(A'B')$ est une similitude indirecte qui envoie $ABC$ sur $A'B'C'$.
+\item $\boxed{3\Rightarrow1}$ et $\boxed{3\Rightarrow2}$ Réciproquement, les similitudes conservent les angles géométriques et les rapports de longueurs.
+\item $\boxed{1\Rightarrow4}$ Comme $1\Rightarrow2$, il est clair que $1\Rightarrow4$ aussi.
+\item $\boxed{4\Rightarrow2}$ Supposons que $k=AB/A'B'=AC/A'C'$ et $\widehat{A}=\widehat{A'}$. Alors, grâce à la formule d'Al-Kashi,
+\[
+BC^2=AB^2+AC^2-2\,AB\cdot AC\cos\widehat{A}=k^2\left(A'B'^2+A'C'^2-2\,A'B'\cdot A'C'\cos\widehat{A'}\right)=k^2B'C'^2
+\]
+et $BC/B'C'=k$. Donc les côtés de $ABC$ et $A'B'C'$ sont proportionnels.
+\end{itemize}
+}
+}

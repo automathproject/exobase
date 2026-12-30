@@ -1,0 +1,31 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.27, p. 1075
+\uuid{6huZ}
+\titre{Projecteurs qui diminuent la norme}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace euclidien, espace normé}
+\sousChapitre{Projection, symétrie}
+\theme{projecteur orthogonal, norme, image, noyau}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.espaces-prehilbertiens.e, pcsi.espaces-prehilbertiens.e}
+
+\contenu{
+\question{Soit $E$ un espace euclidien et $p$ un projecteur. Montrer que $p$ est un projecteur orthogonal si et seulement si
+\[
+\forall x\in E,\quad\left\|p(x)\right\|\leqslant\left\|x\right\|
+\]
+}
+\reponse{
+Si $p$ est un projecteur orthogonal, alors on peut écrire $x=x_1+x_2$ avec $x_1\in\operatorname{Im}(p)$, $x_2\in\operatorname{Ker}(p)$ et donc $(x_1\mid x_2)=0$. On a alors $\left\|x\right\|^2=\left\|x_1\right\|^2+\left\|x_2\right\|^2=\left\|p(x)\right\|^2+\left\|x_2\right\|^2\geqslant\left\|p(x)\right\|^2$.
+
+Pour la réciproque, on considère $x\in\operatorname{Im} p$, $y\in\operatorname{Ker} p$, $y\neq0$, et $z=x+ty$ avec $t\in\mathbb{R}$. Alors $\left\|p(z)\right\|^2=\left\|x\right\|^2$, et $\left\|z\right\|^2=\left\|x\right\|^2+t\left(2(x\mid y)+t\left\|y\right\|^2\right)$. On a donc, par hypothèse, $\left\|p(z)\right\|^2\leqslant\left\|z\right\|^2$ soit $0\leqslant t\left(2(x\mid y)+t\left\|y\right\|^2\right)$.
+
+Supposons $(x\mid y)\neq0$. Pour $t=-\dfrac{(x\mid y)}{\left\|y\right\|^2}$, on a $2(x\mid y)+t\left\|y\right\|^2=(x\mid y)$ et donc $t\left(2(x\mid y)+t\left\|y\right\|^2\right)=-\dfrac{(x\mid y)^2}{\left\|y\right\|^2}<0$. Contradiction.
+
+Reste une seule possibilité : $(x\mid y)=0$, ceci pour tous $x\in\operatorname{Im} p$, $y\in\operatorname{Ker} p$. Donc $p$ est un projecteur orthogonal.
+}
+}

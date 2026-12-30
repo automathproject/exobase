@@ -1,0 +1,49 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.93, p. 925
+\uuid{QawI}
+\titre{Commutant d'un endomorphisme nilpotent d'indice maximal}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Morphismes particuliers}
+\theme{endomorphisme nilpotent, famille libre, commutation, base}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.d, ptsi.applications-lineaires.d, mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b, mpsi-mp2i.applications-lineaires.c, pcsi.applications-lineaires.c, ptsi.applications-lineaires.c}
+
+\contenu{
+\texte{Soit $E$ un $\mathbb{K}$-espace vectoriel de dimension $n\geqslant1$. Soit $f$ un endomorphisme nilpotent de $E$, c'est-à-dire qu'il existe $p\in\mathbb{N}^*$ tel que $f^p=0$.}
+\begin{enumerate}
+\item \question{$f$ peut-il être bijectif ?}
+\reponse{Si $f$ était bijective alors il en serait de même de $f^p$ car ce serait une composée de fonctions bijectives. Or $f^p=0$ qui n'est pas bijective donc $f$ n'est pas bijective.}
+\item \question{Prouver que $\operatorname{Ker} f\neq\{0\}$ et que $\operatorname{rg} f\leqslant n-1$.}
+\reponse{Pour un endomorphisme d'un $\mathbb{K}$-espace vectoriel de dimension finie, on a équivalence entre le fait que cet endomorphisme est bijectif, surjectif ou injectif. Comme $f$ n'est pas bijective, elle n'est à la fois ni injective et ni surjective. Il vient alors : $\operatorname{Ker} f\neq\{0\}$ et $\operatorname{rg} f\leqslant n-1$.}
+\item \texte{Soit $q$ le plus petit entier non nul tel que $f^q=0$.}
+\begin{enumerate}
+\item \question{Montrer que : $\forall k\geqslant q$, $f^k=0$.}
+\reponse{La composée de l'application nulle par une application linéaire quelconque est une application nulle !}
+\item \question{Justifier l'existence de $x_0\in E$ tel que $f^{q-1}(x_0)\neq0$.}
+\reponse{Comme $q$ est le plus petit entier non nul tel que $f^q=0$, $f^{q-1}$ n'est pas identiquement nul sur $E$ : il existe donc $x_0\in E$ tel que $f^{q-1}(x_0)\neq0$.}
+\item \question{Montrer que : $(x_0,f(x_0),\dots,f^{q-1}(x_0))$ est libre.}
+\reponse{
+Soit $\alpha_0,\dots,\alpha_{q-1}\in\mathbb{K}$ tels que
+\[
+\alpha_0x_0+\alpha_1f(x_0)+\dots+\alpha_{q-1}f^{q-1}(x_0)=0\quad(\star).
+\]
+Alors, par linéarité : $f^{q-1}\left(\alpha_0x_0+\alpha_1f(x_0)+\dots+\alpha_{q-1}f^{q-1}(x_0)\right)=0$ et : $\alpha_0f^{q-1}(x_0)+\alpha_1f^q(x_0)+\dots+\alpha_{q-1}f^{2q-2}(x_0)=0$ mais comme : $\forall k\geqslant q$, $f^k=0$, il vient $\alpha_0f^{q-1}(x_0)=0$ et donc : $\alpha_0=0$. L'égalité $(\star)$ devient alors : $\alpha_1f(x_0)+\dots+\alpha_{q-1}f^{q-1}(x_0)=0$. Appliquant $f^{q-2}$ à cette égalité, on montre de la même façon que $\alpha_1=0$. On répète ce procédé et on montre aussi que : $\alpha_2=\dots=\alpha_{q-1}=0$. La famille $(x_0,f(x_0),\dots,f^{q-1}(x_0))$ est bien libre.
+}
+\item \question{En déduire que $q\leqslant n$ puis que $f^n=0$.}
+\reponse{Une famille libre de $E$ est de cardinal au maximum la dimension de $E$. Donc $q\leqslant n$. D'après la question (a), il est alors clair que $f^n=0$.}
+\end{enumerate}
+\item \question{On suppose dans cette question que $q=n$. Trouver tous les endomorphismes $g\in\mathcal{L}(E)$ qui commutent avec $f$.}
+\indication{On montrera que $g\circ f=f\circ g$ si et seulement s'il existe $(a_0,\dots,a_{n-1})\in\mathbb{K}^n$ tels que $g=a_0\,\mathrm{id}+a_1f+\dots+a_{n-1}f^{n-1}$.}
+\reponse{
+On suppose que $g$ est un endomorphisme de $E$ qui commute avec $f$. D'après la question 3, la famille $(x_0,f(x_0),\dots,f^{n-1}(x_0))$ est libre ; elle compte $n$ vecteurs, donc c'est une base de $E$. Il existe alors $\alpha_0,\dots,\alpha_{n-1}\in\mathbb{K}$ tels que $g(x_0)=\displaystyle\sum_{k=0}^{n-1}\alpha_kf^k(x_0)$. On calcule alors l'image par $g$ des vecteurs de cette base :
+\[
+g\left(f^i(x_0)\right)=f^i(g(x_0))=\sum_{k=0}^{n-1}\alpha_kf^{i+k}(x_0)=\left(\sum_{k=0}^{n-1}\alpha_kf^k\right)\left(f^i(x_0)\right)
+\]
+et on peut alors affirmer que $g=\displaystyle\sum_{k=0}^{n-1}\alpha_kf^k$. Réciproquement, si $g$ est de cette forme, on vérifie facilement qu'elle commute avec $f$.
+}
+\end{enumerate}
+}

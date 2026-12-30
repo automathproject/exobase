@@ -1,0 +1,72 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 6.6, p. 251
+% Mise à jour : édition du 2 juillet 2013, exercice 6.6, p. 257
+\uuid{V6Mp}
+\titre{Lemniscate de Bernoulli en coordonnées paramétriques}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Courbes planes}
+\sousChapitre{Courbes paramétrées}
+\theme{courbe paramétrée, lemniscate, symétrie, tableau de variations}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{pt.fonctions-vectorielles-courbes.b, pt.fonctions-vectorielles-courbes.c}
+
+\contenu{
+\question{
+Étudier la courbe paramétrée définie par
+\[
+\begin{cases}
+x(t)=\dfrac{\sin t}{1+\cos^2t}\\[1ex]
+y(t)=\dfrac{\sin t\cos t}{1+\cos^2t}
+\end{cases}
+\]
+}
+\reponse{
+\begin{enumerate}
+\item Les fonctions $x$ et $y$ sont définies sur $\mathbb{R}$.
+\item \textbf{Restriction de l'intervalle d'étude.} $x$ et $y$ sont $2\pi$-périodiques, on travaille donc sur $[-\pi,\pi]$. De
+plus, $x(-t)=-x(t)$ et $y(-t)=-y(t)$. On peut restreindre l'intervalle d'étude à $[0,\pi]$ et on déduira la partie manquante de
+la courbe par la symétrie de centre $O$. De plus : $x(\pi-t)=x(t)$ et $y(\pi-t)=-y(t)$. La courbe admet donc comme axe de
+symétrie l'axe $(Ox)$ et on l'étudiera sur $I=\left[0,\frac{\pi}{2}\right]$.
+\item \textbf{Variations.} Soit $t\in I$. On calcule
+\[
+x'(t)=\frac{\left(3-\cos^2(t)\right)\cos(t)}{\left(1+\cos^2(t)\right)^2}\qquad y'(t)=\frac{3\cos^2(t)-1}{\left(1+\cos^2(t)\right)^2}
+\]
+Sur $I$, $x'$ est toujours positive. $y'$ est du signe de $3\cos^2(t)-1$ et, en notant $\alpha=\arccos\frac{\sqrt{3}}{3}$, est
+donc positive si $t\in[0,\alpha]$ et négative sinon. Remarquons que comme $\cos\alpha=\frac{\sqrt{3}}{3}$ et comme
+$\alpha\in\left[0,\frac{\pi}{2}\right]$, $\sin\alpha=\frac{\sqrt{6}}{3}$. On en déduit le tableau de variations suivant :
+\[
+\begin{array}{|c|ccccc|}
+\hline
+t & 0 & & \alpha & & \frac{\pi}{2}\\
+\hline
+x'(t) & \frac{1}{2} & + & + & + & 0\\
+\hline
+x(t) & 0 & \nearrow & \frac{\sqrt{6}}{4} & \nearrow & 1\\
+\hline
+y(t) & 0 & \nearrow & \frac{\sqrt{2}}{4} & \searrow & 0\\
+\hline
+y'(t) & \frac{1}{2} & + & 0 & - & -1\\
+\hline
+\end{array}
+\]
+\item \textbf{Étude des points stationnaires, des branches infinies.} La courbe ne présente ni point stationnaire, ni branche
+infinie.
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=2.5]
+\draw[->] (-1.3,0) -- (1.3,0);
+\draw[->] (0,-0.7) -- (0,0.7);
+\foreach \k in {-1,1} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\draw[red,thick,domain=0:360,samples=200,smooth] plot ({sin(\x)/(1+cos(\x)^2)},{sin(\x)*cos(\x)/(1+cos(\x)^2)});
+\draw[<->,blue,thick] (0.36,0.3536) -- (0.86,0.3536);
+\draw[<->,blue,thick] (1,-0.25) -- (1,0.25);
+\draw[<->,blue,thick] (-0.18,-0.18) -- (0.18,0.18);
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+
+Cette courbe s'appelle une \emph{lemniscate de Bernoulli}.
+}
+}

@@ -1,0 +1,52 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.81, p. 569
+\uuid{Ofx7}
+\titre{Étude de l'intégrale d'une gaussienne entre x et 4x}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{théorème fondamental de l'analyse, intégrale, étude de fonction}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d}
+
+\contenu{
+\texte{On considère la fonction $f$ donnée par $f(x)=\displaystyle\int_x^{4x}e^{-t^2}\,\mathrm{d}t$.}
+\begin{enumerate}
+\item \question{Déterminer l'ensemble de définition de $f$.}
+\reponse{
+La fonction $\varphi:t\longmapsto e^{-t^2}$ est continue sur $\mathbb{R}$. D'après le théorème fondamental de l'analyse, on peut affirmer qu'elle admet une primitive $F$ sur $\mathbb{R}$.
+$\varphi$ étant de classe $\mathcal{C}^\infty$, il en est de même de $F$ et pour tout $x\in\mathbb{R}$, $f(x)=F(4x)-F(x)$ : $f$ est définie sur $\mathbb{R}$.
+}
+
+\item \question{Montrer que $f$ est impaire.}
+\reponse{Soit $x\in\mathbb{R}$. En posant $u=-t$, $f(-x)=\displaystyle\int_{-x}^{-4x}e^{-t^2}\,\mathrm{d}t=-\displaystyle\int_x^{4x}e^{-u^2}\,\mathrm{d}u=-f(x)$. $f$ est donc impaire.}
+
+\item \question{Déterminer la dérivée de $f$ et en déduire ses variations.}
+\reponse{
+D'après la première question, pour tout $x\in\mathbb{R}$, $f'(x)=4\varphi(4x)-\varphi(x)=4e^{-16x^2}-e^{-x^2}$. On vérifie facilement que $f'(x)=0$ si et seulement si
+$x=\pm\sqrt{\dfrac{2\ln2}{15}}$, qu'elle est positive entre ces deux valeurs et négative ailleurs. On en déduit que $f$ est décroissante sur $\left]-\infty,-\sqrt{\dfrac{2\ln2}{15}}\right]$,
+croissante sur $\left[-\sqrt{\dfrac{2\ln2}{15}},\sqrt{\dfrac{2\ln2}{15}}\right]$ et décroissante à nouveau sur $\left[\sqrt{\dfrac{2\ln2}{15}},+\infty\right[$.
+}
+
+\item \question{Déterminer les limites de $f$ aux bornes de son domaine.}
+\reponse{
+$\varphi$ étant décroissante sur $\mathbb{R}_+$, pour tout $x>0$, et tout $t\in[x,4x]$, on a $0\leqslant e^{-t^2}\leqslant e^{-x^2}$ et
+$0\leqslant f(x)\leqslant\displaystyle\int_x^{4x}e^{-x^2}\,\mathrm{d}t=3xe^{-x^2}\xrightarrow[x\to+\infty]{}0$ donc, d'après le théorème des gendarmes, $f(x)\xrightarrow[x\to+\infty]{}0$. Par symétrie, on a aussi : $f(x)\xrightarrow[x\to-\infty]{}0$.
+\begin{center}
+\begin{tikzpicture}[>=latex,xscale=1.6,yscale=4]
+\draw[->] (-3.2,0) -- (3.2,0);
+\draw[->] (0,-0.7) -- (0,0.7);
+\foreach \k in {-3,-2,-1,1,2,3} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {0.5} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick] plot[smooth] coordinates {(-3.000,-0.000) (-2.950,-0.000) (-2.900,-0.000) (-2.850,-0.000) (-2.800,-0.000) (-2.750,-0.000) (-2.700,-0.000) (-2.650,-0.000) (-2.600,-0.000) (-2.550,-0.000) (-2.500,-0.000) (-2.450,-0.000) (-2.400,-0.001) (-2.350,-0.001) (-2.300,-0.001) (-2.250,-0.001) (-2.200,-0.002) (-2.150,-0.002) (-2.100,-0.003) (-2.050,-0.003) (-2.000,-0.004) (-1.950,-0.005) (-1.900,-0.006) (-1.850,-0.008) (-1.800,-0.010) (-1.750,-0.012) (-1.700,-0.014) (-1.650,-0.017) (-1.600,-0.021) (-1.550,-0.025) (-1.500,-0.030) (-1.450,-0.036) (-1.400,-0.042) (-1.350,-0.050) (-1.300,-0.058) (-1.250,-0.068) (-1.200,-0.079) (-1.150,-0.092) (-1.100,-0.106) (-1.050,-0.122) (-1.000,-0.139) (-0.950,-0.159) (-0.900,-0.180) (-0.850,-0.203) (-0.800,-0.229) (-0.750,-0.256) (-0.700,-0.285) (-0.650,-0.317) (-0.600,-0.350) (-0.550,-0.385) (-0.500,-0.421) (-0.450,-0.455) (-0.400,-0.486) (-0.350,-0.508) (-0.300,-0.516) (-0.250,-0.502) (-0.200,-0.460) (-0.150,-0.386) (-0.100,-0.280) (-0.050,-0.147) (0.000,0.000) (0.050,0.147) (0.100,0.280) (0.150,0.386) (0.200,0.460) (0.250,0.502) (0.300,0.516) (0.350,0.508) (0.400,0.486) (0.450,0.455) (0.500,0.421) (0.550,0.385) (0.600,0.350) (0.650,0.317) (0.700,0.285) (0.750,0.256) (0.800,0.229) (0.850,0.203) (0.900,0.180) (0.950,0.159) (1.000,0.139) (1.050,0.122) (1.100,0.106) (1.150,0.092) (1.200,0.079) (1.250,0.068) (1.300,0.058) (1.350,0.050) (1.400,0.042) (1.450,0.036) (1.500,0.030) (1.550,0.025) (1.600,0.021) (1.650,0.017) (1.700,0.014) (1.750,0.012) (1.800,0.010) (1.850,0.008) (1.900,0.006) (1.950,0.005) (2.000,0.004) (2.050,0.003) (2.100,0.003) (2.150,0.002) (2.200,0.002) (2.250,0.001) (2.300,0.001) (2.350,0.001) (2.400,0.001) (2.450,0.000) (2.500,0.000) (2.550,0.000) (2.600,0.000) (2.650,0.000) (2.700,0.000) (2.750,0.000) (2.800,0.000) (2.850,0.000) (2.900,0.000) (2.950,0.000) (3.000,0.000)};
+\draw[dotted] (0.304,0) -- (0.304,0.516);
+\draw[dotted] (-0.304,0) -- (-0.304,-0.516);
+\end{tikzpicture}
+\end{center}
+}
+\end{enumerate}
+}

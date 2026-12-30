@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 28.4, p. 1096
+% Mise à jour : édition du 2 juillet 2013, exercice 28.14, p. 1140
+\uuid{ANZG}
+\titre{Reconnaître un déplacement de l'espace}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Géométrie affine euclidienne}
+\sousChapitre{Géométrie affine euclidienne de l'espace}
+\theme{application affine, déplacement, rotation, vissage}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+
+\contenu{
+\question{Reconnaître l'application affine $f$ donnée par
+\[
+\begin{cases}X=-z+1\\Y=-x\\Z=y-2\end{cases}
+\]
+}
+\reponse{
+L'application $f$ est bien affine car elle est de la forme $AX+B$ avec $A=\begin{pmatrix}0&0&-1\\-1&0&0\\0&1&0\end{pmatrix}$ et $B=\begin{pmatrix}1\\0\\-2\end{pmatrix}$. Quand on recherche ses points fixes, on aboutit à un système incompatible donc $f$ n'a pas de point fixe. Comme $A{}^t\!A={}^t\!AA=I_3$ et que $\det(A)=1$, $A\in\mathrm{O}_3^+(\mathbb{R})$ et $f$ est un déplacement de l'espace. Comme la partie linéaire de $f$ n'est pas l'identité et que $f$ n'a pas de point fixe, c'est un vissage.
+
+On cherche l'axe de la rotation vectorielle. Il faut résoudre $AX=X$ et le sous-espace solution est $\operatorname{Vect}\left(\overrightarrow{d}\right)$ où $\overrightarrow{d}=\dfrac{\sqrt3}{3}(-1,1,1)$ est unitaire. Le vecteur $\overrightarrow{\varepsilon_1}=\dfrac{\sqrt2}{2}(1,1,0)$ est unitaire et orthogonal à $\overrightarrow{d}$. Si $\theta$ est l'angle de la rotation, on sait que
+\[
+\begin{cases}\cos\theta=\dfrac{\operatorname{Tr}(A)-1}{2}\\[2mm]\sin\theta=\det\left(\overrightarrow{\varepsilon_1},\overrightarrow{f}\left(\overrightarrow{\varepsilon_1}\right),\overrightarrow{d}\right)\end{cases}
+\]
+donc $\cos\theta=-\dfrac{1}{2}$ et $\sin\theta=-\dfrac{\sqrt3}{2}$, c'est-à-dire $\theta=-\dfrac{2\pi}{3}$.
+
+On recherche maintenant l'axe $\Delta$ du vissage. On sait qu'il est dirigé par $\overrightarrow{d}$. Un point $M$ de l'espace est élément de $\Delta$ si et seulement si le vecteur $\overrightarrow{Mf(M)}$ est colinéaire à $(-1,1,1)$, ce qui amène le système :
+\[
+\begin{cases}x+z-1=\lambda\\-x-y=\lambda\\y-z-2=\lambda\end{cases}
+\]
+On somme ces trois équations et on trouve $\lambda=-1$. On en déduit le vecteur du vissage, qui est $\overrightarrow{u}=(1,-1,-1)$, ainsi qu'un système d'équations cartésiennes de $\Delta$ : $\begin{cases}x+y=1\\y-z=1\end{cases}$ puis une équation paramétrée :
+\[
+\begin{cases}x=t\\y=1-t\\z=-t\end{cases}\qquad t\in\mathbb{R}.
+\]
+Finalement, $f=t_{\overrightarrow{u}}\circ r_{\Delta,-2\pi/3}$, où $\Delta$ est orienté par $\overrightarrow{d}$.
+}
+}

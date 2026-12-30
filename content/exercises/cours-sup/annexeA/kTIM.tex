@@ -1,0 +1,31 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice A1.11, p. 1127
+\uuid{kTIM}
+\titre{Fonctions uniformément continues et fonctions lipschitziennes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : théorie}
+\theme{fonction lipschitzienne, continuité uniforme, quantificateurs, contre-exemple}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a, pcsi.raisonnement-vocabulaire-ensembliste.a, ptsi.raisonnement-vocabulaire-ensembliste.a, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c}
+
+\contenu{
+\question{Quels sont les liens entre les notions suivantes : « $f$ est uniformément continue sur $I$ » et « $f$ est lipschitzienne sur $I$ » ?}
+\reponse{
+On a les implications :
+\[
+f\text{ lipschitzienne}\Longrightarrow f\text{ uniformément continue}\Longrightarrow f\text{ continue}
+\]
+et aucune des implications réciproques n'est vraie en général.
+
+Montrons que $f$ lipschitzienne entraîne $f$ uniformément continue. Soit $\varepsilon>0$. Puisque $f$ est lipschitzienne, il existe $k>0$ tel que $\forall(x,y)\in I^2$, $|f(x)-f(y)|\leqslant k|x-y|$. Posons $\alpha=\varepsilon/k$. Soit $(x,y)\in I^2$ tels que $|x-y|\leqslant\alpha$. Alors $|f(x)-f(y)|\leqslant k|x-y|\leqslant k\alpha\leqslant\varepsilon$.
+
+Montrons que l'implication réciproque est fausse en général. Dire que $f$ est lipschitzienne revient à dire qu'il existe $k>0$ tel que $\forall x,y\in I$, $x\neq y$, $\left|\dfrac{f(x)-f(y)}{x-y}\right|\leqslant k$ : les pentes de toutes les cordes sont bornées. Considérons la fonction $f:[0,1]\to\mathbb{R}$ définie par $f(x)=\sqrt x$. Elle est continue sur le segment $[0,1]$, donc uniformément continue d'après le théorème de Heine. Vérifions qu'elle n'est pas lipschitzienne. Par l'absurde, s'il existait $k>0$ tel que $\forall(x,y)\in[0,1]^2$, $|f(x)-f(y)|\leqslant k|x-y|$, on aurait pour tout entier $n\geqslant2$, $f(2/n)-f(1/n)\leqslant k/n$, c'est-à-dire $(\sqrt2-1)\sqrt n\leqslant k$ ce qui est faux pour $n$ assez grand.
+
+Enfin, la fonction $x\longmapsto x^2$ est continue sur $[0,+\infty[$ mais n'y est pas uniformément continue : pour tout $\alpha>0$, avec $x=1/\alpha$ et $y=1/\alpha+\alpha$, on a $|x-y|=\alpha$ et $|x^2-y^2|=2+\alpha^2\geqslant1$.
+}
+}

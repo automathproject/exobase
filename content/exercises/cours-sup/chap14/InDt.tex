@@ -1,0 +1,78 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.3, p. 598
+% Mise à jour : édition du 2 juillet 2013, exercice 14.3, p. 616
+\uuid{InDt}
+\titre{Calculs de développements limités en 0 (1)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Calculs}
+\theme{développement limité, produit, primitivation, composition}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b}
+
+\contenu{
+\texte{Déterminer les développements limités des fonctions suivantes en $x_0=0$ à l'ordre indiqué :}
+\begin{enumerate}
+\item \question{$\sin x\cos x$ à l'ordre $5$}
+\reponse{
+Par produit de développements limités :
+\[
+\begin{aligned}
+\sin x\cos x&=\left(x-\frac{x^3}{3!}+\frac{x^5}{5!}\right)\left(1-\frac{x^2}{2!}+\frac{x^4}{4!}\right)+\underset{x\to0}{o}\left(x^5\right)\\
+&=\boxed{x-\frac{2}{3}x^3+\frac{2}{15}x^5+\underset{x\to0}{o}\left(x^5\right)}
+\end{aligned}
+\]
+On retrouve ce résultat en écrivant $\sin x\cos x=\dfrac{1}{2}\sin(2x)$.
+}
+
+\item \question{$(1+x)^{-\frac{1}{2}}$ à l'ordre $3$}
+\reponse{
+Appliquant les formules usuelles :
+\[
+(1+x)^{-\frac{1}{2}}=\boxed{1-\frac{1}{2}x+\frac{3}{8}x^2-\frac{5}{16}x^3+\underset{x\to0}{o}\left(x^3\right)}
+\]
+}
+
+\item \question{$\arctan x$ à l'ordre $5$}
+\reponse{
+Utilisant les formules usuelles, on a : $\dfrac{1}{1+x^2}=1-x^2+x^4+\underset{x\to0}{o}\left(x^4\right)$ et donc par primitivation :
+\[
+\boxed{\arctan x=x-\frac{1}{3}x^3+\frac{1}{5}x^5+\underset{x\to0}{o}\left(x^5\right)}
+\]
+}
+
+\item \question{$\operatorname{sh} x\cos x$ à l'ordre $5$}
+\reponse{
+Par produit de développements limités :
+\[
+\begin{aligned}
+\operatorname{sh} x\cos x&=\left(x+\frac{x^3}{3!}+\frac{x^5}{5!}\right)\left(1-\frac{x^2}{2!}+\frac{x^4}{4!}\right)+\underset{x\to0}{o}\left(x^5\right)\\
+&=\boxed{x-\frac{1}{3}x^3-\frac{1}{30}x^5+\underset{x\to0}{o}\left(x^5\right)}
+\end{aligned}
+\]
+}
+
+\item \question{$e^x\sqrt{1-x}$ à l'ordre $4$}
+\reponse{
+Par produit de développements limités :
+\[
+\begin{aligned}
+e^x\sqrt{1-x}&=\left(1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\frac{x^4}{4!}\right)\left(1-\frac{x}{2}-\frac{x^2}{8}-\frac{x^3}{16}-\frac{5x^4}{128}\right)+\underset{x\to0}{o}\left(x^4\right)\\
+&=\boxed{1+\frac{x}{2}-\frac{x^2}{8}-\frac{13x^3}{48}-\frac{79x^4}{384}+\underset{x\to0}{o}\left(x^4\right)}
+\end{aligned}
+\]
+}
+
+\item \question{$e^{\sin x}$ à l'ordre $5$}
+\reponse{
+Par composition de développements limités :
+\[
+\boxed{e^{\sin x}=1+x+\frac{1}{2}x^2-\frac{1}{8}x^4-\frac{1}{15}x^5+\underset{x\to0}{o}\left(x^5\right)}
+\]
+}
+\end{enumerate}
+}

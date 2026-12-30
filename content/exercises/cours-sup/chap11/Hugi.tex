@@ -1,0 +1,58 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.41, p. 450
+\uuid{Hugi}
+\titre{Limite de f(x)/x à partir de f(2x) − f(x)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Limite de fonctions}
+\theme{limite de fonction, définition de la limite, somme géométrique, continuité}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a}
+
+\contenu{
+\question{
+Soit $f:\left[0,+\infty\right[\to\mathbb{R}$ une fonction continue en $0$ telle que $f(0)=0$ et $\displaystyle\lim_{x\to0}\frac{f(2x)-f(x)}{x}=0$. Montrer que $\displaystyle\lim_{x\to0}\frac{f(x)}{x}=0$.
+}
+\indication{
+Une des hypothèses fait intervenir $f(2x)$ et $f(x)$. On cherche à obtenir un résultat sur $f(x)$ seulement. Écrire la définition de la limite : il existe $\alpha>0$ tel que pour tout
+$x\in\left]0,\alpha\right]$, … Remarquer que $\dfrac{x}{2}\leqslant\alpha$ et donc
+$-\varepsilon\dfrac{x}{2}\leqslant f(x)-f\left(\dfrac{x}{2}\right)\leqslant\varepsilon\dfrac{x}{2}$. Écrire ce que l'on obtient avec $\dfrac{x}{4}$, …, $\dfrac{x}{2^p}$. Si on additionne ces
+inégalités et on fait tendre $p$ vers $+\infty$, qu'obtient-on ?
+}
+\reponse{
+Soit $\varepsilon>0$. Puisque $\dfrac{f(2x)-f(x)}{x}\xrightarrow[x\to0]{}0$, il existe $\alpha>0$ tel que
+\[
+\forall x\in\left]0,\alpha\right],\quad-\varepsilon\leqslant\frac{f(2x)-f(x)}{x}\leqslant\varepsilon
+\]
+Soit alors $x\in\left]0,\alpha\right]$. Soit $p\in\mathbb{N}^*$. Puisque $\dfrac{x}{2}$, $\dfrac{x}{2^2}$, …, $\dfrac{x}{2^p}\in\left]0,\alpha\right]$, on a la série d'inégalités suivantes :
+\[
+\begin{aligned}
+-\varepsilon\frac{x}{2} & \leqslant f(x)-f\left(\frac{x}{2}\right)\leqslant\varepsilon\frac{x}{2}\\
+-\varepsilon\frac{x}{2^2} & \leqslant f\left(\frac{x}{2}\right)-f\left(\frac{x}{2^2}\right)\leqslant\varepsilon\frac{x}{2^2}\\
+& \ \ \vdots\\
+-\varepsilon\frac{x}{2^p} & \leqslant f\left(\frac{x}{2^{p-1}}\right)-f\left(\frac{x}{2^p}\right)\leqslant\varepsilon\frac{x}{2^p}
+\end{aligned}
+\]
+En sommant ces inégalités, on trouve que :
+\[
+-\varepsilon\frac{x}{2}\left(1+\frac{1}{2}+\cdots+\frac{1}{2^{p-1}}\right)\leqslant f(x)-f\left(\frac{x}{2^p}\right)\leqslant\varepsilon\frac{x}{2}\left(1+\frac{1}{2}+\cdots+\frac{1}{2^{p-1}}\right)
+\]
+On calcule alors la somme géométrique
+\[
+1+\frac{1}{2}+\cdots+\frac{1}{2^{p-1}}=\frac{1-\dfrac{1}{2^p}}{1-\dfrac{1}{2}}=2\left(1-\frac{1}{2^p}\right)
+\]
+On a donc montré que pour tout $p\in\mathbb{N}^*$,
+\[
+-\varepsilon x\left(1-\frac{1}{2^p}\right)\leqslant f(x)-f\left(\frac{x}{2^p}\right)\leqslant\varepsilon x\left(1-\frac{1}{2^p}\right)
+\]
+Comme ces inégalités sont valables quel que soit $p$, on peut passer à la limite lorsque $x$ est fixé et $p\to+\infty$. Puisque $\dfrac{1}{2^p}\xrightarrow[p\to+\infty]{}0$ et que $f$ est continue en $0$,
+$f\left(\dfrac{x}{2^p}\right)\xrightarrow[p\to+\infty]{}f(0)=0$. On obtient donc que
+\[
+-\varepsilon x\leqslant f(x)\leqslant\varepsilon x\Longrightarrow\left|\frac{f(x)}{x}\right|\leqslant\varepsilon
+\]
+On a bien montré que $\dfrac{f(x)}{x}\xrightarrow[x\to0]{}0$.
+}
+}

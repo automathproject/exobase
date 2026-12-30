@@ -1,0 +1,47 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.19, p. 441
+\uuid{cdox}
+\titre{Limites à l'aide d'équivalents (1)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Fonctions équivalentes, fonctions négligeables}
+\theme{équivalent, limite de fonction, fonctions usuelles}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\texte{Déterminer lorsqu'elles existent les limites des fonctions suivantes en le nombre indiqué :}
+\begin{enumerate}
+\item \question{$f(x)=\dfrac{\tan x-\sin3x}{\ln(1+x)}$ en $x=0$.}
+\reponse{
+$f(x)=\dfrac{\tan x-\sin3x}{\ln(1+x)}\underset{x\to0}{\sim}\dfrac{\tan x-\sin3x}{x}$ et $\dfrac{\tan x}{x}\xrightarrow[x\to0]{}1$, $\dfrac{\sin3x}{x}\xrightarrow[x\to0]{}3$. Donc $f(x)\xrightarrow[x\to0]{}\boxed{-2}$.
+}
+
+\item \question{$f(x)=\dfrac{\operatorname{ch} x-1}{\arcsin^2x}$ en $x=0$.}
+\reponse{$f(x)=\dfrac{\operatorname{ch} x-1}{\arcsin^2x}\underset{x\to0}{\sim}\dfrac{x^2}{2x^2}=\dfrac{1}{2}$ donc $f(x)\xrightarrow[x\to0]{}\boxed{\dfrac{1}{2}}$.}
+
+\item \question{$f(x)=\dfrac{2x+\sin3x}{x\sin x}$ en $x=0^+$.}
+\reponse{
+On a : $\dfrac{2x}{x\sin x}\underset{x\to0^+}{\sim}\dfrac{2x}{x^2}=\dfrac{2}{x}\xrightarrow[x\to0^+]{}+\infty$ et $\dfrac{\sin3x}{x\sin x}\underset{x\to0^+}{\sim}\dfrac{3x}{x^2}=\dfrac{3}{x}\xrightarrow[x\to0^+]{}+\infty$ donc
+$f(x)\xrightarrow[x\to0^+]{}\boxed{+\infty}$.
+}
+
+\item \question{$f(x)=\dfrac{2\tan x+\operatorname{sh}5x}{\sin^3x}$ en $x=0$.}
+\reponse{
+On a : $\dfrac{2\tan x}{\sin^3x}\underset{x\to0}{\sim}\dfrac{2}{x^2}\xrightarrow[x\to0]{}+\infty$ et $\dfrac{\operatorname{sh}5x}{\sin^3x}\underset{x\to0}{\sim}\dfrac{5}{x^2}\xrightarrow[x\to0]{}+\infty$ donc $f(x)\xrightarrow[x\to0]{}\boxed{+\infty}$.
+}
+
+\item \question{$f(x)=\dfrac{\ln(x)}{\sqrt{x}-1}$ en $x=1$.}
+\reponse{
+En posant $X=x-1$, $f(x)=\dfrac{\ln(x)}{\sqrt{x}-1}=\dfrac{\ln(1+X)}{\sqrt{1+X}-1}\underset{X\to0}{\sim}\dfrac{X}{\frac{X}{2}}=2$ donc $f(x)\xrightarrow[x\to1]{}\boxed{2}$.
+}
+
+\item \question{$f(x)=\ln\left(\sqrt{1+x}\right)-\dfrac{\arccos x-\frac{\pi}{2}}{\operatorname{sh} x}$ en $x=0$.}
+\reponse{
+$\dfrac{\arccos x-\frac{\pi}{2}}{\operatorname{sh} x}\underset{x\to0}{\sim}\dfrac{-x}{x}=-1$. De plus : $\ln\left(\sqrt{1+x}\right)=\dfrac{1}{2}\ln(1+x)\underset{x\to0}{\sim}\dfrac{x}{2}\xrightarrow[x\to0]{}0$ donc $f(x)\xrightarrow[x\to0]{}\boxed{1}$.
+}
+\end{enumerate}
+}

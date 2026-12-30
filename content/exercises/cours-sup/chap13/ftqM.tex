@@ -1,0 +1,29 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.76, p. 567
+\uuid{ftqM}
+\titre{Zéro de la dérivée d'une fonction égale à sa moyenne en 1}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{théorème fondamental de l'analyse, théorème de Rolle}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d, mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c}
+
+\contenu{
+\question{
+Soit une fonction $f$ continue sur $[0,1]$, dérivable sur $\left]0,1\right[$, à valeurs dans $\mathbb{R}$ telle que $f(1)=\displaystyle\int_0^1f(t)\,\mathrm{d}t$. Montrer qu'il existe un réel
+$c\in\left]0,1\right[$ tel que $f'(c)=0$.
+}
+\reponse{
+Considérons la fonction
+\[
+F:\left\{\begin{array}{ccc}[0,1] & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \displaystyle\int_0^x\left[f(t)-f(1)\right]\,\mathrm{d}t\end{array}\right.
+\]
+Comme $f$ est continue sur $[0,1]$, $F$ est bien définie d'après le théorème fondamental. Pour tout $x\in[0,1]$, $F(x)=\displaystyle\int_0^xf(t)\,\mathrm{d}t-xf(1)$ et donc $F(0)=0=F(1)$. Donc d'après le
+théorème de Rolle, il existe $\alpha\in\left]0,1\right[$ tel que $F'(\alpha)=0$, mais puisque $\forall x\in\left]0,1\right[$, $F'(x)=f(x)-f(1)$, on en déduit que $f(\alpha)=f(1)$. Alors en
+appliquant le théorème de Rolle à $f$ sur le segment $[\alpha,1]$, il existe $c\in\left]\alpha,1\right[$ tel que $f'(c)=0$.
+}
+}

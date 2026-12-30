@@ -1,0 +1,46 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.35, p. 820
+\uuid{RIWH}
+\titre{Intégrale d'une fraction rationnelle à deux pôles triples}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Fraction rationnelle}
+\theme{intégrale, fraction rationnelle, pôle triple, développement limité}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f, mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d}
+
+\contenu{
+\question{Calculer $\displaystyle\int_3^x\frac{at+5}{(t-1)^3(t-2)^3}\,\mathrm{d}t$ pour $x>2$, où $a\in\mathbb{R}$.}
+\reponse{
+On pose $h=t-1$. La fraction devient $\dfrac{a+5+ah}{h^3(h-1)^3}$. $(h-1)^3=-1+3h-3h^2+o(h^2)$, $\dfrac{1}{(h-1)^3}=-1-3h-6h^2+o(h^2)$,
+\[
+\begin{aligned}
+\frac{a+5+ah}{(h-1)^3}&=-\left(a+5+(3a+15+a)h+(6a+30+3a)h^2\right)+o(h^2)\\
+&=-\left(a+5+(4a+15)h+(9a+30)h^2\right)+o(h^2).
+\end{aligned}
+\]
+Donc la partie polaire relative au pôle $1$ s'écrit : $-\dfrac{a+5}{(t-1)^3}-\dfrac{4a+15}{(t-1)^2}-\dfrac{9a+30}{t-1}$.
+
+On pose $h=t-2$. La fraction devient $\dfrac{2a+5+ah}{h^3(h+1)^3}$. $\dfrac{1}{(h+1)^3}=1-3h+6h^2+o(h^2)$,
+\[
+\begin{aligned}
+\frac{2a+5+ah}{(h+1)^3}&=2a+5+(-6a-15+a)h+(12a+30-3a)h^2+o(h^2)\\
+&=2a+5-(5a+15)h+(9a+30)h^2+o(h^2).
+\end{aligned}
+\]
+Donc la partie polaire relative au pôle $2$ s'écrit : $\dfrac{2a+5}{(t-2)^3}-\dfrac{5a+15}{(t-2)^2}+\dfrac{9a+30}{t-2}$.
+
+Sur $]2,+\infty[$, une primitive de la fraction est donc
+\[
+G(t)=\frac{a+5}{2(t-1)^2}+\frac{4a+15}{t-1}-\frac{2a+5}{2(t-2)^2}+\frac{5a+15}{t-2}+(9a+30)\ln\left(\frac{t-2}{t-1}\right).
+\]
+Comme $G(3)=\dfrac{a+5}{8}+\dfrac{4a+15}{2}-\dfrac{2a+5}{2}+5a+15-(9a+30)\ln2=\dfrac{49a+165}{8}-(9a+30)\ln2$, l'intégrale cherchée égale
+\[
+\frac{a+5}{2(x-1)^2}+\frac{4a+15}{x-1}-\frac{2a+5}{2(x-2)^2}+\frac{5a+15}{x-2}+(9a+30)\ln\left(\frac{2(x-2)}{x-1}\right)-\frac{49a+165}{8}.
+\]
+}
+}

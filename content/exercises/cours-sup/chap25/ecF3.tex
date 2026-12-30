@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.55, p. 989
+\uuid{ecF3}
+\titre{Matrice de 1 à diagonale nulle : puissances et inverse}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{puissances d'une matrice, formule du binôme, rang d'une matrice, matrice inversible}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.a, mpsi-mp2i.calcul-matriciel-systemes.e, pcsi.calcul-matriciel-systemes-lineaires.a, pcsi.calcul-matriciel-systemes-lineaires.d, ptsi.calcul-matriciel-systemes-lineaires.a, ptsi.calcul-matriciel-systemes-lineaires.d, mpsi-mp2i.matrices-applications-lineaires.b, pcsi.matrices-applications-lineaires.b, ptsi.matrices-applications-lineaires.b}
+
+\contenu{
+\begin{enumerate}
+\item \question{Soit la matrice $H=(h_{ij})\in\mathcal{M}_n(\mathbb{R})$ avec $h_{ij}=1$. Calculer $H^k$.}
+\reponse{On montre par récurrence que $H^k=n^{k-1}H$ pour $k\geqslant1$ et $H^0=I$.}
+\item \question{En déduire les puissances de la matrice $A=(a_{ij})$ où $a_{ij}=1-\delta_{ij}$.}
+\reponse{
+$A=H-I$. En utilisant la formule du binôme,
+\[
+A^p=(-1)^pI+\frac1n\left(\sum_{k=1}^p\binom{p}{k}n^k(-1)^{p-k}\right)H=(-1)^pI+\frac{(n-1)^p-(-1)^p}{n}H
+\]
+}
+\item \question{Montrer que, si $n\geqslant2$, la matrice $A$ est inversible en calculant son rang.}
+\reponse{Par les opérations $C_2\leftarrow C_2-C_1,\dots,C_n\leftarrow C_n-C_1$, puis en ajoutant toutes les colonnes de la matrice obtenue à la première, $A$ a même rang que la matrice triangulaire supérieure avec pour éléments $(n-1),-1,\dots,-1$ sur la diagonale. Par conséquent, pour $n\geqslant2$, le rang de $A$ vaut $n$ et donc $A$ est inversible.}
+\item \question{Trouver, si $n\geqslant2$, l'inverse de la matrice $A$ (on le cherchera sous la forme $aI+bH$).}
+\reponse{
+En calculant
+\[
+(aI+bH)(H-I)=-aI+(a+(n-1)b)H
+\]
+il suffit de prendre $a=-1$ et $b=\dfrac{1}{n-1}$. Par conséquent, $A$ est inversible et
+\[
+A^{-1}=\frac{1}{n-1}H-I
+\]
+}
+\end{enumerate}
+}

@@ -1,0 +1,61 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.52, p. 733
+\uuid{BP1W}
+\titre{Construction de l'anneau Z[√2]}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Anneau}
+\theme{anneau, sous-anneau, racine carrée de 2}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.structures-algebriques.c}
+
+\contenu{
+\texte{On désigne par $\mathbb{Z}\left[\sqrt{2}\right]$ l'ensemble $\mathbb{Z}\times\mathbb{Z}$ muni des deux lois :
+\[
+\left(a,a'\right)+\left(b,b'\right)=\left(a+b,a'+b'\right)\quad\left(a,a'\right)\times\left(b,b'\right)=\left(ab+2a'b',ab'+a'b\right)
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $\mathbb{Z}\left[\sqrt{2}\right]$ est un anneau commutatif. Quel est l'élément neutre pour $\times$ ?}
+\reponse{
+La clé de la solution réside dans la notation $\mathbb{Z}\left[\sqrt{2}\right]$. Soit $A=\left\{x\in\mathbb{R}\mid\exists(a,b)\in\mathbb{Z}^2,\ x=a+b\sqrt{2}\right\}$. On a l'unicité de la notation $x=a+b\sqrt{2}$ pour $x\in A$ et $(a,b)\in\mathbb{Z}^2$ puisque $\sqrt{2}\notin\mathbb{Q}$. Donc $\Phi:x=a+b\sqrt{2}\in A\longmapsto(a,b)\in\mathbb{Z}\left[\sqrt{2}\right]$ est une bijection qui vérifie $\Phi\left(z+z'\right)=\Phi(z)+\Phi\left(z'\right)$ et $\Phi\left(zz'\right)=\Phi(z)\times\Phi\left(z'\right)$. Donnons une démonstration indépendante de cette remarque.
+
+$\left(\mathbb{Z}^2,+\right)$ est un groupe abélien. Vérifions que la loi $\times$ est associative. Elle est interne, c'est évident, et commutative. On a
+\[
+\begin{aligned}
+\left(\left(a,a'\right)\times\left(b,b'\right)\right)\times\left(c,c'\right)&=\left(ab+2a'b',ab'+a'b\right)\times\left(c,c'\right)\\
+&=\left(\left(ab+2a'b'\right)c+2\left(ab'+a'b\right)c',\left(ab+2a'b'\right)c'+\left(ab'+a'b\right)c\right)\\
+&=\left(abc+2a'b'c+2ab'c'+2a'bc',abc'+ab'c+a'bc+2a'b'c'\right).
+\end{aligned}
+\]
+Sous cette forme, symétrique en les trois couples, on voit bien que la loi $\times$ est associative. $(1,0)$ est élément neutre pour $\times$. Distributivité :
+\[
+\begin{aligned}
+\left(\left(a,a'\right)+\left(b,b'\right)\right)\times\left(c,c'\right)&=\left(a+b,a'+b'\right)\times\left(c,c'\right)\\
+&=\left((a+b)c+2\left(a'+b'\right)c',(a+b)c'+\left(a'+b'\right)c\right)\\
+&=\left(\left(ac+2a'c'\right)+\left(bc+2b'c'\right),\left(ac'+a'c\right)+\left(bc'+b'c\right)\right)\\
+&=\left(a,a'\right)\times\left(c,c'\right)+\left(b,b'\right)\times\left(c,c'\right).
+\end{aligned}
+\]
+}
+
+\item \question{Soit $\mathbb{Z}'$ l'ensemble des éléments de la forme $(a,0)$. Montrer que $\mathbb{Z}'$ est un sous-anneau de $\mathbb{Z}\left[\sqrt{2}\right]$.}
+\reponse{
+$\mathbb{Z}'$ est stable pour l'addition, le passage à l'opposé, la multiplication et contient l'élément neutre $(1,0)$.
+}
+
+\item \question{On note pour $a\in\mathbb{Z}$, $(a,0)=a$. Montrer que tout élément de $\mathbb{Z}\left[\sqrt{2}\right]$ s'écrit de manière unique sous la forme $a+a'\times(0,1)$ avec $\left(a,a'\right)\in\mathbb{Z}^2$.}
+\reponse{
+On a $\left(a,a'\right)=(a,0)+\left(0,a'\right)=a+\left(0,a'\right)=a+a'\times(0,1)$, d'où l'existence et l'unicité de l'écriture.
+}
+
+\item \question{Montrer qu'il existe $X\in\mathbb{Z}\left[\sqrt{2}\right]$ vérifiant $X^2=2$ ($2$ admet une racine carrée).}
+\reponse{
+La remarque préliminaire nous incite à considérer $x_1=(0,1)$ et $x_2=(0,-1)$. Ce sont deux racines de $X^2=2$, car $(0,\pm1)\times(0,\pm1)=(2,0)=2$.
+}
+\end{enumerate}
+}

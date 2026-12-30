@@ -1,0 +1,55 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.106, p. 882
+\uuid{L0xB}
+\titre{Transposée d'un endomorphisme}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Autre}
+\theme{forme linéaire, espace dual, transposée, morphisme de groupes}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.e, pcsi.applications-lineaires.f, mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b, mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\texte{Soit un $\mathbb{K}$-espace vectoriel $E$, et $E^*$ l'espace de ses formes linéaires. Pour $u\in\mathcal{L}(E)$, on définit
+\[
+{}^tu:\left\{\begin{array}{ccc}E^* & \longrightarrow & E^*\\ \varphi & \longmapsto & \varphi\circ u\end{array}\right.
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que ${}^tu\in\mathcal{L}(E^*)$.}
+\reponse{
+Si $\varphi\in E^*$, $\varphi\circ u$ est une application linéaire de $E$ dans $\mathbb{K}$, donc ${}^tu$ est bien à valeurs dans $E^*$. Soient $\varphi,\psi\in E^*$ et $\alpha,\beta\in\mathbb{K}$. On a ${}^tu(\alpha\varphi+\beta\psi)=(\alpha\varphi+\beta\psi)\circ u=\alpha\,\varphi\circ u+\beta\,\psi\circ u=\alpha\,{}^tu(\varphi)+\beta\,{}^tu(\psi)$. Donc ${}^tu\in\mathcal{L}(E^*)$.
+}
+\item \question{Si $(u,v)\in\mathcal{L}(E)^2$, calculer ${}^t(u\circ v)$.}
+\reponse{
+Soit $\varphi\in E^*$. Calculons
+\[
+{}^tv\circ{}^tu(\varphi)={}^tv(\varphi\circ u)=\varphi\circ(u\circ v)={}^t(u\circ v)(\varphi)
+\]
+Par conséquent, ${}^t(u\circ v)={}^tv\circ{}^tu$.
+}
+\item \question{Montrer que l'application
+\[
+\theta:\left\{\begin{array}{ccc}\mathrm{GL}(E) & \longrightarrow & \mathrm{GL}(E^*)\\ u & \longmapsto & {}^t\left(u^{-1}\right)\end{array}\right.
+\]
+est un morphisme de groupes.}
+\reponse{
+$\theta$ est bien définie. Comme $u$ est inversible, il existe $u^{-1}\in\mathcal{L}(E)$ vérifiant $u\circ u^{-1}=\mathrm{id}_E$. Mais en transposant, ${}^t(u^{-1})\circ{}^tu={}^t\mathrm{id}_E=\mathrm{id}_{E^*}$. On montre de même que ${}^tu\circ{}^t(u^{-1})=\mathrm{id}_{E^*}$. Ce qui montre que ${}^t(u^{-1})$ est inversible dans $\mathcal{L}(E^*)$. $\theta$ est un morphisme de groupes : d'après la question précédente, pour tous $u,v\in\mathrm{GL}(E)$,
+\[
+\theta(u\circ v)={}^t\left(v^{-1}\circ u^{-1}\right)={}^t(u^{-1})\circ{}^t(v^{-1})=\theta(u)\circ\theta(v).
+\]
+}
+\item \question{Lorsque $E=\mathbb{R}^2$, montrer que $\theta$ est injectif.}
+\reponse{
+Soit $u\in\operatorname{Ker}\theta$. Alors $\forall\varphi\in E^*$, ${}^t(u^{-1})(\varphi)=\varphi$ et donc
+\[
+\forall\varphi\in E^*,\ \varphi\circ u^{-1}=\varphi
+\]
+En considérant les deux formes linéaires $\varphi_1:(x,y)\mapsto x$ et $\varphi_2:(x,y)\mapsto y$, on obtient que $u^{-1}(x,y)$ et $(x,y)$ ont les mêmes coordonnées pour tout $(x,y)\in\mathbb{R}^2$, donc $u=\mathrm{id}_E$.
+}
+\end{enumerate}
+}

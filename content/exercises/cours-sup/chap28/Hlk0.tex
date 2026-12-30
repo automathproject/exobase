@@ -1,0 +1,58 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 28.3, p. 1135
+\uuid{Hlk0}
+\titre{Mesure algébrique et théorème de Thalès}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie affine dans le plan et dans l'espace}
+\sousChapitre{Applications affines}
+\theme{mesure algébrique, projection, théorème de Thalès}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.sous-espaces-affines}
+
+\contenu{
+\begin{enumerate}
+\item \question{Soient $A$, $B$ et $C$ trois points alignés ($C\neq A$) du plan affine. Soit $\overrightarrow{u}$ un vecteur non nul de la droite qu'ils définissent. Il existe $\alpha\in\mathbb{R}$ tel que $\overrightarrow{AB}=\alpha\overrightarrow{u}$. Le réel $\alpha$ est appelé \emph{mesure algébrique} et est noté $\overline{AB}$. Il dépend évidemment du choix de $\overrightarrow{u}$. Montrer que ce n'est pas le cas du rapport $\overline{AB}/\overline{AC}$.}
+\reponse{Soit $\overrightarrow{u'}$ un autre vecteur directeur de la droite définie par les trois points. Il existe $\alpha,\alpha',\beta,\beta'\in\mathbb{R}$ tels que $\overrightarrow{AB}=\alpha\overrightarrow{u}=\alpha'\overrightarrow{u'}$ et $\overrightarrow{AC}=\beta\overrightarrow{u}=\beta'\overrightarrow{u'}$. Comme $\overrightarrow{u}$ et $\overrightarrow{u'}$ sont non nuls et colinéaires, il existe $\gamma\in\mathbb{R}^*$ tel que $\overrightarrow{u'}=\gamma\overrightarrow{u}$. Alors $\alpha'\gamma=\alpha$ et $\beta'\gamma=\beta$. Il s'ensuit que $\alpha'/\beta'=\alpha/\beta$ ($\beta$ et $\beta'$ sont non nuls car $C\neq A$) et on a prouvé que le rapport $\overline{AB}/\overline{AC}$ est indépendant du choix de $\overrightarrow{u}$.}
+\item \texte{Soient $d,d',d''$ trois droites parallèles du plan affine ($d\neq d'$) et $\mathcal{D}_1,\mathcal{D}_2$ deux droites du plan affine non parallèles à $d$. Pour $i=1,2$, on pose $\{A_i\}=\mathcal{D}_i\cap d$, $\{A_i'\}=\mathcal{D}_i\cap d'$, $\{A_i''\}=\mathcal{D}_i\cap d''$.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw (0,0) -- (10,1.3) node[above left] {$\mathcal{D}_1$};
+\draw (0,0.4) -- (10,-1.2) node[below left] {$\mathcal{D}_2$};
+\draw (2,1.8) node[right] {$d$} -- (3.2,-2.2);
+\draw (4.5,1.9) node[right] {$d'$} -- (5.76,-2.3);
+\draw (7,2.1) node[right] {$d''$} -- (8.38,-2.5);
+\fill (2.445,0.318) circle (1.5pt) node[above right] {\footnotesize $A_1$};
+\fill (4.880,0.634) circle (1.5pt) node[above right] {\footnotesize $A_1'$};
+\fill (7.344,0.955) circle (1.5pt) node[above right] {\footnotesize $A_1''$};
+\fill (2.542,-0.007) circle (1.5pt) node[below left] {\footnotesize $A_2$};
+\fill (5.200,-0.432) circle (1.5pt) node[below left] {\footnotesize $A_2'$};
+\fill (7.889,-0.862) circle (1.5pt) node[below left] {\footnotesize $A_2''$};
+\end{tikzpicture}
+\end{center}}
+\begin{enumerate}
+\item \question{Démontrer le \textbf{théorème de Thalès} :
+\[
+\frac{\overline{A_1A_1''}}{\overline{A_1A_1'}}=\frac{\overline{A_2A_2''}}{\overline{A_2A_2'}}
+\]}
+\reponse{On considère $p$ la projection sur $\mathcal{D}_2$ parallèlement à $d$. On note $\overrightarrow{p}$ la projection vectorielle associée. Comme $A_1$, $A_1'$ et $A_1''$ sont alignés, il existe $\alpha\in\mathbb{R}$ tel que $\overrightarrow{A_1A_1''}=\alpha\overrightarrow{A_1A_1'}$. De plus, $\alpha=\overline{A_1A_1''}/\overline{A_1A_1'}$ ($\overline{A_1A_1'}\neq0$ car $d\neq d'$). Mais comme $d$, $d'$ et $d''$ sont parallèles, $p(A_1)=A_2$, $p(A_1')=A_2'$ et $p(A_1'')=A_2''$. De plus
+\[
+\overrightarrow{A_2A_2''}=\overrightarrow{p}\left(\overrightarrow{A_1A_1''}\right)=\alpha\overrightarrow{p}\left(\overrightarrow{A_1A_1'}\right)=\alpha\overrightarrow{A_2A_2'}
+\]
+et on a aussi $\alpha=\overline{A_2A_2''}/\overline{A_2A_2'}$, ce qui prouve le théorème de Thalès.}
+\item \question{Démontrer la \textbf{réciproque du théorème de Thalès} : si $B\in\mathcal{D}_1$ vérifie
+\[
+\frac{\overline{A_1B}}{\overline{A_1A_1'}}=\frac{\overline{A_2A_2''}}{\overline{A_2A_2'}}
+\]
+alors $B\in d''$ (et $B=A_1''$).}
+\reponse{Supposons que $B\in\mathcal{D}_1$ vérifie $\dfrac{\overline{A_1B}}{\overline{A_1A_1'}}=\dfrac{\overline{A_2A_2''}}{\overline{A_2A_2'}}$. Alors, avec les notations précédentes,
+\[
+\overrightarrow{A_1B}=\frac{\overline{A_1B}}{\overline{A_1A_1'}}\,\overrightarrow{A_1A_1'}=\frac{\overline{A_2A_2''}}{\overline{A_2A_2'}}\,\overrightarrow{A_1A_1'}=\frac{\overline{A_1A_1''}}{\overline{A_1A_1'}}\,\overrightarrow{A_1A_1'}=\overrightarrow{A_1A_1''}
+\]
+et $B=A_1''$.}
+\end{enumerate}
+\end{enumerate}
+}

@@ -1,0 +1,39 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.89, p. 924
+\uuid{rzGt}
+\titre{Interpolation de Lagrange et de Hermite}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{polynômes, interpolation de Lagrange, isomorphisme, racine multiple}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.d, ptsi.applications-lineaires.d}
+
+\contenu{
+\texte{On considère $(n+1)$ réels distincts $(x_0,\dots,x_n)\in\mathbb{R}^{n+1}$ et l'application
+\[
+\varphi:\left\{\begin{array}{ccc}\mathbb{R}_n[X] & \longrightarrow & \mathbb{R}^{n+1}\\ P & \longmapsto & (P(x_0),\dots,P(x_n))\end{array}\right.
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $\varphi$ est un isomorphisme.}
+\reponse{On montre facilement que $\varphi$ est linéaire. Si $P\in\operatorname{Ker}\varphi$ alors $P(x_0)=\cdots=P(x_n)=0$. Donc $P$ est de degré au plus $n$ et admet $n+1$ racines. Ceci n'est possible que si $P=0$. Donc $\varphi$ est injective. Comme $\dim\mathbb{R}^{n+1}=\dim\mathbb{R}_n[X]=n+1$, on en déduit, grâce à la formule du rang que $\dim\operatorname{Im}\varphi=n+1$ et donc $\varphi$ est surjective. On prouve ainsi que $\varphi$ est un isomorphisme.}
+\item \question{En déduire que si $(y_0,\dots,y_n)\in\mathbb{R}^{n+1}$, il existe un unique polynôme $P\in\mathbb{R}_n[X]$ tel que $\forall i\in\llbracket0,n\rrbracket$, $P(x_i)=y_i$ (polynôme interpolateur de Lagrange).}
+\reponse{Le résultat annoncé dans cette question découle directement de la définition d'une bijection.}
+\item \question{Soient deux réels distincts $(a,b)\in\mathbb{R}^2$ et quatre réels $(\alpha,\beta,\delta,\gamma)\in\mathbb{R}^4$. Montrer qu'il existe un unique polynôme $P\in\mathbb{R}_3[X]$ vérifiant
+\[
+P(a)=\alpha,\ P'(a)=\beta,\ P(b)=\delta,\ P'(b)=\gamma
+\]
+}
+\reponse{
+On procède de même qu'avant. On considère l'application
+\[
+\theta:\left\{\begin{array}{ccc}\mathbb{R}_3[X] & \longrightarrow & \mathbb{R}^4\\ P & \longmapsto & (P(a),P'(a),P(b),P'(b))\end{array}\right.
+\]
+On montre facilement qu'elle est linéaire. Soit $P\in\operatorname{Ker}\theta$. Alors $a$ et $b$ sont des racines doubles de $P$. Mais $a$ et $b$ sont distincts et $P$ de degré au plus $3$. Ceci n'est possible que si $P=0$. Donc $\operatorname{Ker}\theta=\{0\}$ et $\theta$ est injective. On montre comme avant, en utilisant la formule du rang, que $\theta$ est surjective. Donc $\theta$ est un isomorphisme. En conséquence de quoi il existe un unique polynôme $P\in\mathbb{R}_3[X]$ vérifiant $P(a)=\alpha$, $P'(a)=\beta$, $P(b)=\delta$, $P'(b)=\gamma$.
+}
+\end{enumerate}
+}

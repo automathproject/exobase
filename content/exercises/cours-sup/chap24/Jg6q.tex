@@ -1,0 +1,48 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.68, p. 918
+\uuid{Jg6q}
+\titre{Caractérisations de l'injectivité et de la surjectivité}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{application linéaire, injectivité, surjectivité, base, rang}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.c, mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.c, pcsi.applications-lineaires.d, ptsi.applications-lineaires.c, ptsi.applications-lineaires.d}
+
+\contenu{
+\texte{Soit $f\in\mathcal{L}(E,F)$ avec $E$ et $F$ deux $\mathbb{K}$-espaces vectoriels tels que $\dim E=n$ et $\dim F=p$. Dire, pour chacune des phrases suivantes, si elle caractérise l'injectivité, la surjectivité ou la bijectivité de $f$ :}
+\begin{enumerate}
+\item \question{L'image de toute famille libre de $E$ par $f$ est libre.}
+\reponse{
+Supposons que l'image de toute famille libre est libre. Montrons que $f$ est injective. Considérons une base $e$ de $E$ et un vecteur $x\in E$ tel que $f(x)=0$. Notons $(x_1,\dots,x_n)\in\mathbb{K}^n$ les coordonnées de $x$ dans la base $e$. On a donc : $0=f(x)=\displaystyle\sum_{k=1}^nx_kf(e_k)$. Mais la famille $e=(e_1,\dots,e_n)$ étant libre, il en est de même de la famille $(f(e_1),\dots,f(e_n))$. L'égalité précédente n'est donc vraie que si $x_1=\dots=x_n=0$ et alors $x=0$. On a ainsi montré que $\operatorname{Ker} f=\{0\}$ et que $f$ est injective.
+}
+\item \question{$\operatorname{Im} f=F$.}
+\reponse{Si $\operatorname{Im} f=F$ alors $f$ est surjective.}
+\item \question{L'image d'une base de $E$ par $f$ est génératrice de $F$.}
+\reponse{
+Si l'image d'une base $e=(e_1,\dots,e_n)$ de $E$ par $f$ est génératrice de $F$ alors montrons que $f$ est surjective. Soit $y\in F$. La famille $(f(e_1),\dots,f(e_n))$ est génératrice de $F$ et il existe donc des scalaires $\alpha_1,\dots,\alpha_n\in\mathbb{K}$ tels que $y=\alpha_1f(e_1)+\dots+\alpha_nf(e_n)=f(\alpha_1e_1+\dots+\alpha_ne_n)$. Par conséquent, $y=f(x)$ avec $x=\alpha_1e_1+\dots+\alpha_ne_n$ et $f$ est bien surjective.
+}
+\item \question{$\operatorname{rg} f=n$.}
+\reponse{Si $\operatorname{rg} f=n$ alors $f$ est injective. En effet, d'après la formule du rang, on a : $\dim E=\dim\operatorname{Ker} f+\operatorname{rg} f$ et il vient que $\dim\operatorname{Ker} f=0$ c'est-à-dire que $\operatorname{Ker} f=\{0\}$.}
+\item \question{L'image d'une base de $E$ par $f$ est libre.}
+\reponse{Si l'image d'une base $e=(e_1,\dots,e_n)$ de $E$ par $f$ est libre dans $F$ alors montrons que $f$ est injective. Soit $x\in E$ tel que $f(x)=0$ et soit $(x_1,\dots,x_n)$ les coordonnées de $x$ dans la base $e$. Alors $0=f(x)=\displaystyle\sum_{k=1}^nx_kf(e_k)$. On termine alors comme dans la première question et on montre que $x=0$ c'est-à-dire que $f$ est injective.}
+\item \question{$\operatorname{rg} f=p$.}
+\reponse{Si $\operatorname{rg} f=p$ alors par définition du rang d'une application linéaire, $\dim\operatorname{Im} f=p=\dim F$ et donc $\operatorname{Im} f=F$. On prouve ainsi que $f$ est surjective.}
+\item \question{L'image d'une base de $E$ par $f$ est une base de $F$.}
+\reponse{Si l'image d'une base de $E$ par $f$ est une base de $F$ alors appliquant les résultats des questions 3 et 5, il vient que $f$ est bijective.}
+\item \question{L'image de toute famille génératrice de $E$ par $f$ est génératrice de $F$.}
+\reponse{Si l'image de toute famille génératrice de $E$ par $f$ est génératrice de $F$ alors en particulier l'image d'une base $e$ de $E$ est génératrice de $F$ et appliquant la question 3, $f$ est surjective.}
+\item \question{$\exists g\in\mathcal{L}(F,E),\quad g\circ f=\mathrm{id}_E$.}
+\reponse{S'il existe $g\in\mathcal{L}(F,E)$ tel que $g\circ f=\mathrm{id}_E$ alors $g$ est surjective et $f$ injective. Pour que $f$ soit surjective, il faudrait supposer de plus que $\dim F=\dim E$.}
+\item \question{$\exists g\in\mathcal{L}(F,E),\quad f\circ g=\mathrm{id}_F$.}
+\reponse{
+S'il existe $g\in\mathcal{L}(F,E)$ tel que $f\circ g=\mathrm{id}_F$ alors $f$ est surjective et $g$ injective. Pour que $f$ soit injective, il faudrait supposer de plus que $\dim F=\dim E$.
+
+Toutes les réciproques sont vraies. Les propriétés 1, 4, 5 et 9 caractérisent donc l'injectivité de $f$, les propriétés 2, 3, 6, 8 et 10 sa surjectivité et la propriété 7 sa bijectivité.
+}
+\end{enumerate}
+}

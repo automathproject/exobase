@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.17, p. 612
+\uuid{W8ic}
+\titre{Limite de ch(1/x) puissance x²}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\theme{limite, développement limité, cosinus hyperbolique}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b}
+
+\contenu{
+\texte{Déterminer la limite suivante :}
+\question{
+\[
+\displaystyle\lim_{x\to+\infty}\left(\operatorname{ch}\frac{1}{x}\right)^{x^2}
+\]
+}
+\reponse{
+Par le changement de variables $h=\dfrac{1}{x}$, on se ramène à la limite lorsque $h\to0$ de la fonction définie par
+\[
+g(h)=(\operatorname{ch} h)^{1/h^2}=\exp\left(\frac{1}{h^2}\ln(\operatorname{ch} h)\right).
+\]
+Mais
+\[
+\ln(\operatorname{ch} h)=\ln\left(1+\frac{h^2}{2}+o\left(h^2\right)\right)=\frac{h^2}{2}+o\left(h^2\right)
+\]
+et donc $\dfrac{1}{h^2}\ln(\operatorname{ch} h)\xrightarrow[h\to0]{}\dfrac{1}{2}$ et par conséquent $g(h)\xrightarrow[h\to0]{}e^{1/2}$. La limite cherchée vaut donc $\boxed{\sqrt{e}}$.
+}
+}

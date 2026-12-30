@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.10, p. 971
+% Mise à jour : édition du 2 juillet 2013, exercice 25.10, p. 1004
+\uuid{QKeI}
+\titre{Matrices de rang 1}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Noyau, image}
+\theme{rang d'une matrice, matrice colonne, trace}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.a, pcsi.calcul-matriciel-systemes-lineaires.a, ptsi.calcul-matriciel-systemes-lineaires.a, mpsi-mp2i.matrices-applications-lineaires.b, pcsi.matrices-applications-lineaires.b, ptsi.matrices-applications-lineaires.b}
+
+\contenu{
+\texte{Soit deux matrices colonnes non nulles $X,Y\in\mathcal{M}_{n,1}(\mathbb{R})$.}
+\begin{enumerate}
+\item \question{Montrer que la matrice $X{}^t\!Y$ est de rang $1$.}
+\reponse{Le rang de $X$ et de ${}^t\!Y$ égale $1$ donc le rang du produit est $\leqslant1$ : par exemple parce que toutes les lignes (ou les colonnes) sont proportionnelles, ou bien parce que si $u$ et $v$ sont deux applications linéaires, $u\circ v$ (si elle existe) a un rang inférieur ou égal au rang de $u$. Le rang de $X{}^t\!Y$ n'est pas $0$ manifestement.}
+\item \question{Montrer que toute matrice carrée $A$ de rang $1$ peut s'écrire sous la forme ci-dessus.}
+\reponse{Comme $A\neq0$, on choisit un élément $a_{ij}\neq0$. Comme $A$ est de rang $1$, toutes les lignes sont proportionnelles à la $i$-ième ligne : $L_k=\alpha_kL_i$. Donc on peut prendre ${}^t\!X=(\alpha_1,\dots,\alpha_{i-1},1,\alpha_{i+1},\dots,\alpha_n)$ et ${}^t\!Y=(a_{i1},\dots,a_{in})$.}
+\item \question{Soit une matrice $A\in\mathcal{M}_n(\mathbb{R})$ de rang $1$. Montrer qu'il existe $\lambda\in\mathbb{R}$ tel que
+\[
+A^2=\lambda A
+\]
+et exprimer $\lambda$ en fonction de $X$ et $Y$.}
+\reponse{On écrit $A=X{}^t\!Y$, d'où $A^2=AA=X{}^t\!YX{}^t\!Y$. Comme ${}^t\!YX$ est un réel, il commute à $X$. Donc $AA=({}^t\!YX)X{}^t\!Y=({}^t\!YX)A$. On peut donc prendre $\lambda={}^t\!YX$.}
+\end{enumerate}
+}

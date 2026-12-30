@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 1.29, p. 54
+\uuid{B1d2}
+\titre{Somme alternée de puissances de cosinus}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Trigonométrie}
+\theme{somme trigonométrique, racines de l'unité, binôme}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-complexes.c, pcsi.nombres-complexes.c, ptsi.nombres-complexes.c, mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a}
+
+\contenu{
+\question{Calculer, pour tout $n\in\mathbb{N}^*$, $\displaystyle\sum_{p=0}^{n-1}(-1)^p\cos^n\left(\frac{p\pi}{n}\right)$.}
+\reponse{
+On a
+\[
+\begin{aligned}
+\sum_{p=0}^{n-1}(-1)^p\cos^n\left(\frac{p\pi}{n}\right)
+&=\sum_{p=0}^{n-1}(-1)^p\left(\frac{e^{ip\pi/n}+e^{-ip\pi/n}}{2}\right)^n
+=\sum_{p=0}^{n-1}(-1)^p\,\frac{e^{ip\pi}}{2^n}\left(1+e^{-2ip\pi/n}\right)^n\\
+&=\frac{1}{2^n}\sum_{p=0}^{n-1}\left(1+e^{-2ip\pi/n}\right)^n
+=\frac{1}{2^n}\sum_{p=0}^{n-1}\sum_{k=0}^{n}\binom{n}{k}e^{-2ipk\pi/n}\\
+&=\frac{1}{2^n}\sum_{k=0}^{n}\binom{n}{k}\sum_{p=0}^{n-1}e^{-2ipk\pi/n}
+\end{aligned}
+\]
+Or $\displaystyle\sum_{p=0}^{n-1}e^{-2ipk\pi/n}=0$ pour $k=1,2,\dots,n-1$. Restent $k=0$ et $k=n$, pour lesquels $\displaystyle\sum_{p=0}^{n-1}e^{-2ipk\pi/n}=n$. Donc
+\[
+\boxed{\sum_{p=0}^{n-1}(-1)^p\cos^n\left(\frac{p\pi}{n}\right)=\frac{1}{2^n}\left(n\binom{n}{0}+n\binom{n}{n}\right)=\frac{n}{2^{n-1}}}
+\]
+}
+}

@@ -1,0 +1,48 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.76, p. 920
+\uuid{p5RT}
+\titre{Noyaux et images itérés en dimension finie}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, noyaux itérés, images itérées, sous-espaces supplémentaires}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.d, ptsi.applications-lineaires.d, mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b}
+
+\contenu{
+\texte{Soit $f$ un endomorphisme d'un $\mathbb{K}$-espace vectoriel $E$ de dimension $n$. Pour tout $p\in\mathbb{N}$, on note :
+\[
+K_p=\operatorname{Ker} f^p\quad\text{et}\quad I_p=\operatorname{Im} f^p.
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que :
+\[
+\forall p\in\mathbb{N},\quad K_p\subset K_{p+1}\quad\text{et}\quad I_{p+1}\subset I_p.
+\]
+}
+\reponse{Soit $p\in\mathbb{N}$ et soit $x\in K_p$. Alors $f^{p+1}(x)=f(f^p(x))=0$ car $f^p(x)=0$. Donc $x\in K_{p+1}$ et $K_p\subset K_{p+1}$. Considérons maintenant $y\in I_{p+1}$. Alors il existe $x\in E$ tel que : $y=f^{p+1}(x)=f^p(f(x))$ et donc $y\in I_p$ et $I_{p+1}\subset I_p$.}
+\item \question{Prouver qu'il existe un plus petit entier naturel $r\leqslant n$ tel que : $\forall i\geqslant r$, $K_i=K_{i+1}$.}
+\reponse{
+Pour tout $p\in\mathbb{N}$, $K_p\subset K_{p+1}$ donc : $\dim K_p\leqslant\dim K_{p+1}$ et la suite $(\dim K_p)$ est croissante. Comme $K_p\subset E$, on a aussi : $\dim K_p\leqslant n$. La suite $(\dim K_p)$ est donc une suite croissante et majorée d'entiers : elle ne peut pas être strictement croissante et il existe un plus petit entier naturel $r$ tel que $K_r=K_{r+1}$.
+
+Si $K_i=K_{i+1}$ alors $K_{i+1}=K_{i+2}$. En effet, si $x\in K_{i+2}$ alors $f^{i+1}(f(x))=0$, donc $f(x)\in K_{i+1}=K_i$ et $f^{i+1}(x)=0$. Par récurrence, $\forall i\geqslant r$, $K_i=K_{i+1}$, et $r$ est bien le plus petit entier vérifiant cette propriété.
+
+Enfin, par définition de $r$, $0=\dim K_0<\dim K_1<\dots<\dim K_r\leqslant n$ donc $r\leqslant n$.
+}
+\item \question{Montrer de même que :
+\[
+\forall i\geqslant r,\quad I_i=I_{i+1}.
+\]
+}
+\reponse{D'après la formule du rang et le résultat précédent, $\forall i\geqslant r$, $\dim I_i=n-\dim K_i=n-\dim K_{i+1}=\dim I_{i+1}$. Comme $I_{i+1}\subset I_i$, on a $I_i=I_{i+1}$.}
+\item \question{Montrer que : $E=K_r\oplus I_r$.}
+\reponse{
+Soit $y\in K_r\cap I_r$. Alors $f^r(y)=0$ et il existe $x\in E$ tel que $y=f^r(x)$. Il vient donc : $f^{2r}(x)=0$, c'est-à-dire $x\in K_{2r}$. Mais la suite $(K_p)$ est constante à partir du rang $r$, donc $x\in K_r$ et $y=f^r(x)=0$. On en déduit que $K_r\cap I_r=\{0\}$. Il vient alors que : $\dim(K_r+I_r)=\dim K_r+\dim I_r=\dim\operatorname{Ker} f^r+\dim\operatorname{Im} f^r=n$ par application de la formule du rang et de ce fait : $K_r+I_r=E$. En résumé : $E=K_r\oplus I_r$.
+}
+\end{enumerate}
+}

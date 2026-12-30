@@ -1,0 +1,44 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.32, p. 446
+\uuid{nGcO}
+\titre{Racine x-ième d'une somme de deux puissances}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Limite de fonctions}
+\theme{limite de fonction, équivalent, exponentielle, maximum}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\question{
+Soient $a,b>0$. Déterminer la limite en $+\infty$ de
+\[
+f(x)=\left(a^x+b^x\right)^{\frac{1}{x}}
+\]
+}
+\reponse{
+\begin{itemize}
+\item Si $a\neq b$, on peut supposer par exemple que $a>b$. Alors
+\[
+f(x)=\left(a^x+b^x\right)^{\frac{1}{x}}=a\left(1+\left(\frac{b}{a}\right)^x\right)^{\frac{1}{x}}=ae^{\alpha(x)}
+\]
+où $\alpha(x)=\dfrac{1}{x}\ln\left(1+\left(\dfrac{b}{a}\right)^x\right)$. Mais puisque $\dfrac{b}{a}<1$, $\left(\dfrac{b}{a}\right)^x\xrightarrow[x\to+\infty]{}0$ et donc
+$\alpha(x)\underset{x\to+\infty}{\sim}\dfrac{1}{x}\left(\dfrac{b}{a}\right)^x=\dfrac{e^{x\ln\frac{b}{a}}}{x}\xrightarrow[x\to+\infty]{}0$. Donc
+\[
+\boxed{f(x)\xrightarrow[x\to+\infty]{}a}
+\]
+\item Si $a=b$, alors
+\[
+f(x)=2^{\frac{1}{x}}a=ae^{\frac{1}{x}\ln2}\xrightarrow[x\to+\infty]{}\boxed{a}
+\]
+\end{itemize}
+Dans tous les cas,
+\[
+f(x)\xrightarrow[x\to+\infty]{}\boxed{\max(a,b)}
+\]
+}
+}

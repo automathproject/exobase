@@ -1,0 +1,28 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.24, p. 780
+\uuid{dGTf}
+\titre{Suite de polynômes à termes consécutifs premiers entre eux}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Pgcd}
+\theme{suite de polynômes, polynômes premiers entre eux, théorème de Bézout, récurrence}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a, mpsi-mp2i.polynomes-fractions-rationnelles.e}
+
+\contenu{
+\question{Soit $\left(P_n\right)$ la suite de polynômes définie par $P_1=1$, $P_2=X$ et $\forall n\geqslant3$, $P_n=XP_{n-1}-P_{n-2}$. Démontrer que $\forall n\geqslant2$, $P_n^2-P_{n-1}P_{n+1}=1$. En déduire que $P_n$ et $P_{n+1}$ sont premiers entre eux.}
+\reponse{
+On a $P_3=XP_2-P_1=X^2-1$ et donc $P_2^2-P_1P_3=X^2-\left(X^2-1\right)\times1=1$. Pour tout $n\geqslant2$,
+\[
+\begin{aligned}
+P_{n+1}^2-P_nP_{n+2}&=P_{n+1}\left(XP_n-P_{n-1}\right)-P_n\left(XP_{n+1}-P_n\right)\\
+&=XP_{n+1}P_n-P_{n+1}P_{n-1}-XP_nP_{n+1}+P_n^2=P_n^2-P_{n+1}P_{n-1}.
+\end{aligned}
+\]
+La récurrence tourne toute seule. L'égalité obtenue est une relation de Bézout entre $P_n$ et $P_{n+1}$, qui sont donc premiers entre eux pour $n\geqslant2$ ; c'est évident pour $n=1$.
+}
+}

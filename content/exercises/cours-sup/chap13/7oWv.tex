@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.63, p. 562
+\uuid{7oWv}
+\titre{Intégrale de f/g + g/f}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{intégrale, inégalité de Cauchy-Schwarz}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\question{
+Soient deux fonctions strictement positives $f,g\in\mathcal{C}^0([0,1])$. Montrer que
+\[
+\int_0^1\left(\frac{f(t)}{g(t)}+\frac{g(t)}{f(t)}\right)\,\mathrm{d}t\geqslant2
+\]
+}
+\reponse{
+On utilise l'inégalité de Cauchy-Schwarz, puis l'inégalité $\sqrt{uv}\leqslant\dfrac{1}{2}(u+v)$ :
+\[
+\begin{aligned}
+1 & =\int_0^1\frac{f}{\sqrt{fg}}\frac{g}{\sqrt{fg}}(x)\,\mathrm{d}x\\
+& \leqslant\left[\int_0^1\frac{f^2}{fg}(x)\,\mathrm{d}x\right]^{1/2}\times\left[\int_0^1\frac{g^2}{fg}(x)\,\mathrm{d}x\right]^{1/2}\\
+& \leqslant\frac{1}{2}\left[\int_0^1\frac{f^2}{fg}(x)\,\mathrm{d}x+\int_0^1\frac{g^2}{fg}(x)\,\mathrm{d}x\right]\\
+& \leqslant\frac{1}{2}\int_0^1\left(\frac{f}{g}+\frac{g}{f}\right)(x)\,\mathrm{d}x
+\end{aligned}
+\]
+Le résultat s'ensuit. Pour avoir égalité, il faut qu'il y ait égalité dans Cauchy-Schwarz, donc que $\sqrt{f/g}$ et $\sqrt{g/f}$ soient proportionnelles, donc que $f$ et $g$ soient
+proportionnelles, $f=\lambda g$, et ensuite que $\lambda=1$, c'est-à-dire que $f=g$.
+
+Remarque : pour $u>0$, $u+\dfrac{1}{u}\geqslant2$, d'où le résultat en prenant $u=\dfrac{f(t)}{g(t)}$. Le cas d'égalité est simple.
+}
+}

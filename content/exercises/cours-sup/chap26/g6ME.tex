@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 26.4, p. 1035
+\uuid{g6ME}
+\titre{Centre d'un groupe et du groupe symétrique}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Groupe de permutation}
+\theme{groupe, centre, sous-groupe, groupe symétrique}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.groupe-symetrique.a, mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\texte{On définit le \emph{centre} d'un groupe $(G,\cdot)$ comme étant l'ensemble des éléments du groupe qui commutent avec tous les éléments du groupe :
+\[
+Z(G)=\{g\in G\mid\forall h\in G,\ g\cdot h=h\cdot g\}
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $Z(G)$ est un sous-groupe du groupe $(G,\cdot)$.}
+\reponse{
+\begin{itemize}
+\item $e_G\in Z(G)$ puisque l'élément neutre commute avec tous les éléments.
+\item Soient $(x,y)\in Z(G)^2$. Montrons que $x\cdot y\in Z(G)$ : soit $g\in G$, en utilisant l'associativité de la loi et le fait que $x$, $y$ commutent avec $g$ : $(x\cdot y)\cdot g=x\cdot(y\cdot g)=x\cdot(g\cdot y)=(x\cdot g)\cdot y=(g\cdot x)\cdot y=g\cdot(x\cdot y)$.
+\item Soit $x\in Z(G)$. Montrons que $x^{-1}\in Z(G)$. Soit $g\in G$. Puisque $x$ commute avec tous les éléments du groupe, $x\cdot g^{-1}=g^{-1}\cdot x$. En prenant l'inverse de ces produits, on obtient que $g\cdot x^{-1}=x^{-1}\cdot g$.
+\end{itemize}
+}
+\item \question{Déterminer le centre du groupe symétrique $\mathfrak{S}_n$ lorsque $n\geqslant3$.}
+\reponse{Considérons une permutation $\sigma$ qui commute avec toutes les permutations. Elle doit en particulier commuter avec toutes les transpositions $\tau_{i,j}$. On en déduit que $\{i,j\}$ doit être stable par $\sigma$ : en effet $\sigma(i)=\sigma\circ\tau_{i,j}(j)=\tau_{i,j}(\sigma(j))$ et $\sigma(i)\neq\sigma(j)$, donc $\tau_{i,j}$ ne fixe pas $\sigma(j)$. Considérons maintenant $k\in\llbracket1,n\rrbracket$. Puisque $n\geqslant3$, on peut trouver trois entiers distincts $i,j,k$ dans $\llbracket1,n\rrbracket$. En considérant la transposition $\tau_{i,k}$, $\sigma(k)\in\{i,k\}$ et en considérant la transposition $\tau_{j,k}$, $\sigma(k)\in\{j,k\}$ et par conséquent, $\sigma(k)=k$. Nous avons montré que $\sigma=\mathrm{id}$ et que $Z(\mathfrak{S}_n)=\{\mathrm{id}\}$.}
+\end{enumerate}
+}

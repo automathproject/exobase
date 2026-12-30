@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.8, p. 676
+\uuid{VhYv}
+\titre{Continuité d'une fonction définie par morceaux sur le plan}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonction de plusieurs variables}
+\sousChapitre{Continuité}
+\theme{fonction de deux variables, continuité, fonction radiale}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-deux-variables.a, pcsi.fonctions-deux-variables.a, ptsi.fonctions-deux-variables.a}
+
+\contenu{
+\texte{Soit $f:\mathbb{R}^2\to\mathbb{R}$ définie par :
+\[
+f(x,y)=\begin{cases}\frac{1}{2}x^2+y^2-1 & \text{si }x^2+y^2>1\\-\frac{1}{2}x^2 & \text{sinon}\end{cases}
+\]
+}
+\question{Montrer que $f$ est continue sur $\mathbb{R}^2$.}
+\reponse{
+La fonction $f$ est la somme de deux fonctions : $f_1(x,y)=-\dfrac{x^2}{2}$ qui est continue sur $\mathbb{R}^2$, par exemple parce que c'est une fonction polynôme, et la fonction $f_2(x,y)=\begin{cases}x^2+y^2-1 & \text{si }x^2+y^2>1\\0 & \text{sinon}\end{cases}$. $f_2$ est une fonction radiale, c'est-à-dire qu'elle ne dépend que du rayon $r=\sqrt{x^2+y^2}$. C'est la composée des fonctions continues :
+\begin{itemize}
+\item $g(R)=\sup(0,R-1)$, qui est une fonction continue d'une variable comme $\sup$ de deux fonctions continues ;
+\item et $R(x,y)=x^2+y^2$.
+\end{itemize}
+Donc $f_2$ est une fonction continue comme composée de deux fonctions continues. Donc $f$ est la somme de deux fonctions continues, elle est donc continue.
+}
+}

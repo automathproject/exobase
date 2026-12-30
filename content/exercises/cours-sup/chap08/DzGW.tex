@@ -1,0 +1,47 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.45, p. 331
+\uuid{DzGW}
+\titre{Inégalité entre coefficients binomiaux par injection}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Binôme de Newton et combinaison}
+\theme{coefficients binomiaux, inégalité, injection, dénombrement}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.denombrement.a, mpsi-mp2i.denombrement.b, pcsi.denombrement.a, pcsi.denombrement.b, ptsi.denombrement.a, ptsi.denombrement.b}
+
+\contenu{
+\question{
+Montrer que $\forall n\geqslant0$, $\forall(j,k)\in\mathbb{N}^2$ tels que $0\leqslant j+k\leqslant n$,
+\[
+\binom{n}{j+k}\leqslant\binom{n}{j}\binom{n-j}{k}
+\]
+On donnera une démonstration par le calcul et une démonstration combinatoire.
+}
+\reponse{
+\begin{enumerate}
+\item Par le calcul, comme
+\[
+\binom{n}{j}\binom{n-j}{k}=\frac{n!}{j!\,k!\,(n-j-k)!}\quad\text{et}\quad\binom{n}{j+k}=\frac{n!}{(j+k)!\,(n-j-k)!},
+\]
+il suffit de démontrer que $j!\,k!\leqslant(j+k)!$, ce qui est vrai, car $(j+1)(j+2)\ldots(j+k)\geqslant1\times2\times\cdots\times k$.
+\item Prouvons l'inégalité par une démonstration combinatoire. Soit $A$ une partie de cardinal $j+k$ de $\llbracket1,n\rrbracket$. On lui associe
+le couple $(A_1,A_2)$ de parties suivantes. $A_1$ est la partie formée des $j$ plus petits éléments de $A$. Si $\beta$ est le plus grand élément
+de $A_1$ (avec $\beta=0$ si $j=0$) et si $B$ est l'ensemble des $k$ éléments suivants de $A$ alors $A_2$ est donné par :
+\[
+A_2=\{\alpha-\beta\mid\alpha\in B\}.
+\]
+Comme $\beta\geqslant j$, il est clair que $A_2\subset\llbracket1,n-j\rrbracket$. On peut donc définir l'application
+\[
+\varphi:\left\{\begin{array}{ccc}P_{n,j+k} & \longrightarrow & P_{n,j}\times P_{n-j,k}\\ A & \longmapsto & (A_1,A_2)\end{array}\right.
+\]
+où $P_{m,i}$ désigne l'ensemble des parties de $\llbracket1,m\rrbracket$ de cardinal $i$.
+
+Cette application $\varphi$ est injective, par construction de $(A_1,A_2)$, et donc
+$\left|P_{n,j+k}\right|\leqslant\left|P_{n,j}\right|\left|P_{n-j,k}\right|$ d'où l'inégalité souhaitée.
+\end{enumerate}
+}
+}

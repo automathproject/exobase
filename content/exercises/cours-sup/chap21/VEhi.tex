@@ -1,0 +1,43 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.52, p. 790
+\uuid{VEhi}
+\titre{Équation P(X²) + P(X)P(X + 1) = 0}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{équation polynomiale, racines, racines de l'unité}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.nombres-complexes.b, pcsi.nombres-complexes.b, ptsi.nombres-complexes.b, mpsi-mp2i.nombres-complexes.d, pcsi.nombres-complexes.d, ptsi.nombres-complexes.d}
+
+\contenu{
+\question{Trouver tous les polynômes $P\in\mathbb{C}[X]$ vérifiant :
+\[
+P(X^2)+P(X)P(X+1)=0\quad(\star)
+\]
+}
+\reponse{
+Le polynôme nul convient. Soit $P$ un polynôme non nul solution de l'équation et $\alpha\in\mathbb{C}$ une racine de $P$. En utilisant l'égalité $(\star)$, on montre par une récurrence facile que pour tout $n\in\mathbb{N}$, $P\left(\alpha^{2^n}\right)=0$. Mais $P$ possède un nombre fini de racines donc il existe deux entiers $n<m$ tels que $\alpha^{2^n}=\alpha^{2^m}$. Forcément, $\alpha=0$ ou alors $|\alpha|=1$.
+
+Mais l'égalité $(\star)$ amène aussi $P\left((\alpha-1)^2\right)=-P(\alpha-1)P(\alpha)=0$, donc $(\alpha-1)^2$ est aussi une racine de $P$ et on doit avoir $\alpha-1=0$ ou $|\alpha-1|=1$.
+
+Les seules racines possibles de module $1$ sont $-j$ ou $-j^2$ (à l'intersection des cercles de rayon $1$ centrés respectivement en $0$ et en $1$) ou $1$.
+
+Mais $-j$ ne peut être une racine de $P$. En effet, comme $(-j-1)^2=j$, $j$ devrait aussi être une racine de $P$ ce qui n'est pas possible car on n'a pas $|j-1|=1$. De même, comme $(-j^2-1)^2=j^2$, $-j^2$ ne peut être une racine de $P$.
+
+En conclusion, les seules racines éventuelles de $P$ sont $0$ et $1$. Donc $P=\lambda X^k(1-X)^p$ où $k,p\in\mathbb{N}$ et $\lambda\in\mathbb{C}^*$. On calcule
+\[
+\begin{aligned}
+P(X^2)&=\lambda X^{2k}(1-X)^p(1+X)^p,\\
+P(X)P(X+1)&=\lambda^2(-1)^pX^{k+p}(1-X)^p(1+X)^k.
+\end{aligned}
+\]
+$P$ vérifie $(\star)$ si et seulement si ces deux polynômes sont opposés. En comparant les multiplicités de la racine $0$, on obtient $k=p$, puis $\lambda+(-1)^k\lambda^2=0$, soit $\lambda=-(-1)^k$. Finalement, les solutions sont le polynôme nul et les polynômes
+\[
+\boxed{P=-(-1)^kX^k(1-X)^k=-\left(X^2-X\right)^k},\quad k\in\mathbb{N}.
+\]
+}
+}

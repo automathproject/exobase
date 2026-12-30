@@ -1,0 +1,55 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.63, p. 393
+\uuid{tR0u}
+\titre{Équivalents simples de six suites (3)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suites équivalentes, suites négligeables}
+\theme{équivalent, factorielle, coefficients binomiaux, croissances comparées}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c}
+
+\contenu{
+\texte{Donner des équivalents simples lorsque $n$ tend vers $+\infty$ pour les suites de terme général :}
+\begin{enumerate}
+\item \question{$u_n=\sqrt{n+1}-\sqrt{n}$}
+\reponse{
+$u_n=\sqrt{n+1}-\sqrt{n}=\sqrt{n}\left(\sqrt{1+\dfrac{1}{n}}-1\right)\underset{n\to+\infty}{\sim}\dfrac{\sqrt{n}}{2n}=\boxed{\dfrac{1}{2\sqrt{n}}}$.
+}
+
+\item \question{$u_n=\sqrt{e^{n^2+n}-1}-e^n$}
+\reponse{
+$u_n=e^{\frac{n^2+n}{2}}\left(\sqrt{1-e^{-n-n^2}}-e^{\frac{n-n^2}{2}}\right)\underset{n\to+\infty}{\sim}\boxed{e^{\frac{n^2+n}{2}}}$ car
+$\sqrt{1-e^{-n-n^2}}-e^{\frac{n-n^2}{2}}\xrightarrow[n\to+\infty]{}1$.
+}
+
+\item \question{$u_n=\left(\dfrac{e^n}{1+e^{-n}}\right)^n$}
+\reponse{
+$u_n=\left(\dfrac{e^n}{1+e^{-n}}\right)^n=e^{n^2}\left(1+e^{-n}\right)^{-n}=e^{n^2}e^{-n\ln\left(1+e^{-n}\right)}$ mais
+$n\ln\left(1+e^{-n}\right)\underset{n\to+\infty}{\sim}ne^{-n}\xrightarrow[n\to+\infty]{}0$ donc $e^{-n\ln\left(1+e^{-n}\right)}\xrightarrow[n\to+\infty]{}1$ et $\boxed{u_n\underset{n\to+\infty}{\sim}e^{n^2}}$.
+}
+
+\item \question{$u_n=\dfrac{n^3-\sqrt{n^2+1}}{\ln n-2n^2}$}
+\reponse{
+$u_n=\dfrac{n^3-\sqrt{n^2+1}}{\ln n-2n^2}=-\dfrac{n^3}{2n^2}\,\dfrac{1-\sqrt{\frac{1}{n^4}+\frac{1}{n^6}}}{-\frac{\ln n}{2n^2}+1}\underset{n\to+\infty}{\sim}\boxed{-\dfrac{n}{2}}$ car
+$\dfrac{1-\sqrt{\frac{1}{n^4}+\frac{1}{n^6}}}{-\frac{\ln n}{2n^2}+1}\xrightarrow[n\to+\infty]{}1$.
+}
+
+\item \question{$u_n=\ln\left(n!+n^n+3^n\right)$}
+\reponse{
+$u_n=\ln\left(n!+n^n+3^n\right)=\ln\left(n^n\left(1+\dfrac{n!}{n^n}+\dfrac{3^n}{n^n}\right)\right)=n\ln n+\ln\left(1+\dfrac{n!}{n^n}+\dfrac{3^n}{n^n}\right)\underset{n\to+\infty}{\sim}\boxed{n\ln n}$
+car $\ln\left(1+\dfrac{n!}{n^n}+\dfrac{3^n}{n^n}\right)\underset{n\to+\infty}{\sim}\dfrac{n!}{n^n}+\dfrac{3^n}{n^n}\xrightarrow[n\to+\infty]{}0$.
+}
+
+\item \question{$u_n=\dbinom{n}{p}$ avec $p\in\mathbb{N}$ fixé.}
+\reponse{
+Pour $n\geqslant p$,
+$u_n=\dbinom{n}{p}=\dfrac{n(n-1)\ldots(n-p+1)}{p!}=\dfrac{n^p}{p!}\left(1-\dfrac{1}{n}\right)\ldots\left(1-\dfrac{p-1}{n}\right)\underset{n\to+\infty}{\sim}\boxed{\dfrac{n^p}{p!}}$ car
+$\left(1-\dfrac{1}{n}\right)\ldots\left(1-\dfrac{p-1}{n}\right)\xrightarrow[n\to+\infty]{}1$ (produit d'un nombre fixe de facteurs).
+}
+\end{enumerate}
+}

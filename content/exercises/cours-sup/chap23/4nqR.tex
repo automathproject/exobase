@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.77, p. 873
+\uuid{4nqR}
+\titre{Endomorphismes pseudo-inverses}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, noyau, image, sous-espaces supplémentaires}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b, mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d}
+
+\contenu{
+\question{Soit $E$ un $\mathbb{K}$-espace vectoriel et $f,g\in\mathcal{L}(E)$. On suppose que
+\[
+f\circ g\circ f=f\quad\text{et}\quad g\circ f\circ g=g
+\]
+Montrer que
+\[
+E=\operatorname{Ker} f\oplus\operatorname{Im} g
+\]
+}
+\reponse{
+Soit $x\in\operatorname{Ker} f\cap\operatorname{Im} g$. Alors $f(x)=0$ et il existe $x_0\in E$ tel que $x=g(x_0)$. Donc $g\circ f\circ g(x_0)=g(x_0)=x$ mais on a aussi $g\circ f\circ g(x_0)=g\circ f(x)=0$ donc $x=0$ et $\operatorname{Ker} f$, $\operatorname{Im} g$ sont en somme directe.
+
+Soit $x\in E$. On peut écrire $x=x-g\circ f(x)+g\circ f(x)$ et comme $f(x-g\circ f(x))=f(x)-f\circ g\circ f(x)=f(x)-f(x)=0$, il vient que $x-g\circ f(x)\in\operatorname{Ker} f$. Par ailleurs, il est clair que $g\circ f(x)\in\operatorname{Im} g$ donc $E=\operatorname{Im} g+\operatorname{Ker} f$.
+
+En conclusion, $\operatorname{Ker} f$ et $\operatorname{Im} g$ sont bien supplémentaires dans $E$.
+}
+}

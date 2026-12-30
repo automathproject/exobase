@@ -1,0 +1,55 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.16, p. 320
+\uuid{ZYAI}
+\titre{Quatre sommes télescopiques}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Propriétés de R}
+\sousChapitre{Autre}
+\theme{somme télescopique, factorielle, logarithme}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a}
+
+\contenu{
+\texte{
+Simplifier, pour $n\in\mathbb{N}^*$, les sommes suivantes :
+}
+\begin{enumerate}
+\item \question{$\displaystyle\sum_{k=1}^n\left(\frac{1}{k}-\frac{1}{k+1}\right)$}
+\reponse{
+\[
+\sum_{k=1}^n\left(\frac{1}{k}-\frac{1}{k+1}\right)=\left(\frac{1}{1}-\frac{1}{2}\right)+\left(\frac{1}{2}-\frac{1}{3}\right)+\ldots+\left(\frac{1}{n}-\frac{1}{n+1}\right)=\boxed{1-\frac{1}{n+1}}
+\]
+par télescopage.
+}
+
+\item \question{$\displaystyle\sum_{k=1}^n\ln\left(1+\frac{1}{k}\right)$}
+\reponse{
+\[
+\sum_{k=1}^n\ln\left(1+\frac{1}{k}\right)=\ln\prod_{k=1}^n\left(1+\frac{1}{k}\right)=\ln\prod_{k=1}^n\frac{k+1}{k}=\ln\left(\frac{2}{1}\times\frac{3}{2}\times\ldots\times\frac{n+1}{n}\right)=\boxed{\ln(n+1)}
+\]
+par télescopage.
+}
+
+\item \question{$\displaystyle\sum_{k=1}^n\frac{k}{(k+1)!}$}
+\indication{
+Pour cette somme et la suivante, on pourra écrire le terme général de la somme comme une différence.
+}
+\reponse{
+\[
+\sum_{k=1}^n\frac{k}{(k+1)!}=\sum_{k=1}^n\frac{(k+1)-1}{(k+1)!}=\sum_{k=1}^n\left(\frac{1}{k!}-\frac{1}{(k+1)!}\right)=\boxed{1-\frac{1}{(n+1)!}}
+\]
+par télescopage.
+}
+
+\item \question{$\displaystyle\sum_{k=0}^n(k\cdot k!)$}
+\reponse{
+\[
+\sum_{k=0}^n(k\cdot k!)=\sum_{k=0}^n\left((k+1)-1\right)k!=\sum_{k=0}^n\left((k+1)k!-k!\right)=\sum_{k=0}^n\left((k+1)!-k!\right)=\boxed{(n+1)!-1}
+\]
+par télescopage.
+}
+\end{enumerate}
+}

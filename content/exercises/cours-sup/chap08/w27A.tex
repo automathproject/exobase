@@ -1,0 +1,99 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.35, p. 327
+\uuid{w27A}
+\titre{Encadrement du coefficient binomial central}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Binôme de Newton et combinaison}
+\theme{coefficients binomiaux, récurrence, inégalité, théorème des gendarmes}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a, mpsi-mp2i.denombrement.b, pcsi.denombrement.b, ptsi.denombrement.b, mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a, pcsi.raisonnement-vocabulaire-ensembliste.a, ptsi.raisonnement-vocabulaire-ensembliste.a}
+
+\contenu{
+\begin{enumerate}
+\item \question{
+Pour tout $n\in\mathbb{N}^*$, établir que :
+\[
+\binom{2n+2}{n+1}=2\times\frac{2n+1}{n+1}\times\binom{2n}{n}
+\]
+}
+\reponse{
+Soit $n\in\mathbb{N}^*$.
+$\dbinom{2n+2}{n+1}=\dfrac{(2n+2)!}{\left((n+1)!\right)^2}=\dfrac{(2n+2)(2n+1)(2n)!}{(n+1)^2(n!)^2}=2\times\dfrac{2n+1}{n+1}\times\dbinom{2n}{n}$
+}
+
+\item \question{
+Montrer que pour tout $n\in\mathbb{N}^*$ :
+\[
+\frac{4^{n+1}}{2\sqrt{n+1}}\leqslant2\times\frac{2n+1}{n+1}\times\frac{4^n}{2\sqrt{n}}
+\]
+}
+\reponse{
+On a :
+\[
+\begin{aligned}
+& \frac{4^{n+1}}{2\sqrt{n+1}}\leqslant2\times\frac{2n+1}{n+1}\times\frac{4^n}{2\sqrt{n}}\\
+\Longleftrightarrow\quad &\frac{2}{\sqrt{n+1}}\leqslant\frac{2n+1}{n+1}\times\frac{1}{\sqrt{n}}\\
+\Longleftrightarrow\quad &\frac{4}{n+1}\leqslant\frac{(2n+1)^2}{(n+1)^2}\times\frac{1}{n}\\
+\Longleftrightarrow\quad &4n(n+1)\leqslant(2n+1)^2\\
+\Longleftrightarrow\quad &4n^2+4n\leqslant4n^2+4n+1\\
+\Longleftrightarrow\quad &0\leqslant1
+\end{aligned}
+\]
+La dernière inégalité étant vraie, il en est de même de la première.
+}
+
+\item \question{
+Déduire grâce à un raisonnement par récurrence que :
+\[
+\frac{4^n}{2\sqrt{n}}\leqslant\binom{2n}{n}.
+\]
+}
+\reponse{
+Effectuons, comme proposé, une récurrence. La propriété est trivialement vérifiée si $n=1$. Soit $n\in\mathbb{N}^*$. Supposons que :
+$\dfrac{4^n}{2\sqrt{n}}\leqslant\dbinom{2n}{n}$. Montrons que l'inégalité est encore vraie au rang $n+1$. Il faut montrer que :
+$\dfrac{4^{n+1}}{2\sqrt{n+1}}\leqslant\dbinom{2n+2}{n+1}$. Appliquant l'hypothèse de récurrence et les questions précédentes :
+\[
+\binom{2n+2}{n+1}=2\times\frac{2n+1}{n+1}\times\binom{2n}{n}\geqslant2\times\frac{2n+1}{n+1}\times\frac{4^n}{2\sqrt{n}}\geqslant\frac{4^{n+1}}{2\sqrt{n+1}}.
+\]
+L'inégalité est donc vérifiée au rang $n+1$ et la propriété est prouvée par récurrence.
+}
+
+\item \question{
+De la même façon, montrer que pour tout $n\in\mathbb{N}^*$ :
+\[
+\binom{2n}{n}\leqslant\frac{4^n}{\sqrt[3]{n}}
+\]
+}
+\reponse{
+Raisonnons à nouveau par récurrence. Au rang $1$ l'inégalité est trivialement vérifiée. Soit $n\in\mathbb{N}^*$. Supposons que
+$\dbinom{2n}{n}\leqslant\dfrac{4^n}{\sqrt[3]{n}}$ et montrons que $\dbinom{2n+2}{n+1}\leqslant\dfrac{4^{n+1}}{\sqrt[3]{n+1}}$. En appliquant
+l'hypothèse de récurrence et le résultat de la première question, on a :
+\[
+\binom{2n+2}{n+1}=2\times\frac{2n+1}{n+1}\times\binom{2n}{n}\leqslant2\times\frac{2n+1}{n+1}\times\frac{4^n}{\sqrt[3]{n}}.
+\]
+Il faut donc montrer que : $2\times\dfrac{2n+1}{n+1}\times\dfrac{4^n}{\sqrt[3]{n}}\leqslant\dfrac{4^{n+1}}{\sqrt[3]{n+1}}$. On a la série
+d'équivalences :
+\[
+\begin{aligned}
+& 2\times\frac{2n+1}{n+1}\times\frac{4^n}{\sqrt[3]{n}}\leqslant\frac{4^{n+1}}{\sqrt[3]{n+1}}\\
+\Longleftrightarrow\quad &\left(\frac{2n+1}{n+1}\right)^3\leqslant\frac{8n}{n+1}\\
+\Longleftrightarrow\quad &(2n+1)^3\leqslant8n(n+1)^2\\
+\Longleftrightarrow\quad &8n^3+12n^2+6n+1\leqslant8n^3+16n^2+8n\\
+\Longleftrightarrow\quad &0\leqslant4n^2+2n-1
+\end{aligned}
+\]
+La dernière inégalité est vraie dès que $n\geqslant1$. Il en est donc de même de la première et la propriété est prouvée par récurrence.
+}
+
+\item \question{On considère la suite $(u_n)$ de terme général : $u_n=\dfrac{\binom{2n}{n}}{4^n}$. Montrer que $(u_n)$ converge et déterminer sa limite.}
+\reponse{
+D'après les résultats précédents, $\dfrac{1}{2\sqrt{n}}\leqslant u_n\leqslant\dfrac{1}{\sqrt[3]{n}}$. On applique le théorème des gendarmes, on
+en déduit que $u_n\xrightarrow[n\to+\infty]{}0$.
+}
+\end{enumerate}
+}

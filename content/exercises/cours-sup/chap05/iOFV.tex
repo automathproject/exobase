@@ -1,0 +1,47 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 5.8, p. 218
+\uuid{iOFV}
+\titre{Équation intégrale ramenée au premier ordre}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Résolution d'équation différentielle du premier ordre}
+\theme{équation intégrale, théorème fondamental de l'analyse, équation différentielle linéaire du premier ordre}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.b, pcsi.techniques-calcul-primitives.b, ptsi.techniques-calcul-primitives.b}
+
+\contenu{
+\question{
+Déterminer les fonctions $f:\mathbb{R}\to\mathbb{R}$ continues vérifiant
+\[
+\forall x\in\mathbb{R},\ f(x)=\sin x+2\int_0^xe^{x-t}f(t)\,\mathrm{d}t.
+\]
+(Cet exercice utilise le théorème fondamental de l'analyse.)
+}
+\reponse{
+Soit $f$ une telle fonction. Elle vérifie :
+\[
+\forall x\in\mathbb{R},\ f(x)=\sin x+2e^x\int_0^xe^{-t}f(t)\,\mathrm{d}t
+\]
+D'après le théorème fondamental de l'analyse, $f$ est de classe $\mathscr{C}^1$ sur $\mathbb{R}$ et $\forall x\in\mathbb{R}$,
+\[
+f'(x)=\cos x+2f(x)+2e^x\int_0^xe^{-t}f(t)\,\mathrm{d}t=3f(x)+\cos x-\sin x
+\]
+Par conséquent, $f$ doit être une solution de l'équation différentielle
+\[
+(E):y'-3y=\cos x-\sin x
+\]
+On cherche l'ensemble des solutions de $(E)$ et on trouve
+\[
+\mathscr{S}_E=\left\{x\mapsto Ce^{3x}-\frac{1}{5}\cos x+\frac{2}{5}\sin x\mid C\in\mathbb{R}\right\}
+\]
+Puisque $f(0)=0$, il vient :
+\[
+f(x)=\frac{1}{5}e^{3x}-\frac{1}{5}\cos x+\frac{2}{5}\sin x
+\]
+et on vérifie que cette fonction convient.
+}
+}

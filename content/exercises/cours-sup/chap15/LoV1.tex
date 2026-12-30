@@ -1,0 +1,64 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 15.2, p. 643
+\uuid{LoV1}
+\titre{Rayon de courbure et cercle osculateur à l'origine}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Courbes planes}
+\sousChapitre{Propriétés métriques : longueur, courbure,...}
+\theme{rayon de courbure, cercle osculateur, développement limité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{pt.fonctions-vectorielles-courbes.d, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b}
+
+\contenu{
+\texte{On considère une courbe passant par l'origine, et tangente à l'axe $(Ox)$, d'équation :
+\[
+(C)\quad y=f(x)
+\]
+avec $f$ de classe $\mathcal{C}^2$ sur un voisinage de $0$ et $f(0)=f'(0)=0$ et $f''(0)\neq0$.}
+\begin{enumerate}
+\item \question{Déterminer le rayon de courbure à la courbe $(C)$ au point $(0,0)$.}
+\reponse{
+On calcule le rayon de courbure au point $O$ par
+\[
+r=\frac{\mathrm{d}s}{\mathrm{d}\alpha}=\frac{\mathrm{d}s}{\mathrm{d}x}\times\frac{\mathrm{d}x}{\mathrm{d}\alpha}
+\]
+et puisque $\dfrac{\mathrm{d}s}{\mathrm{d}x}=\sqrt{1+f'^2(x)}$ et que $\tan\alpha(x)=f'(x)$, en dérivant, on trouve que
+\[
+\frac{\mathrm{d}\alpha}{\mathrm{d}x}=\frac{f''(x)}{1+f'^2(x)}
+\]
+Donc le rayon de courbure en $0$ vaut :
+\[
+r=\frac{\left(1+f'^2(0)\right)^{3/2}}{f''(0)}=\frac{1}{f''(0)}
+\]
+}
+
+\item \question{On considère la famille de cercles centrés en $\Omega\left|\begin{matrix}0\\\lambda\end{matrix}\right.$ passant par le point $O$. Au voisinage de $0$, on peut écrire l'équation de la branche de ce cercle passant par l'origine sous la forme :
+\[
+\left(\mathcal{C}_{\lambda}\right)\quad y=g(x)
+\]
+Déterminer $\lambda$ pour que l'on ait $g(x)-f(x)=o\left(x^2\right)$.}
+\reponse{
+L'équation cartésienne d'un cercle centré en $\Omega$ et passant par l'origine s'écrit
+\[
+y^2-2\lambda y+x^2=0
+\]
+d'où l'on tire localement au voisinage de $0$ :
+\[
+y=g(x)=\lambda\left[1-\left(1-(x/\lambda)^2\right)^{1/2}\right]
+\]
+En effectuant un développement limité à l'ordre $2$ en $0$ de la fonction $g$, on trouve
+\[
+g(x)=\frac{x^2}{2\lambda}+o\left(x^2\right)
+\]
+et donc, puisque $f(x)=f''(0)\dfrac{x^2}{2}+o\left(x^2\right)$,
+\[
+g(x)-f(x)=\left[\frac{1}{\lambda}-f''(0)\right]\frac{x^2}{2}+o\left(x^2\right)
+\]
+Pour avoir un contact d'ordre supérieur à $2$ des deux courbes, il faut donc que $\lambda=\dfrac{1}{f''(0)}=r$, et cette valeur convient.
+}
+\end{enumerate}
+}

@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 18.25, p. 705
+\uuid{AlzQ}
+\titre{Intégrale double sur un domaine limité par une parabole}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Intégration}
+\sousChapitre{Intégrale multiple}
+\theme{intégrale double, coordonnées polaires, parabole, foyer}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+
+\contenu{
+\question{Calculer $\displaystyle\iint_D\left(x^2+y^2\right)\,\mathrm{d}x\,\mathrm{d}y$ avec $D=\left\{(x,y)\in\mathbb{R}^2\mid0\leqslant x\leqslant1-\dfrac{y^2}{4}\right\}$.}
+\reponse{
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=0.9]
+\draw[->] (-2,0) -- (2,0);
+\draw[->] (0,-3) -- (0,3);
+\foreach \k in {-1,1} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-2,-1,1,2} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\fill[red!25] (0.000,-2.000) -- (0.129,-1.867) -- (0.249,-1.733) -- (0.360,-1.600) -- (0.462,-1.467) -- (0.556,-1.333) -- (0.640,-1.200) -- (0.716,-1.067) -- (0.782,-0.933) -- (0.840,-0.800) -- (0.889,-0.667) -- (0.929,-0.533) -- (0.960,-0.400) -- (0.982,-0.267) -- (0.996,-0.133) -- (1.000,0.000) -- (0.996,0.133) -- (0.982,0.267) -- (0.960,0.400) -- (0.929,0.533) -- (0.889,0.667) -- (0.840,0.800) -- (0.782,0.933) -- (0.716,1.067) -- (0.640,1.200) -- (0.556,1.333) -- (0.462,1.467) -- (0.360,1.600) -- (0.249,1.733) -- (0.129,1.867) -- (0.000,2.000) -- cycle;
+\draw[red,thick] plot[smooth] coordinates {(-1.250,-3.000) (-1.031,-2.850) (-0.823,-2.700) (-0.626,-2.550) (-0.440,-2.400) (-0.266,-2.250) (-0.103,-2.100) (0.049,-1.950) (0.190,-1.800) (0.319,-1.650) (0.438,-1.500) (0.544,-1.350) (0.640,-1.200) (0.724,-1.050) (0.798,-0.900) (0.859,-0.750) (0.910,-0.600) (0.949,-0.450) (0.977,-0.300) (0.994,-0.150) (1.000,0.000) (0.994,0.150) (0.978,0.300) (0.949,0.450) (0.910,0.600) (0.859,0.750) (0.798,0.900) (0.724,1.050) (0.640,1.200) (0.544,1.350) (0.438,1.500) (0.319,1.650) (0.190,1.800) (0.049,1.950) (-0.102,2.100) (-0.266,2.250) (-0.440,2.400) (-0.626,2.550) (-0.823,2.700) (-1.031,2.850) (-1.250,3.000)};
+\node at (0.45,0.6) {\footnotesize $D$};
+\end{tikzpicture}
+\end{center}
+En remarquant que $O$ est le foyer de la parabole, une équation en polaires est donc $\rho=\dfrac{2}{1+\cos\theta}$. En utilisant la symétrie par rapport à l'axe $Ox$ :
+\[
+\begin{aligned}
+\iint_D\left(x^2+y^2\right)\,\mathrm{d}x\,\mathrm{d}y&=2\int_0^{\pi/2}\,\mathrm{d}\theta\int_0^{\frac{2}{1+\cos\theta}}\rho^3\,\mathrm{d}\rho=2\int_0^{\pi/2}\frac{2^4}{4(1+\cos\theta)^4}\,\mathrm{d}\theta=2\int_0^{\pi/2}\frac{\,\mathrm{d}\theta}{4\cos^8\left(\frac{\theta}{2}\right)}\\
+&=\int_0^{\pi/4}\frac{\,\mathrm{d}\varphi}{\cos^8\varphi}
+\end{aligned}
+\]
+En posant $t=\tan\varphi$, $\,\mathrm{d}t=\dfrac{\,\mathrm{d}\varphi}{\cos^2\varphi}$, $\dfrac{1}{\cos^2\varphi}=1+\tan^2\varphi=1+t^2$.
+\[
+\iint_D\left(x^2+y^2\right)\,\mathrm{d}x\,\mathrm{d}y=\int_0^1\left(t^2+1\right)^3\,\mathrm{d}t=\int_0^1\left(t^6+3t^4+3t^2+1\right)\,\mathrm{d}t=\frac{1}{7}+\frac{3}{5}+1+1=\frac{70+5+21}{35}=\frac{96}{35}.
+\]
+}
+}

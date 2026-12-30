@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.3, p. 370
+\uuid{DG5X}
+\titre{Moyenne pondérée d'une suite de limite nulle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{définition de la limite, moyenne de Cesàro, découpage de somme}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c}
+
+\contenu{
+\question{
+On considère une suite $(u_n)$ qui converge vers $0$. On définit la suite $(v_n)$ de terme général :
+\[
+v_n=\frac{1}{n^2}\sum_{k=1}^nku_k
+\]
+Montrer que $(v_n)$ converge vers $0$.
+}
+\reponse{
+Soit $\varepsilon>0$. Comme $(u_n)$ converge vers $0$, il existe un rang $N_1\in\mathbb{N}$ tel que si $n\geqslant N_1$ alors
+$|u_n|\leqslant\varepsilon/2$. Par application de l'inégalité triangulaire, on peut écrire, pour $n>N_1$ :
+\[
+\begin{aligned}
+|v_n| & =\frac{1}{n^2}\left|\sum_{k=1}^{N_1}ku_k+\sum_{k=N_1+1}^nku_k\right|\\
+& \leqslant\frac{1}{n^2}\sum_{k=1}^{N_1}k|u_k|+\frac{1}{n^2}\sum_{k=N_1+1}^nk\frac{\varepsilon}{2}\\
+& \leqslant\frac{1}{n^2}\sum_{k=1}^{N_1}k|u_k|+\frac{\varepsilon}{2}
+\end{aligned}
+\]
+car $\displaystyle\sum_{k=N_1+1}^nk\leqslant n^2$. De plus, par opérations sur les limites,
+$\displaystyle\frac{1}{n^2}\sum_{k=1}^{N_1}k|u_k|\xrightarrow[n\to+\infty]{}0$. Il existe donc un rang $N_2\in\mathbb{N}^*$ tel que si $n\geqslant N_2$ alors
+$\displaystyle\frac{1}{n^2}\sum_{k=1}^{N_1}k|u_k|\leqslant\varepsilon/2$. Posons $N=\max(N_1+1,N_2)$. Soit $n\geqslant N$. On a alors
+$|v_n|\leqslant\varepsilon/2+\varepsilon/2=\varepsilon$, ce qui prouve que $v_n\xrightarrow[n\to+\infty]{}0$.
+}
+}

@@ -1,0 +1,52 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.28, p. 618
+\uuid{ICa0}
+\titre{Prolongement en 0 de arctan x/sin³x − 1/x²}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\theme{développement limité, prolongement par continuité, tangente, position relative}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a}
+
+\contenu{
+\texte{Soit la fonction $f:x\longmapsto\dfrac{\arctan x}{(\sin x)^3}-\dfrac{1}{x^2}$.}
+\begin{enumerate}
+\item \question{Donner le domaine de définition de $f$.}
+\reponse{
+$f$ est définie sur $\mathbb{R}\setminus\pi\mathbb{Z}$.
+}
+
+\item \question{Montrer qu'elle se prolonge par continuité en $0$ en une fonction dérivable en $0$.}
+\reponse{
+Calculons le développement limité de $f$ à l'ordre $2$ :
+\[
+\begin{aligned}
+\frac{\arctan x}{(\sin x)^3}-\frac{1}{x^2}&=\frac{x^2\arctan x-\sin^3x}{x^2\sin^3x}\\
+&=\frac{x^2\left(x-\dfrac{1}{3}x^3+\dfrac{1}{5}x^5+\underset{x\to0}{o}\left(x^5\right)\right)-\left(x^3-\dfrac{x^5}{2}+\dfrac{13}{120}x^7+\underset{x\to0}{o}\left(x^7\right)\right)}{x^2\left(x^3-\dfrac{x^5}{2}+\underset{x\to0}{o}\left(x^5\right)\right)}\\
+&=\frac{\dfrac{1}{6}x^5+\dfrac{11}{120}x^7+\underset{x\to0}{o}\left(x^7\right)}{x^5-\dfrac{1}{2}x^7+\underset{x\to0}{o}\left(x^7\right)}\\
+&=\frac{\dfrac{1}{6}+\dfrac{11}{120}x^2+\underset{x\to0}{o}\left(x^2\right)}{1-\dfrac{1}{2}x^2+\underset{x\to0}{o}\left(x^2\right)}\\
+&=\left(\frac{1}{6}+\frac{11}{120}x^2+\underset{x\to0}{o}\left(x^2\right)\right)\left(1+\frac{1}{2}x^2+\underset{x\to0}{o}\left(x^2\right)\right)\\
+&=\boxed{\frac{1}{6}+\frac{7}{40}x^2+\underset{x\to0}{o}\left(x^2\right)}
+\end{aligned}
+\]
+On en déduit que $\displaystyle\lim_{x\to0}f(x)=\dfrac{1}{6}$. On prolonge alors $f$ par continuité en $0$ en posant $f(0)=\dfrac{1}{6}$. Ce prolongement est dérivable en $0$. En effet :
+\[
+\frac{f(x)-f(0)}{x-0}=\frac{\dfrac{7}{40}x^2+\underset{x\to0}{o}\left(x^2\right)}{x}=\frac{7}{40}x+\underset{x\to0}{o}\left(x\right)\xrightarrow[x\to0]{}\boxed{0}
+\]
+et donc $f'(0)=0$.
+}
+
+\item \question{Déterminer la tangente en $0$ au graphe de cette fonction et la position de ce graphe par rapport à celle-ci.}
+\reponse{
+Une équation de la tangente en $0$ est $\boxed{y=\dfrac{1}{6}}$. De plus :
+\[
+f(x)-\frac{1}{6}=\frac{7}{40}x^2+\underset{x\to0}{o}\left(x^2\right)\underset{x\to0}{\sim}\boxed{\frac{7}{40}x^2}
+\]
+donc la quantité $f(x)-\dfrac{1}{6}$ est positive dans un voisinage de $0$ et on en déduit que le graphe de $f$ est au-dessus de sa tangente en $0$ dans un voisinage de $0$.
+}
+\end{enumerate}
+}

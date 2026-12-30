@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.69, p. 565
+\uuid{aFhP}
+\titre{Limite d'une suite d'intégrales concentrées en 0}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{intégrale, limite, continuité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\question{
+Soit la suite de fonctions $(g_n)$ définies sur $[0,1]$, pour $n\in\mathbb{N}^*$, par $g_n(x)=0$ si $x\in\left]\dfrac{1}{n},1\right]$ et $g_n(x)=n$ si $x\in\left[0,\dfrac{1}{n}\right]$. Soit
+$f$ une fonction continue sur $[0,1]$. Trouver la limite de la suite de terme général
+\[
+I_n=\int_0^1f(t)g_n(t)\,\mathrm{d}t
+\]
+}
+\reponse{
+Soit $\varepsilon>0$. Comme $f$ est continue en $0$, il existe $\eta>0$ tel que $\forall x\in[0,\eta]$, $\left|f(x)-f(0)\right|\leqslant\varepsilon$. Il existe aussi $N\in\mathbb{N}^*$ tel que
+si $n\geqslant N$ alors $1/n\leqslant\eta$. Soit $n\geqslant N$. On a :
+\[
+I_n=\int_0^1f(t)g_n(t)\,\mathrm{d}t=\int_0^{1/n}f(t)g_n(t)\,\mathrm{d}t+\int_{1/n}^1f(t)g_n(t)\,\mathrm{d}t=\int_0^{1/n}nf(t)\,\mathrm{d}t.
+\]
+Mais
+\[
+f(0)-\varepsilon=\int_0^{1/n}n\left(f(0)-\varepsilon\right)\,\mathrm{d}t\leqslant\int_0^{1/n}nf(t)\,\mathrm{d}t\leqslant\int_0^{1/n}n\left(f(0)+\varepsilon\right)\,\mathrm{d}t=f(0)+\varepsilon
+\]
+Donc $\boxed{I_n\xrightarrow[n\to+\infty]{}f(0)}$.
+}
+}

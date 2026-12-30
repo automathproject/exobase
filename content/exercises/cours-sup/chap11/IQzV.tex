@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.27, p. 445
+\uuid{IQzV}
+\titre{Équivalent en 1 d'une différence d'exponentielles}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Fonctions équivalentes, fonctions négligeables}
+\theme{équivalent, changement de variable, exponentielle}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\question{
+Trouver un équivalent simple lorsque $x\to1$ de la fonction
+\[
+f(x)=e^{x\ln\left(x^2\right)}-e^{\sin(\pi x)}
+\]
+}
+\reponse{
+Effectuons le changement de variable $h=x-1$ :
+\[
+\widetilde{f}(h)=f(1+h)=e^{2(1+h)\ln(1+h)}-e^{-\sin(\pi h)}=\alpha(h)-\beta(h)
+\]
+où
+\[
+\alpha(h)=e^{2(1+h)\ln(1+h)}-1\underset{h\to0}{\sim}2h\quad\text{et}\quad\beta(h)=e^{-\sin(\pi h)}-1\underset{h\to0}{\sim}-\sin(\pi h)\underset{h\to0}{\sim}-\pi h
+\]
+Montrons alors que $\widetilde{f}(h)\underset{h\to0}{\sim}(2+\pi)h$ :
+\[
+\frac{\widetilde{f}(h)}{(2+\pi)h}=\frac{\alpha(h)}{(2+\pi)h}-\frac{\beta(h)}{(2+\pi)h}
+\]
+avec $\dfrac{\alpha(h)}{(2+\pi)h}\xrightarrow[h\to0]{}\dfrac{2}{2+\pi}$ et $\dfrac{\beta(h)}{(2+\pi)h}\xrightarrow[h\to0]{}\dfrac{-\pi}{2+\pi}$. On a bien que $\dfrac{\widetilde{f}(h)}{(2+\pi)h}\xrightarrow[h\to0]{}1$. Par
+conséquent,
+\[
+\boxed{f(x)\underset{x\to1}{\sim}(2+\pi)(x-1)}
+\]
+}
+}

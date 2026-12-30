@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.108, p. 584
+\uuid{ccw2}
+\titre{Dérivée seconde symétrique}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Formule de Taylor}
+\theme{formule de Taylor-Young, dérivée seconde, limite}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b}
+
+\contenu{
+\question{
+Soient $f:\mathbb{R}\to\mathbb{R}$ de classe $\mathcal{C}^2$ et $a\in\mathbb{R}$. Montrer que :
+\[
+\lim_{h\to0}\frac{f(a+h)-2f(a)+f(a-h)}{h^2}=f''(a)
+\]
+En déduire $\displaystyle\lim_{x\to0}\dfrac{2\cos(x)-2}{x^2}$.
+}
+\reponse{
+On utilise la formule de Taylor-Young à l'ordre $2$. Pour tout $h\in\mathbb{R}$ :
+\[
+f(a+h)=f(a)+f'(a)h+f''(a)\frac{h^2}{2}+\underset{h\to0}{o}\left(h^2\right)
+\]
+et on remplace :
+\[
+\frac{f(a+h)-2f(a)+f(a-h)}{h^2}=f''(a)+\underset{h\to0}{o}(1)\xrightarrow[h\to0]{}f''(a)
+\]
+On applique ce résultat à la fonction cosinus qui est bien de classe $\mathcal{C}^2$ sur $\mathbb{R}$ en $a=0$. On obtient : $\displaystyle\lim_{x\to0}\dfrac{2\cos(x)-2}{x^2}=-1$.
+}
+}

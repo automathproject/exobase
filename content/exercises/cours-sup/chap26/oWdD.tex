@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 26.12, p. 1038
+\uuid{oWdD}
+\titre{Déterminant tridiagonal à paramètre}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{déterminant tridiagonal, suite récurrente linéaire, développement par rapport à une colonne}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b}
+
+\contenu{
+\question{Calculer, pour $x\in\mathbb{R}$, le déterminant tridiagonal d'ordre $n$
+\[
+\Delta_n=\begin{vmatrix}1+x^2&x&0&\dots&0\\x&1+x^2&x&\ddots&\vdots\\0&\ddots&\ddots&\ddots&0\\\vdots&\ddots&x&1+x^2&x\\0&\dots&0&x&1+x^2\end{vmatrix}
+\]
+}
+\reponse{
+Adopter la méthode classique pour les déterminants tridiagonaux : développer par rapport à la dernière colonne, puis développer le deuxième déterminant par rapport à la dernière ligne. On trouve la relation de récurrence
+\[
+\forall n\geqslant2,\quad\Delta_n-(1+x^2)\Delta_{n-1}+x^2\Delta_{n-2}=0
+\]
+avec $\Delta_1=1+x^2$ et $\Delta_2=(1+x^2)^2-x^2$, et la relation de récurrence est vérifiée en posant artificiellement $\Delta_0=1$. L'équation caractéristique est $(r-1)(r-x^2)=0$. On distingue donc deux cas :
+\begin{enumerate}
+\item Si $x=\pm1$, $1$ est racine double de l'équation caractéristique, donc $\exists\lambda,\mu\in\mathbb{R}$ tels que $\forall n\in\mathbb{N}$, $\Delta_n=\lambda+\mu n$. En utilisant les conditions initiales $\Delta_0$, $\Delta_1$, on trouve que $\boxed{\Delta_n=1+n}$.
+\item Si $x\neq\pm1$, $\exists\lambda,\mu\in\mathbb{R}$ tels que $\forall n\in\mathbb{N}$, $\Delta_n=\lambda+\mu x^{2n}$. Avec les conditions initiales, on trouve que
+\[
+\boxed{\Delta_n=\frac{1}{x^2-1}\left(-1+x^{2n+2}\right)=1+x^2+\cdots+x^{2n}}
+\]
+\end{enumerate}
+}
+}

@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.45, p. 787
+\uuid{Tvse}
+\titre{Racines d'un polynôme à coefficients binomiaux et trigonométriques}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{formule du binôme, racines de l'unité, polynômes}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.f, pcsi.polynomes.e, ptsi.polynomes.e, mpsi-mp2i.nombres-complexes.b, pcsi.nombres-complexes.b, ptsi.nombres-complexes.b, mpsi-mp2i.nombres-complexes.d, pcsi.nombres-complexes.d, ptsi.nombres-complexes.d}
+
+\contenu{
+\question{Soit $\alpha\in\mathbb{R}$ et $n\in\mathbb{N}^*$. Trouver les racines de
+\[
+P(X)=\sum_{k=0}^n\binom{n}{k}X^{n-k}\cos k\alpha
+\]
+}
+\reponse{
+Introduisons le polynôme $Q=\displaystyle\sum_{k=0}^n\binom{n}{k}X^{n-k}e^{ik\alpha}$. Il est clair que $P=\left(Q+\overline{Q}\right)/2$. Mais d'après la formule du binôme, $Q=\left(X+e^{i\alpha}\right)^n$ et $\overline{Q}=\left(X+e^{-i\alpha}\right)^n$. L'ensemble des racines de $P$ est exactement l'ensemble des racines de $Q+\overline{Q}$.
+
+Si $\sin\alpha=0$, alors $P=(X+\cos\alpha)^n$ et $-\cos\alpha$ est la seule racine. Supposons désormais $\sin\alpha\neq0$. Soit $a$ une racine de $P$. Comme $Q(a)+\overline{Q}(a)=0$, $\left(a+e^{i\alpha}\right)^n=-\left(a+e^{-i\alpha}\right)^n$ et il existe $k\in\llbracket0,n-1\rrbracket$ tel que $a+e^{i\alpha}=e^{i\varphi_k}\left(a+e^{-i\alpha}\right)$ où $\varphi_k=\dfrac{(2k+1)\pi}{n}$. Comme $e^{in\varphi_k}=-1$, on a $e^{i\varphi_k}\neq1$ et
+\[
+a=\frac{e^{i\left(\varphi_k-\alpha\right)}-e^{i\alpha}}{1-e^{i\varphi_k}}=\frac{2i\sin\left(\frac{\varphi_k}{2}-\alpha\right)}{-2i\sin\frac{\varphi_k}{2}}=\sin\alpha\operatorname{cotan}\frac{(2k+1)\pi}{2n}-\cos\alpha.
+\]
+Réciproquement, ces nombres sont racines de $P$. Comme la fonction $\operatorname{cotan}$ est injective sur $]0,\pi[$, on obtient ainsi $n$ valeurs distinctes. Comme $P$ est de degré $n$, il a au plus $n$ racines dans $\mathbb{C}$ et les racines de $P$ sont donc les nombres
+\[
+\boxed{\sin\alpha\operatorname{cotan}\frac{(2k+1)\pi}{2n}-\cos\alpha},\quad k\in\llbracket0,n-1\rrbracket.
+\]
+Cette formule reste valable si $\sin\alpha=0$.
+}
+}

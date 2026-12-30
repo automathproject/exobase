@@ -1,0 +1,76 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.80, p. 1001
+\uuid{0v2g}
+\titre{Deux ensembles de matrices et une multiplication à gauche (Petites Mines 2006)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Autre}
+\theme{matrice inversible, sous-espace vectoriel, endomorphisme, matrice d'une application linéaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.espaces-vectoriels.b, pcsi.espaces-vectoriels.b, ptsi.espaces-vectoriels.b, mpsi-mp2i.calcul-matriciel-systemes.a, mpsi-mp2i.calcul-matriciel-systemes.e, pcsi.calcul-matriciel-systemes-lineaires.a, pcsi.calcul-matriciel-systemes-lineaires.d, ptsi.calcul-matriciel-systemes-lineaires.a, ptsi.calcul-matriciel-systemes-lineaires.d, mpsi-mp2i.matrices-applications-lineaires.a, pcsi.matrices-applications-lineaires.a, ptsi.matrices-applications-lineaires.a}
+
+\contenu{
+\texte{(Extrait des Petites Mines 2006)
+
+\textbf{I. Étude de deux ensembles de matrices}
+
+Soit $(x,y)$ un élément quelconque de $\mathbb{R}^2$. On note $M_{x,y}$ la matrice
+\[
+\begin{pmatrix}x-y&y\\2&x+y\end{pmatrix}
+\]
+Soit $\Sigma$ le sous-ensemble de $\mathcal{M}_2(\mathbb{R})$ tel que $\Sigma=\left\{M_{x,y}\mid(x,y)\in\mathbb{R}^2\right\}$.}
+\begin{enumerate}
+\item \question{Quelle relation doivent vérifier $x$ et $y$ pour que la matrice $M_{x,y}$ ne soit pas inversible ? Calculer le produit $M_{x,y}\times M_{-x,y}$. En déduire l'inverse de $M_{x,y}$ lorsqu'il existe.}
+\reponse{
+$M_{x,y}$ n'est pas inversible lorsque $x^2-y^2-2y=0$. Par ailleurs $M_{x,y}\times M_{-x,y}=(y^2-x^2+2y)I_2$. Donc, lorsque $x^2-y^2-2y\neq0$,
+\[
+M_{x,y}^{-1}=\frac{1}{y^2-x^2+2y}M_{-x,y}
+\]
+qui n'appartient à $\Sigma$ que si $y^2-x^2+2y=1$.
+}
+\item \question{$\Sigma$ est-il un sous-espace vectoriel de $(\mathcal{M}_2(\mathbb{R}),+,\cdot)$ ? On justifiera sa réponse.}
+\reponse{La matrice nulle n'appartient pas à $\Sigma$. Donc $\Sigma$ n'est pas un sous-espace vectoriel de $(\mathcal{M}_2(\mathbb{R}),+,\cdot)$.}
+\end{enumerate}
+\texte{Soit $A=\begin{pmatrix}0&0\\-2&0\end{pmatrix}\in\mathcal{M}_2(\mathbb{R})$ et $J=\left\{A+M_{x,y}\mid(x,y)\in\mathbb{R}^2\right\}$.}
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item \question{Montrer que $J$ est un sous-espace vectoriel de $(\mathcal{M}_2(\mathbb{R}),+,\cdot)$.}
+\reponse{L'application $\varphi:\left\{\begin{array}{ccc}\mathbb{R}^2 & \longrightarrow & \mathcal{M}_2(\mathbb{R})\\ (x,y) & \longmapsto & A+M_{x,y}=\begin{pmatrix}x-y&y\\0&x+y\end{pmatrix}\end{array}\right.$ est linéaire, d'image $J$, donc $J$ est un sous-espace vectoriel de $\mathcal{M}_2(\mathbb{R})$. Son noyau est réduit au vecteur nul. $\varphi$ induit donc une bijection de $\mathbb{R}^2$ sur $J$.}
+\item \question{Quelle est la dimension de $J$ ? Déterminer une base de $J$.}
+\reponse{Une base de $J$ est donc, par exemple, $(\varphi(1,0),\varphi(0,1))$. $J$ est de dimension $2$.}
+\item \question{Montrer que la loi $\times$ est interne dans $J$.}
+\reponse{
+\[
+\begin{aligned}
+\varphi(x,y)\varphi(x',y')&=\begin{pmatrix}x-y&y\\0&x+y\end{pmatrix}\begin{pmatrix}x'-y'&y'\\0&x'+y'\end{pmatrix}\\
+&=\begin{pmatrix}xx'-xy'-yx'+yy'&xy'+yx'\\0&xx'+xy'+yx'+yy'\end{pmatrix}=\varphi(xx'+yy',xy'+yx').
+\end{aligned}
+\]
+C'est bien dire que la loi $\times$ est interne dans $J$.
+}
+\end{enumerate}
+\texte{\textbf{II. Étude d'une application de $\mathcal{M}_2(\mathbb{R})$}
+
+Soit $B$ une matrice quelconque de $\mathcal{M}_2(\mathbb{R})$. Soit $\varphi_B$ l'application de $\mathcal{M}_2(\mathbb{R})$ dans $\mathcal{M}_2(\mathbb{R})$ qui à la matrice $X$ associe la matrice $\varphi_B(X)=B\times X$.}
+\begin{enumerate}
+\item \question{Montrer que $\varphi_B$ est un endomorphisme de l'espace vectoriel $(\mathcal{M}_2(\mathbb{R}),+,\cdot)$.}
+\reponse{On a $B(\lambda X+\mu Y)=\lambda BX+\mu BY$. De plus $BX\in\mathcal{M}_2(\mathbb{R})$. $\varphi_B$ est donc un endomorphisme de $(\mathcal{M}_2(\mathbb{R}),+,\cdot)$.}
+\item \texte{On suppose dans cette question que $B=M_{2,1}=\begin{pmatrix}1&1\\2&3\end{pmatrix}$.}
+\begin{enumerate}
+\item \question{$\varphi_B$ est-elle surjective ? Bijective ?}
+\reponse{On a $B^{-1}=\begin{pmatrix}3&-1\\-2&1\end{pmatrix}$. On a $\varphi_{B^{-1}}(\varphi_B(X))=B^{-1}\varphi_B(X)=B^{-1}BX=X$ et de même $\varphi_B(\varphi_{B^{-1}}(X))=X$. $\varphi_B$ est donc bijective, donc surjective, et $\varphi_{B^{-1}}=(\varphi_B)^{-1}$.}
+\item \question{Déterminer la matrice de $\varphi_B$ dans la base canonique de $\mathcal{M}_2(\mathbb{R})$. On rappelle que la base canonique de $\mathcal{M}_2(\mathbb{R})$ est constituée des matrices $(E_{1,1},E_{1,2},E_{2,1},E_{2,2})$ où
+\[
+E_{1,1}=\begin{pmatrix}1&0\\0&0\end{pmatrix}\quad E_{1,2}=\begin{pmatrix}0&1\\0&0\end{pmatrix}\quad E_{2,1}=\begin{pmatrix}0&0\\1&0\end{pmatrix}\quad\text{et}\quad E_{2,2}=\begin{pmatrix}0&0\\0&1\end{pmatrix}
+\]
+}
+\reponse{On a $BE_{1,1}=\begin{pmatrix}1&1\\2&3\end{pmatrix}\begin{pmatrix}1&0\\0&0\end{pmatrix}=\begin{pmatrix}1&0\\2&0\end{pmatrix}=E_{1,1}+2E_{2,1}$. On obtient ainsi la première colonne de la matrice de $\varphi_B$ dans la base canonique de $\mathcal{M}_2(\mathbb{R})$ : $\begin{pmatrix}1\\0\\2\\0\end{pmatrix}$. On trouve de la même façon les autres colonnes : $\begin{pmatrix}1&0&1&0\\0&1&0&1\\2&0&3&0\\0&2&0&3\end{pmatrix}$.}
+\end{enumerate}
+\item \question{On prend dans cette question $B=M_{0,-2}=\begin{pmatrix}2&-2\\2&-2\end{pmatrix}$. $\varphi_B$ est-elle surjective ? Bijective ?}
+\reponse{Cette fois $B$ n'est pas inversible. Puisqu'il n'est pas question d'obtenir une solution à $\varphi_B(X)=I_2$, $\varphi_B$ n'est pas surjective et donc pas bijective.}
+\end{enumerate}
+}

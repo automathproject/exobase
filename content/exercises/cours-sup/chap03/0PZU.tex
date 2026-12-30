@@ -1,0 +1,50 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 3.17, p. 142
+\uuid{0PZU}
+\titre{Faisceau de plans issu d'une droite}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie de l'espace}
+\sousChapitre{Plans}
+\theme{faisceau de plans, droite, plan, vecteur normal, produit vectoriel}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{ptsi.geometrie-espace.c, ptsi.geometrie-espace.e}
+
+\contenu{
+\question{
+Soit $\mathscr{D}$ une droite d'équations cartésiennes :
+\[
+\mathscr{D}:\begin{cases}ax+by+cz+d & =0\\ a'x+b'y+c'z+d' & =0\end{cases}.
+\]
+On appelle \emph{faisceau de plans issu de $\mathscr{D}$} l'ensemble des plans de l'espace contenant $\mathscr{D}$.
+
+Montrer qu'un plan $\mathscr{P}$ est élément du faisceau issu de $\mathscr{D}$ si et seulement s'il a une équation
+cartésienne de la forme :
+\[
+\mathscr{P}:\alpha\left(ax+by+cz+d\right)+\beta\left(a'x+b'y+c'z+d'\right)=0
+\]
+où $\alpha,\beta\in\mathbb{R}$ sont deux réels non tous deux nuls.
+}
+\reponse{
+Posons $\overrightarrow{n}=\left|\begin{matrix}a\\b\\c\end{matrix}\right.$ et $\overrightarrow{n}'=\left|\begin{matrix}a'\\b'\\c'\end{matrix}\right.$. Un vecteur directeur à $\mathscr{D}$ est $\overrightarrow{u}=\overrightarrow{n}\wedge\overrightarrow{n}'$. Notons
+$\mathscr{V}$ le plan vectoriel engendré par $\overrightarrow{n}$ et $\overrightarrow{n}'$. Tout vecteur de ce plan est orthogonal à tout vecteur directeur
+de $\mathscr{D}$. Réciproquement, tout vecteur orthogonal à un vecteur directeur de $\mathscr{D}$ est élément de
+$\mathscr{V}$.
+\begin{itemize}
+\item[$\Rightarrow$] Supposons que $\mathscr{P}$ est élément du faisceau issu de $\mathscr{D}$. Un vecteur $\overrightarrow{N}$ normal à
+$\mathscr{P}$ est orthogonal à $\overrightarrow{u}$ et est donc élément du plan vectoriel $\mathscr{V}$. Par conséquent, il existe
+$\alpha,\beta\in\mathbb{R}$ non tous deux nuls tels que $\overrightarrow{N}=\alpha\overrightarrow{n}+\beta\overrightarrow{n}'$. Une équation de $\mathscr{P}$ est alors de
+la forme $\alpha\left(ax+by+cz\right)+\beta\left(a'x+b'y+c'z\right)+D=0$ où $D\in\mathbb{R}$. Considérons un point
+$M\in\mathscr{D}$. Comme les coordonnées de $M$ vérifient à la fois les équations de $\mathscr{D}$ et $\mathscr{P}$, on
+obtient : $D=\alpha d+\beta d'$. On a ainsi prouvé qu'une équation cartésienne de $\mathscr{P}$ est de la forme proposée.
+\item[$\Leftarrow$] Réciproquement, supposons que $\mathscr{P}$ ait une équation cartésienne de la forme :
+$\mathscr{P}:\alpha\left(ax+by+cz+d\right)+\beta\left(a'x+b'y+c'z+d'\right)=0$. Un vecteur normal à $\mathscr{P}$ est
+$\alpha\overrightarrow{n}+\beta\overrightarrow{n}'$ qui est orthogonal à $\overrightarrow{u}$ car élément de $\mathscr{V}$. La droite $\mathscr{D}$ et le plan
+$\mathscr{P}$ sont donc parallèles. On considère alors un point $M$ de $\mathscr{D}$. Comme les coordonnées de $M$ vérifient
+les équations de $\mathscr{D}$, elles vérifient l'équation de $\mathscr{P}$ et donc $M\in\mathscr{P}$. Le plan $\mathscr{P}$
+contient alors nécessairement la droite $\mathscr{D}$.
+\end{itemize}
+}
+}

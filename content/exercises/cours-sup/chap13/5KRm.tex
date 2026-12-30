@@ -1,0 +1,64 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.111, p. 585
+\uuid{5KRm}
+\titre{Développement asymptotique d'une intégrale par l'inégalité de Taylor-Lagrange}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Formule de Taylor}
+\theme{inégalité de Taylor-Lagrange, intégrale, développement asymptotique}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.f, pcsi.integration.e, ptsi.integration.e, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\begin{enumerate}
+\item \question{Écrire l'inégalité de Taylor-Lagrange à l'ordre $1$ pour l'exponentielle entre $0$ et $X\in\mathbb{R}_+^*$.}
+\reponse{
+On écrit l'inégalité de Taylor-Lagrange pour l'exponentielle entre $0$ et $X\in\mathbb{R}_+^*$ :
+\[
+\left|e^X-(1+X)\right|\leqslant\frac{X^2}{2}e^X
+\]
+car $\sup_{x\in[0,X]}|e^x|=e^X$.
+}
+
+\item \question{
+En déduire l'existence d'une constante $C>0$ telle que :
+\[
+\forall n\in\mathbb{N}^*,\quad\forall x\in[0,1],\quad\left|\left(1+x^2\right)^{1/n}-1-\frac{1}{n}\ln\left(1+x^2\right)\right|\leqslant\frac{C}{n^2}.
+\]
+}
+\reponse{
+Soient $x\in[0,1]$ et $n\in\mathbb{N}^*$. Comme $\left(1+x^2\right)^{1/n}=\exp\left(\dfrac{1}{n}\ln\left(1+x^2\right)\right)$, avec $X=\dfrac{1}{n}\ln\left(1+x^2\right)$ (le cas $X=0$ étant évident),
+on trouve que :
+\[
+\left|\left(1+x^2\right)^{1/n}-\left(1+\frac{1}{n}\ln\left(1+x^2\right)\right)\right|\leqslant\frac{\ln^2\left(1+x^2\right)}{2n^2}\left(1+x^2\right)\leqslant\frac{\ln^2(2)}{n^2}
+\]
+car $\left(1+x^2\right)^{1/n}\leqslant1+x^2\leqslant2$. La constante $C=\ln^2(2)$ convient.
+}
+
+\item \question{
+Trouver alors deux réels $a,b\in\mathbb{R}$ tels que
+\[
+\forall n\in\mathbb{N}^*,\quad\int_0^1\left(1+x^2\right)^{1/n}\,\mathrm{d}x=a+\frac{b}{n}+\frac{\varepsilon_n}{n}
+\]
+où $\varepsilon_n\xrightarrow[n\to+\infty]{}0$.
+}
+\reponse{
+Posons $a=\displaystyle\int_0^1\,\mathrm{d}x=1$ et $b=\displaystyle\int_0^1\ln\left(1+x^2\right)\,\mathrm{d}x$. On a alors :
+\[
+\begin{aligned}
+\left|\frac{\varepsilon_n}{n}\right| & =\left|\int_0^1\left(1+x^2\right)^{1/n}\,\mathrm{d}x-a-\frac{b}{n}\right|\\
+& =\left|\int_0^1\left[\left(1+x^2\right)^{1/n}-1-\frac{1}{n}\ln\left(1+x^2\right)\right]\,\mathrm{d}x\right|\leqslant\int_0^1\frac{C}{n^2}\,\mathrm{d}x=\frac{C}{n^2}.
+\end{aligned}
+\]
+Donc $\displaystyle\int_0^1\left(1+x^2\right)^{1/n}\,\mathrm{d}x=a+\dfrac{b}{n}+\dfrac{\varepsilon_n}{n}$ avec $|\varepsilon_n|\leqslant\dfrac{C}{n}$, donc $\varepsilon_n\xrightarrow[n\to+\infty]{}0$. Il ne reste plus qu'à calculer
+$b$ par parties :
+\[
+b=\int_0^1\ln\left(1+x^2\right)\,\mathrm{d}x=\left[x\ln\left(1+x^2\right)\right]_0^1-2\int_0^1\frac{x^2}{1+x^2}\,\mathrm{d}x=\ln2-2+2\int_0^1\frac{1}{1+x^2}\,\mathrm{d}x=\ln2-2+\frac{\pi}{2}.
+\]
+}
+\end{enumerate}
+}

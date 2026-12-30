@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.1, p. 1068
+\uuid{RhUk}
+\titre{Base orthonormale des polynômes de degré au plus 1}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace euclidien, espace normé}
+\sousChapitre{Orthonormalisation}
+\theme{produit scalaire, polynômes, base orthonormale, procédé de Schmidt}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.espaces-prehilbertiens.a, mpsi-mp2i.espaces-prehilbertiens.d, pcsi.espaces-prehilbertiens.a, pcsi.espaces-prehilbertiens.d}
+
+\contenu{
+\texte{Soit l'espace $E=\mathbb{R}_1[X]$ muni du produit scalaire
+\[
+(P\mid Q)=\int_0^1P(t)Q(t)\,\mathrm{d}t
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $(\cdot\mid\cdot)$ définit un produit scalaire sur $E$.}
+\reponse{On vérifie facilement les axiomes définissant un produit scalaire : si $(P\mid P)=0$, la fonction continue et positive $P^2$ est d'intégrale nulle, donc $P$ s'annule sur $[0,1]$ et $P=0$. De plus, si $P=aX+b$ et si $Q=a'X+b'$ alors $(P\mid Q)=\dfrac{aa'}{3}+\dfrac{ab'+a'b}{2}+bb'$.}
+\item \question{Trouver une base orthonormale $\varepsilon$ de $E$.}
+\reponse{On note $e_0=1$ et $e_1=X$ les deux vecteurs de la base canonique. On redresse cette base à l'aide du procédé de Schmidt. Il vient tout d'abord $\varepsilon_0=e_0$ puis on calcule $\widetilde{\varepsilon}_1=e_1-(\varepsilon_0\mid e_1)\varepsilon_0=X-\dfrac12$, de norme $\dfrac{1}{\sqrt{12}}$, et $\varepsilon_1=\dfrac{\widetilde{\varepsilon}_1}{\left\|\widetilde{\varepsilon}_1\right\|}=\sqrt3(2X-1)$.}
+\item \question{Trouver les coordonnées du vecteur $P=X+1$ dans $\varepsilon$.}
+\reponse{Comme la base $\varepsilon$ est orthonormale, on calcule $(P\mid\varepsilon_0)=\dfrac32$ et $(P\mid\varepsilon_1)=\dfrac{\sqrt3}{6}$ donc les coordonnées de $P$ dans $\varepsilon$ sont $\left(\dfrac32,\dfrac{\sqrt3}{6}\right)$.}
+\end{enumerate}
+}

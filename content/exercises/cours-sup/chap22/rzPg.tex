@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.30, p. 813
+\uuid{rzPg}
+\titre{Inverse d'un polynôme de type Tchebychev}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Fraction rationnelle}
+\theme{polynômes de Tchebychev, décomposition en éléments simples, racines}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d, mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f, mpsi-mp2i.nombres-complexes.b, pcsi.nombres-complexes.b, ptsi.nombres-complexes.b}
+
+\contenu{
+\question{Soit $n\in\mathbb{N}^*$. Démontrer qu'il existe un unique polynôme $P_n$ tel que $P_n\left(X+\dfrac{1}{X}\right)=X^n+\dfrac{1}{X^n}$. Quelles sont ses racines ? Décomposer $\dfrac{1}{P_n}$ en éléments simples sur $\mathbb{R}$.}
+\reponse{
+Unicité : on a $\forall x\in\mathbb{R}$, $P_n(2\operatorname{ch} x)=2\operatorname{ch} nx$. Deux solutions coïncideraient sur un ensemble infini et seraient donc égales.
+
+Existence : par récurrence, on a $P_0(Y)=2$, $P_1(Y)=Y$ et
+\[
+\left(X^n+\frac{1}{X^n}\right)\left(X+\frac{1}{X}\right)=\left(X^{n+1}+\frac{1}{X^{n+1}}\right)+\left(X^{n-1}+\frac{1}{X^{n-1}}\right)
+\]
+d'où $YP_n(Y)=P_{n+1}(Y)+P_{n-1}(Y)$.
+
+$P_n$ est un polynôme unitaire de degré $n$ qui vérifie aussi $\forall x\in\mathbb{R}$, $P_n(2\cos x)=2\cos nx$. Donc $P_n(2\cos x)=0$ lorsque $nx\equiv\dfrac{\pi}{2}\ [\pi]$, soit $x_k=\dfrac{(2k+1)\pi}{2n}$ ce qui fournit $n$ racines distinctes $2\cos x_k$ en prenant $k=0,\dots,n-1$. Ce sont donc les $n$ racines simples de $P_n$. On en déduit $\dfrac{1}{P_n(X)}=\displaystyle\sum_{k=0}^{n-1}\frac{\lambda_k}{X-2\cos x_k}$ avec $\lambda_k=\dfrac{1}{P_n'(2\cos x_k)}$. En dérivant l'égalité $P_n(2\cos x)=2\cos nx$ on trouve $-2\sin xP_n'(2\cos x)=-2n\sin nx$ d'où, comme $\sin nx_k=(-1)^k$, $P_n'(2\cos x_k)=\dfrac{(-1)^kn}{\sin x_k}$ et
+\[
+\boxed{\frac{1}{P_n(X)}=\frac{1}{n}\sum_{k=0}^{n-1}\frac{(-1)^k\sin\left(\frac{(2k+1)\pi}{2n}\right)}{X-2\cos\left(\frac{(2k+1)\pi}{2n}\right)}}.
+\]
+}
+}

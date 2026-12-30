@@ -1,0 +1,45 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.47, p. 731
+\uuid{9oUl}
+\titre{Anneau de Boole}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Anneau}
+\theme{anneau de Boole, idempotent, relation d'ordre, anneau intègre}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.structures-algebriques.c}
+
+\contenu{
+\texte{On considère un anneau de Boole $(A,+,\times)$, c'est-à-dire un anneau non réduit à $\{0\}$ tel que tout élément est idempotent, c'est-à-dire vérifie : $\forall x\in A,\quad x^2=x$.}
+\begin{enumerate}
+\item \question{Montrer que : $\forall(x,y)\in A^2,\quad xy+yx=0_A$ et en déduire que $\forall x\in A$, $x+x=0_A$. En déduire que l'anneau $A$ est commutatif.}
+\reponse{
+On a $x+y=(x+y)^2=x^2+xy+yx+y^2=x+xy+yx+y$. En soustrayant $x+y$ aux deux membres, on a bien $xy+yx=0$.
+
+On prend $y=x$, on obtient $x^2+x^2=0$ soit $x+x=0$, ceci quel que soit $x\in A$.
+
+On a $xy+yx=0$, d'où en ajoutant $xy$ à chaque membre, $xy+xy+yx=xy$ d'où $0+yx=xy$, ce qu'il fallait vérifier.
+}
+
+\item \question{Montrer que la relation binaire définie sur $A$ par $x\preccurlyeq y\Longleftrightarrow yx=x$ est une relation d'ordre.}
+\reponse{
+Réflexive : on a $x^2=x$ donc $x\preccurlyeq x$.
+
+Antisymétrique : on suppose $x\preccurlyeq y$ et $y\preccurlyeq x$. On a donc $yx=x$ et $xy=y$. Comme la multiplication est commutative on en déduit $x=y$.
+
+Transitive : on suppose $x\preccurlyeq y$ et $y\preccurlyeq z$. On a donc $yx=x$ et $zy=y$. On en déduit $zx=z(yx)=(zy)x=yx=x$, soit $x\preccurlyeq z$.
+
+Donc $\preccurlyeq$ est une relation d'ordre.
+}
+
+\item \question{Montrer que $\forall(x,y)\in A^2,\quad xy(x+y)=0_A$. En déduire qu'un anneau de Boole intègre ne peut avoir que deux éléments.}
+\reponse{
+Soit $x,y\in A$. On a $xy(x+y)=x^2y+xy^2=xy+xy=0_A$.
+
+Supposons $A$ intègre. Soit $x$ et $y$ deux éléments non nuls. On a $xy\neq0_A$ et, d'après l'égalité précédente, $x+y=0$, donc en additionnant $x$ à chaque membre, $x+x+y=x$, et comme $x+x=0_A$, $y=x$. Il n'y a donc qu'un seul élément non nul au plus. Comme $A$ n'est pas réduit à $\{0\}$, il a exactement deux éléments, ce qu'il fallait démontrer.
+}
+\end{enumerate}
+}

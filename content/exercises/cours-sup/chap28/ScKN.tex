@@ -1,0 +1,28 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 28.9, p. 1138
+\uuid{ScKN}
+\titre{Reconnaître une symétrie et une projection affines}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie affine dans le plan et dans l'espace}
+\sousChapitre{Applications affines}
+\theme{application affine, symétrie, projection, points fixes}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.sous-espaces-affines}
+
+\contenu{
+\texte{Reconnaître les applications suivantes :}
+\begin{enumerate}
+\item \question{$f_1:\left\{\begin{array}{ccc}\mathbb{R}^3&\longrightarrow&\mathbb{R}^3\\(x,y,z)&\longmapsto&(-x+2y-2z-2,-3y+2z+6,-4y+3z+6)\end{array}\right.$}
+\reponse{$f_1$ est de la forme $AX+Y$ avec $A=\begin{pmatrix}-1&2&-2\\0&-3&2\\0&-4&3\end{pmatrix}$ et $Y=\begin{pmatrix}-2\\6\\6\end{pmatrix}$, donc c'est bien une application affine. On résout l'équation $f_1(x,y,z)=(x,y,z)$ pour trouver l'ensemble des points fixes de $f_1$. Cet ensemble est donné par le système
+\[
+\begin{cases}x-y+z=-1\\-2y+z=-3\end{cases}
+\]
+On reconnaît la droite $\mathcal{D}$ passant par le point $(1,1,-1)$ et dirigée par $\overrightarrow{u}=(1,-1,-2)$. Comme $A^2=I_3$, $\overrightarrow{f_1}$ est une symétrie parallèlement à $G=\operatorname{Ker}\left(\overrightarrow{f_1}+\operatorname{id}\right)$. Ce plan est engendré par les vecteurs $(1,0,0)$ et $(0,1,1)$ et admet donc comme équation cartésienne $y-z=0$. En conclusion, $f_1$ est la symétrie par rapport à la droite $\mathcal{D}$ et parallèlement à $G$.}
+\item \question{$f_2:\left\{\begin{array}{ccc}\mathbb{R}^3&\longrightarrow&\mathbb{R}^3\\(x,y,z)&\longmapsto&\frac{1}{6}(3y-3z+4,-6x+9y-3z+4,-6x+3y+3z+4)\end{array}\right.$}
+\reponse{$f_2$ est de la forme $AX+Y$ avec $A=\dfrac{1}{6}\begin{pmatrix}0&3&-3\\-6&9&-3\\-6&3&3\end{pmatrix}$ et $Y=\dfrac{2}{3}\begin{pmatrix}1\\1\\1\end{pmatrix}$, donc c'est bien une application affine. On résout l'équation $f_2(x,y,z)=(x,y,z)$ pour trouver l'ensemble des points fixes de $f_2$ et on trouve le plan affine $\mathcal{F}$ d'équation $6x-3y+3z-4=0$. Comme $A^2=A$, $\overrightarrow{f_2}$ est une projection vectorielle parallèlement à la direction $G=\operatorname{Ker}\overrightarrow{f_2}=\operatorname{Vect}(1,1,1)$. En conclusion, $f_2$ est la projection sur $\mathcal{F}$ parallèlement à $G$.}
+\end{enumerate}
+}

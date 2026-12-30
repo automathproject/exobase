@@ -1,0 +1,55 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice B2.18, p. 1207
+\uuid{izEi}
+\titre{Déterminant trigonométrique calculé par dérivation}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{déterminant, dérivation, trigonométrie}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b}
+
+\contenu{
+\texte{Soit $a,b,c,d$ quatre réels. On pose
+\[
+\Delta(d)=\begin{vmatrix}\cos(a+d)&\sin(a+d)&\cos(b-c)\\\cos(b+d)&\sin(b+d)&\cos(c-a)\\\cos(c+d)&\sin(c+d)&\cos(a-b)\end{vmatrix}
+\]}
+\begin{enumerate}
+\item \question{Calculer $\Delta(b-c-a)$.}
+\reponse{
+Pour $d=b-c-a$, on a $a+d=b-c$, $b+d=2b-c-a$ et $c+d=b-a$. Donc, en soustrayant la troisième colonne de la première :
+\[
+\begin{aligned}
+\Delta(b-c-a)&=\begin{vmatrix}\cos(b-c)&\sin(b-c)&\cos(b-c)\\\cos(2b-c-a)&\sin(2b-c-a)&\cos(c-a)\\\cos(b-a)&\sin(b-a)&\cos(a-b)\end{vmatrix}\\
+&=\begin{vmatrix}0&\sin(b-c)&\cos(b-c)\\\cos(2b-c-a)-\cos(c-a)&\sin(2b-c-a)&\cos(c-a)\\0&\sin(b-a)&\cos(a-b)\end{vmatrix}\\
+&=-\left(\cos(2b-c-a)-\cos(c-a)\right)\begin{vmatrix}\sin(b-c)&\cos(b-c)\\\sin(b-a)&\cos(a-b)\end{vmatrix}\\
+&=\left(\cos(c-a)-\cos(2b-c-a)\right)\left(\sin(b-c)\cos(b-a)-\cos(b-c)\sin(b-a)\right)\\
+&=\left(\cos(c-a)-\cos(2b-c-a)\right)\sin(a-c)\\
+&=\frac{1}{2}\sin(2a-2c)-\frac{1}{2}\left(\sin(2b-2c)+\sin(2a-2b)\right)\\
+&=\frac{1}{2}\left(\sin(2a-2c)+\sin(2c-2b)+\sin(2b-2a)\right)
+\end{aligned}
+\]
+}
+\item \question{Calculer la dérivée $\Delta'(d)$.}
+\reponse{
+Notons $C_k(d)$ la $k$-ième colonne. Le déterminant étant multilinéaire, on a
+\[
+\Delta'(d)=\left|C_1'(d)\ C_2(d)\ C_3(d)\right|+\left|C_1(d)\ C_2'(d)\ C_3(d)\right|+\left|C_1(d)\ C_2(d)\ C_3'(d)\right|
+\]
+(On aurait bien sûr un résultat semblable avec les lignes.) Or $C_1'(d)=-C_2(d)$, $C_2'(d)=C_1(d)$ et $C_3'(d)=0$. Les deux premiers déterminants ont deux colonnes proportionnelles et le troisième une colonne nulle. On a donc
+\[
+\Delta'(d)=0+0+0=0
+\]
+}
+\item \question{Conclure.}
+\reponse{
+$\Delta(d)$ ne dépend pas de $d$ et, pour tout $d\in\mathbb{R}$,
+\[
+\boxed{\Delta(d)=\frac{1}{2}\left(\sin(2a-2c)+\sin(2c-2b)+\sin(2b-2a)\right)}
+\]
+}
+\end{enumerate}
+}

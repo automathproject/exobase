@@ -1,0 +1,67 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.59, p. 505
+\uuid{Pwag}
+\titre{Comparaison de sh(n + 1) et d'une somme de ch}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Théorème de Rolle et accroissements finis}
+\theme{inégalité des accroissements finis, fonctions hyperboliques, suite croissante, divergence}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c}
+
+\contenu{
+\begin{enumerate}
+\item \question{Pour tout $x\geqslant0$, déterminer un encadrement de $\operatorname{sh}(x+1)-\operatorname{sh} x$.}
+\reponse{
+Soit $x\geqslant0$. La fonction $\operatorname{sh}$ est continue sur $[x,x+1]$ et dérivable sur $\left]x,x+1\right[$. D'après l'inégalité des accroissements finis :
+$\displaystyle\inf_{\left]x,x+1\right[}\operatorname{ch}\leqslant\operatorname{sh}(x+1)-\operatorname{sh} x\leqslant\sup_{\left]x,x+1\right[}\operatorname{ch}$. Mais comme $\operatorname{ch}$ est croissante sur $\mathbb{R}_+$, il vient :
+$\boxed{\operatorname{ch} x\leqslant\operatorname{sh}(x+1)-\operatorname{sh} x\leqslant\operatorname{ch}(x+1)}$.
+}
+
+\item \question{En déduire que : $\forall n\in\mathbb{N}$, $\operatorname{ch}0+\operatorname{ch}1+\dots+\operatorname{ch} n\leqslant\operatorname{sh}(n+1)$.}
+\reponse{
+On a alors, pour $n\in\mathbb{N}$ :
+\[
+\operatorname{sh}(n+1)=\sum_{k=0}^n\left(\operatorname{sh}(k+1)-\operatorname{sh} k\right)\geqslant\sum_{k=0}^n\operatorname{ch} k=\operatorname{ch}0+\operatorname{ch}1+\dots+\operatorname{ch} n.
+\]
+}
+
+\item \question{
+On considère la suite $(u_n)$ de terme général :
+\[
+u_n=\operatorname{sh}(n+1)-\left(\operatorname{ch}0+\operatorname{ch}1+\dots+\operatorname{ch} n\right).
+\]
+Montrer que $(u_n)$ est croissante.
+}
+\reponse{
+Soit $n\in\mathbb{N}$. On calcule $u_{n+1}-u_n=\operatorname{sh}(n+2)-\operatorname{sh}(n+1)-\operatorname{ch}(n+1)$. Cette quantité est positive d'après la première question appliquée à $x=n+1$. Donc $(u_n)$ est croissante.
+}
+
+\item \question{
+On considère aussi la fonction $f:x\longmapsto\operatorname{sh}(x+2)-\operatorname{sh}(x+1)-\operatorname{ch}(x+1)$.
+\begin{enumerate}
+\item Prouver que $f(x)$ et $f'(x)$ sont positives pour tout $x\geqslant0$.
+\item Montrer que : $\forall x\geqslant0$, $f(x)\geqslant f(0)$.
+\end{enumerate}
+}
+\reponse{
+La fonction $f$ est définie sur $\mathbb{R}$.
+\begin{enumerate}
+\item D'après la première question, on a : $\operatorname{ch} x\leqslant\operatorname{sh}(x+1)-\operatorname{sh} x$ donc $\operatorname{ch}(x+1)\leqslant\operatorname{sh}(x+2)-\operatorname{sh}(x+1)$ et $f$ est positive. De plus, $f$ est dérivable sur $\mathbb{R}$ par
+opérations sur les fonctions dérivables et pour $x\in\mathbb{R}_+$ : $f'(x)=\operatorname{ch}(x+2)-\operatorname{ch}(x+1)-\operatorname{sh}(x+1)$. On montre facilement en appliquant l'inégalité des accroissements finis à $\operatorname{ch}$ sur
+le segment $[x+1,x+2]$ que cette dernière quantité est positive. Donc $f'\geqslant0$ sur $\mathbb{R}_+$.
+\item Comme $f'$ est positive sur $\mathbb{R}_+$, $f$ est croissante sur $\mathbb{R}_+$ et $\forall x\geqslant0$, $f(x)\geqslant f(0)$.
+\end{enumerate}
+}
+
+\item \question{En déduire que $(u_n)$ diverge vers $+\infty$ quand $n$ tend vers $+\infty$.}
+\reponse{
+Soit $n\in\mathbb{N}$. On a $u_{n+1}-u_n=f(n)\geqslant f(0)$. Donc, en sommant ces inégalités, $u_n\geqslant u_0+nf(0)$. Comme $f(0)=\operatorname{sh}2-\operatorname{sh}1-\operatorname{ch}1=\operatorname{sh}2-e>0$, on en déduit par comparaison
+que $\boxed{u_n\xrightarrow[n\to+\infty]{}+\infty}$.
+}
+\end{enumerate}
+}

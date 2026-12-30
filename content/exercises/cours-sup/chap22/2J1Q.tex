@@ -1,0 +1,47 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.43, p. 822
+\uuid{2J1Q}
+\titre{Coefficients associés à un pôle multiple}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Fraction rationnelle}
+\theme{décomposition en éléments simples, pôle multiple, dérivées successives}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d, mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f}
+
+\contenu{
+\texte{On considère une fraction rationnelle avec un pôle double :
+\[
+F=\frac{U}{(X-a)^2V_1}\qquad V_1(a)\neq0
+\]
+La décomposition en éléments simples s'écrit
+\[
+F=\frac{\alpha}{X-a}+\frac{\beta}{(X-a)^2}+\frac{U_1}{V_1}
+\]
+}
+\question{En définissant la fraction $G=(X-a)^2F=\dfrac{U}{V_1}$, exprimer les coefficients $\alpha$ et $\beta$ à l'aide de $G$. Généraliser à un pôle multiple.}
+\reponse{
+En multipliant la décomposition par $(X-a)^2$, on obtient
+\[
+G=\beta+\alpha(X-a)+(X-a)^2\frac{U_1}{V_1}
+\]
+On trouve donc que $\beta=G(a)$, puis en dérivant, que $\alpha=G'(a)$.
+
+La généralisation est immédiate. Si la fraction $F$ possède un pôle d'ordre $k$,
+\[
+F=\frac{U}{(X-a)^kV_1}=\frac{\alpha_1}{X-a}+\frac{\alpha_2}{(X-a)^2}+\cdots+\frac{\alpha_k}{(X-a)^k}+\frac{U_1}{V_1}
+\]
+en multipliant par $(X-a)^k$, on trouve
+\[
+G=(X-a)^kF=\frac{U}{V_1}=\alpha_k+\alpha_{k-1}(X-a)+\cdots+\alpha_1(X-a)^{k-1}+(X-a)^k\frac{U_1}{V_1}
+\]
+d'où l'on tire en dérivant jusqu'à $k-1$ fois, que
+\[
+\alpha_k=G(a),\quad\alpha_{k-1}=G'(a),\quad\alpha_{k-2}=\frac{G''(a)}{2},\quad\dots,\quad\alpha_1=\frac{G^{(k-1)}(a)}{(k-1)!}.
+\]
+}
+}

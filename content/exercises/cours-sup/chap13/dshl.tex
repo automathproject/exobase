@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.123, p. 589
+\uuid{dshl}
+\titre{Limite d'une racine n-ième de quotient de factorielles}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Somme de Riemann}
+\theme{somme de Riemann, factorielle, logarithme, intégration par parties}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.integration.d, pcsi.integration.c, ptsi.integration.c}
+
+\contenu{
+\question{
+Déterminer la limite de la suite de terme général
+\[
+u_n=\left(\frac{(2n)!}{n!n^n}\right)^{1/n}
+\]
+}
+\reponse{
+Considérer $v_n=\ln u_n=\dfrac{1}{n}\left[\ln\left((2n)!\right)-\ln(n!)-n\ln n\right]$. On a
+\[
+\begin{aligned}
+v_n & =\frac{1}{n}\left[\sum_{k=n+1}^{2n}\ln k-n\ln n\right]\\
+& =\frac{1}{n}\sum_{p=0}^{n-1}\ln\left(1+\frac{p+1}{n}\right)
+\end{aligned}
+\]
+Par conséquent, $v_n$ est une somme de Riemann qui converge vers $I=\displaystyle\int_0^1\ln(1+x)\,\mathrm{d}x$ (la fonction est continue sur $[0,1]$). Grâce à une intégration par parties, on calcule
+$\boxed{I=2\ln2-1}$. La limite de $u_n$ est donc $\dfrac{4}{e}$.
+}
+}

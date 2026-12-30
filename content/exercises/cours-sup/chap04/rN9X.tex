@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 4.9, p. 182
+\uuid{rN9X}
+\titre{Nombre de chiffres d'un entier en base 10}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Propriétés de R}
+\sousChapitre{Propriétés des nombres réels}
+\theme{logarithme décimal, partie entière, écriture décimale}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c}
+
+\contenu{
+\question{
+Soit $n\in\mathbb{N}^*$. Montrer que le nombre de chiffres nécessaires pour écrire $n$ en base $10$ est égal à la partie
+entière de $1+\log n$.
+}
+\reponse{
+Supposons que l'écriture de $n$ en base $10$ compte $m+1$ chiffres $a_m,\ldots,a_0\in\llbracket0,9\rrbracket$ avec
+$a_m\neq0$ et $m\in\mathbb{N}$. On a alors : $n=\sum_{k=0}^ma_k10^k$ et
+\[
+\begin{aligned}
+\log n & =\log\left(\sum_{k=0}^ma_k10^k\right)\\
+& =\frac{\ln\left(10^m\left(a_m+a_{m-1}10^{-1}+\ldots+a_010^{-m}\right)\right)}{\ln10}\\
+& =m+\frac{\ln\left(a_m+a_{m-1}10^{-1}+\ldots+a_010^{-m}\right)}{\ln10}
+\end{aligned}
+\]
+Mais $1\leqslant a_m+a_{m-1}10^{-1}+\ldots+a_010^{-m}<10$ et
+\[
+0\leqslant\frac{\ln\left(a_m+a_{m-1}10^{-1}+\ldots+a_010^{-m}\right)}{\ln10}<1.
+\]
+Donc $\boxed{E(1+\log n)=m+1}$ et le résultat est prouvé.
+}
+}

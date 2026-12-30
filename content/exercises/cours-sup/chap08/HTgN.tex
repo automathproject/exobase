@@ -1,0 +1,51 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.1, p. 314
+\uuid{HTgN}
+\titre{Somme des carrés et nombre de carrés d'un échiquier}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Récurrence}
+\theme{récurrence, somme des carrés, dénombrement}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a, pcsi.raisonnement-vocabulaire-ensembliste.a, ptsi.raisonnement-vocabulaire-ensembliste.a, mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a}
+
+\contenu{
+\begin{enumerate}
+\item \question{
+Montrer par récurrence que :
+\[
+\forall n\in\mathbb{N}^*,\quad\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}{6}
+\]
+}
+\reponse{
+L'égalité est vraie au rang $1$ : $1^2=\frac{1\times2\times3}{6}$. Soit $n\in\mathbb{N}^*$. Supposons-la vraie au rang $n$ et montrons-la
+au rang $n+1$ :
+\[
+\begin{aligned}
+\sum_{k=1}^{n+1}k^2 & =\sum_{k=1}^nk^2+(n+1)^2\\
+& =\frac{n(n+1)(2n+1)}{6}+(n+1)^2\quad\text{d'après l'hypothèse de récurrence}\\
+& =\left(\frac{n(2n+1)}{6}+(n+1)\right)(n+1)\\
+& =(n+1)\frac{2n^2+7n+6}{6}\\
+& =(n+1)\frac{(n+2)(2n+3)}{6}
+\end{aligned}
+\]
+et la formule est encore vraie au rang $n+1$. On termine en appliquant le théorème de récurrence.
+}
+
+\item \question{
+Calculer le nombre de carrés que l'on peut dessiner sur un échiquier $8\times8$ (les côtés sont parallèles aux bords de l'échiquier et les
+sommets sont des sommets de cases de l'échiquier). Généraliser avec un échiquier $n\times n$.
+}
+\reponse{
+Il y a $64$ carrés $1\times1$, c'est bien connu. Il y a $49$ carrés $2\times2$ : il suffit pour cela de repérer la position du sommet en haut
+à gauche. Cela revient à compter sur un échiquier $7\times7$, etc. On trouve au total
+$8^2+7^2+\ldots+1^2=\dfrac{8\times9\times17}{6}=4\times3\times17=204$. Cet exercice fait l'objet d'une blague en anglais (\emph{How many
+squares on a chessboard}) basée sur le double sens de \emph{square} : case (de l'échiquier) et carré.
+
+Sur un échiquier $n\times n$, il y a $\dfrac{n(n+1)(2n+1)}{6}$ tels carrés.
+}
+\end{enumerate}
+}

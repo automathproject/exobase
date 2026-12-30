@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.33, p. 326
+\uuid{zdWH}
+\titre{Somme de produits de deux coefficients binomiaux}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Binôme de Newton et combinaison}
+\theme{coefficients binomiaux, somme, interprétation combinatoire}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a, mpsi-mp2i.denombrement.b, pcsi.denombrement.b, ptsi.denombrement.b}
+
+\contenu{
+\question{
+Calculer pour $(p,q)\in\mathbb{N}^2$ :
+\[
+S=\sum_{k=0}^p\binom{p+q}{k}\binom{p+q-k}{p-k}
+\]
+}
+\reponse{
+On trouve en écrivant les coefficients binomiaux à l'aide de factorielles,
+\[
+\binom{p+q}{k}\binom{p+q-k}{p-k}=\frac{(p+q)!}{(p-k)!\,q!\,k!}=\frac{(p+q)!}{p!\,q!}\binom{p}{k}
+\]
+Donc
+\[
+S=\binom{p+q}{p}\sum_{k=0}^p\binom{p}{k}=\boxed{\binom{p+q}{p}2^p}
+\]
+Interprétation combinatoire : les deux membres comptent les couples $(X,Y)$ de parties d'un ensemble à $p+q$ éléments tels que
+$X\subset Y$ et $|Y|=p$. À gauche, on choisit d'abord $X$, de cardinal $k$, puis $Y\setminus X$ ; à droite, on choisit d'abord $Y$, puis $X$.
+}
+}

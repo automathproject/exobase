@@ -1,0 +1,51 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.26, p. 616
+\uuid{EEpe}
+\titre{Prolongement C¹ de x/(exp(x) − 1) et tangente en 0}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\theme{développement limité, prolongement, classe C¹, tangente}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a}
+
+\contenu{
+\texte{On considère la fonction $f:x\longmapsto\dfrac{x}{e^x-1}$.}
+\begin{enumerate}
+\item \question{Montrer que la fonction $f$ peut être prolongée en une fonction de classe $\mathcal{C}^1$ sur $\mathbb{R}$.}
+\reponse{
+$f$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}^*$ par opérations sur les fonctions de classe $\mathcal{C}^1$ sur $\mathbb{R}^*$. Montrons que $f$ est prolongeable en $0$ en une fonction de classe $\mathcal{C}^1$. Pour ce faire, calculons le développement limité de $f$ en $0$. Dans l'objectif d'étudier la position du graphe de $f$ relativement à sa tangente en $0$, poussons ce développement limité à l'ordre $2$ :
+\[
+\begin{aligned}
+\frac{x}{e^x-1}&=\frac{x}{x+\dfrac{1}{2}x^2+\dfrac{1}{6}x^3+\underset{x\to0}{o}\left(x^3\right)}\\
+&=\frac{1}{1+\dfrac{1}{2}x+\dfrac{1}{6}x^2+\underset{x\to0}{o}\left(x^2\right)}\\
+&=\boxed{1-\frac{1}{2}x+\frac{1}{12}x^2+\underset{x\to0}{o}\left(x^2\right)}
+\end{aligned}
+\]
+On en déduit que $\displaystyle\lim_{x\to0}f(x)=1$. On prolonge donc $f$ par continuité en $0$ en posant $f(0)=1$. De plus :
+\[
+\frac{f(x)-f(0)}{x-0}=\frac{-\dfrac{1}{2}x+\dfrac{1}{12}x^2+\underset{x\to0}{o}\left(x^2\right)}{x}=-\frac{1}{2}+\frac{1}{12}x+\underset{x\to0}{o}\left(x\right)\xrightarrow[x\to0]{}-\frac{1}{2}
+\]
+donc $f$ est dérivable en $0$ et $\boxed{f'(0)=-\dfrac{1}{2}}$. Reste à montrer que $f'$ est continue en $0$. On a, pour tout $x\in\mathbb{R}^*$,
+\[
+\begin{aligned}
+f'(x)&=-\frac{(x-1)e^x+1}{\left(e^x-1\right)^2}\underset{x\to0}{\sim}-\frac{(x-1)e^x+1}{x^2}\\
+&=-\frac{\dfrac{1}{2}x^2+\underset{x\to0}{o}\left(x^2\right)}{x^2}=-\frac{1}{2}+\underset{x\to0}{o}\left(1\right)\xrightarrow[x\to0]{}\boxed{-\frac{1}{2}}
+\end{aligned}
+\]
+En résumé, $f$ est $\mathcal{C}^1$ sur $\mathbb{R}$.
+}
+
+\item \question{Déterminer une équation de la tangente au graphe de $f$ en $0$ puis étudier la position de la courbe de $f$ par rapport à cette tangente.}
+\reponse{
+Une équation de la tangente en $0$ au graphe de $f$ est $\boxed{y=-\dfrac{x}{2}+1}$. De plus :
+\[
+f(x)-\left(-\frac{x}{2}+1\right)=\frac{1}{12}x^2+\underset{x\to0}{o}\left(x^2\right)\underset{x\to0}{\sim}\boxed{\frac{x^2}{12}}
+\]
+La quantité $f(x)-\left(-\dfrac{x}{2}+1\right)$ est donc positive dans un voisinage de $0$. On en déduit que le graphe de $f$ est situé au-dessus de sa tangente en $0$ dans un voisinage de $0$.
+}
+\end{enumerate}
+}

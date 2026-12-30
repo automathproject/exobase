@@ -1,0 +1,50 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.70, p. 398
+\uuid{wl2D}
+\titre{Sommes équivalentes à leur dernier terme}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suites équivalentes, suites négligeables}
+\theme{équivalent, somme, factorielle, exponentielle}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c}
+
+\contenu{
+\begin{enumerate}
+\item \question{
+Soit la suite de terme général
+\[
+u_n=\sum_{k=0}^ne^{k^2}
+\]
+Montrer que $u_n\underset{n\to+\infty}{\sim}e^{n^2}$.
+}
+\reponse{
+On met en facteur dans la somme la quantité $e^{n^2}$ :
+\[
+u_n=\sum_{k=0}^ne^{k^2}=e^{n^2}\left(e^{-n^2}+e^{1-n^2}+e^{2^2-n^2}+\ldots+e^{(n-1)^2-n^2}+1\right).
+\]
+Mais
+\[
+0\leqslant e^{-n^2}+e^{1-n^2}+e^{2^2-n^2}+\ldots+e^{(n-1)^2-n^2}\leqslant ne^{(n-1)^2-n^2}=ne^{-2n+1}\xrightarrow[n\to+\infty]{}0
+\]
+donc $\boxed{u_n\underset{n\to+\infty}{\sim}e^{n^2}}$.
+}
+
+\item \question{Trouver un équivalent de $v_n=\displaystyle\sum_{k=0}^nk!$.}
+\reponse{
+On écrit :
+\[
+\sum_{k=0}^nk!=n!\left(1+\sum_{k=0}^{n-1}\frac{k!}{n!}\right).
+\]
+Mais, pour $n\geqslant2$ et pour tout $k\in\llbracket0,n-2\rrbracket$, $\dfrac{k!}{n!}\leqslant\dfrac{(n-2)!}{n!}=\dfrac{1}{n(n-1)}$ donc
+\[
+0\leqslant\sum_{k=0}^{n-1}\frac{k!}{n!}=\frac{0!}{n!}+\ldots+\frac{(n-2)!}{n!}+\frac{(n-1)!}{n!}\leqslant\frac{n-1}{n(n-1)}+\frac{1}{n}=\frac{2}{n}
+\]
+et d'après le théorème des gendarmes, $\displaystyle\sum_{k=0}^{n-1}\frac{k!}{n!}\xrightarrow[n\to+\infty]{}0$. En conclusion $\boxed{v_n\underset{n\to+\infty}{\sim}n!}$.
+}
+\end{enumerate}
+}

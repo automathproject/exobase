@@ -1,0 +1,25 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.88, p. 1005
+\uuid{z2kM}
+\titre{Matrices d'une projection et d'une symétrie (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Changement de base, matrice de passage}
+\theme{projection, symétrie, changement de base, sous-espaces supplémentaires}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.changements-bases.a, pcsi.matrices-applications-lineaires.c, ptsi.matrices-applications-lineaires.c, mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b}
+
+\contenu{
+\texte{Soit $E=\mathbb{R}^3$, $\varepsilon_1=(0,0,1)$, $\varepsilon_2=(1,1,1)$ et $\varepsilon_3=(0,1,1)$. On pose : $F=\operatorname{Vect}(\varepsilon_1,\varepsilon_2)$ et $G=\operatorname{Vect}(\varepsilon_3)$.}
+\begin{enumerate}
+\item \question{Prouver que $\varepsilon=(\varepsilon_1,\varepsilon_2,\varepsilon_3)$ est une base de $E$ et en déduire que $E=F\oplus G$.}
+\reponse{Comme la matrice $\operatorname{Mat}_e(\varepsilon)=\begin{pmatrix}0&1&0\\0&1&1\\1&1&1\end{pmatrix}$ est inversible, la famille $\varepsilon$ est une base de $\mathbb{R}^3$. Comme $(\varepsilon_1,\varepsilon_2)$ est une base de $F$ et que $(\varepsilon_3)$ est une base de $G$, on en déduit que $E=F\oplus G$.}
+\item \question{Déterminer la matrice dans la base canonique $e$ de $E$ de la projection $p$ sur $F$ parallèlement à $G$.}
+\reponse{On sait que $\operatorname{Mat}_\varepsilon(p)=\begin{pmatrix}1&0&0\\0&1&0\\0&0&0\end{pmatrix}$ donc grâce aux formules de changement de base $\operatorname{Mat}_e(p)=P_{e\to\varepsilon}\operatorname{Mat}_\varepsilon(p)P_{\varepsilon\to e}$ avec $P_{e\to\varepsilon}=\operatorname{Mat}_e(\varepsilon)$ et $P_{\varepsilon\to e}=(P_{e\to\varepsilon})^{-1}=\begin{pmatrix}0&-1&1\\1&0&0\\-1&1&0\end{pmatrix}$. On effectue les calculs et on trouve $\operatorname{Mat}_e(p)=\begin{pmatrix}1&0&0\\1&0&0\\1&-1&1\end{pmatrix}$.}
+\item \question{En déduire, dans la base canonique de $E$, la matrice de la symétrie $s$ par rapport à $F$ parallèlement à $G$ et la matrice de la projection $p'$ sur $G$ parallèlement à $F$.}
+\reponse{On sait que $s=2p-\mathrm{id}_E$ et que $p+p'=\mathrm{id}_E$ donc $\operatorname{Mat}_e(s)=\begin{pmatrix}1&0&0\\2&-1&0\\2&-2&1\end{pmatrix}$ et $\operatorname{Mat}_e(p')=\begin{pmatrix}0&0&0\\-1&1&0\\-1&1&0\end{pmatrix}$.}
+\end{enumerate}
+}

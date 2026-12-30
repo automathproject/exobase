@@ -1,0 +1,127 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 6.11, p. 257
+\uuid{MAcF}
+\titre{Point double à tangentes orthogonales}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Courbes planes}
+\sousChapitre{Courbes paramétrées}
+\theme{courbe paramétrée, point double, asymptote, développement limité, orthogonalité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{pt.fonctions-vectorielles-courbes.b, pt.fonctions-vectorielles-courbes.c}
+
+\contenu{
+\question{
+Construire la courbe paramétrée :
+\[
+\begin{cases}
+x(t)=\dfrac{t}{t^2-1}\\[1ex]
+y(t)=\dfrac{t^2}{t-1}
+\end{cases}
+\]
+Déterminer ensuite les coordonnées du point double $I$ et montrer que les tangentes en $I$ sont orthogonales.
+
+(Les développements limités sont utilisés dans la correction de l'exercice.)
+}
+\reponse{
+\begin{enumerate}
+\item \textbf{Domaine de définition :} $D_x=\mathbb{R}\setminus\{-1,1\}$ et $D_y=\mathbb{R}\setminus\{1\}$.
+\item \textbf{Restriction de l'intervalle d'étude :} pas de restriction apparente.
+\item \textbf{Variations :} on trouve que
+\[
+x'(t)=-\frac{t^2+1}{\left(t^2-1\right)^2},\qquad y'(t)=\frac{t(t-2)}{(t-1)^2}
+\]
+\[
+\begin{array}{|c|ccccccccccc|}
+\hline
+t & -\infty & & -1 & & 0 & & 1 & & 2 & & +\infty\\
+\hline
+x'(t) & & - & \| & - & -1 & - & \| & - & -\frac{5}{9} & - &\\
+\hline
+x(t) & 0 & \searrow & {-\infty}\;\|\;{+\infty} & \searrow & 0 & \searrow & {-\infty}\;\|\;{+\infty} & \searrow & \frac{2}{3} & \searrow & 0\\
+\hline
+y(t) & -\infty & \nearrow & -\frac{1}{2} & \nearrow & 0 & \searrow & {-\infty}\;\|\;{+\infty} & \searrow & 4 & \nearrow & +\infty\\
+\hline
+y'(t) & & + & \frac{3}{4} & + & 0 & - & \| & - & 0 & + &\\
+\hline
+\end{array}
+\]
+Le tableau de variations montre deux points ordinaires à tangente horizontale : $M(0)=(0,0)$ et $M(2)=(2/3,4)$.
+\item \textbf{Points stationnaires :} il n'y a pas de point stationnaire.
+\item \textbf{Branches infinies :} lorsque $t\to\pm\infty$, le tableau de variations montre que la droite $(Oy)$ est asymptote, et
+on lit la position de la courbe par rapport à cette asymptote. De même, lorsque $t\to-1$, la droite d'équation $y=-1/2$ est
+asymptote au vu du tableau de variations.
+
+Pour l'étude de la branche infinie lorsque $t\to1$, on pose $h=t-1$ :
+\[
+x(h)=\frac{1}{2h}+\frac{1}{4}-\frac{h}{8}+\underset{h\to0}{o}(h)\quad\text{et}\quad y(h)=\frac{1}{h}+2+h+\underset{h\to0}{o}(h)
+\]
+et donc, lorsque $t\to1$,
+\[
+y(t)-2x(t)-\frac{3}{2}\underset{t\to1}{\sim}\frac{5}{4}(t-1)
+\]
+la droite $y=2x+3/2$ est asymptote. Lorsque $t\to1^-$, la courbe arrive à gauche en dessous, et lorsque $t\to1^+$, la courbe
+arrive sur l'asymptote à droite au-dessus.
+\item \textbf{Coordonnées du point double :} cherchons le point double $M=M(t_1)=M(t_2)$ avec $t_1\neq t_2$. On doit avoir
+\[
+\begin{cases}
+t_1\left(t_2^2-1\right) & =t_2\left(t_1^2-1\right)\\
+t_1^2(t_2-1) & =t_2^2(t_1-1)
+\end{cases}
+\]
+et en mettant $(t_1-t_2)$ en facteur,
+\[
+\begin{cases}
+t_1t_2+1 & =0\\
+t_1t_2-(t_1+t_2) & =0
+\end{cases}
+\]
+Par conséquent, $t_1t_2=-1$ et $t_1+t_2=-1$. Les deux valeurs $t_1$ et $t_2$ sont racines du trinôme
+\[
+T^2+T-1=0
+\]
+Le point double a pour coordonnées
+\[
+x=\frac{t_1}{t_1^2-1}=\frac{t_2}{t_2^2-1}=\frac{t_1-t_2}{t_1^2-t_2^2}=\frac{1}{t_1+t_2}=-1
+\]
+et de même, $y=-1$. $I=(-1,-1)$.
+\item \textbf{Tangentes orthogonales au point double :} les deux tangentes au point double sont dirigées par les vecteurs
+$\overrightarrow{F'}(t_1)$ et $\overrightarrow{F'}(t_2)$. Il suffit de montrer que ces deux vecteurs sont orthogonaux. Calculons leur produit scalaire :
+\[
+s=\left(\overrightarrow{F'}(t_1)\mid\overrightarrow{F'}(t_2)\right)=x'(t_1)x'(t_2)+y'(t_1)y'(t_2)
+\]
+On calcule
+\[
+\begin{aligned}
+s & =\frac{\left(t_1^2+1\right)\left(t_2^2+1\right)}{\left(t_1^2-1\right)^2\left(t_2^2-1\right)^2}+\frac{t_1t_2(t_1-2)(t_2-2)}{(t_1-1)^2(t_2-1)^2}\\
+& =\frac{(t_1t_2)^2+\left(t_1^2+t_2^2\right)+1}{\left[(t_1t_2)^2-\left(t_1^2+t_2^2\right)+1\right]^2}+\frac{t_1t_2\left[t_1t_2-2(t_1+t_2)+4\right]}{\left[t_1t_2-(t_1+t_2)+1\right]^2}
+\end{aligned}
+\]
+Mais $t_1^2+t_2^2=(t_1+t_2)^2-2t_1t_2=3$, et finalement
+\[
+s=\frac{1+3+1}{(1-3+1)^2}-\frac{-1+2+4}{(-1+1+1)^2}=5-5=0
+\]
+Ce qui montre que les deux tangentes sont orthogonales.
+\item \textbf{Tracé :}
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=0.7]
+\draw[->] (-5,0) -- (5,0);
+\draw[->] (0,-5) -- (0,8);
+\foreach \k in {-5,-4,-3,-2,2,3,4} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-4,-3,-2,1,2,3,4,5,6,7} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick,domain=-5.5:-1.12,samples=120,smooth] plot ({\x/(\x*\x-1)},{\x*\x/(\x-1)});
+\draw[red,thick,domain=-0.89:0.85,samples=120,smooth] plot ({\x/(\x*\x-1)},{\x*\x/(\x-1)});
+\draw[red,thick,domain=1.18:6.5,samples=120,smooth] plot ({\x/(\x*\x-1)},{\x*\x/(\x-1)});
+\draw[blue,dashed] (-3.2,-4.9) -- (3.2,7.9);
+\draw[blue,dashed] (-5,-0.5) -- (5,-0.5);
+\draw[<->,blue,thick] (0.1,4) -- (1.3,4);
+\draw[<->,blue,thick] (-0.5,0) -- (0.5,0);
+\fill (-1,-1) circle (2pt) node[above left] {$I$};
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+}
+}

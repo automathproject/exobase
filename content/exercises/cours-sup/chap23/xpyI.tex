@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.59, p. 867
+\uuid{xpyI}
+\titre{Automorphisme de l'espace des fonctions continues}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, fonctions continues, automorphisme, prolongement par continuité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.a, mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.a, pcsi.applications-lineaires.b, ptsi.applications-lineaires.a, ptsi.applications-lineaires.b, mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b}
+
+\contenu{
+\texte{Soit $E$ l'espace vectoriel des fonctions continues sur $\mathbb{R}$. On définit $\varphi:\left\{\begin{array}{ccc}E & \longrightarrow & E\\ f & \longmapsto & \varphi(f)\end{array}\right.$ où
+\[
+\varphi(f)(x)=\begin{cases}\dfrac{\operatorname{sh} x}{x}f(x)&\text{si }x\neq0\\f(0)&\text{si }x=0\end{cases}
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $\varphi$ est bien définie et que $\varphi\in\mathcal{L}(E)$.}
+\indication{Pour montrer que $\varphi$ est bien définie, on pourra écrire le développement limité à l'ordre $1$ de $x\mapsto\operatorname{sh} x$ en $0$.}
+\reponse{
+Puisque $\operatorname{sh}$ est dérivable en $0$, que $\operatorname{sh}'(0)=1$, elle possède un développement limité à l'ordre $1$ : $\operatorname{sh} x=x+x\varepsilon(x)$ avec $\varepsilon(x)\xrightarrow[x\to0]{}0$. Par conséquent, $\dfrac{\operatorname{sh} x}{x}\xrightarrow[x\to0]{}1$. La fonction $\varphi(f)$ est donc continue en $0$ et donc $\varphi(f)\in E$. La linéarité de $\varphi$ est immédiate.
+}
+\item \question{Déterminer $\operatorname{Ker}\varphi$ et $\operatorname{Im}\varphi$.}
+\reponse{
+Cherchons $\operatorname{Ker}\varphi$ : Soit $f\in\operatorname{Ker}\varphi$. Alors $\forall x\neq0$, $\varphi(f)(x)=0$ et donc $\forall x\neq0$, $f(x)=0$ et comme $f$ est continue en $0$, il vient également que $f(0)=0$. Par conséquent, $f=0_E$. Donc $\operatorname{Ker}\varphi=\{0_E\}$.
+
+Montrons que $\operatorname{Im}\varphi=E$. Soit $g\in E$. Définissons
+\[
+f(x)=\begin{cases}\dfrac{x}{\operatorname{sh} x}g(x)&\text{si }x\neq0\\g(0)&\text{si }x=0\end{cases}
+\]
+On vérifie que $f$ est continue en $0$, donc que $f\in E$ et que $\varphi(f)=g$. Par conséquent, $\operatorname{Im}\varphi=E$.
+
+Donc $\boxed{\varphi\in\mathrm{GL}(E)}$.
+}
+\end{enumerate}
+}

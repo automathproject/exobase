@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.29, p. 492
+\uuid{Aifa}
+\titre{Dérivabilité d'une bijection réciproque (1)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Applications}
+\theme{bijection réciproque, dérivabilité, théorème de la bijection}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c}
+
+\contenu{
+\texte{Soit $f:\left\{\begin{array}{ccc}\left[0,\frac{\pi}{2}\right] & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \sqrt{\sin x}+x\end{array}\right.$.}
+\begin{enumerate}
+\item \question{Démontrer que $f$ réalise une bijection vers un intervalle qu'on précisera.}
+\reponse{
+La fonction $f$ est bien définie et strictement croissante sur $I=\left[0,\dfrac{\pi}{2}\right]$. Elle réalise donc une bijection de $I$ sur $J=f(I)$. Mais par opérations sur les fonctions
+continues, $f$ est continue sur $I$ donc $J$ est un segment de $\mathbb{R}$. Comme $f(0)=0$, $f\left(\dfrac{\pi}{2}\right)=1+\dfrac{\pi}{2}$ et que $f$ est croissante, il vient que
+$J=\left[0,1+\dfrac{\pi}{2}\right]$. En conclusion, $f$ réalise une bijection de $\left[0,\dfrac{\pi}{2}\right]$ sur $\left[0,1+\dfrac{\pi}{2}\right]$.
+}
+
+\item \question{Prouver que $f^{-1}$ est continue et dérivable sur cet intervalle.}
+\reponse{
+Comme $f$ est continue et strictement croissante sur $I$, $f^{-1}$ est continue et strictement croissante sur $J$. De plus $f$ est dérivable sur $\left]0,\dfrac{\pi}{2}\right]$ et
+$f'(x)=\dfrac{\cos x}{2\sqrt{\sin x}}+1>0$. Donc $f^{-1}$ est dérivable sur $\left]0,1+\dfrac{\pi}{2}\right]$. Étudions la dérivabilité de $f^{-1}$ en $0$. Considérons
+$h\in\left]0,1+\dfrac{\pi}{2}\right]$ et posons $x=f^{-1}(h)\in\left]0,\dfrac{\pi}{2}\right]$. Remarquons que $x=f^{-1}(h)\xrightarrow[h\to0]{}0$. On a :
+\[
+\frac{f^{-1}(h)-f^{-1}(0)}{h}=\frac{x}{f(x)}=\frac{x}{\sqrt{\sin x}+x}=\frac{1}{\frac{1}{\sqrt{x}}\sqrt{\frac{\sin x}{x}}+1}\xrightarrow[x\to0]{}0
+\]
+car $\dfrac{\sin x}{x}\xrightarrow[x\to0]{}1$. Donc $f^{-1}$ est aussi dérivable en $0$ et $\left(f^{-1}\right)'(0)=0$. En conclusion $f^{-1}$ est dérivable sur $J$.
+}
+\end{enumerate}
+}

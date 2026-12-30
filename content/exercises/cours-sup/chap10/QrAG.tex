@@ -1,0 +1,56 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.5, p. 371
+\uuid{QrAG}
+\titre{Produit de convolution d'une suite convergente et d'une suite géométrique}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{définition de la limite, suite géométrique, découpage de somme}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g}
+
+\contenu{
+\question{
+Soit un réel $\alpha\in\left]0,1\right[$ et une suite $(u_n)$ convergeant vers une limite $l\in\mathbb{R}$. Étudier la suite de terme général
+\[
+v_n=\sum_{k=0}^n\alpha^ku_{n-k}
+\]
+}
+\reponse{
+Étudions d'abord le cas où $(u_n)$ est constante : $\forall n\in\mathbb{N}$, $u_n=a$ où $a\in\mathbb{R}$. On obtient alors facilement que pour tout
+$n\in\mathbb{N}$, $v_n=a\dfrac{1-\alpha^{n+1}}{1-\alpha}$ et $v_n\xrightarrow[n\to+\infty]{}\dfrac{a}{1-\alpha}$. Ce cas particulier nous invite à conjecturer que si
+$(u_n)$ converge vers $l$, la suite $(v_n)$ converge vers $l/(1-\alpha)$. Écrivons pour tout $n\in\mathbb{N}$, $u_n=l+\varepsilon_n$ avec
+$\varepsilon_n\xrightarrow[n\to+\infty]{}0$. Alors pour $n\in\mathbb{N}$,
+\[
+v_n=l\,\frac{1-\alpha^{n+1}}{1-\alpha}+\sum_{k=0}^n\alpha^k\varepsilon_{n-k}
+\]
+Définissons la suite de terme général
+\[
+\theta_n=\sum_{k=0}^n\alpha^k\varepsilon_{n-k}
+\]
+et montrons que $\theta_n\xrightarrow[n\to+\infty]{}0$. Cela montrera que la suite $(v_n)$ converge vers $l/(1-\alpha)$.
+
+Soit $\varepsilon>0$. Posons $\widetilde{\varepsilon}=\varepsilon(1-\alpha)/2>0$. Comme $\varepsilon_n\xrightarrow[n\to+\infty]{}0$, il existe $N\in\mathbb{N}^*$, tel que
+$\forall k\geqslant N$, $|\varepsilon_k|\leqslant\widetilde{\varepsilon}$. Coupons, pour $n\geqslant N$, la somme en deux sous-sommes :
+\[
+|\theta_n|\leqslant\sum_{k=0}^{n-N}\left|\alpha^k\varepsilon_{n-k}\right|+\sum_{k=n-N+1}^n\left|\alpha^k\varepsilon_{n-k}\right|
+\]
+Pour la première somme :
+\[
+\sum_{k=0}^{n-N}\left|\alpha^k\varepsilon_{n-k}\right|\leqslant\widetilde{\varepsilon}\,\frac{1-\alpha^{n-N+1}}{1-\alpha}\leqslant\frac{\widetilde{\varepsilon}}{1-\alpha}.
+\]
+En posant $M=\max(|\varepsilon_0|,\ldots,|\varepsilon_{N-1}|)$, on majore la deuxième somme :
+\[
+\sum_{k=n-N+1}^n\left|\alpha^k\varepsilon_{n-k}\right|\leqslant M\sum_{k=n-N+1}^n\alpha^k=\frac{M}{\alpha^{N-1}}\alpha^n\frac{1-\alpha^N}{1-\alpha}\leqslant\frac{M}{\alpha^{N-1}(1-\alpha)}\alpha^n
+\]
+car $\alpha\in\left]0,1\right[$. La suite $\left(\dfrac{M}{\alpha^{N-1}}\alpha^n\right)$ converge vers $0$ (car c'est une suite géométrique de raison
+$\alpha\in\left]0,1\right[$) donc il existe $N'\in\mathbb{N}$ tel que $\forall n\geqslant N'$,
+$\dfrac{M\alpha^n}{\alpha^{N-1}}\leqslant\widetilde{\varepsilon}$. Posons $N_1=\max(N,N')$ et soit $n\geqslant N_1$. Il vient finalement,
+\[
+|\theta_n|\leqslant\frac{\widetilde{\varepsilon}}{1-\alpha}+\frac{\widetilde{\varepsilon}}{1-\alpha}=\varepsilon.
+\]
+}
+}

@@ -1,0 +1,82 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 4.7, p. 181
+\uuid{KsAG}
+\titre{Treize limites avec puissances, exponentielles et logarithmes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Limite de fonctions}
+\theme{limite, croissances comparées, exponentielle, logarithme, puissance}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c}
+
+\contenu{
+\texte{
+Déterminer les limites suivantes :
+}
+\begin{enumerate}
+\item \question{$\lim\limits_{x\to+\infty}x^{\frac{1}{x}}$}
+\reponse{$x^{\frac{1}{x}}=e^{\frac{\ln x}{x}}$ mais $\dfrac{\ln x}{x}\xrightarrow[x\to+\infty]{}0$ donc $x^{\frac{1}{x}}\xrightarrow[x\to+\infty]{}e^0=\boxed{1}$.}
+
+\item \question{$\lim\limits_{x\to0^+}x^{\sqrt{x}}$}
+\reponse{$x^{\sqrt{x}}=e^{\sqrt{x}\ln x}$ mais $\sqrt{x}\ln x=x^{\frac{1}{2}}\ln x\xrightarrow[x\to0^+]{}0$ donc $x^{\sqrt{x}}\xrightarrow[x\to0^+]{}e^0=\boxed{1}$.}
+
+\item \question{$\lim\limits_{x\to0^+}x^{\frac{1}{x}}$}
+\reponse{$x^{\frac{1}{x}}=e^{\frac{\ln x}{x}}$ mais $\dfrac{\ln x}{x}\xrightarrow[x\to0^+]{}-\infty$ donc $x^{\frac{1}{x}}\xrightarrow[x\to0^+]{}\boxed{0}$.}
+
+\item \question{$\lim\limits_{x\to+\infty}\dfrac{e^x+2}{e^x+1}$}
+\reponse{$\dfrac{e^x+2}{e^x+1}=\dfrac{1+2e^{-x}}{1+e^{-x}}\xrightarrow[x\to+\infty]{}\boxed{1}$.}
+
+\item \question{$\lim\limits_{x\to+\infty}\dfrac{xe^x}{3^x}$}
+\reponse{
+$\dfrac{xe^x}{3^x}=x\left(\dfrac{e}{3}\right)^x=xe^{x\ln\frac{e}{3}}$ donc, en posant $X=x\ln\frac{e}{3}$,
+$\dfrac{xe^x}{3^x}=\dfrac{X}{\ln\frac{e}{3}}e^X\xrightarrow[X\to-\infty]{}\boxed{0}$.
+}
+
+\item \question{$\lim\limits_{x\to-\infty}\dfrac{xe^x}{3^x}$}
+\reponse{De la même façon, toujours parce que $e<3$ : $\lim\limits_{x\to-\infty}\dfrac{xe^x}{3^x}=\boxed{-\infty}$.}
+
+\item \question{$\lim\limits_{x\to-\infty}x^2e^{-x}-x$}
+\reponse{$x^2e^{-x}-x=x^2e^{-x}\left(1-\dfrac{e^x}{x}\right)\xrightarrow[x\to-\infty]{}\boxed{+\infty}$.}
+
+\item \question{$\lim\limits_{x\to0^+}x^x$}
+\reponse{$x^x=e^{x\ln x}$ mais $x\ln x\xrightarrow[x\to0^+]{}0$ donc $x^x\xrightarrow[x\to0^+]{}e^0=\boxed{1}$.}
+
+\item \question{$\lim\limits_{x\to+\infty}\dfrac{\left(x^x\right)^x}{x^{x^x}}$}
+\reponse{
+$\dfrac{\left(x^x\right)^x}{x^{x^x}}=\dfrac{e^{x\ln\left(x^x\right)}}{e^{x^x\ln x}}=e^{\left(x^2-x^x\right)\ln x}=e^{\left(x^{2-x}-1\right)x^x\ln x}$
+mais $x^{2-x}\xrightarrow[x\to+\infty]{}0$ donc : $x^{2-x}-1\xrightarrow[x\to+\infty]{}-1$. Comme $x^x\ln x\xrightarrow[x\to+\infty]{}+\infty$, par opérations sur
+les limites, $\left(x^{2-x}-1\right)x^x\ln x\xrightarrow[x\to+\infty]{}-\infty$ et donc :
+$\dfrac{\left(x^x\right)^x}{x^{x^x}}\xrightarrow[x\to+\infty]{}\boxed{0}$.
+}
+
+\item \question{$\lim\limits_{x\to+\infty}\dfrac{a^{(b^x)}}{b^{(a^x)}}$ où $1<a<b$.}
+\reponse{
+\[
+\frac{a^{(b^x)}}{b^{(a^x)}}=\frac{e^{b^x\ln a}}{e^{a^x\ln b}}=e^{b^x\ln a-a^x\ln b}=e^{b^x\ln b\left(\frac{\ln a}{\ln b}-\left(\frac{a}{b}\right)^x\right)}
+\]
+mais $b^x\ln b\xrightarrow[x\to+\infty]{}+\infty$, $\left(\dfrac{a}{b}\right)^x\xrightarrow[x\to+\infty]{}0$ et $\dfrac{\ln a}{\ln b}>0$ donc
+$\dfrac{a^{(b^x)}}{b^{(a^x)}}\xrightarrow[x\to+\infty]{}\boxed{+\infty}$.
+}
+
+\item \question{$\lim\limits_{x\to0^+}\sqrt{x}\ln\left(\dfrac{x^2}{1+x}\right)$}
+\reponse{$\sqrt{x}\ln\left(\dfrac{x^2}{1+x}\right)=2x^{\frac{1}{2}}\ln x-x^{\frac{1}{2}}\ln(1+x)\xrightarrow[x\to0^+]{}\boxed{0}$.}
+
+\item \question{$\lim\limits_{x\to+\infty}\left(\dfrac{\ln x}{x}\right)^{\frac{1}{x}}$}
+\reponse{
+$\left(\dfrac{\ln x}{x}\right)^{\frac{1}{x}}=e^{\frac{1}{x}\ln\left(\frac{\ln x}{x}\right)}=e^{\frac{1}{x}(\ln\ln x-\ln x)}$
+mais $\dfrac{\ln x}{x}\xrightarrow[x\to+\infty]{}0$ et $\dfrac{\ln(\ln x)}{x}\xrightarrow[x\to+\infty]{}0$ donc
+$\left(\dfrac{\ln x}{x}\right)^{\frac{1}{x}}\xrightarrow[x\to+\infty]{}e^0=\boxed{1}$.
+}
+
+\item \question{$\lim\limits_{x\to+\infty}\left(1+\dfrac{1}{x}\right)^x$}
+\reponse{
+$\left(1+\dfrac{1}{x}\right)^x=e^{x\ln\left(1+\frac{1}{x}\right)}$ mais, en posant $X=\dfrac{1}{x}$,
+$x\ln\left(1+\dfrac{1}{x}\right)=\dfrac{\ln(1+X)}{X}\xrightarrow[X\to0]{}1$ donc
+$\left(1+\dfrac{1}{x}\right)^x\xrightarrow[x\to+\infty]{}e^1=\boxed{e}$.
+}
+\end{enumerate}
+}

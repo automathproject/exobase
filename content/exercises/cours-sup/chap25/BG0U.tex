@@ -1,0 +1,52 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.3, p. 968
+\uuid{BG0U}
+\titre{Matrices commutant avec les matrices diagonales ou symétriques}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{matrice élémentaire, matrice diagonale, matrice symétrique, commutation}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.a, pcsi.calcul-matriciel-systemes-lineaires.a, ptsi.calcul-matriciel-systemes-lineaires.a}
+
+\contenu{
+\begin{enumerate}
+\item \question{Soient $i,j,k,l\in\llbracket1,n\rrbracket$ et $E_{ij}$, $E_{kl}$ les matrices élémentaires de $\mathcal{M}_n(\mathbb{K})$ correspondantes. Calculer $E_{ij}\times E_{kl}$.}
+\reponse{On vérifie facilement que $E_{ij}\times E_{kl}=\delta_{jk}E_{il}$.}
+\item \question{Soit une matrice $A\in\mathcal{M}_n(\mathbb{R})$. On suppose que $A$ commute avec toutes les matrices diagonales. Montrer que $A$ est une matrice diagonale.}
+\reponse{
+Notons $A=(a_{ij})$. Soit $k\in\llbracket1,n\rrbracket$. Comme $A$ commute avec la matrice $E_{kk}$,
+\[
+\sum_{i=1}^n\sum_{j=1}^na_{ij}E_{ij}E_{kk}=\sum_{i=1}^n\sum_{j=1}^na_{ij}E_{kk}E_{ij}
+\]
+et donc
+\[
+\sum_{i=1}^na_{ik}E_{ik}=\sum_{j=1}^na_{kj}E_{kj}
+\]
+On en déduit que pour $i\neq j$, $a_{ij}=0$ et donc que $A$ est une matrice diagonale. La réciproque est claire.
+}
+\item \question{Trouver les matrices $A\in\mathcal{M}_n(\mathbb{R})$ qui commutent avec toutes les matrices symétriques.}
+\reponse{
+Soit une matrice $A=(a_{ij})$ qui commute avec toutes les matrices symétriques. Soit $k\in\llbracket1,n\rrbracket$. La matrice $E_{kk}$ est symétrique, et on calcule
+\[
+AE_{kk}=\sum_{i=1}^n\sum_{j=1}^na_{ij}E_{ij}E_{kk}=\sum_{i=1}^n\sum_{j=1}^na_{ij}\delta_{jk}E_{ik}=\sum_{i=1}^na_{ik}E_{ik}
+\]
+\[
+E_{kk}A=\sum_{i=1}^n\sum_{j=1}^na_{ij}E_{kk}E_{ij}=\sum_{i=1}^n\sum_{j=1}^na_{ij}\delta_{ki}E_{kj}=\sum_{j=1}^na_{kj}E_{kj}
+\]
+Par conséquent, les coefficients de la matrice $AE_{kk}$ sont nuls, sauf sur la $k$-ième colonne où ce sont les coefficients de la $k$-ième colonne de la matrice $A$. De même, les coefficients de la matrice $E_{kk}A$ sont tous nuls sauf sur la $k$-ième ligne, où l'on retrouve les coefficients de la matrice $A$. Puisque $AE_{kk}=E_{kk}A$, on en déduit que $\forall(i,k)\in\llbracket1,n\rrbracket^2$, $i\neq k\Longrightarrow a_{ik}=a_{ki}=0$. La matrice $A$ est donc nécessairement une matrice diagonale : $A=\displaystyle\sum_{i=1}^nd_iE_{ii}$.
+
+Considérons ensuite pour $(k,l)\in\llbracket1,n\rrbracket^2$, $k\neq l$, la matrice symétrique $S=E_{kl}+E_{lk}$. On calcule
+\[
+AS=\sum_{i=1}^nd_iE_{ii}E_{kl}+\sum_{i=1}^nd_iE_{ii}E_{lk}=d_kE_{kl}+d_lE_{lk}
+\]
+\[
+SA=\sum_{i=1}^nd_iE_{kl}E_{ii}+\sum_{i=1}^nd_iE_{lk}E_{ii}=d_lE_{kl}+d_kE_{lk}
+\]
+Puisque le système $(E_{kl},E_{lk})$ est libre, on trouve que $d_l=d_k$. En définitive, la matrice $A$ doit être une matrice scalaire : $\exists\alpha\in\mathbb{R}$ tel que $A=\alpha I_n$. Réciproquement, une matrice scalaire commute avec toute matrice, donc avec toute matrice symétrique.
+}
+\end{enumerate}
+}

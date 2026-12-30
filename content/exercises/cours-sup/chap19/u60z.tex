@@ -1,0 +1,43 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.29, p. 726
+\uuid{u60z}
+\titre{Sous-groupe engendré par deux éléments d'ordre 2}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Groupe, sous-groupe}
+\theme{sous-groupe, groupe diédral, involution}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\texte{Soit un groupe $(G,.)$ non commutatif d'élément neutre $e$. On suppose qu'il existe deux éléments $(s,t)\in G^2$ vérifiant $s^2=t^2=e$. On note
+\[
+\Gamma=\left\{(st)^n\ ;\ t.(st)^n\ ;\ (st)^n.s\ ;\ t.(st)^n.s\ ;\ n\in\mathbb{N}\right\}
+\]
+}
+\question{Montrer que $\Gamma$ est un sous-groupe du groupe $G$.}
+\reponse{
+Posons $r=st$. Comme $(st)(ts)=st^2s=s^2=e$, on a $r^{-1}=ts$. Pour $n\in\mathbb{N}$,
+\[
+\begin{aligned}
+t.(st)^n.s&=(ts)^{n+1}=r^{-(n+1)}\\
+t.(st)^n&=t.(st)^n.s.s=r^{-(n+1)}s.
+\end{aligned}
+\]
+On en déduit que
+\[
+\Gamma=\left\{r^k\ ;\ r^ks\ ;\ k\in\mathbb{Z}\right\}.
+\]
+De plus $srs=s(st)s=ts=r^{-1}$, donc $sr^ks=r^{-k}$ et $sr^k=r^{-k}s$ pour tout $k\in\mathbb{Z}$.
+
+$\Gamma$ est non vide car $e=r^0\in\Gamma$. Démontrons qu'il est stable : pour $(k,l)\in\mathbb{Z}^2$,
+\[
+r^k.r^l=r^{k+l},\quad r^k.r^ls=r^{k+l}s,\quad r^ks.r^l=r^{k-l}s,\quad r^ks.r^ls=r^{k-l}
+\]
+sont des éléments de $\Gamma$. Pour les inverses, $\left(r^k\right)^{-1}=r^{-k}\in\Gamma$ et la dernière égalité avec $k=l$ montre que $r^ks$ est son propre inverse. $\Gamma$ est donc un sous-groupe du groupe $G$.
+}
+}

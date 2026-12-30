@@ -1,0 +1,60 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.108, p. 932
+\uuid{n7DZ}
+\titre{Solutions polynomiales d'une équation différentielle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{polynômes, endomorphisme, noyau, récurrence, coefficients binomiaux}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.applications-lineaires.b, mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.b, pcsi.applications-lineaires.d, ptsi.applications-lineaires.b, ptsi.applications-lineaires.d, mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a, mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a}
+
+\contenu{
+\texte{Soit $n\geqslant2$. On cherche à déterminer dans $\mathbb{R}[X]$ les polynômes $P$ satisfaisant à $n(n-1)P-(X^2-1)P''=0$.}
+\begin{enumerate}
+\item \question{Montrer que $P$ est nécessairement nul ou de degré $n$.}
+\reponse{
+Supposons $P$ solution non nulle et soit $\lambda X^k$ son terme dominant. Comme les termes dominants de $n(n-1)P$ et de $(X^2-1)P''$ sont égaux, on en déduit que $\lambda n(n-1)=\lambda k(k-1)$ d'où $n^2-n=k^2-k$ soit $(n-k)(n+k-1)=0$. Comme $n+k-1>0$, $n=k$ ce qu'il fallait vérifier.
+}
+\item \question{Démontrer que l'ensemble des solutions est un espace vectoriel de dimension $1$. Démontrer que $P$ est un polynôme de même parité que $n$. En déduire la nullité de certains coefficients de $P$.}
+\reponse{
+L'ensemble des solutions est le noyau de l'endomorphisme $\varphi$ de $\mathbb{R}_n[X]$ défini par : $\varphi(P)=n(n-1)P-(X^2-1)P''$. D'après le calcul de la question précédente, pour $0\leqslant k\leqslant n-1$, $\deg(\varphi(X^k))=k$. Donc la famille $(\varphi(X^k))_{0\leqslant k\leqslant n-1}$ est une famille échelonnée en degrés. Elle engendre donc un espace vectoriel de dimension $n$. Donc la dimension de l'image de $\varphi$ est supérieure ou égale à $n$. De plus si $\deg P=n$, alors $\deg(\varphi(P))\leqslant n-1$. Donc $\operatorname{Im}(\varphi)=\mathbb{R}_{n-1}[X]$ et la dimension du noyau de $\varphi$ est donc égale à $(n+1)-n=1$.
+
+Il est clair que si $P$ est solution non nulle, alors $Q=P(-X)$ est aussi solution, de même degré $n$. $Q-(-1)^nP$ appartient donc aussi à $\operatorname{Ker}\varphi$. Comme son degré est $<n$, c'est le polynôme nul : $P(-X)=(-1)^nP(X)$, ce qu'il fallait vérifier. On en déduit qu'en posant $P=\displaystyle\sum_{k=0}^na_kX^k$ on a $a_{n-(2q+1)}=0$ si $0\leqslant2q+1\leqslant n$.
+}
+\item \question{Établir une relation de récurrence entre les coefficients de $P$, déterminer $P$ et montrer que :
+\[
+1+\sum_{2\leqslant2q\leqslant n}(-1)^q\frac{\dbinom{n}{2q}\dbinom{n-1}{q}}{\dbinom{2n-2}{2q}}=0.
+\]
+}
+\reponse{
+En posant $P=\displaystyle\sum_{k=0}^na_kX^k$ on a $P''=\displaystyle\sum_{k=2}^nk(k-1)a_kX^{k-2}=\sum_{k=0}^{n-2}(k+2)(k+1)a_{k+2}X^k$ et $X^2P''=\displaystyle\sum_{k=0}^nk(k-1)a_kX^k$. Pour $k=0,\dots,n-2$, le coefficient de degré $k$ du polynôme $n(n-1)P-(X^2-1)P''$ est nul, donc $n(n-1)a_k-k(k-1)a_k+(k+2)(k+1)a_{k+2}=0$, et
+\[
+a_k=\frac{(k+2)(k+1)}{k(k-1)-n(n-1)}a_{k+2}=-\frac{(k+2)(k+1)}{(n-k)(n+k-1)}a_{k+2}.
+\]
+En posant $k=n-2q$, $a_{n-2q}=-\dfrac{(n-2q+2)(n-2q+1)}{(2q)(2n-2q-1)}a_{n-2(q-1)}$, d'où
+\[
+\begin{aligned}
+a_{n-2q}&=(-1)^q\underbrace{\frac{(n-2q+2)(n-2q+1)}{(2q)(2n-2q-1)}}_{q}\times\underbrace{\frac{(n-2q+4)(n-2q+3)}{(2q-2)(2n-2q+1)}}_{q-1}\times\dots\times\underbrace{\frac{n(n-1)}{2(2n-3)}}_{1}a_n\\
+&=(-1)^qa_n\frac{n!}{(n-2q)!\,2^qq!\times(2n-2q-1)(2n-2q+1)\dots(2n-3)}.
+\end{aligned}
+\]
+On écrit au numérateur les $q$ facteurs pairs qui manquent pour avoir le produit de $2n-2q-1$ à $2n-2$ au dénominateur :
+\[
+a_{n-2q}=(-1)^qa_n\binom{n}{2q}\frac{(2q)!\times(2n-2q)(2n-2q+2)\dots(2n-4)(2n-2)}{2^qq!\times(2n-2q-1)(2n-2q)\dots(2n-3)(2n-2)}.
+\]
+Comme $(2n-2q-1)(2n-2q)\dots(2n-3)(2n-2)=\dfrac{(2n-2)!}{(2n-2q-2)!}$,
+\[
+\begin{aligned}
+a_{n-2q}&=(-1)^qa_n\binom{n}{2q}\frac{(2q)!\,2^q(n-q)(n-q+1)\dots(n-1)(2n-2q-2)!}{2^qq!(2n-2)!}\\
+&=(-1)^qa_n\binom{n}{2q}\frac{(n-1)!}{q!(n-q-1)!}\cdot\frac{(2q)!(2n-2q-2)!}{(2n-2)!}=(-1)^qa_n\frac{\dbinom{n}{2q}\dbinom{n-1}{q}}{\dbinom{2n-2}{2q}}.
+\end{aligned}
+\]
+La dernière égalité traduit le fait que $P(1)=0$ pour une solution $P$ non nulle (on évalue l'équation en $1$ et on divise par $a_n$).
+}
+\end{enumerate}
+}

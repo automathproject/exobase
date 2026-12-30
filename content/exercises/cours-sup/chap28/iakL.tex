@@ -1,0 +1,22 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 28.20, p. 1144
+\uuid{iakL}
+\titre{Similitude directe définie par deux points et leurs images}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie affine euclidienne}
+\sousChapitre{Géométrie affine euclidienne du plan}
+\theme{similitude directe, translation, rotation, homothétie}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-complexes.h, pcsi.nombres-complexes.h, ptsi.nombres-complexes.h}
+
+\contenu{
+\question{Soient $A$ et $B$, $A'$, $B'$ quatre points du plan complexe tels que $A\neq B$ et $A'\neq B'$. Montrer qu'il existe une unique similitude directe $s$ telle que $s(A)=A'$ et $s(B)=B'$.}
+\reponse{
+On considère la translation $t_{\overrightarrow{AA'}}$ qui envoie $A$ sur $A'$ et $B$ sur un point $B_1$, puis la rotation $r_{A',\theta}$ de centre $A'$ et d'angle $\theta=\left(\overrightarrow{A'B_1},\overrightarrow{A'B'}\right)$ qui envoie $B_1$ sur un point $B_2$ de la demi-droite $\left[A'B'\right)$, puis finalement l'homothétie $h_{A',k}$ de centre $A'$ et de rapport $k=A'B'/A'B_2$ (bien défini car $A'B_2=A'B_1=AB\neq0$) qui envoie $B_2$ sur $B'$. L'application $s=h_{A',k}\circ r_{A',\theta}\circ t_{\overrightarrow{AA'}}$ est une similitude directe comme composée de similitudes directes. De plus, on a bien $s(A)=A'$ et $s(B)=B'$.
+
+Si $S$ est une autre similitude directe telle que $S(A)=A'$ et $S(B)=B'$, alors $S^{-1}\circ s$ est une similitude directe qui envoie $A$ sur $A$ et $B$ sur $B$. Autrement dit, $S^{-1}\circ s$ est une similitude directe qui possède deux points fixes, ce qui n'est possible que si $S^{-1}\circ s=\operatorname{id}$, et donc $S=s$. On prouve ainsi l'unicité de $s$.
+}
+}

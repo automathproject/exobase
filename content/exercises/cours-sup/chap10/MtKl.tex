@@ -1,0 +1,50 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.51, p. 388
+\uuid{MtKl}
+\titre{Équivalent de la somme des inverses de racines carrées}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{suites adjacentes, quantité conjuguée, équivalent}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c}
+
+\contenu{
+\begin{enumerate}
+\item \question{
+Montrer que les deux suites de terme général
+\[
+u_n=\sum_{k=1}^n\frac{1}{\sqrt{k}}-2\sqrt{n+1}
+\]
+\[
+v_n=\sum_{k=1}^n\frac{1}{\sqrt{k}}-2\sqrt{n}
+\]
+sont convergentes de même limite.
+}
+\reponse{
+On calcule pour $n\in\mathbb{N}^*$ :
+\[
+u_{n+1}-u_n=\frac{1}{\sqrt{n+1}}-2\sqrt{n+2}+2\sqrt{n+1}=\frac{1}{\sqrt{n+1}}-\frac{2}{\sqrt{n+1}+\sqrt{n+2}}
+\]
+et puisque $\sqrt{n+2}\geqslant\sqrt{n+1}$, il vient que $u_{n+1}-u_n\geqslant0$. Donc $(u_n)$ est croissante. On montre de même que $(v_n)$ est décroissante. On calcule
+\[
+0\leqslant d_n=v_n-u_n=2\left(\sqrt{n+1}-\sqrt{n}\right)=\frac{2}{\sqrt{n+1}+\sqrt{n}}
+\]
+et donc $(d_n)$ converge vers $0$. Les deux suites $(u_n)$ et $(v_n)$ sont donc adjacentes et convergent donc vers la même limite $l\in\mathbb{R}$.
+}
+
+\item \question{
+En déduire un équivalent simple de la suite de terme général
+\[
+S_n=\sum_{k=1}^n\frac{1}{\sqrt{k}}
+\]
+}
+\reponse{
+Puisque $\forall n\in\mathbb{N}^*$, $S_n=v_n+2\sqrt{n}=2\sqrt{n}\left(1+\dfrac{v_n}{2\sqrt{n}}\right)$, il vient que
+$\boxed{S_n\underset{n\to+\infty}{\sim}2\sqrt{n}}$. En effet, comme $(v_n)$ est convergente, on sait que $\dfrac{v_n}{2\sqrt{n}}\xrightarrow[n\to+\infty]{}0$.
+}
+\end{enumerate}
+}

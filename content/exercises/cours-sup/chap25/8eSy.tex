@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.75, p. 998
+\uuid{8eSy}
+\titre{Corps de matrices non inversibles isomorphe au corps des complexes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Algèbre, corps}
+\theme{corps, isomorphisme, nombres complexes, matrice}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.espaces-vectoriels.b, pcsi.espaces-vectoriels.b, ptsi.espaces-vectoriels.b, mpsi-mp2i.calcul-matriciel-systemes.a, mpsi-mp2i.calcul-matriciel-systemes.e, pcsi.calcul-matriciel-systemes-lineaires.a, pcsi.calcul-matriciel-systemes-lineaires.d, ptsi.calcul-matriciel-systemes-lineaires.a, ptsi.calcul-matriciel-systemes-lineaires.d, mpsi-mp2i.nombres-complexes.a, pcsi.nombres-complexes.a, ptsi.nombres-complexes.a, mpsi-mp2i.structures-algebriques.c}
+
+\contenu{
+\question{On considère le sous-espace vectoriel $V$ de $\mathcal{M}_3(\mathbb{R})$ engendré par les matrices
+\[
+A=\begin{pmatrix}-1&0&1\\1&-1&0\\0&1&-1\end{pmatrix}\quad\text{et}\quad B=\begin{pmatrix}-1&1&0\\0&-1&1\\1&0&-1\end{pmatrix}
+\]
+Montrer qu'aucun élément de $V$ n'est inversible. Montrer que $(V,+,\times)$ est un corps isomorphe à $\mathbb{C}$.}
+\reponse{
+Soit $M=\lambda A+\mu B$ et $X=\begin{pmatrix}1\\1\\1\end{pmatrix}$. On a $MX=0$. Donc $M$ n'est pas inversible.
+
+Pour la suite, on a besoin de quelques calculs euphorisants : $AB=BA=-(A+B)$ ; $A^2=B-2A$ ; $B^2=A-2B$. On en déduit que $V$ est stable par multiplication. On remarque ensuite que
+\[
+(\lambda A+\mu B)(\lambda'A+\mu'B)=\left[(\lambda-\mu)(\lambda'-\mu')-3\lambda\lambda'\right]A+\left[(\lambda-\mu)(\lambda'-\mu')-3\mu\mu'\right]B.
+\]
+On en déduit que la multiplication est commutative dans $V$. On cherche l'élément neutre de $V$ sous la forme $\lambda'A+\mu'B$. On doit avoir $(\lambda A+\mu B)(\lambda'A+\mu'B)=\lambda A+\mu B$ pour tous $\lambda$ et $\mu$, donc en particulier lorsque $\lambda-\mu=0$, ce qui donne $\lambda'=\mu'=-\frac13$. On pose alors $E=-\frac13(A+B)$. Ensuite on vérifie que $A(A+B)+3A=B(A+B)+3B=0$ ce qui veut bien dire que $AE=A$ et $BE=B$. On en déduit par linéarité que $E$ est élément neutre de $V$ pour la multiplication. Enfin
+\[
+(A-B)^2=A^2+B^2-2AB=-(A+B)+2(A+B)=-3E.
+\]
+Donc en posant $J=\frac{1}{\sqrt3}(A-B)$, on a $J^2=-E$.
+
+Maintenant on a tout reconstitué : $(E,J)$ est une base de $V$ et $\varphi:\left\{\begin{array}{ccc}\mathbb{C} & \longrightarrow & V\\ z=a+bi & \longmapsto & aE+bJ\end{array}\right.$ est un isomorphisme d'anneaux qui transporte la structure de corps de $\mathbb{C}$ sur $V$.
+}
+}

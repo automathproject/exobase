@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.103, p. 1010
+\uuid{zTRV}
+\titre{Matrices d'ordre 2 de carré égal à l'identité}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Changement de base, matrice de passage}
+\theme{matrices semblables, symétrie vectorielle, base adaptée}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.changements-bases.b, mpsi-mp2i.changements-bases.c, pcsi.matrices-applications-lineaires.c, ptsi.matrices-applications-lineaires.c, mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b}
+
+\contenu{
+\question{Soit une matrice $A\in\mathcal{M}_2(\mathbb{R})$ vérifiant $A^2=I$ et telle que $A$ n'est pas une matrice scalaire. Montrer que $A$ est semblable à la matrice $\begin{pmatrix}0&1\\1&0\end{pmatrix}$.}
+\reponse{
+Soit $E=\mathbb{R}^2$ et $e=(e_1,e_2)$ la base canonique de $E$. Il existe un unique endomorphisme $u$ de $E$ ayant $A$ comme matrice dans la base $e$. Puisque $A^2=I$, $u^2=\mathrm{id}$ et donc $u$ est une symétrie vectorielle. Comme $A$ n'est pas scalaire, $u\neq\mathrm{id}$ et $u\neq-\mathrm{id}$. Par conséquent, aucun des noyaux $\operatorname{Ker}(u-\mathrm{id})$ et $\operatorname{Ker}(u+\mathrm{id})$ n'est réduit au vecteur nul. Ce sont des droites vectorielles car on sait que
+\[
+E=\operatorname{Ker}(u-\mathrm{id})\oplus\operatorname{Ker}(u+\mathrm{id})
+\]
+Considérons $f_1\neq0$ un vecteur de $\operatorname{Ker}(u-\mathrm{id})$ et $f_2\neq0$ un vecteur de $\operatorname{Ker}(u+\mathrm{id})$. D'après le théorème sur les bases adaptées à une somme directe, $f=(f_1,f_2)$ est une base de $E$. Dans cette base,
+\[
+D=\operatorname{Mat}_f(u)=\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\]
+De la même façon, il existe un unique endomorphisme $v$ ayant $B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ comme matrice dans la base canonique. Comme $B^2=I$ et que $B$ n'est pas scalaire, le même raisonnement montre que $v$ est une symétrie vectorielle et permet de construire une base $g$ dans laquelle $\operatorname{Mat}_g(v)=D$.
+
+Par conséquent, puisque $A$ et $D$ sont semblables et que $B$ et $D$ sont semblables, on en déduit que $A$ et $B$ sont semblables.
+}
+}

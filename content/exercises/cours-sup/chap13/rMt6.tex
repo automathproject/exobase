@@ -1,0 +1,56 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.91, p. 575
+\uuid{rMt6}
+\titre{Suite des intégrales des puissances de ln x}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Autre}
+\theme{intégrale, intégration par parties, relation de récurrence, équivalent}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\texte{
+Pour tout $n\in\mathbb{N}$, on considère la suite de terme général
+\[
+I_n=\int_1^e\left(\ln x\right)^n\,\mathrm{d}x
+\]
+}
+\begin{enumerate}
+\item \question{Calculer $I_0$ et $I_1$.}
+\reponse{$I_0=e-1$ et $I_1=1$.}
+
+\item \question{Trouver une relation de récurrence entre $I_{n+1}$ et $I_n$.}
+\reponse{
+On effectue une intégration par parties :
+\[
+I_{n+1}=\left[x\left(\ln x\right)^{n+1}\right]_1^e-\int_1^e(n+1)\left(\ln x\right)^n\,\mathrm{d}x=e-(n+1)I_n
+\]
+}
+
+\item \question{
+En déduire que
+\[
+\forall n\in\mathbb{N},\quad0<I_n<\frac{e}{n+1}
+\]
+puis la limite de $(I_n)$.
+}
+\reponse{
+Soit $n\in\mathbb{N}$. La fonction $x\longmapsto\left(\ln x\right)^n$ est continue et positive sur $[1,e]$, et n'est pas identiquement nulle. Donc $0<I_n$. De même $I_{n+1}>0$ et on en déduit que :
+$I_n=\dfrac{e-I_{n+1}}{n+1}<\dfrac{e}{n+1}$. En appliquant le théorème des gendarmes, on en déduit que $I_n\xrightarrow[n\to+\infty]{}0$.
+}
+
+\item \question{En déduire un équivalent de $I_n$.}
+\reponse{
+D'après la relation de récurrence, pour tout $n\in\mathbb{N}$, on a :
+\[
+I_n=\frac{e}{n+1}-\frac{I_{n+1}}{n+1}=\frac{e}{n+1}\left(1-\frac{I_{n+1}}{e}\right).
+\]
+Mais comme $I_{n+1}\xrightarrow[n\to+\infty]{}0$, il vient que : $\boxed{I_n\underset{n\to+\infty}{\sim}\dfrac{e}{n+1}}$.
+}
+\end{enumerate}
+}

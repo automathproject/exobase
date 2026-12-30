@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.73, p. 399
+\uuid{F8MC}
+\titre{Équivalent d'une somme de nombres formés de 1}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suites équivalentes, suites négligeables}
+\theme{équivalent, somme géométrique, écriture décimale}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c, mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g}
+
+\contenu{
+\question{
+On considère la suite définie par :
+\[
+S_n=1+11+\cdots+\underbrace{11\ldots1}_{n\text{ fois}}
+\]
+Trouver un équivalent simple de $(S_n)$ lorsque $n\to+\infty$.
+}
+\reponse{
+On calcule pour $1\leqslant p\leqslant n$,
+\[
+\underbrace{11\ldots1}_{p\text{ fois}}=1+10+10^2+\cdots+10^{p-1}=\frac{10^p-1}{9}
+\]
+Par conséquent, pour $n\geqslant1$,
+\[
+S_n=\frac{1}{9}\sum_{p=1}^n10^p-\frac{n}{9}=\frac{10}{9}\,\frac{10^n-1}{10-1}-\frac{n}{9}
+\]
+Finalement,
+\[
+\boxed{S_n\underset{n\to+\infty}{\sim}\frac{10^{n+1}}{9^2}}
+\]
+}
+}

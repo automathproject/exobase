@@ -1,0 +1,49 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.20, p. 723
+\uuid{aujS}
+\titre{Produit de deux sous-groupes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Groupe, sous-groupe}
+\theme{sous-groupe, produit de sous-groupes}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\texte{Soit un groupe $(G,.)$ et deux sous-groupes $H$, $K$ du groupe $G$. On note
+\[
+HK=\left\{x\in G\mid\exists h\in H,\exists k\in K,\ x=hk\right\}
+\]
+}
+\begin{enumerate}
+\item \question{Soit $x\in G$. Montrer que
+\[
+x\in HK\Longleftrightarrow x^{-1}\in KH
+\]
+}
+\reponse{
+Soit un élément $x\in HK$, il existe deux éléments $(h,k)\in H\times K$ tels que $x=hk$. Alors $x^{-1}=k^{-1}h^{-1}\in KH$. Si $x^{-1}\in KH$, alors il existe $(k,h)\in K\times H$ tels que $x^{-1}=kh$ et donc $x=\left(x^{-1}\right)^{-1}=h^{-1}k^{-1}\in HK$ (car $H$ et $K$ sont des sous-groupes et donc si $h\in H$, on a aussi $h^{-1}\in H$).
+}
+
+\item \question{Montrer que les propriétés suivantes sont équivalentes :
+\begin{itemize}
+\item (i) $HK$ est un sous-groupe de $G$.
+\item (ii) $KH$ est un sous-groupe de $G$.
+\item (iii) $HK=KH$.
+\end{itemize}
+}
+\indication{Il faut bien comprendre la signification des notations. Par exemple, $HK=KH$ ne revient pas à dire que $\forall(h,k)\in H\times K$, $hk=kh$ !}
+\reponse{
+\begin{itemize}
+\item (i) $\Longrightarrow$ (ii) : montrons que $KH$ est un sous-groupe. Si $e$ désigne l'élément neutre de $G$, alors puisque $e\in K$ et $e\in H$ (sous-groupes), par définition, $e=ee\in KH$. Soit $(x,y)\in(KH)^2$. Montrons que $xy^{-1}\in KH$. D'après la question 1, il suffit de montrer que $\left(xy^{-1}\right)^{-1}\in HK$. Or $\left(xy^{-1}\right)^{-1}=yx^{-1}$ et puisque $x,y\in KH$, $y^{-1}\in HK$ et $x^{-1}\in HK$. Mais puisque $HK$ est un groupe, $y=\left(y^{-1}\right)^{-1}\in HK$ et aussi $yx^{-1}\in HK$.
+\item (ii) $\Longrightarrow$ (i) se démontre de même, en échangeant les rôles de $H$ et $K$.
+\item (ii) $\Longrightarrow$ (iii) : montrons que $HK\subset KH$. Soit $x\in HK$. Puisque $KH$ est un sous-groupe et qu'on a (ii) $\Longrightarrow$ (i), on sait aussi que $HK$ est un sous-groupe. Par conséquent, $x^{-1}\in HK$ : $\exists\left(h',k'\right)\in H\times K$ tel que $x^{-1}=h'k'$. Alors $x=\left(k'\right)^{-1}\left(h'\right)^{-1}\in KH$. On démontre de la même façon que $KH\subset HK$.
+\item (iii) $\Longrightarrow$ (i) : on a bien $e=ee\in HK$. Soit $x\in HK$. D'après la question 1, $x^{-1}\in KH$ et puisque $KH=HK$, il vient que $x^{-1}\in HK$. Soient $(x,y)\in(HK)^2$. Montrons que $xy\in HK$. Comme $x\in HK$, $\exists(h,k)\in H\times K$ tels que $x=hk$. De même, $\exists\left(h',k'\right)\in H\times K$ tels que $y=h'k'$. Alors $xy=h\left(kh'\right)k'$. Mais comme $kh'\in KH$ et que $KH=HK$, il vient que $kh'\in HK$. Donc $\exists\left(h'',k''\right)\in H\times K$ tels que $kh'=h''k''$. Alors $xy=hh''k''k'$. Mais puisque $H$ et $K$ sont des sous-groupes, $hh''\in H$ et $k''k'\in K$ et donc $xy=hh''k''k'\in HK$.
+\end{itemize}
+}
+\end{enumerate}
+}

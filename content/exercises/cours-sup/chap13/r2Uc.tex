@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.122, p. 589
+\uuid{r2Uc}
+\titre{Équivalent d'une somme de racines carrées}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Somme de Riemann}
+\theme{somme de Riemann, équivalent, intégration par parties, argument sinus hyperbolique}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.d, pcsi.integration.c, ptsi.integration.c, mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\question{
+Trouver un équivalent de la suite de terme général
+\[
+u_n=\sum_{k=1}^n\frac{\sqrt{n\left(k^2+n^2\right)}}{n}
+\]
+}
+\reponse{
+Soit $n\in\mathbb{N}^*$. Écrivons $u_n$ en faisant apparaître le groupement $k/n$ :
+\[
+u_n=\sqrt{n}\sum_{k=1}^n\sqrt{(k/n)^2+1}=n\sqrt{n}\left(\frac{1}{n}\sum_{k=1}^n\sqrt{(k/n)^2+1}\right)=n\sqrt{n}\,v_n
+\]
+où $v_n$ est une somme de Riemann qui converge vers $I=\displaystyle\int_0^1\sqrt{x^2+1}\,\mathrm{d}x$. Pour calculer $I$, le plus rapide est d'intégrer par parties :
+\[
+I=\left[x\sqrt{x^2+1}\right]_0^1-\int_0^1\frac{x^2+1-1}{\sqrt{x^2+1}}\,\mathrm{d}x
+\]
+d'où l'on tire $2I=\sqrt{2}+\left[\operatorname{argsh} x\right]_0^1$ et comme $\operatorname{argsh} x=\ln\left(x+\sqrt{x^2+1}\right)$, on tire $I=\dfrac{\sqrt{2}}{2}+\dfrac{1}{2}\ln\left(1+\sqrt{2}\right)$. Par conséquent,
+\[
+\boxed{u_n\underset{n\to+\infty}{\sim}\left(\frac{\sqrt{2}}{2}+\frac{1}{2}\ln\left(1+\sqrt{2}\right)\right)n\sqrt{n}}
+\]
+}
+}

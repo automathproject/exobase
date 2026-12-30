@@ -1,0 +1,48 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.68, p. 509
+\uuid{RvyV}
+\titre{Fonctions conservant les suites arithmétiques}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Autre}
+\theme{équation fonctionnelle, suite arithmétique, fonction affine, dérivée}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a}
+
+\contenu{
+\question{
+Déterminer les fonctions $f:\mathbb{R}\longrightarrow\mathbb{R}$ de classe $\mathcal{C}^1$ sur $\mathbb{R}$ telles que pour toute suite arithmétique $(x_n)$, la suite $\left(f(x_n)\right)$ est
+une suite arithmétique.
+}
+\reponse{
+Soit $f$ une fonction vérifiant la propriété. Considérons $(a,b)\in\mathbb{R}^2$. Il existe alors $(\alpha,\beta)\in\mathbb{R}^2$ tels que
+\[
+\forall n\in\mathbb{N},\quad f(a+bn)=\alpha+\beta n.
+\]
+Si on pose $n=0$ puis $n=1$, on trouve que
+\[
+\forall n\in\mathbb{N},\quad f(a+bn)=f(a)+\left[f(a+b)-f(a)\right]n
+\]
+En particulier si $n=2$, on trouve que
+\[
+f(a+2b)=2f(a+b)-f(a).
+\]
+et cette relation doit être vraie pour tout $(a,b)\in\mathbb{R}^2$. Avec $a=0$, on trouve en particulier que
+\[
+\forall b\in\mathbb{R},\quad f(2b)=2f(b)-f(0).
+\]
+Posons $g:\left\{\begin{array}{ccc}\mathbb{R} & \longrightarrow & \mathbb{R}\\ x & \longmapsto & f(x)-f(0)\end{array}\right.$. Cette fonction doit vérifier
+\[
+\forall x\in\mathbb{R},\quad g(2x)=2g(x).
+\]
+La fonction $g$ est dérivable sur $\mathbb{R}$ car $f$ l'est et en dérivant cette dernière relation, on trouve que
+\[
+\forall x\in\mathbb{R},\quad g'(2x)=g'(x).
+\]
+Donc, pour tous $x\in\mathbb{R}$ et $n\in\mathbb{N}$, $g'(x)=g'\left(\dfrac{x}{2^n}\right)$. Comme $g'$ est continue en $0$, en faisant tendre $n$ vers $+\infty$, on obtient $g'(x)=g'(0)$ :
+$g'$ est constante. Par conséquent, comme $g(0)=0$, $g$ est linéaire, et $f$ est affine. On vérifie réciproquement que toute fonction affine convient.
+}
+}

@@ -1,0 +1,77 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.20, p. 974
+\uuid{uN1n}
+\titre{Rang de matrices à paramètres}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Noyau, image}
+\theme{rang d'une matrice, paramètre, discussion, déterminant de Vandermonde}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.changements-bases.b, mpsi-mp2i.matrices-applications-lineaires.b, pcsi.matrices-applications-lineaires.b, ptsi.matrices-applications-lineaires.b}
+
+\contenu{
+\texte{Déterminer suivant la (ou les) valeur(s) du (des) paramètre(s) réel(s) le rang des matrices :}
+\begin{enumerate}
+\item \question{$A=\begin{pmatrix}1-a&0&0\\-1&2-a&1\\2&0&3-a\end{pmatrix}$}
+\reponse{
+En transposant, puis si $a\neq1$, et si $a\neq2$ :
+\[
+\operatorname{rg} A=\operatorname{rg}\begin{pmatrix}1-a&-1&2\\0&2-a&0\\0&1&3-a\end{pmatrix}\underset{a\neq1}{=}1+\operatorname{rg}\begin{pmatrix}2-a&0\\1&3-a\end{pmatrix}=1+\operatorname{rg}\begin{pmatrix}2-a&1\\0&3-a\end{pmatrix}\underset{a\neq2}{=}2+\operatorname{rg}\begin{pmatrix}3-a\end{pmatrix}
+\]
+De plus, on vérifie facilement que si $a=1$ ou $a=2$ alors $\operatorname{rg} A=2$. Donc $\operatorname{rg} A=\begin{cases}2&\text{si }a\in\{1,2,3\}\\3&\text{sinon}\end{cases}$.
+}
+\item \question{$B=\begin{pmatrix}1&1&1\\b+c&c+a&a+b\\bc&ca&ab\end{pmatrix}$}
+\reponse{
+\[
+\begin{aligned}
+\operatorname{rg} B&=\operatorname{rg}\begin{pmatrix}1&b+c&bc\\1&c+a&ca\\1&a+b&ab\end{pmatrix}\underset{\substack{L_2\leftarrow L_2-L_1\\L_3\leftarrow L_3-L_1}}{=}\operatorname{rg}\begin{pmatrix}1&b+c&bc\\0&a-b&c(a-b)\\0&a-c&b(a-c)\end{pmatrix}\\
+&=1+\operatorname{rg}\begin{pmatrix}a-b&c(a-b)\\a-c&b(a-c)\end{pmatrix}\underset{a\neq b\text{ et }a\neq c}{=}1+\operatorname{rg}\begin{pmatrix}1&c\\1&b\end{pmatrix}=\begin{cases}3&\text{si }b\neq c\\2&\text{si }b=c\end{cases}
+\end{aligned}
+\]
+En utilisant les symétries de la matrice, on en déduit que
+\[
+\operatorname{rg} B=\begin{cases}1&\text{si }a=b=c\\2&\text{si deux parmi les trois nombres }a,b\text{ et }c\text{ sont égaux et le troisième différent}\\3&\text{si }b\neq c\text{ et }a\neq b\text{ et }a\neq c\end{cases}
+\]
+}
+\item \question{$C=\begin{pmatrix}1&\cos\theta&\cos2\theta\\\cos\theta&\cos2\theta&\cos3\theta\\\cos2\theta&\cos3\theta&\cos4\theta\end{pmatrix}$}
+\reponse{
+\[
+\begin{aligned}
+\operatorname{rg} C&\underset{\substack{L_2\leftarrow L_2-\cos\theta L_1\\L_3\leftarrow L_3-\cos2\theta L_1}}{=}\operatorname{rg}\begin{pmatrix}1&\cos\theta&\cos2\theta\\0&\cos2\theta-\cos^2\theta&\cos3\theta-\cos\theta\cos2\theta\\0&\cos3\theta-\cos2\theta\cos\theta&\cos4\theta-\cos^22\theta\end{pmatrix}\\
+&=\operatorname{rg}\begin{pmatrix}1&\cos\theta&\cos2\theta\\0&-\sin^2\theta&-\sin2\theta\sin\theta\\0&-\sin2\theta\sin\theta&-\sin^22\theta\end{pmatrix}\\
+&\underset{L_3\leftarrow L_3-2\cos\theta L_2}{=}\operatorname{rg}\begin{pmatrix}1&\cos\theta&\cos2\theta\\0&-\sin^2\theta&-\sin2\theta\sin\theta\\0&0&0\end{pmatrix}
+\end{aligned}
+\]
+car $\sin2\theta=2\sin\theta\cos\theta$. Donc $\operatorname{rg} C=2$ si $\theta\not\equiv0\ [\pi]$, et $\operatorname{rg} C=1$ si $\theta\equiv0\ [\pi]$.
+}
+\item \question{$D=\begin{pmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{pmatrix}$}
+\reponse{
+\[
+\begin{aligned}
+\operatorname{rg} D&=\operatorname{rg}\begin{pmatrix}1&a&a^2\\1&b&b^2\\1&c&c^2\end{pmatrix}\underset{\substack{L_2\leftarrow L_2-L_1\\L_3\leftarrow L_3-L_1}}{=}\operatorname{rg}\begin{pmatrix}1&a&a^2\\0&b-a&b^2-a^2\\0&c-a&c^2-a^2\end{pmatrix}=1+\operatorname{rg}\begin{pmatrix}b-a&b^2-a^2\\c-a&c^2-a^2\end{pmatrix}\\
+&\underset{b\neq a\text{ et }c\neq a}{=}1+\operatorname{rg}\begin{pmatrix}1&b+a\\1&c+a\end{pmatrix}\underset{L_2\leftarrow L_2-L_1}{=}1+\operatorname{rg}\begin{pmatrix}1&b+a\\0&c-b\end{pmatrix}=2+\operatorname{rg}\begin{pmatrix}c-b\end{pmatrix}=\begin{cases}3&\text{si }c\neq b\\2&\text{si }c=b\end{cases}
+\end{aligned}
+\]
+En utilisant les symétries de la matrice, on en déduit que
+\[
+\operatorname{rg} D=\begin{cases}1&\text{si }a=b=c\\2&\text{si deux parmi les trois nombres }a,b\text{ et }c\text{ sont égaux et le troisième différent}\\3&\text{si }b\neq c\text{ et }a\neq b\text{ et }a\neq c\end{cases}
+\]
+}
+\item \question{$E=\begin{pmatrix}a&b&0&0&0\\0&a&b&0&0\\0&0&a&b&0\\0&0&0&a&b\\b&0&0&0&a\end{pmatrix}$}
+\reponse{
+Supposant $a\neq0$ et $b\neq0$ :
+\[
+\begin{aligned}
+\operatorname{rg} E&\underset{L_5\leftarrow aL_5-bL_1}{=}\operatorname{rg}\begin{pmatrix}a&b&0&0&0\\0&a&b&0&0\\0&0&a&b&0\\0&0&0&a&b\\0&-b^2&0&0&a^2\end{pmatrix}\underset{L_5\leftarrow aL_5+b^2L_2}{=}\operatorname{rg}\begin{pmatrix}a&b&0&0&0\\0&a&b&0&0\\0&0&a&b&0\\0&0&0&a&b\\0&0&b^3&0&a^3\end{pmatrix}\\
+&\underset{L_5\leftarrow aL_5-b^3L_3}{=}\operatorname{rg}\begin{pmatrix}a&b&0&0&0\\0&a&b&0&0\\0&0&a&b&0\\0&0&0&a&b\\0&0&0&-b^4&a^4\end{pmatrix}\underset{L_5\leftarrow aL_5+b^4L_4}{=}\operatorname{rg}\begin{pmatrix}a&b&0&0&0\\0&a&b&0&0\\0&0&a&b&0\\0&0&0&a&b\\0&0&0&0&b^5+a^5\end{pmatrix}\\
+&=\begin{cases}5&\text{si }a^5+b^5\neq0\\4&\text{si }a^5+b^5=0\end{cases}
+\end{aligned}
+\]
+Comme $a$ et $b$ sont réels, $a^5+b^5=0\Longleftrightarrow b=-a$. En résumé : $\operatorname{rg}(E)=0$ si $a$ et $b$ sont nuls ; $\operatorname{rg}(E)=5$ si $a$ ou $b$ est nul mais pas en même temps ; $\operatorname{rg}(E)=4$ si $b=-a\neq0$. Dans tous les autres cas $\operatorname{rg}(E)=5$.
+}
+\end{enumerate}
+}

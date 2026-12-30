@@ -1,0 +1,29 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 26.10, p. 1037
+\uuid{BxRd}
+\titre{Déterminant d'une somme et matrice nulle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Forme multilinéaire}
+\theme{déterminant, matrices équivalentes, rang}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b, mpsi-mp2i.matrices-applications-lineaires.b, pcsi.matrices-applications-lineaires.b, ptsi.matrices-applications-lineaires.b}
+
+\contenu{
+\question{Soit $n\geqslant2$. Trouver les matrices $A\in\mathcal{M}_n(\mathbb{R})$ telles que
+\[
+\forall X\in\mathcal{M}_n(\mathbb{R}),\quad\det(A+X)=\det(A)+\det(X)
+\]
+}
+\reponse{
+Soit $A$ une telle matrice. En prenant $X=A$, on obtient que $\det(2A)=2\det(A)$ d'où $(2^{n-1}-1)\det(A)=0$. Comme $n\geqslant2$, il est nécessaire que $\det(A)=0$. On a donc :
+\[
+\forall X\in\mathcal{M}_n(\mathbb{R}),\quad\det(A+X)=\det(X)
+\]
+Notons $r$ le rang de $A$. La matrice $A$ est équivalente à la matrice $J_r$ donc il existe deux matrices inversibles $P,Q\in\mathcal{M}_n(\mathbb{R})$ telles que $A=PJ_rQ$. Si l'on suppose que $r>0$, en prenant $X=PY_{n-r}Q$ où $Y_{n-r}$ désigne la matrice $\operatorname{Diag}(0,\dots,0,1,\dots,1)$ avec $(n-r)$ $1$ sur la diagonale, on trouve que $\det(PQ)=\det(P)\det(Y_{n-r})\det(Q)$ ce qui est absurde puisque la matrice $Y_{n-r}$ n'est pas inversible. Nécessairement, $r=0$ et donc $A=0$. Réciproquement, la matrice nulle convient.
+}
+}

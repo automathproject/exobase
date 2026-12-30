@@ -1,0 +1,51 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.9, p. 542
+\uuid{ZuaD}
+\titre{Primitives par parties (1)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégration par parties}
+\theme{intégration par parties, primitive}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\texte{Déterminer les primitives suivantes après avoir déterminé sur quel intervalle elles sont définies :}
+\begin{enumerate}
+\item \question{$\displaystyle\int\ln x\,\mathrm{d}x$}
+\reponse{
+On vérifie à chaque fois que les fonctions considérées sont bien de classe $\mathcal{C}^1$ sur les intervalles $I$ considérés et on effectue des intégrations par parties. Sur
+$I=\mathbb{R}_+^*$ : $\displaystyle\int\ln x\,\mathrm{d}x=x\ln x-\displaystyle\int1\,\mathrm{d}x=x\ln x-x+C$.
+}
+
+\item \question{$\displaystyle\int\arcsin x\,\mathrm{d}x$}
+\reponse{
+Sur $\left]-1,1\right[$ : $\displaystyle\int\arcsin x\,\mathrm{d}x=x\arcsin x-\displaystyle\int\frac{x}{\sqrt{1-x^2}}\,\mathrm{d}x=x\arcsin x+\sqrt{1-x^2}+C$. Par continuité, on obtient encore ainsi une primitive de $\arcsin$ sur $I=[-1,1]$.
+}
+
+\item \question{$\displaystyle\int x\arctan x\,\mathrm{d}x$}
+\reponse{
+Sur $I=\mathbb{R}$ : $\displaystyle\int x\arctan x\,\mathrm{d}x=\dfrac{1}{2}\left(x^2\arctan x-\displaystyle\int\frac{x^2}{1+x^2}\,\mathrm{d}x\right)$. Mais
+\[
+\int\frac{x^2}{1+x^2}\,\mathrm{d}x=\int\left(\frac{1+x^2}{1+x^2}-\frac{1}{1+x^2}\right)\,\mathrm{d}x=x-\arctan x+C
+\]
+donc :
+\[
+\int x\arctan x\,\mathrm{d}x=\frac{1}{2}\left(x^2\arctan x-x+\arctan x\right)+C=\frac{1}{2}\left(\left(x^2+1\right)\arctan x-x\right)+C.
+\]
+}
+
+\item \question{$\displaystyle\int(x+1)\operatorname{sh} x\,\mathrm{d}x$}
+\reponse{Sur $I=\mathbb{R}$ : $\displaystyle\int(x+1)\operatorname{sh} x\,\mathrm{d}x=(x+1)\operatorname{ch} x-\displaystyle\int\operatorname{ch} x\,\mathrm{d}x=(x+1)\operatorname{ch} x-\operatorname{sh} x+C$.}
+
+\item \question{$\displaystyle\int\operatorname{argsh}(3x)\,\mathrm{d}x$}
+\reponse{Sur $I=\mathbb{R}$ : $\displaystyle\int\operatorname{argsh}(3x)\,\mathrm{d}x=x\operatorname{argsh}(3x)-\displaystyle\int\frac{3x}{\sqrt{1+9x^2}}\,\mathrm{d}x=x\operatorname{argsh}(3x)-\dfrac{\sqrt{1+9x^2}}{3}+C$.}
+
+\item \question{$\displaystyle\int\ln\left(1+x^2\right)\,\mathrm{d}x$}
+\reponse{Sur $I=\mathbb{R}$ : $\displaystyle\int\ln\left(1+x^2\right)\,\mathrm{d}x=x\ln\left(1+x^2\right)-\displaystyle\int\frac{2x^2}{1+x^2}\,\mathrm{d}x=x\ln\left(1+x^2\right)-2x+2\arctan x+C$.}
+\end{enumerate}
+}

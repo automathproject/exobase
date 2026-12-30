@@ -1,0 +1,47 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.24, p. 976
+\uuid{9O5p}
+\titre{Six déterminants d'ordre 3}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{déterminant, règle de Sarrus, développement, opérations élémentaires}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b}
+
+\contenu{
+\texte{En variant les techniques utilisées (règle de Sarrus, développement suivant une ligne, une colonne, en faisant apparaître des zéros…) calculer les déterminants suivants :}
+\begin{enumerate}
+\item \question{$\begin{vmatrix}1&2&0\\0&1&6\\2&4&2\end{vmatrix}$}
+\reponse{On peut opérer sur les lignes : $L_3\leftarrow L_3-2L_1$ et $\begin{vmatrix}1&2&0\\0&1&6\\2&4&2\end{vmatrix}=\begin{vmatrix}1&2&0\\0&1&6\\0&0&2\end{vmatrix}=2$.}
+\item \question{$\begin{vmatrix}-3&2&9\\-1&0&-1\\11&-5&-12\end{vmatrix}$}
+\reponse{
+En développant par rapport à la deuxième ligne :
+\[
+\begin{vmatrix}-3&2&9\\-1&0&-1\\11&-5&-12\end{vmatrix}=-(-1)\begin{vmatrix}2&9\\-5&-12\end{vmatrix}-(-1)\begin{vmatrix}-3&2\\11&-5\end{vmatrix}=(-24+45)+(15-22)=21-7=14.
+\]
+}
+\item \question{$\begin{vmatrix}1&1&1\\5&8&3\\2&-1&2\end{vmatrix}$}
+\reponse{
+La présence des trois $1$ à la première ligne incite à soustraire la première colonne aux deux autres :
+\[
+\begin{vmatrix}1&1&1\\5&8&3\\2&-1&2\end{vmatrix}=\begin{vmatrix}1&0&0\\5&3&-2\\2&-3&0\end{vmatrix}=\begin{vmatrix}3&-2\\-3&0\end{vmatrix}=-6.
+\]
+}
+\item \question{$\begin{vmatrix}1&-1&0\\5&-5&5\\2&1&3\end{vmatrix}$}
+\reponse{
+En additionnant les colonnes : $C_2\leftarrow C_2+C_1$
+\[
+\begin{vmatrix}1&-1&0\\5&-5&5\\2&1&3\end{vmatrix}=\begin{vmatrix}1&0&0\\5&0&5\\2&3&3\end{vmatrix}=-\begin{vmatrix}1&0&0\\5&5&0\\2&3&3\end{vmatrix}=-15.
+\]
+}
+\item \question{$\begin{vmatrix}3&4&-2\\2&3&1\\1&2&3\end{vmatrix}$}
+\reponse{Avec la règle de Sarrus, $\begin{vmatrix}3&4&-2\\2&3&1\\1&2&3\end{vmatrix}=27+4+6-8-24-6=-1$.}
+\item \question{$\begin{vmatrix}1&1&-2\\-1&3&4\\-1&1&8\end{vmatrix}$}
+\reponse{$L_2\leftarrow L_2+L_1$ et $L_3\leftarrow L_3+L_1$ : $\begin{vmatrix}1&1&-2\\-1&3&4\\-1&1&8\end{vmatrix}=\begin{vmatrix}1&1&-2\\0&4&2\\0&2&6\end{vmatrix}=24-4=20$.}
+\end{enumerate}
+}

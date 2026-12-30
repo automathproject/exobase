@@ -1,0 +1,65 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.2, p. 719
+\uuid{M0oE}
+\titre{Loi p + q + pq sur les entiers}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Autre}
+\theme{loi de composition interne, élément symétrisable, groupe}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.structures-algebriques.a, mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\texte{Sur l'ensemble $\mathbb{Z}$, étudier les propriétés de la loi définie par :
+\[
+p\star q=p+q+pq
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $\star$ est une loi de composition interne commutative et associative.}
+\reponse{
+La loi $\star$ est clairement interne et commutative. Soient $(p,q,r)\in\mathbb{Z}^3$. Calculons
+\[
+(p\star q)\star r=(p+q+pq)\star r=p+q+pq+r+pr+qr+pqr
+\]
+et
+\[
+p\star(q\star r)=p\star(q+r+qr)=p+q+r+qr+pq+pr+pqr
+\]
+La loi est donc associative.
+}
+
+\item \question{Montrer que $\star$ possède un élément neutre.}
+\reponse{
+On cherche un élément $e\in\mathbb{Z}$ tel que $\forall p\in\mathbb{Z}$,
+\[
+p\star e=e\star p=p\Longleftrightarrow e(1+p)=0
+\]
+On trouve donc un élément neutre : $e=0$.
+}
+
+\item \question{Quels sont les éléments symétrisables ? réguliers ?}
+\reponse{
+Soit un entier $p\in\mathbb{Z}$. Est-ce que l'élément $p$ possède un symétrique ? On cherche un élément $q\in\mathbb{Z}$ tel que $p\star q=q\star p=0$, c'est-à-dire :
+\[
+p+q+pq=0\Longleftrightarrow q(1+p)=-p\Longleftrightarrow (1+p)(1+q)=1
+\]
+Les seuls éléments inversibles sont $0$ et $-2$, qui sont leurs propres inverses.
+
+On suppose $p\star q=p\star r$ soit $(1+p)(1+q)=(1+p)(1+r)$. On voit ainsi que tous les éléments sont réguliers, sauf $p=-1$.
+}
+
+\item \question{Est-ce que $(\mathbb{Z},\star)$ est un groupe ?}
+\reponse{
+$(\mathbb{Z},\star)$ n'est donc pas un groupe.
+}
+
+\item \question{L'ensemble $\mathbb{R}\setminus\{-1\}$ muni de la loi $\star$ définie par $\forall a,b\in\mathbb{R}\setminus\{-1\},\ a\star b=a+b+ab$ est-il un groupe ?}
+\reponse{
+La stabilité vient de $1+a\star b=(1+a)(1+b)\neq0$. L'associativité se vérifie comme plus haut, $e=0$ est élément neutre, et $1+b=\dfrac{1}{1+a}$ fournit un inverse à $a$ soit $b=\dfrac{1}{1+a}-1=-\dfrac{a}{1+a}$. Bref $\left(\mathbb{R}\setminus\{-1\},\star\right)$ est un groupe.
+}
+\end{enumerate}
+}

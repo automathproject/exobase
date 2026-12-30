@@ -1,0 +1,28 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.70, p. 565
+\uuid{vSpB}
+\titre{Limite en 0 d'une fonction définie par une intégrale à paramètre}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{intégrale, limite, théorème des gendarmes}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\question{
+On définit une fonction $I$ en posant, pour tout $x\in\mathbb{R}^*$, $I(x)=\dfrac{1}{x}\displaystyle\int_0^\pi\sin\left(x^2\sin t\right)\,\mathrm{d}t$. Trouver la limite de $I(x)$ lorsque $x\to0$.
+}
+\reponse{
+Soit $x$ un réel non nul appartenant à $\left]-\sqrt{\pi/2},\sqrt{\pi/2}\right[$. La fonction $\sin$ est strictement croissante sur $\left[0,x^2\right]$. Pour tout $t\in[0,\pi]$, on peut écrire :
+$0\leqslant x^2\sin t\leqslant x^2$, ce qui amène : $0\leqslant\sin\left(x^2\sin t\right)\leqslant\sin\left(x^2\right)$ et donc en passant à l'intégrale et en divisant par $|x|$ on obtient :
+\[
+0\leqslant\left|I(x)\right|\leqslant\pi\frac{\sin\left(x^2\right)}{|x|}.
+\]
+Mais comme $\dfrac{\sin\left(x^2\right)}{|x|}\underset{x\to0}{\sim}|x|$, d'après le théorème des gendarmes, il vient : $\boxed{I(x)\xrightarrow[x\to0]{}0}$.
+}
+}

@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.59, p. 560
+\uuid{fhMf}
+\titre{Produit des intégrales de deux fonctions dont le produit est minoré par 1}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{intégrale, inégalité de Cauchy-Schwarz, cas d'égalité}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\question{
+Soit deux fonctions continues et positives $f,g:[0,1]\to\mathbb{R}$. On suppose que $\forall x\in[0,1]$, $f(x)g(x)\geqslant1$. Montrer que
+\[
+\left[\int_0^1f(t)\,\mathrm{d}t\right]\left[\int_0^1g(t)\,\mathrm{d}t\right]\geqslant1
+\]
+Étudier le cas d'égalité.
+}
+\reponse{
+D'après l'inégalité de Cauchy-Schwarz appliquée aux fonctions $\sqrt{f}$ et $\sqrt{g}$ sur $[0,1]$, on a :
+\[
+1\leqslant\int_0^1\sqrt{f(t)g(t)}\,\mathrm{d}t\leqslant\sqrt{\int_0^1f(t)\,\mathrm{d}t\int_0^1g(t)\,\mathrm{d}t}
+\]
+ce qui prouve l'inégalité. Si cette inégalité est une égalité, alors il y a égalité dans Cauchy-Schwarz, et il est nécessaire qu'il existe $\lambda\in\mathbb{R}_+$ tel que $g=\lambda f$ (ou
+alors $f=\lambda g$). De plus, pour avoir $1=\displaystyle\int_0^1\sqrt{f(t)g(t)}\,\mathrm{d}t$, il faut que $\displaystyle\int_0^1\left[\sqrt{f(t)g(t)}-1\right]\,\mathrm{d}t=0$. Comme la fonction intégrée est
+continue et positive, et que son intégrale est nulle, la fonction est nulle : $fg=1$. Par conséquent, les deux fonctions $f$ et $g$ doivent être constantes et inverses l'une de l'autre. On
+vérifie la réciproque facilement.
+}
+}

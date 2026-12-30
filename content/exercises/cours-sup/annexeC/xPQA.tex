@@ -1,0 +1,73 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice C3.10, p. 1184
+\uuid{xPQA}
+\titre{Sept calculs de limites}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\theme{limites, équivalents, développement limité, forme indéterminée}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.analyse-asymptotique.d, pcsi.analyse-asymptotique.d, mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\texte{Déterminer les limites :}
+\begin{enumerate}
+\item \question{$f(x)=\left(\tan\dfrac{\pi x}{4}\right)^{\tan\frac{\pi x}{2}}$ lorsque $x\to1$.}
+\reponse{
+Par le changement de variable $h=x-1$, on se ramène à chercher la limite lorsque $h\to0$ de
+\[
+g(h)=\tan\left(\frac\pi4+\frac{\pi h}{4}\right)^{-1/\tan(\pi h/2)}=\exp\left[-\frac{1}{\tan\frac{\pi h}{2}}\ln\left(1+\frac{2\tan(\pi h/4)}{1-\tan(\pi h/4)}\right)\right]
+\]
+et avec les équivalents usuels, on trouve que la limite vaut $1/e$.
+}
+\item \question{$f(x)=\left[\ln(1+e^{-x})\right]^{1/x}$ lorsque $x\to+\infty$.}
+\reponse{
+Sous forme exponentielle,
+\[
+f(x)=e^{\frac1x\ln\left(\ln(1+e^{-x})\right)}
+\]
+Mais puisque $\ln(1+e^{-x})\underset{x\to+\infty}{\sim}e^{-x}$, on peut écrire $\ln(1+e^{-x})=e^{-x}\times\theta(x)$ avec $\theta(x)\xrightarrow[x\to+\infty]{}1$. Alors
+\[
+\frac1x\ln\left(\ln(1+e^{-x})\right)=-1+\frac{\ln(\theta(x))}{x}\xrightarrow[x\to+\infty]{}-1
+\]
+Finalement, $f(x)\xrightarrow[x\to+\infty]{}1/e$.
+}
+\item \question{$f(x)=\dfrac{\ln(\cos3x)}{\sin^2(x)}$ lorsque $x\to0$.}
+\reponse{Le dénominateur vérifie $d(x)\underset{x\to0}{\sim}x^2$ et le numérateur $n(x)=\ln(1-(1-\cos(3x)))\underset{x\to0}{\sim}-\dfrac{9x^2}{2}$ d'où finalement $f(x)\xrightarrow[x\to0]{}-\dfrac92$.}
+\item \question{$f(x)=\left[\dfrac{\ln(1+x)}{\ln x}\right]^{x\ln x}$ lorsque $x\to+\infty$.}
+\reponse{Sous forme exponentielle, $f(x)=e^{x\ln x\ln\left[1+\frac{\ln(1+1/x)}{\ln x}\right]}$. Avec l'équivalent classique du logarithme, $\dfrac{\ln(1+1/x)}{\ln x}\underset{x\to+\infty}{\sim}\dfrac{1}{x\ln x}$ d'où $x\ln x\ln\left(1+\dfrac{\ln(1+1/x)}{\ln x}\right)\xrightarrow[x\to+\infty]{}1$ et finalement $f(x)\xrightarrow[x\to+\infty]{}e$.}
+\item \question{$f(x)=\dfrac{x^x-x}{\ln\left(1+\sqrt{x^2-1}\right)}$ lorsque $x\to1^+$.}
+\reponse{
+Avec le changement de variable $h=x-1$, on se ramène à chercher la limite lorsque $h\to0^+$ de
+\[
+g(h)=\frac{(1+h)^{1+h}-1-h}{\ln\left(1+\sqrt{h(2+h)}\right)}
+\]
+Puisque le dénominateur est équivalent à $\sqrt{2h}$, il suffit de faire un développement limité à l'ordre $1$ du numérateur :
+\[
+n(h)=e^{(1+h)(h+o(h))}-1-h=o(h)
+\]
+d'où $f(x)\xrightarrow[x\to1^+]{}0$.
+}
+\item \question{$f(x)=\dfrac{1}{\operatorname{sh}^2x}-\dfrac{1}{\ln^2(1+x)}$ lorsque $x\to0$.}
+\reponse{Réduisons au même dénominateur : $f(x)=\dfrac{\ln^2(1+x)-\operatorname{sh}^2x}{\operatorname{sh}^2x\ln^2(1+x)}$. Le dénominateur vérifie $d(x)\underset{x\to0}{\sim}x^4$ et il suffira de faire un développement limité du numérateur à un ordre inférieur à $4$ pour conclure. On trouve que $n(x)\underset{x\to0}{\sim}-x^3$ et donc que $f(x)\underset{x\to0}{\sim}-\dfrac1x$ d'où $f(x)\xrightarrow[x\to0^+]{}-\infty$ et $f(x)\xrightarrow[x\to0^-]{}+\infty$.}
+\item \question{$f(x)=\dfrac{1}{2(1-\sqrt x)}-\dfrac{1}{3(1-\sqrt[3]x)}$ lorsque $x\to1$.}
+\reponse{
+Avec le changement de variable $h=x-1$, on se ramène à chercher la limite lorsque $h\to0$ de
+\[
+g(h)=\frac{3\left(1-\sqrt[3]{1+h}\right)-2\left(1-\sqrt{1+h}\right)}{6\left(1-\sqrt{1+h}\right)\left(1-\sqrt[3]{1+h}\right)}
+\]
+Avec l'équivalent usuel $(1+h)^\alpha-1\underset{h\to0}{\sim}\alpha h$, on trouve un équivalent du dénominateur : $d(h)\underset{h\to0}{\sim}h^2$. Il suffit de faire un développement limité à l'ordre $2$ du numérateur :
+\[
+\begin{aligned}
+n(h)&=3\left[1-\left(1+\frac h3-\frac{h^2}{9}+o(h^2)\right)\right]-2\left[1-\left(1+\frac h2-\frac{h^2}{8}+o(h^2)\right)\right]\\
+&=\frac{h^2}{12}+o(h^2)
+\end{aligned}
+\]
+Finalement, $f(x)\xrightarrow[x\to1]{}\dfrac{1}{12}$.
+}
+\end{enumerate}
+}

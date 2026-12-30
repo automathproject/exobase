@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.27, p. 379
+\uuid{4xVT}
+\titre{Moyenne des parties entières de kx}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{partie entière, somme, encadrement, théorème des gendarmes}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.nombres-reels-suites.a, pcsi.raisonnement-vocabulaire-ensembliste.c, ptsi.raisonnement-vocabulaire-ensembliste.c}
+
+\contenu{
+\question{
+Soit $x$ un réel, étudier la suite de terme général
+\[
+u_n=\frac{1}{n^2}\sum_{k=1}^nE(kx)\quad\text{avec }n\geqslant1.
+\]
+}
+\reponse{
+Soit $n\geqslant1$. Pour tout $k\in\llbracket1,n\rrbracket$, $E(kx)\leqslant kx<E(kx)+1$ donc $kx-1\leqslant E(kx)\leqslant kx$. Il vient alors que :
+\[
+\frac{1}{n^2}\sum_{k=1}^n(kx-1)\leqslant\frac{1}{n^2}\sum_{k=1}^nE(kx)\leqslant\frac{1}{n^2}\sum_{k=1}^nkx
+\]
+ce qui s'écrit aussi, en reconnaissant des sommes arithmétiques :
+\[
+\frac{n(n+1)}{2n^2}x-\frac{1}{n}\leqslant\frac{1}{n^2}\sum_{k=1}^nE(kx)\leqslant\frac{n(n+1)}{2n^2}x
+\]
+On montre facilement que $\dfrac{n(n+1)}{2n^2}x\xrightarrow[n\to+\infty]{}\dfrac{x}{2}$. Par application du théorème des gendarmes, on montre que
+$\boxed{u_n\xrightarrow[n\to+\infty]{}\frac{x}{2}}$.
+}
+}

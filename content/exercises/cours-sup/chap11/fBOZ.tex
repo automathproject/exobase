@@ -1,0 +1,31 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.28, p. 445
+\uuid{fBOZ}
+\titre{Équivalent en 0 d'un quotient avec x puissance x}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Fonctions équivalentes, fonctions négligeables}
+\theme{équivalent, exponentielle, sinus, croissances comparées}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\question{
+Trouver un équivalent simple lorsque $x\to0^+$ de la fonction
+\[
+f(x)=\frac{(1+x)^{x^x}}{\sin\left(\pi x^x\right)}
+\]
+}
+\reponse{
+Soit $g(x)=(1+x)^{x^x}=e^{\ln(1+x)e^{x\ln x}}$. Comme $x\ln x\to0$, lorsque $x\to0^+$, $e^{x\ln x}\to1$ et donc $\ln(1+x)e^{x\ln x}\to0$. Par conséquent, $g(x)\underset{x\to0^+}{\sim}1$.
+
+D'autre part,
+\[
+h(x)=\sin\left(\pi x^x\right)=\sin\left(\pi\left(e^{x\ln x}-1\right)+\pi\right)=-\sin\left(\pi\left(e^{x\ln x}-1\right)\right)\underset{x\to0^+}{\sim}-\pi\left(e^{x\ln x}-1\right)\underset{x\to0^+}{\sim}-\pi x\ln x.
+\]
+Finalement, $\boxed{f(x)\underset{x\to0^+}{\sim}-\dfrac{1}{\pi x\ln x}}$.
+}
+}

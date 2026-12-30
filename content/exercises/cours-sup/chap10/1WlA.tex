@@ -1,0 +1,76 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.52, p. 389
+\uuid{1WlA}
+\titre{Suites adjacentes de limite ln 2}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{suites adjacentes, logarithme, somme télescopique}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c}
+
+\contenu{
+\begin{enumerate}
+\item \question{
+Montrer que les suites de terme général
+\[
+u_n=\sum_{k=1}^n\frac{1}{n+k},\quad v_n=\sum_{k=n}^{2n}\frac{1}{k}
+\]
+sont adjacentes.
+}
+\reponse{
+Soit $n\in\mathbb{N}^*$. Calculons :
+\[
+\begin{aligned}
+u_{n+1}-u_n & =\left(\frac{1}{n+2}+\ldots+\frac{1}{2n}+\frac{1}{2n+1}+\frac{1}{2n+2}\right)-\left(\frac{1}{n+1}+\frac{1}{n+2}+\ldots+\frac{1}{2n}\right)\\
+& =\frac{1}{2n+2}+\frac{1}{2n+1}-\frac{1}{n+1}\\
+& =\frac{1}{(2n+1)(2n+2)}
+\end{aligned}
+\]
+donc $(u_n)$ est croissante. De même :
+\[
+\begin{aligned}
+v_{n+1}-v_n & =\left(\frac{1}{n+1}+\ldots+\frac{1}{2n}+\frac{1}{2n+1}+\frac{1}{2n+2}\right)-\left(\frac{1}{n}+\ldots+\frac{1}{2n}\right)\\
+& =\frac{1}{2n+1}+\frac{1}{2n+2}-\frac{1}{n}\\
+& =-\frac{3n+2}{2n(n+1)(2n+1)}
+\end{aligned}
+\]
+et $(v_n)$ est décroissante. Enfin : $v_n-u_n=1/n\xrightarrow[n\to+\infty]{}0$. Les deux suites sont donc adjacentes et convergent vers une même limite.
+}
+
+\item \question{Montrer que : $\forall n\in\mathbb{N}^*,\quad\dfrac{1}{n+1}\leqslant\ln\dfrac{n+1}{n}\leqslant\dfrac{1}{n}$.}
+\reponse{
+Soit $n\in\mathbb{N}^*$. On sait que $\forall x>-1$, $\ln(1+x)\leqslant x$. Donc : $\ln\dfrac{n+1}{n}=\ln\left(1+\dfrac{1}{n}\right)\leqslant\dfrac{1}{n}$. De même
+\[
+\ln\frac{n+1}{n}=-\ln\frac{n}{n+1}=-\ln\frac{n+1-1}{n+1}=-\ln\left(1-\frac{1}{n+1}\right)\geqslant\frac{1}{n+1}.
+\]
+}
+
+\item \question{En déduire que : $\forall n\in\mathbb{N}^*,\quad u_n\leqslant\ln2\leqslant v_n$.}
+\reponse{
+On utilise les inégalités précédentes :
+\[
+\begin{aligned}
+u_n & =\frac{1}{n+1}+\frac{1}{n+2}+\ldots+\frac{1}{n+n}\leqslant\ln\frac{n+1}{n}+\ln\frac{n+2}{n+1}+\ldots+\ln\frac{n+n}{n+n-1}\\
+& =\ln\left(\frac{n+1}{n}\times\frac{n+2}{n+1}\times\ldots\times\frac{n+n}{n+n-1}\right)=\ln\frac{2n}{n}=\ln2
+\end{aligned}
+\]
+\[
+\begin{aligned}
+v_n & =\frac{1}{n}+\frac{1}{n+1}+\ldots+\frac{1}{2n}\geqslant\ln\frac{n+1}{n}+\ln\frac{n+2}{n+1}+\ldots+\ln\frac{2n+1}{2n}\\
+& =\ln\left(\frac{n+1}{n}\times\frac{n+2}{n+1}\times\ldots\times\frac{2n+1}{2n}\right)=\ln\frac{2n+1}{n}\geqslant\ln2
+\end{aligned}
+\]
+}
+
+\item \question{Que peut-on en conclure ?}
+\reponse{
+Notons $l$ la limite commune aux deux suites. Pour tout $n\in\mathbb{N}^*$, on a : $u_n\leqslant\ln2\leqslant v_n$ donc par passage à la limite
+$l\leqslant\ln2\leqslant l$ et donc $l=\ln2$.
+}
+\end{enumerate}
+}

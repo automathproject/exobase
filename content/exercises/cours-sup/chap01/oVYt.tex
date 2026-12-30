@@ -1,0 +1,91 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 1.29, p. 52
+\uuid{oVYt}
+\titre{Construction de points à partir de z}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Géométrie}
+\theme{affixe, symétrie, homothétie, rotation, translation, similitude}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-complexes.h, pcsi.nombres-complexes.h, ptsi.nombres-complexes.h, mpsi-mp2i.nombres-complexes.b, pcsi.nombres-complexes.b, ptsi.nombres-complexes.b}
+
+\contenu{
+\texte{
+Soit $z$ un nombre complexe non nul. Placer sur un dessin les points d'affixes respectives
+}
+\begin{enumerate}
+\item \question{$z$, $-z$, $\overline{z}$ et $-\overline{z}$.}
+\reponse{
+Pour tout l'exercice, on appelle $M$ le point d'affixe $z$.
+
+On utilise que $\bar{z}$ est déduit de $z$ par la symétrie d'axe les abscisses et que $-z$ est déduit de $z$ par la
+symétrie de centre $O$.
+\begin{center}
+\begin{tikzpicture}[scale=1.1,>=latex]
+\draw (-2.4,0) -- (2.4,0);
+\draw (0,-1.4) -- (0,1.4);
+\draw[->,thick] (0,0) -- (1,0) node[above right] {$1$};
+\draw[->,thick] (0,0) -- (0,1) node[above right] {$i$};
+\node[below left] at (0,0) {$O$};
+\draw[dashed] (-2,-1) rectangle (2,1);
+\fill (2,1) circle (1.5pt) node[above right] {$z$};
+\fill (-2,1) circle (1.5pt) node[above left] {$-\bar{z}$};
+\fill (-2,-1) circle (1.5pt) node[below left] {$-z$};
+\fill (2,-1) circle (1.5pt) node[below right] {$\bar{z}$};
+\end{tikzpicture}
+\end{center}
+}
+
+\item \question{$z$, $2z$, $iz$, $i\overline{z}$ et $z+1+i$ et $\sqrt{2}(1+i)z$.}
+\reponse{
+Multiplier $z$ par un réel non nul $k$ revient à appliquer au point $M$ l'homothétie de centre $O$ et de rapport $k$.
+Multiplier $z$ par $i$ revient à appliquer à $M$ la rotation de centre $O$ et d'angle $\pi/2$. Ajouter au complexe $z$ un
+complexe $z_0$ revient à appliquer à $M$ une translation de vecteur d'affixe $z_0$. Comme
+$\sqrt{2}(1+i)=2e^{i\pi/4}$, multiplier $z$ par $\sqrt{2}(1+i)$ revient à appliquer à $z$ la similitude de centre $O$,
+de rapport $2$ et d'angle $\pi/4$.
+\begin{center}
+\begin{tikzpicture}[scale=0.8,>=latex]
+\draw (-4,0) -- (4,0);
+\draw (0,-2.5) -- (0,4.6);
+\foreach \x in {-4,-3,-2,-1,2,3,4} \draw (\x,-0.07) -- (\x,0.07);
+\foreach \y in {-2,-1,2,3,4} \draw (-0.07,\y) -- (0.07,\y);
+\draw[->,thick] (0,0) -- (1,0) node[above right] {$1$};
+\draw[->,thick] (0,0) -- (0,1) node[above right] {$i$};
+\node[below left] at (0,0) {$O$};
+\fill (1,2) circle (2pt) node[above right] {$z$};
+\fill (2,4) circle (2pt) node[below right] {$2z$};
+\fill (-2,1) circle (2pt) node[below right] {$iz$};
+\fill (2,1) circle (2pt) node[below right] {$i\bar{z}$};
+\fill (2,3) circle (2pt) node[below right] {$z+1+i$};
+\fill (1,-2) circle (2pt) node[below right] {$\bar{z}$};
+\fill (-1.414,4.243) circle (2pt) node[below] {$\sqrt{2}(1+i)z$};
+\end{tikzpicture}
+\end{center}
+}
+
+\item \question{$z$, $z^{-1}$, $\overline{z}$ et $z^3$ si $|z|=1$.}
+\reponse{
+Si $z\in\mathbb{U}$ alors d'après le cours, $z^{-1}=\bar{z}$. Par ailleurs, $z=e^{i\theta}$ où $\theta$ est un argument
+de $z$. Donc $z^3=e^{3i\theta}$ et on peut alors placer le point d'affixe $z^3$.
+\begin{center}
+\begin{tikzpicture}[scale=2,>=latex]
+\draw (-1.5,0) -- (1.5,0);
+\draw (0,-1.2) -- (0,1.2);
+\draw[thick] (0,0) circle (1);
+\draw[->,thick] (0,0) -- (1,0) node[above right] {$1$};
+\draw[->,thick] (0,0) -- (0,1) node[above right] {$i$};
+\node[below left] at (0,0) {$O$};
+\node at (-1.1,0.9) {$\mathbb{U}$};
+\draw[dashed] (0,0) -- (36:1) (0,0) -- (-36:1) (0,0) -- (108:1);
+\fill (36:1) circle (0.8pt) node[right] {$z=e^{i\theta}$};
+\fill (-36:1) circle (0.8pt) node[right] {$\bar{z}=\frac{1}{z}=e^{-i\theta}$};
+\fill (108:1) circle (0.8pt) node[above left] {$z^3=e^{i3\theta}$};
+\end{tikzpicture}
+\end{center}
+}
+\end{enumerate}
+}

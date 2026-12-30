@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 19.5, p. 740
+\uuid{SDJi}
+\titre{Existence d'un élément idempotent}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Autre}
+\theme{loi associative, ensemble fini, idempotent}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.structures-algebriques.a}
+
+\contenu{
+\question{Soit $(E,*)$ un ensemble fini non vide muni d'une loi interne $*$ associative. Démontrer qu'il existe un élément $x$ de $E$ tel que $x*x=x$.}
+\reponse{
+On propose deux solutions.
+\begin{enumerate}
+\item Soit $y\in E$. On considère $y_n=y^{2^n}$. Tous les $y_n$ appartiennent à l'ensemble fini $E$. D'après le principe des tiroirs, il existe deux entiers $n>p$ tels que $y_n=y_p$. En posant $z=y_p$, on a $z^{2^{n-p}}=z$. En multipliant par $z^k$, on obtient $z^{2^{n-p}+k}=z^{k+1}$. L'entier $k$ convenable est obtenu en résolvant $2^{n-p}+k=2(k+1)$, soit $k=2^{n-p}-2\geqslant0$ (si $k=0$, on a directement $z^2=z$). On pose $x=z^{k+1}=z^{2^{n-p}-1}$. On a bien $x^2=x$.
+
+Où l'hypothèse d'associativité intervient-elle ? On en a besoin pour définir $z^k$. Par exemple, $z^3=z*(z*z)=(z*z)*z$.
+\item On considère $F\subset E$ non vide, stable pour $*$ et qui a le plus petit nombre d'éléments parmi les parties non vides et stables pour $*$. On va démontrer que pour tout élément $x$ de $F$ on a $x*x=x$, et par suite que $F$ est réduit à $\{x\}$.
+
+Soit $x\in F$ et soit $F_x=\left\{y\in F\mid\exists y'\in F,\ y=x*y'\right\}$. $F_x$ est stable par $*$. En effet, soit $(y,z)\in F_x^2$. Il existe $(y',z')\in F^2$ tel que $y*z=x*y'*x*z'$. Or $y'*x*z'\in F$ puisque $F$ est stable par $*$. Donc on a bien $y*z\in F_x$.
+
+De plus, $F_x\neq\varnothing$ puisque $x*x\in F_x$. Ainsi $F_x\subset F$ est non vide et stable par $*$, donc $F_x=F$ puisque $F$ a le plus petit nombre d'éléments. On en déduit que $x\in F_x$.
+
+Maintenant, l'ensemble $G_x$ des $y\in F$ tels que $x*y=x$ est non vide d'après ce qui vient d'être démontré, et il est stable par $*$. En effet, soit $(y,z)\in G_x^2$ : $x*(y*z)=(x*y)*z=x*z=x$. Donc $G_x=F$, $x\in G_x$ et $x*x=x$.
+\end{enumerate}
+}
+}

@@ -1,0 +1,24 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 26.42, p. 1044
+\uuid{PO5o}
+\titre{Matrices réelles semblables sur le corps des complexes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Applications}
+\theme{matrices semblables, polynôme, déterminant, matrice à coefficients complexes}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.changements-bases.c, pcsi.determinants.c, pcsi.matrices-applications-lineaires.c, ptsi.determinants.a, ptsi.matrices-applications-lineaires.c}
+
+\contenu{
+\question{Soient deux matrices à coefficients réels $(A,B)\in\mathcal{M}_n(\mathbb{R})^2$. On suppose qu'elles sont semblables dans $\mathcal{M}_n(\mathbb{C})$. Montrer qu'elles sont semblables dans $\mathcal{M}_n(\mathbb{R})$.}
+\reponse{
+Par hypothèse, il existe une matrice $P\in\mathrm{GL}_n(\mathbb{C})$ telle que $B=PAP^{-1}$. Notons $P=P_1+iP_2$ avec $(P_1,P_2)\in\mathcal{M}_n(\mathbb{R})^2$. Puisque $BP=PA$, on en tire que $BP_1+iBP_2=P_1A+iP_2A$ d'où en identifiant partie réelle et partie imaginaire de chaque coefficient, $BP_1=P_1A$ et $BP_2=P_2A$. Soit $\lambda\in\mathbb{R}$. Posons $Q=P_1+\lambda P_2$. On a $\forall\lambda\in\mathbb{R}$, $BQ=QA$. Il suffit donc de trouver un réel $\lambda\in\mathbb{R}$ tel que $Q=P_1+\lambda P_2$ soit une matrice inversible. Considérons le polynôme
+\[
+\pi(\lambda)=\det(P_1+\lambda P_2)
+\]
+Si l'on avait $\forall\lambda\in\mathbb{R}$, $\pi(\lambda)=0$, le polynôme $\pi$ aurait une infinité de racines, il serait nul et alors $\pi(i)=0$, ce qui est faux puisque $P$ est une matrice inversible dans $\mathcal{M}_n(\mathbb{C})$. Par conséquent, il existe $\lambda\in\mathbb{R}$ tel que $Q=P_1+\lambda P_2$ soit une matrice inversible de $\mathrm{GL}_n(\mathbb{R})$ et alors $B=QAQ^{-1}$.
+}
+}

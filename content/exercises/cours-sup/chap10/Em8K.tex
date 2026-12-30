@@ -1,0 +1,39 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.86, p. 407
+\uuid{Em8K}
+\titre{Suite des solutions de l'équation x + ln x = n}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Autre}
+\theme{suite implicite, bijection réciproque, équivalent, logarithme}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c}
+
+\contenu{
+\texte{Pour tout $n\in\mathbb{N}$, on considère l'équation $(E_n):\quad x+\ln x=n$ d'inconnue $x\in\mathbb{R}_+^*$.}
+\begin{enumerate}
+\item \question{Montrer que l'équation $(E_n)$ possède une solution unique notée $x_n$.}
+\reponse{
+Posons $\theta:\left\{\begin{array}{ccc}\mathbb{R}_+^* & \longrightarrow & \mathbb{R}\\ x & \longmapsto & x+\ln x\end{array}\right.$. La fonction $\theta$ est dérivable sur $\mathbb{R}_+^*$ et si $x\in\mathbb{R}_+^*$, $\theta'(x)=\dfrac{x+1}{x}$. On en déduit que
+$\theta'$ est strictement positive sur $\mathbb{R}_+^*$ et que $\theta$ est strictement croissante sur $\mathbb{R}_+^*$. La fonction $\theta$ réalise donc une bijection de
+$\mathbb{R}_+^*$ sur $\mathbb{R}$. Pour tout $n\in\mathbb{N}$, il existe donc un unique réel strictement positif noté $x_n$ tel que $\theta(x_n)=n$. Ce réel est donné par :
+$x_n=\theta^{-1}(n)$.
+}
+
+\item \question{Montrer que la suite $(x_n)$ diverge vers $+\infty$.}
+\reponse{
+Comme $\theta^{-1}(x)\xrightarrow[x\to+\infty]{}+\infty$, appliquant le théorème de composition d'une suite par une fonction on obtient :
+$\displaystyle\lim_{n\to+\infty}x_n=\lim_{n\to+\infty}\theta^{-1}(n)=+\infty$.
+}
+
+\item \question{Donner un équivalent simple de la suite $(x_n)$.}
+\reponse{
+Soit $n\in\mathbb{N}^*$. En partant de $x_n+\ln x_n=n$ on obtient : $x_n=n\,\dfrac{1}{1+\dfrac{\ln x_n}{x_n}}$. Mais comme $x_n\xrightarrow[n\to+\infty]{}+\infty$, on a : $\dfrac{\ln x_n}{x_n}\xrightarrow[n\to+\infty]{}0$ et donc
+$\boxed{x_n\underset{n\to+\infty}{\sim}n}$.
+}
+\end{enumerate}
+}

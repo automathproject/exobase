@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 26.11, p. 1037
+\uuid{SfKu}
+\titre{Deux déterminants d'ordre n par opérations sur les colonnes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{déterminant, opérations élémentaires, matrice triangulaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b}
+
+\contenu{
+\texte{Calculer les déterminants d'ordre $n$ suivants :}
+\begin{enumerate}
+\item \question{$\Delta_1=\begin{vmatrix}0&1&\dots&\dots&1\\1&-1&0&\dots&0\\\vdots&0&\ddots&\ddots&\vdots\\\vdots&\vdots&\ddots&\ddots&0\\1&0&\dots&0&-1\end{vmatrix}$}
+\reponse{
+Ajouter toutes les colonnes à la première :
+\[
+C_1\leftarrow C_1+\cdots+C_n
+\]
+On trouve alors un déterminant triangulaire : $\Delta_1=(-1)^{n-1}(n-1)$.
+}
+\item \question{$\Delta_2=\begin{vmatrix}x+1&1&1&\dots&1\\2&x+2&2&\dots&2\\3&3&x+3&\ddots&3\\\vdots&\vdots&\ddots&\ddots&\vdots\\n&n&\dots&n&x+n\end{vmatrix}$}
+\reponse{
+Retrancher la première colonne à toutes les autres :
+\[
+C_2\leftarrow C_2-C_1,\quad\dots\quad C_n\leftarrow C_n-C_1
+\]
+On remarque ensuite que dans les $n-1$ dernières colonnes, la somme de tous les éléments vaut $0$. Ajouter donc toutes les lignes à la première. On se ramène à un déterminant triangulaire : $\Delta_2=x^{n-1}\left(x+\dfrac{n(n+1)}{2}\right)$.
+}
+\end{enumerate}
+}

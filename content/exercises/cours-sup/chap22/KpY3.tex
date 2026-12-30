@@ -1,0 +1,66 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.46, p. 824
+\uuid{KpY3}
+\titre{Développement de la cotangente en éléments simples}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Fraction rationnelle}
+\theme{cotangente, tangente, formule de Moivre, décomposition en éléments simples, produit}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f, mpsi-mp2i.nombres-complexes.b, pcsi.nombres-complexes.b, ptsi.nombres-complexes.b, mpsi-mp2i.nombres-complexes.d, pcsi.nombres-complexes.d, ptsi.nombres-complexes.d, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d}
+
+\contenu{
+\texte{Soit $m\in\mathbb{N}^*$.}
+\begin{enumerate}
+\item \question{Démontrer qu'il existe une unique fraction $F$ de $\mathbb{R}(X)$ telle que $\operatorname{cotan}(2m+1)x=F(\tan x)$ pour tout $x$ tel que chacun des deux membres ait un sens.}
+\reponse{
+On écrit
+\[
+\begin{aligned}
+\cos(2m+1)x&=\operatorname{Re}\left((\cos x+i\sin x)^{2m+1}\right)=\sum_{k=0}^m\binom{2m+1}{2k}(-1)^k\sin^{2k}x\cdot\cos^{2(m-k)+1}x\\
+\sin(2m+1)x&=\operatorname{Im}\left((\cos x+i\sin x)^{2m+1}\right)=\sum_{k=0}^m\binom{2m+1}{2k+1}(-1)^k\sin^{2k+1}x\cdot\cos^{2(m-k)}x.
+\end{aligned}
+\]
+D'où, en divisant en haut et en bas par $\cos^{2m+1}x$,
+\[
+\operatorname{cotan}(2m+1)x=\frac{\displaystyle\sum_{k=0}^m\binom{2m+1}{2k}(-1)^k\tan^{2k}x}{\displaystyle\sum_{k=0}^m\binom{2m+1}{2k+1}(-1)^k\tan^{2k+1}x}.
+\]
+Donc $F(X)=\dfrac{A(X)}{B(X)}$ avec $A(X)=\displaystyle\sum_{k=0}^m\binom{2m+1}{2k}(-1)^kX^{2k}$ et $B(X)=\displaystyle\sum_{k=0}^m\binom{2m+1}{2k+1}(-1)^kX^{2k+1}$. Cette fraction est unique, car deux solutions coïncideraient en une infinité de points.
+}
+
+\item \question{Calculer $P_m=\displaystyle\prod_{k=-m}^m\operatorname{cotan}\left(x+\frac{k\pi}{2m+1}\right)$.}
+\reponse{
+On détermine les racines $z_k$ de $(X+1)^{2m+1}-e^{2(2m+1)ix}$. Elles vérifient $z_k+1=e^{2ix}e^{2ik\pi/(2m+1)}$ soit
+\[
+\begin{aligned}
+z_k&=\left(e^{i(x+k\pi/(2m+1))}-e^{-i(x+k\pi/(2m+1))}\right)e^{i(x+k\pi/(2m+1))}\\
+&=2i\sin\left(x+\frac{k\pi}{2m+1}\right)e^{i(x+k\pi/(2m+1))}.
+\end{aligned}
+\]
+Donc le produit des racines est d'une part $(-1)^{2m+1}\left(1-e^{2(2m+1)ix}\right)=2ie^{(2m+1)ix}\sin\left((2m+1)x\right)$ et d'autre part
+\[
+\prod_{k=-m}^m2i\sin\left(x+\frac{k\pi}{2m+1}\right)e^{ik\pi/(2m+1)}e^{ix}=(2i)^{2m+1}e^{(2m+1)ix}\prod_{k=-m}^m\sin\left(x+\frac{k\pi}{2m+1}\right).
+\]
+D'où $\displaystyle\prod_{k=-m}^m\sin\left(x+\frac{k\pi}{2m+1}\right)=\frac{\sin(2m+1)x}{2^{2m}i^{2m}}=\frac{(-1)^m\sin(2m+1)x}{2^{2m}}$.
+
+En changeant $x$ en $x+\dfrac{\pi}{2}$, $\displaystyle\prod_{k=-m}^m\cos\left(x+\frac{k\pi}{2m+1}\right)=\frac{(-1)^m\sin\left((2m+1)x+m\pi+\frac{\pi}{2}\right)}{2^{2m}}=\frac{\cos(2m+1)x}{2^{2m}}$. Finalement, $P_m=(-1)^m\operatorname{cotan}(2m+1)x$.
+}
+
+\item \question{Quels sont les pôles de $F$ ? Décomposer $F$ en éléments simples.}
+\reponse{
+Les pôles sont obtenus pour $x=\dfrac{k\pi}{2m+1}$ pour $k=-m,\dots,m$ : ce sont donc les $\tan\left(\dfrac{k\pi}{2m+1}\right)$. Puisque $\deg A=2m$ et $\deg B=2m+1$, $F(X)=\displaystyle\sum_{k=-m}^m\frac{\lambda_k}{X-\tan\left(\frac{k\pi}{2m+1}\right)}$. Donc $\operatorname{cotan}(2m+1)x=\displaystyle\sum_{k=-m}^m\frac{\lambda_k}{\tan x-\tan\left(\frac{k\pi}{2m+1}\right)}$, et $\lambda_k$ est la limite de $\operatorname{cotan}(2m+1)x\left(\tan x-\tan\left(\dfrac{k\pi}{2m+1}\right)\right)$ en $\dfrac{k\pi}{2m+1}$. En posant $x=\dfrac{k\pi}{2m+1}+h$, $\operatorname{cotan}(2m+1)x=\operatorname{cotan}(2m+1)h\sim\dfrac{1}{(2m+1)h}$ et $\tan x-\tan\left(\dfrac{k\pi}{2m+1}\right)\sim\dfrac{h}{\cos^2\left(\frac{k\pi}{2m+1}\right)}$. D'où $\lambda_k=\dfrac{1}{(2m+1)\cos^2\left(\frac{k\pi}{2m+1}\right)}$.
+}
+
+\item \question{En déduire que :
+\[
+\operatorname{cotan} x=\frac{1}{(2m+1)\tan\left(\frac{x}{2m+1}\right)}+\sum_{k=1}^m\frac{2(2m+1)\tan\left(\frac{x}{2m+1}\right)}{(2m+1)^2\cos^2\left(\frac{k\pi}{2m+1}\right)\tan^2\left(\frac{x}{2m+1}\right)-(2m+1)^2\sin^2\left(\frac{k\pi}{2m+1}\right)}.
+\]
+}
+\reponse{
+En regroupant les termes d'indices $k$ et $-k$ et en changeant $x$ en $\dfrac{x}{2m+1}$, on trouve le résultat demandé.
+}
+\end{enumerate}
+}

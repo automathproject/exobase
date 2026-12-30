@@ -1,0 +1,29 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.84, p. 923
+\uuid{mYaA}
+\titre{Bases du noyau et de l'image}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{application linéaire, noyau, image, base, théorème du rang}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.d, ptsi.applications-lineaires.d, mpsi-mp2i.applications-lineaires.a, pcsi.applications-lineaires.a, ptsi.applications-lineaires.a}
+
+\contenu{
+\texte{Déterminer une base du noyau et de l'image des applications linéaires suivantes :}
+\begin{enumerate}
+\item \question{$f:\left\{\begin{array}{ccc}\mathbb{R}^3 & \longrightarrow & \mathbb{R}^3\\ (x,y,z) & \longmapsto & (y-z,z-x,x-y)\end{array}\right.$}
+\reponse{
+On calcule $\operatorname{Ker} f$. On sait que $(x,y,z)\in\operatorname{Ker} f$ si et seulement si $\begin{cases}y-z=0\\z-x=0\\x-y=0\end{cases}$. On montre alors que $x=y=z$ et donc $\operatorname{Ker} f=\operatorname{Vect}((1,1,1))$. Le vecteur $(1,1,1)$ forme une base de $\operatorname{Ker} f$ et $\dim\operatorname{Ker} f=1$. D'après la formule du rang, $\dim\operatorname{Im} f=2$. Une base de $\operatorname{Im} f$ est donc formée de deux vecteurs de $\operatorname{Im} f$ non colinéaires. Il suffit de prendre par exemple $f(1,0,0)=(0,-1,1)$ et $f(0,1,0)=(1,0,-1)$.
+}
+\item \question{$f:\left\{\begin{array}{ccc}\mathbb{R}^4 & \longrightarrow & \mathbb{R}^3\\ (x,y,z,t) & \longmapsto & (2x+y+z,x+y+t,x+z-t)\end{array}\right.$}
+\reponse{
+De même, on commence par déterminer $\operatorname{Ker} f$. Pour ce faire, on résout $\begin{cases}2x+y+z=0\\x+y+t=0\\x+z-t=0\end{cases}$. On trouve $y=-2x-z$ et $t=x+z$ donc $\operatorname{Ker} f=\operatorname{Vect}(u_1,u_2)$ avec $u_1=(1,-2,0,1)$ et $u_2=(0,-1,1,1)$ qui sont non colinéaires. Une base de $\operatorname{Ker} f$ est formée de ces deux vecteurs. D'après la formule du rang, $\dim\operatorname{Im} f=2$ et il suffit de trouver deux vecteurs de $\operatorname{Im} f$ non colinéaires pour avoir une base de $\operatorname{Im} f$. On peut prendre $f(1,0,0,0)=(2,1,1)$ et $f(0,1,0,0)=(1,1,0)$.
+}
+\item \question{$f:\left\{\begin{array}{ccc}\mathbb{C} & \longrightarrow & \mathbb{C}\\ z & \longmapsto & z+i\overline{z}\end{array}\right.$ ($\mathbb{C}$ vu comme $\mathbb{R}$-espace vectoriel)}
+\reponse{On calcule le noyau de $f$. On trouve, pour $z=a+ib$ avec $a,b\in\mathbb{R}$, $z\in\operatorname{Ker} f\Longleftrightarrow z+i\overline{z}=0\Longleftrightarrow(a+b)(1+i)=0\Longleftrightarrow a+b=0$. Donc $\operatorname{Ker} f=\operatorname{Vect}(1-i)$ et le vecteur $1-i$ forme une base de $\operatorname{Ker} f$. De même, $\operatorname{Im} f=\left\{z+i\overline{z}\mid z\in\mathbb{C}\right\}=\left\{(a+b)(1+i)\mid a,b\in\mathbb{R}\right\}=\operatorname{Vect}(1+i)$ et une base de $\operatorname{Im} f$ est $1+i$.}
+\end{enumerate}
+}

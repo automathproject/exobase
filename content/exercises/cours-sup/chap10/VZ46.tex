@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.42, p. 384
+\uuid{VZ46}
+\titre{Somme d'inverses de produits d'entiers croissants}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{suite d'entiers, théorème de la limite monotone, somme géométrique}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d}
+
+\contenu{
+\question{
+On considère une suite d'entiers $(q_n)$ strictement croissante avec $q_0\geqslant1$. On définit la suite $(u_n)$ de terme général
+\[
+u_n=\sum_{k=0}^n\prod_{j=0}^k\frac{1}{q_j}
+\]
+Montrer que $(u_n)$ converge.
+}
+\reponse{
+On vérifie que la suite est croissante. Pour tout $n\in\mathbb{N}$, on a :
+\[
+u_{n+1}-u_n=\prod_{j=0}^{n+1}\frac{1}{q_j}>0
+\]
+Ensuite, comme $(q_n)$ est une suite d'entiers strictement croissante, on peut affirmer que pour tout $k\geqslant1$, on a $q_k\geqslant2$. Par conséquent,
+$\displaystyle\prod_{j=0}^k\frac{1}{q_j}\leqslant\frac{1}{2^k}$ et
+\[
+u_n\leqslant\sum_{k=0}^n\frac{1}{2^k}=\frac{1-(1/2)^{n+1}}{1-1/2}\leqslant2
+\]
+La suite $(u_n)$ est croissante et majorée, elle converge d'après le théorème de la limite monotone.
+}
+}

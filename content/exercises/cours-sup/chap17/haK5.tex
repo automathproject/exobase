@@ -1,0 +1,66 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.41, p. 687
+\uuid{haK5}
+\titre{Fonctions harmoniques}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Equations aux dérivées partielles}
+\theme{fonction harmonique, laplacien, équation différentielle}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mp-mpi.calcul-differentiel-optimisation, pt.fonctions-deux-trois-variables.e, pc.fonctions-plusieurs-variables, psi.fonctions-plusieurs-variables}
+
+\contenu{
+\texte{Une fonction $f:U\subset\mathbb{R}^2\to\mathbb{R}$ est dite harmonique si et seulement si
+\[
+\Delta f=\dfrac{\partial^2f}{\partial x^2}+\dfrac{\partial^2f}{\partial y^2}=0
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que la fonction $f(x,y)=\ln\|(x,y)\|$ est harmonique sur $\mathbb{R}^2\setminus\{(0,0)\}$.}
+\reponse{
+On a $f(x,y)=\dfrac{1}{2}\ln\left(x^2+y^2\right)$ donc $\dfrac{\partial f}{\partial x}(x,y)=\dfrac{x}{x^2+y^2}$ et $\dfrac{\partial^2f}{\partial x^2}(x,y)=\dfrac{y^2-x^2}{\left(x^2+y^2\right)^2}$. Par symétrie, $\dfrac{\partial^2f}{\partial y^2}(x,y)=\dfrac{x^2-y^2}{\left(x^2+y^2\right)^2}$ et donc $\Delta f=0$.
+}
+
+\item \question{Soit $f:\mathbb{R}^2\to\mathbb{R}$ une fonction harmonique de classe $\mathcal{C}^3$. Montrer que les fonctions $\dfrac{\partial f}{\partial x}$ et $\left(y\dfrac{\partial f}{\partial x}-x\dfrac{\partial f}{\partial y}\right)$ sont aussi harmoniques.}
+\reponse{
+Comme $f$ est de classe $\mathcal{C}^3$, on peut intervertir les dérivations d'après le théorème de Schwarz : $\Delta\left(\dfrac{\partial f}{\partial x}\right)=\dfrac{\partial}{\partial x}(\Delta f)=0$, et de même $\Delta\left(\dfrac{\partial f}{\partial y}\right)=0$. Notons $g=y\dfrac{\partial f}{\partial x}-x\dfrac{\partial f}{\partial y}$. On calcule
+\[
+\begin{aligned}
+\dfrac{\partial^2g}{\partial x^2}&=y\dfrac{\partial^2}{\partial x^2}\left(\dfrac{\partial f}{\partial x}\right)-2\dfrac{\partial^2f}{\partial x\partial y}-x\dfrac{\partial^2}{\partial x^2}\left(\dfrac{\partial f}{\partial y}\right)\\
+\dfrac{\partial^2g}{\partial y^2}&=2\dfrac{\partial^2f}{\partial y\partial x}+y\dfrac{\partial^2}{\partial y^2}\left(\dfrac{\partial f}{\partial x}\right)-x\dfrac{\partial^2}{\partial y^2}\left(\dfrac{\partial f}{\partial y}\right)
+\end{aligned}
+\]
+et, en additionnant, $\Delta g=y\Delta\left(\dfrac{\partial f}{\partial x}\right)-x\Delta\left(\dfrac{\partial f}{\partial y}\right)=0$.
+}
+
+\item \question{Trouver toutes les fonctions $\varphi:\mathbb{R}\to\mathbb{R}$ de classe $\mathcal{C}^2$ telles que l'application $f(x,y)=\varphi\left(\dfrac{y}{x}\right)$ soit harmonique sur l'ouvert $x>0$.}
+\indication{Poser $z=\dfrac{y}{x}$ et trouver une équation différentielle vérifiée par $\varphi(z)$.}
+\reponse{
+On a
+\[
+\Delta f(x,y)=\frac{1}{x^2}\left(\left(\frac{y^2}{x^2}+1\right)\varphi''\left(\frac{y}{x}\right)+2\frac{y}{x}\varphi'\left(\frac{y}{x}\right)\right)
+\]
+En posant $z=\dfrac{y}{x}$, qui décrit $\mathbb{R}$, il faut et il suffit que $\varphi$ vérifie l'équation différentielle
+\[
+\left(z^2+1\right)\varphi''(z)+2z\varphi'(z)=0
+\]
+pour que $f$ soit harmonique. En posant $\psi(z)=\varphi'(z)$, $\psi$ vérifie l'équation du premier ordre :
+\[
+\left(z^2+1\right)\psi'+2z\psi=0
+\]
+On résout et on trouve
+\[
+\psi(z)=\frac{C}{z^2+1}\Longrightarrow\varphi(z)=C\arctan z+C'
+\]
+et donc les fonctions cherchées sont les fonctions $\varphi:z\longmapsto C\arctan z+C'$, avec $C,C'\in\mathbb{R}$, et
+\[
+f(x,y)=C\arctan\left(\frac{y}{x}\right)+C'
+\]
+est harmonique sur $\{x>0\}$.
+}
+\end{enumerate}
+}

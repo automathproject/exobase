@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.82, p. 922
+\uuid{VP4a}
+\titre{Quand le noyau et l'image sont supplémentaires}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, noyau, image, sous-espaces supplémentaires, théorème du rang}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.d, ptsi.applications-lineaires.d, mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d}
+
+\contenu{
+\question{Soit un $\mathbb{K}$-espace vectoriel $E$ de dimension finie $n$ et un endomorphisme $f\in\mathcal{L}(E)$. Montrer l'équivalence entre les propriétés suivantes :
+\begin{enumerate}
+\item $E=\operatorname{Im} f+\operatorname{Ker} f$
+\item $E=\operatorname{Im} f\oplus\operatorname{Ker} f$
+\item $\operatorname{Im} f\cap\operatorname{Ker} f=\{0\}$
+\item $\operatorname{Im} f=\operatorname{Im} f^2$
+\item $\operatorname{Ker} f=\operatorname{Ker} f^2$.
+\end{enumerate}
+}
+\reponse{
+\begin{itemize}
+\item $\boxed{1\Longrightarrow2}$ Comme $E=\operatorname{Im} f+\operatorname{Ker} f$, en appliquant la formule de Grassmann puis la formule du rang, $\dim(\operatorname{Im} f\cap\operatorname{Ker} f)=\dim\operatorname{Im} f+\dim\operatorname{Ker} f-\dim E=0$ et $\operatorname{Im} f\cap\operatorname{Ker} f=\{0\}$. Donc $E=\operatorname{Im} f\oplus\operatorname{Ker} f$.
+\item $\boxed{2\Longrightarrow3}$ Par définition.
+\item $\boxed{3\Longrightarrow2}$ Par la formule du rang.
+\item $\boxed{2\Longrightarrow4}$ Il est clair que $\operatorname{Im} f^2\subset\operatorname{Im} f$. Soit $y\in\operatorname{Im} f$ alors il existe $x=x_1+x_2$ avec $x_1\in\operatorname{Im} f$ et $x_2\in\operatorname{Ker} f$ tel que $y=f(x)$. Alors $y=f(x_1)\in\operatorname{Im} f^2$ car $x_1\in\operatorname{Im} f$. Donc $\operatorname{Im} f\subset\operatorname{Im} f^2$ et on a bien $\operatorname{Im} f=\operatorname{Im} f^2$.
+\item $\boxed{4\Longrightarrow5}$ Il est clair que $\operatorname{Ker} f\subset\operatorname{Ker} f^2$. On utilise la formule du rang : $n=\dim\operatorname{Ker} f+\dim\operatorname{Im} f=\dim\operatorname{Ker} f^2+\dim\operatorname{Im} f^2$. Comme $\operatorname{Im} f=\operatorname{Im} f^2$, il vient que $\dim\operatorname{Ker} f=\dim\operatorname{Ker} f^2$. Finalement, $\operatorname{Ker} f=\operatorname{Ker} f^2$.
+\item $\boxed{5\Longrightarrow4}$ se prouve de la même façon.
+\item $\boxed{5\Longrightarrow3}$ Soit $x\in\operatorname{Im} f\cap\operatorname{Ker} f$ alors $f(x)=0$ et il existe $x_0\in E$ tel que $x=f(x_0)$. Donc $f^2(x_0)=0$ et $x_0\in\operatorname{Ker} f^2=\operatorname{Ker} f$. Alors $x=f(x_0)=0$ et $\operatorname{Im} f\cap\operatorname{Ker} f=\{0\}$.
+\item $\boxed{3\Longrightarrow1}$ C'est une conséquence directe de la formule de Grassmann.
+\end{itemize}
+On vérifie que la chaîne d'implications est bien fermée.
+}
+}

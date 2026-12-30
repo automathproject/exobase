@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.69, p. 798
+\uuid{BhEM}
+\titre{Points cocycliques d'une ellipse}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{ellipse, cercle, exponentielle complexe, relations coefficients-racines}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.f, pcsi.polynomes.e, ptsi.polynomes.e, mpsi-mp2i.nombres-complexes.b, pcsi.nombres-complexes.b, ptsi.nombres-complexes.b, mpsi-mp2i.nombres-complexes.c, pcsi.nombres-complexes.c, ptsi.nombres-complexes.c}
+
+\contenu{
+\question{On considère une vraie ellipse $\begin{cases}x(t)=a\cos t\\y(t)=b\sin t\end{cases}$, $a>0$, $b>0$, $a^2\neq b^2$. Démontrer que quatre points distincts $(M_k)_{1\leqslant k\leqslant4}$ de cette ellipse sont cocycliques si et seulement si leurs paramètres $(t_k)_{1\leqslant k\leqslant4}$ vérifient $t_1+t_2+t_3+t_4\equiv0\ [2\pi]$ (passer en $e^{it}$).}
+\reponse{
+Une intersection se détermine simplement lorsqu'un ensemble est déterminé par une équation cartésienne et l'autre en paramétrique. Ici cela fournit la solution. On considère une courbe d'équation $x^2+y^2+2\alpha x+2\beta y+\gamma=0$. Elle contient le point $M(a\cos t,b\sin t)$ si et seulement si $a^2\cos^2t+b^2\sin^2t+2a\alpha\cos t+2b\beta\sin t+\gamma=0$, soit
+\[
+a^2\frac{e^{2it}+2+e^{-2it}}{4}-b^2\frac{e^{2it}-2+e^{-2it}}{4}+2a\alpha\frac{e^{it}+e^{-it}}{2}+2b\beta\frac{e^{it}-e^{-it}}{2i}+\gamma=0.
+\]
+En multipliant par $e^{2it}$, on voit que cela équivaut à dire que $e^{it}$ est racine du polynôme
+\[
+R=\frac{a^2-b^2}{4}X^4+(a\alpha-ib\beta)X^3+\left(\frac{a^2+b^2}{2}+\gamma\right)X^2+(a\alpha+ib\beta)X+\frac{a^2-b^2}{4}.
+\]
+
+\textbf{Sens direct.} Si les quatre points sont sur un cercle, les $e^{it_k}$ sont les quatre racines distinctes du polynôme $R$ associé à ce cercle. Le produit des racines vaut d'une part $\exp\left(i(t_1+t_2+t_3+t_4)\right)$ et d'autre part $\dfrac{\frac{a^2-b^2}{4}}{\frac{a^2-b^2}{4}}=1$. D'où $t_1+t_2+t_3+t_4\equiv0\ [2\pi]$.
+
+\textbf{Réciproque.} Supposons $t_1+t_2+t_3+t_4\equiv0\ [2\pi]$ et notons $z_k=e^{it_k}$ et $\sigma_1,\sigma_2,\sigma_3,\sigma_4$ les fonctions symétriques élémentaires des $z_k$. On a $\sigma_4=1$ et, comme $\dfrac{1}{z_k}=\overline{z_k}$, $\sigma_3=\sigma_4\displaystyle\sum_{k=1}^4\frac{1}{z_k}=\overline{\sigma_1}$ et de même $\sigma_2=\sigma_4\overline{\sigma_2}=\overline{\sigma_2}$ est réel. Donc
+\[
+\prod_{k=1}^4(X-z_k)=X^4-\sigma_1X^3+\sigma_2X^2-\overline{\sigma_1}X+1.
+\]
+On choisit des réels $\alpha,\beta,\gamma$ tels que $a\alpha-ib\beta=-\dfrac{a^2-b^2}{4}\sigma_1$ et $\dfrac{a^2+b^2}{2}+\gamma=\dfrac{a^2-b^2}{4}\sigma_2$. Alors $R=\dfrac{a^2-b^2}{4}\displaystyle\prod_{k=1}^4(X-z_k)$ et les quatre points vérifient l'équation $x^2+y^2+2\alpha x+2\beta y+\gamma=0$. Comme ils sont distincts, cette équation est celle d'un cercle, et les quatre points sont cocycliques.
+}
+}

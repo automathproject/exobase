@@ -1,0 +1,48 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.8, p. 437
+\uuid{gkgT}
+\titre{Calculs de limites de fonctions (6)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Limite de fonctions}
+\theme{limite de fonction, quantité conjuguée, croissances comparées, comparaison}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a}
+
+\contenu{
+\texte{Déterminer les limites suivantes :}
+\begin{enumerate}
+\item \question{$\displaystyle\lim_{x\to+\infty}\frac{x\sqrt{x}+2x}{x^2+x+1}$}
+\reponse{$\dfrac{x\sqrt{x}+2x}{x^2+x+1}=\dfrac{x\sqrt{x}}{x^2}\,\dfrac{1+\dfrac{2}{\sqrt{x}}}{1+\dfrac{1}{x}+\dfrac{1}{x^2}}\xrightarrow[x\to+\infty]{}\boxed{0}$}
+
+\item \question{$\displaystyle\lim_{x\to0}\frac{\operatorname{sh} x}{x}$}
+\reponse{
+On reconnaît le taux d'accroissement de la fonction $\operatorname{sh}$ en $0$. Cette fonction étant dérivable en $0$, on obtient : $\dfrac{\operatorname{sh} x}{x}\xrightarrow[x\to0]{}\operatorname{ch}0=\boxed{1}$.
+}
+
+\item \question{$\displaystyle\lim_{x\to2}\frac{x^3-4x^2+5x-2}{x^2-3x+2}$}
+\reponse{On a : $\dfrac{x^3-4x^2+5x-2}{x^2-3x+2}=\dfrac{(x-2)\left(x^2-2x+1\right)}{(x-2)(x-1)}\xrightarrow[x\to2]{}\boxed{1}$.}
+
+\item \question{$\displaystyle\lim_{x\to0^+}\left(2\cos^2\frac{1}{x}-\sin\frac{1}{x}+3+\frac{1}{x}-\frac{1}{x^2}\right)$}
+\reponse{
+Pour tout $x\in\mathbb{R}_+^*$ :
+\[
+2\cos^2\frac{1}{x}-\sin\frac{1}{x}+3+\frac{1}{x}-\frac{1}{x^2}\leqslant6+\frac{1}{x}-\frac{1}{x^2}=6+\frac{1}{x^2}(x-1)\xrightarrow[x\to0^+]{}-\infty.
+\]
+Donc par comparaison $\displaystyle\lim_{x\to0^+}\left(2\cos^2\frac{1}{x}-\sin\frac{1}{x}+3+\frac{1}{x}-\frac{1}{x^2}\right)=\boxed{-\infty}$.
+}
+
+\item \question{$\displaystyle\lim_{x\to+\infty}x\left(\sqrt{x^2+3}-x\right)$}
+\reponse{
+\[
+x\left(\sqrt{x^2+3}-x\right)=x\,\frac{\left(\sqrt{x^2+3}-x\right)\left(\sqrt{x^2+3}+x\right)}{\sqrt{x^2+3}+x}=\frac{3x}{\sqrt{x^2+3}+x}=\frac{x}{x}\,\frac{3}{\sqrt{1+\frac{3}{x^2}}+1}\xrightarrow[x\to+\infty]{}\boxed{\frac{3}{2}}
+\]
+}
+
+\item \question{$\displaystyle\lim_{x\to+\infty}\frac{x-\sqrt{x}}{\ln x+x}$}
+\reponse{$\dfrac{x-\sqrt{x}}{\ln x+x}=\dfrac{x}{x}\,\dfrac{1-\dfrac{1}{\sqrt{x}}}{\dfrac{\ln x}{x}+1}\xrightarrow[x\to+\infty]{}\boxed{1}$ car $\ln x=\underset{x\to+\infty}{o}(x)$.}
+\end{enumerate}
+}

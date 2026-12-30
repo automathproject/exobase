@@ -1,0 +1,53 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 6.16, p. 263
+% Mise à jour : édition du 2 juillet 2013, exercice 6.16, p. 269
+\uuid{Yif2}
+\titre{Rosace à trois branches}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Courbes planes}
+\sousChapitre{Coordonnées polaires}
+\theme{courbe polaire, rosace, symétrie, rotation}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{pt.fonctions-vectorielles-courbes.b, pt.fonctions-vectorielles-courbes.c}
+
+\contenu{
+\question{
+Tracer la courbe polaire $\rho=\cos(3\theta)$.
+}
+\reponse{
+\begin{enumerate}
+\item \textbf{Domaine de définition de $\rho$ :} $\rho$ est définie sur $\mathbb{R}$.
+\item \textbf{Restriction de l'intervalle d'étude :} soit $\theta\in\mathbb{R}$.
+\begin{itemize}
+\item $\rho(\theta+2\pi/3)=\rho(\theta)$, donc $M(\theta+2\pi/3)$ est l'image du point $M(\theta)$ par la rotation de centre $O$ et
+d'angle $2\pi/3$. Il suffit de faire l'étude sur un intervalle de la forme $[\alpha,\alpha+2\pi/3]$ ;
+\item $\rho(\theta+\pi/3)=-\rho(\theta)$, donc le point $M(\theta+\pi/3)$ est l'image du point $M(\theta)$ par la rotation d'angle
+$-2\pi/3$. Il suffit de faire l'étude sur un intervalle de longueur $\pi/3$ ;
+\item $\rho(-\theta)=\rho(\theta)$, donc le point $M(-\theta)$ est le symétrique du point $M(\theta)$ par rapport à l'axe $(Ox)$.
+\end{itemize}
+On fait donc l'étude sur $[0,\pi/6]$, et on complète la courbe par symétrie par rapport à $(Ox)$, puis par rotations d'angle
+$-2\pi/3$.
+\item \textbf{Variations :} la fonction $\rho$ est décroissante sur $[0,\pi/6]$ et s'annule en $\pi/6$. Comme $\rho'$ s'annule en
+$0$, la courbe présente une tangente orthoradiale en $\theta=0$.
+\item \textbf{Points stationnaires :} le passage au pôle est un point ordinaire car $\rho$ change de signe donc il n'y a pas de
+point stationnaire.
+\item \textbf{Branches infinies :} il n'y a pas de branche infinie.
+\item \textbf{Représentation graphique :}
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=2]
+\draw[->] (-1.3,0) -- (1.5,0);
+\draw[->] (0,-1.2) -- (0,1.2);
+\foreach \k in {-1,1} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-1,1} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick,domain=0:180,samples=200,smooth] plot ({(cos(3*\x))*cos(\x)},{(cos(3*\x))*sin(\x)});
+\draw[<->,blue,thick] (1,-0.4) -- (1,0.4);
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+
+Il s'agit d'un \emph{trifolium}.
+}
+}

@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.62, p. 507
+\uuid{CELr}
+\titre{Convexité de t f(1/t)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Fonctions convexes}
+\theme{convexité, dérivée seconde}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.convexite.a, mpsi-mp2i.convexite.b, pcsi.derivabilite.e}
+
+\contenu{
+\question{
+On considère une fonction $f$ deux fois dérivable sur $I=\left]0,+\infty\right[$ et une fonction $g:I\longrightarrow\mathbb{R}$ définie par :
+\[
+\forall t\in I,\ g(t)=tf(1/t).
+\]
+Montrer que $f$ est convexe si et seulement si $g$ est convexe.
+}
+\reponse{
+La fonction $g$ est deux fois dérivable sur $I$ par opérations sur les fonctions deux fois dérivables sur $I$. Pour tout $t\in I$ :
+\[
+\begin{cases}g'(t)=f(1/t)-\dfrac{f'(1/t)}{t}\\g''(t)=\dfrac{1}{t^3}f''(1/t)\end{cases}
+\]
+\begin{enumerate}
+\item ($\Rightarrow$) Si $f$ est convexe alors $f''\geqslant0$ donc $g''\geqslant0$. On en déduit que $g$ est convexe.
+\item ($\Leftarrow$) Supposons $g$ convexe. Soit $x\in I$. Posons $t=1/x$. On a $f(x)=xg(1/x)$ et on montre de même que $f''(x)=\dfrac{1}{x^3}g''(1/x)\geqslant0$ ce qui montre que $f$ est
+convexe.
+\end{enumerate}
+
+\textbf{Remarque :} on peut également montrer ce résultat en supposant seulement que $f$ est continue (utiliser qu'une fonction est convexe si elle vérifie l'inégalité des trois pentes).
+}
+}

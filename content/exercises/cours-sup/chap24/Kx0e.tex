@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.45, p. 911
+\uuid{Kx0e}
+\titre{Sous-espace engendré par trois exponentielles}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Dimension}
+\theme{sous-espace engendré, exponentielle, limites, famille libre}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.dimension-finie.c, pcsi.dimension-finie.c, ptsi.dimension-finie.c}
+
+\contenu{
+\question{Posons $F=\operatorname{Vect}(f_1,f_2,f_3)$ où
+\[
+f_1:x\mapsto e^x,\quad f_2:x\mapsto e^{2x}\quad\text{et}\quad f_3:x\mapsto e^{x^2}.
+\]
+Montrer que $F$ est un sous-espace vectoriel de $\mathcal{F}(\mathbb{R},\mathbb{R})$ et en donner la dimension et une base.}
+\reponse{
+L'ensemble $F$ étant donné comme un $\operatorname{Vect}$, c'est un sous-espace vectoriel de $\mathcal{F}(\mathbb{R},\mathbb{R})$. Soient $\alpha_1,\alpha_2,\alpha_3\in\mathbb{R}$ tels que $\alpha_1f_1+\alpha_2f_2+\alpha_3f_3=0$. On a donc : $\forall x\in\mathbb{R}$, $\alpha_1e^x+\alpha_2e^{2x}+\alpha_3e^{x^2}=0$. En divisant par $e^{x^2}$ :
+\[
+0=\alpha_1e^{x-x^2}+\alpha_2e^{2x-x^2}+\alpha_3\xrightarrow[x\to+\infty]{}\alpha_3
+\]
+donc $\alpha_3=0$. On a donc : $\forall x\in\mathbb{R}$, $\alpha_1e^x+\alpha_2e^{2x}=0$. De même, on divise cette égalité par $e^x$ et on trouve
+\[
+0=\alpha_1+\alpha_2e^x\xrightarrow[x\to-\infty]{}\alpha_1
+\]
+et nécessairement $\alpha_1=0$ ce qui amène aussi $\alpha_2=0$ car la fonction exponentielle est strictement positive. La famille $(f_1,f_2,f_3)$ est bien libre : c'est une base de $F$ et $\dim F=3$.
+}
+}

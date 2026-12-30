@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.8, p. 1069
+\uuid{D17C}
+\titre{Orthogonal d'une somme et d'une intersection}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace euclidien, espace normé}
+\sousChapitre{Espace orthogonal}
+\theme{orthogonal, sous-espaces supplémentaires, espace euclidien}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.espaces-prehilbertiens.c, pcsi.espaces-prehilbertiens.c, mpsi-mp2i.espaces-prehilbertiens.e, pcsi.espaces-prehilbertiens.e}
+
+\contenu{
+\texte{Soit $E$ un espace euclidien, et $F,G$ deux sous-espaces vectoriels de $E$. Montrer que}
+\begin{enumerate}
+\item \question{$(F+G)^\perp=F^\perp\cap G^\perp$.}
+\reponse{
+Soit $x\in(F+G)^\perp$. On a $\forall y\in F$, $\forall z\in G$, $(x\mid y+z)=0$. En particulier pour $z=0$, ce qui donne $x\in F^\perp$ et pour $y=0$, ce qui donne $x\in G^\perp$. Donc $x\in F^\perp\cap G^\perp$. On a donc $(F+G)^\perp\subset F^\perp\cap G^\perp$.
+
+Dans l'autre sens, soit $x\in F^\perp\cap G^\perp$. Soit $(y,z)\in F\times G$. Comme $x\in F^\perp$, on a $(x\mid y)=0$, comme $x\in G^\perp$, on a $(x\mid z)=0$. En additionnant on a, grâce à la linéarité par rapport à la deuxième variable, $(x\mid y+z)=0$. Donc $x\in(F+G)^\perp$. On a donc $F^\perp\cap G^\perp\subset(F+G)^\perp$.
+}
+\item \question{$(F\cap G)^\perp=F^\perp+G^\perp$.}
+\reponse{On pose $F'=F^\perp$ et $G'=G^\perp$. D'après la propriété précédente, on a $(F'+G')^\perp=F'^\perp\cap G'^\perp$. Or $F'^\perp=F$ et $G'^\perp=G$. Donc $(F'+G')^\perp=F\cap G$. En prenant l'orthogonal de cette égalité : $F'+G'=(F\cap G)^\perp$, soit $F^\perp+G^\perp=(F\cap G)^\perp$.}
+\item \question{$E=F\oplus G\Longleftrightarrow E=F^\perp\oplus G^\perp$.}
+\reponse{
+Supposons $E=F\oplus G$. D'après la première question, en écrivant $E=F+G$, on a $F^\perp\cap G^\perp=(F+G)^\perp=E^\perp=\{0\}$. D'après la deuxième question, en écrivant $F\cap G=\{0\}$, $F^\perp+G^\perp=(F\cap G)^\perp=\{0\}^\perp=E$.
+
+Dans l'autre sens, on applique l'implication précédente à $F'=F^\perp$ et $G'=G^\perp$.
+}
+\end{enumerate}
+}

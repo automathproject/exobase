@@ -1,0 +1,39 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.9, p. 484
+\uuid{a2qr}
+\titre{Dérivabilité d'une fonction définie par morceaux (1)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Calculs}
+\theme{dérivabilité, continuité, dérivée à gauche, dérivée à droite}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a}
+
+\contenu{
+\texte{
+Soit $f$ la fonction définie sur $\mathbb{R}$ par :
+\[
+f(x)=\begin{cases}1-e^x & \text{si }x<0\\0 & \text{si }x=0\\\dfrac{e^x-1}{e^x+1} & \text{si }x>0\end{cases}
+\]
+}
+\begin{enumerate}
+\item \question{Prouver que $f$ est continue en $0$.}
+\reponse{
+Il est clair que $1-e^x\xrightarrow[x\to0^-]{}0$. Donc $f$ est continue à gauche en $0$. De plus, $\dfrac{e^x-1}{e^x+1}\xrightarrow[x\to0^+]{}0$ et donc $f$ est aussi continue à droite en $0$. En résumé, $f$ est
+continue en $0$.
+}
+
+\item \question{Étudier la dérivabilité de $f$ et calculer $f'(x)$ en tout point $x$ où $f$ est dérivable.}
+\reponse{
+$f$ est dérivable sur $\mathbb{R}^*$ par opérations sur les fonctions dérivables. Si $x<0$ alors $f'(x)=-e^x$ et si $x>0$ alors $f'(x)=\dfrac{2e^x}{\left(e^x+1\right)^2}$. De plus :
+\[
+\text{si }x<0:\quad\Delta(x)=\frac{1-e^x}{x}\underset{x\to0^-}{\sim}\frac{-x}{x}=-1\quad\text{et}\quad\text{si }x>0:\quad\Delta(x)=\frac{e^x-1}{x\left(e^x+1\right)}\underset{x\to0^+}{\sim}\frac{x}{2x}=\frac{1}{2}
+\]
+donc $f$ est dérivable à gauche et à droite en $0$ mais n'est pas dérivable en $0$.
+}
+\end{enumerate}
+}

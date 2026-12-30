@@ -1,0 +1,46 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.29, p. 379
+\uuid{sXma}
+\titre{Encadrement du logarithme et limite d'un produit}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{logarithme, étude de fonction, produit, théorème des gendarmes}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c}
+
+\contenu{
+\begin{enumerate}
+\item \question{Montrer que : $\forall x>0$, $x-\dfrac{x^2}{2}<\ln(1+x)<x$.}
+\reponse{
+L'inégalité se montre en étudiant les deux fonctions $f$ et $g$ données par $f(x)=\ln(1+x)-x$ et $g(x)=\ln(1+x)-x+\dfrac{x^2}{2}$ sur
+$\left[0,+\infty\right[$ : pour $x>0$, $f'(x)=\dfrac{-x}{1+x}<0$ et $g'(x)=\dfrac{x^2}{1+x}>0$, et $f(0)=g(0)=0$.
+}
+
+\item \question{
+En déduire la limite de la suite de terme général
+\[
+u_n=\prod_{k=1}^n\left(1+\frac{k}{n^2}\right)
+\]
+}
+\reponse{
+Puisque $\forall n\in\mathbb{N}^*$, $u_n>0$, introduisons la suite $(v_n)$ de terme général $v_n=\ln u_n$. Alors
+\[
+v_n=\sum_{k=1}^n\ln\left(1+\frac{k}{n^2}\right)
+\]
+et en utilisant l'encadrement construit dans la première question,
+\[
+\sum_{k=1}^n\left(\frac{k}{n^2}-\frac{k^2}{2n^4}\right)\leqslant v_n\leqslant\sum_{k=1}^n\frac{k}{n^2}
+\]
+et donc, comme $\displaystyle\sum_{k=1}^nk=\frac{n(n+1)}{2}$ et que $\displaystyle\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}{6}$, il vient que :
+\[
+\frac{n+1}{2n}-\frac{(n+1)(2n+1)}{12n^3}\leqslant v_n\leqslant\frac{n+1}{2n}
+\]
+On conclut en appliquant le théorème des gendarmes, $\boxed{v_n\xrightarrow[n\to+\infty]{}\dfrac{1}{2}}$ et donc $\boxed{u_n\xrightarrow[n\to+\infty]{}\sqrt{e}}$.
+}
+\end{enumerate}
+}

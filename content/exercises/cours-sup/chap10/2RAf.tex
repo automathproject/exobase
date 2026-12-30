@@ -1,0 +1,57 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.43, p. 385
+\uuid{2RAf}
+\titre{Différence des termes d'une suite convexe bornée}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{suite bornée, théorème de la limite monotone, raisonnement par l'absurde}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d}
+
+\contenu{
+\question{
+Soit une suite $(u_n)$ bornée vérifiant :
+\[
+\forall n\in\mathbb{N}^*,\quad2u_n\leqslant u_{n+1}+u_{n-1}
+\]
+On définit une suite $(v_n)$ en posant pour $n\in\mathbb{N}$, $v_n=u_{n+1}-u_n$. Montrer que la suite $(v_n)$ converge et calculer sa limite.
+}
+\indication{
+Montrer que la suite $(v_n)$ est croissante et majorée. Montrer ensuite par l'absurde que sa limite vaut $0$ (on pourra si $l>0$ minorer $(u_n)$ à partir d'un certain
+rang par une suite qui diverge vers $+\infty$).
+}
+\reponse{
+On calcule pour $n\geqslant1$,
+\[
+v_n-v_{n-1}=u_{n+1}-2u_n+u_{n-1}\geqslant0
+\]
+et donc la suite $(v_n)$ est croissante. On suppose de plus que $(u_n)$ est bornée :
+\[
+\exists M\in\mathbb{R}:\quad\forall n\in\mathbb{N},\quad-M\leqslant u_n\leqslant M
+\]
+Donc
+\[
+\forall n\in\mathbb{N},\quad v_n=u_{n+1}-u_n\leqslant M+M=2M
+\]
+La suite $(v_n)$ est donc croissante et majorée par $2M$. D'après le théorème de la limite monotone, la suite $(v_n)$ converge vers une limite finie $l\in\mathbb{R}$.
+
+Montrons par l'absurde que $l=0$. Supposons que $l\neq0$ et étudions les deux cas suivants :
+\begin{enumerate}
+\item Si $l>0$, puisque $\dfrac{l}{2}<l$, il existe $N\in\mathbb{N}$ tel que pour tout $n\geqslant N$, $v_n\geqslant\dfrac{l}{2}$. Mais alors pour $n\geqslant N+1$,
+on a :
+\[
+u_n\geqslant u_{n-1}+\frac{l}{2}\geqslant u_{n-2}+2\,\frac{l}{2}\geqslant\cdots\geqslant u_N+(n-N)\frac{l}{2}
+\]
+On a $u_N-N\dfrac{l}{2}+n\dfrac{l}{2}\xrightarrow[n\to+\infty]{}+\infty$ et donc $u_n\xrightarrow[n\to+\infty]{}+\infty$, ce qui est impossible car on a supposé que la suite $(u_n)$ était
+bornée.
+\item Si $l<0$, on montre qu'à partir d'un certain rang, $v_n\leqslant\dfrac{l}{2}$. Mais on majore alors $(u_n)$ par une suite qui diverge vers $-\infty$ ce qui est
+impossible.
+\end{enumerate}
+Donc $\boxed{v_n\xrightarrow[n\to+\infty]{}0}$.
+}
+}

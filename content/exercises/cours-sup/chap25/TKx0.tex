@@ -1,0 +1,29 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.94, p. 1008
+\uuid{TKx0}
+\titre{Endomorphismes du plan de noyau et d'image donnés}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Matrice et application linéaire}
+\theme{noyau, image, changement de base, endomorphisme}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.changements-bases.a, pcsi.matrices-applications-lineaires.c, ptsi.matrices-applications-lineaires.c, mpsi-mp2i.matrices-applications-lineaires.a, pcsi.matrices-applications-lineaires.a, ptsi.matrices-applications-lineaires.a, mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.d, ptsi.applications-lineaires.d}
+
+\contenu{
+\question{Soit $E=\mathbb{R}^2$. Déterminer tous les endomorphismes $u\in\mathcal{L}(E)$ tels que :
+\[
+\operatorname{Ker}(u)=\operatorname{Vect}((1,2))\text{ et }\operatorname{Im} u=\operatorname{Vect}((1,1))
+\]
+}
+\reponse{
+Posons $f_1=(1,2)$ et $f_2=(0,1)$. Comme $f_1$ et $f_2$ ne sont pas colinéaires, $u(f_2)$ est non nul et élément de $\operatorname{Im} u$. Il existe donc $\alpha\neq0$ tel que $u(f_2)=(\alpha,\alpha)$. On vérifie facilement que $f=(f_1,f_2)$ forme une base de $\mathbb{R}^2$. En notant $e$ la base canonique, il est clair que $\operatorname{Mat}_{f,e}(u)=\begin{pmatrix}0&\alpha\\0&\alpha\end{pmatrix}$. De plus, $P_{e\to f}=\begin{pmatrix}1&0\\2&1\end{pmatrix}$ et $P_{f\to e}=P_{e\to f}^{-1}=\begin{pmatrix}1&0\\-2&1\end{pmatrix}$. On en déduit que $\operatorname{Mat}_e(u)=\operatorname{Mat}_{f,e}(u)P_{f\to e}=\begin{pmatrix}-2\alpha&\alpha\\-2\alpha&\alpha\end{pmatrix}$. On en déduit que
+\[
+\boxed{u(x,y)=\alpha(-2x+y,-2x+y),\quad\alpha\neq0.}
+\]
+Réciproquement, on vérifie facilement que tous les endomorphismes de cette forme satisfont l'hypothèse.
+}
+}

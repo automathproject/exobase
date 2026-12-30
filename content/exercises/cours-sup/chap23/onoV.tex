@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.65, p. 869
+\uuid{onoV}
+\titre{Cas d'égalité pour le noyau et l'image d'une composée}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{application linéaire, composée, noyau, image}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.a, mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.a, pcsi.applications-lineaires.b, ptsi.applications-lineaires.a, ptsi.applications-lineaires.b, mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d}
+
+\contenu{
+\texte{Soient trois $\mathbb{K}$-espaces vectoriels $E$, $F$, $G$ et deux applications linéaires $f\in\mathcal{L}(E,F)$, $g\in\mathcal{L}(F,G)$. Montrer que :}
+\begin{enumerate}
+\item \question{$\operatorname{Ker}(g\circ f)=\operatorname{Ker} f\Longleftrightarrow\operatorname{Ker} g\cap\operatorname{Im} f=\{0_F\}$ ;}
+\reponse{
+\begin{itemize}
+\item $\boxed{\Rightarrow}$ Soit $y\in\operatorname{Im} f\cap\operatorname{Ker} g$, alors il existe $x\in E$ tel que $y=f(x)$. Comme $y\in\operatorname{Ker} g$, $g\circ f(x)=0$ et donc $x\in\operatorname{Ker}(g\circ f)$. Donc $x\in\operatorname{Ker} f$ et par conséquent, $f(x)=y=0$.
+\item $\boxed{\Leftarrow}$ On a toujours $\operatorname{Ker} f\subset\operatorname{Ker}(g\circ f)$ (le vérifier !). Montrons ici que $\operatorname{Ker}(g\circ f)\subset\operatorname{Ker} f$. Soit $x\in\operatorname{Ker}(g\circ f)$. Alors $g(f(x))=0$. Mais en posant $y=f(x)$, $y\in\operatorname{Im} f$ et $y\in\operatorname{Ker} g$ et d'après l'hypothèse, $y=0$. Donc $f(x)=0$ ce qui montre que $x\in\operatorname{Ker} f$.
+\end{itemize}
+}
+\item \question{$\operatorname{Im}(g\circ f)=\operatorname{Im} g\Longleftrightarrow\operatorname{Ker} g+\operatorname{Im} f=F$.}
+\reponse{
+\begin{itemize}
+\item $\boxed{\Rightarrow}$ Soit $y\in F$. Posons $z=g(y)\in\operatorname{Im} g$. Comme $\operatorname{Im} g=\operatorname{Im}(g\circ f)$, il existe $x\in E$ tel que $z=g\circ f(x)$. On écrit alors
+\[
+y=(y-f(x))+f(x)
+\]
+avec $f(x)\in\operatorname{Im} f$ et puisque $g(y-f(x))=g(y)-g\circ f(x)=0$, $y-f(x)\in\operatorname{Ker} g$.
+\item $\boxed{\Leftarrow}$ On a toujours $\operatorname{Im}(g\circ f)\subset\operatorname{Im} g$ (le vérifier !). Montrons donc que $\operatorname{Im} g\subset\operatorname{Im}(g\circ f)$. Soit $z\in\operatorname{Im} g$. Il existe $y\in F$ tel que $z=g(y)$. Mais puisque $F=\operatorname{Ker} g+\operatorname{Im} f$, il existe $(y_1,y_2)\in\operatorname{Ker} g\times\operatorname{Im} f$ tels que $y=y_1+y_2$. Comme $y_2\in\operatorname{Im} f$, il existe $x_2\in E$ tel que $y_2=f(x_2)$. Alors $z=g(y_1+y_2)=g(y_1)+g(y_2)=g\circ f(x_2)\in\operatorname{Im}(g\circ f)$.
+\end{itemize}
+}
+\end{enumerate}
+}

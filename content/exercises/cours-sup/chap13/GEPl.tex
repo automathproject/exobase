@@ -1,0 +1,59 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.67, p. 563
+\uuid{GEPl}
+\titre{Limites de suites d'intégrales par encadrement}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{intégrale, limite, théorème des gendarmes}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\texte{À l'aide de majorations simples, trouver les limites des suites suivantes :}
+\begin{enumerate}
+\item \question{$I_n=\displaystyle\int_0^1\frac{x^n}{1+e^{nx}}\,\mathrm{d}x$ ;}
+\reponse{
+Soit $n\in\mathbb{N}^*$. Pour tout $x\in[0,1]$, $0\leqslant\dfrac{x^n}{1+e^{nx}}\leqslant x^n$ donc par passage à l'intégrale : $0\leqslant I_n\leqslant\dfrac{1}{n+1}$ et d'après le théorème des
+gendarmes $\boxed{I_n\xrightarrow[n\to+\infty]{}0}$.
+}
+
+\item \question{$I_n=\displaystyle\int_0^1\frac{e^{-nx}}{1+x}\,\mathrm{d}x$ ;}
+\reponse{
+Pour tout $x\in[0,1]$, $0\leqslant\dfrac{e^{-nx}}{1+x}\leqslant e^{-nx}$ donc par passage à l'intégrale : $0\leqslant I_n\leqslant-\dfrac{e^{-n}-1}{n}$ et d'après le théorème des gendarmes
+$\boxed{I_n\xrightarrow[n\to+\infty]{}0}$.
+}
+
+\item \question{$I_n=\displaystyle\int_0^1x^n\sin(nx)\,\mathrm{d}x$ ;}
+\reponse{
+Pour tout $x\in[0,1]$, $0\leqslant\left|x^n\sin(nx)\right|\leqslant x^n$ donc par passage à l'intégrale : $0\leqslant\left|I_n\right|\leqslant\dfrac{1}{n+1}$ et d'après le théorème des gendarmes
+$\boxed{I_n\xrightarrow[n\to+\infty]{}0}$.
+}
+
+\item \question{$I_n=\displaystyle\int_0^1e^{-nx}\left(1+x^n\right)\,\mathrm{d}x$ ;}
+\reponse{
+Pour tout $x\in[0,1]$, $0\leqslant e^{-nx}\left(1+x^n\right)\leqslant2e^{-nx}$ donc en passant à l'intégrale, $0\leqslant I_n\leqslant\dfrac{2}{n}\left(1-e^{-n}\right)$ et par le théorème des
+gendarmes $\boxed{I_n\xrightarrow[n\to+\infty]{}0}$.
+}
+
+\item \question{$I_n=\dfrac{1}{n}\displaystyle\int_n^{2n}\arctan x\,\mathrm{d}x$ ;}
+\reponse{
+Comme $\arctan$ est croissante, pour tout $x\in[n,2n]$, $\arctan n\leqslant\arctan x\leqslant\arctan(2n)$ et il vient que :
+$n\arctan n\leqslant\displaystyle\int_n^{2n}\arctan x\,\mathrm{d}x\leqslant n\arctan(2n)$. On en déduit que $\arctan n\leqslant I_n\leqslant\arctan(2n)$ et d'après le théorème des gendarmes :
+$\boxed{I_n\xrightarrow[n\to+\infty]{}\dfrac{\pi}{2}}$.
+}
+
+\item \question{$I_n=\displaystyle\int_0^1x^n\ln\left(1+x^2\right)\,\mathrm{d}x$.}
+\reponse{
+Comme $x\longmapsto\ln\left(1+x^2\right)$ est croissante sur $[0,1]$, on a :
+\[
+0\leqslant\int_0^1x^n\ln\left(1+x^2\right)\,\mathrm{d}x\leqslant\ln2\int_0^1x^n\,\mathrm{d}x=\frac{\ln2}{n+1}
+\]
+donc par le théorème des gendarmes, $\boxed{I_n\xrightarrow[n\to+\infty]{}0}$.
+}
+\end{enumerate}
+}

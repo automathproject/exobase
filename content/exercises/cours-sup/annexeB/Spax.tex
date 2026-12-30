@@ -1,0 +1,39 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice B2.15, p. 1205
+\uuid{Spax}
+\titre{Déterminant calculé avec ceux de Vandermonde}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{déterminant de Vandermonde, multilinéarité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b}
+
+\contenu{
+\question{Soit $t_1,t_2,t_3$ trois réels. Calculer
+\[
+\Delta=\begin{vmatrix}1+t_1^2&1-t_1^2&t_1\left(1+t_1^2\right)\\1+t_2^2&1-t_2^2&t_2\left(1+t_2^2\right)\\1+t_3^2&1-t_3^2&t_3\left(1+t_3^2\right)\end{vmatrix}
+\]}
+\reponse{
+En ajoutant la première colonne à la deuxième, puis en soustrayant la nouvelle deuxième colonne, divisée par $2$, de la première :
+\[
+\Delta=\begin{vmatrix}1+t_1^2&2&t_1\left(1+t_1^2\right)\\1+t_2^2&2&t_2\left(1+t_2^2\right)\\1+t_3^2&2&t_3\left(1+t_3^2\right)\end{vmatrix}=2\begin{vmatrix}t_1^2&1&t_1\left(1+t_1^2\right)\\t_2^2&1&t_2\left(1+t_2^2\right)\\t_3^2&1&t_3\left(1+t_3^2\right)\end{vmatrix}
+\]
+En utilisant la multilinéarité du déterminant :
+\[
+\Delta=2\begin{vmatrix}t_1^2&1&t_1\\t_2^2&1&t_2\\t_3^2&1&t_3\end{vmatrix}+2\begin{vmatrix}t_1^2&1&t_1^3\\t_2^2&1&t_2^3\\t_3^2&1&t_3^3\end{vmatrix}
+\]
+Le premier déterminant est égal, par permutation circulaire des colonnes, au déterminant de Vandermonde $V_3(t_1,t_2,t_3)=(t_2-t_1)(t_3-t_1)(t_3-t_2)$, et le second est le coefficient de $x$ dans
+\[
+\begin{vmatrix}1&x&x^2&x^3\\1&t_1&t_1^2&t_1^3\\1&t_2&t_2^2&t_2^3\\1&t_3&t_3^2&t_3^3\end{vmatrix}=V_4(x,t_1,t_2,t_3)
+\]
+Or $V_4(x,t_1,t_2,t_3)=(t_1-x)(t_2-x)(t_3-x)V_3(t_1,t_2,t_3)$. Ainsi le coefficient de $x$ égale $-(t_1t_2+t_2t_3+t_3t_1)V_3(t_1,t_2,t_3)$. Finalement,
+\[
+\boxed{\Delta=-2V_3(t_1,t_2,t_3)(t_1t_2+t_2t_3+t_3t_1-1)}
+\]
+}
+}

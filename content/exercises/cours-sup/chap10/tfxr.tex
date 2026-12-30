@@ -1,0 +1,39 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.58, p. 391
+\uuid{tfxr}
+\titre{Somme alternée des inverses de factorielles}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{suites extraites, suites adjacentes, somme alternée}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-reels-suites.f, pcsi.nombres-reels-suites.e, ptsi.nombres-reels-suites.e, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d}
+
+\contenu{
+\question{
+Étudier la suite de terme général :
+\[
+u_n=\sum_{k=0}^n\frac{(-1)^k}{k!}
+\]
+}
+\indication{Étudier les suites extraites $(u_{2n})$ et $(u_{2n+1})$ et montrer qu'elles sont adjacentes.}
+\reponse{
+Soit $n\in\mathbb{N}$. Posons :
+\[
+\alpha_n=u_{2n}=\sum_{k=0}^{2n}\frac{(-1)^k}{k!}\quad\text{et}\quad\beta_n=u_{2n+1}=\sum_{k=0}^{2n+1}\frac{(-1)^k}{k!}.
+\]
+La suite $(\alpha_n)$ est décroissante. En effet :
+\[
+\alpha_{n+1}-\alpha_n=\sum_{k=0}^{2n+2}\frac{(-1)^k}{k!}-\sum_{k=0}^{2n}\frac{(-1)^k}{k!}=\frac{(-1)^{2n+1}}{(2n+1)!}+\frac{(-1)^{2n+2}}{(2n+2)!}=(-1)^{2n+1}\frac{2n+1}{(2n+2)!}=-\frac{2n+1}{(2n+2)!}
+\]
+et $(\beta_n)$ est croissante :
+\[
+\beta_{n+1}-\beta_n=\sum_{k=0}^{2n+3}\frac{(-1)^k}{k!}-\sum_{k=0}^{2n+1}\frac{(-1)^k}{k!}=\frac{(-1)^{2n+2}}{(2n+2)!}+\frac{(-1)^{2n+3}}{(2n+3)!}=(-1)^{2n+2}\frac{2n+2}{(2n+3)!}=\frac{2n+2}{(2n+3)!}.
+\]
+De plus, $\beta_n-\alpha_n=\dfrac{(-1)^{2n+1}}{(2n+1)!}\xrightarrow[n\to+\infty]{}0$. Les deux suites sont donc adjacentes. Elles convergent alors vers la même limite
+$l\in\mathbb{R}$ et donc, d'après le cours comme $(u_{2n})$ et $(u_{2n+1})$ ont la même limite $l$, la suite $(u_n)$ converge vers $l$.
+}
+}

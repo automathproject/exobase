@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.36, p. 860
+\uuid{1UJ9}
+\titre{Polynômes pairs et polynômes impairs}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Somme directe}
+\theme{sous-espaces supplémentaires, polynômes, parité}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d, mpsi-mp2i.espaces-vectoriels.b, pcsi.espaces-vectoriels.b, ptsi.espaces-vectoriels.b}
+
+\contenu{
+\texte{On considère dans $E=\mathbb{R}_4[X]$ les sous-ensembles $\mathcal{P}=\left\{P\in E\mid P\text{ est pair}\right\}$ et $\mathcal{I}=\left\{P\in E\mid P\text{ est impair}\right\}$.}
+\begin{enumerate}
+\item \question{Soit $P\in E$. Montrer que $P\in\mathcal{P}$ si et seulement si les coefficients de ses termes de degré impair sont nuls.}
+\reponse{
+Supposons que $P=a_4X^4+a_3X^3+a_2X^2+a_1X+a_0$ avec $a_0,a_1,a_2,a_3,a_4\in\mathbb{R}$. Si $P$ est pair alors $P(-X)=P(X)$ et $a_4X^4+a_3X^3+a_2X^2+a_1X+a_0=a_4X^4-a_3X^3+a_2X^2-a_1X+a_0$ donc $a_3X^3+a_1X=0$ ce qui amène $a_3=a_1=0$ car un polynôme est nul si et seulement si ses coefficients sont nuls. Les coefficients des termes de degré impair de $P$ sont donc bien nuls. Réciproquement, on vérifie facilement que si $a_3=a_1=0$ alors $P$ est pair.
+}
+\item \question{Soit $P\in E$. Montrer que $P\in\mathcal{I}$ si et seulement si les coefficients de ses termes de degré pair sont nuls.}
+\reponse{Même raisonnement que dans la question précédente.}
+\item \question{Montrer que $\mathcal{P}$ et $\mathcal{I}$ sont des sous-espaces vectoriels de $E$.}
+\reponse{On tire des deux premières questions que $\mathcal{P}=\operatorname{Vect}(1,X^2,X^4)$ et $\mathcal{I}=\operatorname{Vect}(X,X^3)$. Ces deux ensembles sont donc des sous-espaces vectoriels de $E$.}
+\item \question{Montrer que $E=\mathcal{P}\oplus\mathcal{I}$.}
+\reponse{
+Soit $P\in\mathcal{P}\cap\mathcal{I}$. Alors les coefficients des termes de degré pair et les coefficients des termes de degré impair de $P$ sont nuls. Donc $P$ est nul et $\mathcal{P}$, $\mathcal{I}$ sont en somme directe. Si $P=a_4X^4+a_3X^3+a_2X^2+a_1X+a_0\in E$ alors
+\[
+P=\underbrace{a_4X^4+a_2X^2+a_0}_{\in\mathcal{P}}+\underbrace{a_3X^3+a_1X}_{\in\mathcal{I}}
+\]
+donc $E=\mathcal{P}+\mathcal{I}$. En conclusion, $E=\mathcal{P}\oplus\mathcal{I}$.
+}
+\end{enumerate}
+}

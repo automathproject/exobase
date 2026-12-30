@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.41, p. 330
+\uuid{l4lC}
+\titre{Diagonales d'un polygone convexe et leurs intersections}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Cardinal}
+\theme{dénombrement, combinaisons, polygone convexe}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.denombrement.b, pcsi.denombrement.b, ptsi.denombrement.b}
+
+\contenu{
+\texte{
+Soit $n\geqslant3$. On considère un polygone convexe à $n$ côtés.
+}
+\begin{enumerate}
+\item \question{Déterminer le nombre de diagonales joignant les sommets.}
+\reponse{
+On se donne une diagonale du polygone dès qu'on se donne deux sommets non consécutifs. Le nombre de choix possibles est donc
+$\dbinom{n}{2}-n=n(n-3)/2$ diagonales (il faut enlever les $n$ côtés).
+}
+
+\item \question{
+Déterminer le nombre de points d'intersection, autres que les sommets, des droites portant les diagonales si l'on suppose que $2$ diagonales ne
+sont jamais parallèles et que $3$ diagonales ne sont jamais concourantes ailleurs qu'en un sommet.
+}
+\reponse{
+On choisit $2$ diagonales parmi les $n(n-3)/2$ du polygone ce qui fait $\dbinom{n(n-3)/2}{2}$ choix possibles. Il faut enlever les paires de
+diagonales qui se coupent en un sommet : de chacun des $n$ sommets partent $n-3$ diagonales, ce qui fait $n\dbinom{n-3}{2}$ paires. D'après les
+hypothèses, les paires restantes donnent des points deux à deux distincts, donc le nombre cherché est
+\[
+\binom{n(n-3)/2}{2}-n\binom{n-3}{2}=\frac{n(n-3)\left(n^2-3n-2\right)}{8}-\frac{n(n-3)(n-4)}{2}=\boxed{\frac{n(n-3)\left(n^2-7n+14\right)}{8}}.
+\]
+}
+\end{enumerate}
+}

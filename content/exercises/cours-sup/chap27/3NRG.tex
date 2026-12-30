@@ -1,0 +1,31 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.16, p. 1072
+\uuid{3NRG}
+\titre{Familles presque orthogonales}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace euclidien, espace normé}
+\sousChapitre{Produit scalaire, norme}
+\theme{famille libre, base orthonormale, norme}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.espaces-prehilbertiens.b, mpsi-mp2i.espaces-prehilbertiens.c, mpsi-mp2i.espaces-prehilbertiens.d, pcsi.espaces-prehilbertiens.b, pcsi.espaces-prehilbertiens.c, pcsi.espaces-prehilbertiens.d}
+
+\contenu{
+\texte{Dans un espace euclidien de dimension $n$, on dit qu'une famille $(x_i)_{1\leqslant i\leqslant n}$ de vecteurs normés est $\mu$-presque orthogonale ($\mu>0$) si et seulement si pour tous réels $(a_1,\dots,a_n)\in\mathbb{R}^n$, on a
+\[
+\frac1\mu\sum_{i=1}^na_i^2\leqslant\left\|\sum_{i=1}^na_ix_i\right\|^2\leqslant\mu\sum_{i=1}^na_i^2
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que la famille $(x_i)_{1\leqslant i\leqslant n}$ est une base orthonormale si et seulement si c'est une famille $1$-presque orthogonale.}
+\reponse{
+Si $(x_i)_{1\leqslant i\leqslant n}$ est une base orthonormale, alors on a $\left\|\displaystyle\sum_{i=1}^na_ix_i\right\|^2=\displaystyle\sum_{i=1}^na_i^2$ et donc $(x_i)_{1\leqslant i\leqslant n}$ est $1$-presque orthogonale.
+
+Dans l'autre sens, on suppose que $(x_i)_{1\leqslant i\leqslant n}$ est $1$-presque orthogonale. On a donc $\left\|\displaystyle\sum_{i=1}^na_ix_i\right\|^2=\displaystyle\sum_{i=1}^na_i^2$. En écrivant, pour $i\neq j$, $4(x_i\mid x_j)=\left\|x_i+x_j\right\|^2-\left\|x_i-x_j\right\|^2=1^2+1^2-\left(1^2+(-1)^2\right)=0$, on voit que cette famille de $n$ vecteurs normés est orthogonale. C'est donc une base orthonormale.
+}
+\item \question{Montrer qu'une famille $\mu$-presque orthogonale est libre.}
+\reponse{On considère une combinaison linéaire nulle des $(x_i)_{1\leqslant i\leqslant n}$ : $\displaystyle\sum_{i=1}^na_ix_i=0$. On en déduit que $\displaystyle\sum_{i=1}^na_i^2\leqslant\mu\left\|\sum_{i=1}^na_ix_i\right\|^2=0$, donc $\forall i\in\{1,\dots,n\}$, $a_i=0$. La famille $(x_i)_{1\leqslant i\leqslant n}$ est donc libre.}
+\end{enumerate}
+}

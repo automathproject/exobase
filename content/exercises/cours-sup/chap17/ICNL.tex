@@ -1,0 +1,54 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.42, p. 688
+\uuid{ICNL}
+\titre{Démonstration du développement limité d'ordre 1}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonction de plusieurs variables}
+\sousChapitre{Différentiabilité}
+\theme{développement limité d'ordre 1, classe C¹, intégrale}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.fonctions-deux-variables.b, pcsi.fonctions-deux-variables.b, ptsi.fonctions-deux-variables.b}
+
+\contenu{
+\texte{Démontrer le théorème sur les développements limités d'ordre $1$ pour les fonctions de deux variables réelles :}
+\question{Soit $f:U\subset\mathbb{R}^2\to\mathbb{R}$ de classe $\mathcal{C}^1$ sur l'ouvert $U$ et $M_0=\left(x_0,y_0\right)\in U$. Alors il existe une fonction $\varepsilon:V\subset\mathbb{R}^2\to\mathbb{R}$ définie sur un voisinage $V$ de $(0,0)$ telle que :
+\begin{itemize}
+\item pour tout accroissement $\overrightarrow{H}=(h,k)\in V$ tel que $M_0+\overrightarrow{H}\in U$, on a :
+\[
+\boxed{f\left(x_0+h,y_0+k\right)=f\left(x_0,y_0\right)+h\dfrac{\partial f}{\partial x}\left(x_0,y_0\right)+k\dfrac{\partial f}{\partial y}\left(x_0,y_0\right)+\|(h,k)\|\varepsilon(h,k)}
+\]
+\item $\varepsilon(h,k)\xrightarrow[(h,k)\to(0,0)]{}0$.
+\end{itemize}
+}
+\reponse{
+On utilise le même procédé que pour la formule de Taylor avec reste intégral : $U$ est un ouvert, donc il existe une boule $B$ centrée en $M_0$ et incluse dans $U$. On considère $(h,k)$ tel que $\left(x_0+h,y_0+k\right)\in B$. Soit
+\[
+\varphi:\left\{\begin{array}{ccc}[0,1] & \longrightarrow & \mathbb{R}\\ t & \longmapsto & f\left(x_0+th,y_0+tk\right)\end{array}\right.
+\]
+$\varphi$ est définie car le segment d'extrémités $\left(x_0,y_0\right)$ et $\left(x_0+h,y_0+k\right)$ est inclus dans $B$ donc dans $U$. Par application du théorème de composition des fonctions de classe $\mathcal{C}^1$, $\varphi$ est de classe $\mathcal{C}^1$ sur $[0,1]$, et
+\[
+\forall t\in[0,1],\quad\varphi'(t)=h\dfrac{\partial f}{\partial x}\left(x_0+th,y_0+tk\right)+k\dfrac{\partial f}{\partial y}\left(x_0+th,y_0+tk\right).
+\]
+On écrit alors $\varphi(1)=\varphi(0)+\displaystyle\int_0^1\varphi'(t)\,\mathrm{d}t$, soit
+\[
+f\left(x_0+h,y_0+k\right)=f\left(x_0,y_0\right)+h\dfrac{\partial f}{\partial x}\left(x_0,y_0\right)+k\dfrac{\partial f}{\partial y}\left(x_0,y_0\right)+R(h,k)
+\]
+où
+\[
+R(h,k)=\int_0^1\left[h\left(\dfrac{\partial f}{\partial x}\left(x_0+th,y_0+tk\right)-\dfrac{\partial f}{\partial x}\left(x_0,y_0\right)\right)+k\left(\dfrac{\partial f}{\partial y}\left(x_0+th,y_0+tk\right)-\dfrac{\partial f}{\partial y}\left(x_0,y_0\right)\right)\right]\,\mathrm{d}t.
+\]
+Reste à démontrer que $R(h,k)=\|(h,k)\|\varepsilon(h,k)$, avec $\displaystyle\lim_{(h,k)\to(0,0)}\varepsilon(h,k)=0$. Soit $\varepsilon>0$ ; puisque $f$ est de classe $\mathcal{C}^1$, il existe $\eta>0$ tel que
+\[
+\|(u,v)\|<\eta\Longrightarrow\left|\dfrac{\partial f}{\partial x}\left(x_0+u,y_0+v\right)-\dfrac{\partial f}{\partial x}\left(x_0,y_0\right)\right|<\varepsilon\quad\text{et}\quad\left|\dfrac{\partial f}{\partial y}\left(x_0+u,y_0+v\right)-\dfrac{\partial f}{\partial y}\left(x_0,y_0\right)\right|<\varepsilon.
+\]
+Donc si on prend $\|(h,k)\|<\eta$ alors $\forall t\in[0,1]$, $\|(th,tk)\|<\eta$ et donc
+\[
+|R(h,k)|\leqslant|h|\varepsilon+|k|\varepsilon\leqslant2\varepsilon\sqrt{h^2+k^2},
+\]
+ce qu'il fallait démontrer.
+}
+}

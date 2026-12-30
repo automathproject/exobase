@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 3.15, p. 141
+\uuid{hkkt}
+\titre{Coplanarité des projetés d'un point sur quatre plans}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie de l'espace}
+\sousChapitre{Plans}
+\theme{projeté orthogonal, points coplanaires, déterminant, produit mixte}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{ptsi.geometrie-espace.d, ptsi.geometrie-espace.e}
+
+\contenu{
+\question{
+Soit $a\in\mathbb{R}$ et le point $A\left|\begin{matrix}1\\1\\a\end{matrix}\right.$. On considère les quatre plans d'équations :
+\[
+P_1:x+y-1=0,\quad P_2:y+z-1=0,\quad P_3:x+z-1=0,\quad P_4:x-y+z=0
+\]
+Trouver une condition nécessaire et suffisante sur $a$ pour que les projections orthogonales de $A$ sur les quatre plans
+soient $4$ points coplanaires.
+}
+\reponse{
+Un vecteur normal au plan $(P_1)$ est $\overrightarrow{n_1}\left|\begin{matrix}1\\1\\0\end{matrix}\right.$. En notant $A_1\left|\begin{matrix}x\\y\\z\end{matrix}\right.$ le projeté orthogonal de $A$ sur le plan $P_1$,
+il existe $\lambda\in\mathbb{R}$ tel que $A_1=A+\lambda\overrightarrow{n_1}$ :
+\[
+\begin{cases}
+x & =1+\lambda\\
+y & =1+\lambda\\
+z & =a
+\end{cases}
+\]
+Comme $A_1\in P_1$, on a $(1+\lambda)+(1+\lambda)-1=0$ d'où l'on tire $\lambda=-1/2$ et $A_1\left|\begin{matrix}1/2\\1/2\\a\end{matrix}\right.$. Par la même
+méthode, on trouve $A_2\left|\begin{matrix}1\\1-a/2\\a/2\end{matrix}\right.$, $A_3\left|\begin{matrix}1-a/2\\1\\a/2\end{matrix}\right.$ et $A_4\left|\begin{matrix}1-a/3\\1+a/3\\2a/3\end{matrix}\right.$. Les quatre points sont coplanaires si
+et seulement si $\det(\overrightarrow{A_1A_2},\overrightarrow{A_1A_3},\overrightarrow{A_1A_4})=0$, ou encore (pour simplifier les calculs),
+$\det(2\overrightarrow{A_1A_2},2\overrightarrow{A_1A_3},6\overrightarrow{A_1A_4})=0$. En développant, on trouve que $2a^2(a+1)=0$, c'est-à-dire
+$\boxed{a=0\text{ ou }a=-1}$.
+}
+}

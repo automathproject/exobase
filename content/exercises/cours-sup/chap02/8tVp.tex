@@ -1,0 +1,77 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 2.42, p. 103
+\uuid{8tVp}
+\titre{Droite de Simson d'un triangle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie affine dans le plan et dans l'espace}
+\sousChapitre{Propriétés des triangles}
+\theme{droite de Simson, cercle circonscrit, projeté orthogonal, points alignés}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{ptsi.geometrie-plan.c, ptsi.geometrie-plan.d, ptsi.geometrie-plan.e}
+
+\contenu{
+\texte{
+Dans le plan rapporté à un repère orthonormé $\mathscr{R}=(O,\overrightarrow{i},\overrightarrow{j})$, on considère un triangle $(ABC)$ avec $A\left|\begin{matrix}0\\a\end{matrix}\right.$,
+$B\left|\begin{matrix}b\\0\end{matrix}\right.$ et $C\left|\begin{matrix}c\\0\end{matrix}\right.$, ($a,b,c\neq0$ et $b\neq c$).
+}
+\begin{enumerate}
+\item \question{Déterminer l'équation du cercle $\mathscr{C}$ circonscrit au triangle $(ABC)$.}
+\reponse{
+L'équation d'un cercle est de la forme $x^2+y^2+\alpha x+\beta y+\gamma=0$. En traduisant que $A\left|\begin{matrix}0\\a\end{matrix}\right.$, $B\left|\begin{matrix}b\\0\end{matrix}\right.$,
+$C\left|\begin{matrix}c\\0\end{matrix}\right.$ sont sur le cercle, on trouve le système
+\[
+\begin{cases}
+a\beta+\gamma & =-a^2\\
+b\alpha+\gamma & =-b^2\\
+c\alpha+\gamma & =-c^2
+\end{cases}
+\]
+En résolvant, on en tire $\alpha$, $\beta$, $\gamma$ et l'équation du cercle :
+\[
+\boxed{\mathscr{C}:x^2+y^2-(b+c)x-\frac{a^2+bc}{a}y+bc=0}
+\]
+}
+
+\item \question{Écrire l'équation cartésienne de la droite $(AB)$ et donner un vecteur $\overrightarrow{n_1}$ normal à cette droite.}
+\reponse{
+La droite $(AB)$ a pour équation cartésienne
+\[
+(AB):ax+by-ab=0
+\]
+et un vecteur normal à cette droite est $\overrightarrow{n_1}\left|\begin{matrix}a\\b\end{matrix}\right.$.
+}
+
+\item \question{Écrire l'équation cartésienne de la droite $(AC)$ et donner un vecteur $\overrightarrow{n_2}$ normal à cette droite.}
+\reponse{
+La droite $(AC)$ a pour équation cartésienne :
+\[
+(AC):ax+cy-ac=0
+\]
+et un vecteur normal à cette droite est $\overrightarrow{n_2}\left|\begin{matrix}a\\c\end{matrix}\right.$.
+}
+
+\item \question{On considère un point $M\left|\begin{matrix}x_0\\y_0\end{matrix}\right.$ du plan. On note $A'$ le projeté orthogonal du point $M$ sur la droite $(BC)$, $B'$ le projeté orthogonal de $M$ sur la droite $(AC)$ et $C'$ le projeté orthogonal de $M$ sur la droite $(AB)$. Trouver les coordonnées des points $A'$, $B'$, $C'$.}
+\reponse{
+Si $M\left|\begin{matrix}x_0\\y_0\end{matrix}\right.$, en notant $A'$ le projeté de $M$ sur $(BC)$, on a $\boxed{A'\left|\begin{matrix}x_0\\0\end{matrix}\right.}$.
+
+Par un calcul d'intersection ($B'=M+\lambda\overrightarrow{n_2}$) et $B'\in(AC)$, on trouve que
+$\boxed{B'\left|\begin{matrix}\dfrac{c(cx_0-ay_0+a^2)}{a^2+c^2}\\\dfrac{a(-cx_0+ay_0+c^2)}{a^2+c^2}\end{matrix}\right.}$. De même, en notant $C'$ le projeté
+orthogonal de $M$ sur $(AB)$, on trouve que
+$\boxed{C'\left|\begin{matrix}\dfrac{b(bx_0-ay_0+a^2)}{a^2+b^2}\\\dfrac{a(-bx_0+ay_0+b^2)}{a^2+b^2}\end{matrix}\right.}$
+}
+
+\item \question{Montrer que les points $A'$, $B'$, $C'$ sont alignés si et seulement si le point $M$ se trouve sur le cercle $\mathscr{C}$. Dans ce cas, la droite portant les points $A'$, $B'$ et $C'$ est \textbf{la droite de Simson} du triangle $ABC$ relative au point $M$.}
+\reponse{
+Les trois points $A',B',C'$ sont alignés si et seulement si $\det(\overrightarrow{A'B'},\overrightarrow{A'C'})=0$, c'est-à-dire si et seulement si après
+calculs :
+\[
+x_0^2+y_0^2-(b+c)x_0-\frac{a^2+bc}{a}y_0+bc=0
+\]
+c'est-à-dire si et seulement si le point $M$ est sur le cercle circonscrit au triangle $(ABC)$.
+}
+\end{enumerate}
+}

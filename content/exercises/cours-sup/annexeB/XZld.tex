@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice B2.1, p. 1190
+\uuid{XZld}
+\titre{Équivalent d'une somme de racines de k(n − k)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Somme de Riemann}
+\theme{somme de Riemann, équivalent, trinôme}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.d, pcsi.integration.c, ptsi.integration.c}
+
+\contenu{
+\texte{On considère la suite de terme général
+\[
+u_n=\frac{1}{n^3}\sum_{k=1}^n\sqrt{k(n-k)}
+\]}
+\begin{enumerate}
+\item \question{Montrer que $u_n\xrightarrow[n\to+\infty]{}0$.}
+\reponse{Le trinôme $P=X(n-X)$ a pour racines $0$ et $n$ et atteint son maximum sur $[0,n]$ en $c=n/2$. Le maximum vaut $n^2/4$. On majore facilement :
+\[
+0\leqslant u_n\leqslant\frac{1}{n^3}\,n\times\sqrt{\frac{n^2}{4}}=\frac{1}{2n}
+\]
+et $u_n\xrightarrow[n\to+\infty]{}0$.}
+\item \question{Déterminer un équivalent simple de $u_n$.}
+\reponse{Écrivons
+\[
+u_n=\frac{1}{n}\left[\frac{1}{n}\sum_{k=1}^n\sqrt{\frac{k}{n}\left(1-\frac{k}{n}\right)}\right]=\frac{S_n}{n}
+\]
+où $S_n$ est une somme de Riemann qui converge vers $L=\displaystyle\int_0^1\sqrt{x(1-x)}\,\mathrm{d}x$. Mais la courbe d'équation $y=\sqrt{x(1-x)}$ a pour équation $y^2=x-x^2$ avec $y\geqslant0$, et on reconnaît un demi-cercle centré en $\left(\frac{1}{2},0\right)$ de rayon $\frac{1}{2}$. L'intégrale $L$ est l'aire d'un demi-disque de rayon $\frac{1}{2}$ et vaut donc $L=\dfrac{\pi}{8}$. Finalement, $\boxed{u_n\underset{n\to+\infty}{\sim}\dfrac{\pi}{8n}}$.}
+\end{enumerate}
+}

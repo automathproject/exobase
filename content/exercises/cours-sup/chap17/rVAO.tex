@@ -1,0 +1,66 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.21, p. 680
+\uuid{rVAO}
+\titre{Taux d'accroissement comme fonction de deux variables}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonction de plusieurs variables}
+\sousChapitre{Différentiabilité}
+\theme{taux d'accroissement, continuité, classe C¹, accroissements finis}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.fonctions-deux-variables.b, pcsi.fonctions-deux-variables.b, ptsi.fonctions-deux-variables.b, mpsi-mp2i.fonctions-deux-variables.a, pcsi.fonctions-deux-variables.a, ptsi.fonctions-deux-variables.a, mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c}
+
+\contenu{
+\texte{Soient $f:\mathbb{R}\to\mathbb{R}$ une fonction de classe $\mathcal{C}^1$ et $F:\mathbb{R}^2\to\mathbb{R}$ donnée par :
+\[
+F(x,y)=\begin{cases}\dfrac{f(x)-f(y)}{x-y} & \text{si }x\neq y\\f'(x) & \text{sinon}\end{cases}
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $F$ est continue.}
+\reponse{
+La continuité de $F$ en $(x,y)$ avec $x\neq y$ est évidente. Soit $x\in\mathbb{R}$. $F(x+h,x+k)=\dfrac{f(x+h)-f(x+k)}{h-k}$ pour $h\neq k$. D'après le théorème des accroissements finis, $F(x+h,x+k)=f'(\xi)$ pour un certain $\xi$ compris entre $x+h$ et $x+k$. De même pour $h=k$, $F(x+h,x+k)=f'(\xi)$ pour un certain $\xi$ compris entre $x+h$ et $x+k$, dans ce cas $\xi=x+h=x+k$. Donc lorsque $(h,k)$ tend vers $(0,0)$, d'après la continuité de $x\longmapsto f'(x)$, on a $\displaystyle\lim_{(h,k)\to(0,0)}F(x+h,x+k)=f'(x)=F(x,x)$. C'est bien dire que $F$ est continue en $(x,x)$.
+}
+
+\item \question{On suppose de plus que $f$ est de classe $\mathcal{C}^2$. Démontrer que $F$ est de classe $\mathcal{C}^1$.}
+\indication{On pourra se placer en $(a,a)$ et poser $\varphi(t)=f(t)-(t-a)f'(a)-\dfrac{(t-a)^2}{2}f''(a)$.}
+\reponse{
+$\varphi$ est dérivable et $\varphi'(t)=f'(t)-f'(a)-(t-a)f''(a)=(t-a)\left[\dfrac{f'(t)-f'(a)}{t-a}-f''(a)\right]$ pour $t\neq a$. Comme $\displaystyle\lim_{t\to a}\dfrac{f'(t)-f'(a)}{t-a}=f''(a)$,
+\[
+\forall\varepsilon>0,\ \exists\eta>0,\ \forall t\in\mathbb{R},\quad0<|t-a|<\eta\Longrightarrow\left|\frac{f'(t)-f'(a)}{t-a}-f''(a)\right|<\varepsilon
+\]
+et donc $\left|\varphi'(t)\right|\leqslant\varepsilon|t-a|$. Lorsqu'on prend $|x-a|<\eta$,
+\[
+|\varphi(x)-\varphi(a)|\leqslant\left|\int_a^x\left|\varphi'(t)\right|\,\mathrm{d}t\right|\leqslant\varepsilon\left|\int_a^x|t-a|\,\mathrm{d}t\right|\leqslant\varepsilon\frac{(x-a)^2}{2}.
+\]
+Donc si on prend $|x-a|<\eta$ et $|y-a|<\eta$,
+\[
+|\varphi(y)-\varphi(x)|\leqslant|\varphi(y)-\varphi(a)|+|\varphi(a)-\varphi(x)|\leqslant\varepsilon\frac{(y-a)^2+(x-a)^2}{2}.
+\]
+Autrement dit
+\[
+\left|f(y)-f(x)-(y-x)f'(a)-\frac{y^2-x^2-2a(y-x)}{2}f''(a)\right|\leqslant\varepsilon\frac{(y-a)^2+(x-a)^2}{2}.
+\]
+On divise par $|y-x|$ :
+\begin{itemize}
+\item Si $a$ est entre $x$ et $y$, alors $|y-x|=|y-a|+|a-x|\geqslant\sqrt{(x-a)^2+(y-a)^2}$, d'où
+\[
+\left|F(x,y)-F(a,a)-\frac{y-a+x-a}{2}f''(a)\right|\leqslant\frac{\varepsilon}{2}\sqrt{(x-a)^2+(y-a)^2}.
+\]
+\item Si $x$ et $y$ sont du même côté de $a$, il faut procéder différemment :
+\[
+|\varphi(y)-\varphi(x)|\leqslant\left|\int_x^y\left|\varphi'(t)\right|\,\mathrm{d}t\right|\leqslant\varepsilon\left|\int_x^y|t-a|\,\mathrm{d}t\right|\leqslant\varepsilon\left|\frac{(y-a)^2-(x-a)^2}{2}\right|=\varepsilon\left|\frac{y^2-x^2-2a(y-x)}{2}\right|
+\]
+et en divisant par $|y-x|$ on obtient :
+\[
+\left|F(x,y)-F(a,a)-\frac{y-a+x-a}{2}f''(a)\right|\leqslant\frac{\varepsilon}{2}|y-a+x-a|\leqslant\frac{\varepsilon}{\sqrt{2}}\sqrt{(x-a)^2+(y-a)^2}.
+\]
+\end{itemize}
+Dans tous les cas $\left|F(x,y)-F(a,a)-\dfrac{y-a+x-a}{2}f''(a)\right|\leqslant\dfrac{\varepsilon}{\sqrt{2}}\sqrt{(x-a)^2+(y-a)^2}$, ce qui signifie (en prenant $y=a$, puis $x=a$) que $F$ admet en $(a,a)$ des dérivées partielles et que $\dfrac{\partial F}{\partial x}(a,a)=\dfrac{\partial F}{\partial y}(a,a)=\dfrac{f''(a)}{2}$.
+
+Pour finir, soit $x\neq y$. On a $\dfrac{\partial F}{\partial x}(x,y)=\dfrac{f'(x)(x-y)-(f(x)-f(y))}{(x-y)^2}$. Or en écrivant une formule de Taylor à l'ordre $2$, $f(y)=f(x)+(y-x)f'(x)+\dfrac{(y-x)^2}{2}f''(\xi)$ avec $\xi$ compris entre $x$ et $y$. Donc $\dfrac{\partial F}{\partial x}(x,y)=\dfrac{f''(\xi)}{2}$ et la continuité de $f''$ en $a$ assure que $\displaystyle\lim_{(x,y)\to(a,a)}\dfrac{\partial F}{\partial x}(x,y)=\dfrac{f''(a)}{2}=\dfrac{\partial F}{\partial x}(a,a)$, c'est-à-dire que la première dérivée partielle est continue en $(a,a)$. Il en est de même pour la deuxième dérivée partielle. On a bien établi que $F$ est de classe $\mathcal{C}^1$.
+}
+\end{enumerate}
+}

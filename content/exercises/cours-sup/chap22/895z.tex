@@ -1,0 +1,117 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.31, p. 813
+\uuid{895z}
+\titre{Cinq décompositions en éléments simples sur R}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Fraction rationnelle}
+\theme{décomposition en éléments simples, divisions euclidiennes successives, éléments de seconde espèce}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.b, pcsi.polynomes.b, ptsi.polynomes.b, mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f}
+
+\contenu{
+\texte{Décomposer en éléments simples sur $\mathbb{R}$ :}
+\begin{enumerate}
+\item \question{$\dfrac{X^5+2}{(X^2+X+1)^3}$}
+\reponse{
+On effectue la division euclidienne de $X^5+2$ par $X^2+X+1$ : $X^5+2=(X^3-X^2+1)(X^2+X+1)-X+1$, d'où $\dfrac{X^5+2}{(X^2+X+1)^3}=\dfrac{X^3-X^2+1}{(X^2+X+1)^2}+\dfrac{-X+1}{(X^2+X+1)^3}$. On réitère : $X^3-X^2+1=(X-2)(X^2+X+1)+X+3$. Finalement,
+\[
+\frac{X^5+2}{(X^2+X+1)^3}=\frac{-X+1}{(X^2+X+1)^3}+\frac{X+3}{(X^2+X+1)^2}+\frac{X-2}{X^2+X+1}.
+\]
+}
+
+\item \question{$\dfrac{1}{(X^2+1)(X^2+X+1)}$}
+\reponse{
+$\dfrac{1}{(X^2+1)(X^2+X+1)}=\dfrac{AX+B}{X^2+1}+\dfrac{CX+D}{X^2+X+1}$. On multiplie par $X^2+1$ et on regarde en $i$ pour avoir $Ai+B=\dfrac{1}{i}=-i$ d'où $A=-1$ et $B=0$. On multiplie par $X^2+X+1$ et on regarde en $j$ pour avoir $Cj+D=\dfrac{1}{j^2+1}=-\dfrac{1}{j}=-j^2=1+j$ d'où $C=1$ et $D=1$. Finalement
+\[
+\frac{1}{(X^2+1)(X^2+X+1)}=-\frac{X}{X^2+1}+\frac{X+1}{X^2+X+1}.
+\]
+}
+
+\item \question{$\dfrac{1}{(X^2+1)^4(X^2+X+1)^2}$}
+\reponse{
+Pour alléger, on note $A=X^2+1$ et $B=X^2+X+1$. D'après l'exemple précédent, $\dfrac{1}{AB}=-\dfrac{X}{A}+\dfrac{X+1}{B}$. Donc
+\[
+\begin{aligned}
+\frac{1}{A^2B}&=-\frac{X}{A^2}+\frac{X+1}{AB}=-\frac{X}{A^2}-\frac{X(X+1)}{A}+\frac{(X+1)^2}{B}\\
+&=-\frac{X}{A^2}-\frac{X-1}{A}+\frac{X}{B}.
+\end{aligned}
+\]
+En élevant au carré :
+\[
+\frac{1}{A^4B^2}=\frac{X^2}{A^4}+\frac{(X-1)^2}{A^2}+\frac{X^2}{B^2}+\frac{2X(X-1)}{A^3}-\frac{2X^2}{A^2B}-\frac{2X(X-1)}{AB}.
+\]
+On décompose chacun de ces termes, en utilisant $X^2=A-1$, $X^2=B-X-1$ et les deux premières décompositions :
+\[
+\begin{aligned}
+\frac{X^2}{A^4}&=\frac{1}{A^3}-\frac{1}{A^4},\qquad\frac{(X-1)^2}{A^2}=\frac{1}{A}-\frac{2X}{A^2},\\
+\frac{X^2}{B^2}&=\frac{1}{B}-\frac{X+1}{B^2},\qquad\frac{2X(X-1)}{A^3}=\frac{2}{A^2}-\frac{2(X+1)}{A^3},\\
+-\frac{2X^2}{A^2B}&=-\frac{2}{AB}+\frac{2}{A^2B}=-\frac{2X}{A^2}+\frac{2}{A}-\frac{2}{B},\\
+-\frac{2X(X-1)}{AB}&=-\frac{2}{A}+\frac{2(2X+1)}{AB}=\frac{-2X+2}{A}+\frac{2X-2}{B}.
+\end{aligned}
+\]
+En additionnant, on obtient
+\[
+\begin{aligned}
+\frac{1}{(X^2+1)^4(X^2+X+1)^2}={}&-\frac{1}{(X^2+1)^4}-\frac{2X+1}{(X^2+1)^3}+\frac{-4X+2}{(X^2+1)^2}+\frac{-2X+5}{X^2+1}\\
+&-\frac{X+1}{(X^2+X+1)^2}+\frac{2X-3}{X^2+X+1}.
+\end{aligned}
+\]
+}
+
+\item \question{$\dfrac{X^2}{X^4-2X^2\cos\theta+1}$, $\theta\in\mathbb{R}$}
+\reponse{
+On factorise : $X^4-2X^2\cos\theta+1=(X^2+1)^2-4X^2\cos^2\dfrac{\theta}{2}$. Si $\cos\dfrac{\theta}{2}\neq0$, on trouve
+\[
+\frac{X^2}{X^4-2X^2\cos\theta+1}=\frac{1}{4\cos\frac{\theta}{2}}\cdot\frac{X}{X^2-2X\cos\frac{\theta}{2}+1}-\frac{1}{4\cos\frac{\theta}{2}}\cdot\frac{X}{X^2+2X\cos\frac{\theta}{2}+1}.
+\]
+C'est la décomposition cherchée si, de plus, $\cos\dfrac{\theta}{2}\neq\pm1$.
+
+Si $\cos\dfrac{\theta}{2}=0$ $(\theta=\pi+2k\pi)$ : $F(X)=-\dfrac{1}{(X^2+1)^2}+\dfrac{1}{X^2+1}$.
+
+Si $\cos\dfrac{\theta}{2}=\pm1$ $(\theta=2k\pi)$ : $F(X)=\dfrac{X^2}{(X^2-1)^2}=\dfrac{1}{4}\left(\dfrac{1}{X-1}+\dfrac{1}{(X-1)^2}-\dfrac{1}{X+1}+\dfrac{1}{(X+1)^2}\right)$.
+}
+
+\item \question{$\dfrac{3X^2-2X+5}{(X^2-X+1)^3(X^3+1)^2}$}
+\reponse{
+Notons $N=3X^2-2X+5$ et $C=X^2-X+1$. Comme $X^3+1=(X+1)C$, la fraction égale $\dfrac{N}{(X+1)^2C^5}$.
+
+Partie polaire relative au pôle $-1$ : on pose $x=-1+h$. Alors $N=10-8h+3h^2$ et $C=3-3h+h^2$, donc
+\[
+\frac{N}{C^5}=\frac{10-8h}{3^5(1-h)^5}+o(h)=\frac{(10-8h)(1+5h)}{243}+o(h)=\frac{10+42h}{243}+o(h).
+\]
+Cette partie polaire est donc $\dfrac{1}{243}\left(\dfrac{10}{(X+1)^2}+\dfrac{42}{X+1}\right)$.
+
+On la soustrait : il reste $\dfrac{1}{243}\dfrac{R}{C^5}$ où $R=\dfrac{243N-(42X+52)C^5}{(X+1)^2}$. On effectue les calculs (la division tombe juste) :
+\[
+R=-42X^9+242X^8-812X^7+1862X^6-3242X^5+4424X^4-4844X^3+4184X^2-2594X+1163.
+\]
+On effectue ensuite les divisions euclidiennes successives par $C$ pour trouver les éléments simples :
+\[
+\begin{aligned}
+R&=\left(-42X^7+200X^6-570X^5+1092X^4-1580X^3+1752X^2-1512X+920\right)C-162X+243,
+\end{aligned}
+\]
+puis le quotient obtenu égale
+\[
+\left(-42X^5+158X^4-370X^3+564X^2-646X+542\right)C-324X+378,
+\]
+puis on obtient successivement les quotients et restes suivants :
+\[
+\begin{aligned}
+&\left(-42X^3+116X^2-212X+236\right)C-198X+306,\\
+&\left(-42X+74\right)C-96X+162,\\
+&-42X+74.
+\end{aligned}
+\]
+Finalement, la fraction $\dfrac{3X^2-2X+5}{(X^2-X+1)^3(X^3+1)^2}$ égale
+\[
+\frac{1}{243}\left(\frac{42}{X+1}+\frac{10}{(X+1)^2}+\frac{-42X+74}{C}+\frac{-96X+162}{C^2}+\frac{-198X+306}{C^3}+\frac{-324X+378}{C^4}+\frac{-162X+243}{C^5}\right).
+\]
+}
+\end{enumerate}
+}

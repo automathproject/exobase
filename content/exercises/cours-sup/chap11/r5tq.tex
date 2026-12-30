@@ -1,0 +1,43 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.5, p. 435
+\uuid{r5tq}
+\titre{Calculs de limites de fonctions (3)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Limite de fonctions}
+\theme{limite de fonction, taux d'accroissement, théorème des gendarmes, exponentielle}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a}
+
+\contenu{
+\texte{Déterminer les limites suivantes :}
+\begin{enumerate}
+\item \question{$\displaystyle\lim_{x\to+\infty}\frac{\sin\left(e^{-x}\right)}{e^{-x}}$}
+\reponse{$\dfrac{\sin\left(e^{-x}\right)}{e^{-x}}=\dfrac{\sin X}{X}$ avec $X=e^{-x}\xrightarrow[x\to+\infty]{}0$, et $\dfrac{\sin X}{X}\xrightarrow[X\to0]{}1$ donc la limite vaut $\boxed{1}$.}
+
+\item \question{$\displaystyle\lim_{x\to+\infty}\sqrt{x}-\sqrt{x+1}$}
+\reponse{
+$\sqrt{x}-\sqrt{x+1}=\dfrac{\left(\sqrt{x}-\sqrt{x+1}\right)\left(\sqrt{x}+\sqrt{x+1}\right)}{\sqrt{x}+\sqrt{x+1}}=\dfrac{-1}{\sqrt{x}+\sqrt{x+1}}\xrightarrow[x\to+\infty]{}\boxed{0}$
+}
+
+\item \question{$\displaystyle\lim_{x\to+\infty}\cos(7x)e^{-3x}$}
+\reponse{
+Pour tout $x\in\mathbb{R}$, $-e^{-3x}\leqslant\cos(7x)e^{-3x}\leqslant e^{-3x}$ et $e^{-3x}\xrightarrow[x\to+\infty]{}0$ donc par application du théorème des gendarmes
+$\displaystyle\lim_{x\to+\infty}\cos(7x)e^{-3x}=\boxed{0}$.
+}
+
+\item \question{$\displaystyle\lim_{x\to0}\frac{e^x-1}{x}$}
+\reponse{
+On reconnaît le taux d'accroissement de la fonction exponentielle en $0$. Celle-ci étant dérivable en $0$, on obtient : $\dfrac{e^x-1}{x}=\dfrac{e^x-e^0}{x-0}\xrightarrow[x\to0]{}\boxed{1}$.
+}
+
+\item \question{$\displaystyle\lim_{x\to0}(1+x)^{\frac{1}{x}}$}
+\reponse{$(1+x)^{\frac{1}{x}}=e^{\frac{1}{x}\ln(1+x)}=e^X$ avec $X=\dfrac{\ln(1+x)}{x}\xrightarrow[x\to0]{}1$ donc $\displaystyle\lim_{x\to0}(1+x)^{\frac{1}{x}}=\boxed{e}$.}
+
+\item \question{$\displaystyle\lim_{x\to1}\frac{x^3-2x^2-x+2}{x^2+x-2}$}
+\reponse{$\dfrac{x^3-2x^2-x+2}{x^2+x-2}=\dfrac{(x-1)\left(x^2-x-2\right)}{(x-1)(x+2)}\xrightarrow[x\to1]{}\boxed{-\dfrac{2}{3}}$.}
+\end{enumerate}
+}

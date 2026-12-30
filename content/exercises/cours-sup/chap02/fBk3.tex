@@ -1,0 +1,72 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 2.13, p. 90
+\uuid{fBk3}
+\titre{Bissectrices de deux droites d'équations normales}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie du plan}
+\sousChapitre{Droites}
+\theme{bissectrice, équation normale, vecteur unitaire, formules de factorisation}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{ptsi.geometrie-plan.b, ptsi.geometrie-plan.d, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d}
+
+\contenu{
+\texte{
+On considère deux droites $\mathscr{D}$ et $\mathscr{D}'$ non parallèles et d'équations normales respectives :
+\[
+x\cos\theta+y\sin\theta-p=0\quad\text{et}\quad x\cos\theta'+y\sin\theta'-p'=0
+\]
+où $p,p'\in\mathbb{R}$ et $\theta,\theta'\in\mathbb{R}$, $\theta\neq\theta'\ [\pi]$.
+}
+\begin{enumerate}
+\item \question{Déterminer une équation normale de chacune de leurs bissectrices. (Rappelons qu'un point est sur une bissectrice de deux droites si et seulement si les distances de ce point à chacune des deux droites sont égales.)}
+\reponse{
+Soit $M(x,y)$ un point du plan. On a la série d'équivalences :
+\[
+\begin{aligned}
+& M\text{ est un point d'une des bissectrices aux deux droites}\\
+\Longleftrightarrow\quad & d(M,\mathscr{D})=d(M,\mathscr{D}')\\
+\Longleftrightarrow\quad & \frac{|x\cos\theta+y\sin\theta-p|}{\sqrt{\cos^2\theta+\sin^2\theta}}=\frac{|x\cos\theta'+y\sin\theta'-p'|}{\sqrt{\cos^2\theta'+\sin^2\theta'}}\\
+\Longleftrightarrow\quad & |x\cos\theta+y\sin\theta-p|=|x\cos\theta'+y\sin\theta'-p'|\\
+\Longleftrightarrow\quad & x\cos\theta+y\sin\theta-p=x\cos\theta'+y\sin\theta'-p'\\
+& \text{ou}\quad x\cos\theta+y\sin\theta-p=-\left(x\cos\theta'+y\sin\theta'-p'\right)\\
+\Longleftrightarrow\quad & (\cos\theta-\cos\theta')x+(\sin\theta-\sin\theta')y=p-p'\\
+& \text{ou}\quad(\cos\theta+\cos\theta')x+(\sin\theta+\sin\theta')y=p+p'\\
+\Longleftrightarrow\quad & -2\sin\tfrac{\theta+\theta'}{2}\sin\tfrac{\theta-\theta'}{2}\,x+2\cos\tfrac{\theta+\theta'}{2}\sin\tfrac{\theta-\theta'}{2}\,y=p-p'\\
+& \text{ou}\quad2\cos\tfrac{\theta+\theta'}{2}\cos\tfrac{\theta-\theta'}{2}\,x+2\sin\tfrac{\theta+\theta'}{2}\cos\tfrac{\theta-\theta'}{2}\,y=p+p'\\
+\Longleftrightarrow\quad & -\sin\tfrac{\theta+\theta'}{2}\,x+\cos\tfrac{\theta+\theta'}{2}\,y=\frac{p-p'}{2\sin\frac{\theta-\theta'}{2}}\\
+& \text{ou}\quad\cos\tfrac{\theta+\theta'}{2}\,x+\sin\tfrac{\theta+\theta'}{2}\,y=\frac{p+p'}{2\cos\frac{\theta-\theta'}{2}}
+\end{aligned}
+\]
+ce qui est licite car $\theta\neq\theta'\ [\pi]$. Les équations des deux bissectrices sont donc :
+\[
+\boxed{-\sin\tfrac{\theta+\theta'}{2}\,x+\cos\tfrac{\theta+\theta'}{2}\,y=\frac{p-p'}{2\sin\frac{\theta-\theta'}{2}}}\quad
+\boxed{\cos\tfrac{\theta+\theta'}{2}\,x+\sin\tfrac{\theta+\theta'}{2}\,y=\frac{p+p'}{2\cos\frac{\theta-\theta'}{2}}}
+\]
+Ces deux équations sont de plus normales.
+}
+
+\item \question{Montrer que si $\overrightarrow{u}$ et $\overrightarrow{u}'$ sont des vecteurs unitaires qui dirigent les droites $\mathscr{D}$ et $\mathscr{D}'$ alors les vecteurs $\overrightarrow{u}+\overrightarrow{u}'$ et $\overrightarrow{u}-\overrightarrow{u}'$ dirigent chacune de ces deux bissectrices.}
+\reponse{
+Comme $\overrightarrow{u}$ et $\overrightarrow{u}'$ sont unitaires, on peut supposer que $\overrightarrow{u}=(-\sin\theta,\cos\theta)$ et que
+$\overrightarrow{u}'=(-\sin\theta',\cos\theta')$ alors
+\[
+\overrightarrow{u}+\overrightarrow{u}'=\left(-\sin\theta-\sin\theta',\cos\theta+\cos\theta'\right)=2\cos\tfrac{\theta-\theta'}{2}\left(-\sin\tfrac{\theta+\theta'}{2},\cos\tfrac{\theta+\theta'}{2}\right)
+\]
+qui dirige clairement la seconde bissectrice. De même :
+\[
+\overrightarrow{u}-\overrightarrow{u}'=\left(-\sin\theta+\sin\theta',\cos\theta-\cos\theta'\right)=-2\sin\tfrac{\theta-\theta'}{2}\left(\cos\tfrac{\theta+\theta'}{2},\sin\tfrac{\theta+\theta'}{2}\right)
+\]
+qui dirige la première.
+}
+
+\item \question{Montrer que ces deux bissectrices sont perpendiculaires.}
+\reponse{
+Comme $\left(\overrightarrow{u}+\overrightarrow{u}'\right).\left(\overrightarrow{u}-\overrightarrow{u}'\right)=\left\|\overrightarrow{u}\right\|^2-\left\|\overrightarrow{u}'\right\|^2=0$, les deux bissectrices sont
+perpendiculaires.
+}
+\end{enumerate}
+}

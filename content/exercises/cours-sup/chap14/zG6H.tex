@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.38, p. 622
+\uuid{zG6H}
+\titre{Branche infinie avec exponentielle et racine carrée}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\theme{branche infinie, asymptote, développement asymptotique}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.analyse-asymptotique.d, pcsi.analyse-asymptotique.d}
+
+\contenu{
+\texte{On considère la fonction définie par
+\[
+f(x)=\frac{\left(x^2+1\right)e^{1/x}}{\sqrt{x^2+2}}
+\]
+}
+\question{Étudier la branche infinie lorsque $x\to+\infty$.}
+\reponse{
+On pose $X=1/x$ et on utilise les développements limités usuels en $0$ :
+\[
+\begin{aligned}
+f\left(\frac{1}{X}\right)&=\frac{1}{X}\,\frac{\left(X^2+1\right)e^X}{\sqrt{1+2X^2}}\\
+&=\frac{X^2+1}{X}\left(1+X+\frac{X^2}{2}+\underset{X\to0^+}{o}\left(X^2\right)\right)\left(1-X^2+\underset{X\to0^+}{o}\left(X^2\right)\right)\\
+&=\frac{X^2+1}{X}\left(1+X-\frac{1}{2}X^2+\underset{X\to0^+}{o}\left(X^2\right)\right)\\
+&=\frac{1}{X}+1+\frac{1}{2}X+\underset{X\to0^+}{o}(X)
+\end{aligned}
+\]
+et $f(x)=x+1+\dfrac{1}{2x}+\underset{x\to+\infty}{o}\left(\frac{1}{x}\right)$. La droite d'équation $y=x+1$ est donc asymptote à la courbe en $+\infty$, et la courbe est située au-dessus.
+}
+}

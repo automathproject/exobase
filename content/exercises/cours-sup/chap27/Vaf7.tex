@@ -1,0 +1,45 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.40, p. 1078
+\uuid{Vaf7}
+\titre{Identités du produit vectoriel à quatre vecteurs}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace euclidien, espace normé}
+\sousChapitre{Espace vectoriel euclidien de dimension 3}
+\theme{produit vectoriel, produit mixte, double produit vectoriel, identité de Lagrange}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{ptsi.geometrie-espace.c, psi.endomorphismes-euclidien.c}
+
+\contenu{
+\texte{Soit $u,v,w,t$ quatre vecteurs d'un espace vectoriel euclidien orienté de dimension $3$. Démontrer :}
+\begin{enumerate}
+\item \question{$(u\wedge v\mid w\wedge t)=(u\mid w)(v\mid t)-(u\mid t)(v\mid w)$.}
+\reponse{
+On utilise la formule du double produit vectoriel, $(a\wedge b)\wedge c=(a\mid c)b-(b\mid c)a$ :
+\[
+\begin{aligned}
+(u\wedge v\mid w\wedge t)&=[u,v,w\wedge t]=[w\wedge t,u,v]=((w\wedge t)\wedge u\mid v)\\
+&=((w\mid u)t-(t\mid u)w\mid v)=(u\mid w)(v\mid t)-(u\mid t)(v\mid w)
+\end{aligned}
+\]
+}
+\item \question{$(u\wedge v)\wedge(w\wedge t)=-[u,v,w]t+[u,v,t]w$.}
+\reponse{
+À nouveau avec la formule du double produit vectoriel :
+\[
+(u\wedge v)\wedge(w\wedge t)=-(w\wedge t)\wedge(u\wedge v)=-(w\mid u\wedge v)t+(t\mid u\wedge v)w=-[u,v,w]t+[u,v,t]w
+\]
+}
+\item \question{$[t,v,w]u+[u,t,w]v+[u,v,t]w=[u,v,w]t$.}
+\reponse{
+On applique directement la formule du double produit vectoriel au même vecteur :
+\[
+(u\wedge v)\wedge(w\wedge t)=(u\mid w\wedge t)v-(v\mid w\wedge t)u=[u,w,t]v-[v,w,t]u=-[u,t,w]v-[t,v,w]u.
+\]
+En comparant avec la question 2, $-[u,v,w]t+[u,v,t]w=-[u,t,w]v-[t,v,w]u$, d'où le résultat.
+}
+\end{enumerate}
+}

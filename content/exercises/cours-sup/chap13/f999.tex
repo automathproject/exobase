@@ -1,0 +1,110 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.95, p. 578
+% Mise à jour : édition du 2 juillet 2013, exercice 13.94, p. 594
+\uuid{f999}
+\titre{Intégrales de Wallis}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Autre}
+\theme{intégrales de Wallis, intégration par parties, relation de récurrence, équivalent}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\texte{
+Pour tout $n\in\mathbb{N}$, on pose :
+\[
+I_n=\int_0^{\frac{\pi}{2}}\sin^nt\,\mathrm{d}t.
+\]
+Une telle intégrale est appelée \emph{intégrale de Wallis}.
+}
+\begin{enumerate}
+\item \question{
+Montrer que
+\[
+\forall n\in\mathbb{N},\quad I_n=\int_0^{\frac{\pi}{2}}\cos^nt\,\mathrm{d}t.
+\]
+}
+\reponse{
+Soit $n\in\mathbb{N}$. En posant $x=\dfrac{\pi}{2}-t$ :
+\[
+I_n=\int_0^{\frac{\pi}{2}}\sin^nt\,\mathrm{d}t=-\int_{\frac{\pi}{2}}^0\sin^n\left(\frac{\pi}{2}-x\right)\,\mathrm{d}x=\int_0^{\frac{\pi}{2}}\cos^nx\,\mathrm{d}x
+\]
+}
+
+\item \question{Calculer $I_0$ et $I_1$.}
+\reponse{On vérifie facilement que $I_0=\dfrac{\pi}{2}$ et $I_1=1$.}
+
+\item \question{
+Montrer que
+\[
+\forall n\in\mathbb{N},\quad I_{n+2}=\frac{n+1}{n+2}I_n
+\]
+}
+\reponse{
+En effectuant une intégration par parties, on montre que :
+\[
+\begin{aligned}
+I_{n+2} & =\int_0^{\frac{\pi}{2}}\sin t\cdot\sin^{n+1}t\,\mathrm{d}t\\
+& =\left[-\cos t\cdot\sin^{n+1}t\right]_0^{\frac{\pi}{2}}+(n+1)\int_0^{\frac{\pi}{2}}\cos^2t\cdot\sin^nt\,\mathrm{d}t\\
+& =(n+1)\int_0^{\frac{\pi}{2}}\left(1-\sin^2t\right)\cdot\sin^nt\,\mathrm{d}t
+\end{aligned}
+\]
+donc : $I_{n+2}=(n+1)I_n-(n+1)I_{n+2}$ d'où : $I_{n+2}=\dfrac{n+1}{n+2}I_n$.
+}
+
+\item \question{En déduire, pour tout $p\in\mathbb{N}$, une expression de $I_{2p}$ et $I_{2p+1}$ à l'aide de factorielles.}
+\reponse{
+D'après les deux questions précédentes et grâce à un raisonnement par récurrence, on montre que, pour tout $p\in\mathbb{N}$ :
+\[
+I_{2p}=\frac{(2p)!}{2^{2p}\left(p!\right)^2}\frac{\pi}{2}\quad\text{et}\quad I_{2p+1}=\frac{2^{2p}\left(p!\right)^2}{(2p+1)!}.
+\]
+}
+
+\item \question{Montrer que $(I_n)$ est décroissante et positive. En déduire que $(I_n)$ est convergente.}
+\reponse{
+Pour tout $t\in\left[0,\dfrac{\pi}{2}\right]$, $\sin^nt\geqslant\sin^{n+1}t$ donc $I_n\geqslant I_{n+1}$ et $(I_n)$ est décroissante. Par ailleurs : $\sin^nt\geqslant0$ donc $I_n\geqslant0$. La
+suite $(I_n)$ est donc décroissante et minorée. Par application du théorème de la limite monotone, $(I_n)$ est convergente.
+}
+
+\item \question{
+En déduire que pour tout $n\in\mathbb{N}$ :
+\[
+1\leqslant\frac{I_{n+1}}{I_{n+2}}\leqslant\frac{I_n}{I_{n+2}}.
+\]
+}
+\reponse{
+$(I_n)$ étant décroissante, il vient que : $I_{n+2}\leqslant I_{n+1}\leqslant I_n$ et, comme $I_{n+2}>0$ d'après la question 4, ceci s'écrit aussi :
+$1\leqslant\dfrac{I_{n+1}}{I_{n+2}}\leqslant\dfrac{I_n}{I_{n+2}}$.
+}
+
+\item \question{Montrer que $I_n\underset{n\to+\infty}{\sim}I_{n+1}$.}
+\reponse{
+D'après les questions 3 et 6, on obtient :
+\[
+1\leqslant\frac{I_{n+1}}{I_{n+2}}\leqslant\frac{I_n}{I_{n+2}}=\frac{n+2}{n+1}
+\]
+mais $\dfrac{n+2}{n+1}\xrightarrow[n\to+\infty]{}1$ donc, par application du théorème des gendarmes, $\dfrac{I_{n+1}}{I_{n+2}}\xrightarrow[n\to+\infty]{}1$ et donc : $I_{n+2}\underset{n\to+\infty}{\sim}I_{n+1}$ ou encore :
+$I_n\underset{n\to+\infty}{\sim}I_{n+1}$.
+}
+
+\item \question{Établir que pour tout $n\in\mathbb{N}$, $(n+1)I_{n+1}I_n=\dfrac{\pi}{2}$.}
+\reponse{
+En utilisant les expressions trouvées dans la question 4, on montre que : $(n+1)I_{n+1}I_n=\dfrac{\pi}{2}$.
+
+On peut aussi remarquer que, d'après la question 3, $(n+2)I_{n+2}I_{n+1}=(n+1)I_nI_{n+1}$ : la suite $\left((n+1)I_{n+1}I_n\right)$ est constante, égale à $I_1I_0=\dfrac{\pi}{2}$.
+}
+
+\item \question{En déduire : $I_n\underset{n\to+\infty}{\sim}\sqrt{\dfrac{\pi}{2n}}$.}
+\reponse{
+Par application des deux questions précédentes et par opérations sur les équivalents :
+\[
+I_n=\sqrt{I_n^2}\underset{n\to+\infty}{\sim}\sqrt{I_n\cdot I_{n+1}}=\sqrt{\frac{\pi}{2(n+1)}}\underset{n\to+\infty}{\sim}\boxed{\sqrt{\frac{\pi}{2n}}}.
+\]
+}
+\end{enumerate}
+}

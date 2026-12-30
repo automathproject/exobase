@@ -1,0 +1,49 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.20, p. 488
+\uuid{kVoL}
+\titre{Classe de la fonction x² ln(x²) prolongée en 0}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Calculs}
+\theme{dérivée seconde, classe C1, taux d'accroissement}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.derivabilite.d, pcsi.derivabilite.d, ptsi.derivabilite.d, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a}
+
+\contenu{
+\texte{
+Soit $f$ la fonction définie sur $\mathbb{R}$ par :
+\[
+f(x)=\begin{cases}x^2\ln\left(x^2\right) & \text{si }x\neq0\\0 & \text{si }x=0\end{cases}
+\]
+}
+\begin{enumerate}
+\item \question{Vérifier que $f$ est dérivable sur $\mathbb{R}$ et calculer $f'$.}
+\reponse{
+La fonction $f$ est dérivable sur $\mathbb{R}^*$ comme produit et composée de fonctions dérivables. De plus, si $x\neq0$, $f'(x)=2x\left(\ln\left(x^2\right)+1\right)$. En $x=0$, le taux
+d'accroissement de $f$ est donné par :
+\[
+\Delta(x)=\frac{x^2\ln\left(x^2\right)}{x}=x\ln x^2\xrightarrow[x\to0]{}0
+\]
+donc $f$ est aussi dérivable en $0$ et $f'(0)=0$.
+}
+
+\item \question{La fonction $f$ est-elle de classe $\mathcal{C}^1$ sur $\mathbb{R}$ ?}
+\reponse{
+La fonction $f'$ est clairement continue sur $\mathbb{R}^*$. De plus $f'(x)\xrightarrow[x\to0]{}0$ car $x\ln x^2\xrightarrow[x\to0]{}0$ donc $f'$ est aussi continue en $0$. En conclusion, $f$ est de classe
+$\mathcal{C}^1$ sur $\mathbb{R}$.
+}
+
+\item \question{La fonction $f$ est-elle deux fois dérivable sur $\mathbb{R}$ ?}
+\reponse{
+Pour tout $x\in\mathbb{R}^*$, $f'(x)=2x\left(\ln\left(x^2\right)+1\right)$ donc $f'$ est dérivable sur $\mathbb{R}^*$ par opérations sur les fonctions dérivables. Le taux d'accroissement de
+$f'$ en $0$ est donné par, pour tout $x\in\mathbb{R}^*$ :
+\[
+\Delta(x)=\frac{2x\left(\ln\left(x^2\right)+1\right)}{x}=2\left(\ln\left(x^2\right)+1\right)\xrightarrow[x\to0]{}-\infty
+\]
+et donc $f$ n'est pas deux fois dérivable en $0$.
+}
+\end{enumerate}
+}

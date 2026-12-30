@@ -1,0 +1,55 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.44, p. 385
+\uuid{YA3P}
+\titre{Moyenne arithmético-géométrique}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suite définie par une relation de récurrence}
+\theme{suites imbriquées, théorème de la limite monotone, moyenne arithmétique, moyenne géométrique}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d}
+
+\contenu{
+\texte{
+Soient deux réels $a_0>0$ et $b_0>0$. On définit deux suites $(a_n)$ et $(b_n)$ par les relations de récurrence :
+\[
+\forall n\in\mathbb{N},\quad a_{n+1}=\sqrt{a_nb_n}\quad b_{n+1}=\frac{a_n+b_n}{2}
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $\forall n\in\mathbb{N}^*$, $a_n\leqslant b_n$.}
+\reponse{
+On montre par récurrence que : $\forall n\in\mathbb{N}$, $a_n>0$ et $b_n>0$, ce qui montre que $a_n$ et $b_n$ sont définis pour tout $n\in\mathbb{N}$. De plus :
+\[
+\forall n\in\mathbb{N},\quad a_{n+1}=\sqrt{a_n}\sqrt{b_n}\leqslant\frac{1}{2}\left(\sqrt{a_n}^2+\sqrt{b_n}^2\right)=b_{n+1}
+\]
+ce qui montre que : $\forall n\in\mathbb{N}^*$, $a_n\leqslant b_n$.
+}
+
+\item \question{Montrer que $(a_n)$ et $(b_n)$ sont monotones à partir du rang $1$, qu'elles convergent et qu'elles ont la même limite.}
+\reponse{
+Soit $n\geqslant1$. Calculons
+\[
+\frac{a_{n+1}}{a_n}=\sqrt{\frac{b_n}{a_n}}\geqslant\sqrt{\frac{a_n}{a_n}}=1\quad\text{et}\quad b_{n+1}-b_n=\frac{a_n-b_n}{2}\leqslant0
+\]
+(on a utilisé que $a_n\leqslant b_n$). Donc $\forall n\geqslant1$, $a_{n+1}\geqslant a_n$ et $b_{n+1}\leqslant b_n$. On a alors prouvé que $(a_n)$ est croissante et
+$(b_n)$ décroissante à partir du rang $1$. Puisque
+\[
+a_1\leqslant\cdots\leqslant a_{n-1}\leqslant a_n\leqslant b_n\leqslant b_{n-1}\leqslant\ldots\leqslant b_1
+\]
+la suite $(a_n)$ est croissante et majorée par $b_1$. Donc elle converge vers $l\in\mathbb{R}$. De même, la suite $(b_n)$ est décroissante et minorée par $a_1$, et donc
+elle converge vers $l'\in\mathbb{R}$. De plus, la suite $(a_{n+1})$ est extraite de $(a_n)$ et elle converge donc vers $l$. De même, la suite extraite $(b_{n+1})$ converge
+vers $l'$. En passant à la limite dans les relations de récurrence, on obtient :
+\[
+l=\sqrt{ll'}\quad\text{et}\quad l'=\frac{l+l'}{2}
+\]
+De la deuxième, on tire que $l=l'$. Les deux suites convergent donc vers la même limite.
+
+\textbf{Remarque :} cet exercice peut être aussi traité en montrant que les suites $(a_n)$ et $(b_n)$ sont adjacentes à partir du rang $1$.
+}
+\end{enumerate}
+}

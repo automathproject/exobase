@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.52, p. 453
+\uuid{lHNJ}
+\titre{Une moyenne de valeurs est une valeur}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : théorie}
+\theme{théorème des valeurs intermédiaires, moyenne, raisonnement par l'absurde}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c}
+
+\contenu{
+\question{
+Soit $f:\mathbb{R}\to\mathbb{R}$ une fonction continue, $n\in\mathbb{N}^*$ et $x_1,\ldots,x_n\in\mathbb{R}$. Montrer qu'il existe $c\in\mathbb{R}$ tel que
+\[
+f(c)=\frac{f(x_1)+\cdots+f(x_n)}{n}
+\]
+}
+\indication{Résoudre d'abord l'exercice pour $n=2$ en faisant un dessin. Passer ensuite au cas général.}
+\reponse{
+Notons
+\[
+t=\frac{f(x_1)+\cdots+f(x_n)}{n}
+\]
+Montrons qu'il existe $i\in\llbracket1,n\rrbracket$ tel que $t\leqslant f(x_i)$. Par l'absurde, si $\forall k\in\llbracket1,n\rrbracket$, $f(x_k)<t$, en additionnant ces inégalités, on aurait
+\[
+nt=\sum_{k=1}^nf(x_k)<nt
+\]
+ce qui est absurde. On montre de même qu'il existe $j\in\llbracket1,n\rrbracket$ tel que $t\geqslant f(x_j)$.
+
+Par conséquent, $t\in\left[f(x_j),f(x_i)\right]$ et d'après le théorème des valeurs intermédiaires, comme $f$ est continue sur $\mathbb{R}$, il existe $c$ compris entre $x_j$ et $x_i$ tel que
+$t=f(c)$.
+}
+}

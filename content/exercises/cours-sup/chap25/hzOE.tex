@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.111, p. 1014
+\uuid{hzOE}
+\titre{Rang et compatibilité d'un système de quatre équations}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Système linéaire, rang}
+\theme{système linéaire, paramètre, pivot de Gauss, compatibilité, rang}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.c, mpsi-mp2i.matrices-applications-lineaires.c, pcsi.calcul-matriciel-systemes-lineaires.c, ptsi.calcul-matriciel-systemes-lineaires.c, pcsi.matrices-applications-lineaires.d, ptsi.matrices-applications-lineaires.d}
+
+\contenu{
+\question{Soit $f$ l'application linéaire qui fait correspondre au vecteur $(x,y,z)$ le vecteur $(a,b,c,d)$ dont les coordonnées sont définies par le système suivant :
+\[
+\begin{cases}-x-y+mz=a\\-mx+y+mz=b\\x-y-mz=c\\mx+y+z=d\end{cases}
+\]
+Déterminer suivant les valeurs du paramètre réel $m$, le rang de $f$. En déduire le nombre de solutions du système précédent puis le résoudre en fonction du second membre.}
+\reponse{
+Après permutation des deuxième et troisième lignes, on effectue des opérations élémentaires sur les lignes du tableau :
+\[
+\begin{array}{rrr|c}-1&-1&m&a\\1&-1&-m&c\\-m&1&m&b\\m&1&1&d\end{array}\qquad\begin{array}{l}\\L_2\leftarrow L_2+L_1\\L_3\leftarrow L_3-mL_1\\L_4\leftarrow L_4+mL_1\end{array}\qquad\begin{array}{rrr|c}-1&-1&m&a\\0&-2&0&a+c\\0&1+m&m-m^2&b-ma\\0&1-m&1+m^2&d+ma\end{array}
+\]
+puis
+\[
+\begin{array}{l}\\\\L_3\leftarrow L_3+\frac{1+m}{2}L_2\\L_4\leftarrow L_4+\frac{1-m}{2}L_2\end{array}\qquad\begin{array}{rrr|c}-1&-1&m&a\\0&-2&0&a+c\\0&0&m-m^2&b-ma+\frac{1+m}{2}(a+c)\\0&0&1+m^2&d+ma+\frac{1-m}{2}(a+c)\end{array}
+\]
+Comme $1+m^2\neq0$, le rang de $f$ égale $3$ quel que soit le réel $m$. Donc s'il existe une solution, alors elle est unique. La relation de compatibilité est obtenue en éliminant $z$ entre les troisième et quatrième équations :
+\[
+(1+m^2)\left(b-ma+\frac{1+m}{2}(a+c)\right)=(m-m^2)\left(d+ma+\frac{1-m}{2}(a+c)\right).
+\]
+En particulier, si $m=0$ ou $m=1$, elle s'écrit $b-ma+\dfrac{1+m}{2}(a+c)=0$. Si cette relation n'est pas vérifiée, le système n'a pas de solution. Si elle l'est, l'unique solution est donnée par
+\[
+z=\frac{1}{1+m^2}\left(d+ma+\frac{1-m}{2}(a+c)\right),\quad y=-\frac{a+c}{2},\quad x=\frac{c-a}{2}+mz.
+\]
+}
+}

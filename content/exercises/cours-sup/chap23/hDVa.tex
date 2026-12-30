@@ -1,0 +1,49 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.44, p. 862
+\uuid{hDVa}
+\titre{Décomposition d'un espace de suites récurrentes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Somme directe}
+\theme{sous-espaces supplémentaires, suites récurrentes linéaires, analyse-synthèse}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d, mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a, pcsi.raisonnement-vocabulaire-ensembliste.a, ptsi.raisonnement-vocabulaire-ensembliste.a}
+
+\contenu{
+\texte{On définit dans l'espace $E$ des suites réelles :
+\[
+\begin{aligned}
+F&=\left\{(x_n)\in E\mid\forall n\in\mathbb{N},\quad x_{n+3}-x_{n+2}-x_{n+1}+x_n=0\right\}\\
+G&=\left\{(x_n)\in E\mid\forall n\in\mathbb{N},\quad x_{n+1}+x_n=0\right\}\\
+H&=\left\{(x_n)\in E\mid\forall n\in\mathbb{N},\quad x_{n+2}-2x_{n+1}+x_n=0\right\}
+\end{aligned}
+\]
+}
+\question{Montrer que $F=G\oplus H$.}
+\reponse{
+On montre d'abord que $G\subset F$ et que $H\subset F$. Il suffit d'écrire
+\[
+\begin{aligned}
+x_{n+3}-x_{n+2}-x_{n+1}+x_n&=(x_{n+3}+x_{n+2})-2(x_{n+2}+x_{n+1})+(x_{n+1}+x_n)\\
+&=(x_{n+3}-2x_{n+2}+x_{n+1})+(x_{n+2}-2x_{n+1}+x_n).
+\end{aligned}
+\]
+\begin{itemize}
+\item Montrons que $G\cap H=\{0_E\}$. Soit $(x_n)\in G\cap H$. Comme $(x_n)\in G$, on montre que $\forall n\in\mathbb{N}$, $x_n=(-1)^nx_0$. En écrivant que $(x_n)\in H$, on trouve que $\forall n\in\mathbb{N}$, $(-1)^nx_0[1+2+1]=0$ ce qui montre que $x_0=0$ et par la suite, $(x_n)=0_E$.
+\item Montrons que $F=G+H$. On a déjà prouvé que $G\subset F$ et $H\subset F$. Par conséquent, $G+H\subset F$. Il nous faut montrer que $F\subset G+H$. Soit $(x_n)\in F$. En effectuant une partie recherche, si $(x_n)=(u_n)+(v_n)$ avec $(u_n)\in G$ et $(v_n)\in H$, puisque $(u_n)\in G$, il existe $\lambda\in\mathbb{R}$ tel que $(u_n)=\lambda\left((-1)^n\right)$. En écrivant que $(v_n)=(x_n)-(u_n)$, puisque $(v_n)\in H$, il faut que $v_2-2v_1+v_0=0$ et par conséquent, on trouve que $\lambda=\dfrac{x_0-2x_1+x_2}{4}$.
+
+\textbf{Partie rédaction :} Posons $\forall n\in\mathbb{N}$,
+\[
+u_n=\frac{x_0-2x_1+x_2}{4}(-1)^n\qquad v_n=x_n-\frac{x_0-2x_1+x_2}{4}(-1)^n
+\]
+On a bien $(u_n)+(v_n)=(x_n)$, et $(u_n)\in G$. Montrons que $(v_n)\in H$. Soit $n\in\mathbb{N}$,
+\[
+v_{n+2}-2v_{n+1}+v_n=(x_{n+2}-2x_{n+1}+x_n)-(x_0-2x_1+x_2)(-1)^n
+\]
+On montre par récurrence sur $n$ (car $(x_n)\in F$), que cette quantité est nulle pour tout entier $n$ : si $w_n=x_{n+2}-2x_{n+1}+x_n$, on a $w_{n+1}=-w_n$.
+\end{itemize}
+}
+}

@@ -1,0 +1,56 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 9.17, p. 349
+\uuid{rJYU}
+\titre{Partie entière d'une somme d'inverses de racines carrées}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Propriétés de R}
+\sousChapitre{Propriétés des nombres réels}
+\theme{partie entière, somme télescopique, quantité conjuguée, encadrement}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-reels-suites.a, pcsi.raisonnement-vocabulaire-ensembliste.c, ptsi.raisonnement-vocabulaire-ensembliste.c, mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a, mpsi-mp2i.calcul-algebrique-trigonometrie.c, pcsi.calcul-algebrique-trigonometrie.c, ptsi.calcul-algebrique-trigonometrie.c}
+
+\contenu{
+\begin{enumerate}
+\item \question{
+Montrer que
+\[
+\forall n\in\mathbb{N}^*,\ \sqrt{n+1}-\sqrt{n}<\frac{1}{2\sqrt{n}}<\sqrt{n}-\sqrt{n-1}
+\]
+}
+\reponse{
+On a :
+\[
+\sqrt{n+1}-\sqrt{n}=\frac{\left(\sqrt{n+1}-\sqrt{n}\right)\left(\sqrt{n+1}+\sqrt{n}\right)}{\sqrt{n+1}+\sqrt{n}}=\frac{1}{\sqrt{n+1}+\sqrt{n}}<\frac{1}{2\sqrt{n}}.
+\]
+On montre de même que :
+\[
+\frac{1}{2\sqrt{n}}<\sqrt{n}-\sqrt{n-1}.
+\]
+}
+
+\item \question{
+En déduire la partie entière de
+\[
+\frac{1}{2}\left(1+\frac{1}{\sqrt{2}}+\ldots+\frac{1}{\sqrt{10000}}\right)
+\]
+}
+\reponse{
+On en déduit que
+\[
+\sum_{i=1}^{10000}\left(\sqrt{i+1}-\sqrt{i}\right)<\frac{1}{2}\left(1+\frac{1}{\sqrt{2}}+\ldots+\frac{1}{\sqrt{10000}}\right)<\sum_{i=1}^{10000}\left(\sqrt{i}-\sqrt{i-1}\right).
+\]
+Mais les deux sommes extrêmes sont télescopiques et on trouve :
+\[
+\sqrt{10001}-1<\frac{1}{2}\left(1+\frac{1}{\sqrt{2}}+\ldots+\frac{1}{\sqrt{10000}}\right)<\sqrt{10000}
+\]
+Soit aussi :
+\[
+99<\frac{1}{2}\left(1+\frac{1}{\sqrt{2}}+\ldots+\frac{1}{\sqrt{10000}}\right)<100.
+\]
+On en déduit que $\boxed{E\left(\frac{1}{2}\left(1+\frac{1}{\sqrt{2}}+\ldots+\frac{1}{\sqrt{10000}}\right)\right)=99}$
+}
+\end{enumerate}
+}

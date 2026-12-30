@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.21, p. 613
+\uuid{W5BT}
+\titre{Limite avec des puissances de x itérées}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\theme{limite, équivalent, croissances comparées}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\texte{Trouver la limite lorsque $x\to0^+$ de la fonction définie par :}
+\question{
+\[
+f(x)=\frac{x^{x^x}\ln x}{x^x-1}
+\]
+}
+\reponse{
+On utilise les équivalents usuels :
+\[
+f(x)=\frac{x^{x^x}\ln x}{x^x-1}=\frac{x^{x^x}\ln x}{e^{x\ln x}-1}\underset{x\to0^+}{\sim}\frac{x^{x^x}\ln x}{x\ln x}=x^{x^x-1}
+\]
+car $x\ln x\xrightarrow[x\to0^+]{}0$. Mais $x^{x^x-1}=e^{\left(x^x-1\right)\ln x}$ et $x^x-1=e^{x\ln x}-1\underset{x\to0^+}{\sim}x\ln x$ donc
+\[
+\left(x^x-1\right)\ln x\underset{x\to0^+}{\sim}x\ln^2x\xrightarrow[x\to0^+]{}0
+\]
+donc par composition de limites $\boxed{f(x)\xrightarrow[x\to0^+]{}e^0=1}$.
+}
+}

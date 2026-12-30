@@ -1,0 +1,54 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.46, p. 730
+\uuid{jJJd}
+\titre{Un anneau commutatif sur les couples d'entiers}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Anneau}
+\theme{anneau, sous-anneau, loi de composition interne}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.structures-algebriques.c}
+
+\contenu{
+\texte{On définit sur $\mathbb{Z}^2$ deux lois de composition internes notées $+$ et $\star$ et définies, pour tous $(a,b),(c,d)\in\mathbb{Z}^2$, par :
+\[
+(a,b)+(c,d)=(a+c,b+d)\quad\text{et}\quad(a,b)\star(c,d)=(ac,ad+bc)
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $\left(\mathbb{Z}^2,+,\star\right)$ est un anneau commutatif.}
+\reponse{
+\begin{itemize}
+\item Les deux lois sont internes.
+\item L'addition est commutative, associative, admet $(0,0)$ comme élément neutre et $(a,b)$ admet $(-a,-b)$ comme opposé.
+\item Associativité de la loi $\star$ :
+\[
+\begin{aligned}
+\left((a,b)\star(c,d)\right)\star(f,g)&=(ac,ad+bc)\star(f,g)=\left(acf,acg+(ad+bc)f\right)=(acf,acg+adf+bcf)\\
+(a,b)\star\left((c,d)\star(f,g)\right)&=(a,b)\star(cf,cg+df)=\left(acf,a(cg+df)+bcf\right)=(acf,acg+adf+bcf)
+\end{aligned}
+\]
+ce qu'il fallait vérifier.
+\item La loi $\star$ est commutative, et admet $(1,0)$ comme élément neutre.
+\item Distributivité :
+\[
+\begin{aligned}
+(a,b)\star\left((c,d)+(f,g)\right)&=(a,b)\star(c+f,d+g)=\left(a(c+f),a(d+g)+b(c+f)\right)\\
+&=\left(ac+af,(ad+bc)+(ag+bf)\right)=(a,b)\star(c,d)+(a,b)\star(f,g)
+\end{aligned}
+\]
+ce qu'il fallait vérifier.
+\end{itemize}
+Donc $\left(\mathbb{Z}^2,+,\star\right)$ est un anneau commutatif.
+}
+
+\item \question{Montrer que $A=\left\{(a,0)\mid a\in\mathbb{Z}\right\}$ est un sous-anneau de $\left(\mathbb{Z}^2,+,\star\right)$.}
+\reponse{
+$A$ contient l'élément neutre $(1,0)$ de la loi $\star$. Pour $(a,c)\in\mathbb{Z}^2$, $(a,0)-(c,0)=(a-c,0)\in A$ et $(a,0)\star(c,0)=(ac,0)\in A$. $A$ est donc un sous-anneau de $\left(\mathbb{Z}^2,+,\star\right)$.
+}
+\end{enumerate}
+}

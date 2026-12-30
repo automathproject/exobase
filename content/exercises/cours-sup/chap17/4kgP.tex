@@ -1,0 +1,48 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.1, p. 674
+\uuid{4kgP}
+\titre{Limites en (0,0) de fonctions de deux variables (1)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonction de plusieurs variables}
+\sousChapitre{Limite}
+\theme{fonction de deux variables, limite, contre-exemple}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.fonctions-deux-variables.a, pcsi.fonctions-deux-variables.a, ptsi.fonctions-deux-variables.a}
+
+\contenu{
+\texte{Déterminer, si elle existe, la limite en $(0,0)$ des fonctions $f$ de deux variables réelles données par :}
+\begin{enumerate}
+\item \question{$f(x,y)=\dfrac{x^3}{y}$}
+\reponse{
+Pour $x\neq0$, $f_1(x)=f(0,x)=0$ et $f_2(x)=f\left(x,x^3\right)=1$. Si $f$ avait une limite $\ell$ en $(0,0)$, ces deux fonctions composées $f_1$ et $f_2$ auraient la même limite $\ell$ en $0$, ce qui est impossible.
+}
+
+\item \question{$f(x,y)=\dfrac{\operatorname{ch}(xy)-\cos(xy)}{x^2y^2}$}
+\reponse{
+Pour tous $x,y\neq0$, $f(x,y)=\dfrac{\operatorname{ch}(xy)-1}{x^2y^2}-\dfrac{\cos(xy)-1}{x^2y^2}$ et comme $\operatorname{ch} t-1\underset{t\to0}{\sim}\dfrac{t^2}{2}$, $\cos t-1\underset{t\to0}{\sim}-\dfrac{t^2}{2}$, il vient que $f(x,y)\xrightarrow[(x,y)\to(0,0)]{}1$.
+}
+
+\item \question{$f(x,y)=\dfrac{xy}{x-y}$}
+\reponse{
+Pour $x\neq0$, $f_1(x)=f\left(x,x+x^3\right)=\dfrac{x^2+x^4}{-x^3}=-x-\dfrac{1}{x}$ n'admet pas de limite en zéro. Donc $f$ ne peut pas avoir de limite en $(0,0)$.
+}
+
+\item \question{$f(x,y)=xy\sin\dfrac{1}{x}$}
+\reponse{
+$|f(x,y)|\leqslant|xy|\xrightarrow[(x,y)\to(0,0)]{}0$ donc $f(x,y)\xrightarrow[(x,y)\to(0,0)]{}0$.
+}
+
+\item \question{$f(x,y)=\dfrac{x+2y}{x^2-y^2}$}
+\reponse{
+Pour $y\neq0$, $f_1(y)=f(2y,y)=\dfrac{4y}{3y^2}$ n'admet pas de limite en $0$, donc $f$ ne peut pas avoir de limite en $(0,0)$.
+}
+
+\item \question{$f(x,y)=\dfrac{xy}{x^2+y^2}$}
+\reponse{
+Pour $x\neq0$, $f(x,x)=\dfrac{1}{2}$ et $f(x,-x)=-\dfrac{1}{2}$. Donc $f$ ne peut pas avoir de limite en $(0,0)$.
+}
+\end{enumerate}
+}

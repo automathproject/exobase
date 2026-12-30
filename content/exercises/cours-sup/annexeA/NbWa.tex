@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice A1.10, p. 1120
+\uuid{NbWa}
+\titre{Point fixe d'une application croissante pour l'inclusion}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Ensemble}
+\theme{famille de parties, intersection, inclusion, point fixe}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.b, pcsi.raisonnement-vocabulaire-ensembliste.b, ptsi.raisonnement-vocabulaire-ensembliste.b}
+
+\contenu{
+\texte{Soit $E$ un ensemble et $f:\mathcal{P}(E)\to\mathcal{P}(E)$ une application croissante pour l'inclusion :
+\[
+\forall(A,B)\in\mathcal{P}(E)^2,\quad A\subset B\Longrightarrow f(A)\subset f(B)
+\]
+On note
+\[
+\mathcal{F}=\{X\in\mathcal{P}(E)\mid f(X)\subset X\}
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $\forall X\in\mathcal{P}(E)$, $X\in\mathcal{F}\Longrightarrow f(X)\in\mathcal{F}$.}
+\reponse{Soit $X\in\mathcal{F}$. Montrons que $f(X)\in\mathcal{F}$. Comme $X\in\mathcal{F}$, $f(X)\subset X$. Comme $f$ est croissante, $f(f(X))\subset f(X)$ ce qui montre que $f(X)\in\mathcal{F}$.}
+\item \question{Soit $X_0=\displaystyle\bigcap_{X\in\mathcal{F}}X$. Montrer que $f(X_0)=X_0$.}
+\reponse{
+\begin{itemize}
+\item Montrons que $f(X_0)\subset X_0$. Soit $X\in\mathcal{F}$. Comme $X_0\subset X$, et que $f$ est croissante, $f(X_0)\subset f(X)$. Puisque $X\in\mathcal{F}$, $f(X)\subset X$. On a donc $f(X_0)\subset X$. Comme $\forall X\in\mathcal{F}$, $f(X_0)\subset X$, par définition de l'intersection d'une famille, $f(X_0)\subset\displaystyle\bigcap_{X\in\mathcal{F}}X=X_0$.
+\item $\supset$ : on vient de montrer que $X_0\in\mathcal{F}$ et donc d'après la première question, on a également $f(X_0)\in\mathcal{F}$ et donc $X_0=\displaystyle\bigcap_{X\in\mathcal{F}}X\subset f(X_0)$.
+\end{itemize}
+}
+\end{enumerate}
+}

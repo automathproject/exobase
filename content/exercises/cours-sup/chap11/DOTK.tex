@@ -1,0 +1,60 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.11, p. 438
+\uuid{DOTK}
+\titre{Calculs de limites de fonctions (9)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Limite de fonctions}
+\theme{limite de fonction, exponentielle, taux d'accroissement, factorisation}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a}
+
+\contenu{
+\texte{Déterminer les limites suivantes :}
+\begin{enumerate}
+\item \question{$\displaystyle\lim_{x\to0^+}\frac{2\cos^2\frac{1}{x}-\sin\frac{1}{x}+3}{x+\sqrt{x}}$}
+\reponse{
+Pour tout $x\in\mathbb{R}_+^*$ : $2\leqslant2\cos^2\dfrac{1}{x}-\sin\dfrac{1}{x}+3$ donc par comparaison :
+$\displaystyle\lim_{x\to0^+}\frac{2\cos^2\frac{1}{x}-\sin\frac{1}{x}+3}{x+\sqrt{x}}=\boxed{+\infty}$.
+}
+
+\item \question{$\displaystyle\lim_{x\to0^+}(\sin x)^{\frac{1}{\ln x}}$}
+\reponse{
+\[
+(\sin x)^{\frac{1}{\ln x}}=e^{\frac{\ln\sin x}{\ln x}}=e^{\frac{\ln\frac{\sin x}{x}+\ln x}{\ln x}}=e^{\frac{\ln\frac{\sin x}{x}}{\ln x}+1}
+\]
+mais $\dfrac{\sin x}{x}\xrightarrow[x\to0]{}1$ donc $\dfrac{\ln\frac{\sin x}{x}}{\ln x}\xrightarrow[x\to0^+]{}0$ et $\displaystyle\lim_{x\to0^+}(\sin x)^{\frac{1}{\ln x}}=\boxed{e}$.
+}
+
+\item \question{$\displaystyle\lim_{x\to-1}\frac{x^3+x^2-x-1}{x^3-3x-2}$}
+\reponse{
+$\dfrac{x^3+x^2-x-1}{x^3-3x-2}=\dfrac{(x+1)\left(x^2-1\right)}{(x+1)^2(x-2)}=\dfrac{x-1}{x-2}\xrightarrow[x\to-1]{}\boxed{\dfrac{2}{3}}$
+}
+
+\item \question{$\displaystyle\lim_{x\to0}\frac{\sqrt{1+\sin x}-\sqrt{1-\sin x}}{x}$}
+\reponse{
+\[
+\begin{aligned}
+\frac{\sqrt{1+\sin x}-\sqrt{1-\sin x}}{x} & =\frac{\left(\sqrt{1+\sin x}-\sqrt{1-\sin x}\right)\left(\sqrt{1+\sin x}+\sqrt{1-\sin x}\right)}{x\left(\sqrt{1+\sin x}+\sqrt{1-\sin x}\right)}\\
+& =\frac{2\sin x}{x\left(\sqrt{1+\sin x}+\sqrt{1-\sin x}\right)}\xrightarrow[x\to0]{}\boxed{1}
+\end{aligned}
+\]
+car $\sin x/x\xrightarrow[x\to0]{}1$.
+}
+
+\item \question{$\displaystyle\lim_{x\to0}\frac{\tan x}{x}$}
+\reponse{
+On reconnaît le taux d'accroissement de la fonction tangente en $0$. Cette fonction étant dérivable en $0$, on obtient : $\displaystyle\lim_{x\to0}\frac{\tan x}{x}=\tan'(0)=\boxed{1}$.
+}
+
+\item \question{$\displaystyle\lim_{x\to+\infty}\left(1+\frac{1}{x}\right)^x$}
+\reponse{
+$\left(1+\dfrac{1}{x}\right)^x=e^{x\ln\left(1+\frac{1}{x}\right)}=e^{\frac{\ln(1+X)}{X}}$ avec $X=\dfrac{1}{x}\xrightarrow[x\to+\infty]{}0$ et $e^{\frac{\ln(1+X)}{X}}\xrightarrow[X\to0]{}e$ donc
+$\displaystyle\lim_{x\to+\infty}\left(1+\frac{1}{x}\right)^x=\boxed{e}$.
+}
+\end{enumerate}
+}

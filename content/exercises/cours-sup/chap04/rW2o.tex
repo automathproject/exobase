@@ -1,0 +1,55 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 4.32, p. 193
+% Mise à jour : édition du 2 juillet 2013, exercice 4.32, p. 198
+\uuid{rW2o}
+\titre{Sommes de cosinus et de sinus hyperboliques}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonctions circulaires et hyperboliques inverses}
+\sousChapitre{Fonctions hyperboliques et hyperboliques inverses}
+\theme{somme géométrique, cosinus hyperbolique, sinus hyperbolique, exponentielle}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a}
+
+\contenu{
+\question{
+Pour tout $(a,b)\in\mathbb{R}^2$ et $n\in\mathbb{N}$, calculer :
+\[
+C_n=\sum_{k=0}^n\operatorname{ch}(a+kb)\quad\text{et}\quad S_n=\sum_{k=0}^n\operatorname{sh}(a+kb).
+\]
+}
+\reponse{
+Soient $(a,b)\in\mathbb{R}^2$ et $n\in\mathbb{N}$. On a
+\[
+C_n+S_n=\sum_{k=0}^n\left(\operatorname{ch}(a+kb)+\operatorname{sh}(a+kb)\right)=\sum_{k=0}^ne^{a+kb}=e^a\sum_{k=0}^n\left(e^b\right)^k
+=\begin{cases}e^a\dfrac{1-e^{(n+1)b}}{1-e^b} & \text{si }b\neq0\\ (n+1)e^a & \text{si }b=0\end{cases}
+\]
+De plus, pour $b\neq0$, en utilisant la technique des angles moitiés, il vient :
+\[
+\frac{1-e^{(n+1)b}}{1-e^b}=e^{\frac{nb}{2}}\,\frac{\operatorname{sh}\frac{(n+1)b}{2}}{\operatorname{sh}\frac{b}{2}}.
+\]
+De même :
+\[
+C_n-S_n=\sum_{k=0}^n\left(\operatorname{ch}(a+kb)-\operatorname{sh}(a+kb)\right)=\sum_{k=0}^ne^{-(a+kb)}=e^{-a}\sum_{k=0}^n\left(e^{-b}\right)^k
+=\begin{cases}e^{-a}\dfrac{1-e^{-(n+1)b}}{1-e^{-b}} & \text{si }b\neq0\\ (n+1)e^{-a} & \text{si }b=0\end{cases}
+\]
+et si $b\neq0$,
+\[
+\frac{1-e^{-(n+1)b}}{1-e^{-b}}=e^{-\frac{nb}{2}}\,\frac{\operatorname{sh}\frac{(n+1)b}{2}}{\operatorname{sh}\frac{b}{2}}.
+\]
+Par suite :
+\[
+C_n=\begin{cases}\dfrac{1}{2}\left(e^{a+\frac{nb}{2}}+e^{-a-\frac{nb}{2}}\right)\dfrac{\operatorname{sh}\frac{(n+1)b}{2}}{\operatorname{sh}\frac{b}{2}}=\operatorname{ch}\left(a+\dfrac{nb}{2}\right)\dfrac{\operatorname{sh}\frac{(n+1)b}{2}}{\operatorname{sh}\frac{b}{2}} & \text{si }b\neq0\\ (n+1)\operatorname{ch} a & \text{si }b=0\end{cases}
+\]
+et
+\[
+S_n=\begin{cases}\dfrac{1}{2}\left(e^{a+\frac{nb}{2}}-e^{-a-\frac{nb}{2}}\right)\dfrac{\operatorname{sh}\frac{(n+1)b}{2}}{\operatorname{sh}\frac{b}{2}}=\operatorname{sh}\left(a+\dfrac{nb}{2}\right)\dfrac{\operatorname{sh}\frac{(n+1)b}{2}}{\operatorname{sh}\frac{b}{2}} & \text{si }b\neq0\\ (n+1)\operatorname{sh} a & \text{si }b=0\end{cases}.
+\]
+
+En utilisant que $\operatorname{sh}$ est dérivable en $0$ de dérivée $\operatorname{ch}0=1$, on sait que $\lim_{x\to0}\operatorname{sh}x/x=1$ et donc
+$\lim_{x\to0}\operatorname{sh}(\alpha x)/x=\alpha$. On en déduit que les formules précédentes sont bien cohérentes car, par exemple, on a bien
+$\lim_{b\to0}C_n=(n+1)\operatorname{ch}a$.
+}
+}

@@ -1,0 +1,86 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 6.4, p. 255
+\uuid{zZ5v}
+\titre{Courbe à point de rebroussement et asymptotes obliques}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Courbes planes}
+\sousChapitre{Courbes paramétrées}
+\theme{courbe paramétrée, asymptote, point stationnaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{pt.fonctions-vectorielles-courbes.b, pt.fonctions-vectorielles-courbes.c}
+
+\contenu{
+\question{
+Étudier la courbe paramétrée définie par
+\[
+\begin{cases}
+x(t)=\dfrac{1}{1-t^2}\\[1ex]
+y(t)=\dfrac{t^3}{1-t^2}
+\end{cases}
+\]
+}
+\reponse{
+\begin{enumerate}
+\item Les fonctions $x$ et $y$ sont définies sur $\mathbb{R}\setminus\{-1,1\}$.
+\item \textbf{Restriction de l'intervalle d'étude.} Comme pour tout $t\in\mathbb{R}\setminus\{-1,1\}$, $x(-t)=x(t)$ et $y(-t)=-y(t)$, la courbe admet l'axe $(Ox)$ comme axe de symétrie et on restreint l'étude à $I=\mathbb{R}_+\setminus\{1\}$. Il n'y a pas d'autre symétrie évidente.
+\item \textbf{Variations.} Soit $t\in I$. On calcule
+\[
+x'(t)=\frac{2t}{\left(1-t^2\right)^2}\qquad y'(t)=-\frac{t^2\left(t^2-3\right)}{(t-1)^2(t+1)^2}
+\]
+On en déduit le tableau de variations suivant :
+\[
+\begin{array}{|c|ccccccc|}
+\hline
+t & 0 & & 1 & & \sqrt{3} & & +\infty\\
+\hline
+x'(t) & 0 & + & \| & + & & + & \\
+\hline
+x(t) & 1 & \nearrow & {+\infty}\;\|\;{-\infty} & \nearrow & -\frac{1}{2} & \nearrow & 0\\
+\hline
+y(t) & 0 & \nearrow & {+\infty}\;\|\;{-\infty} & \nearrow & -\frac{3\sqrt{3}}{2} & \searrow & -\infty\\
+\hline
+y'(t) & 0 & + & \| & + & 0 & - & \\
+\hline
+\end{array}
+\]
+\item \textbf{Étude du point stationnaire.} Le point de paramètre $t=0$ est stationnaire. Comme
+\[
+\frac{y(t)-y(0)}{x(t)-x(0)}=\frac{\frac{t^3}{1-t^2}}{\frac{1}{1-t^2}-1}=t\xrightarrow[t\to0]{}0
+\]
+la courbe admet une tangente horizontale en ce point. Par symétrie par rapport à $(Ox)$, et comme $x(t)\geqslant1$ au voisinage de $0$, c'est un point de rebroussement de première espèce.
+\item \textbf{Étude des branches infinies.} La courbe présente plusieurs branches infinies.
+\begin{itemize}
+\item Quand $t\to1$, on forme le quotient $y(t)/x(t)=t^3$, dont la limite vaut $1$. Puis
+\[
+y(t)-x(t)=\frac{t^3-1}{1-t^2}=-\frac{t^2+t+1}{t+1}\xrightarrow[t\to1]{}-\frac{3}{2}
+\]
+donc la droite d'équation $y=x-\frac{3}{2}$ est asymptote aux branches infinies quand $t\to1^+$ et $t\to1^-$. La position de la courbe par rapport à l'asymptote est donnée par le signe de
+\[
+y(t)-x(t)+\frac{3}{2}=-\frac{(2t+1)(t-1)}{2(t+1)}
+\]
+qui est positif quand $t$ est proche de $1$ par valeurs inférieures et négatif quand il est proche de $1$ par valeurs supérieures. La courbe est donc au-dessus de l'asymptote dans le premier cas et en dessous dans le second.
+\item Quand $t\to+\infty$, la courbe admet l'axe vertical comme asymptote.
+\end{itemize}
+Par symétrie, la droite d'équation $y=-x+\frac{3}{2}$ est asymptote à la courbe quand $t\to-1$.
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=0.7]
+\draw[->] (-5,0) -- (5.3,0);
+\draw[->] (0,-6) -- (0,6);
+\foreach \k in {-4,-3,-2,-1,1,2,3,4} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-5,-4,-3,-2,-1,1,2,3,4,5} {\draw (0,\k) +(-2pt,0) -- +(2pt,0) node[right] {\footnotesize $\k$};}
+\draw[dashed] (-4.5,-6) -- (5.2,3.7);
+\draw[dashed] (-4.5,6) -- (5.2,-3.7);
+\draw[red,thick,domain=0:0.895,samples=100,smooth] plot ({1/(1-\x*\x)},{\x*\x*\x/(1-\x*\x)});
+\draw[red,thick,domain=0:0.895,samples=100,smooth] plot ({1/(1-\x*\x)},{-\x*\x*\x/(1-\x*\x)});
+\draw[red,thick,domain=1.115:5.6,samples=150,smooth] plot ({1/(1-\x*\x)},{\x*\x*\x/(1-\x*\x)});
+\draw[red,thick,domain=1.115:5.6,samples=150,smooth] plot ({1/(1-\x*\x)},{-\x*\x*\x/(1-\x*\x)});
+\draw[->,blue,thick] (1,0) -- (2,0);
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+}
+}

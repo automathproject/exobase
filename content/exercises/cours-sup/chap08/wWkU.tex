@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.2, p. 314
+\uuid{wWkU}
+\titre{Somme des cubes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Récurrence}
+\theme{récurrence, somme des cubes}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a, pcsi.raisonnement-vocabulaire-ensembliste.a, ptsi.raisonnement-vocabulaire-ensembliste.a, mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a}
+
+\contenu{
+\question{
+Montrer par récurrence que :
+\[
+\forall n\in\mathbb{N}^*,\quad\sum_{k=1}^nk^3=\left(\frac{n(n+1)}{2}\right)^2
+\]
+}
+\reponse{
+L'égalité est vraie au rang $1$ : $1^3=\left(\frac{1\times2}{2}\right)^2$. Soit $n\in\mathbb{N}^*$. Supposons-la vraie au rang $n$ et
+montrons-la au rang $n+1$ :
+\[
+\begin{aligned}
+\sum_{k=1}^{n+1}k^3 & =\sum_{k=1}^nk^3+(n+1)^3\\
+& =\left(\frac{n(n+1)}{2}\right)^2+(n+1)^3\quad\text{d'après l'hypothèse de récurrence}\\
+& =\left(\frac{n^2}{4}+n+1\right)(n+1)^2\\
+& =\frac{(n+2)^2}{2^2}(n+1)^2
+\end{aligned}
+\]
+ce qui prouve la propriété au rang $n+1$. On termine en appliquant le théorème de récurrence.
+}
+}

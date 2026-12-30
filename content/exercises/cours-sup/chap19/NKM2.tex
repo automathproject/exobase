@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.38, p. 728
+\uuid{NKM2}
+\titre{Automorphismes intérieurs d'un groupe}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Morphisme, isomorphisme}
+\theme{automorphisme intérieur, morphisme de groupes, conjugaison}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\texte{Soit $(G,\times)$ un groupe (noté multiplicativement). Pour $a\in G$, soit $\tau_a:\left\{\begin{array}{ccc}G & \longrightarrow & G\\ x & \longmapsto & axa^{-1}\end{array}\right.$.}
+\begin{enumerate}
+\item \question{Montrer que $\tau_a$ est un endomorphisme du groupe $(G,\times)$.}
+\reponse{
+Soit $a,x,y\in G$, on a $\tau_a(xy)=a(xy)a^{-1}=axa^{-1}aya^{-1}=\tau_a(x)\tau_a(y)$, ce qu'il fallait vérifier.
+}
+
+\item \question{Vérifier que $\forall(a,b)\in G^2,\quad\tau_a\circ\tau_b=\tau_{ab}$.}
+\reponse{
+Soit $a,b,x\in G$, on a $\tau_a\circ\tau_b(x)=abxb^{-1}a^{-1}=abx(ab)^{-1}$ puisque $(ab)^{-1}=b^{-1}a^{-1}$.
+}
+
+\item \question{Montrer que $\tau_a$ est bijective et déterminer son application réciproque.}
+\reponse{
+On en déduit que $\tau_a\circ\tau_{a^{-1}}=\tau_{a^{-1}}\circ\tau_a=\tau_e=\operatorname{Id}_G$. Donc $\tau_a$ est bijective et son application réciproque est $\tau_{a^{-1}}$.
+}
+
+\item \question{En déduire que $\mathcal{T}=\left\{\tau_a\mid a\in G\right\}$ muni du produit de composition est un groupe.}
+\reponse{
+On en déduit que $\tau:a\longmapsto\tau_a$ est un morphisme de $G$ dans le groupe des automorphismes de $G$. Son image, à savoir $\mathcal{T}$, est un sous-groupe du groupe des automorphismes de $G$.
+}
+\end{enumerate}
+}

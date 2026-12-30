@@ -1,0 +1,29 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.6, p. 675
+\uuid{aFid}
+\titre{Limite en (0,0) par développements limités}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonction de plusieurs variables}
+\sousChapitre{Limite}
+\theme{fonction de deux variables, limite, développement limité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-deux-variables.a, pcsi.fonctions-deux-variables.a, ptsi.fonctions-deux-variables.a}
+
+\contenu{
+\texte{Soit
+\[
+f(x,y)=\frac{\sin^4x+(1-\cos y)^2}{4x^4+y^4}
+\]
+}
+\question{Montrer en utilisant un développement limité que $f(x,y)\xrightarrow[(x,y)\to(0,0)]{}\dfrac{1}{4}$.}
+\reponse{
+On a $\sin^4x=x^4+x^4\varepsilon_1(x)$ avec $\lim_0\varepsilon_1=0$ et $1-\cos y=\dfrac{y^2}{2}+o\left(y^2\right)$ soit $(1-\cos y)^2=\dfrac{y^4}{4}+y^4\varepsilon_2(y)$ avec $\lim_0\varepsilon_2=0$. Donc
+\[
+f(x,y)=\frac{1}{4}+\frac{x^4\varepsilon_1(x)+y^4\varepsilon_2(y)}{4x^4+y^4},
+\]
+avec $\displaystyle\lim_{x\to0}\varepsilon_1(x)=0$ et $\displaystyle\lim_{y\to0}\varepsilon_2(y)=0$. Soit $\varepsilon>0$. Il existe donc $\eta>0$ tel que pour $|x|<\eta$ et $|y|<\eta$, $|\varepsilon_1(x)|<\varepsilon$ et $|\varepsilon_2(y)|<\varepsilon$ et par la suite, si $(x,y)\neq(0,0)$, $\left|\dfrac{x^4\varepsilon_1(x)+y^4\varepsilon_2(y)}{4x^4+y^4}\right|<\varepsilon$. Ce qui veut bien dire que $f(x,y)\xrightarrow[(x,y)\to(0,0)]{}\dfrac{1}{4}$.
+}
+}

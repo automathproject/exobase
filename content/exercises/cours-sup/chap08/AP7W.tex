@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.47, p. 331
+\uuid{AP7W}
+\titre{Entiers divisibles par 3 et par 4}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Cardinal}
+\theme{dénombrement, divisibilité, partie entière, équivalent}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.denombrement.a, pcsi.denombrement.a, ptsi.denombrement.a}
+
+\contenu{
+\question{
+Pour tout $n\in\mathbb{N}^*$, on note $a_n$ le nombre d'entiers $k\in\llbracket1,n\rrbracket$ divisibles à la fois par $3$ et par $4$. Calculer $a_n$
+et trouver un équivalent de $a_n$ lorsque $n\to+\infty$.
+}
+\reponse{
+Soit $p\in\llbracket1,n\rrbracket$ divisible par $3$ et $4$. Alors $p=4q$ où $q\in\mathbb{N}^*$ et $3$ divise $4q=3q+q$, donc $3$ divise $q$. Par
+conséquent $p$ est divisible par $12$. Réciproquement, un entier divisible par $12$ est divisible par $3$ et $4$. $a_n$ est donc le nombre d'entiers
+$p=12k$ avec $k\geqslant1$ et $p\in\llbracket1,n\rrbracket$. Mais
+\[
+1\leqslant12k\leqslant n\Longleftrightarrow1\leqslant k\leqslant E\left(\frac{n}{12}\right)
+\]
+On a donc $\boxed{a_n=E\left(\frac{n}{12}\right)}$.
+
+Puisque $\dfrac{n}{12}-1<a_n\leqslant\dfrac{n}{12}$, on a $1-\dfrac{12}{n}<\dfrac{12a_n}{n}\leqslant1$. D'après le théorème des gendarmes,
+$\dfrac{12a_n}{n}\xrightarrow[n\to+\infty]{}1$ et donc $\boxed{a_n\underset{n\to+\infty}{\sim}\dfrac{n}{12}}$.
+}
+}

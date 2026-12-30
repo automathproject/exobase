@@ -1,0 +1,56 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.88, p. 407
+% Mise à jour : édition du 2 juillet 2013, exercice 10.87, p. 421
+\uuid{Gda4}
+\titre{Suite des solutions d'une équation avec deux logarithmes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Autre}
+\theme{suite implicite, équivalent, logarithme}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c}
+
+\contenu{
+\texte{
+Pour $n\geqslant1$, on considère l'équation
+\[
+(x-n)\ln n=x\ln(x-n)
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que pour $n$ assez grand, cette équation admet une unique racine $x_n\in\left]n+1,n+2\right[$.}
+\reponse{
+On pose $y=x-n-1\in[0,1]$. On considère donc l'équation $(y+1)\ln n=(y+n+1)\ln(y+1)$. Soit $F(y)=(y+n+1)\ln(y+1)-(y+1)\ln n$, pour $n\geqslant2$.
+On a $F(0)=-\ln n<0$ et
+\[
+F(1)=(n+2)\ln2-2\ln n=\ln\frac{2^{n+2}}{n^2}.
+\]
+Soit $v_n=\dfrac{2^{n+2}}{n^2}$. On a $v_2=4$ et $v_3=\dfrac{32}{9}$. Comme $\dfrac{v_{n+1}}{v_n}=\dfrac{2}{\left(1+\frac{1}{n}\right)^2}\geqslant1$ pour $n\geqslant3$, la suite
+$(v_n)$ est croissante à partir du rang $3$ et par suite, $\forall n\geqslant2$, $v_n>1$. Ainsi $F(1)>0$. Comme $F$ est continue sur $[0,1]$, d'après le théorème des valeurs
+intermédiaires, $F$ s'annule au moins une fois sur $\left]0,1\right[$.
+
+De plus,
+\[
+F'(y)=\ln(y+1)+\frac{y+1+n}{y+1}-\ln n=\ln\frac{y+1}{n}+1+\frac{n}{y+1}.
+\]
+Soit $z=\dfrac{y+1}{n}>0$. On a $F'(y)=\ln z+1+\dfrac{1}{z}=G(z)$ et $G'(z)=\dfrac{1}{z}-\dfrac{1}{z^2}=\dfrac{z-1}{z^2}$. La fonction $G$ admet donc un minimum en $1$, et comme $G(1)=2$, on
+en déduit que $G(z)$, donc $F'(y)$, est strictement positif. On en déduit que $F$ est strictement croissante sur $[0,1]$, ce qui assure l'unicité de $y_n=x_n-n-1$ et donc celle de
+$x_n$.
+}
+
+\item \question{Montrer que $x_n-n-1\underset{n\to+\infty}{\sim}\dfrac{\ln n}{n}$.}
+\reponse{
+À partir de $(y_n+1+n)\ln(y_n+1)=(1+y_n)\ln n$, on a
+\[
+\ln(y_n+1)=\frac{1+y_n}{y_n+1+n}\ln n\underset{n\to+\infty}{\sim}(1+y_n)\frac{\ln n}{n}
+\]
+puisque la suite $(y_n)$ est bornée. Toujours parce que $(y_n)$ est bornée, on a $\lim_{n\to+\infty}\ln(y_n+1)=0$. Donc $\lim_{n\to+\infty}y_n=0$. Donc
+$\ln(y_n+1)\sim y_n$ d'une part et $(1+y_n)\dfrac{\ln n}{n}\sim\dfrac{\ln n}{n}$ d'autre part, on en conclut que $y_n\underset{n\to+\infty}{\sim}\dfrac{\ln n}{n}$, ce qu'il fallait
+démontrer.
+}
+\end{enumerate}
+}

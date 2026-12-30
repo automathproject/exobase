@@ -1,0 +1,59 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.77, p. 461
+\uuid{gKar}
+\titre{Équation f(x) = kx pour une fonction strictement lipschitzienne}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : théorie}
+\theme{fonction lipschitzienne, continuité uniforme, théorème de la bijection, fonction strictement décroissante}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.integration.a}
+
+\contenu{
+\texte{
+Soit une fonction $f$ définie sur $\mathbb{R}$ telle qu'il existe $k>0$ tel que
+\[
+\forall(x,y)\in\mathbb{R}^2,\ x\neq y\Longrightarrow|f(x)-f(y)|<k|x-y|
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $f$ est uniformément continue sur $\mathbb{R}$.}
+\reponse{
+$f$ est $k$-lipschitzienne (l'hypothèse de l'énoncé est plus forte) donc $f$ est uniformément continue sur $\mathbb{R}$ : si $\varepsilon>0$, $\eta=\varepsilon/k$ convient.
+}
+
+\item \question{On définit la fonction $\varphi$ sur $\mathbb{R}$ par $\varphi(x)=f(x)-kx$. Montrer que la fonction $\varphi$ est strictement décroissante sur $\mathbb{R}$.}
+\reponse{
+Soit $(x,y)\in\mathbb{R}^2$ tels que $x<y$. Calculons :
+\[
+\begin{aligned}
+\varphi(y)-\varphi(x) & =f(y)-f(x)-k(y-x)\\
+& \leqslant|f(y)-f(x)|-k(y-x)\\
+& <k|y-x|-k(y-x)\\
+& =0
+\end{aligned}
+\]
+Donc la fonction $\varphi$ est strictement décroissante sur $\mathbb{R}$.
+}
+
+\item \question{
+On suppose qu'il existe deux réels $a<b$ tels que
+\[
+\forall x\in[a,b],\ ka<f(x)<kb
+\]
+Montrer qu'il existe un unique réel $\alpha$ dans $[a,b]$ vérifiant
+\[
+f(\alpha)=k\alpha
+\]
+}
+\reponse{
+La fonction $\varphi$ est continue et strictement décroissante sur l'intervalle $[a,b]$. D'après le théorème de la bijection, $\varphi$ réalise une bijection de l'intervalle $[a,b]$ vers
+l'intervalle $\left[\varphi(b),\varphi(a)\right]$. Mais $\varphi(a)=f(a)-ka>0$ et $\varphi(b)=f(b)-kb<0$ par hypothèse. Donc puisque $0\in\left[\varphi(b),\varphi(a)\right]$, $0$ possède un unique
+antécédent $\alpha$ par $\varphi$ dans $[a,b]$. En conclusion, il existe un unique $\alpha\in[a,b]$ tel que $f(\alpha)=k\alpha$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.85, p. 875
+\uuid{PIgq}
+\titre{Endomorphisme du plan complexe (3)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Morphismes particuliers}
+\theme{endomorphisme, nombres complexes, automorphisme, noyau}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.a, mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.a, pcsi.applications-lineaires.b, ptsi.applications-lineaires.a, ptsi.applications-lineaires.b, mpsi-mp2i.nombres-complexes.a, pcsi.nombres-complexes.a, ptsi.nombres-complexes.a, mpsi-mp2i.nombres-complexes.b, pcsi.nombres-complexes.b, ptsi.nombres-complexes.b}
+
+\contenu{
+\question{On considère $\mathbb{C}$ comme un $\mathbb{R}$-espace vectoriel. Soit $p\in\mathbb{C}$. On définit $f:\mathbb{C}\to\mathbb{C}$ par $f(z)=z+p\overline{z}$. Vérifier que $f\in\mathcal{L}(\mathbb{C})$ puis déterminer $\operatorname{Ker} f$. À quelle condition $f$ est-il un automorphisme ?}
+\reponse{
+$f$ est linéaire (vérification immédiate). Cherchons son noyau : soit $z\in\mathbb{C}$ :
+\[
+f(z)=0\Longrightarrow z=-p\overline{z}
+\]
+En prenant le conjugué, $\overline{z}=-\overline{p}z$ et donc $z=|p|^2z$ d'où $(1-|p|^2)z=0$.
+\begin{itemize}
+\item Si $|p|\neq1$, alors $z=0$. Par conséquent, $\operatorname{Ker} f=\{0\}$.
+\item Si $|p|=1$, alors $\exists\alpha\in[0,2\pi[$ tel que $p=e^{i\alpha}$ et, si $z\neq0$, $\exists r>0$, $\exists\theta\in[0,2\pi[$ tels que $z=re^{i\theta}$. Alors
+\[
+z=-p\overline{z}\Longleftrightarrow e^{2i\theta}=e^{i(\alpha+\pi)}\Longleftrightarrow\theta=\frac{\alpha+\pi}{2}+k\pi\quad(k\in\mathbb{Z})
+\]
+Donc $\operatorname{Ker} f$ est une droite vectorielle :
+\[
+\operatorname{Ker} f=\operatorname{Vect}(u),\quad u=e^{i\frac{\alpha+\pi}{2}}
+\]
+\end{itemize}
+On peut déjà conclure que si $|p|=1$, alors $f$ n'est pas un automorphisme.
+
+Lorsque $|p|\neq1$, on a vu que $f$ était injective. Vérifions qu'elle est surjective. Soit $u\in\mathbb{C}$. Cherchons $z\in\mathbb{C}$ tel que $z+p\overline{z}=u$. En prenant le conjugué et en multipliant par $p$, on trouve que $p\overline{z}+|p|^2z=p\overline{u}$. En éliminant $\overline{z}$, on trouve que $z=\dfrac{u-p\overline{u}}{1-|p|^2}$ qui réciproquement vérifie bien $f(z)=u$.
+
+En conclusion, $\boxed{f\in\mathrm{GL}(\mathbb{C})\Longleftrightarrow|p|\neq1}$.
+}
+}

@@ -1,0 +1,52 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 4.34, p. 194
+\uuid{saRO}
+\titre{arctan(sh x) = arccos(1/ch x)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonctions circulaires et hyperboliques inverses}
+\sousChapitre{Fonctions hyperboliques et hyperboliques inverses}
+\theme{arctangente, arccosinus, fonctions hyperboliques, fonction de dérivée nulle}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.b, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.c, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d}
+
+\contenu{
+\question{
+Montrez que
+\[
+\forall x\geqslant0,\quad\arctan(\operatorname{sh} x)=\arccos\left(\frac{1}{\operatorname{ch} x}\right)
+\]
+Retrouver ensuite ce résultat par la trigonométrie.
+}
+\reponse{
+Considérons la fonction $f:\left[0,+\infty\right[\longrightarrow\mathbb{R}$ définie par
+\[
+f(x)=\arctan(\operatorname{sh} x)-\arccos\left(\frac{1}{\operatorname{ch} x}\right)
+\]
+Elle est continue sur $\left[0,+\infty\right[$, dérivable sur l'intervalle $\left]0,+\infty\right[$ et $\forall x>0$,
+\[
+f'(x)=\frac{\operatorname{ch} x}{1+\operatorname{sh}^2x}-\frac{1}{\sqrt{1-\frac{1}{\operatorname{ch}^2x}}}\,\frac{\operatorname{sh} x}{\operatorname{ch}^2x}=0
+\]
+Comme $f(0)=0$, on trouve que $\forall x\in\left[0,+\infty\right[$, $f(x)=0$.
+
+Par la trigonométrie : soit un réel $x\geqslant0$. Comme $\dfrac{1}{\operatorname{ch} x}\in\left]0,1\right]$, il existe
+$\theta\in\left[0,\frac{\pi}{2}\right[$ tel que
+\[
+\frac{1}{\operatorname{ch} x}=\cos\theta
+\]
+Alors
+\[
+\operatorname{sh} x=\sqrt{\frac{1}{\cos^2\theta}-1}=\tan\theta
+\]
+et alors
+\[
+\arctan(\operatorname{sh} x)=\arctan(\tan\theta)=\theta
+\]
+Et d'autre part, on a bien
+\[
+\arccos\left(\frac{1}{\operatorname{ch} x}\right)=\arccos(\cos\theta)=\theta\quad(\theta\in[0,\pi])
+\]
+}
+}

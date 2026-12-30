@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.58, p. 560
+\uuid{pZzj}
+\titre{Majoration de l'intégrale de 1/x par Cauchy-Schwarz}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{intégrale, inégalité de Cauchy-Schwarz}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\question{
+Soit $0<a<b$. Montrer que
+\[
+\int_a^b\frac{\mathrm{d}x}{x}<\frac{b-a}{\sqrt{ab}}
+\]
+Peut-il y avoir égalité ?
+}
+\reponse{
+On applique l'inégalité de Cauchy-Schwarz aux fonctions $f:x\longmapsto1$ et $g:x\longmapsto1/x$ sur le segment $[a,b]$ :
+\[
+\int_a^b\frac{\mathrm{d}x}{x}\leqslant\left(\int_a^b\,\mathrm{d}x\right)^{1/2}\left(\int_a^b\frac{\mathrm{d}x}{x^2}\right)^{1/2}=\sqrt{b-a}\sqrt{\frac{1}{a}-\frac{1}{b}}=\frac{b-a}{\sqrt{ab}}
+\]
+On a égalité si et seulement si $f$ et $g$ sont proportionnelles sur le segment $[a,b]$, ce qui n'est évidemment pas le cas. L'inégalité est donc stricte.
+}
+}

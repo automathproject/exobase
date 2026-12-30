@@ -1,0 +1,61 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.33, p. 783
+\uuid{nNG6}
+\titre{PGCD de X puissance n − 1 et X puissance m − 1}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Pgcd}
+\theme{PGCD de polynômes, algorithme d'Euclide, théorème de Gauss}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.b, pcsi.polynomes.b, ptsi.polynomes.b, mpsi-mp2i.polynomes-fractions-rationnelles.e, mpsi-mp2i.arithmetique-entiers.b}
+
+\contenu{
+\texte{Soit $n$ et $m$ deux entiers naturels non nuls.}
+\begin{enumerate}
+\item \question{Démontrer que si $d\mid n$ alors $X^d-1\mid X^n-1$.}
+\reponse{
+On écrit $n=dk$ et on a immédiatement
+\[
+X^n-1=\left(X^d\right)^k-1=\left(X^d-1\right)\left(1+X^d+X^{2d}+\cdots+X^{d(k-1)}\right)
+\]
+ce qui permet de conclure.
+
+Sinon, dans $\mathbb{C}[X]$, on écrit $X^d-1=\displaystyle\prod_{p=0}^{d-1}\left(X-\exp\left(\frac{2i\pi p}{d}\right)\right)=\prod_{p=0}^{d-1}\left(X-\exp\left(\frac{2i\pi kp}{n}\right)\right)$. Cela veut dire que toutes les racines de $X^d-1$ sont aussi racines de $X^n-1$. Donc $X^n-1$ est divisible par chacun des $X-\exp\left(\dfrac{2i\pi kp}{n}\right)$, donc par leur produit puisque toutes ces racines sont notoirement distinctes.
+}
+
+\item \question{On pose $n=mq+r$ à la faveur d'une division euclidienne. Démontrer que $(X^n-1)\wedge(X^m-1)=(X^m-1)\wedge(X^r-1)$.}
+\reponse{
+On écrit
+\[
+\begin{aligned}
+X^n-1&=X^{mq+r}-X^r+X^r-1=X^r\left(X^{mq}-1\right)+X^r-1\\
+&=X^r\left(X^m-1\right)\left(1+X^m+X^{2m}+\cdots+X^{m(q-1)}\right)+X^r-1.
+\end{aligned}
+\]
+Comme $\deg\left(X^r-1\right)<m=\deg\left(X^m-1\right)$ on en déduit que $X^r-1$ est le reste de la division euclidienne de $X^n-1$ par $X^m-1$. Par application de l'algorithme d'Euclide, on en déduit $(X^n-1)\wedge(X^m-1)=(X^m-1)\wedge(X^r-1)$.
+}
+
+\item \question{Démontrer que $(X^n-1)\wedge(X^m-1)=X^{n\wedge m}-1$.}
+\reponse{
+On effectue en parallèle l'algorithme d'Euclide pour $n$ et $m$ d'une part, et pour $X^n-1$ et $X^m-1$ d'autre part. Dans le premier cas on appelle $r_0,r_1,\dots,r_p,0$ la suite des restes. D'après le résultat précédent, la suite des restes pour $X^n-1$ et $X^m-1$ est $X^{r_0}-1,X^{r_1}-1,\dots,X^{r_p}-1,0$. Dans les deux cas le PGCD est le dernier reste non nul. On en déduit bien que $(X^n-1)\wedge(X^m-1)=X^{r_p}-1$ avec $r_p=n\wedge m$. Ce qu'il fallait démontrer.
+}
+
+\item \question{Soit $a\in\mathbb{N}^*$. Démontrer que $(a^n-1)\wedge(a^m-1)=a^{n\wedge m}-1$.}
+\reponse{
+Si $a=1$, les deux membres sont nuls. Si $a\geqslant2$, on peut parfaitement appliquer la méthode précédente : $a^n-1=a^r\left(1+a^m+\cdots+a^{m(q-1)}\right)\left(a^m-1\right)+a^r-1$ avec $0\leqslant a^r-1<a^m-1$, donc $a^r-1$ est le reste de la division euclidienne de $a^n-1$ par $a^m-1$.
+}
+
+\item \question{Montrer que si $a$ et $b$ sont deux entiers naturels premiers entre eux alors $\forall P\in\mathbb{K}[X]$, $\left(P^a-1\right)\left(P^b-1\right)$ divise $(P-1)\left(P^{ab}-1\right)$.}
+\reponse{
+On va commencer par démontrer le résultat pour $P=X$, avec $a$ et $b$ non nuls (sinon les deux produits sont nuls). On sait que $X^a-1$ divise $X^{ab}-1$ soit $X^{ab}-1=Q_1\left(X^a-1\right)$. De même $X^{ab}-1=Q_2\left(X^b-1\right)$. Or on sait aussi que le PGCD de $X^a-1$ et $X^b-1$ égale $X-1$. Donc on peut écrire $X^a-1=(X-1)Q_3$ et $X^b-1=(X-1)Q_4$ avec $Q_3\wedge Q_4=1$. Donc on a $Q_1Q_3=Q_2Q_4$. $Q_3$ divise $Q_2Q_4$ et $Q_3\wedge Q_4=1$, donc d'après le lemme de Gauss, $Q_3$ divise $Q_2$. Autrement dit $Q_2=Q_3D$. Résumons-nous :
+\[
+\left(X^{ab}-1\right)(X-1)=Q_3DQ_4(X-1)(X-1)=D(X)\left(X^a-1\right)\left(X^b-1\right).
+\]
+En toute généralité, on a $\left(P^{ab}-1\right)(P-1)=D(P(X))\left(P^a-1\right)\left(P^b-1\right)$. Ce qu'il fallait démontrer.
+}
+\end{enumerate}
+}

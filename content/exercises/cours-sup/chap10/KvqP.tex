@@ -1,0 +1,51 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.39, p. 383
+\uuid{KvqP}
+\titre{Réciproque du théorème de Cesàro pour une suite monotone}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{moyenne de Cesàro, contre-exemple, suite croissante, théorème de la limite monotone}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.nombres-reels-suites.f, pcsi.nombres-reels-suites.e, ptsi.nombres-reels-suites.e}
+
+\contenu{
+\texte{
+Soit $(u_n)$ une suite réelle et pour tout $n\in\mathbb{N}^*$, on considère $v_n=\dfrac{u_1+\cdots+u_n}{n}$. La suite $(v_n)$ est la suite des moyennes de Cesàro de
+la suite $(u_n)$. On rappelle le théorème de Cesàro : si $(u_n)$ converge vers $l$, alors $(v_n)$ converge vers $l$.
+}
+\begin{enumerate}
+\item \question{On suppose que $(v_n)$ converge. Est-ce que $(u_n)$ converge ?}
+\reponse{
+Considérons la suite $(u_n)$ de terme général $u_n=(-1)^n$. Alors, pour tout $n\in\mathbb{N}^*$ :
+\[
+v_n=
+\begin{cases}
+0 & \text{si }n\text{ est pair}\\
+-\dfrac{1}{n} & \text{si }n\text{ est impair}
+\end{cases}
+\]
+Il est clair que $(v_n)$ converge. Pourtant $(u_n)$ ne converge pas. La convergence de $(v_n)$ n'implique donc pas celle de $(u_n)$.
+}
+
+\item \question{Si on suppose que $(u_n)$ est croissante, montrer que $(u_n)$ converge si et seulement si $(v_n)$ converge.}
+\reponse{
+Le sens direct consiste en le théorème de Cesàro. Prouvons la réciproque. Supposons que $(v_n)$ converge vers une limite $L\in\mathbb{R}$. Comme $(u_n)$ est
+croissante, d'après le théorème de la limite monotone, il n'y a que deux possibilités :
+\begin{enumerate}
+\item Si la suite $(u_n)$ est majorée, alors on sait que $(u_n)$ converge vers une limite finie $l'\in\mathbb{R}$. Mais d'après le théorème de Cesàro, $(v_n)$ converge
+également vers $l'$. Par unicité de la limite, $L=l'$ et donc $(u_n)$ converge vers $L$.
+\item Par l'absurde, si la suite $(u_n)$ n'est pas majorée, alors $(u_n)$ diverge vers $+\infty$. Comme $(u_n)$ est croissante, tous ses termes sont supérieurs ou
+égaux à $u_1$ donc $v_n\geqslant u_1$, et $u_{n+i}\geqslant u_n$ pour $i\in\llbracket1,n\rrbracket$. Donc
+\[
+v_{2n}=\frac{v_n}{2}+\frac{u_{n+1}+\ldots+u_{2n}}{2n}\geqslant\frac{v_n+u_n}{2}\geqslant\frac{u_1+u_n}{2}.
+\]
+Donc $v_{2n}\xrightarrow[n\to+\infty]{}+\infty$ par comparaison, ce qui vient contredire la convergence de $(v_n)$. La suite $(u_n)$ est donc majorée.
+\end{enumerate}
+}
+\end{enumerate}
+}

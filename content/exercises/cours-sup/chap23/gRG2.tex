@@ -1,0 +1,52 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.91, p. 877
+\uuid{gRG2}
+\titre{Partie paire d'un polynôme}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Morphismes particuliers}
+\theme{projecteur, polynômes, parité, noyau, image}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b, mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d}
+
+\contenu{
+\texte{Soit :
+\[
+\theta:\left\{\begin{array}{ccc}\mathbb{R}[X] & \longrightarrow & \mathbb{R}[X]\\ P & \longmapsto & \theta(P)\end{array}\right.
+\]
+où $\theta(P)$ est le polynôme donné par :
+\[
+(\theta(P))(X)=\frac{P(X)+P(-X)}{2}.
+\]
+}
+\begin{enumerate}
+\item \question{Prouver que $\theta$ est linéaire.}
+\reponse{Facile.}
+\item \question{Prouver que l'ensemble des polynômes pairs est stable par $\theta$.}
+\reponse{Si $P$ est pair, $P(-X)=P(X)$ donc $\theta(P)=P$ : $\theta(P)$ est pair.}
+\item \question{Montrer que $\theta\circ\theta=\theta$. Que peut-on en déduire pour $\theta$ ?}
+\reponse{
+Soit $P$ un polynôme à coefficients réels, on a :
+\[
+\theta\circ\theta(P)(X)=\theta\left(\frac{P(X)+P(-X)}{2}\right)=\frac{1}{2}\left(\frac{P(X)+P(-X)}{2}+\frac{P(-X)+P(X)}{2}\right)=\theta(P)(X)
+\]
+$\theta$ est donc un projecteur.
+}
+\item \question{Déterminer $\operatorname{Ker}\theta$ et $\operatorname{Im}\theta$. En déduire les éléments caractéristiques de $\theta$.}
+\reponse{
+Si $\theta(P)=0$ alors $P(X)=-P(-X)$ donc $P$ est impair. Réciproquement si $P$ est impair alors $\theta(P)=0$. Donc
+\[
+\operatorname{Ker}\theta=\left\{P\in\mathbb{R}[X]\mid P\text{ a tous ses termes de degré pair nuls}\right\}.
+\] On a par ailleurs $\theta(P)$ est pair pour tout $P\in\mathbb{R}[X]$. Réciproquement, si $P$ est pair, alors $\theta(P)=P$ donc
+\[
+\operatorname{Im}\theta=\left\{P\in\mathbb{R}[X]\mid P\text{ a tous ses termes de degré impair nuls}\right\}.
+\]
+
+$\theta$ est donc la projection sur le sous-espace des polynômes pairs parallèlement au sous-espace des polynômes impairs.
+}
+\end{enumerate}
+}

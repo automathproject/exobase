@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.37, p. 784
+\uuid{98we}
+\titre{Un polynôme d'interpolation égal à 1 en trois points}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{interpolation de Lagrange, racines, coefficient dominant}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.g}
+
+\contenu{
+\question{Soient $a$, $b$, $c$ trois éléments non nuls et distincts de $\mathbb{K}$. Démontrer que le polynôme
+\[
+P=\frac{X(X-b)(X-c)}{a(a-b)(a-c)}+\frac{X(X-c)(X-a)}{b(b-c)(b-a)}+\frac{X(X-a)(X-b)}{c(c-a)(c-b)}
+\]
+peut s'écrire sous la forme $P=\lambda(X-a)(X-b)(X-c)+1$ où $\lambda$ est une constante que l'on déterminera.}
+\reponse{
+Par division euclidienne, il existe un unique couple $(Q,R)$ de polynômes de $\mathbb{K}[X]$ tel que $P=Q(X-a)(X-b)(X-c)+R$ où $R=\alpha X^2+\beta X+\gamma\in\mathbb{K}[X]$. Remarquons que $P(a)=P(b)=P(c)=1$ donc $a,b,c$ sont trois racines distinctes du polynôme $R-1$. Ce polynôme étant de degré $\leqslant2$, ceci n'est possible que si $R-1=0$. On a donc $R=1$ et $P=Q(X-a)(X-b)(X-c)+1$. En raisonnant sur les degrés, il est clair que $\deg Q\leqslant0$ donc $Q=\lambda$ est une constante. Enfin, $P(0)=0$ s'écrit $-\lambda abc+1=0$, donc $\boxed{\lambda=1/(abc)}$.
+
+En comparant avec le coefficient de $X^3$ dans $P$, on obtient au passage
+\[
+\frac{1}{a(a-b)(a-c)}+\frac{1}{b(b-c)(b-a)}+\frac{1}{c(c-a)(c-b)}=\frac{1}{abc}.
+\]
+}
+}

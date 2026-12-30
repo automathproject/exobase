@@ -1,0 +1,31 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.7, p. 675
+\uuid{HoTU}
+\titre{Limite d'un taux d'accroissement en x² + y²}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonction de plusieurs variables}
+\sousChapitre{Limite}
+\theme{fonction de deux variables, limite, dérivabilité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-deux-variables.a, pcsi.fonctions-deux-variables.a, ptsi.fonctions-deux-variables.a, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a}
+
+\contenu{
+\texte{Soient $f:\mathbb{R}\to\mathbb{R}$ une fonction de classe $\mathcal{C}^1$ et
+\[
+F:\left\{\begin{array}{ccc}\mathbb{R}^2\setminus\{(0,0)\} & \longrightarrow & \mathbb{R}\\ (x,y) & \longmapsto & \dfrac{f\left(x^2+y^2\right)-f(0)}{x^2+y^2}\end{array}\right.
+\]
+}
+\question{Déterminer $\displaystyle\lim_{(x,y)\to(0,0)}F(x,y)$.}
+\reponse{
+La fonction $f$ est dérivable en zéro, donc
+\[
+\forall\varepsilon>0,\ \exists\eta>0,\quad0<|h|<\eta\Longrightarrow\left|\frac{f(h)-f(0)}{h}-f'(0)\right|<\varepsilon.
+\]
+Donc en prenant $h=x^2+y^2$, dès que $0<\|(x,y)\|<\sqrt{\eta}$, on a $\left|F(x,y)-f'(0)\right|<\varepsilon$. C'est bien dire que $\displaystyle\lim_{(x,y)\to(0,0)}F(x,y)=f'(0)$.
+
+On peut aussi résoudre l'exercice en appliquant le théorème des accroissements finis à $f$ sur le segment $\left[0,x^2+y^2\right]$.
+}
+}

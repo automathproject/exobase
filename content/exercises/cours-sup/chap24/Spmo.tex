@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.70, p. 919
+\uuid{Spmo}
+\titre{Minoration du rang d'une composée}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{rang, composée, théorème du rang, restriction}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.d, ptsi.applications-lineaires.d}
+
+\contenu{
+\question{Soit un $\mathbb{K}$-espace vectoriel $E$ de dimension finie $n$ et deux endomorphismes $(u,v)\in\mathcal{L}(E)^2$. Montrer que
+\[
+\operatorname{rg} u+\operatorname{rg} v\leqslant\operatorname{rg}(u\circ v)+n
+\]
+}
+\indication{On pourra étudier la restriction $\widetilde{u}$ de $u$ à $\operatorname{Im} v$ et montrer que $\operatorname{Im}\widetilde{u}=\operatorname{Im}(u\circ v)$ et $\operatorname{Ker}\widetilde{u}=\operatorname{Ker} u\cap\operatorname{Im} v$, puis appliquer le théorème du rang à $\widetilde{u}$.}
+\reponse{
+Considérons la restriction de $u$ à $\operatorname{Im} v$ : $\widetilde{u}=u_{|\operatorname{Im} v}$. On vérifie facilement que $\operatorname{Im} u\circ v=\operatorname{Im}\widetilde{u}$ et que $\operatorname{Ker}\widetilde{u}=\operatorname{Ker} u\cap\operatorname{Im} v$. En appliquant le théorème du rang à $\widetilde{u}$, on trouve que
+\[
+\dim(\operatorname{Im} v)=\dim(\operatorname{Ker} u\cap\operatorname{Im} v)+\operatorname{rg}(u\circ v)
+\]
+Mais $\dim(\operatorname{Ker} u\cap\operatorname{Im} v)\leqslant\dim(\operatorname{Ker} u)$ et donc, en appliquant le théorème du rang pour $u$, on trouve que
+\[
+\operatorname{rg} v\leqslant(n-\operatorname{rg} u)+\operatorname{rg}(u\circ v)
+\]
+ce qui est l'inégalité demandée.
+}
+}

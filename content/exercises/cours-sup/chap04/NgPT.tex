@@ -1,0 +1,55 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 4.16, p. 186
+\uuid{NgPT}
+\titre{Simplifications avec les fonctions circulaires réciproques}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonctions circulaires et hyperboliques inverses}
+\sousChapitre{Fonctions circulaires inverses}
+\theme{arcsinus, arccosinus, arctangente, formules de trigonométrie}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d}
+
+\contenu{
+\begin{enumerate}
+\item \texte{Soit $x\in[-1,1]$. Simplifier :}
+\begin{enumerate}
+\item \question{$\cos(\arcsin x)$}
+\reponse{$\arcsin x\in\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$ donc $\cos(\arcsin x)=\sqrt{1-\sin^2(\arcsin x)}=\boxed{\sqrt{1-x^2}}$}
+
+\item \question{$\sin(\arccos x)$}
+\reponse{$\arccos x\in[0,\pi]$ donc $\sin(\arccos x)=\sqrt{1-\cos^2(\arccos x)}=\boxed{\sqrt{1-x^2}}$.}
+\end{enumerate}
+
+\item \texte{Soit $x\in\mathbb{R}$. Simplifier :}
+\begin{enumerate}
+\item \question{$\cos(3\arctan x)$}
+\reponse{
+Remarquons que, pour tout $X\in\left]-\pi/2,\pi/2\right[$, comme $1+\tan^2X=1/\cos^2X$, il vient
+$\cos X=1/\sqrt{1+\tan^2X}$ et donc $\cos\arctan x=1/\sqrt{1+x^2}$ car $\arctan x\in\left]-\pi/2,\pi/2\right[$.
+
+Il vient $\cos(3X)=4\cos^3X-3\cos X$ et donc :
+\[
+\begin{aligned}
+\cos(3\arctan x) & =4\cos^3(\arctan x)-3\cos(\arctan x)\\
+& =\frac{4}{\left(1+x^2\right)^{3/2}}-\frac{3}{\left(1+x^2\right)^{1/2}}\\
+& =\boxed{\frac{1-3x^2}{\left(1+x^2\right)^{3/2}}}
+\end{aligned}
+\]
+}
+
+\item \question{$\cos^2\left(\frac{1}{2}\arctan x\right)$}
+\reponse{
+Comme $\cos^2X=\frac{1}{2}\left(\cos(2X)+1\right)$ :
+\[
+\begin{aligned}
+\cos^2\left(\frac{1}{2}\arctan x\right) & =\frac{1}{2}\left(\cos\arctan x+1\right)\\
+& =\boxed{\frac{1}{2\sqrt{1+x^2}}+\frac{1}{2}}
+\end{aligned}
+\]
+}
+\end{enumerate}
+\end{enumerate}
+}

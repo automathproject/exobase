@@ -1,0 +1,54 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.10, p. 374
+\uuid{ZXwI}
+\titre{Convergence de six suites (5)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{limite de suite, comparaison, croissances comparées, somme géométrique}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c}
+
+\contenu{
+\texte{Étudier la convergence des suites suivantes, données par leur terme général :}
+\begin{enumerate}
+\item \question{$u_n=n\cos n+n^2$}
+\reponse{
+Pour tout $n\in\mathbb{N}$, $u_n=n\cos n+n^2\geqslant n^2-n$ et $n^2-n\xrightarrow[n\to+\infty]{}+\infty$ donc par comparaison, $u_n\xrightarrow[n\to+\infty]{}+\infty$.
+}
+
+\item \question{$u_n=\left(1+\dfrac{1}{n}\right)^n$ où $n>0$.}
+\reponse{
+$u_n=\left(1+\dfrac{1}{n}\right)^n=e^{n\ln\left(1+\frac{1}{n}\right)}$. Mais
+$n\ln\left(1+\dfrac{1}{n}\right)=\dfrac{\ln\left(1+\frac{1}{n}\right)}{\frac{1}{n}}$ et $\dfrac{\ln(1+x)}{x}\xrightarrow[x\to0]{}1$ donc
+$n\ln\left(1+\dfrac{1}{n}\right)\xrightarrow[n\to+\infty]{}1$ et $u_n\xrightarrow[n\to+\infty]{}e^1=e$ par opérations sur les limites.
+}
+
+\item \question{$u_n=\dfrac{\ln n}{\sqrt{n+1}}$}
+\reponse{
+$u_n=\dfrac{\ln n}{\sqrt{n+1}}=\dfrac{\ln n}{\sqrt{n}}\,\dfrac{1}{\sqrt{1+\frac{1}{n}}}\xrightarrow[n\to+\infty]{}0$ par croissances comparées et opérations sur les limites.
+}
+
+\item \question{$u_n=\dfrac{3n+\cos n}{n-1},\quad n\geqslant2$}
+\reponse{
+Pour tout $n\geqslant2$, $\dfrac{3n-1}{n-1}\leqslant\dfrac{3n+\cos n}{n-1}\leqslant\dfrac{3n+1}{n-1}$ et
+$\dfrac{3n-1}{n-1}=\dfrac{n}{n}\,\dfrac{3-\frac{1}{n}}{1-\frac{1}{n}}\xrightarrow[n\to+\infty]{}3$,
+$\dfrac{3n+1}{n-1}=\dfrac{n}{n}\,\dfrac{3+\frac{1}{n}}{1-\frac{1}{n}}\xrightarrow[n\to+\infty]{}3$ donc par application du théorème des gendarmes, $u_n\xrightarrow[n\to+\infty]{}3$.
+}
+
+\item \question{$u_n=\dfrac{n^3+5n}{5n^3+\cos n+\frac{1}{n^2}}$ où $n>0$.}
+\reponse{
+$u_n=\dfrac{n^3+5n}{5n^3+\cos n+\frac{1}{n^2}}=\dfrac{n^3}{n^3}\,\dfrac{1+\frac{5}{n^2}}{5+\frac{\cos n}{n^3}+\frac{1}{n^5}}\xrightarrow[n\to+\infty]{}\dfrac{1}{5}$ par
+opérations sur les limites.
+}
+
+\item \question{$u_n=\displaystyle\sum_{k=1}^n\frac{1}{2^k}$}
+\reponse{
+$u_n=\displaystyle\sum_{k=1}^n\frac{1}{2^k}=\frac{1-\frac{1}{2^{n+1}}}{1-\frac{1}{2}}-1\xrightarrow[n\to+\infty]{}1$ car on a affaire à une somme géométrique de raison
+$\dfrac{1}{2}\in\left]-1,1\right[$. (Attention à l'indice de départ de la somme qui n'est pas $0$.)
+}
+\end{enumerate}
+}

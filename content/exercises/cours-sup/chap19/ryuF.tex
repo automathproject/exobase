@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.53, p. 733
+\uuid{ryuF}
+\titre{Sous-anneau défini par une valeur absolue ultramétrique}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Anneau}
+\theme{anneau, sous-anneau, inégalité ultramétrique}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.structures-algebriques.c}
+
+\contenu{
+\texte{Soit $(A,+,\times)$ un anneau commutatif non réduit à $\left\{0_A\right\}$ et $f:A\to\mathbb{R}_+$ une application vérifiant : $\forall(x,y)\in A^2$,
+\[
+\begin{aligned}
+f(x+y)&\leqslant\sup\left(f(x),f(y)\right)\\
+f(x\times y)&=f(x)f(y)\\
+f(x)=0&\Longleftrightarrow x=0_A
+\end{aligned}
+\]
+}
+\question{Montrer que $B=f^{-1}([0,1])$ est un sous-anneau de $A$.}
+\reponse{
+\begin{itemize}
+\item $B$ est non vide puisque $0_A\in B$.
+\item Puisque $f\left(1_A^2\right)=f\left(1_A\right)^2$ et $f\left(1_A\right)\neq0$, on en déduit que $f\left(1_A\right)=1$, donc $1_A\in B$.
+\item Puisque $1=f\left(\left(-1_A\right)\times\left(-1_A\right)\right)=f\left(-1_A\right)^2$ et $f\left(-1_A\right)\geqslant0$, on en déduit que $f\left(-1_A\right)=1$.
+\item Soient $(x,y)\in B^2$. Puisque $f(x+y)\leqslant\sup\left(f(x),f(y)\right)\leqslant1$, $(x+y)\in B$. Donc $B$ est stable pour $+$.
+\item Soit $x\in B$. Puisque $f(-x)=f\left(-1_A\times x\right)=f(x)$, on en déduit que $x\in B\Longrightarrow-x\in B$. On a donc montré que $(B,+)$ était un sous-groupe de $(A,+)$.
+\item Soit $(x,y)\in B^2$. Alors $f(x\times y)=f(x)f(y)\leqslant1$ et donc $x\times y\in B$. Donc $B$ est stable pour $\times$.
+\end{itemize}
+Donc $B$ est un sous-anneau de $A$.
+}
+}

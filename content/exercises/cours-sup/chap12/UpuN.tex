@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.11, p. 485
+\uuid{UpuN}
+\titre{Raccorder deux fonctions de façon dérivable}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Calculs}
+\theme{dérivabilité, continuité, raccordement, dérivée à gauche, dérivée à droite}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a}
+
+\contenu{
+\question{
+Soient deux réels $a$ et $x_0>0$. On définit
+\[
+f:\left\{\begin{array}{ccc}\left]0,+\infty\right[ & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \begin{cases}a\sqrt{x} & \text{si }x<x_0\\x^2+1 & \text{si }x\geqslant x_0\end{cases}\end{array}\right.
+\]
+Trouver les valeurs de $a$ et $x_0$ pour lesquelles $f$ est dérivable sur $\left]0,+\infty\right[$.
+}
+\reponse{
+Par opérations sur les fonctions dérivables, la fonction $f$ est dérivable sur $\left]0,x_0\right[$ et sur $\left]x_0,+\infty\right[$. Il reste à étudier la dérivabilité en $x_0$.
+
+Si $f$ est dérivable en $x_0$, elle y est continue. Comme $f(x)\xrightarrow[x\to x_0^-]{}a\sqrt{x_0}$ et $f(x_0)=x_0^2+1$, il est nécessaire que $a\sqrt{x_0}=x_0^2+1$.
+
+Supposons cette condition remplie. Alors $f$ coïncide avec $x\longmapsto x^2+1$ sur $\left[x_0,+\infty\right[$ donc elle est dérivable à droite au point $x_0$ et $f'_d(x_0)=2x_0$. De même,
+$f$ coïncide avec $x\longmapsto a\sqrt{x}$ sur $\left]0,x_0\right]$ donc $f$ est dérivable à gauche en $x_0$ et $f'_g(x_0)=\dfrac{a}{2\sqrt{x_0}}$. La fonction $f$ est alors dérivable en
+$x_0$ si et seulement si $f'_g(x_0)=f'_d(x_0)$, c'est-à-dire si et seulement si $a=4x_0\sqrt{x_0}$.
+
+En reportant dans la première condition, on obtient $4x_0^2=x_0^2+1$, c'est-à-dire $x_0^2=\dfrac{1}{3}$. En conclusion, $f$ est dérivable sur $\left]0,+\infty\right[$ si et seulement si
+\[
+\boxed{x_0=\frac{1}{\sqrt{3}}\quad\text{et}\quad a=4x_0\sqrt{x_0}=\frac{4}{3^{3/4}}}
+\]
+}
+}

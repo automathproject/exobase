@@ -1,0 +1,46 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.24, p. 490
+\uuid{f8qf}
+\titre{Dérivée n-ième d'un produit de polynômes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Calculs}
+\theme{dérivée n-ième, formule de Leibniz, polynôme}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.derivabilite.d, pcsi.derivabilite.d, ptsi.derivabilite.d}
+
+\contenu{
+\question{
+Déterminer la dérivée $n$-ième de la fonction
+\[
+f(x)=x^2(1-x)^n
+\]
+}
+\indication{Écrire $(1-x)^n=(-1)^n(x-1)^n$ pour calculer les dérivées successives : cela évite les problèmes de signe !}
+\reponse{
+Utilisons la formule de Leibniz :
+\[
+f^{(n)}(x)=\sum_{k=0}^n\binom{n}{k}\left[x^2\right]^{(k)}\left[(1-x)^n\right]^{(n-k)}
+\]
+Et puisque les dérivées de $x^2$ sont nulles pour $k\geqslant3$, il ne reste que $3$ termes dans cette somme :
+\[
+f^{(n)}(x)=x^2\left[(1-x)^n\right]^{(n)}+2nx\left[(1-x)^n\right]^{(n-1)}+n(n-1)\left[(1-x)^n\right]^{(n-2)}
+\]
+Ensuite, en remarquant que $(1-x)^n=(-1)^n(x-1)^n$, on calcule les dérivées de $(x-1)^n$ :
+\[
+\left[(x-1)^n\right]^{(p)}=\frac{n!}{(n-p)!}(x-1)^{n-p}
+\]
+et alors
+\[
+f^{(n)}(x)=n!\,x^2(-1)^n+2nx(-1)^nn!(x-1)+n(n-1)(-1)^n\frac{n!}{2}(x-1)^2
+\]
+et après factorisation et simplification, on trouve que
+\[
+\boxed{f^{(n)}(x)=(-1)^n\frac{n!}{2}\left[(n+1)(n+2)x^2-2n(n+1)x+n(n-1)\right]}.
+\]
+On remarque que $f$ étant un polynôme de degré $(n+2)$, sa dérivée $n$-ième est bien un polynôme de degré $2$.
+}
+}

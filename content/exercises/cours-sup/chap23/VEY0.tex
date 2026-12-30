@@ -1,0 +1,31 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.76, p. 873
+\uuid{VEY0}
+\titre{Réunion des noyaux itérés}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, noyaux itérés, somme directe}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b, mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d}
+
+\contenu{
+\texte{Soit $E$ un $\mathbb{K}$-espace vectoriel et $f\in\mathcal{L}(E)$. On pose
+\[
+N=\bigcup_{i\in\mathbb{N}}\operatorname{Ker} f^i
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $N=\operatorname{Ker} f\Longrightarrow\operatorname{Ker} f+\operatorname{Im} f$ est directe.}
+\reponse{
+Supposons que $N=\operatorname{Ker} f$. Alors pour tout $i\in\mathbb{N}^*$, $\operatorname{Ker} f^i\subset\operatorname{Ker} f$. Comme par ailleurs, on a toujours $\operatorname{Ker} f\subset\operatorname{Ker} f^i$, il vient que pour tout $i\in\mathbb{N}^*$, $\operatorname{Ker} f^i=\operatorname{Ker} f$. Soit $x\in\operatorname{Ker} f\cap\operatorname{Im} f$. Alors il existe $x_0\in E$ tel que $x=f(x_0)$ et par ailleurs $f(x)=0$. Comme $f(f(x_0))=0$ et que $\operatorname{Ker} f=\operatorname{Ker} f^2$, il vient que $x_0\in\operatorname{Ker} f$ et donc $x=0$. La somme est bien directe.
+}
+\item \question{Étudier la réciproque.}
+\reponse{
+Supposons que $\operatorname{Ker} f+\operatorname{Im} f$ est directe. Remarquons qu'on a toujours $\operatorname{Ker} f\subset\operatorname{Ker} f^2$. Soit $x\in\operatorname{Ker} f^2$. Alors $f(f(x))=0$. Mais $f(x)\in\operatorname{Im} f\cap\operatorname{Ker} f=\{0\}$ donc $f(x)=0$. Alors $x\in\operatorname{Ker} f$. On a montré que $\operatorname{Ker} f=\operatorname{Ker} f^2$. On en déduit, par récurrence, que $\operatorname{Ker} f^2=\operatorname{Ker} f^3$, … et donc que $N=\operatorname{Ker} f$. La réciproque est donc vraie.
+}
+\end{enumerate}
+}

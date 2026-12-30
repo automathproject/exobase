@@ -1,0 +1,46 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.19, p. 973
+\uuid{rwOm}
+\titre{Rang de trois matrices}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Noyau, image}
+\theme{rang d'une matrice, opérations élémentaires, pivot de Gauss}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.changements-bases.b, mpsi-mp2i.matrices-applications-lineaires.b, pcsi.matrices-applications-lineaires.b, ptsi.matrices-applications-lineaires.b}
+
+\contenu{
+\texte{Déterminer le rang des matrices suivantes :}
+\begin{enumerate}
+\item \question{$A=\begin{pmatrix}1&2&-1\\2&1&0\\-1&1&0\end{pmatrix}$}
+\reponse{
+\[
+\operatorname{rg}\begin{pmatrix}1&2&-1\\2&1&0\\-1&1&0\end{pmatrix}\underset{C_1\leftrightarrow C_3}{=}\operatorname{rg}\begin{pmatrix}-1&2&1\\0&1&2\\0&1&-1\end{pmatrix}\underset{L_3\leftarrow L_3-L_2}{=}\operatorname{rg}\begin{pmatrix}-1&2&1\\0&1&2\\0&0&-3\end{pmatrix}=\boxed{3}
+\]
+}
+\item \question{$B=\begin{pmatrix}1&-1&0&2\\2&-1&1&-1\\3&2&0&1\\4&3&-1&1\end{pmatrix}$}
+\reponse{
+\[
+\begin{aligned}
+\operatorname{rg} B&\underset{C_1\leftrightarrow C_3}{=}\operatorname{rg}\begin{pmatrix}0&-1&1&2\\1&-1&2&-1\\0&2&3&1\\-1&3&4&1\end{pmatrix}\underset{L_1\leftrightarrow L_2}{=}\operatorname{rg}\begin{pmatrix}1&-1&2&-1\\0&-1&1&2\\0&2&3&1\\-1&3&4&1\end{pmatrix}\\
+&\underset{L_4\leftarrow L_4+L_1}{=}\operatorname{rg}\begin{pmatrix}1&-1&2&-1\\0&-1&1&2\\0&2&3&1\\0&2&6&0\end{pmatrix}\underset{L_4\leftarrow L_4/2}{=}\operatorname{rg}\begin{pmatrix}1&-1&2&-1\\0&-1&1&2\\0&2&3&1\\0&1&3&0\end{pmatrix}\\
+&\underset{\substack{L_3\leftarrow L_3+2L_2\\L_4\leftarrow L_4+L_2}}{=}\operatorname{rg}\begin{pmatrix}1&-1&2&-1\\0&-1&1&2\\0&0&5&5\\0&0&4&2\end{pmatrix}\underset{L_4\leftarrow5L_4-4L_3}{=}\operatorname{rg}\begin{pmatrix}1&-1&2&-1\\0&-1&1&2\\0&0&5&5\\0&0&0&-10\end{pmatrix}=\boxed{4}
+\end{aligned}
+\]
+}
+\item \question{$C=\begin{pmatrix}2&2&1&0&1&1\\1&2&1&0&-1&2\\2&3&1&-1&0&1\\-1&0&1&2&3&1\end{pmatrix}$}
+\reponse{
+\[
+\begin{aligned}
+\operatorname{rg} C&\underset{C_1\leftrightarrow C_4}{=}\operatorname{rg}\begin{pmatrix}0&2&1&2&1&1\\0&2&1&1&-1&2\\-1&3&1&2&0&1\\2&0&1&-1&3&1\end{pmatrix}\underset{L_1\leftrightarrow L_3}{=}\operatorname{rg}\begin{pmatrix}-1&3&1&2&0&1\\0&2&1&1&-1&2\\0&2&1&2&1&1\\2&0&1&-1&3&1\end{pmatrix}\\
+&\underset{L_4\leftarrow L_4+2L_1}{=}\operatorname{rg}\begin{pmatrix}-1&3&1&2&0&1\\0&2&1&1&-1&2\\0&2&1&2&1&1\\0&6&3&3&3&3\end{pmatrix}\underset{L_4\leftarrow L_4/3}{=}\operatorname{rg}\begin{pmatrix}-1&3&1&2&0&1\\0&2&1&1&-1&2\\0&2&1&2&1&1\\0&2&1&1&1&1\end{pmatrix}\\
+&\underset{\substack{L_3\leftarrow L_3-L_2\\L_4\leftarrow L_4-L_2}}{=}\operatorname{rg}\begin{pmatrix}-1&3&1&2&0&1\\0&2&1&1&-1&2\\0&0&0&1&2&-1\\0&0&0&0&2&-1\end{pmatrix}=\boxed{4}
+\end{aligned}
+\]
+}
+\end{enumerate}
+}

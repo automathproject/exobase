@@ -1,0 +1,50 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.8, p. 483
+\uuid{JxXt}
+\titre{Continuité, dérivabilité et prolongement (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Calculs}
+\theme{dérivabilité, prolongement par continuité, taux d'accroissement, tangente verticale}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a}
+
+\contenu{
+\texte{
+Pour chacune des fonctions $f$ suivantes : déterminer son domaine de définition $D_f$, prouver que $f$ est continue sur $D_f$, déterminer sur quel domaine $f$ est dérivable, prolonger
+$f$ par continuité là où c'est possible et vérifier si ce prolongement est dérivable.
+}
+\begin{enumerate}
+\item \question{$f:x\longmapsto\dfrac{x^4}{e^x-1}$}
+\reponse{
+$f$ est définie et continue sur $\mathbb{R}^*$. De plus : $\dfrac{x^4}{e^x-1}\underset{x\to0}{\sim}\dfrac{x^4}{x}=x^3\xrightarrow[x\to0]{}0$. On prolonge alors $f$ par continuité en $0$ en posant $f(0)=0$. $f$ est
+dérivable sur $\mathbb{R}^*$ par opérations sur les fonctions dérivables. En $0$, $\Delta(x)=\dfrac{f(x)-f(0)}{x-0}=\dfrac{x^3}{e^x-1}\underset{x\to0}{\sim}x^2\xrightarrow[x\to0]{}0$ donc $f$ est dérivable en $0$
+et $f'(0)=0$.
+}
+
+\item \question{$f:x\longmapsto x^x$}
+\reponse{
+$f(x)=x^x=e^{x\ln x}$ donc $f$ est définie et continue sur $\mathbb{R}_+^*$. Mais $x\ln x\xrightarrow[x\to0^+]{}0$ donc par opérations sur les limites $f(x)\xrightarrow[x\to0^+]{}e^0=1$. On prolonge donc $f$ par
+continuité en $0$ en posant $f(0)=1$. $f$ est dérivable sur $\mathbb{R}_+^*$ comme composée de fonctions dérivables. En $x=0$, on a :
+$\Delta(x)=\dfrac{f(x)-f(0)}{x-0}=\dfrac{e^{x\ln x}-1}{x}\underset{x\to0^+}{\sim}\dfrac{x\ln x}{x}=\ln x\xrightarrow[x\to0^+]{}-\infty$, l'équivalent étant valide car $x\ln x\xrightarrow[x\to0^+]{}0$. $f$ n'est donc pas
+dérivable en $0$ et le graphe de $f$ admet en $0$ une tangente verticale.
+}
+
+\item \question{$f:x\longmapsto\cos\left(\sqrt{x}\right)$}
+\reponse{
+$f$ est définie et continue sur $\mathbb{R}_+$. $f$ est dérivable sur $\mathbb{R}_+^*$ par opérations sur les fonctions dérivables. En $x=0$, on a :
+$\Delta(x)=\dfrac{f(x)-f(0)}{x-0}=\dfrac{\cos\left(\sqrt{x}\right)-1}{x}\underset{x\to0^+}{\sim}\dfrac{-\frac{x}{2}}{x}=-\dfrac{1}{2}$ et $f$ est dérivable en $0$ avec de plus $f'(0)=-1/2$.
+}
+
+\item \question{$f:x\longmapsto\sqrt{|x-1|}\sin x$}
+\reponse{
+$f$ est définie et continue sur $\mathbb{R}$. Elle est dérivable sur $\mathbb{R}\setminus\{1\}$ et en $x=1$ :
+$\Delta(x)=\dfrac{f(x)-f(1)}{x-1}=\dfrac{\sin x\,\sqrt{|x-1|}}{x-1}\underset{x\to1}{\sim}\sin1\,\dfrac{\sqrt{|x-1|}}{x-1}$ donc $\Delta(x)\xrightarrow[x\to1^-]{}-\infty$ et $\Delta(x)\xrightarrow[x\to1^+]{}+\infty$. $f$ n'est
+donc pas dérivable en $1$.
+}
+\end{enumerate}
+}

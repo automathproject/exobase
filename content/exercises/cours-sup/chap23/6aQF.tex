@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.82, p. 874
+\uuid{6aQF}
+\titre{Deux endomorphismes nilpotents du plan}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Morphismes particuliers}
+\theme{endomorphisme, composition, nilpotent, projection}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b}
+
+\contenu{
+\texte{On considère les deux endomorphismes de $E=\mathbb{R}^2$ suivants :
+\[
+u:\left\{\begin{array}{ccc}\mathbb{R}^2 & \longrightarrow & \mathbb{R}^2\\ (x,y) & \longmapsto & (y,0)\end{array}\right.\qquad\text{et}\qquad{}v:\left\{\begin{array}{ccc}\mathbb{R}^2 & \longrightarrow & \mathbb{R}^2\\ (x,y) & \longmapsto & (0,x)\end{array}\right.
+\]
+}
+\begin{enumerate}
+\item \question{Calculer $u\circ v$, $v\circ u$, $u^2$ et $v^2$. Conclusion ?}
+\reponse{
+Pour $(x,y)\in\mathbb{R}^2$, on calcule
+\begin{itemize}
+\item $u\circ v(x,y)=u(0,x)=(x,0)$.
+\item $v\circ u(x,y)=v(y,0)=(0,y)$.
+\item $u^2(x,y)=u(y,0)=(0,0)$.
+\item $v^2(x,y)=v(0,x)=(0,0)$.
+\end{itemize}
+donc $u\circ v$ est la projection sur l'axe des abscisses parallèlement à l'axe des ordonnées, $v\circ u$ est la projection sur l'axe des ordonnées parallèlement à l'axe des abscisses et $u^2=v^2=0$. En particulier, $u$ et $v$ ne commutent pas, et le carré d'un endomorphisme non nul peut être nul.
+}
+\item \question{Montrer que l'endomorphisme $(\mathrm{id}-u)$ est inversible et déterminer son inverse.}
+\reponse{Comme $u^2=0$, $(\mathrm{id}-u)\circ(\mathrm{id}+u)=(\mathrm{id}+u)\circ(\mathrm{id}-u)=\mathrm{id}-u^2=\mathrm{id}$. Donc $\mathrm{id}-u$ est inversible et d'inverse $\mathrm{id}+u$.}
+\end{enumerate}
+}

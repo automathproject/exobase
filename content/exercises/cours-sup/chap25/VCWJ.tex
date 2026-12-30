@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.87, p. 1004
+\uuid{VCWJ}
+\titre{Matrices d'une projection et d'une symétrie (1)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Changement de base, matrice de passage}
+\theme{projection, symétrie, changement de base, sous-espaces supplémentaires}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.changements-bases.a, pcsi.matrices-applications-lineaires.c, ptsi.matrices-applications-lineaires.c, mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b}
+
+\contenu{
+\texte{Dans le $\mathbb{R}$-espace vectoriel $E=\mathbb{R}^3$ muni de sa base canonique $e$, on considère la famille de vecteurs $\varepsilon=(\varepsilon_1,\varepsilon_2,\varepsilon_3)$ donnés par $\varepsilon_1=(1,0,2)$, $\varepsilon_2=(0,1,1)$, $\varepsilon_3=(1,0,1)$. Posons $F=\operatorname{Vect}(\varepsilon_1,\varepsilon_2)$ et $G=\operatorname{Vect}(\varepsilon_3)$.}
+\begin{enumerate}
+\item \question{Montrer que $F$ et $G$ sont supplémentaires dans $E$. Donner une base de $E$ adaptée à la supplémentarité de ces deux sous-espaces vectoriels.}
+\reponse{On a $\operatorname{Mat}_e(\varepsilon)=\begin{pmatrix}1&0&1\\0&1&0\\2&1&1\end{pmatrix}$ et $\det\operatorname{Mat}_e(\varepsilon)=-1$. La famille $\varepsilon$ est donc une base de $E$. On en déduit que $(\varepsilon_1,\varepsilon_2)$ forme une base de $F$ et que $(\varepsilon_3)$ forme une base de $G$. Ces deux sous-espaces sont de plus clairement supplémentaires et la base $\varepsilon$ est adaptée à cette supplémentarité.}
+\item \question{Écrire, dans la base $e$, la matrice de la projection $p$ de $E$ sur $F$ parallèlement à $G$.}
+\reponse{On a : $\operatorname{Mat}_\varepsilon(p)=\begin{pmatrix}1&0&0\\0&1&0\\0&0&0\end{pmatrix}$ et, en utilisant les formules de changement de base $\operatorname{Mat}_e(p)=P_{e\to\varepsilon}\operatorname{Mat}_\varepsilon(p)P_{\varepsilon\to e}$ avec $P_{e\to\varepsilon}=\operatorname{Mat}_e(\varepsilon)$ et $P_{\varepsilon\to e}=(P_{e\to\varepsilon})^{-1}$. Après calculs, on trouve $\operatorname{Mat}_e(p)=\begin{pmatrix}-1&-1&1\\0&1&0\\-2&-1&2\end{pmatrix}$.}
+\item \texte{En déduire les matrices, dans la base $e$ de :}
+\begin{enumerate}
+\item \question{la projection $p'$ de $E$ sur $G$ parallèlement à $F$.}
+\reponse{On sait que $p+p'=\mathrm{id}_E$. Donc $\operatorname{Mat}_e(p')=I_3-\operatorname{Mat}_e(p)=\begin{pmatrix}2&1&-1\\0&0&0\\2&1&-1\end{pmatrix}$.}
+\item \question{la symétrie $s$ par rapport à $F$ parallèlement à $G$.}
+\reponse{On sait aussi que $s=2p-\mathrm{id}_E$. Donc $\operatorname{Mat}_e(s)=2\operatorname{Mat}_e(p)-I_3=\begin{pmatrix}-3&-2&2\\0&1&0\\-4&-2&3\end{pmatrix}$.}
+\end{enumerate}
+\end{enumerate}
+}

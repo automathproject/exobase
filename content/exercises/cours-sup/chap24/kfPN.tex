@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.15, p. 904
+\uuid{kfPN}
+\titre{Liberté d'une famille de cosinus hyperboliques}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Système de vecteurs}
+\theme{famille libre, fonctions hyperboliques, équivalent}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.espaces-vectoriels.c, pcsi.espaces-vectoriels.c, ptsi.espaces-vectoriels.c}
+
+\contenu{
+\question{Dans l'espace vectoriel $E=\mathcal{F}(\mathbb{R},\mathbb{R})$, montrer que le système $S=(1,\operatorname{ch} x,\operatorname{ch}2x,\dots,\operatorname{ch} nx)$ est libre.}
+\reponse{
+Au voisinage de $+\infty$, on a, pour $n\geqslant1$, l'équivalent $\operatorname{ch} nx=\dfrac{e^{nx}+e^{-nx}}{2}=\dfrac{e^{nx}}{2}\left(1+e^{-2nx}\right)\underset{x\to+\infty}{\sim}\dfrac{e^{nx}}{2}$ car $1+e^{-2nx}\xrightarrow[x\to+\infty]{}1$. Soient $\alpha_0,\dots,\alpha_n\in\mathbb{R}$ tels que
+\[
+\forall x\in\mathbb{R},\quad\alpha_0+\alpha_1\operatorname{ch} x+\dots+\alpha_n\operatorname{ch} nx=0
+\]
+alors
+\[
+\forall x\in\mathbb{R},\quad\alpha_0e^{-nx}+\alpha_1\operatorname{ch}(x)e^{-nx}+\dots+\alpha_n\operatorname{ch}(nx)e^{-nx}=0.
+\]
+En vertu de l'équivalent, pour tout $k\in\llbracket1,n\rrbracket$, $\operatorname{ch}(kx)e^{-nx}\underset{x\to+\infty}{\sim}\dfrac{e^{(k-n)x}}{2}$ et
+\[
+\operatorname{ch}(kx)e^{-nx}\xrightarrow[x\to+\infty]{}\begin{cases}0&\text{si }k<n\\1/2&\text{si }k=n\end{cases}.
+\]
+Donc la somme précédente ne tend vers $0$ que si $\alpha_n=0$. On répète $n$ fois ce raisonnement et on montre que $\alpha_0=\dots=\alpha_n=0$. La famille $S$ est bien libre.
+}
+}

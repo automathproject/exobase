@@ -1,0 +1,28 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.44, p. 985
+\uuid{a5Qd}
+\titre{Matrice à diagonale dominante}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Inverse, méthode de Gauss}
+\theme{matrice inversible, diagonale dominante, lemme d'Hadamard, inégalité triangulaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.b, mpsi-mp2i.calcul-matriciel-systemes.e, pcsi.calcul-matriciel-systemes-lineaires.b, pcsi.calcul-matriciel-systemes-lineaires.d, ptsi.calcul-matriciel-systemes-lineaires.b, ptsi.calcul-matriciel-systemes-lineaires.d}
+
+\contenu{
+\question{On considère une matrice $A\in\mathcal{M}_n(\mathbb{C})$, $A=(a_{ij})_{1\leqslant i,j\leqslant n}$ \emph{à diagonale dominante} :
+\[
+\forall i\in\llbracket1,n\rrbracket,\quad\left|a_{ii}\right|>\sum_{j\neq i}\left|a_{ij}\right|
+\]
+Montrer que la matrice $A$ est inversible. Cette propriété est connue sous le nom de \emph{lemme d'Hadamard}.}
+\reponse{
+Supposons que $A$ ne soit pas inversible. Alors il existe $X=(x_i)\in\mathcal{M}_{n,1}(\mathbb{C})$ non nul tel que $AX=0$. Comme $X$ est non nul, on sait que $\alpha=\displaystyle\max_{i\in\llbracket1,n\rrbracket}\left|x_i\right|\neq0$. De plus, on a encore $A(X/\alpha)=0$. On peut donc supposer que $\displaystyle\max_{i\in\llbracket1,n\rrbracket}\left|x_i\right|=1$. On note $i_0$ un indice $i\in\llbracket1,n\rrbracket$ tel que $\left|x_i\right|=1$. L'égalité $AX=0$ amène pour tout $i\in\llbracket1,n\rrbracket$, $\displaystyle\sum_{j=1}^na_{ij}x_j=0$ ou encore $-a_{ii}x_i=\displaystyle\sum_{j\neq i}a_{ij}x_j$. En particulier, pour $i=i_0$, cette égalité devient en passant à la valeur absolue et en utilisant l'inégalité triangulaire :
+\[
+\left|a_{i_0i_0}\right|=\left|a_{i_0i_0}x_{i_0}\right|=\left|\sum_{j\neq i_0}a_{i_0j}x_j\right|\leqslant\sum_{j\neq i_0}\left|a_{i_0j}\right|\left|x_j\right|\leqslant\sum_{j\neq i_0}\left|a_{i_0j}\right|
+\]
+car $\displaystyle\max_{i\in\llbracket1,n\rrbracket}\left|x_i\right|=1$. Mais comme la matrice est à diagonale dominante, on a aussi $\left|a_{i_0i_0}\right|>\displaystyle\sum_{j\neq i_0}\left|a_{i_0j}\right|$ et on aboutit à une contradiction. Par conséquent $A$ est inversible.
+}
+}

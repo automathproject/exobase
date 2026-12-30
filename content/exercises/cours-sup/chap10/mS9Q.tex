@@ -1,0 +1,47 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.76, p. 401
+\uuid{mS9Q}
+\titre{Équivalent d'une suite à partir de la somme de deux termes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suites équivalentes, suites négligeables}
+\theme{équivalent, somme télescopique, définition de la limite, somme géométrique}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c}
+
+\contenu{
+\question{
+Soit $(u_n)$ une suite qui converge vers $0$ et telle que $u_n+u_{2n}\underset{n\to+\infty}{\sim}\dfrac{1}{n}$. Trouver un équivalent de $u_n$.
+}
+\indication{
+\begin{itemize}
+\item Si $u_n=\dfrac{l}{n}$, et vérifie l'hypothèse, que vaut $l$ ?
+\item On fera intervenir une somme télescopique.
+\end{itemize}
+}
+\reponse{
+Soit $\varepsilon>0$. Comme $u_n+u_{2n}\underset{n\to+\infty}{\sim}\dfrac{1}{n}$, il existe un rang $N\in\mathbb{N}^*$ tel que si $n\geqslant N$ alors
+$\left|u_n+u_{2n}-\dfrac{1}{n}\right|\leqslant\dfrac{\varepsilon}{n}$. Soit $n\geqslant N$. Pour tout $k\in\mathbb{N}$, on peut alors écrire, puisque $2^kn\geqslant N$ :
+\[
+\left|u_{2^kn}+u_{2^{k+1}n}-\frac{1}{2^kn}\right|\leqslant\frac{\varepsilon}{2^kn}.
+\]
+Soit $p\in\mathbb{N}$. Par télescopage,
+\[
+\sum_{k=0}^p(-1)^k\left(u_{2^kn}+u_{2^{k+1}n}\right)=u_n+(-1)^pu_{2^{p+1}n}
+\]
+donc, d'après l'inégalité triangulaire :
+\[
+\left|u_n+(-1)^pu_{2^{p+1}n}-\frac{1}{n}\sum_{k=0}^p\frac{(-1)^k}{2^k}\right|\leqslant\frac{\varepsilon}{n}\sum_{k=0}^p\frac{1}{2^k}\leqslant\frac{2\varepsilon}{n}.
+\]
+En utilisant que $u_n\xrightarrow[n\to+\infty]{}0$ et en prenant la limite quand $p$ tend vers $+\infty$ dans l'inégalité précédente, comme
+$\displaystyle\sum_{k=0}^p\frac{(-1)^k}{2^k}\xrightarrow[p\to+\infty]{}\frac{1}{1+\frac{1}{2}}=\frac{2}{3}$, on obtient :
+\[
+\left|u_n-\frac{2}{3n}\right|\leqslant\frac{2\varepsilon}{n}\quad\text{soit}\quad\left|\frac{3n}{2}u_n-1\right|\leqslant3\varepsilon
+\]
+pour tout $n\geqslant N$, et donc $\boxed{u_n\underset{n\to+\infty}{\sim}\dfrac{2}{3n}}$.
+}
+}

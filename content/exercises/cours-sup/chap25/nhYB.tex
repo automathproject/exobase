@@ -1,0 +1,31 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.39, p. 983
+% Mise à jour : édition du 2 juillet 2013, exercice 25.40, p. 1016
+\uuid{nhYB}
+\titre{Transformation de Cayley}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Inverse, méthode de Gauss}
+\theme{matrice inversible, commutation, inverse}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.b, mpsi-mp2i.calcul-matriciel-systemes.e, pcsi.calcul-matriciel-systemes-lineaires.b, pcsi.calcul-matriciel-systemes-lineaires.d, ptsi.calcul-matriciel-systemes-lineaires.b, ptsi.calcul-matriciel-systemes-lineaires.d}
+
+\contenu{
+\texte{Soit $A\in\mathcal{M}_n(\mathbb{K})$ telle que $I_n+A$ est inversible. Soit $B=(I_n-A)(I_n+A)^{-1}$.}
+\begin{enumerate}
+\item \question{Montrer que $B=(I_n+A)^{-1}(I_n-A)$.}
+\reponse{On a $(I_n+A)(I_n-A)=(I_n-A)(I_n+A)$, donc $I_n-A=(I_n+A)^{-1}(I_n-A)(I_n+A)$ donc $B=(I_n-A)(I_n+A)^{-1}=(I_n+A)^{-1}(I_n-A)$, ce qu'il fallait vérifier. On peut aussi remarquer que $(I_n+A)^{-1}$ est un polynôme en $A$, et comme tel commute avec n'importe quel polynôme en $A$, par exemple $I_n-A$. En effet, soit $C=I_n+A$. La famille $\left(I_n,C,C^2,\dots,C^{n^2}\right)$ est liée. Une relation non triviale entre ces matrices, simplifiée au besoin par une puissance de $C$, qui est inversible, s'écrit $\lambda_0I_n+\lambda_1C+\dots+\lambda_kC^k=0$ avec $\lambda_0\neq0$. On a alors $k\geqslant1$ et $C^{-1}=-\dfrac{1}{\lambda_0}\left(\lambda_1I_n+\lambda_2C+\dots+\lambda_kC^{k-1}\right)$, qui est un polynôme en $C$, donc en $A$.}
+\item \question{Montrer que $I_n+B$ est inversible et exprimer $A$ en fonction de $B$.}
+\reponse{
+On a
+\[
+B=(2I_n-I_n-A)(I_n+A)^{-1}=2(I_n+A)^{-1}-(I_n+A)(I_n+A)^{-1}=2(I_n+A)^{-1}-I_n.
+\]
+D'où $I_n+B=2(I_n+A)^{-1}$, ce qui montre bien que $I_n+B$ est inversible. De plus $(I_n+B)^{-1}=\dfrac12(I_n+A)$, d'où $A=2(I_n+B)^{-1}-I_n$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,82 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.10, p. 1070
+\uuid{jqrs}
+\titre{Égalité de la médiane et identité à trois vecteurs}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace euclidien, espace normé}
+\sousChapitre{Produit scalaire, norme}
+\theme{égalité de la médiane, norme euclidienne, identité du parallélogramme}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.espaces-prehilbertiens.b, pcsi.espaces-prehilbertiens.b}
+
+\contenu{
+\texte{Soit $\|\cdot\|$ une norme euclidienne sur $E$.}
+\begin{enumerate}
+\item \question{(Re)démontrer l'égalité de la médiane :
+\[
+\forall x,y\in E,\quad\left\|x+y\right\|^2+\left\|x-y\right\|^2=2\left(\left\|x\right\|^2+\left\|y\right\|^2\right).
+\]
+}
+\reponse{
+On a $\left\|x+y\right\|^2=\left\|x\right\|^2+2(x\mid y)+\left\|y\right\|^2$ et $\left\|x-y\right\|^2=\left\|x\right\|^2-2(x\mid y)+\left\|y\right\|^2$, d'où
+\[
+\left\|x+y\right\|^2+\left\|x-y\right\|^2=2\left(\left\|x\right\|^2+\left\|y\right\|^2\right).\qquad(1)
+\]
+}
+\item \question{En déduire que
+\[
+\forall x,y,z\in E,\quad\left\|x+y+z\right\|^2+\left\|x\right\|^2+\left\|y\right\|^2+\left\|z\right\|^2=\left\|y+z\right\|^2+\left\|z+x\right\|^2+\left\|x+y\right\|^2
+\]
+}
+\reponse{
+Soit $x,y,z\in E$. On applique $(1)$ pour $x+y$ et $z$, puis pour $y+z$ et $x$, puis pour $z+x$ et $y$ :
+\[
+\begin{aligned}
+\left\|x+y+z\right\|^2+\left\|x+y-z\right\|^2&=2\left\|x+y\right\|^2+2\left\|z\right\|^2\\
+\left\|x+y+z\right\|^2+\left\|-x+y+z\right\|^2&=2\left\|y+z\right\|^2+2\left\|x\right\|^2\\
+\left\|x+y+z\right\|^2+\left\|x-y+z\right\|^2&=2\left\|z+x\right\|^2+2\left\|y\right\|^2
+\end{aligned}
+\]
+On additionne les trois égalités membre à membre :
+\[
+\begin{aligned}
+&3\left\|x+y+z\right\|^2+\left\|x+y-z\right\|^2+\left\|-x+y+z\right\|^2+\left\|x-y+z\right\|^2\\
+&\quad=2\left\|x\right\|^2+2\left\|y\right\|^2+2\left\|z\right\|^2+2\left\|x+y\right\|^2+2\left\|y+z\right\|^2+2\left\|z+x\right\|^2\qquad(2)
+\end{aligned}
+\]
+De même, en appliquant $(1)$ pour $x-y$ et $z$, puis pour $y-z$ et $x$, puis pour $z-x$ et $y$ :
+\[
+\begin{aligned}
+\left\|x-y+z\right\|^2+\left\|x-y-z\right\|^2&=2\left\|x-y\right\|^2+2\left\|z\right\|^2\\
+\left\|x+y-z\right\|^2+\left\|-x+y-z\right\|^2&=2\left\|y-z\right\|^2+2\left\|x\right\|^2\\
+\left\|-x+y+z\right\|^2+\left\|-x-y+z\right\|^2&=2\left\|z-x\right\|^2+2\left\|y\right\|^2
+\end{aligned}
+\]
+On additionne les trois égalités membre à membre, en remarquant que $\left\|x+y-z\right\|=\left\|-x-y+z\right\|$, que $\left\|x-y-z\right\|=\left\|-x+y+z\right\|$ et que $\left\|x-y+z\right\|=\left\|-x+y-z\right\|$. On obtient, après division par $2$ :
+\[
+\begin{aligned}
+&\left\|x+y-z\right\|^2+\left\|-x+y+z\right\|^2+\left\|x-y+z\right\|^2\\
+&\quad=\left\|x\right\|^2+\left\|y\right\|^2+\left\|z\right\|^2+\left\|x-y\right\|^2+\left\|y-z\right\|^2+\left\|z-x\right\|^2
+\end{aligned}
+\]
+soit, en reportant dans $(2)$ :
+\[
+\begin{aligned}
+&3\left\|x+y+z\right\|^2+\left\|x-y\right\|^2+\left\|y-z\right\|^2+\left\|z-x\right\|^2\\
+&\quad=\left\|x\right\|^2+\left\|y\right\|^2+\left\|z\right\|^2+2\left\|x+y\right\|^2+2\left\|y+z\right\|^2+2\left\|z+x\right\|^2
+\end{aligned}
+\]
+En additionnant $\left\|x+y\right\|^2+\left\|y+z\right\|^2+\left\|z+x\right\|^2$ à chaque membre et en appliquant trois fois l'égalité $(1)$ dans le membre de gauche :
+\[
+\begin{aligned}
+&3\left\|x+y+z\right\|^2+4\left\|x\right\|^2+4\left\|y\right\|^2+4\left\|z\right\|^2\\
+&\quad=\left\|x\right\|^2+\left\|y\right\|^2+\left\|z\right\|^2+3\left\|x+y\right\|^2+3\left\|y+z\right\|^2+3\left\|z+x\right\|^2
+\end{aligned}
+\]
+D'où le résultat en simplifiant et en divisant par $3$.
+}
+\end{enumerate}
+}

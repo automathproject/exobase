@@ -1,0 +1,52 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.67, p. 396
+\uuid{LzlV}
+\titre{Limites à l'aide d'équivalents (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suites équivalentes, suites négligeables}
+\theme{équivalent, croissances comparées, limite de suite, racine n-ième}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c}
+
+\contenu{
+\texte{Utiliser des équivalents ou des croissances comparées pour étudier la convergence des suites suivantes.}
+\begin{enumerate}
+\item \question{$u_n=\left(1+\sin\dfrac{1}{n}\right)^n$}
+\reponse{
+$u_n=\left(1+\sin\dfrac{1}{n}\right)^n=e^{n\ln\left(1+\sin\frac{1}{n}\right)}$ mais $\sin\dfrac{1}{n}\xrightarrow[n\to+\infty]{}0$ et
+\[
+n\ln\left(1+\sin\frac{1}{n}\right)\underset{n\to+\infty}{\sim}n\sin\frac{1}{n}\underset{n\to+\infty}{\sim}n\times\frac{1}{n}=1
+\]
+Par conséquent $u_n\xrightarrow[n\to+\infty]{}\boxed{e}$.
+}
+
+\item \question{$u_n=(5n+1)^2\ln\left(1+\dfrac{1}{3n^2}\right)$}
+\reponse{
+$u_n=(5n+1)^2\ln\left(1+\dfrac{1}{3n^2}\right)\underset{n\to+\infty}{\sim}\dfrac{(5n+1)^2}{3n^2}=\dfrac{n^2}{n^2}\,\dfrac{\left(5+\frac{1}{n}\right)^2}{3}\xrightarrow[n\to+\infty]{}\boxed{\dfrac{25}{3}}$
+}
+
+\item \question{$u_n=n^2\sqrt{\ln\left(1+\dfrac{1}{n^4+n^2+1}\right)}$}
+\reponse{
+$u_n=n^2\sqrt{\ln\left(1+\dfrac{1}{n^4+n^2+1}\right)}\underset{n\to+\infty}{\sim}\dfrac{n^2}{\sqrt{n^4+n^2+1}}\xrightarrow[n\to+\infty]{}\boxed{1}$
+}
+
+\item \question{$u_n=5^n\tan\left(\dfrac{\pi}{5^n}\right)$}
+\reponse{$u_n=5^n\tan\left(\dfrac{\pi}{5^n}\right)\underset{n\to+\infty}{\sim}5^n\,\dfrac{\pi}{5^n}=\pi$ donc $u_n\xrightarrow[n\to+\infty]{}\boxed{\pi}$.}
+
+\item \question{$u_n=\sqrt[n]{n}$}
+\reponse{$u_n=\sqrt[n]{n}=e^{\frac{\ln n}{n}}$ mais $\ln n=\underset{n\to+\infty}{o}(n)$ donc $\dfrac{\ln n}{n}\xrightarrow[n\to+\infty]{}0$ et par composition $u_n\xrightarrow[n\to+\infty]{}e^0=\boxed{1}$.}
+
+\item \question{$u_n=n\ln\sqrt{\dfrac{n+1}{n-1}}$}
+\reponse{
+Écrivons pour $n\geqslant2$ :
+\[
+u_n=\frac{n}{2}\ln\left(1+\frac{2}{n-1}\right)
+\]
+Comme $\dfrac{2}{n-1}\xrightarrow[n\to+\infty]{}0$, $\ln\left(1+\dfrac{2}{n-1}\right)\underset{n\to+\infty}{\sim}\dfrac{2}{n-1}\underset{n\to+\infty}{\sim}\dfrac{2}{n}$ et donc $u_n\xrightarrow[n\to+\infty]{}\boxed{1}$.
+}
+\end{enumerate}
+}

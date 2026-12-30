@@ -1,0 +1,60 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 4.22, p. 189
+\uuid{m4e8}
+\titre{Étude de la fonction arcsin(x/√(x²+1))}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonctions circulaires et hyperboliques inverses}
+\sousChapitre{Fonctions circulaires inverses}
+\theme{étude de fonction, arcsinus, arctangente, dérivation}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.a, pcsi.techniques-calcul-fonctions.b, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.c, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d}
+
+\contenu{
+\question{
+Étudier
+\[
+f(x)=\arcsin\left(\frac{x}{\sqrt{x^2+1}}\right)
+\]
+}
+\reponse{
+Posons $\varphi(x)=\dfrac{x}{\sqrt{x^2+1}}$. $\varphi$ est dérivable sur $\mathbb{R}$ et
+\[
+\forall x\in\mathbb{R},\quad\varphi'(x)=\frac{1}{(x^2+1)\sqrt{x^2+1}}
+\]
+D'après le tableau de variations de $\varphi$, $\varphi$ est à valeurs dans $\left]-1,1\right[$. Comme $\arcsin$ est définie et
+dérivable sur $\left]-1,1\right[$, $f$ est définie et dérivable sur $\mathbb{R}$ et
+\[
+\begin{aligned}
+\forall x\in\mathbb{R},\quad f'(x) & =\frac{1}{\sqrt{1-\frac{x^2}{x^2+1}}}\times\varphi'(x)\\
+& =\frac{1}{x^2+1}\\
+& =\arctan'(x)
+\end{aligned}
+\]
+Par conséquent, $\exists C\in\mathbb{R}$ tel que
+\[
+\forall x\in\mathbb{R},\quad f(x)=\arctan x+C
+\]
+En prenant $x=0$, on trouve que $C=0$.
+
+Montrons par la trigonométrie que
+\[
+\forall x\in\mathbb{R},\quad\arcsin\left(\frac{x}{\sqrt{x^2+1}}\right)=\arctan x
+\]
+Soit $x\in\mathbb{R}$. $\exists!\theta\in\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$ tel que
+\[
+x=\tan\theta
+\]
+Alors $\arctan x=\arctan\tan\theta=\theta$ (car $\theta\in\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$). D'autre part,
+\[
+\frac{x}{\sqrt{x^2+1}}=\frac{\tan\theta}{\sqrt{1+\tan^2\theta}}=\tan\theta|\cos\theta|=\tan\theta\cos\theta=\sin\theta
+\]
+(le cosinus est positif sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$). Alors
+\[
+\arcsin\left(\frac{x}{\sqrt{x^2+1}}\right)=\arcsin\sin\theta=\theta
+\]
+car $\theta\in\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$ et on a bien le résultat.
+}
+}

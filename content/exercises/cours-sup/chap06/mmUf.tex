@@ -1,0 +1,123 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 6.7, p. 252
+% Mise à jour : édition du 2 juillet 2013, exercice 6.7, p. 258
+\uuid{mmUf}
+\titre{Tractrice}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Courbes planes}
+\sousChapitre{Courbes paramétrées}
+\theme{courbe paramétrée, tractrice, point de rebroussement, tangente, fonctions hyperboliques}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{pt.fonctions-vectorielles-courbes.b, pt.fonctions-vectorielles-courbes.c}
+
+\contenu{
+\texte{
+On considère la courbe paramétrée $\Gamma$ donnée par :
+\[
+\begin{cases}
+x(t)=t-\operatorname{th} t\\[1ex]
+y(t)=\dfrac{1}{\operatorname{ch} t}
+\end{cases}
+\]
+et appelée tractrice.
+}
+\begin{enumerate}
+\item \question{Donner le domaine de définition de $x$ et $y$.}
+\reponse{
+Les fonctions $x$ et $y$ sont définies sur $\mathbb{R}$.
+}
+
+\item \question{Montrer que $\Gamma$ admet une propriété de symétrie qui permet de réduire son étude à un intervalle qu'on précisera.}
+\reponse{
+Si $t\in\mathbb{R}$, on a : $x(-t)=-x(t)$ et $y(-t)=y(t)$. On restreint alors l'étude à $I=\mathbb{R}_+$ et on déduira la partie
+de courbe manquante par la symétrie d'axe $(Oy)$.
+}
+
+\item \question{Étudier les variations de $x$ et $y$.}
+\reponse{
+Soit $t\in I$. On calcule
+\[
+x'(t)=\operatorname{th}^2t\qquad y'(t)=-\frac{\operatorname{sh} t}{\operatorname{ch}^2t}
+\]
+On en déduit le tableau de variations suivant :
+\[
+\begin{array}{|c|ccc|}
+\hline
+t & 0 & & +\infty\\
+\hline
+x'(t) & 0 & + &\\
+\hline
+x(t) & 0 & \nearrow & +\infty\\
+\hline
+y(t) & 1 & \searrow & 0\\
+\hline
+y'(t) & 0 & - &\\
+\hline
+\end{array}
+\]
+}
+
+\item \question{Étudier les branches infinies de $\Gamma$.}
+\reponse{
+La courbe admet une asymptote horizontale d'équation $y=0$ quand $t$ tend vers $+\infty$.
+}
+
+\item \question{Préciser la nature du point $A$ de paramètre $0$ ainsi que la tangente en ce point.}
+\reponse{
+Le seul point stationnaire est celui de paramètre $t=0$. On a
+\[
+x''(t)=-2\operatorname{th}(t)\left(-1+\operatorname{th}^2(t)\right)\qquad y''(t)=\frac{\operatorname{ch}^2(t)-2}{\operatorname{ch}^3(t)}
+\]
+donc $x''(0)=0$ et $y''(0)=-1$. La courbe admet alors une tangente verticale au point stationnaire. Par symétrie, on en déduit
+que le point stationnaire est un point de rebroussement de première espèce.
+}
+
+\item \question{Tracer la courbe.}
+\reponse{
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=2]
+\draw[->] (-2.6,0) -- (2.6,0);
+\draw[->] (0,-0.4) -- (0,1.4);
+\foreach \k in {-2,-1,1,2} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {1} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick,domain=0:3.3,samples=120,smooth] plot ({\x-tanh(\x)},{1/cosh(\x)});
+\draw[red,thick,domain=0:3.3,samples=120,smooth] plot ({-(\x-tanh(\x))},{1/cosh(\x)});
+\draw[->,blue,very thick] (0,1) -- (0,0.5);
+\end{tikzpicture}
+\end{center}
+Cette courbe est une \emph{tractrice}.
+}
+
+\item \texte{On s'intéresse aux tangentes à $\Gamma$.}
+\begin{enumerate}
+\item \question{Pour tout réel $t>0$, déterminer une équation cartésienne de la tangente $\mathscr{D}_t$ à $\Gamma$ au point $M(t)$ de paramètre $t$.}
+\reponse{
+Soit $t>0$. Un vecteur directeur de la tangente à la courbe au point $M$ de paramètre $t$ est celui de coordonnées
+$\left(x'(t),y'(t)\right)=\left(\operatorname{th}^2t,-\dfrac{\operatorname{sh} t}{\operatorname{ch}^2t}\right)$ ou encore celui de coordonnées $(\operatorname{sh} t,-1)$ qui lui est
+colinéaire. Une équation cartésienne de cette tangente est donc $\boxed{x+\operatorname{sh}(t)y-t=0}$.
+}
+
+\item \question{Cette tangente recoupe l'axe des abscisses en un point $N(t)$ dont on déterminera les coordonnées.}
+\reponse{
+Les coordonnées du point $N$ sont alors $(t,0)$.
+}
+
+\item \question{Déterminer la distance $M(t)N(t)$.}
+\reponse{
+\[
+NM^2=\left(x(t)-t\right)^2+\left(y(t)\right)^2=\operatorname{th}^2t+\frac{1}{\operatorname{ch}^2t}=1
+\]
+donc $NM=1$.
+}
+
+\item \question{Préciser la nature du mouvement du point $N(t)$.}
+\reponse{
+Le point $N$, de coordonnées $(t,0)$, décrit un mouvement rectiligne uniforme.
+}
+\end{enumerate}
+\end{enumerate}
+}

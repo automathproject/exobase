@@ -1,0 +1,65 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.23, p. 613
+\uuid{FZG8}
+\titre{Intégrale de sin t/ch t et somme d'une série}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\theme{développement limité, série géométrique, intégrale, limite}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.analyse-asymptotique.d, pcsi.analyse-asymptotique.d, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\begin{enumerate}
+\item \question{Écrire le développement limité à l'ordre $n$ en $0$ de $\dfrac{1}{1+u}$ en écrivant le reste exact.}
+\reponse{
+Pour tout $u\in\mathbb{R}\setminus\{1\}$,
+\[
+\frac{1}{1-u}=\sum_{k=0}^nu^k+\frac{u^{n+1}}{1-u}
+\]
+donc, pour tout $u\in\mathbb{R}\setminus\{-1\}$,
+\[
+\frac{1}{1+u}=\sum_{k=0}^n(-1)^ku^k+(-1)^{n+1}\frac{u^{n+1}}{1+u}.
+\]
+}
+
+\item \question{Que donne cette formule pour $\dfrac{1}{1+e^{-2t}}$ ?}
+\reponse{
+On obtient alors pour tout $t\in\mathbb{R}$ :
+\[
+\frac{1}{1+e^{-2t}}=\sum_{k=0}^n(-1)^ke^{-2kt}+(-1)^{n+1}\frac{e^{-2(n+1)t}}{1+e^{-2t}}.
+\]
+}
+
+\item \question{Montrer que
+\[
+\int_0^{\pi}\frac{\sin t}{\operatorname{ch} t}\,\mathrm{d}t=2\sum_{k=0}^{+\infty}(-1)^k\frac{e^{-(2k+1)\pi}+1}{(2k+1)^2+1}
+\]
+}
+\reponse{
+Pour tout $t\in\mathbb{R}$ :
+\[
+\frac{\sin t}{\operatorname{ch} t}=\frac{2\sin t}{e^t+e^{-t}}=\frac{2\sin t}{e^t}\cdot\frac{1}{1+e^{-2t}}=2\sum_{k=0}^n(-1)^ke^{-(2k+1)t}\sin t+(-1)^{n+1}\frac{2e^{-(2n+3)t}\sin t}{1+e^{-2t}}.
+\]
+En effectuant deux intégrations par parties successives, on calcule que pour tout $k\in\llbracket0,n\rrbracket$ :
+\[
+\int_0^{\pi}e^{-(2k+1)t}\sin t\,\mathrm{d}t=\frac{e^{-(2k+1)\pi}+1}{(2k+1)^2+1}
+\]
+donc, en passant à l'intégrale dans la somme, on obtient :
+\[
+\int_0^{\pi}\frac{\sin t}{\operatorname{ch} t}\,\mathrm{d}t=2\sum_{k=0}^n(-1)^k\frac{e^{-(2k+1)\pi}+1}{(2k+1)^2+1}+\int_0^{\pi}(-1)^{n+1}\frac{2e^{-(2n+3)t}\sin t}{1+e^{-2t}}\,\mathrm{d}t.
+\]
+Mais
+\[
+\begin{aligned}
+\left|\int_0^{\pi}(-1)^{n+1}\frac{2e^{-(2n+3)t}\sin t}{1+e^{-2t}}\,\mathrm{d}t\right|&\leqslant\int_0^{\pi}e^{-2(n+1)t}\frac{\sin t}{\operatorname{ch} t}\,\mathrm{d}t\leqslant\int_0^{\pi}e^{-2(n+1)t}\,\mathrm{d}t\\
+&=-\frac{1}{2(n+1)}\left(e^{-2(n+1)\pi}-1\right)\xrightarrow[n\to+\infty]{}0
+\end{aligned}
+\]
+d'où le résultat.
+}
+\end{enumerate}
+}

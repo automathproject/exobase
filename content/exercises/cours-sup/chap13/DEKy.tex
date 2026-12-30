@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.42, p. 556
+\uuid{DEKy}
+\titre{Primitive avec un trinôme à la puissance 3/2}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégrale abélienne}
+\theme{changement de variable, trinôme, primitive}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\question{
+Calculer
+\[
+I=\int\frac{x}{\left(5-4x-x^2\right)^{\frac{3}{2}}}\,\mathrm{d}x
+\]
+}
+\reponse{
+Il faut éliminer les racines. On se place sur $\left]-5,1\right[$, où $5-4x-x^2=(1-x)(x+5)=(1-x)^2\dfrac{x+5}{1-x}$. Donc
+$\left(5-4x-x^2\right)^{\frac{3}{2}}=(1-x)^3\left(\dfrac{x+5}{1-x}\right)^{\frac{3}{2}}$. Posons $y=\left(\dfrac{x+5}{1-x}\right)^{\frac{1}{2}}$, alors $x=\dfrac{y^2-5}{y^2+1}$,
+$\mathrm{d}x=\dfrac{12y}{\left(1+y^2\right)^2}\,\mathrm{d}y$ et $1-x=\dfrac{6}{y^2+1}$. Alors
+\[
+I=\frac{1}{18}\int\frac{y^2-5}{y^2}\,\mathrm{d}y=\frac{1}{18}\left(y+\frac{5}{y}\right)+C
+\]
+et finalement
+\[
+\boxed{I=\frac{1}{18}\left(\sqrt{\frac{x+5}{1-x}}+5\sqrt{\frac{1-x}{x+5}}\right)+C}
+\]
+}
+}

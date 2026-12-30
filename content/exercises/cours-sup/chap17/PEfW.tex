@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.38, p. 686
+\uuid{PEfW}
+\titre{Équation aux dérivées partielles en polaires (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Equations aux dérivées partielles}
+\theme{équation aux dérivées partielles, coordonnées polaires}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.fonctions-deux-variables.c, pcsi.fonctions-deux-variables.c, ptsi.fonctions-deux-variables.c}
+
+\contenu{
+\texte{En utilisant un changement de coordonnées polaires, déterminer les fonctions $f:\mathbb{R}_+^*\times\mathbb{R}\to\mathbb{R}$ de classe $\mathcal{C}^1$ solutions de l'équation aux dérivées partielles :}
+\question{
+\[
+x\dfrac{\partial f}{\partial x}+y\dfrac{\partial f}{\partial y}=\sqrt{x^2+y^2}
+\]
+}
+\reponse{
+On pose $g(\rho,\theta)=f(\rho\cos\theta,\rho\sin\theta)$, pour $\rho>0$ et $\theta\in\left]-\dfrac{\pi}{2},\dfrac{\pi}{2}\right[$. Par hypothèse on a :
+\[
+\rho\cos\theta\,\dfrac{\partial f}{\partial x}(\rho\cos\theta,\rho\sin\theta)+\rho\sin\theta\,\dfrac{\partial f}{\partial y}(\rho\cos\theta,\rho\sin\theta)=\rho.
+\]
+Cette fois cela se traduit par $\dfrac{\partial g}{\partial \rho}(\rho,\theta)=1$ soit $g(\rho,\theta)=\rho+\varphi(\theta)$. Pour remonter jusqu'à $f$, on remarque que $\tan\theta=\dfrac{y}{x}$, c'est-à-dire $\theta=\arctan\dfrac{y}{x}$, et on écrit $f(x,y)=\sqrt{x^2+y^2}+\psi\left(\dfrac{y}{x}\right)$, où $\psi$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}$. Vérifions :
+\begin{itemize}
+\item Pour $f(x,y)=\sqrt{x^2+y^2}$, $x\dfrac{\partial f}{\partial x}+y\dfrac{\partial f}{\partial y}=x\dfrac{x}{\sqrt{x^2+y^2}}+y\dfrac{y}{\sqrt{x^2+y^2}}=\sqrt{x^2+y^2}$.
+\item Pour $f_0(x,y)=\psi\left(\dfrac{y}{x}\right)$, $x\dfrac{\partial f_0}{\partial x}+y\dfrac{\partial f_0}{\partial y}=-x\dfrac{y}{x^2}\psi'\left(\dfrac{y}{x}\right)+y\dfrac{1}{x}\psi'\left(\dfrac{y}{x}\right)=0$. Autrement dit $f_0$ est un élément du noyau de l'application linéaire $f\longmapsto x\dfrac{\partial f}{\partial x}+y\dfrac{\partial f}{\partial y}$.
+\end{itemize}
+}
+}

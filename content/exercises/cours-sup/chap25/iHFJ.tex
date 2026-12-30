@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.50, p. 987
+\uuid{iHFJ}
+\titre{Puissances par une division euclidienne}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{puissances d'une matrice, polynôme annulateur, division euclidienne, matrice inversible}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.a, mpsi-mp2i.calcul-matriciel-systemes.e, pcsi.calcul-matriciel-systemes-lineaires.a, pcsi.calcul-matriciel-systemes-lineaires.d, ptsi.calcul-matriciel-systemes-lineaires.a, ptsi.calcul-matriciel-systemes-lineaires.d, mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a}
+
+\contenu{
+\texte{On considère la matrice $A=\begin{pmatrix}2&-1\\-2&3\end{pmatrix}$}
+\begin{enumerate}
+\item \question{Montrer que le polynôme $X^2-5X+4$ est un polynôme annulateur de $A$.}
+\reponse{Par un calcul direct.}
+\item \question{En déduire que $A$ est inversible et calculer son inverse.}
+\reponse{On déduit de la question précédente que : $A\left(\dfrac{5I_2-A}{4}\right)=I_2$. $A$ est donc inversible d'inverse : $\dfrac{5I_2-A}{4}=\dfrac14\begin{pmatrix}3&1\\2&2\end{pmatrix}$.}
+\item \question{Pour $n\geqslant2$, déterminer le reste de la division euclidienne de $X^n$ par $X^2-5X+4$.}
+\reponse{Utilisant le théorème de la division euclidienne, il existe $Q$ et $R$ des polynômes à coefficients réels tels que : $X^n=Q\left(X^2-5X+4\right)+R$ et $\deg R<2$. $R$ est donc de la forme $R=aX+b$. Remarquant que les racines de $X^2-5X+4$ sont $1$ et $4$, on obtient le système : $\begin{cases}a+b=1\\4a+b=4^n\end{cases}$ qui admet comme solution : $a=\dfrac13(4^n-1)$ et $b=\dfrac13(4-4^n)$.}
+\item \question{En déduire l'expression de $A^n$ pour tout $n\in\mathbb{N}$.}
+\reponse{
+On en déduit que si $n\geqslant2$,
+\[
+A^n=Q(A)\left(A^2-5A+4I_2\right)+R(A)=R(A)=\boxed{\frac13(4^n-1)A+\frac13(4-4^n)I_2}
+\]
+Cette formule reste valable si $n=0$ ou $n=1$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.53, p. 333
+\uuid{Fiy0}
+\titre{Applications croissantes par sauts d'une unité}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Cardinal}
+\theme{dénombrement, applications, combinaisons}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.denombrement.a, mpsi-mp2i.denombrement.b, pcsi.denombrement.a, pcsi.denombrement.b, ptsi.denombrement.a, ptsi.denombrement.b}
+
+\contenu{
+\question{
+Soient $p,n\in\mathbb{N}^*$ tels que $p\leqslant n$. Déterminer le nombre d'applications de $\llbracket1,n\rrbracket$ vers $\llbracket1,p\rrbracket$ telles que
+$f(1)=1$ et
+\[
+\forall i\in\llbracket1,n-1\rrbracket,\quad f(i)\leqslant f(i+1)\leqslant f(i)+1
+\]
+}
+\reponse{
+Dénombrons d'abord le nombre de telles applications avec $f(n)=k$, où $k\in\llbracket1,p\rrbracket$. Une telle application est entièrement déterminée en
+se donnant les entiers $i\in\llbracket1,n-1\rrbracket$ tels que $f(i)<f(i+1)$, c'est-à-dire les entiers en lesquels la fonction change de valeur. Comme
+$f(1)=1$, $f(n)=k$ et que chaque « saut » vaut $1$, il y a exactement $k-1$ sauts, c'est-à-dire $k-1$ changements de valeur. Choisir une telle fonction
+revient alors à choisir ces $k-1$ entiers dans $\llbracket1,n-1\rrbracket$ et il y a $\dbinom{n-1}{k-1}$ choix possibles. Le nombre cherché vaut donc :
+\[
+\boxed{\sum_{k=1}^p\binom{n-1}{k-1}}
+\]
+}
+}

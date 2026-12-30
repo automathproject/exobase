@@ -1,0 +1,29 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.36, p. 328
+\uuid{jXRn}
+\titre{Années écrites avec des chiffres distincts}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Cardinal}
+\theme{dénombrement, arrangements, chiffres}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.denombrement.b, pcsi.denombrement.b, ptsi.denombrement.b}
+
+\contenu{
+\question{
+Avec les chiffres $0$, $1$, $2$, $3$, $4$, combien peut-on écrire d'années au-delà de $2000$ en utilisant une seule fois le même chiffre ?
+}
+\reponse{
+On note $A_n^p=\dfrac{n!}{(n-p)!}$ le nombre de $p$-listes d'éléments distincts d'un ensemble à $n$ éléments. Il y a deux cas possibles :
+\begin{itemize}
+\item Si l'année compte $4$ chiffres, alors il faut choisir son premier chiffre dans l'ensemble $\llbracket2,4\rrbracket$ et les trois autres
+dans $\llbracket0,4\rrbracket$ en ne reprenant pas celui qui a déjà été choisi en premier, ce qui fait $3\times A_4^3$ possibilités.
+\item Si l'année en compte $5$, le premier chiffre ne peut pas être $0$. Il y a donc $4$ possibilités pour le choisir. Il y a $A_4^4$
+possibilités pour les $4$ chiffres suivants.
+\end{itemize}
+Le nombre d'années possibles est donc : $\boxed{3\times A_4^3+4\times A_4^4=168}$.
+}
+}

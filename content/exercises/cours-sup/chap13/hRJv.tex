@@ -1,0 +1,59 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.8, p. 542
+\uuid{hRJv}
+\titre{Intégrales par parties}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégration par parties}
+\theme{intégration par parties, intégrale}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\texte{Déterminer les intégrales suivantes :}
+\begin{enumerate}
+\item \question{$\displaystyle\int_1^e\ln x\,\mathrm{d}x$}
+\reponse{
+On vérifie à chaque fois que les fonctions considérées sont bien de classe $\mathcal{C}^1$ sur les intervalles considérés et on effectue des intégrations par parties. Comme
+$\ln x=\ln x\times1$, on trouve $\displaystyle\int_1^e\ln x\,\mathrm{d}x=\left[x\ln x\right]_1^e-\displaystyle\int_1^e\,\mathrm{d}x=\boxed{1}$.
+}
+
+\item \question{$\displaystyle\int_0^1\arctan x\,\mathrm{d}x$}
+\reponse{
+$\arctan x=1\times\arctan x$. On a alors : $\displaystyle\int_0^1\arctan x\,\mathrm{d}x=\left[x\arctan x\right]_0^1-\displaystyle\int_0^1\frac{x}{1+x^2}\,\mathrm{d}x$. Mais
+$\displaystyle\int_0^1\frac{x}{1+x^2}\,\mathrm{d}x=\left[\dfrac{1}{2}\ln\left(1+x^2\right)\right]_0^1=\dfrac{1}{2}\ln2$. Donc $\displaystyle\int_0^1\arctan x\,\mathrm{d}x=\boxed{\dfrac{\pi}{4}-\dfrac{1}{2}\ln2}$.
+}
+
+\item \question{$\displaystyle\int_0^{\frac{\pi}{2}}e^x\cos x\,\mathrm{d}x$}
+\reponse{
+On effectue deux intégrations par parties successives et on retrouve l'intégrale de départ. En notant $I=\displaystyle\int_0^{\frac{\pi}{2}}e^x\cos x\,\mathrm{d}x$, on a :
+\[
+\begin{aligned}
+I & =\left[e^x\cos x\right]_0^{\frac{\pi}{2}}+\int_0^{\frac{\pi}{2}}e^x\sin x\,\mathrm{d}x\\
+& =\left[e^x\cos x\right]_0^{\frac{\pi}{2}}+\left[e^x\sin x\right]_0^{\frac{\pi}{2}}-\int_0^{\frac{\pi}{2}}e^x\cos x\,\mathrm{d}x=-1+e^{\frac{\pi}{2}}-I.
+\end{aligned}
+\]
+Donc $\boxed{I=\dfrac{e^{\frac{\pi}{2}}-1}{2}}$.
+}
+
+\item \question{$\displaystyle\int_0^1(x+2)e^x\,\mathrm{d}x$}
+\reponse{$\displaystyle\int_0^1(x+2)e^x\,\mathrm{d}x=\left[(x+2)e^x\right]_0^1-\displaystyle\int_0^1e^x\,\mathrm{d}x=\boxed{2e-1}$.}
+
+\item \question{$\displaystyle\int_0^{\frac{\pi}{2}}x\sin^3x\,\mathrm{d}x$}
+\reponse{
+Comme $\sin^3x=\dfrac{3\sin x-\sin3x}{4}$, on a : $\displaystyle\int\sin^3x\,\mathrm{d}x=-\dfrac{3}{4}\cos x+\dfrac{1}{12}\cos3x+C$ et
+\[
+\begin{aligned}
+\int_0^{\frac{\pi}{2}}x\sin^3x\,\mathrm{d}x & =\left[-\frac{3}{4}x\cos x+\frac{1}{12}x\cos3x\right]_0^{\frac{\pi}{2}}-\int_0^{\frac{\pi}{2}}\left(-\frac{3}{4}\cos x+\frac{1}{12}\cos3x\right)\,\mathrm{d}x\\
+& =-\left[-\frac{3}{4}\sin x+\frac{1}{36}\sin3x\right]_0^{\frac{\pi}{2}}=\boxed{\frac{7}{9}}
+\end{aligned}
+\]
+}
+
+\item \question{$\displaystyle\int_0^\pi(x-1)\cos x\,\mathrm{d}x$}
+\reponse{$\displaystyle\int_0^\pi(x-1)\cos x\,\mathrm{d}x=\left[(x-1)\sin x\right]_0^\pi-\displaystyle\int_0^\pi\sin x\,\mathrm{d}x=\left[\cos x\right]_0^\pi=\boxed{-2}$.}
+\end{enumerate}
+}

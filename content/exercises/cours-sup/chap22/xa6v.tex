@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.17, p. 808
+\uuid{xa6v}
+\titre{Relation de Bézout par décomposition en éléments simples}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Fraction rationnelle}
+\theme{décomposition en éléments simples, relation de Bézout, développement limité}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.e, mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b}
+
+\contenu{
+\question{Soit $n\in\mathbb{N}^*$. Décomposer $F(X)=\dfrac{1}{(X-1)^n(X+1)^n}$ sur $\mathbb{R}$. Écrire une relation de Bézout entre $(X+1)^n$ et $(X-1)^n$.}
+\reponse{
+On écrit $\dfrac{1}{(X-1)^n(X+1)^n}=\displaystyle\sum_{k=0}^{n-1}\frac{a_k}{(X-1)^{n-k}}+\sum_{k=0}^{n-1}\frac{b_k}{(X+1)^{n-k}}$. On détermine les $a_k$ par développement limité : en posant $y=x-1$,
+\[
+(2+y)^{-n}=2^{-n}\left(1+\frac{y}{2}\right)^{-n}=\frac{1}{2^n}\sum_{k=0}^{n-1}\frac{(-n)(-n-1)\cdots(-n-k+1)}{k!}\frac{y^k}{2^k}+o(y^{n-1}).
+\]
+D'où
+\[
+\boxed{a_k=\frac{(-1)^k}{2^{n+k}}\binom{n+k-1}{k}}.
+\]
+$F$ est une fraction paire, et $F(-X)=\displaystyle\sum_{k=0}^{n-1}\frac{(-1)^{n-k}a_k}{(X+1)^{n-k}}+\sum_{k=0}^{n-1}\frac{(-1)^{n-k}b_k}{(X-1)^{n-k}}$, donc par unicité $b_k=(-1)^{n-k}a_k=\dfrac{(-1)^n}{2^{n+k}}\dbinom{n+k-1}{k}$.
+
+En multipliant la décomposition par $(X-1)^n(X+1)^n$, on obtient la relation de Bézout
+\[
+(X+1)^n\sum_{k=0}^{n-1}a_k(X-1)^k+(X-1)^n\sum_{k=0}^{n-1}b_k(X+1)^k=1.
+\]
+}
+}

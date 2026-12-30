@@ -1,0 +1,48 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.27, p. 725
+\uuid{v7Ox}
+\titre{Théorème de Lagrange}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Groupe, sous-groupe}
+\theme{groupe fini, sous-groupe, classes à gauche, cardinal}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\texte{Soit $(G,.)$ un groupe de cardinal $n$ et $H\subset G$ un sous-groupe de $G$ de cardinal $p$. Pour $a\in G$, on note
+\[
+aH=\left\{ah\mid h\in H\right\}
+\]
+}
+\begin{enumerate}
+\item \question{Lorsque $a\in H$, déterminer $aH$.}
+\reponse{
+Lorsque $a\in H$, on montre que $aH=H$ : $aH\subset H$ car $H$ est stable, et si $h\in H$, $h=a\left(a^{-1}h\right)\in aH$.
+}
+
+\item \question{Pour $(a,b)\in G^2$, montrer que
+\[
+aH\cap bH\neq\varnothing\Longrightarrow aH=bH
+\]
+}
+\reponse{
+Supposons qu'il existe $\theta\in aH\cap bH$. Alors $\exists(h,k)\in H^2$ tels que $\theta=ah=bk$. Montrons que $aH\subset bH$ : soit $x\in aH$. Donc $\exists l\in H$ tel que $x=al$. Mais puisque $a=bkh^{-1}$, il vient que $x=bkh^{-1}l$ et puisque $H$ est un sous-groupe de $G$, et que $(k,h,l)\in H^3$, $kh^{-1}l\in H$. Par conséquent, $x\in bH$. On montre de la même façon que $bH\subset aH$.
+}
+
+\item \question{En déduire que $p$ divise $n$.}
+\reponse{
+Considérons tous les ensembles $aH$ lorsque $a$ parcourt $G$. Deux tels ensembles sont disjoints ou confondus. On a donc un nombre fini de tels ensembles disjoints tels que l'union de ces ensembles soit égale à $G$ : en effet, si $a\in G$, alors $a=ae\in aH$.
+
+Puisque l'application $\varphi:\left\{\begin{array}{ccc}H & \longrightarrow & aH\\ x & \longmapsto & ax\end{array}\right.$ est bijective, $|aH|=|H|$ et donc toutes les classes ont le même cardinal $p$.
+
+En notant $q$ le nombre de $aH$ distincts, d'après le lemme des bergers, il vient que
+\[
+n=pq\Longrightarrow p\text{ divise }n
+\]
+}
+\end{enumerate}
+}

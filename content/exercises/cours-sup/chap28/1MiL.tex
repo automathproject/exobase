@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 28.17, p. 1142
+\uuid{1MiL}
+\titre{Reconnaître une rotation affine de l'espace}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Géométrie affine euclidienne}
+\sousChapitre{Géométrie affine euclidienne de l'espace}
+\theme{rotation, axe, angle, permutation circulaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+
+\contenu{
+\question{Reconnaître l'application affine $f$ donnée par
+\[
+\begin{cases}
+x'=z-2\\
+y'=x+1\\
+z'=y+1
+\end{cases}
+\]}
+\reponse{
+L'application $f$ est bien affine car elle est de la forme $AX+B$ avec $A=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}$ et $B=\begin{pmatrix}-2\\1\\1\end{pmatrix}$. Comme $A\,{}^tA=I_3$ et que $\det(A)=1$, $A$ est la matrice d'une rotation vectorielle $\overrightarrow{f}$ d'angle $\theta$. La résolution du système $AX=X$ permet de trouver le vecteur unitaire $\overrightarrow{d}=-\dfrac{1}{\sqrt{3}}(1,1,1)$ qui dirige l'axe de $\overrightarrow{f}$. Le vecteur $\overrightarrow{\varepsilon_1}=\dfrac{1}{\sqrt{2}}(1,-1,0)$ est unitaire et orthogonal à $\overrightarrow{d}$. Comme $\overrightarrow{f}\left(\overrightarrow{\varepsilon_1}\right)=\dfrac{1}{\sqrt{2}}(0,1,-1)$, on trouve que
+\[
+\begin{cases}
+\cos\theta=\dfrac{\operatorname{Tr}(A)-1}{2}=-\dfrac{1}{2}\\[2ex]
+\sin\theta=\det\left(\overrightarrow{\varepsilon_1},\overrightarrow{f}\left(\overrightarrow{\varepsilon_1}\right),\overrightarrow{d}\right)=-\dfrac{\sqrt{3}}{2}
+\end{cases}
+\]
+donc $\theta=-\dfrac{2\pi}{3}\ [2\pi]$. On recherche maintenant les points fixes de $f$ en résolvant $AX+B=X$ et on trouve comme ensemble solution la droite $\Delta$ d'équations cartésiennes $\begin{cases}y-z=-1\\x-z=-2\end{cases}$. L'application affine $f$ est donc la rotation affine d'axe $\Delta$, orienté par $\overrightarrow{d}$, et d'angle $-\dfrac{2\pi}{3}$ : $f=r_{\Delta,-\frac{2\pi}{3}}$.
+}
+}

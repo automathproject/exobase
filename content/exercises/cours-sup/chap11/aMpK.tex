@@ -1,0 +1,72 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.54, p. 454
+\uuid{aMpK}
+\titre{Point fixe d'une fonction contractante}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : théorie}
+\theme{fonction contractante, point fixe, théorème des valeurs intermédiaires, inégalité triangulaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c}
+
+\contenu{
+\texte{
+On considère une fonction contractante $f$ sur $\mathbb{R}$ :
+\[
+\forall(x,y)\in\mathbb{R}^2,\ |f(x)-f(y)|\leqslant k|x-y|
+\]
+avec $0\leqslant k<1$.
+}
+\begin{enumerate}
+\item \question{
+Montrer que $\forall x\in\mathbb{R}$,
+\[
+|f(x)|\leqslant|f(0)|+k|x|
+\]
+}
+\reponse{
+Utilisons la minoration de l'inégalité triangulaire et le fait que $f$ est contractante : pour tout $x\in\mathbb{R}$,
+\[
+|f(x)|-|f(0)|\leqslant|f(x)-f(0)|\leqslant k|x-0|
+\]
+}
+
+\item \question{
+On considère la fonction
+\[
+g:\left\{\begin{array}{ccc}\mathbb{R} & \longrightarrow & \mathbb{R}\\ x & \longmapsto & f(x)-x\end{array}\right.
+\]
+Montrer que $g(x)\xrightarrow[x\to+\infty]{}-\infty$ et que $g(x)\xrightarrow[x\to-\infty]{}+\infty$.
+}
+\reponse{
+En utilisant la majoration précédente, pour $x>0$, on obtient que :
+\[
+g(x)\leqslant|f(0)|+(k-1)x\xrightarrow[x\to+\infty]{}-\infty
+\]
+et pour $x<0$,
+\[
+g(x)\geqslant-|f(0)|+(k-1)x\xrightarrow[x\to-\infty]{}+\infty
+\]
+On conclut alors par comparaison.
+}
+
+\item \question{
+Montrer que $f$ possède un unique point fixe :
+\[
+\exists!x_0\in\mathbb{R}\ \text{ tel que }\ f(x_0)=x_0
+\]
+}
+\reponse{
+Comme $g(x)\xrightarrow[x\to+\infty]{}-\infty$ et que $g(x)\xrightarrow[x\to-\infty]{}+\infty$, il existe $A,B\in\mathbb{R}$, $B<A$, tels que $g(A)<0$ et $g(B)>0$. $f$ étant contractante, elle est continue, et $g$ aussi. On
+applique alors le théorème des valeurs intermédiaires à $g$ sur le segment $[B,A]$ et on montre qu'il existe $x_0\in\mathbb{R}$ tel que $g(x_0)=0$. Le réel $x_0$ est un point fixe de $f$. Il est
+unique car si $x'_0$ est un autre point fixe de $f$ alors comme $f$ est une fonction contractante, il vient que
+\[
+|x_0-x'_0|=|f(x_0)-f(x'_0)|\leqslant k|x_0-x'_0|
+\]
+ce qui est impossible, à moins que $x_0=x'_0$, car $k\in\left[0,1\right[$.
+}
+\end{enumerate}
+}

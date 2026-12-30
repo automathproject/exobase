@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice A1.9, p. 1119
+\uuid{njZV}
+\titre{Images réciproques et injectivité, surjectivité}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Injection, surjection, bijection}
+\sousChapitre{Injection, surjection}
+\theme{image directe, image réciproque, injection, surjection}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.c, pcsi.raisonnement-vocabulaire-ensembliste.d, ptsi.raisonnement-vocabulaire-ensembliste.d}
+
+\contenu{
+\texte{Soit une application $f:E\to F$ et deux parties $A\subset E$, $B\subset F$. Montrer que}
+\begin{enumerate}
+\item \question{$f$ injective $\Longrightarrow f^{-1}(f(A))=A$.}
+\reponse{
+Faisons un raisonnement direct en supposant $f$ injective. Nous allons montrer l'égalité des deux ensembles avec deux inclusions.
+\begin{itemize}
+\item $\supset$ est vraie même si $f$ n'est pas injective : soit $x\in A$, par définition de l'image directe, $f(x)\in f(A)$ et par définition de l'image réciproque, $x\in f^{-1}(f(A))$.
+\item $\subset$ : soit $x\in f^{-1}(f(A))$. Par définition de l'image réciproque, $f(x)\in f(A)$. Par définition de l'image directe, il existe $x'\in A$ tel que $f(x)=f(x')$. Puisque $f$ est injective, $x=x'$. Puisque $x'\in A$, $x=x'\in A$.
+\end{itemize}
+}
+\item \question{$f$ surjective $\Longrightarrow f\left(f^{-1}(B)\right)=B$.}
+\reponse{
+Même technique :
+\begin{itemize}
+\item $\subset$ : cette inclusion est vraie, même si $f$ n'est pas surjective. Soit $y\in f(f^{-1}(B))$, par définition de l'image directe, il existe $x\in f^{-1}(B)$ tel que $y=f(x)$. Par définition de l'image réciproque, puisque $x\in f^{-1}(B)$, $f(x)\in B$ et alors $y=f(x)\in B$.
+\item $\supset$ : soit $y\in B$. Puisque $f$ est surjective, il existe $x\in E$ tel que $y=f(x)$. Puisque $f(x)\in B$, par définition de l'image réciproque, $x\in f^{-1}(B)$ et puisque $y=f(x)$ avec $x\in f^{-1}(B)$, par définition de l'image directe, $y\in f(f^{-1}(B))$.
+\end{itemize}
+}
+\end{enumerate}
+}

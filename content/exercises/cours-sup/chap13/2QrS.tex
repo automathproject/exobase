@@ -1,0 +1,82 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.20, p. 548
+\uuid{2QrS}
+\titre{Primitives par changement de variable}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Changement de variables}
+\theme{changement de variable, primitive, fonctions hyperboliques}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\texte{Déterminer les primitives suivantes en utilisant un changement de variable adéquat :}
+\begin{enumerate}
+\item \question{$\displaystyle\int\frac{1}{x+x\ln^2x}\,\mathrm{d}x$}
+\reponse{
+On pose $\begin{cases}u=\ln x\\\mathrm{d}u=\dfrac{\mathrm{d}x}{x}\end{cases}$, on obtient :
+$\displaystyle\int\frac{1}{x+x\ln^2x}\,\mathrm{d}x=\displaystyle\int\frac{1}{1+u^2}\,\mathrm{d}u=\arctan u+C=\boxed{\arctan\left(\ln x\right)+C}$.
+}
+
+\item \question{$\displaystyle\int\frac{\sin x}{1+\cos^2x}\,\mathrm{d}x$}
+\reponse{
+On pose $\begin{cases}u=\cos x\\\mathrm{d}u=-\sin x\,\mathrm{d}x\end{cases}$, on obtient :
+$\displaystyle\int\frac{\sin x}{1+\cos^2x}\,\mathrm{d}x=\displaystyle\int\frac{-1}{1+u^2}\,\mathrm{d}u=-\arctan u+C=\boxed{-\arctan\left(\cos x\right)+C}$.
+}
+
+\item \question{$\displaystyle\int\sqrt{x^2+1}\,\mathrm{d}x$}
+\reponse{
+On pose $\begin{cases}x=\operatorname{sh} u\\\mathrm{d}x=\operatorname{ch} u\,\mathrm{d}u\end{cases}$, on obtient :
+\[
+\begin{aligned}
+\int\sqrt{x^2+1}\,\mathrm{d}x & =\int\sqrt{\operatorname{sh}^2u+1}\operatorname{ch} u\,\mathrm{d}u=\int\operatorname{ch}^2u\,\mathrm{d}u=\int\frac{1}{2}\left(1+\operatorname{ch}2u\right)\,\mathrm{d}u\\
+& =\frac{u}{2}+\frac{1}{4}\operatorname{sh}2u+C=\boxed{\frac{1}{2}\operatorname{argsh} x+\frac{1}{2}x\sqrt{1+x^2}+C}
+\end{aligned}
+\]
+car $\operatorname{sh}2u=2\operatorname{sh} u\operatorname{ch} u$.
+}
+
+\item \question{$\displaystyle\int\frac{1}{\operatorname{ch} x}\,\mathrm{d}x$}
+\reponse{
+Un grand classique. Cette fois les différentes méthodes sont instructives.
+
+On pose $\begin{cases}u=e^x\\\mathrm{d}u=e^x\,\mathrm{d}x=u\,\mathrm{d}x\end{cases}$, on obtient :
+\[
+\int\frac{1}{\operatorname{ch} x}\,\mathrm{d}x=\int\frac{2}{e^x+e^{-x}}\,\mathrm{d}x=\int\frac{2e^x}{e^{2x}+1}\,\mathrm{d}x=\int\frac{2}{1+u^2}\,\mathrm{d}u=2\arctan u+C=\boxed{2\arctan\left(e^x\right)+C}.
+\]
+Changement en $u=\operatorname{sh} x$ :
+\[
+\int\frac{\mathrm{d}x}{\operatorname{ch} x}=\int\frac{\operatorname{ch} x\,\mathrm{d}x}{\operatorname{ch}^2x}=\int\frac{\mathrm{d}u}{1+u^2}=\arctan u+C=\arctan\left(\operatorname{sh} x\right)+C.
+\]
+Changement en $t=\operatorname{th}\left(\dfrac{x}{2}\right)$ :
+\[
+\int\frac{\mathrm{d}x}{\operatorname{ch} x}=\int\frac{\frac{2\,\mathrm{d}t}{1-t^2}}{\frac{1+t^2}{1-t^2}}=2\arctan t+C=2\arctan\left(\operatorname{th}\left(\frac{x}{2}\right)\right)+C.
+\]
+Les trois fonctions sont définies sur $\mathbb{R}$ et ne diffèrent donc que d'une constante !
+}
+
+\item \question{$\displaystyle\int\frac{e^{2x}}{e^x+1}\,\mathrm{d}x$}
+\reponse{
+On pose $\begin{cases}u=e^x\\\mathrm{d}u=e^x\,\mathrm{d}x\end{cases}$, on obtient :
+\[
+\int\frac{e^{2x}}{e^x+1}\,\mathrm{d}x=\int\frac{u}{1+u}\,\mathrm{d}u=\int\frac{1+u}{1+u}\,\mathrm{d}u-\int\frac{1}{1+u}\,\mathrm{d}u=u-\ln|1+u|+C=\boxed{e^x-\ln\left(1+e^x\right)+C}
+\]
+}
+
+\item \question{$\displaystyle\int\frac{x}{\sqrt{x+1}}\,\mathrm{d}x$}
+\reponse{
+On pose $\begin{cases}u=\sqrt{x+1}\\\mathrm{d}u=\dfrac{\mathrm{d}x}{2\sqrt{x+1}}=\dfrac{\mathrm{d}x}{2u}\end{cases}$, on obtient :
+\[
+\begin{aligned}
+\int\frac{x\,\mathrm{d}x}{\sqrt{x+1}} & =2\int\left(u^2-1\right)\,\mathrm{d}u\\
+& =2\left(\frac{u^3}{3}-u\right)+C\\
+& =\frac{2}{3}\sqrt{x+1}(x-2)+C.
+\end{aligned}
+\]
+}
+\end{enumerate}
+}

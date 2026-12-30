@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.25, p. 444
+\uuid{2uYf}
+\titre{Équivalent d'un quotient de différences de logarithmes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Fonctions équivalentes, fonctions négligeables}
+\theme{équivalent, logarithme}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\question{
+Trouver un équivalent simple lorsque $x\to+\infty$ de la fonction définie par
+\[
+f(x)=\frac{\ln\left(x^2+1\right)-\ln\left(2x^2-1\right)}{\ln\left(x^3+1\right)-\ln\left(x^3-1\right)}
+\]
+}
+\reponse{
+Cherchons un équivalent du numérateur $n(x)$ puis du dénominateur $d(x)$ de cette expression :
+\[
+\begin{aligned}
+n(x) & =\ln\left(x^2+1\right)-\ln\left(2x^2-1\right)=\ln x^2+\ln\left(1+\frac{1}{x^2}\right)-\ln\left(2x^2\right)-\ln\left(1-\frac{1}{2x^2}\right)\\
+& =-\ln2+\ln\left(1+\frac{1}{x^2}\right)-\ln\left(1-\frac{1}{2x^2}\right)\underset{x\to+\infty}{\sim}-\ln2
+\end{aligned}
+\]
+\[
+\begin{aligned}
+d(x) & =\ln\left(x^3+1\right)-\ln\left(x^3-1\right)=\ln\left(\frac{x^3+1}{x^3-1}\right)\\
+& =\ln\left(\frac{1+\frac{1}{x^3}}{1-\frac{1}{x^3}}\right)=\ln\left(1+\frac{\frac{2}{x^3}}{1-\frac{1}{x^3}}\right)\underset{x\to+\infty}{\sim}\frac{2}{x^3}
+\end{aligned}
+\]
+Par conséquent, on trouve que
+\[
+\boxed{f(x)\underset{x\to+\infty}{\sim}-\frac{\ln2}{2}x^3}
+\]
+}
+}

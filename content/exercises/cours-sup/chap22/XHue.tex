@@ -1,0 +1,51 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.18, p. 808
+\uuid{XHue}
+\titre{Sommes sur les racines d'un polynôme scindé à racines simples}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Fraction rationnelle}
+\theme{décomposition en éléments simples, partie entière, dérivées, racines simples}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.b, pcsi.polynomes.b, ptsi.polynomes.b, mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d, mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f}
+
+\contenu{
+\texte{Soient $a_1,a_2,\dots,a_k$, $k$ nombres complexes deux à deux distincts et non nuls. Soit $P(X)=(X-a_1)(X-a_2)\cdots(X-a_k)$ et soient $P_i(X)=\dfrac{P(X)}{X-a_i}$ $(1\leqslant i\leqslant k)$.}
+\begin{enumerate}
+\item \question{$\forall n\in\mathbb{N}$, montrer que la décomposition de $\dfrac{X^n}{P}$ est : $\dfrac{X^n}{P}=E_n+\displaystyle\sum_{i=1}^k\frac{a_i^n}{P'(a_i)(X-a_i)}$. Quel est le degré de $E_n$ ? Former une relation de récurrence entre $E_n$ et $E_{n+1}$. Déterminer les coefficients de $E_n$.}
+\reponse{
+L'écriture de la décomposition provient de ce que les pôles sont simples. $E_n$ est la partie entière. Elle est nulle lorsque $n<k$ et de degré $n-k$ sinon.
+\[
+\begin{aligned}
+\frac{X^{n+1}}{P}&=X\left(E_n+\sum_{i=1}^k\frac{a_i^n}{P'(a_i)(X-a_i)}\right)=XE_n+\sum_{i=1}^k\frac{a_i^n(X-a_i+a_i)}{P'(a_i)(X-a_i)}\\
+&=XE_n+\sum_{i=1}^k\frac{a_i^n}{P'(a_i)}+\sum_{i=1}^k\frac{a_i^{n+1}}{P'(a_i)(X-a_i)}
+\end{aligned}
+\]
+D'où $E_{n+1}=XE_n+\displaystyle\sum_{i=1}^k\frac{a_i^n}{P'(a_i)}$. Comme $E_0=0$, on en déduit $E_{n+1}=\displaystyle\sum_{m=0}^n\left(\sum_{i=1}^k\frac{a_i^m}{P'(a_i)}\right)X^{n-m}$. Les $\displaystyle\sum_{i=1}^k\frac{a_i^m}{P'(a_i)}$, $m=0,\dots,n$ sont donc les coefficients de $E_{n+1}$.
+}
+
+\item \question{En déduire $\forall\ell\in\llbracket0,k-2\rrbracket$, $\displaystyle\sum_{i=1}^k\frac{a_i^\ell}{P'(a_i)}=0$. Que vaut $\displaystyle\sum_{i=1}^k\frac{a_i^{k-1}}{P'(a_i)}$ ?}
+\reponse{
+Puisque les $E_n$, $n\in\llbracket0,k-1\rrbracket$ sont nuls, on en déduit que les coefficients $\displaystyle\sum_{i=1}^k\frac{a_i^\ell}{P'(a_i)}$, $\ell\in\llbracket0,k-2\rrbracket$ le sont aussi. Le premier coefficient non nul est obtenu pour $n+1=k$ : $1=E_k=XE_{k-1}+\displaystyle\sum_{i=1}^k\frac{a_i^{k-1}}{P'(a_i)}$ soit $\displaystyle\sum_{i=1}^k\frac{a_i^{k-1}}{P'(a_i)}=1$.
+}
+
+\item \question{Écrire la décomposition en éléments simples de $\dfrac{1}{P^2}$. On fera apparaître les dérivées successives de $P$ aux points $a_i$.}
+\reponse{
+On pose $Q(X)=P^2(X)$ et on écrit la formule de Taylor à l'ordre $3$ :
+\[
+\begin{aligned}
+Q(x)&=Q(a_i)+(x-a_i)Q'(a_i)+\frac{1}{2}(x-a_i)^2Q''(a_i)+\frac{1}{6}(x-a_i)^3Q'''(a_i)+o\left((x-a_i)^3\right)\\
+&=(x-a_i)^2\left(\frac{Q''(a_i)}{2}+(x-a_i)\frac{Q'''(a_i)}{6}\right)+o\left((x-a_i)^3\right).
+\end{aligned}
+\]
+On en déduit un développement limité en $a_i$ de $\dfrac{(x-a_i)^2}{P^2(x)}=\dfrac{2}{Q''(a_i)}\left[1-(x-a_i)\dfrac{Q'''(a_i)}{3Q''(a_i)}\right]+o(x-a_i)$. On a donc $\dfrac{1}{P^2(X)}=\displaystyle\sum_{i=1}^k\left(\frac{\lambda_i}{(X-a_i)^2}+\frac{\mu_i}{X-a_i}\right)$ avec $\lambda_i=\dfrac{2}{Q''(a_i)}$ et $\mu_i=-\dfrac{2Q'''(a_i)}{3\left(Q''(a_i)\right)^2}$.
+
+$Q'=(P^2)'=2PP'$, $Q''=2P'^2+2PP''$ et $Q'''=4P''P'+2P'P''+2PP'''$. Comme $P(a_i)=0$, $Q''(a_i)=2P'(a_i)^2$ et $Q'''(a_i)=6P''(a_i)P'(a_i)$. D'où $\boxed{\lambda_i=\dfrac{1}{P'(a_i)^2}\text{ et }\mu_i=-\dfrac{P''(a_i)}{P'(a_i)^3}}$.
+
+Remarque : en regardant le développement limité de $\dfrac{1}{P^2}$ à l'infini à l'ordre $1$, on en déduit que $\displaystyle\sum_{i=1}^k\frac{P''(a_i)}{P'(a_i)^3}=0$.
+}
+\end{enumerate}
+}

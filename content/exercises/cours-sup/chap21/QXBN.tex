@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.17, p. 779
+\uuid{QXBN}
+\titre{Relation de Bézout entre X puissance 5 − 1 et X² + X + 1}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Pgcd}
+\theme{polynômes premiers entre eux, relation de Bézout, algorithme d'Euclide}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.e}
+
+\contenu{
+\begin{enumerate}
+\item \question{Montrer que $X^5-1$ et $X^2+X+1$ sont premiers entre eux.}
+\reponse{
+$j$ est racine de $X^2+X+1$. Mais il n'est pas racine de $X^5-1$. Par conjugaison, $\overline{j}$ n'est pas non plus racine de $X^5-1$. Aucune racine dans $\mathbb{C}$ de $X^2+X+1$ n'est racine de $X^5-1$. Par conséquent $X^5-1$ et $X^2+X+1$ sont premiers entre eux.
+}
+
+\item \question{Déterminer explicitement une relation de Bézout entre $X^5-1$ et $X^2+X+1$.}
+\reponse{
+On descend :
+\[
+\begin{aligned}
+X^5-1&=(X^3-X^2+1)\times(X^2+X+1)-(X+2)\\
+X^2+X+1&=(X-1)\times(X+2)+3
+\end{aligned}
+\]
+ce qui redémontre que $X^5-1$ et $X^2+X+1$ sont premiers entre eux. Maintenant, on remonte :
+\[
+\begin{aligned}
+3&=X^2+X+1-(X-1)\times(X+2)\\
+&=X^2+X+1-(X-1)\times\left[(X^3-X^2+1)\times(X^2+X+1)-\left(X^5-1\right)\right]\\
+&=\left(X^2+X+1\right)\left[1-(X-1)(X^3-X^2+1)\right]+(X-1)\left(X^5-1\right)\\
+&=\left(X^2+X+1\right)\left(-X^4+2X^3-X^2-X+2\right)+(X-1)\left(X^5-1\right).
+\end{aligned}
+\]
+}
+\end{enumerate}
+}

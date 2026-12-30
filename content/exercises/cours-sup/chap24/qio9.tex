@@ -1,0 +1,31 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.58, p. 914
+\uuid{qio9}
+\titre{Infinité de supplémentaires}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Somme directe}
+\theme{sous-espaces supplémentaires, base incomplète}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d, mpsi-mp2i.dimension-finie.c, pcsi.dimension-finie.c, ptsi.dimension-finie.c}
+
+\contenu{
+\question{Soit $E$ un $\mathbb{R}$-espace vectoriel de dimension finie $n$ et $F$ un sous-espace vectoriel de $E$ différent de $\{0\}$ et différent de l'espace $E$. Montrer que $F$ admet une infinité de supplémentaires dans $E$.}
+\indication{Faire un dessin dans $\mathbb{R}^2$ lorsque $F$ est une droite vectorielle.}
+\reponse{
+Considérons une base de $F$, $(e_1,\dots,e_p)$ (où $p=\dim F$) et complétons-la en une base de $E$ par des vecteurs $e_{p+1},\dots,e_n\in E$. Pour tout $t\in\mathbb{R}$, posons $G_t=\operatorname{Vect}(te_1+e_{p+1},e_{p+2},\dots,e_n)$. Soit $t\in\mathbb{R}$, montrons que $G_t$ est un supplémentaire de $F$ dans $E$. Il suffit pour ce faire de montrer que $(e_1,\dots,e_p,te_1+e_{p+1},e_{p+2},\dots,e_n)$ est une base de $E$. Soient $\alpha_1,\dots,\alpha_n\in\mathbb{R}$ tels que
+\[
+\alpha_1e_1+\dots+\alpha_pe_p+\alpha_{p+1}(te_1+e_{p+1})+\alpha_{p+2}e_{p+2}+\dots+\alpha_ne_n=0
+\]
+alors $(\alpha_1+t\alpha_{p+1})e_1+\dots+\alpha_pe_p+\alpha_{p+1}e_{p+1}+\alpha_{p+2}e_{p+2}+\dots+\alpha_ne_n=0$ et comme $(e_1,\dots,e_n)$ est libre, il vient que $\alpha_1+t\alpha_{p+1}=\alpha_2=\dots=\alpha_p=\alpha_{p+1}=\alpha_{p+2}=\dots=\alpha_n=0$ et donc que $\alpha_1=\dots=\alpha_n=0$. La famille $(e_1,\dots,e_p,te_1+e_{p+1},e_{p+2},\dots,e_n)$ est donc bien libre et comme son cardinal est égal à la dimension de $E$, il s'agit bien d'une base de $E$. En conclusion, $E=F\oplus G_t$.
+
+Si $t\neq t'$ sont deux réels, alors $G_t\neq G_{t'}$. En effet le vecteur $e_{p+1}+te_1$ n'est pas élément de $G_{t'}$. Si c'était le cas, alors il existerait $\alpha_{p+1},\dots,\alpha_n\in\mathbb{R}$ tels que $e_{p+1}+te_1=\alpha_{p+1}(e_{p+1}+t'e_1)+\alpha_{p+2}e_{p+2}+\dots+\alpha_ne_n$. Alors
+\[
+(\alpha_{p+1}t'-t)e_1+(\alpha_{p+1}-1)e_{p+1}+\alpha_{p+2}e_{p+2}+\dots+\alpha_ne_n=0.
+\]
+La famille $(e_1,e_{p+1},\dots,e_n)$ est libre comme sous-famille d'une famille libre donc en particulier $\alpha_{p+1}t'-t=\alpha_{p+1}-1=0$ et $t=t'$, ce qui est contraire à notre hypothèse de départ.
+}
+}

@@ -1,0 +1,28 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.31, p. 909
+\uuid{WnbL}
+\titre{Famille de polynômes échelonnée en degré}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Base}
+\theme{base, polynômes, degré, système triangulaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.dimension-finie.a, mpsi-mp2i.dimension-finie.b, pcsi.dimension-finie.a, pcsi.dimension-finie.b, ptsi.dimension-finie.a, ptsi.dimension-finie.b, mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a}
+
+\contenu{
+\question{Soit $\mathbb{R}_n[X]$ l'espace vectoriel des polynômes de degré $\leqslant n$. Soit $\mathcal{F}=(P_0,\dots,P_n)$ une famille de $n+1$ polynômes de $\mathbb{R}_n[X]$ telle que :
+\[
+\forall i\in\llbracket0,n\rrbracket,\quad\deg P_i=i.
+\]
+Prouver que $\mathcal{F}$ est une base de $\mathbb{R}_n[X]$.}
+\reponse{
+Pour tout $k\in\llbracket0,n\rrbracket$, supposons que $P_k=\lambda_kX^k+\displaystyle\sum_{i=0}^{k-1}\lambda_{i,k}X^i$. Comme $\deg P_k=k$, on a nécessairement $\lambda_k\neq0$. Soient $\alpha_0,\dots,\alpha_n\in\mathbb{R}$ tels que : $\displaystyle\sum_{k=0}^n\alpha_kP_k=0$. Un polynôme étant nul si et seulement si tous ses coefficients sont nuls, on aboutit au système :
+\[
+\left\{\begin{aligned}\lambda_0\alpha_0+\lambda_{0,1}\alpha_1+\lambda_{0,2}\alpha_2+\dots+\lambda_{0,n}\alpha_n&=0\\\lambda_1\alpha_1+\lambda_{1,2}\alpha_2+\dots+\lambda_{1,n}\alpha_n&=0\\&\ \ \vdots\\\lambda_{n-1}\alpha_{n-1}+\lambda_{n-1,n}\alpha_n&=0\\\lambda_n\alpha_n&=0\end{aligned}\right.
+\]
+qui est triangulaire, et comme $\forall k\in\llbracket0,n\rrbracket$, $\lambda_k\neq0$, son unique solution est le $(n+1)$-uplet nul. Il vient : $\alpha_0=\alpha_1=\dots=\alpha_n=0$ et la famille $\mathcal{F}$ est libre. Comme elle est de cardinal égal à la dimension de $\mathbb{R}_n[X]$, $\mathcal{F}$ est de plus génératrice de $\mathbb{R}_n[X]$. On en déduit qu'elle forme une base de $\mathbb{R}_n[X]$.
+}
+}

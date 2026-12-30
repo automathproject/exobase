@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 18.9, p. 700
+\uuid{kRDY}
+\titre{Majoration d'une intégrale double par une dérivée quatrième}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Intégration}
+\sousChapitre{Intégrale multiple}
+\theme{intégrale double, intégration par parties, majoration}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+
+\contenu{
+\texte{Soit $f$ une application de classe $\mathcal{C}^4$ sur $[0,1]\times[0,1]$, qui s'annule sur le bord du carré et telle que
+\[
+\forall(x,y)\in[0,1]\times[0,1],\quad\left|\frac{\partial^4f}{\partial x^2\partial y^2}(x,y)\right|\leqslant A.
+\]
+}
+\question{Démontrer que $\left|\displaystyle\int_0^1\int_0^1f(x,y)\,\mathrm{d}x\,\mathrm{d}y\right|\leqslant\dfrac{A}{144}$.}
+\indication{On pourra commencer par considérer $g(x,y)=x(1-x)y(1-y)$.}
+\reponse{
+Soit $g(x,y)=x(1-x)y(1-y)$, et $S=[0,1]\times[0,1]$. On a $\dfrac{\partial^4g}{\partial x^2\partial y^2}(x,y)=4$, et $\displaystyle\int_0^1\int_0^1g(x,y)\,\mathrm{d}x\,\mathrm{d}y=\frac{1}{36}=\frac{4}{144}$. En intégrant quatre fois par parties (les termes de bord sont nuls car $f$ et $g$ s'annulent sur le bord du carré), on a
+\[
+\iint_S\frac{\partial^4f}{\partial x^2\partial y^2}(x,y)g(x,y)\,\mathrm{d}x\,\mathrm{d}y=\iint_S\frac{\partial^4g}{\partial x^2\partial y^2}(x,y)f(x,y)\,\mathrm{d}x\,\mathrm{d}y=4\iint_Sf(x,y)\,\mathrm{d}x\,\mathrm{d}y.
+\]
+Donc
+\[
+\left|\int_0^1\int_0^1f(x,y)\,\mathrm{d}x\,\mathrm{d}y\right|\leqslant\frac{1}{4}\int_0^1\int_0^1\left|\frac{\partial^4f}{\partial x^2\partial y^2}(x,y)g(x,y)\right|\,\mathrm{d}x\,\mathrm{d}y\leqslant\frac{A}{4}\int_0^1\int_0^1g(x,y)\,\mathrm{d}x\,\mathrm{d}y\leqslant\frac{A}{144}
+\]
+}
+}

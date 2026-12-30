@@ -1,0 +1,59 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 28.22, p. 1145
+\uuid{2DX8}
+\titre{Similitude et lieux géométriques autour d'un triangle rectangle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie affine euclidienne}
+\sousChapitre{Géométrie affine euclidienne du plan}
+\theme{similitude directe, triangles semblables, lieu géométrique}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-complexes.h, pcsi.nombres-complexes.h, ptsi.nombres-complexes.h}
+
+\contenu{
+\texte{Dans le plan affine euclidien orienté, on considère un triangle $OAB$ direct et rectangle en $O$. Soit $M$ un point de la droite $\mathcal{D}$ perpendiculaire en $A$ à $(AB)$. La perpendiculaire en $O$ à $(OM)$ coupe $(AB)$ en $M'$. On note $J$ le milieu de $[AB]$.
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+\coordinate (O) at (0,0);\coordinate (A) at (2.5,0);\coordinate (B) at (0,2.4);
+\coordinate (M) at (0.94,-1.625);\coordinate (N) at (1.56,0.9024);
+\coordinate (I) at (1.25,-0.3613);\coordinate (J) at (1.25,1.2);\coordinate (P) at (0,-0.7226);
+\draw[thick] (O) -- (A) -- (B) -- cycle;
+\draw (0.46,-2.125) -- (4.18,1.75) node[right] {$\mathcal{D}$};
+\draw (-0.5,0.8644) -- (1.2,-2.0745);
+\draw (-1.2,-0.6942) -- (3.2,1.8511);
+\draw[thick] (M) -- (N);
+\draw[dashed] (M) -- (P) -- (N);
+\draw (O) +(0.2,0) -- +(0.2,0.2) -- +(0,0.2);
+\foreach \p/\n/\s in {O/O/left,A/A/right,B/B/left,M/M/right,N/M'/above right,I/I/right,J/J/above right,P/P/left} {\fill (\p) circle (1.2pt) node[\s] {\footnotesize $\n$};}
+\end{tikzpicture}
+\end{center}}
+\begin{enumerate}
+\item \texte{Soit $s$ la similitude directe de centre $O$ telle que $s(A)=B$.}
+\begin{enumerate}
+\item \question{Montrer que, pour tout point $M$ de $\mathcal{D}$, $s(M)=M'$.}
+\reponse{Comme $OAB$ est direct et rectangle en $O$, l'angle de la similitude $s$ est $\pi/2$ et, comme les similitudes directes préservent les angles, elle envoie une droite sur une droite perpendiculaire à la première. En particulier :
+\begin{itemize}
+\item $s$ envoie la droite $\mathcal{D}=(AM)$ sur la droite perpendiculaire à $\mathcal{D}$ et passant par $s(A)=B$, donc $s(\mathcal{D})=(AB)$ ;
+\item $s$ envoie la droite $(OM)$ sur la droite perpendiculaire à $(OM)$ et passant par $s(O)=O$, donc $s((OM))=(OM')$.
+\end{itemize}
+Le point $s(M)$ se trouve donc à l'intersection de $(AB)$ et $(OM')$, et il s'ensuit que $M'=s(M)$.}
+\item \question{En déduire que, lorsque $M$ décrit $\mathcal{D}$, le triangle $OMM'$ reste semblable à un triangle fixe que l'on précisera. (On rappelle que des triangles sont semblables s'ils ont des côtés proportionnels.)}
+\indication{Deux triangles qui ont un angle égal compris entre deux côtés proportionnels sont semblables.}
+\reponse{Si $\alpha$ désigne le rapport de la similitude $s$, alors on a $OB/OA=\alpha$ et, comme $M'=s(M)$, on a aussi $OM'/OM=\alpha$. De plus, $\left(\overrightarrow{OM},\overrightarrow{OM'}\right)=\left(\overrightarrow{OA},\overrightarrow{OB}\right)=\pi/2\ [2\pi]$. Les triangles $OAB$ et $OMM'$ ont donc un angle égal compris entre deux côtés proportionnels : ils sont semblables.}
+\end{enumerate}
+\item
+\begin{enumerate}
+\item \question{Montrer que, pour tout point $M$ de $\mathcal{D}$, le point $I$ milieu de $[MM']$ est l'image de $M$ par une similitude $S$ de centre $O$ dont on précisera le rapport et l'angle.}
+\reponse{Soit $\tilde{s}$ la similitude directe de centre $O$ telle que $\tilde{s}(A)=M$. Deux similitudes directes de même centre commutent, donc $\tilde{s}(B)=\tilde{s}(s(A))=s(\tilde{s}(A))=s(M)=M'$. Comme les similitudes conservent les milieux, $\tilde{s}(J)=I$. Soit $S$ la similitude directe de centre $O$ qui envoie $A$ sur $J$. Alors $S(M)=S(\tilde{s}(A))=\tilde{s}(S(A))=\tilde{s}(J)=I$. Donc la similitude $S$, qui ne dépend pas de $M$, envoie $M$ sur $I$. Le rapport de $S$ est $OJ/OA$ et son angle est $\left(\overrightarrow{OA},\overrightarrow{OJ}\right)$.}
+\item \question{Si $H$ est le projeté orthogonal de $O$ sur $\mathcal{D}$, déterminer $S(H)$.}
+\reponse{Si $M=H$ est le projeté orthogonal de $O$ sur $\mathcal{D}$, alors $OHAM'$ est un rectangle et ses diagonales se coupent en leur milieu. Donc, dans ce cas, $S(H)=I$ est le milieu $K$ du segment $[OA]$.}
+\item \question{Déterminer le lieu géométrique du point $I$ lorsque $M$ décrit $\mathcal{D}$.}
+\reponse{Si $M$ décrit $\mathcal{D}$, alors $I=S(M)$ décrit $S(\mathcal{D})$. Mais comme $S$ est une similitude, $\mathcal{D}'=S(\mathcal{D})$ est une droite, qui passe par $S(A)=J$ car $A\in\mathcal{D}$. De plus, $\mathcal{D}'$ passe par $S(H)$, le milieu $K$ de $[OA]$, et $\mathcal{D}'=(KJ)$. Cette droite passe par les milieux de deux côtés du triangle $OAB$, elle est donc parallèle au troisième, $(OB)$. On en déduit que $\mathcal{D}'$ est la médiatrice de $[OA]$.}
+\end{enumerate}
+\item \question{Pour tout point $M$ de $\mathcal{D}$ distinct de $A$, on désigne par $P$ le point du plan tel que $MAM'P$ est un rectangle (éventuellement aplati). Déterminer le lieu géométrique du point $P$ lorsque $M$ décrit $\mathcal{D}\setminus\{A\}$.}
+\reponse{On remarque que $\overrightarrow{AP}=2\overrightarrow{AI}$, donc si $h$ est l'homothétie de rapport $2$ et de centre $A$, alors $P=h\circ S(M)$. Comme $h\circ S$ est une similitude, elle envoie la droite $\mathcal{D}$ sur une droite $\mathcal{D}''$. Mais $h\circ S(A)=h(J)=B$ et $h\circ S(H)=h(K)=O$, donc $\mathcal{D}''=(OB)$ et $P$ décrit $(OB)\setminus\{B\}$.}
+\end{enumerate}
+}

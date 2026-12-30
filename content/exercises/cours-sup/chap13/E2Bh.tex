@@ -1,0 +1,54 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.64, p. 562
+\uuid{E2Bh}
+\titre{Inégalité de Jensen pour les intégrales}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{intégrale, convexité, fonction en escalier, continuité uniforme}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.integration.b, mpsi-mp2i.integration.a}
+
+\contenu{
+\texte{Soit une fonction convexe $\varphi$ continue sur $\mathbb{R}$.}
+\begin{enumerate}
+\item \question{
+Si $f$ est une fonction en escalier sur $[0,1]$, montrer que
+\[
+\varphi\left(\int_0^1f(x)\,\mathrm{d}x\right)\leqslant\int_0^1\varphi\circ f(x)\,\mathrm{d}x
+\]
+}
+\reponse{
+Considérons une subdivision $\sigma:x_0=0<\dots<x_n=1$ subordonnée à $f$. Pour tout $i\in\llbracket0,n-1\rrbracket$, il existe $c_i\in\mathbb{R}$ tel que $f_{|\left]x_i,x_{i+1}\right[}=c_i$ et
+$\displaystyle\int_0^1f(x)\,\mathrm{d}x=\sum_{i=0}^{n-1}c_i(x_{i+1}-x_i)$. Remarquons que $\displaystyle\sum_{i=0}^{n-1}(x_{i+1}-x_i)=1$. Comme $\varphi$ est convexe, on peut alors écrire :
+\[
+\varphi\left(\int_0^1f(x)\,\mathrm{d}x\right)=\varphi\left(\sum_{i=0}^{n-1}c_i(x_{i+1}-x_i)\right)\leqslant\sum_{i=0}^{n-1}(x_{i+1}-x_i)\varphi(c_i)=\int_0^1\varphi\circ f(x)\,\mathrm{d}x.
+\]
+}
+
+\item \question{
+Si $f$ est une fonction continue sur $[0,1]$, montrer que
+\[
+\varphi\left(\int_0^1f(x)\,\mathrm{d}x\right)\leqslant\int_0^1\varphi\circ f(x)\,\mathrm{d}x
+\]
+}
+\reponse{
+Comme $f$ est continue sur $[0,1]$, il existe une suite $(f_n)$ de fonctions en escalier sur $[0,1]$, à valeurs dans le segment $S=\left[\min f,\max f\right]$, qui converge uniformément vers
+$f$ sur $[0,1]$. Donc
+\[
+\int_0^1f_n(x)\,\mathrm{d}x\xrightarrow[n\to+\infty]{}\int_0^1f(x)\,\mathrm{d}x\quad\text{et}\quad\varphi\left(\int_0^1f(x)\,\mathrm{d}x\right)=\lim_{n\to+\infty}\varphi\left(\int_0^1f_n(x)\,\mathrm{d}x\right)
+\]
+car $\varphi$ est continue sur $\mathbb{R}$. Mais d'après la première question, pour tout $n\in\mathbb{N}$,
+$\varphi\left(\displaystyle\int_0^1f_n(x)\,\mathrm{d}x\right)\leqslant\displaystyle\int_0^1\varphi\circ f_n(x)\,\mathrm{d}x$. Comme $(f_n)$ converge uniformément vers $f$ sur $[0,1]$ et que $\varphi$ est, d'après le
+théorème de Heine, uniformément continue sur $S$, $(\varphi\circ f_n)$ converge uniformément vers $\varphi\circ f$ sur $[0,1]$ et :
+\[
+\lim_{n\to+\infty}\int_0^1\varphi\circ f_n(x)\,\mathrm{d}x=\int_0^1\varphi\circ f(x)\,\mathrm{d}x
+\]
+On conclut par passage à la limite dans l'inégalité, ce qui prouve la propriété.
+}
+\end{enumerate}
+}

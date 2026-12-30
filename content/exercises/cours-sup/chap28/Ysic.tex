@@ -1,0 +1,47 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 28.8, p. 1138
+\uuid{Ysic}
+\titre{Projections et symétries affines caractérisées par leur carré}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie affine dans le plan et dans l'espace}
+\sousChapitre{Applications affines}
+\theme{projection affine, symétrie affine, application linéaire associée}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.sous-espaces-affines}
+
+\contenu{
+\texte{Soit $f:\mathcal{E}\to\mathcal{E}$ une application affine. Montrer que :}
+\begin{enumerate}
+\item \question{$f$ est une projection si et seulement si $f\circ f=f$.}
+\reponse{
+On note $\overrightarrow{f}$ l'application linéaire associée à $f$ et $E$ la direction de $\mathcal{E}$.
+\begin{itemize}
+\item $\boxed{\Rightarrow}$ Si $f$ est la projection affine sur $\mathcal{F}$ parallèlement à $G$, alors pour tout $M\in\mathcal{E}$, $f(M)\in\mathcal{F}$ et les points de $\mathcal{F}$ sont fixes par $f$. Donc $f^2(M)=f(M)$. On a montré que $f^2=f$.
+\item $\boxed{\Leftarrow}$ Réciproquement, on suppose que $f^2=f$. Montrons que $\overrightarrow{f}$ est un projecteur. Soit $\overrightarrow{u}\in E$, $A\in\mathcal{E}$ et $M=A+\overrightarrow{u}$. Alors
+\[
+\overrightarrow{f}^2\left(\overrightarrow{u}\right)=\overrightarrow{f}^2\left(\overrightarrow{AM}\right)=\overrightarrow{f^2(A)f^2(M)}=\overrightarrow{f(A)f(M)}=\overrightarrow{f}\left(\overrightarrow{AM}\right)=\overrightarrow{f}\left(\overrightarrow{u}\right)
+\]
+et donc $\overrightarrow{f}^2=\overrightarrow{f}$, ce qui permet d'affirmer que $\overrightarrow{f}$ est le projecteur sur $F=\operatorname{Im}\overrightarrow{f}$ parallèlement à $G=\operatorname{Ker}\overrightarrow{f}$, et que $E=F\oplus G$. Comme $f^2(A)=f(A)$, $f(A)$ est un point fixe de $f$. Mais si $\mathcal{F}=f(A)+F$, alors $f$ prend la même valeur en $f(A)$ et a la même application linéaire associée que la projection affine sur $\mathcal{F}$ parallèlement à $G$. Donc $f$ est la projection affine sur $\mathcal{F}$ parallèlement à $G$.
+\end{itemize}
+}
+\item \question{$f$ est une symétrie si et seulement si $f\circ f=\operatorname{id}$.}
+\reponse{
+\begin{itemize}
+\item $\boxed{\Rightarrow}$ On suppose que $f$ est une symétrie affine par rapport à $\mathcal{F}$. Alors $\overrightarrow{f}$ est une symétrie vectorielle. Soit $A\in\mathcal{F}$. Alors $f(A)=A$ et, pour tout $M\in\mathcal{E}$,
+\[
+f^2(M)=f\left(A+\overrightarrow{f}\left(\overrightarrow{AM}\right)\right)=A+\overrightarrow{f}^2\left(\overrightarrow{AM}\right)=A+\overrightarrow{AM}=M
+\]
+donc $f^2=\operatorname{id}$.
+\item $\boxed{\Leftarrow}$ Si $f^2=\operatorname{id}$, on vérifie que $\overrightarrow{f}\circ\overrightarrow{f}=\operatorname{id}_E$. En effet, si $A,B\in\mathcal{E}$, alors
+\[
+\overrightarrow{f}^2\left(\overrightarrow{AB}\right)=\overrightarrow{f^2(A)f^2(B)}=\overrightarrow{AB}
+\]
+Posons $F=\operatorname{Ker}\left(\overrightarrow{f}-\operatorname{id}_E\right)$ et $G=\operatorname{Ker}\left(\overrightarrow{f}+\operatorname{id}_E\right)$. On sait donc que ces deux sous-espaces sont supplémentaires dans $E$. Soient $A\in\mathcal{E}$ et $I$ le milieu de $[Af(A)]$. Comme $f^2(A)=A$, $f(I)$ est le milieu de $[f(A)f^2(A)]=[f(A)A]$, donc $f(I)=I$ et $I$ est un point fixe de $f$. Posons alors $\mathcal{F}=I+F$. Alors $f$ est la symétrie par rapport à $\mathcal{F}$ parallèlement à $G$, car elle prend la même valeur en $I$ et admet la même partie linéaire.
+\end{itemize}
+}
+\end{enumerate}
+}

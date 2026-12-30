@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.28, p. 683
+\uuid{lMl1}
+\titre{Relation entre dérivées partielles d'une fonction composée}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Fonction de plusieurs variables}
+\sousChapitre{Différentielle seconde}
+\theme{dérivées partielles d'ordre 2, fonction composée, classe C²}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mp-mpi.calcul-differentiel-optimisation, pt.fonctions-deux-trois-variables.e, pc.fonctions-plusieurs-variables, psi.fonctions-plusieurs-variables}
+
+\contenu{
+\texte{Soient $f:\mathbb{R}\to\mathbb{R}$ et $\varphi:\mathbb{R}\to\mathbb{R}$ de classe $\mathcal{C}^2$ sur $\mathbb{R}$ et
+\[
+F:\left\{\begin{array}{ccc}\mathbb{R}^2 & \longrightarrow & \mathbb{R}\\ (x,y) & \longmapsto & f(x+\varphi(y))\end{array}\right.
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $F$ est de classe $\mathcal{C}^2$ sur $\mathbb{R}^2$.}
+\reponse{
+La fonction $(x,y)\longmapsto x+\varphi(y)$ est de classe $\mathcal{C}^2$ sur $\mathbb{R}^2$, donc $F$ est de classe $\mathcal{C}^2$ comme composée de fonctions de classe $\mathcal{C}^2$.
+}
+
+\item \question{Vérifier l'égalité :
+\[
+\dfrac{\partial^2F}{\partial x^2}\dfrac{\partial F}{\partial y}-\dfrac{\partial^2F}{\partial x\partial y}\dfrac{\partial F}{\partial x}=0
+\]
+}
+\reponse{
+On a $\dfrac{\partial F}{\partial x}(x,y)=f'(x+\varphi(y))$ et $\dfrac{\partial F}{\partial y}(x,y)=\varphi'(y)f'(x+\varphi(y))$, puis $\dfrac{\partial^2F}{\partial x^2}(x,y)=f''(x+\varphi(y))$ et $\dfrac{\partial^2F}{\partial x\partial y}(x,y)=\varphi'(y)f''(x+\varphi(y))$. D'où le résultat.
+}
+\end{enumerate}
+}

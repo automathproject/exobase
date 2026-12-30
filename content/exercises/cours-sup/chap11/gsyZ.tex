@@ -1,0 +1,57 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.75, p. 460
+\uuid{gsyZ}
+\titre{Fonctions continues conservant le milieu}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Autre}
+\theme{équation fonctionnelle, fonction affine, densité, continuité}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b}
+
+\contenu{
+\texte{
+On définit $E$ l'ensemble des fonctions $f:[0,1]\to\mathbb{R}$ continues vérifiant :
+\[
+\forall(x,y)\in[0,1]^2,\quad f\left(\frac{x+y}{2}\right)=\frac{f(x)+f(y)}{2}
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que si $(f,g)\in E^2$ et $(\lambda,\mu)\in\mathbb{R}^2$ alors $\lambda f+\mu g\in E$.}
+\reponse{
+Soit $(f,g)\in E^2$ et $(\lambda,\mu)\in\mathbb{R}^2$, alors
+\[
+(\lambda f+\mu g)\left(\frac{x+y}{2}\right)=\frac{\lambda\left(f(x)+f(y)\right)+\mu\left(g(x)+g(y)\right)}{2}=\frac{(\lambda f+\mu g)(x)+(\lambda f+\mu g)(y)}{2}
+\]
+et donc $\lambda f+\mu g\in E$.
+}
+
+\item \question{On suppose que $f\in E$ vérifie $f(0)=f(1)=0$. Montrer que $f=0$.}
+\indication{Déterminer un ensemble $A$ sur lequel on peut dire que $f$ s'annule. Montrer que cet ensemble est dense et utiliser le raisonnement par densité.}
+\reponse{
+On montre que $f\left(\dfrac{1}{2}\right)=0$, puis que $f\left(\dfrac{1}{4}\right)=f\left(\dfrac{3}{4}\right)=0$, et ensuite, par récurrence sur $n$, que $f$ s'annule sur l'ensemble
+\[
+Z=\left\{\frac{k}{2^n}\ ;\ n\in\mathbb{N}^*,\ 0\leqslant k\leqslant2^n\right\}
+\]
+Cet ensemble est dense dans $[0,1]$. En effet, considérons $x,y\in[0,1]$ tels que $x<y$. Comme $1/2^n\xrightarrow[n\to+\infty]{}0$, il existe $n\in\mathbb{N}^*$ tel que $1/2^n<y-x$. Considérons l'ensemble
+$A=\left\{k\in\llbracket0,2^n\rrbracket\mid k/2^n\geqslant x\right\}$. L'ensemble $A$ est non vide et possède un plus petit élément $k_0$. Si $k_0=0$, alors $x=0=\dfrac{k_0}{2^n}<y$. Sinon
+\[
+y-\frac{k_0}{2^n}>x+\frac{1}{2^n}-\frac{k_0}{2^n}=x-\frac{k_0-1}{2^n}>0
+\]
+par définition de $k_0$. Donc $x\leqslant\dfrac{k_0}{2^n}<y$ et $Z$ est bien dense dans $[0,1]$. Si alors $x\in[0,1]$, on peut construire une suite $(x_n)$ de points de $Z$ qui converge vers $x$.
+Mais puisque $\forall n\geqslant1$, $f(x_n)=0$, et que $f$ est continue au point $x$, on obtient par l'image continue d'une suite que $f(x)=0$. Donc $f$ est la fonction identiquement nulle sur
+$[0,1]$.
+}
+
+\item \question{Montrer que les éléments de $E$ sont les fonctions affines.}
+\indication{Considérer $g(x)=f(x)-\left[f(0)+x\left(f(1)-f(0)\right)\right]$.}
+\reponse{
+Si $f\in E$, alors d'après la première question, la fonction $\varphi(x)=f(x)-\left[f(0)+x\left(f(1)-f(0)\right)\right]$ est encore dans $E$ (car une fonction affine est dans $E$ et la différence de
+deux fonctions de $E$ est encore une fonction de $E$). Puisque $\varphi(0)=\varphi(1)=0$, d'après la seconde question, il vient que $\varphi=0$, et donc que $f$ est affine. Réciproquement, toute
+fonction affine est bien une fonction de $E$.
+}
+\end{enumerate}
+}

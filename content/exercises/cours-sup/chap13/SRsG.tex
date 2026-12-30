@@ -1,0 +1,69 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.102, p. 581
+\uuid{SRsG}
+\titre{Équivalent d'une somme double par comparaison à une intégrale}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Autre}
+\theme{intégrale, somme double, comparaison série-intégrale, équivalent}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\texte{
+On note pour un entier $n$ non nul :
+\[
+S_n=\sum_{i=0}^{n-1}\sum_{j=0}^{n-1}\frac{1}{i+j+1}\quad\text{et}\quad I_n=\int_0^n\left(\int_0^n\frac{\mathrm{d}y}{x+y+1}\right)\,\mathrm{d}x
+\]
+}
+\begin{enumerate}
+\item \question{Calculer l'intégrale $I_n$ pour $n>0$.}
+\reponse{
+Une première intégration suivant la variable $y$ conduit à $I_n=\displaystyle\int_0^n\ln(x+n+1)\,\mathrm{d}x-\displaystyle\int_0^n\ln(x+1)\,\mathrm{d}x$. En intégrant par parties, on trouve finalement
+$\boxed{I_n=(2n+1)\ln(2n+1)-2(n+1)\ln(n+1)}$.
+}
+
+\item \question{Déterminer un équivalent de la suite $(I_n)$.}
+\indication{On pourra utiliser un développement limité à l'ordre $1$ de $x\longmapsto\ln(1+x)$ en $0$.}
+\reponse{
+On a : $\ln(1+x)=x+\underset{x\to0}{o}(x)$ donc si $(u_n)$ est une suite réelle convergeant vers $0$ alors $\ln(1+u_n)=u_n+\underset{n\to+\infty}{o}(u_n)$. Écrivons
+\[
+\begin{aligned}
+I_n & =(2n+1)\ln(2n+1)-2(n+1)\ln(n+1)\\
+& =(2n+1)\left(\ln(2n)+\ln(1+1/2n)\right)-2(n+1)\left(\ln n+\ln(1+1/n)\right)\\
+& =(2n+1)\left(\ln(2n)+\frac{1}{2n}+\underset{n\to+\infty}{o}\left(\frac{1}{2n}\right)\right)-2(n+1)\left(\ln n+\frac{1}{n}+\underset{n\to+\infty}{o}\left(\frac{1}{n}\right)\right)\\
+& =(2n+1)\ln2-\ln n-1+\underset{n\to+\infty}{o}(1)\\
+& =2n\ln2\underbrace{\left(1+\frac{\ln2-\ln n-1+\underset{n\to+\infty}{o}(1)}{2n\ln2}\right)}_{\xrightarrow[n\to+\infty]{}1}\\
+& \underset{n\to+\infty}{\sim}\boxed{2n\ln2}
+\end{aligned}
+\]
+}
+
+\item \question{Encadrer $S_n$ à l'aide de $I_n$ pour $n>0$.}
+\reponse{
+Comme $x\longmapsto1/x$ est décroissante, et que
+\[
+I_n=\sum_{i=0}^{n-1}\sum_{j=0}^{n-1}\int_i^{i+1}\left(\int_j^{j+1}\frac{1}{x+y+1}\,\mathrm{d}y\right)\,\mathrm{d}x
+\]
+on en tire l'encadrement
+\[
+\sum_{i=0}^{n-1}\sum_{j=0}^{n-1}\frac{1}{i+j+3}\leqslant I_n\leqslant S_n
+\]
+La somme de gauche s'écrit aussi $\displaystyle\sum_{i=1}^n\sum_{j=1}^n\frac{1}{i+j+1}$ : elle contient tous les termes de $S_n$ sauf ceux pour lesquels $i=0$ ou $j=0$. On en déduit :
+\[
+I_n\leqslant S_n\leqslant I_n+1+2\sum_{j=1}^{n-1}\frac{1}{j+1}
+\]
+Mais toujours en comparant cette somme avec une intégrale, $\displaystyle\sum_{j=1}^{n-1}\frac{1}{j+1}\leqslant\int_1^n\frac{\mathrm{d}t}{t}$. Finalement,
+\[
+I_n\leqslant S_n\leqslant I_n+1+2\ln n
+\]
+}
+
+\item \question{En déduire un équivalent de $(S_n)$.}
+\reponse{Comme $\ln n=\underset{n\to+\infty}{o}(n)$, on tire facilement des deux questions précédentes que $\boxed{S_n\underset{n\to+\infty}{\sim}2n\ln2}$.}
+\end{enumerate}
+}

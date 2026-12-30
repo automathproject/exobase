@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.113, p. 586
+\uuid{RoLD}
+\titre{Somme de Riemann (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Somme de Riemann}
+\theme{somme de Riemann, limite de suite, intégrale}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.integration.d, pcsi.integration.c, ptsi.integration.c}
+
+\contenu{
+\question{
+Étudier la suite de terme général
+\[
+u_n=\sum_{p=n}^{2n}\frac{1}{p}
+\]
+}
+\reponse{
+Soit $n\in\mathbb{N}^*$. On met en évidence le groupement $p/n$ :
+\[
+u_n=\sum_{p=n}^{2n}\frac{1}{p}=\sum_{p=0}^n\frac{1}{p+n}=\frac{1}{n}\sum_{p=1}^n\frac{1}{\frac{p}{n}+1}+\frac{1}{n}.
+\]
+On reconnaît une somme de Riemann :
+$\displaystyle\frac{1}{n}\sum_{p=1}^n\frac{1}{\frac{p}{n}+1}\xrightarrow[n\to+\infty]{}\int_0^1\frac{1}{1+x}\,\mathrm{d}x=\ln2$. On en déduit que $\boxed{u_n\xrightarrow[n\to+\infty]{}\ln2}$.
+}
+}

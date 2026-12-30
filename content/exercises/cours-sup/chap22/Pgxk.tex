@@ -1,0 +1,67 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.47, p. 825
+\uuid{Pgxk}
+\titre{Rendre la monnaie avec des pièces de 1, 2 et 5 centimes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Fraction rationnelle}
+\theme{dénombrement, développement limité, décomposition en éléments simples, relation de Bézout}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.e, mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b}
+
+\contenu{
+\texte{On pose $F(X)=\dfrac{1}{(1-X)(1-X^2)(1-X^5)}$.}
+\begin{enumerate}
+\item \question{Écrire $F(X)=\dfrac{A}{(1-X)^3}+\dfrac{B}{(1-X)^2}+\dfrac{C}{1-X}+\dfrac{D}{1+X}+\dfrac{P(X)}{1+X+X^2+X^3+X^4}$ où $P$ est un polynôme. Démontrer que $\deg P<4$.}
+\reponse{
+On obtient une telle écriture en regroupant les parties polaires relatives aux pôles complexes non réels. $\dfrac{P(X)}{1+X+X^2+X^3+X^4}$ est une fraction de degré strictement négatif comme différence de fractions de degré strictement négatif. Donc $\deg P<4$.
+
+On trouve facilement $D=\dfrac{1}{2^3\times1}=\dfrac{1}{8}$. On trouve $A$, $B$ et $C$ par un développement limité en posant $x=1+h$. On a $1+x+x^2+x^3+x^4=5+10h+10h^2+o(h^2)$ et
+\[
+\begin{aligned}
+\frac{1}{(2+h)(5+10h+10h^2)}&=\frac{1}{5}\frac{1}{2+5h+6h^2}+o(h^2)=\frac{1}{10}\frac{1}{1+\frac{5}{2}h+3h^2}+o(h^2)\\
+&=\frac{1}{10}\left(1-\frac{5}{2}h-3h^2+\frac{25}{4}h^2\right)+o(h^2)
+\end{aligned}
+\]
+d'où, comme $1-x=-h$, $A=\dfrac{1}{10}$, $B=\dfrac{1}{4}$ et $C=\dfrac{13}{40}$.
+
+Soit $\zeta=\exp\left(\dfrac{2ik\pi}{5}\right)$, $k\in\{1,2,3,4\}$. On a
+\[
+P(\zeta)=\frac{1}{(1-\zeta)^3(1+\zeta)}=\frac{1}{1-2\zeta+2\zeta^3-\zeta^4}=\frac{1}{2-\zeta+\zeta^2+3\zeta^3}.
+\]
+On écrit une relation de Bézout entre $X^4+X^3+X^2+X+1$ et $3X^3+X^2-X+2$ :
+\[
+\left(-\frac{3}{5}X^2-\frac{4}{5}X+\frac{3}{5}\right)(X^4+X^3+X^2+X+1)+\left(\frac{1}{5}X^3+\frac{2}{5}X^2+\frac{1}{5}X+\frac{1}{5}\right)(3X^3+X^2-X+2)=1.
+\]
+Donc $\left(\dfrac{1}{5}\zeta^3+\dfrac{2}{5}\zeta^2+\dfrac{1}{5}\zeta+\dfrac{1}{5}\right)(3\zeta^3+\zeta^2-\zeta+2)=1$ et donc $P(\zeta)=\dfrac{1}{5}\zeta^3+\dfrac{2}{5}\zeta^2+\dfrac{1}{5}\zeta+\dfrac{1}{5}$, ceci pour les quatre valeurs de $\zeta$, et donc $P(X)=\dfrac{1}{5}X^3+\dfrac{2}{5}X^2+\dfrac{1}{5}X+\dfrac{1}{5}$. On en déduit
+\[
+\begin{aligned}
+F(X)&=\frac{1}{10}\frac{1}{(1-X)^3}+\frac{1}{4}\frac{1}{(1-X)^2}+\frac{13}{40}\frac{1}{1-X}+\frac{1}{8}\frac{1}{1+X}+\frac{1}{5}\frac{(X^3+2X^2+X+1)(1-X)}{1-X^5}\\
+&=\frac{1}{10}\frac{1}{(1-X)^3}+\frac{1}{4}\frac{1}{(1-X)^2}+\frac{13}{40}\frac{1}{1-X}+\frac{1}{8}\frac{1}{1+X}+\frac{1}{5}\frac{1+X^2-X^3-X^4}{1-X^5}.
+\end{aligned}
+\]
+}
+
+\item \question{Écrire un développement limité de $F$ en $0$ à l'ordre $100$, puis à l'ordre $n$.}
+\reponse{
+Comme $\dfrac{1}{1-x}=\displaystyle\sum_{k=0}^nx^k+o(x^n)$, en dérivant, $\dfrac{1}{(1-x)^2}=\displaystyle\sum_{k=0}^n(k+1)x^k+o(x^n)$ et $\dfrac{1}{(1-x)^3}=\displaystyle\sum_{k=0}^n\frac{(k+2)(k+1)}{2}x^k+o(x^n)$, on en déduit que $F(x)=\displaystyle\sum_{k=0}^np_kx^k+o(x^n)$ avec
+\[
+p_k=\frac{(k+2)(k+1)}{20}+\frac{k+1}{4}+\frac{13}{40}+\frac{(-1)^k}{8}+\frac{a_k}{5}
+\]
+avec $a_k=1$ pour $k\equiv0,2\pmod5$, $a_k=-1$ pour $k\equiv3,4\pmod5$ et $a_k=0$ pour $k\equiv1\pmod5$. Pour $k=100$, $p_{100}=541$.
+}
+
+\item \question{De combien de façons différentes peut-on rendre la monnaie de $1$ euro avec des pièces de $1$, $2$ et $5$ centimes ? Idem en remplaçant $100$ par $n$.}
+\reponse{
+On écrit les développements limités : $\dfrac{1}{1-x}=\displaystyle\sum_{k=0}^mx^k+o(x^m)$, $\dfrac{1}{1-x^2}=\displaystyle\sum_{k=0}^mx^{2k}+o(x^{2m})$, $\dfrac{1}{1-x^5}=\displaystyle\sum_{k=0}^mx^{5k}+o(x^{5m})$. En effectuant le produit de ces trois développements limités :
+\[
+\frac{1}{(1-x)(1-x^2)(1-x^5)}=\left(\sum_{k=0}^mx^k\right)\left(\sum_{p=0}^mx^{2p}\right)\left(\sum_{q=0}^mx^{5q}\right)+o(x^m).
+\]
+Le coefficient de $x^n$ pour $n\leqslant m$ est donc le nombre $p(n)$ de façons d'obtenir $n=k+2p+5q$. On a donc bien $p(n)=p_n$. En particulier, il y a $541$ façons de rendre la monnaie de $1$ euro.
+}
+\end{enumerate}
+}

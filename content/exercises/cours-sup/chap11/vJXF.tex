@@ -1,0 +1,43 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.22, p. 443
+\uuid{vJXF}
+\titre{Limite d'une puissance en pi à droite}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Limite de fonctions}
+\theme{limite de fonction, équivalent, changement de variable, exponentielle}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\question{
+Trouver la limite lorsque $x\to\pi^+$ de la fonction
+\[
+f(x)=(1+\cos x)^{\frac{1}{\sin x}}
+\]
+}
+\reponse{
+Par le changement de variable $h=x-\pi$, on se ramène à trouver la limite lorsque $h\to0^+$ de la fonction
+\[
+g(h)=f(\pi+h)=(1-\cos h)^{-\frac{1}{\sin h}}=e^{-\frac{1}{\sin h}\ln(1-\cos h)}
+\]
+Posons $\alpha(h)=-\dfrac{1}{\sin h}\ln(1-\cos h)$. D'après l'équivalent classique pour le cosinus, on a $1-\cos h\underset{h\to0}{\sim}\dfrac{h^2}{2}$ donc on peut écrire
+$1-\cos h=\dfrac{h^2}{2}\theta(h)$ avec $\theta$ une fonction vérifiant : $\theta(h)\xrightarrow[h\to0]{}1$. Alors
+\[
+\ln(1-\cos h)=\ln\left(\frac{h^2}{2}\theta(h)\right)=2\ln h-\ln2+\ln\theta(h)
+\]
+et donc
+\[
+\ln(1-\cos h)\underset{h\to0^+}{\sim}2\ln h
+\]
+Par suite, il vient que
+\[
+\alpha(h)\underset{h\to0^+}{\sim}-\frac{2\ln h}{h}\xrightarrow[h\to0^+]{}+\infty
+\]
+et par conséquent $g(h)\xrightarrow[h\to0^+]{}+\infty$ et donc $\boxed{f(x)\xrightarrow[x\to\pi^+]{}+\infty}$.
+}
+}

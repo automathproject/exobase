@@ -1,0 +1,72 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 6.2, p. 247
+\uuid{dLDt}
+\titre{Étude d'une courbe paramétrée à deux asymptotes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Courbes planes}
+\sousChapitre{Courbes paramétrées}
+\theme{courbe paramétrée, tableau de variations, branche infinie, asymptote}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{pt.fonctions-vectorielles-courbes.b, pt.fonctions-vectorielles-courbes.c}
+
+\contenu{
+\question{
+Étudier la courbe paramétrée donnée par :
+\[
+\begin{cases}
+x(t)=\dfrac{1}{t}\\[1ex]
+y(t)=\dfrac{t^3+2}{t}
+\end{cases}
+\]
+}
+\reponse{
+\begin{enumerate}
+\item Les fonctions $x$ et $y$ sont définies sur $\mathbb{R}^*$.
+\item La courbe ne présente pas de symétrie évidente.
+\item Les fonctions $x$ et $y$ sont dérivables sur $\mathbb{R}^*$ et pour tout $t\in\mathbb{R}^*$ :
+\[
+x'(t)=-\frac{1}{t^2}\quad\text{et}\quad y'(t)=\frac{2\left(t^3-1\right)}{t^2}.
+\]
+On en déduit le tableau de variations suivant :
+\[
+\begin{array}{|c|ccccccc|}
+\hline
+t & -\infty & & 0 & & 1 & & +\infty\\
+\hline
+x'(t) & & - & \| & - & -1 & - &\\
+\hline
+x(t) & 0 & \searrow & {-\infty}\;\|\;{+\infty} & \searrow & 1 & \searrow & 0\\
+\hline
+y(t) & +\infty & \searrow & {-\infty}\;\|\;{+\infty} & \searrow & 3 & \nearrow & +\infty\\
+\hline
+y'(t) & & - & \| & - & 0 & + &\\
+\hline
+\end{array}
+\]
+\item La courbe ne présente pas de point stationnaire.
+\item La courbe admet quatre branches infinies. En $\pm\infty$, la courbe admet une asymptote verticale d'équation $x=0$.
+Étudions les branches infinies quand $t\to0^+$ et quand $t\to0^-$. Soit $t\in\mathbb{R}^*$. On a :
+\[
+\frac{y(t)}{x(t)}=t^3+2\xrightarrow[t\to0]{}2\quad\text{et}\quad y(t)-2x(t)=t^2\xrightarrow[t\to0]{}0
+\]
+donc la droite d'équation $y=2x$ est asymptote à la courbe quand $t\to0^+$ et quand $t\to0^-$. De plus, la courbe est toujours
+au-dessus de cette asymptote.
+\item On en déduit l'allure de la courbe :
+\begin{center}
+\begin{tikzpicture}[>=latex,yscale=0.5]
+\draw[->] (-4,0) -- (4,0);
+\draw[->] (0,-7) -- (0,9.5);
+\foreach \k in {-3,-2,-1,1,2,3} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-6,-4,-2,2,4,6,8} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick,domain=0.3:2.9,samples=120,smooth] plot ({1/\x},{\x*\x+2/\x});
+\draw[red,thick,domain=-3:-0.3,samples=120,smooth] plot ({1/\x},{\x*\x+2/\x});
+\draw[dashed] (-3.4,-6.8) -- (4,8);
+\draw[<->,blue,thick] (0.4,3) -- (1.6,3);
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+}
+}

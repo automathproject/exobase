@@ -1,0 +1,45 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.104, p. 583
+\uuid{u6TH}
+\titre{Endomorphisme défini par l'intégrale de t f(t)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, noyau et image, théorème fondamental de l'analyse}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d, mpsi-mp2i.applications-lineaires.a, pcsi.applications-lineaires.a, ptsi.applications-lineaires.a}
+
+\contenu{
+\texte{
+Soit $E$ l'espace vectoriel des fonctions continues de $\mathbb{R}$ dans $\mathbb{R}$. Si $f\in E$, on note $T(f)=g$ l'application définie par
+\[
+\forall x\in\mathbb{R},\quad g(x)=\int_0^xtf(t)\,\mathrm{d}t
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $T$ est un endomorphisme de $E$.}
+\reponse{
+La linéarité de $T$ provient de la linéarité de l'intégrale. Si $f\in E$ alors par opérations sur les fonctions continues, la fonction $t\longmapsto tf(t)$ est continue sur $\mathbb{R}$ et admet,
+d'après le théorème fondamental, une unique primitive $F$ sur $\mathbb{R}$ qui s'annule en $0$. Donc, pour tout $x\in\mathbb{R}$, $g(x)=F(x)$. Comme $F$ est continue sur $\mathbb{R}$ il en est de
+même de $g$ et on a bien $g\in E$. L'application $T$ est bien à valeurs dans $E$.
+}
+
+\item \question{Déterminer $\operatorname{Ker} T$ et $\operatorname{Im} T$.}
+\reponse{
+Soit $f\in\operatorname{Ker} T$ et $F$ la primitive sur $\mathbb{R}$ de $t\longmapsto tf(t)$ qui s'annule en $0$. Alors $F=0$ et $F'=0$. Donc pour tout $t\in\mathbb{R}$, $tf(t)=0$. On en déduit que $f$ est
+identiquement nulle sur $\mathbb{R}^*$. Comme $f$ est continue en $0$, on a aussi $f(0)=0$. Donc $f=0$ et $\operatorname{Ker} T=\{0\}$. L'endomorphisme $T$ est injectif.
+
+Montrons que $\operatorname{Im} T$ est l'ensemble $\mathcal{F}$ des fonctions définies sur $\mathbb{R}$ de la forme $x\longmapsto xF(x)-G(x)$ où $F\in\mathcal{C}^1(\mathbb{R})$ et où
+$G:x\longmapsto\displaystyle\int_0^xF(t)\,\mathrm{d}t$. Soit $f\in E$. Notons $F$ la primitive de $f$ sur $\mathbb{R}$ qui s'annule en $0$ et $G$ celle de $F$ sur $\mathbb{R}$ qui s'annule en $0$. Une intégration par
+parties livre :
+\[
+T(f)(x)=\int_0^xtf(t)\,\mathrm{d}t=\left[tF(t)\right]_0^x-\int_0^xF(t)\,\mathrm{d}t=xF(x)-G(x)
+\]
+donc $T(f)\in\mathcal{F}$. Réciproquement, si $H:x\longmapsto xF(x)-G(x)\in\mathcal{F}$ alors $H$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}$, $H(0)=0$ et pour tout $t\in\mathbb{R}$,
+$H'(t)=F(t)+tF'(t)-G'(t)=tF'(t)$ car $G'=F$. Donc $H=T(F')$ et $H\in\operatorname{Im} T$.
+}
+\end{enumerate}
+}

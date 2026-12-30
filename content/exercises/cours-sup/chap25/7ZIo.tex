@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.95, p. 1008
+\uuid{7ZIo}
+\titre{Endomorphismes et matrices de rang 1}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Noyau, image}
+\theme{rang d'une matrice, endomorphisme, matrice colonne}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.changements-bases.a, pcsi.matrices-applications-lineaires.c, ptsi.matrices-applications-lineaires.c, mpsi-mp2i.matrices-applications-lineaires.b, pcsi.matrices-applications-lineaires.b, ptsi.matrices-applications-lineaires.b, mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.d, ptsi.applications-lineaires.d}
+
+\contenu{
+\begin{enumerate}
+\item \question{Soit un $\mathbb{K}$-espace vectoriel $E$ de dimension finie et un endomorphisme $u\in\mathcal{L}(E)$ de rang $1$. Montrer qu'il existe $\lambda\in\mathbb{K}$ tel que $u^2=\lambda u$.}
+\reponse{Comme $\operatorname{rg}(u)=1$, il existe un vecteur $a\neq0$ tel que $\operatorname{Im} u=\operatorname{Vect}(a)$. Comme $u(a)\in\operatorname{Im} u$, il existe $\lambda\in\mathbb{K}$ tel que $u(a)=\lambda a$. Soit $x\in E$. Il existe $\mu\in\mathbb{K}$ tel que $u(x)=\mu a$ et alors $u^2(x)=\mu u(a)=\mu\lambda a=\lambda u(x)$ et la propriété est prouvée.}
+\item \question{Soit $A\in\mathcal{M}_n(\mathbb{K})$. Montrer que
+\[
+\underset{(i)}{\left(\operatorname{rg}(A)=1\right)}\Longleftrightarrow\underset{(ii)}{\left(\exists X,Y\in\mathcal{M}_{n,1}(\mathbb{K})\setminus\{0\},\ A=X{}^t\!Y\right)}.
+\]
+}
+\reponse{
+\begin{itemize}
+\item $(i)\Longrightarrow(ii)$ Supposons que $\operatorname{rg}(A)=1$. L'espace engendré par les colonnes $C_1,\dots,C_n$ de $A$ est une droite. Soit $X\in\mathcal{M}_{n,1}(\mathbb{K})$ un vecteur non nul de cette droite. Pour tout $j\in\llbracket1,n\rrbracket$, il existe $y_j\in\mathbb{K}$ tel que $C_j=y_jX$. En posant $Y={}^t\!(y_1,\dots,y_n)$, on a $A=X{}^t\!Y$. Remarquons que $Y$ est non nul car $A$ est non nulle.
+\item $(ii)\Longrightarrow(i)$ Réciproquement, si $A=X{}^t\!Y$ avec $X={}^t\!(x_1,\dots,x_n)$ et $Y={}^t\!(y_1,\dots,y_n)$ non nuls alors
+\[
+A=\begin{pmatrix}x_1y_1&\dots&x_1y_n\\\vdots&&\vdots\\x_ny_1&\dots&x_ny_n\end{pmatrix}.
+\]
+Toutes les colonnes de $A$ sont colinéaires à $X$ et l'une au moins est non nulle, car $X$ et $Y$ sont non nuls. Donc $\operatorname{rg}(A)=1$.
+\end{itemize}
+}
+\end{enumerate}
+}

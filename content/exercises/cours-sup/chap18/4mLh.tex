@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 18.26, p. 706
+\uuid{4mLh}
+\titre{Calcul de l'intégrale de ln(1+x)/(1+x²) par le théorème de Fubini}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Intégration}
+\sousChapitre{Intégrale multiple}
+\theme{intégrale double, théorème de Fubini, symétrie}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+
+\contenu{
+\begin{enumerate}
+\item \question{Montrer que : $\forall x\in[0,1],\quad\ln(1+x)=\displaystyle\int_0^1\frac{x}{1+xy}\,\mathrm{d}y$.}
+\reponse{
+\[
+\int_0^1\frac{x}{1+xy}\,\mathrm{d}y=\int_0^x\frac{\,\mathrm{d}u}{1+u}=\ln(1+x).
+\]
+}
+
+\item \question{En déduire la valeur de l'intégrale $I=\displaystyle\int_0^1\frac{\ln(1+x)}{1+x^2}\,\mathrm{d}x$.}
+\reponse{
+\[
+I=\int_0^1\frac{\ln(1+x)}{1+x^2}\,\mathrm{d}x=\int_0^1\frac{\,\mathrm{d}x}{1+x^2}\int_0^1\frac{x}{1+xy}\,\mathrm{d}y=\iint_{[0,1]^2}\frac{x\,\mathrm{d}x\,\mathrm{d}y}{\left(1+x^2\right)(1+xy)}
+\]
+d'après le théorème de Fubini. Maintenant on a aussi bien sûr, par symétrie : $I=\displaystyle\iint_{[0,1]^2}\frac{y\,\mathrm{d}x\,\mathrm{d}y}{\left(1+y^2\right)(1+xy)}$, donc
+\[
+\begin{aligned}
+I&=\frac{1}{2}\iint_{[0,1]^2}\left(\frac{y}{\left(1+y^2\right)(1+xy)}+\frac{x}{\left(1+x^2\right)(1+xy)}\right)\,\mathrm{d}x\,\mathrm{d}y\\
+&=\frac{1}{2}\iint_{[0,1]^2}\frac{(x+y)\,\mathrm{d}x\,\mathrm{d}y}{\left(1+x^2\right)\left(1+y^2\right)}=\iint_{[0,1]^2}\frac{x\,\mathrm{d}x\,\mathrm{d}y}{\left(1+x^2\right)\left(1+y^2\right)},
+\end{aligned}
+\]
+de nouveau grâce à la symétrie. Donc $I=\displaystyle\int_0^1\frac{x\,\mathrm{d}x}{1+x^2}\int_0^1\frac{\,\mathrm{d}y}{1+y^2}=\frac{\ln2}{2}\cdot\frac{\pi}{4}=\frac{\pi\ln2}{8}$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,53 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.81, p. 405
+\uuid{UGow}
+\titre{Deux suites définies par des barycentres}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suite définie par une relation de récurrence}
+\theme{suites adjacentes, suite géométrique, barycentre, vitesse de convergence}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g}
+
+\contenu{
+\texte{
+Soient $0<u_0<v_0$, et $p>q>0$. On définit deux suites par :
+\[
+\forall n\in\mathbb{N},\ u_{n+1}=\frac{pu_n+qv_n}{p+q}\quad v_{n+1}=\frac{pv_n+qu_n}{p+q}
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que les suites $(u_n)$ et $(v_n)$ convergent vers la même limite $l$.}
+\reponse{
+Par récurrence, on montre que $\forall n\in\mathbb{N}$, $u_n\leqslant v_n$, car
+\[
+v_{n+1}-u_{n+1}=\frac{p-q}{p+q}(v_n-u_n)
+\]
+Soit alors $n\in\mathbb{N}$,
+\[
+u_{n+1}-u_n=\frac{q}{p+q}(v_n-u_n)\geqslant0
+\]
+\[
+v_{n+1}-v_n=\frac{q}{p+q}(u_n-v_n)\leqslant0
+\]
+Donc $(u_n)$ est croissante et $(v_n)$ décroissante. En notant $d_n=v_n-u_n$, on a vu que
+\[
+\forall n\in\mathbb{N},\quad d_{n+1}=kd_n
+\]
+où $k=\dfrac{p-q}{p+q}$ et donc on a $0<k<1$. Par conséquent, comme $(d_n)$ est géométrique $d_n=k^nd_0\xrightarrow[n\to+\infty]{}0$. En conclusion, les deux suites $(u_n)$ et $(v_n)$ sont adjacentes et
+convergent vers la même limite.
+}
+
+\item \question{Soit $\varepsilon>0$. Pour quelles valeurs de $n$ est-on sûr que $|u_n-l|\leqslant\varepsilon$ ?}
+\reponse{
+Puisque pour tout $n\in\mathbb{N}$, $u_n\leqslant l\leqslant v_n$, il vient $|u_n-l|\leqslant v_n-u_n=d_n=k^n(v_0-u_0)$. Pour avoir $|u_n-l|\leqslant\varepsilon$, il suffit que
+$d_n\leqslant\varepsilon$. C'est-à-dire, puisque $\ln k<0$,
+\[
+n\geqslant\frac{\ln\dfrac{\varepsilon}{v_0-u_0}}{\ln k}
+\]
+}
+\end{enumerate}
+}

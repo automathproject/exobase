@@ -1,0 +1,73 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 5.12, p. 220
+\uuid{Q6uA}
+\titre{Six équations du second ordre à coefficients constants}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Résolution d'équation différentielle du deuxième ordre}
+\theme{équation différentielle linéaire du second ordre, équation caractéristique, principe de superposition}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.c, pcsi.techniques-calcul-primitives.c, ptsi.techniques-calcul-primitives.c}
+
+\contenu{
+\texte{
+Résoudre les équations différentielles $(E)$ données par :
+}
+\begin{enumerate}
+\item \question{$y''-3y'+2y=e^t$}
+\reponse{
+Les racines de l'équation caractéristique associée à $(E)$ sont $1$ et $2$. Les solutions de l'équation homogène sont les
+fonctions $t\mapsto Ae^t+Be^{2t}$ avec $(A,B)\in\mathbb{R}^2$. Comme $1$ est une racine de l'équation caractéristique, on
+cherche une solution particulière de $(E)$ de la forme : $t\mapsto ate^t$. On trouve $a=-1$. Les solutions de $(E)$ sont les
+fonctions $t\mapsto(A-t)e^t+Be^{2t}$ avec $(A,B)\in\mathbb{R}^2$.
+}
+
+\item \question{$y''-4y'+4y=(t^2+1)e^{2t}$}
+\reponse{
+$2$ est une racine double de l'équation caractéristique associée à l'équation. Les solutions de l'équation homogène sont donc
+les fonctions $t\mapsto(At+B)e^{2t}$ avec $(A,B)\in\mathbb{R}^2$. On cherche une solution particulière de $(E)$ sous la
+forme : $t^2\left(at^2+bt+c\right)e^{2t}$. On trouve alors $a=1/12$, $b=0$ et $c=1/2$. Les solutions de $(E)$ sont donc les
+fonctions $t\mapsto\left(\frac{t^2}{12}\left(6+t^2\right)+At+B\right)e^{2t}$ avec $(A,B)\in\mathbb{R}^2$.
+}
+
+\item \question{$y''+2y'+5y=\cos^2t$}
+\reponse{
+L'équation caractéristique associée à $(E)$ admet deux racines complexes conjuguées $-1\pm2i$. Les solutions de l'équation
+homogène sont donc les fonctions $t\mapsto(A\cos2t+B\sin2t)e^{-t}$ avec $(A,B)\in\mathbb{R}^2$. Linéarisons le second membre,
+on obtient : $\cos^2t=\frac{1}{2}(1+\cos2t)$. Une solution particulière de $y''+2y'+5y=\frac{1}{2}\cos(2t)$ est
+$t\mapsto\frac{1}{34}\cos2t+\frac{2}{17}\sin2t$. Une solution particulière de $y''+2y'+5y=\frac{1}{2}$ est la fonction
+constante : $t\mapsto\frac{1}{10}$. On applique alors le principe de superposition et les solutions de $(E)$ sont les
+fonctions $t\mapsto(A\cos2t+B\sin2t)e^{-t}+\frac{1}{34}\cos2t+\frac{2}{17}\sin2t+\frac{1}{10}$ avec $(A,B)\in\mathbb{R}^2$.
+}
+
+\item \question{$y''+y=\sin2t$}
+\reponse{
+L'équation caractéristique associée à $(E)$ admet deux racines complexes conjuguées $\pm i$. Les solutions de l'équation
+homogène sont donc les fonctions : $t\mapsto A\cos t+B\sin t$ avec $A,B\in\mathbb{R}$. On cherche une solution particulière de
+$(E)$ de la forme $t\mapsto a\cos2t+b\sin2t$. On trouve $a=0$ et $b=-1/3$. Les solutions de $(E)$ sont donc les fonctions
+$t\mapsto(A\cos t+B\sin t)-\frac{1}{3}\sin2t$ avec $(A,B)\in\mathbb{R}^2$.
+}
+
+\item \question{$y''+y'-2y=\sin t\,e^t$}
+\reponse{
+On vérifie facilement que les solutions de l'équation homogène sont les fonctions : $t\mapsto Ae^t+Be^{-2t}$. Introduisons
+l'équation complexe $y''+y'-2y=e^{(1+i)t}$. On calcule une solution particulière facilement :
+$t\mapsto-\frac{e^t}{10}(3\cos t+\sin t)$. Les solutions de $(E)$ sont donc les fonctions :
+$t\mapsto Ae^t+Be^{-2t}-\frac{e^t}{10}(3\cos t+\sin t)$ avec $(A,B)\in\mathbb{R}^2$.
+}
+
+\item \question{$y''-4y'+4y=e^t+(3t-1)e^{2t}+t-2$}
+\reponse{
+On détermine facilement les solutions de l'équation homogène. On utilise le principe de superposition pour chercher une
+solution particulière. On trouve la solution générale :
+\[
+t\mapsto e^t+\frac{t^3-t^2}{2}e^{2t}+\frac{t-1}{4}+(At+B)e^{2t}
+\]
+avec $(A,B)\in\mathbb{R}^2$.
+}
+\end{enumerate}
+}

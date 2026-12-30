@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 16.5, p. 655
+\uuid{shmo}
+\titre{Intégrale de sin t sh t}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Primitives diverses}
+\theme{intégrale, exponentielle complexe, intégration par parties}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.f, ptsi.integration.f}
+
+\contenu{
+\question{Calculer $I=\displaystyle\int_0^{\pi}\sin(t)\operatorname{sh}(t)\,\mathrm{d}t$.}
+\reponse{
+Deux solutions : par les complexes, ou intégrer deux fois par parties.
+\begin{itemize}
+\item Par les complexes :
+\[
+\begin{aligned}
+\int_0^{\pi}e^{it}e^t\,\mathrm{d}t&=\frac{1}{1+i}\left[e^{(1+i)t}\right]_0^{\pi}=-\frac{e^{\pi}+1}{1+i}=-\frac{1-i}{2}\left(e^{\pi}+1\right)\\
+\int_0^{\pi}e^{it}e^{-t}\,\mathrm{d}t&=\frac{1+i}{2}\left(e^{-\pi}+1\right)
+\end{aligned}
+\]
+En effectuant la demi-différence des parties imaginaires, $\displaystyle\int_0^{\pi}\sin(t)\operatorname{sh}(t)\,\mathrm{d}t=\dfrac{1}{2}\operatorname{sh}\pi$.
+\item En intégrant deux fois par parties :
+\[
+\begin{aligned}
+I=\int_0^{\pi}\sin(t)\operatorname{sh}(t)\,\mathrm{d}t&=\left[\sin t\operatorname{ch} t\right]_0^{\pi}-\int_0^{\pi}\cos(t)\operatorname{ch}(t)\,\mathrm{d}t\\
+&=0-\left[\cos t\operatorname{sh} t\right]_0^{\pi}-\int_0^{\pi}\sin(t)\operatorname{sh}(t)\,\mathrm{d}t=\operatorname{sh}\pi-I.
+\end{aligned}
+\]
+D'où $I=\dfrac{1}{2}\operatorname{sh}\pi$.
+\end{itemize}
+}
+}

@@ -1,0 +1,47 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.31, p. 619
+\uuid{IBTI}
+\titre{Construction de la courbe y = ((exp(x) + 1)/2) puissance 1/x}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\theme{étude de fonction, développement limité, asymptote, courbe}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.analyse-asymptotique.d, pcsi.analyse-asymptotique.d}
+
+\contenu{
+\texte{Construire la courbe}
+\question{
+\[
+y=\left(\frac{e^x+1}{2}\right)^{\frac{1}{x}}
+\]
+}
+\reponse{
+Introduisons la fonction $f:x\longmapsto\left(\dfrac{e^x+1}{2}\right)^{\frac{1}{x}}=\exp\left(\dfrac{1}{x}\ln\left(\dfrac{e^x+1}{2}\right)\right)$. Le domaine de définition de $f$ est $\mathbb{R}^*$. $f$ est dérivable sur $\mathbb{R}^*$ par opérations sur les fonctions dérivables et pour tout $x\in\mathbb{R}^*$ :
+\[
+f'(x)=\frac{f(x)}{x^2}\left(-\ln\left(\frac{e^x+1}{2}\right)+\frac{xe^x}{e^x+1}\right)
+\]
+Étudions la fonction $g$ donnée par $g(x)=\dfrac{xe^x}{e^x+1}-\ln\left(\dfrac{e^x+1}{2}\right)$. On a : $g'(x)=\dfrac{xe^x}{\left(e^x+1\right)^2}$, de quoi on tire facilement les variations de $g$ (qui admet en $0$ un minimum égal à $0$) puis celles de $f$ : $f$ est croissante sur $\left]-\infty,0\right[$ et sur $\left]0,+\infty\right[$. En utilisant les règles de calcul avec les développements limités, on montre que : $f(x)=e^{1/2}+\dfrac{e^{1/2}}{8}x+\underset{x\to0}{o}\left(x\right)$. Donc on peut prolonger $f$ par continuité en $0$ en posant $f(0)=e^{1/2}$ et le prolongement est dérivable en $0$ et croissant sur $\mathbb{R}$. En $+\infty$, on remarque que
+\[
+\ln f(x)=\frac{1}{x}\ln\left(\frac{e^x+1}{2}\right)=\frac{1}{x}\left(x+\ln\left(1+e^{-x}\right)-\ln2\right)\xrightarrow[x\to+\infty]{}1
+\]
+donc $\lim_{+\infty}f=e$. En $-\infty$, $\ln\left(\dfrac{e^x+1}{2}\right)\xrightarrow[x\to-\infty]{}-\ln2$ donc $\ln f(x)\xrightarrow[x\to-\infty]{}0$ et $\lim_{-\infty}f=1$.
+\begin{center}
+\begin{tikzpicture}[>=latex,xscale=0.6,yscale=1.3]
+\draw[->] (-8.5,0) -- (9,0);
+\draw[->] (0,-0.4) -- (0,3.3);
+\foreach \k in {-8,-6,-4,-2,2,4,6,8} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {1,2} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick] plot[smooth] coordinates {(-8.300,1.087) (-8.018,1.090) (-7.737,1.094) (-7.455,1.097) (-7.173,1.101) (-6.892,1.106) (-6.610,1.110) (-6.328,1.115) (-6.047,1.121) (-5.765,1.127) (-5.483,1.134) (-5.202,1.141) (-4.920,1.150) (-4.638,1.159) (-4.357,1.169) (-4.075,1.181) (-3.793,1.193) (-3.512,1.208) (-3.230,1.225) (-2.948,1.243) (-2.667,1.265) (-2.385,1.289) (-2.103,1.316) (-1.822,1.347) (-1.540,1.383) (-1.258,1.422) (-0.977,1.466) (-0.695,1.514) (-0.413,1.566) (-0.132,1.622) (0.150,1.680) (0.432,1.739) (0.713,1.799) (0.995,1.858) (1.277,1.915) (1.558,1.970) (1.840,2.021) (2.122,2.068) (2.403,2.112) (2.685,2.152) (2.967,2.189) (3.248,2.222) (3.530,2.252) (3.812,2.279) (4.093,2.304) (4.375,2.327) (4.657,2.347) (4.938,2.366) (5.220,2.383) (5.502,2.398) (5.783,2.413) (6.065,2.426) (6.347,2.438) (6.628,2.449) (6.910,2.459) (7.192,2.469) (7.473,2.478) (7.755,2.486) (8.037,2.494) (8.318,2.501) (8.600,2.508)};
+\draw[blue,dashed] (-8.5,1) -- (8.8,1);
+\draw[blue,dashed] (-8.5,2.718) -- (8.8,2.718);
+\draw[dotted,thick] (-3,1.03) -- (3,2.267);
+\node[blue,above right] at (0,2.718) {\footnotesize $y=e$};
+\end{tikzpicture}
+\end{center}
+}
+}

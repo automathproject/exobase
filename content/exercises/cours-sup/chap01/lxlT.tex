@@ -1,0 +1,63 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 1.28, p. 51
+\uuid{lxlT}
+\titre{Sommes trigonométriques par passage aux complexes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Trigonométrie}
+\theme{formule du binôme, somme géométrique, angle moitié, parties réelle et imaginaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-complexes.c, pcsi.nombres-complexes.c, ptsi.nombres-complexes.c, mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a}
+
+\contenu{
+\texte{
+Pour tout $x\in\mathbb{R}$, calculer les sommes suivantes :
+}
+\begin{enumerate}
+\item \question{$S_1=\displaystyle\sum_{k=0}^{n}\binom{n}{k}\cos kx$}
+\reponse{
+Soit $x\in\mathbb{R}$.
+
+Remarquons que d'après la formule du binôme de Newton et en factorisant par les angles moitiés :
+\[
+S=\sum_{k=0}^{n}\binom{n}{k}e^{ikx}=\left(1+e^{ix}\right)^n=e^{i\frac{nx}{2}}\left(e^{\frac{ix}{2}}+e^{\frac{-ix}{2}}\right)^n=2^n\cos^n\frac{x}{2}\,e^{i\frac{nx}{2}}.
+\]
+Mais $S_1=\operatorname{Re}(S)=\boxed{2^n\cos^n\frac{x}{2}\cos\frac{nx}{2}}$.
+}
+
+\item \question{$S_2=\displaystyle\sum_{k=0}^{n}\binom{n}{k}\sin kx$}
+\reponse{Et $S_2=\operatorname{Im}(S)=\boxed{2^n\cos^n\frac{x}{2}\sin\frac{nx}{2}}$.}
+
+\item \question{$S_3=\displaystyle\sum_{k=0}^{n}\frac{\cos kx}{\cos^kx}$ (avec $x\neq\pi/2\ [\pi]$).}
+\reponse{
+Calculons
+\[
+S'=\sum_{k=0}^{n}\frac{e^{ikx}}{\cos^kx}=\sum_{k=0}^{n}\left(\frac{e^{ix}}{\cos x}\right)^k=\begin{cases}\dfrac{1-\left(\dfrac{e^{ix}}{\cos x}\right)^{n+1}}{1-\dfrac{e^{ix}}{\cos x}} & \text{si }x\neq0\ [\pi]\\ n+1 & \text{si }x=0\ [\pi]\end{cases}
+\]
+car on a reconnu une somme géométrique de raison $\dfrac{e^{ix}}{\cos x}$ et que cette quantité est égale à $1$ si et
+seulement si $x=0\ [\pi]$. Si $x\neq0\ [\pi]$ alors
+\[
+\begin{aligned}
+\frac{1-\left(\dfrac{e^{ix}}{\cos x}\right)^{n+1}}{1-\dfrac{e^{ix}}{\cos x}}
+& =\frac{1}{\cos^nx}\,\frac{\cos^{n+1}x-e^{i(n+1)x}}{\cos x-e^{ix}}\\
+& =\frac{1}{\cos^nx}\,\frac{\left(\cos^{n+1}x-e^{i(n+1)x}\right)\left(\cos x-e^{-ix}\right)}{\cos^2x-\cos x\left(e^{ix}+e^{-ix}\right)+1}\\
+& =\frac{1}{\cos^nx}\,\frac{\left(\cos^{n+1}x-e^{i(n+1)x}\right)\left(\cos x-e^{-ix}\right)}{\sin^2x}\\
+& =\frac{1}{\sin^2x\cos^nx}\left(\left(\cos^{n+1}x-e^{i(n+1)x}\right)i\sin x\right)\\
+& =\frac{1}{\sin x\cos^nx}\left(\sin(n+1)x+i\left(\cos^{n+1}x-\cos(n+1)x\right)\right)
+\end{aligned}
+\]
+Comme $S_3=\operatorname{Re}\left(S'\right)$, il vient que $\boxed{S_3=n+1}$ si $x=0\,[\pi]$ et que
+$\boxed{S_3=\frac{\sin(n+1)x}{\sin x\cos^nx}}$ sinon.
+}
+
+\item \question{$S_4=\displaystyle\sum_{k=0}^{n}\frac{\sin kx}{\cos^kx}$ (avec $x\neq\pi/2\ [\pi]$).}
+\reponse{
+De même $\boxed{S_4=\operatorname{Im}\left(S'\right)=0}$ si $x=0\,[\pi]$ et
+$\boxed{S_4=\frac{\cos^{n+1}x-\cos(n+1)x}{\sin x\cos^nx}}$ sinon.
+}
+\end{enumerate}
+}

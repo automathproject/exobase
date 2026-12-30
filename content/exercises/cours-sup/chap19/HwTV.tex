@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.40, p. 728
+\uuid{HwTV}
+\titre{Le morphisme de R dans C* qui à x associe exp(ix)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Morphisme, isomorphisme}
+\theme{morphisme de groupes, noyau, image, exponentielle complexe}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\question{Soit $f:\mathbb{R}\to\mathbb{C}^*$ l'application qui à tout $x\in\mathbb{R}$ associe $e^{ix}\in\mathbb{C}^*$. Montrer que $f$ est un homomorphisme de groupes. Calculer son noyau et son image. $f$ est-elle injective ?}
+\reponse{
+\[
+f:\left\{\begin{array}{ccc}(\mathbb{R},+) & \longrightarrow & \left(\mathbb{C}^*,\times\right)\\ x & \longmapsto & e^{ix}\end{array}\right.
+\]
+Vérifions que $f$ est un morphisme de groupes. Soit $x,y\in\mathbb{R}$, alors
+\[
+f(x+y)=e^{i(x+y)}=e^{ix}e^{iy}=f(x)\times f(y).
+\]
+Donc $f$ est un morphisme de groupes (et en particulier $f(-x)=e^{-ix}=\dfrac{1}{e^{ix}}=f(x)^{-1}$).
+
+Montrons que $f$ n'est pas injective en prouvant que le noyau n'est pas réduit à $\{0\}$ :
+\[
+\operatorname{Ker} f=\left\{x\in\mathbb{R}\mid f(x)=1\right\}=\left\{x\in\mathbb{R}\mid e^{ix}=1\right\}=\left\{2k\pi\mid k\in\mathbb{Z}\right\}.
+\]
+Enfin
+\[
+\operatorname{Im} f=\left\{y\in\mathbb{C}^*\mid\exists x\in\mathbb{R},\ y=e^{ix}\right\}
+\]
+est l'ensemble des complexes de module $1$, c'est-à-dire le cercle de centre $0$ et de rayon $1$.
+}
+}

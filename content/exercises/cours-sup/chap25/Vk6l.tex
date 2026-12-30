@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.16, p. 972
+\uuid{Vk6l}
+\titre{Équation matricielle avec une trace}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Autre}
+\theme{trace, équation matricielle}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.changements-bases.c, pc.complements-espaces-vectoriels.c, psi.complements-espaces-vectoriels.c, pt.complements-algebre-lineaire.c}
+
+\contenu{
+\question{On se donne deux matrices $A,B\in\mathcal{M}_n(\mathbb{R})$. Trouver toutes les matrices $X\in\mathcal{M}_n(\mathbb{R})$ vérifiant :
+\[
+X+\operatorname{Tr}(X)A=B.
+\]
+}
+\indication{Si $X$ est une solution, prendre la trace de l'équation puis discuter.}
+\reponse{
+Soit une matrice $X\in\mathcal{M}_n(\mathbb{R})$ solution. Alors $\operatorname{Tr}(X)+\operatorname{Tr}(X)\operatorname{Tr}(A)=\operatorname{Tr}(B)$. Il faut étudier deux cas :
+\begin{enumerate}
+\item Si $\operatorname{Tr}(A)\neq-1$, alors $\operatorname{Tr}(X)=\dfrac{\operatorname{Tr}(B)}{1+\operatorname{Tr}(A)}$ et alors $X=B-\dfrac{\operatorname{Tr}(B)}{1+\operatorname{Tr}(A)}A$. On vérifie que réciproquement, cette matrice convient.
+\item Si $\operatorname{Tr}(A)=-1$, alors $\operatorname{Tr}(B)=0$ et $\exists\lambda\in\mathbb{R}$ tel que $X=B-\lambda A$. Réciproquement, $(B-\lambda A)+\operatorname{Tr}(B-\lambda A)A=B+\operatorname{Tr}(B)A$ et dans ce cas, il existe des solutions si et seulement si $\operatorname{Tr}(B)=0$.
+\end{enumerate}
+Conclusion : si $\operatorname{Tr}(A)\neq-1$, $\mathcal{S}=\left\{B-\dfrac{\operatorname{Tr}(B)}{1+\operatorname{Tr}(A)}A\right\}$. Si $\operatorname{Tr}(A)=-1$ et $\operatorname{Tr}(B)\neq0$, $\mathcal{S}=\varnothing$. Si $\operatorname{Tr}(A)=-1$ et $\operatorname{Tr}(B)=0$, alors $\mathcal{S}=\left\{B-\lambda A\mid\lambda\in\mathbb{R}\right\}$.
+}
+}

@@ -1,0 +1,55 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.1, p. 434
+\uuid{9u5s}
+\titre{Limites à partir de la définition}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Limite de fonctions}
+\theme{limite de fonction, définition de la limite, epsilon}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a}
+
+\contenu{
+\texte{En utilisant la définition de la notion de limite en un point, montrer que :}
+\begin{enumerate}
+\item \question{$\displaystyle\lim_{x\to+\infty}\frac{1}{x}=0$}
+\reponse{
+Soit $\varepsilon>0$. On cherche $m\in\mathbb{R}$ tel que si $x\in\left]m,+\infty\right[$ alors on a : $\left|\dfrac{1}{x}-0\right|=\dfrac{1}{|x|}<\varepsilon$. Cette inéquation est
+équivalente à $|x|>\dfrac{1}{\varepsilon}$. En posant $m=\dfrac{1}{\varepsilon}$, on a bien pour tout $x\in\left]m,+\infty\right[$ : $\left|\dfrac{1}{x}-0\right|<\varepsilon$. Voilà qui
+prouve que $\displaystyle\lim_{x\to+\infty}\frac{1}{x}=0$.
+}
+
+\item \question{$\displaystyle\lim_{x\to0^+}\frac{1}{x}=+\infty$}
+\reponse{
+Soit $M\in\mathbb{R}$. On peut supposer que $M\geqslant1$. On cherche $\eta\in\mathbb{R}_+^*$ tel que, pour tout $x\in\mathbb{R}_+^*$, si $|x-0|=|x|=x<\eta$ alors $\dfrac{1}{x}>M$. Cette
+inéquation est équivalente à $\dfrac{1}{M}>x$. Il suffit alors de poser $\eta=\dfrac{1}{M}$. On montre ainsi que $\displaystyle\lim_{x\to0^+}\frac{1}{x}=+\infty$.
+}
+
+\item \question{$\displaystyle\lim_{x\to1^-}\frac{1}{1-x^2}=+\infty$}
+\reponse{
+Soit $M\in\mathbb{R}$. On peut supposer que $M\geqslant1$. On cherche $\eta\in\mathbb{R}_+^*$ tel que pour tout $x\in\left]0,1\right[$, si $1-x<\eta$ alors $\dfrac{1}{1-x^2}>M$. On a :
+\[
+\frac{1}{1-x^2}>M\Longleftrightarrow x>\sqrt{1-\frac{1}{M}}\Longleftrightarrow1-x<1-\sqrt{1-\frac{1}{M}}.
+\]
+Avec $\eta=1-\sqrt{1-\dfrac{1}{M}}$, on répond au problème posé. Ainsi $\displaystyle\lim_{x\to1^-}\frac{1}{1-x^2}=+\infty$.
+}
+
+\item \question{$\displaystyle\lim_{x\to a}\sqrt{x}=\sqrt{a}$ avec $a\in\mathbb{R}_+^*$.}
+\reponse{
+Soit $\varepsilon>0$. On cherche $\eta>0$ tel que, pour tout $x\in\mathbb{R}_+$, si $|x-a|<\eta$ alors $\left|\sqrt{x}-\sqrt{a}\right|<\varepsilon$. On peut supposer $\varepsilon$ suffisamment
+petit pour que $\sqrt{a}-\varepsilon>0$. Pour tout $x\in\mathbb{R}_+$ tel que $x\geqslant a$, on a :
+\[
+\sqrt{x}-\sqrt{a}<\varepsilon\Longleftrightarrow x<\left(\varepsilon+\sqrt{a}\right)^2\Longleftrightarrow x-a<\left(\varepsilon+\sqrt{a}\right)^2-a=\varepsilon^2+2\varepsilon\sqrt{a}.
+\]
+Si $x<a$, on montre que :
+\[
+\sqrt{a}-\sqrt{x}<\varepsilon\Longleftrightarrow a-x<2\varepsilon\sqrt{a}-\varepsilon^2.
+\]
+Par suite, avec $\eta=\min\left\{2\varepsilon\sqrt{a}+\varepsilon^2,2\varepsilon\sqrt{a}-\varepsilon^2\right\}=2\varepsilon\sqrt{a}-\varepsilon^2$, qui est strictement positif, on répond au
+problème posé et on a bien : $\displaystyle\lim_{x\to a}\sqrt{x}=\sqrt{a}$ avec $a\in\mathbb{R}_+^*$.
+}
+\end{enumerate}
+}

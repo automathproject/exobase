@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.25, p. 725
+\uuid{B5Ix}
+\titre{Partie stable d'un groupe fini}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Groupe, sous-groupe}
+\theme{sous-groupe, groupe fini, translation, injection}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\texte{Soit $(G,*)$ un groupe de cardinal fini et $H\subset G$ une partie non vide de $G$ stable pour la loi $*$.}
+\question{Montrer que $H$ est un sous-groupe de $G$.}
+\reponse{
+Comme $H$ est non vide, il existe $a\in H$. Considérons alors la translation à gauche suivante :
+\[
+\gamma_a:\left\{\begin{array}{ccc}H & \longrightarrow & H\\ x & \longmapsto & a.x\end{array}\right.
+\]
+$\gamma_a$ est à valeurs dans $H$ car $H$ est stable. On vérifie facilement que $\gamma_a$ est injective (on peut simplifier à gauche dans un groupe). Or $\gamma_a:H\to H$ va d'un ensemble fini vers lui-même. On sait alors qu'une telle application injective est également surjective. Par conséquent, $a\in H$ possède un antécédent par $\gamma_a$ : il existe $b\in H$ tel que $\gamma_a(b)=a$ :
+\[
+a.b=a
+\]
+et alors on obtient que $b=e$ et donc $e\in H$.
+
+Soit ensuite $x\in H$. Comme $\gamma_x:H\to H$ est surjective, et que $e\in H$, $e$ possède un antécédent par $\gamma_x$ :
+\[
+\exists y\in H:\gamma_x(y)=e\text{ donc }x.y=e
+\]
+En multipliant à gauche par $x^{-1}$ (symétrique de $x$ dans $G$), on obtient que $y=x^{-1}$. Comme $y\in H$, $x^{-1}\in H$.
+}
+}

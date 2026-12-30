@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 5.30, p. 226
+\uuid{UE4b}
+\titre{Toute solution de y'' + p y = 0 avec p positive s'annule}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Equations différentielles linéaires}
+\theme{équation différentielle linéaire du second ordre, fonction concave, raisonnement par l'absurde}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.c, pcsi.techniques-calcul-primitives.c, ptsi.techniques-calcul-primitives.c}
+
+\contenu{
+\question{
+Soit $p:\mathbb{R}\to\mathbb{R}$ une fonction continue non nulle et positive. Montrer que toute solution de
+\[
+(E)\quad y''+p(x)y=0
+\]
+s'annule au moins une fois.
+}
+\reponse{
+Par l'absurde, supposons qu'une solution $y$ ne s'annule pas. Étant continue, elle garde un signe constant et, quitte à la
+remplacer par $-y$ qui est aussi solution, on peut supposer $y>0$. Alors $y''=-py\leqslant0$ donc $y'$ est décroissante.
+
+Si $y'(x_0)<0$ en un point $x_0$, alors pour $x\geqslant x_0$, $y'(x)\leqslant y'(x_0)$ donc
+$y(x)\leqslant y(x_0)+y'(x_0)(x-x_0)\xrightarrow[x\to+\infty]{}-\infty$, ce qui contredit $y>0$. Si $y'(x_0)>0$, on obtient de même
+$y(x)\leqslant y(x_0)+y'(x_0)(x-x_0)\xrightarrow[x\to-\infty]{}-\infty$ en intégrant sur $[x,x_0]$. Par conséquent $y'=0$, puis
+$py=-y''=0$ et comme $y>0$, $p=0$, ce qui est exclu.
+}
+}

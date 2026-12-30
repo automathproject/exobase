@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.90, p. 1006
+\uuid{7mY2}
+\titre{Matrice d'un projecteur dans une base adaptée}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Changement de base, matrice de passage}
+\theme{projecteur, noyau, image, changement de base}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.changements-bases.a, pcsi.matrices-applications-lineaires.c, ptsi.matrices-applications-lineaires.c, mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b, mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.d, ptsi.applications-lineaires.d}
+
+\contenu{
+\texte{Soit $E$ un $\mathbb{K}$-espace vectoriel muni d'une base $e=(e_1,e_2,e_3)$. On considère $f$ l'endomorphisme de $E$ dont la matrice dans la base $e$ est $A=\begin{pmatrix}3&-2&-4\\1&0&-2\\1&-1&-1\end{pmatrix}$.}
+\begin{enumerate}
+\item \question{Calculer $A^2$. Que peut-on en déduire au sujet de $f$ ?}
+\reponse{On vérifie facilement que $A^2=A$. On a alors $f^2=f$ et $f$ est donc un projecteur de $E$.}
+\item \question{Déterminer une base de $\operatorname{Im} f$ et de $\operatorname{Ker} f$.}
+\reponse{
+Soit $X=\begin{pmatrix}x\\y\\z\end{pmatrix}$. On a : $AX=0$ si et seulement si $\begin{cases}3x-2y-4z=0\\x-2z=0\\x-y-z=0\end{cases}$ c'est-à-dire si et seulement si $X\in\operatorname{Vect}\left(\begin{pmatrix}2\\1\\1\end{pmatrix}\right)$. On en déduit que $\operatorname{Ker} f=\operatorname{Vect}(\varepsilon_1)$ où $\varepsilon_1=2e_1+e_2+e_3$.
+
+Par ailleurs, posons $\varepsilon_2=f(e_1)=3e_1+e_2+e_3$ et $\varepsilon_3=f(e_2)=-2e_1-e_3$. Les vecteurs $\varepsilon_2$ et $\varepsilon_3$ sont dans $\operatorname{Im} f$ et sont non colinéaires. Ils forment donc une famille libre. En appliquant la formule du rang, on montre que $\dim\operatorname{Im} f=2$. Il s'ensuit que cette famille est une base de $\operatorname{Im} f$.
+}
+\item \question{Prouver de deux façons différentes que $\operatorname{Im} f$ et $\operatorname{Ker} f$ sont supplémentaires dans $E$.}
+\reponse{
+Comme $f$ est un projecteur, $\operatorname{Im} f$ et $\operatorname{Ker} f$ sont nécessairement supplémentaires dans $E$.
+
+On peut aussi remarquer que $\det\operatorname{Mat}_e(\varepsilon_2,\varepsilon_3,\varepsilon_1)=\begin{vmatrix}3&-2&2\\1&0&1\\1&-1&1\end{vmatrix}=1\neq0$ : la réunion d'une base de $\operatorname{Im} f$ et d'une base de $\operatorname{Ker} f$ est une base de $E$.
+}
+\item \question{Quelle est la matrice de $f$ relativement à une base adaptée à la supplémentarité de $\operatorname{Im} f$ et de $\operatorname{Ker} f$ ?}
+\reponse{Utilisant la question précédente, la famille $\varepsilon=(\varepsilon_2,\varepsilon_3,\varepsilon_1)$ est adaptée à la supplémentarité de $\operatorname{Im} f$ et de $\operatorname{Ker} f$. On obtient facilement : $\operatorname{Mat}_\varepsilon(f)=\begin{pmatrix}1&0&0\\0&1&0\\0&0&0\end{pmatrix}$.}
+\end{enumerate}
+}

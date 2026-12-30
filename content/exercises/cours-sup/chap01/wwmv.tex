@@ -1,0 +1,53 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 1.33, p. 54
+% Mise à jour : édition du 2 juillet 2013, exercice 1.34, p. 56
+\uuid{wwmv}
+\titre{Triangles rectangles isocèles construits sur deux côtés}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Géométrie}
+\theme{triangle rectangle isocèle, rotation, affixe, milieu}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-complexes.h, pcsi.nombres-complexes.h, ptsi.nombres-complexes.h}
+
+\contenu{
+\question{
+Soit $ABC$ un triangle direct. On construit à l'extérieur de ce triangle les triangles $ARC$ et $BSC$ isocèles et
+rectangles respectivement en $R$ et $S$. Si $T$ est le milieu de $[AB]$, montrer que $RST$ est rectangle et isocèle en
+$T$.
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\coordinate (A) at (-1,0);
+\coordinate (B) at (1,0);
+\coordinate (T) at (0,0);
+\coordinate (C) at (0.4,1.4);
+\coordinate (R) at (-1,1.4);
+\coordinate (S) at (1.4,1);
+\draw[very thick] (A) -- (B) -- (C) -- cycle;
+\draw (A) -- (R) -- (C) -- (S) -- (B);
+\draw[dashed] (T) -- (R) -- (S) -- cycle;
+\node[below] at (A) {$A$};
+\node[below] at (B) {$B$};
+\node[below] at (T) {$T$};
+\node[above] at (C) {$C$};
+\node[above] at (R) {$R$};
+\node[right] at (S) {$S$};
+\end{tikzpicture}
+\end{center}
+}
+\reponse{
+Quitte à effectuer une translation, une rotation et une homothétie, on peut supposer que l'affixe de $T$ est $0$, celle de $A$
+est $-1$ et celle de $B$, $1$. On note $c$, $r$, $s$ les affixes respectives de $C$, $R$ et $S$. Comme $ARC$ est isocèle et
+rectangle en $R$, $C$ est déduit de $A$ par une rotation de centre $R$ et d'angle $\pi/2$. Donc $c-r=i(-1-r)$. De même, $B$ est
+déduit de $C$ par une rotation de centre $S$ et d'angle $\pi/2$, donc $1-s=i(c-s)$. On déduit de ces deux relations que
+\[
+r=\frac{c+i}{1-i}\quad\text{et}\quad s=\frac{-1+ic}{i-1}.
+\]
+Il est alors clair que $is=r$, donc $R$ est l'image de $S$ par une rotation de centre $T$ et d'angle $\pi/2$. Autrement dit,
+$RST$ est rectangle et isocèle en $T$.
+}
+}

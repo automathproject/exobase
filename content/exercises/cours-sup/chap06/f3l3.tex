@@ -1,0 +1,77 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 6.21, p. 267
+\uuid{f3l3}
+\titre{Podaire d'un cercle : limaçon de Pascal}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Courbes planes}
+\sousChapitre{Courbes définies par une condition}
+\theme{courbe polaire, limaçon de Pascal, projection orthogonale, tangente au cercle, lieu géométrique}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{pt.fonctions-vectorielles-courbes.b, pt.fonctions-vectorielles-courbes.c}
+
+\contenu{
+\question{
+On considère le cercle
+\[
+\mathscr{C}:x^2+y^2=1
+\]
+et le point $A(-2,0)$. Déterminer le lieu des projections orthogonales de $A$ sur les tangentes au cercle.
+}
+\reponse{
+Un point du cercle a pour coordonnées $M(t)=(\cos t,\sin t)$ et la tangente en $M(t)$ a pour équation cartésienne
+\[
+T_t:\ \cos t\,x+\sin t\,y=1
+\]
+Le projeté orthogonal $P(t)=\left(x(t),y(t)\right)$ de $A$ sur $T_t$ vérifie $P(t)=A+\lambda\overrightarrow{OM(t)}$ et on trouve que
+\[
+\begin{cases}
+x(t) & =-2+(1+2\cos t)\cos t\\
+y(t) & =(1+2\cos t)\sin t
+\end{cases}
+\]
+En effectuant un changement de repère de centre $A$ ($X=x+2$, $Y=y$), puisque $t$ est l'angle entre $(Ox)$ et $(AP(t))$, on a une
+équation polaire de la courbe décrite par $P$ :
+\[
+\rho=1+2\cos\theta
+\]
+qu'on étudie.
+\begin{enumerate}
+\item \textbf{Domaine de définition.} La fonction $\rho$ est définie sur $\mathbb{R}$.
+\item \textbf{Restriction de l'intervalle d'étude.} La fonction $\rho$ est paire et $2\pi$-périodique. On travaillera sur
+$I=[0,\pi]$ et on déduira la partie manquante de la courbe par une symétrie d'axe $(Ox)$.
+\item \textbf{Variations.} Pour tout $\theta\in I$, $\rho'(\theta)=-2\sin\theta$. Donc $\rho'$ est négative sur $I$. On calcule
+facilement que le seul point de $I$ où $\rho$ s'annule est $2\pi/3$. La courbe présente un vecteur tangent orthoradial en $0$ et
+$\pi$.
+\[
+\begin{array}{|c|ccccc|}
+\hline
+\theta & 0 & & \frac{2\pi}{3} & & \pi\\
+\hline
+\rho'(\theta) & 0 & - & -\sqrt{3} & - & 0\\
+\hline
+\rho(\theta) & 3 & \searrow & 0 & \searrow & -1\\
+\hline
+\end{array}
+\]
+Remarquons que la courbe passe par le pôle quand $\theta=2\pi/3$.
+\item \textbf{Étude du point stationnaire.} La courbe ne présente pas de point stationnaire.
+\item \textbf{Étude des branches infinies.} La courbe ne présente pas de branche infinie.
+\item \textbf{Représentation graphique} (dans le repère de centre $A$) :
+\begin{center}
+\begin{tikzpicture}[>=latex,]
+\draw[->] (-1,0) -- (3.6,0);
+\draw[->] (0,-2.2) -- (0,2.2);
+\foreach \k in {1,2,3} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-2,-1,1,2} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick,domain=0:360,samples=200,smooth] plot ({(1+2*cos(\x))*cos(\x)},{(1+2*cos(\x))*sin(\x)});
+\draw[<->,blue,thick] (3,-0.6) -- (3,0.6);
+\draw[<->,blue,thick] (1,-0.6) -- (1,0.6);
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+C'est un limaçon de Pascal.
+}
+}

@@ -1,0 +1,74 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 7.26, p. 298
+\uuid{Abyd}
+\titre{Réduction d'une conique : ellipse par translation et rotation}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Conique}
+\sousChapitre{Ellipse}
+\theme{conique, ellipse, changement de repère, rotation, excentricité}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{pt.courbes-implicites-plan.b}
+
+\contenu{
+\question{
+On considère dans le repère canonique la courbe d'équation
+\[
+25x^2-14xy+25y^2+64x-64y-224=0
+\]
+Déterminer sa nature, puis tracer cette courbe en précisant le centre et l'excentricité.
+}
+\reponse{
+On calcule le discriminant $\Delta=25^2-7^2>0$. La courbe est une ellipse ou alors réduite à un point ou vide. Par un changement d'origine du
+repère défini par les formules
+\[
+\begin{cases}
+x & =X+\alpha\\
+y & =Y+\beta
+\end{cases}
+\]
+pour éliminer les termes en $x$ et $y$, on choisit $\alpha$ et $\beta$ avec
+\[
+\begin{cases}
+25\alpha-7\beta & =-32\\
+-7\alpha+25\beta & =32
+\end{cases}
+\]
+c'est-à-dire $\alpha=-1$ et $\beta=1$. L'origine du nouveau repère est $\Omega(-1,1)$ et dans ce nouveau repère l'équation devient
+\[
+25X^2-14XY+25Y^2=288
+\]
+On effectue ensuite une rotation des axes d'angle $\theta$ définie par les formules de changement de repère
+\[
+\begin{cases}
+X & =\cos\theta\,u-\sin\theta\,v\\
+Y & =\sin\theta\,u+\cos\theta\,v
+\end{cases}
+\]
+et pour annuler le terme en $uv$, on choisit $\cos(2\theta)=0$, c'est-à-dire $\theta=\pi/4$. L'équation devient alors dans ce nouveau repère
+\[
+\frac{u^2}{4^2}+\frac{v^2}{3^2}=1
+\]
+C'est une ellipse de centre $\Omega$ et d'excentricité $e=\dfrac{\sqrt{4^2-3^2}}{4}=\dfrac{\sqrt{7}}{4}$. On trace sans peine cette ellipse.
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=0.6]
+\draw[->] (-7,0) -- (6,0);
+\draw[->] (0,-6) -- (0,7);
+\foreach \k in {-6,-5,-4,-3,-2,-1,1,2,3,4,5} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-5,-4,-3,-2,-1,1,2,3,4,5,6} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\begin{scope}[shift={(-1,1)},rotate=45]
+\draw[red,thick] (0,0) ellipse (4 and 3);
+\draw[dashdotted] (-7.5,0) -- (7.5,0);
+\draw[dashdotted] (0,-5) -- (0,5);
+\draw[blue] (6.0474,-4) -- (6.0474,4);
+\draw[blue] (-6.0474,-4) -- (-6.0474,4);
+\fill (2.6458,0) circle (1.5pt);
+\fill (-2.6458,0) circle (1.5pt);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+}
+}

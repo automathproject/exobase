@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.34, p. 381
+\uuid{x3OS}
+\titre{Convergence de la moyenne des inverses}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{théorème de la limite monotone, série harmonique, suite décroissante}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d}
+
+\contenu{
+\question{
+En utilisant le théorème de la limite monotone, prouver la convergence de la suite de terme général
+\[
+u_n=\sum_{k=1}^n\frac{1}{kn}
+\]
+}
+\reponse{
+Soit $n\in\mathbb{N}^*$. On a :
+\[
+\begin{aligned}
+u_{n+1}-u_n & =\frac{1}{n+1}+\frac{1}{2(n+1)}+\ldots+\frac{1}{(n+1)(n+1)}-\left(\frac{1}{n}+\frac{1}{2n}+\ldots+\frac{1}{n\cdot n}\right)\\
+& =\left(\frac{1}{n+1}-\frac{1}{n}\right)\left(1+\frac{1}{2}+\ldots+\frac{1}{n}\right)+\frac{1}{(n+1)^2}\\
+& =\left(1+\frac{1}{2}+\ldots+\frac{1}{n}\right)\frac{-1}{n(n+1)}+\frac{1}{(n+1)^2}\\
+& \leqslant-\frac{1}{n(n+1)}+\frac{1}{(n+1)^2}\\
+& =-\frac{1}{n(n+1)^2}\\
+& \leqslant0
+\end{aligned}
+\]
+car $1+\dfrac{1}{2}+\ldots+\dfrac{1}{n}\geqslant1$. Donc $(u_n)$ est décroissante. Elle est minorée par $0$ et donc elle converge d'après le théorème de la limite
+monotone.
+}
+}

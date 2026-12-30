@@ -1,0 +1,43 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.51, p. 987
+% Mise à jour : édition du 2 juillet 2013, exercice 25.52, p. 1021
+\uuid{GZBR}
+\titre{Puissances de la matrice remplie de 1}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{puissances d'une matrice, formule du binôme, matrice inversible}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.a, mpsi-mp2i.calcul-matriciel-systemes.e, pcsi.calcul-matriciel-systemes-lineaires.a, pcsi.calcul-matriciel-systemes-lineaires.d, ptsi.calcul-matriciel-systemes-lineaires.a, ptsi.calcul-matriciel-systemes-lineaires.d}
+
+\contenu{
+\texte{On considère la matrice $J\in\mathcal{M}_n(\mathbb{R})$ remplie de $1$ :
+\[
+J=\begin{pmatrix}1&\dots&1\\\vdots&&\vdots\\1&\dots&1\end{pmatrix}
+\]
+}
+\begin{enumerate}
+\item \question{Calculer $J^2$ puis pour $k\in\mathbb{N}$, $J^k$.}
+\reponse{$J^2=nJ$ puis par récurrence, pour $k\geqslant1$, $J^k=n^{k-1}J$, et $J^0=I_n$.}
+\item \question{$J$ est-elle inversible ?}
+\reponse{Puisque $J^2=nJ$, il vient que $J(J-nI)=0$ et alors si $J$ était inversible, en multipliant à gauche par $J^{-1}$, on aurait $J=nI$ ce qui est faux pour $n\geqslant2$. Si $n=1$, $J=\begin{pmatrix}1\end{pmatrix}$ est inversible. Remarque : la matrice $J$ est visiblement de rang $1$.}
+\item \question{On considère la matrice
+\[
+A=\begin{pmatrix}1&-1&-1\\-1&1&-1\\-1&-1&1\end{pmatrix}
+\]
+Calculer les puissances successives de $A$.}
+\reponse{
+Ici, $J$ est d'ordre $3$. Écrivons $A=2I-J$ et en utilisant le binôme ($I$ et $J$ commutent), on trouve pour $n\geqslant1$ que
+\[
+A^n=\sum_{k=0}^n\binom{n}{k}2^{n-k}(-1)^kJ^k=2^nI+\left(\sum_{k=1}^n\binom{n}{k}2^{n-k}(-1)^k3^{k-1}\right)J
+\]
+Mais $\displaystyle\sum_{k=1}^n\binom{n}{k}2^{n-k}(-1)^k3^{k-1}=\frac13\left(\sum_{k=0}^n\binom{n}{k}2^{n-k}(-3)^k-2^n\right)=\frac{(-1)^n-2^n}{3}$. Et finalement,
+\[
+A^n=2^nI+\frac{(-1)^n-2^n}{3}J.
+\]
+}
+\end{enumerate}
+}

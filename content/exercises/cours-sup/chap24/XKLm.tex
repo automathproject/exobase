@@ -1,0 +1,20 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.81, p. 922
+\uuid{XKLm}
+\titre{Décomposition en produit d'un automorphisme et d'un projecteur}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Morphismes particuliers}
+\theme{endomorphisme, automorphisme, projecteur, base}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.applications-lineaires.c, mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.c, pcsi.applications-lineaires.d, ptsi.applications-lineaires.c, ptsi.applications-lineaires.d}
+
+\contenu{
+\question{On considère un $\mathbb{K}$-espace vectoriel $E$ de dimension finie $n$ et un endomorphisme $u\in\mathcal{L}(E)$. Montrer qu'il existe un automorphisme $v\in\mathrm{GL}(E)$ et un projecteur $p\in\mathcal{L}(E)$ tels que $u=v\circ p$.}
+\reponse{
+Si $u$ est inversible, il suffit de prendre $v=u$ et $p=\mathrm{id}_E$. Sinon, notons $r=\dim\operatorname{Ker} u$. D'après la formule du rang, on a $n-r=\dim(\operatorname{Im} u)$. Considérons une base $(e_1,\dots,e_r)$ de $\operatorname{Ker} u$ et complétons-la en une base $e=(e_1,\dots,e_r,e_{r+1},\dots,e_n)$ de $E$. Posons $f_{r+1}=u(e_{r+1})$, …, $f_n=u(e_n)$. On vérifie que cette famille est libre. Soient $\alpha_{r+1},\dots,\alpha_n\in\mathbb{K}$ tels que $\alpha_{r+1}f_{r+1}+\dots+\alpha_nf_n=0$ alors $u(\alpha_{r+1}e_{r+1}+\dots+\alpha_ne_n)=0$ et $\alpha_{r+1}e_{r+1}+\dots+\alpha_ne_n\in\operatorname{Vect}(e_{r+1},\dots,e_n)\cap\operatorname{Ker} u=\{0\}$. Donc $\alpha_{r+1}e_{r+1}+\dots+\alpha_ne_n=0$ mais comme $(e_{r+1},\dots,e_n)$ est libre, $\alpha_{r+1}=\dots=\alpha_n=0$. On complète alors cette famille en une base $f=(f_1,\dots,f_r,f_{r+1},\dots,f_n)$ de $E$. Définissons alors $p$ le projecteur sur $\operatorname{Vect}(e_{r+1},\dots,e_n)$ donné par $p(e_i)=0$ si $i\in\llbracket1,r\rrbracket$ et $p(e_i)=e_i$ si $i\in\llbracket r+1,n\rrbracket$. Définissons aussi l'application linéaire $v$ par $v(e_i)=f_i$ pour tout $i\in\llbracket1,n\rrbracket$. Comme $v$ envoie une base de $E$ sur une base de $E$, $v$ est inversible. On vérifie facilement en calculant l'image des vecteurs de la base $e$ que $v\circ p=u$.
+}
+}

@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.85, p. 407
+\uuid{BufA}
+\titre{Suite des solutions de l'équation x exp(x) = n}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Autre}
+\theme{suite implicite, bijection réciproque, limite}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c}
+
+\contenu{
+\texte{Pour tout $n\in\mathbb{N}$ on considère l'équation $(E_n):\quad xe^x=n$ d'inconnue $x\in\mathbb{R}_+$.}
+\begin{enumerate}
+\item \question{Montrer que, pour tout $n\in\mathbb{N}$, $(E_n)$ admet une et une seule solution dans $\mathbb{R}_+$. On la notera $x_n$.}
+\reponse{
+Posons $\theta:\left\{\begin{array}{ccc}\mathbb{R}_+ & \longrightarrow & \mathbb{R}\\ x & \longmapsto & xe^x\end{array}\right.$. La fonction $\theta$ est dérivable sur $\mathbb{R}_+$ et si $x\in\mathbb{R}_+$, $\theta'(x)=(x+1)e^x$. On en déduit que $\theta'$ est
+strictement positive sur $\mathbb{R}_+$ et que $\theta$ est strictement croissante sur $\mathbb{R}_+$. Comme $\theta$ est continue, $\theta(0)=0$ et $\theta(x)\xrightarrow[x\to+\infty]{}+\infty$, on
+peut alors affirmer que $\theta$ réalise une bijection de $\mathbb{R}_+$ sur $\mathbb{R}_+$. Pour tout $n\in\mathbb{N}$, il existe donc un unique réel positif noté $x_n$ tel que
+$\theta(x_n)=n$. Ce réel est donné par : $x_n=\theta^{-1}(n)$.
+}
+
+\item \question{Déterminer la limite de $(x_n)$.}
+\reponse{
+Comme $\theta(x)\xrightarrow[x\to+\infty]{}+\infty$, on a $\theta^{-1}(x)\xrightarrow[x\to+\infty]{}+\infty$. En appliquant le théorème de composition d'une suite par une fonction on obtient :
+$\displaystyle\lim_{n\to+\infty}x_n=\lim_{n\to+\infty}\theta^{-1}(n)=+\infty$.
+}
+\end{enumerate}
+}

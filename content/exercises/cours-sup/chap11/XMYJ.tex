@@ -1,0 +1,50 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.7, p. 437
+\uuid{XMYJ}
+\titre{Calculs de limites de fonctions (5)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Limite de fonctions}
+\theme{limite de fonction, croissances comparées, taux d'accroissement, arc cosinus}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a}
+
+\contenu{
+\texte{Déterminer les limites suivantes :}
+\begin{enumerate}
+\item \question{$\displaystyle\lim_{x\to+\infty}\frac{x^{\ln x}}{(\ln x)^x}$}
+\reponse{
+\[
+\frac{x^{\ln x}}{(\ln x)^x}=\frac{e^{(\ln x)^2}}{e^{x\ln\ln x}}=e^{\ln^2x-x\ln\ln x}=e^{x\left(\frac{\ln^2x}{x}-\ln\ln x\right)}
+\]
+mais $\dfrac{\ln^2x}{x}\xrightarrow[x\to+\infty]{}0$ et $\ln\ln x\xrightarrow[x\to+\infty]{}+\infty$ donc $\dfrac{x^{\ln x}}{(\ln x)^x}\xrightarrow[x\to+\infty]{}\boxed{0}$ par opérations sur les limites.
+}
+
+\item \question{$\displaystyle\lim_{x\to+\infty}\frac{\sqrt{x}}{\sqrt{x+\sqrt{x+\sqrt{x}}}}$}
+\reponse{
+$\dfrac{\sqrt{x}}{\sqrt{x+\sqrt{x+\sqrt{x}}}}=\dfrac{\sqrt{x}}{\sqrt{x}}\,\dfrac{1}{\sqrt{1+\sqrt{\frac{1}{x}+\sqrt{\frac{1}{x^3}}}}}\xrightarrow[x\to+\infty]{}\boxed{1}$
+}
+
+\item \question{$\displaystyle\lim_{x\to0^+}\left(1+\sin^2\frac{1}{x}\right)\ln x$}
+\reponse{
+Pour $x\in\left]0,1\right[$, $\ln x<0$ et $1+\sin^2\dfrac{1}{x}\geqslant1$ donc $\left(1+\sin^2\dfrac{1}{x}\right)\ln x\leqslant\ln x$. Par comparaison,
+$\displaystyle\lim_{x\to0^+}\left(1+\sin^2\frac{1}{x}\right)\ln x=\boxed{-\infty}$.
+}
+
+\item \question{$\displaystyle\lim_{x\to0}x\sin\left(\frac{1}{x}\right)$}
+\reponse{$\left|x\sin\left(\dfrac{1}{x}\right)\right|\leqslant|x|$ donc par application du théorème des gendarmes $\displaystyle\lim_{x\to0}x\sin\left(\frac{1}{x}\right)=\boxed{0}$.}
+
+\item \question{$\displaystyle\lim_{x\to0}\frac{\sin(3x)}{x}$}
+\reponse{En posant $X=3x$, $\dfrac{\sin(3x)}{x}=3\,\dfrac{\sin X}{X}\xrightarrow[X\to0]{}3$ car $\dfrac{\sin X}{X}\xrightarrow[X\to0]{}1$. Donc $\displaystyle\lim_{x\to0}\frac{\sin(3x)}{x}=\boxed{3}$.}
+
+\item \question{$\displaystyle\lim_{x\to0}\frac{x}{\arccos x-\frac{\pi}{2}}$}
+\reponse{
+Comme $x\longmapsto\dfrac{\arccos x-\frac{\pi}{2}}{x}$ est le taux d'accroissement de $\arccos$ en $x=0$, cette fonction étant dérivable en $0$, on a :
+$\dfrac{\arccos x-\frac{\pi}{2}}{x}\xrightarrow[x\to0]{}-1$ donc $\displaystyle\lim_{x\to0}\frac{x}{\arccos x-\frac{\pi}{2}}=\boxed{-1}$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.28, p. 726
+\uuid{JYez}
+\titre{Loi racine n-ième de la somme des puissances n-ièmes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Groupe, sous-groupe}
+\theme{groupe, isomorphisme de groupes, transport de structure}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\texte{Soit $n\in\mathbb{N}$, $n\geqslant3$. Sur $\mathbb{R}$, on définit la loi de composition interne $\star$ par :
+\[
+\forall(x,y)\in\mathbb{R}^2,\quad x\star y=\left(x^n+y^n\right)^{\frac{1}{n}}
+\]
+}
+\question{À quelle condition sur $n$ $(\mathbb{R},\star)$ est-il un groupe ? Montrer que, dans ce cas, il est isomorphe à $(\mathbb{R},+)$.}
+\reponse{
+La loi est interne : on considère que $x^{1/n}\geqslant0$ est défini pour $x\geqslant0$ si $n$ est pair, et que $x^{1/n}$ est défini pour tout réel $x$ si $n$ est impair ; dans tous les cas $\left(x^{1/n}\right)^n=x$. On a $(x\star y)\star z=\left(x^n+y^n\right)^{\frac{1}{n}}\star z=\left(x^n+y^n+z^n\right)^{\frac{1}{n}}$ et la loi $\star$ est associative.
+
+Si $n$ est pair, $x\star y\geqslant0$ pour tout $(x,y)\in\mathbb{R}^2$. Il n'existe donc pas de réel $e$ tel que $(-1)\star e=-1$ : la loi $\star$ n'a pas d'élément neutre et $(\mathbb{R},\star)$ n'est pas un groupe.
+
+Si $n$ est impair, l'application $\varphi:x\longmapsto x^n$ est une bijection de $\mathbb{R}$ sur $\mathbb{R}$ et $\varphi(x\star y)=x^n+y^n=\varphi(x)+\varphi(y)$. Donc $x\star y=\varphi^{-1}\left(\varphi(x)+\varphi(y)\right)$ : par transport de structure, $(\mathbb{R},\star)$ est un groupe, d'élément neutre $0$, dans lequel $x$ et $-x$ sont inverses, et $\varphi$ est un isomorphisme de $(\mathbb{R},\star)$ sur $(\mathbb{R},+)$.
+
+Finalement, $(\mathbb{R},\star)$ est un groupe si et seulement si $n$ est impair.
+}
+}

@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.113, p. 1014
+\uuid{fyH9}
+\titre{Système linéaire à paramètre et second membre quelconque (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Système linéaire, rang}
+\theme{système linéaire, paramètre, système de Cramer, rang}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.c, mpsi-mp2i.matrices-applications-lineaires.c, pcsi.calcul-matriciel-systemes-lineaires.c, ptsi.calcul-matriciel-systemes-lineaires.c, pcsi.matrices-applications-lineaires.d, ptsi.matrices-applications-lineaires.d}
+
+\contenu{
+\question{Déterminer suivant les valeurs des réels $m,a,b,c$ les solutions du système :
+\[
+\begin{cases}x-y-mz=a\\x+2y+z=b\\x+y-z=c\end{cases}
+\]
+}
+\reponse{
+La matrice de ce système linéaire est $A=\begin{pmatrix}1&-1&-m\\1&2&1\\1&1&-1\end{pmatrix}$ et $\operatorname{rg}(A)=\begin{cases}2&\text{si }m=5\\3&\text{sinon}\end{cases}$.
+\begin{itemize}
+\item Si $m=5$ le système devient : $\begin{cases}x-y-5z=a\\x+2y+z=b\\x+y-z=c\end{cases}$ qui est équivalent à : $\begin{cases}x-y-5z=a\\y+2z=\dfrac{b-a}{3}\\y+2z=\dfrac{c-a}{2}\end{cases}$. Il n'est compatible que si $\dfrac{b-a}{3}=\dfrac{c-a}{2}$, c'est-à-dire $a+2b-3c=0$. Dans ce cas, l'ensemble de ses solutions est : $\left(\dfrac{a+c}{2},\dfrac{c-a}{2},0\right)+\operatorname{Vect}((3,-2,1))$.
+\item Le système est de Cramer si $m\neq5$. Il admet une et une seule solution donnée par :
+\[
+\left(-\frac{3a+(m+1)b+(1-2m)c}{m-5},\frac{2a+(m-1)b-(m+1)c}{m-5},-\frac{a+2b-3c}{m-5}\right)
+\]
+\end{itemize}
+}
+}

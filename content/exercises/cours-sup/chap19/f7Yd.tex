@@ -1,0 +1,69 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.50, p. 732
+\uuid{f7Yd}
+\titre{Anneaux réguliers}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Anneau}
+\theme{anneau régulier, corps, centre d'un anneau, théorème chinois}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.structures-algebriques.c}
+
+\contenu{
+\texte{Soit un anneau $(A,+,\times)$ non réduit à $\{0\}$. On dit qu'il est régulier lorsque
+\[
+\forall u\in A,\ \exists x\in A:u=uxu
+\]
+On définit le centre $Z(A)$ de l'anneau $A$ par
+\[
+Z(A)=\left\{x\in A\mid\forall a\in A,\ ax=xa\right\}
+\]
+}
+\begin{enumerate}
+\item \question{Si l'anneau $A$ est intègre, montrer que $A$ est régulier si et seulement si $A$ est un corps.}
+\reponse{
+Supposons que $A$ est un corps. Soit $u\in A$. Si $u=0$, il suffit de prendre $x=0$. Si $u\neq0$, $u$ est inversible. Posons alors $x=u^{-1}$. On a bien $u=uxu$.
+
+Réciproquement, supposons $A$ régulier. Soit $u\in A$, tel que $u\neq0$. Comme $A$ est régulier, $\exists x\in A$ tel que $u=uxu$, c'est-à-dire $u(1-xu)=0$. L'anneau étant intègre, il vient que $xu=1$. De même, on a $(1-ux)u=0$ et donc $ux=1$. Par conséquent, $u$ est inversible avec $u^{-1}=x$.
+}
+
+\item \question{Montrer que $Z(A)$ est un sous-anneau de $A$.}
+\reponse{
+On vérifie facilement que $Z(A)$ est stable pour $+$, $\times$ et par passage à l'opposé, et qu'il contient $0$ et $1$.
+}
+
+\item \question{On suppose dans cette question et les deux suivantes que $A$ est un anneau régulier. Soit $u\in Z(A)$ et $x\in A$ tel que $u=uxu$. On pose $y=xux$. Calculer pour $a\in A$, $uxa(1-ux)$ et $(1-ux)aux$ et en déduire que $ux\in Z(A)$.}
+\reponse{
+Comme $u\in Z(A)$, $uxa(1-ux)=xau(1-ux)=xau-xauux=xau-xa(uxu)=xau-xau=0$. De même, $(1-ux)aux=(1-ux)uax=uax-(uxu)ax=uax-uax=0$. Donc $uxa(1-ux)=(1-ux)aux$ et en développant, $uxa-uxaux=aux-uxaux$ ce qui donne $(ux)a=a(ux)$. On a donc montré que $(ux)\in Z(A)$.
+}
+
+\item \question{Montrer que $y=xux\in Z(A)$.}
+\reponse{
+Soit $a\in A$. Calculons, en utilisant tour à tour que $u\in Z(A)$ et que $ux\in Z(A)$,
+\[
+(xux)a=(ux)(xa)=(xa)(ux)=(xu)(ax)=(ux)(ax)=(ax)(ux)=a(xux).
+\]
+}
+
+\item \question{Montrer que si $A$ est un anneau régulier, son centre $Z(A)$ est également un anneau régulier.}
+\reponse{
+Soit $u\in Z(A)$. Posons $y=xux$. On a vu que $y\in Z(A)$ et alors $uyu=u(xux)u=(uxu)xu=uxu=u$.
+}
+
+\item \question{Montrer que si $n\in\mathbb{N}$, $n\geqslant2$, l'anneau $\mathbb{Z}/n\mathbb{Z}$ est régulier si et seulement si $n$ n'a pas de facteur carré (théorème chinois).}
+\reponse{
+Soit $p$ un nombre premier tel que $p^2$ divise $n$. Pour $u=p$ l'équation $pxp-p\equiv0\pmod n$ donne $p^2x-p=kp^2$ pour un certain $k\in\mathbb{Z}$ donc $px-kp=1$ ce qui est impossible. Donc $\mathbb{Z}/n\mathbb{Z}$ n'est pas régulier.
+
+Sinon $n$ est sans facteur carré, $n=p_1\cdots p_m$, les $p_i$ premiers distincts deux à deux. Comme $\mathbb{Z}/p_i\mathbb{Z}$ est un corps, il est aussi un anneau régulier. En particulier $\forall u\in\mathbb{Z}$, l'équation $ux_iu-u\equiv0\pmod{p_i}$ admet au moins une solution $x_i$ modulo $p_i$. D'après le théorème chinois, il existe $x\in\mathbb{Z}$, défini modulo $n$ et vérifiant $x\equiv x_i\pmod{p_i}$ pour tout $i$. Un tel $x$ est solution de $uxu-u\equiv0\pmod{p_i}$ pour tous les $i$ donc de $uxu-u\equiv0\pmod n$, ce qu'il fallait vérifier.
+}
+
+\item \question{Montrer que si $E$ est un $\mathbb{K}$-espace vectoriel de dimension finie, l'anneau $\mathcal{L}(E)$ est régulier.}
+\reponse{
+Soit $u\in\mathcal{L}(E)$. On choisit une base $\left(e_1,\dots,e_n\right)$ de $E$. Les $u\left(e_k\right)$ appartiennent à l'image de $u$. On considère une base $\left(f_1,\dots,f_r\right)$ de $\operatorname{Im} u$ que l'on complète en une base $\left(f_1,\dots,f_n\right)$ de $E$. On a $f_k=u\left(x_k\right)$ pour $1\leqslant k\leqslant r$. On définit $x\in\mathcal{L}(E)$ en posant $x\left(f_k\right)=x_k$ pour $1\leqslant k\leqslant r$ et $x\left(f_k\right)=0$ par exemple pour $k>r$. On a alors $u\left(x\left(f_k\right)\right)=u\left(x_k\right)=f_k$ pour $1\leqslant k\leqslant r$. Donc pour tout $v\in\operatorname{Im} u$, $u(x(v))=v$. A fortiori pour $v=u\left(e_k\right)$, $1\leqslant k\leqslant n$ et donc $uxu=u$.
+}
+\end{enumerate}
+}

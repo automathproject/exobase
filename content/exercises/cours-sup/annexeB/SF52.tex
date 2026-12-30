@@ -1,0 +1,39 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice B2.14, p. 1204
+\uuid{SF52}
+\titre{Déterminant d'une matrice compagnon}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{déterminant, matrice compagnon, développement selon une colonne}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b}
+
+\contenu{
+\question{Soit $n\geqslant2$, $a_0,a_1,\dots,a_{n-1}\in\mathbb{C}$ et soit $x\in\mathbb{C}$. Calculer
+\[
+D(x)=\begin{vmatrix}-x&0&\dots&0&-a_0\\1&-x&\ddots&\vdots&-a_1\\0&1&\ddots&0&-a_2\\\vdots&\ddots&\ddots&-x&\vdots\\0&\dots&0&1&-a_{n-1}-x\end{vmatrix}
+\]}
+\reponse{
+On développe par rapport à la dernière colonne. Pour $0\leqslant k\leqslant n-1$, le coefficient de la ligne $k+1$ est affecté du signe $(-1)^{n+k+1}$ et le mineur correspondant, obtenu en supprimant la ligne $k+1$ et la dernière colonne, est un déterminant triangulaire par blocs
+\[
+\Delta_k=\begin{vmatrix}T_k&0\\0&U_k\end{vmatrix}
+\]
+où $T_k$, d'ordre $k$, est triangulaire inférieure avec des $-x$ sur la diagonale et $U_k$, d'ordre $n-1-k$, est triangulaire supérieure avec des $1$ sur la diagonale. Donc $\Delta_k=(-x)^k$ et
+\[
+D(x)=\sum_{k=0}^{n-2}(-1)^{n+k+1}\times(-a_k)\times(-x)^k+(-1)^{2n}\times(-a_{n-1}-x)\times(-x)^{n-1}
+\]
+Puis, en effectuant les calculs,
+\[
+D(x)=\sum_{k=0}^{n-2}(-1)^na_kx^k+(-1)^n(a_{n-1}+x)x^{n-1}
+\]
+c'est-à-dire
+\[
+\boxed{D(x)=(-1)^n\left(a_0+a_1x+\dots+a_{n-1}x^{n-1}+x^n\right)}
+\]
+}
+}

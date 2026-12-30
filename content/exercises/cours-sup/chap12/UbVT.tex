@@ -1,0 +1,57 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.70, p. 510
+\uuid{UbVT}
+\titre{Équation fonctionnelle f(f(x)) = x/2 + 3}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Autre}
+\theme{équation fonctionnelle, dérivée, suite arithmético-géométrique, fonction affine}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a}
+
+\contenu{
+\texte{
+Soit $f:\mathbb{R}\to\mathbb{R}$ une fonction de classe $\mathcal{C}^1$. On suppose que :
+\[
+\forall x\in\mathbb{R},\quad f\circ f(x)=\frac{x}{2}+3\quad(\star).
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que : $\forall x\in\mathbb{R}$, $f\left(\dfrac{x}{2}+3\right)=\dfrac{f(x)}{2}+3$.}
+\reponse{
+Soit $x\in\mathbb{R}$. En appliquant $f$ à $(\star)$, on trouve que $f\left(f\circ f(x)\right)=f\left(\dfrac{x}{2}+3\right)$ et comme $f\circ(f\circ f)=(f\circ f)\circ f$, en utilisant
+l'expression de $f\circ f$ donnée par $(\star)$, on obtient que $\dfrac{f(x)}{2}+3=f\left(\dfrac{x}{2}+3\right)$.
+}
+
+\item \question{Montrer que la fonction $f'$ est constante.}
+\reponse{
+Soit $x\in\mathbb{R}$. En dérivant l'égalité précédente, on obtient que
+\[
+\frac{f'(x)}{2}=\frac{1}{2}f'\left(\frac{x}{2}+3\right).
+\]
+On définit alors une suite $(u_n)$ par
+\[
+\begin{cases}u_0=x\\\forall n\in\mathbb{N},\ u_{n+1}=\dfrac{u_n}{2}+3\end{cases}
+\]
+Cette suite est arithmético-géométrique donc
+\[
+\forall n\in\mathbb{N},\quad u_n=6+\frac{1}{2^n}(x-6)\xrightarrow[n\to+\infty]{}6
+\]
+D'après l'égalité précédente, la suite $\left(f'(u_n)\right)$ est constante, égale à $f'(x)$. Comme $f'$ est continue au point $6$, on obtient que $f'(u_n)\xrightarrow[n\to+\infty]{}f'(6)$ et que
+finalement $f'(x)=f'(6)$. Par conséquent, $f'$ est constante.
+}
+
+\item \question{Trouver les fonctions $f$ vérifiant la relation $(\star)$.}
+\reponse{
+Comme $f'$ est constante, il existe $(a,b)\in\mathbb{R}^2$ tels que
+\[
+\forall x\in\mathbb{R},\ f(x)=ax+b
+\]
+Cherchons les réels $a,b$ tels que $f$ vérifie $(\star)$ : $f\circ f(x)=a^2x+ab+b$ donc il faut et il suffit que $a^2=\dfrac{1}{2}$ et $(a+1)b=3$. Après calculs, on trouve
+$\boxed{a=\dfrac{\sqrt{2}}{2},\ b=6-3\sqrt{2}}$ ou alors $\boxed{a=-\dfrac{\sqrt{2}}{2},\ b=6+3\sqrt{2}}$.
+}
+\end{enumerate}
+}

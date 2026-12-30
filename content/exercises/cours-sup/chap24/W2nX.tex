@@ -1,0 +1,27 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.50, p. 912
+\uuid{W2nX}
+\titre{Intersection de deux hyperplans distincts}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Dimension}
+\theme{hyperplan, formule de Grassmann, forme linéaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.e, pcsi.applications-lineaires.f, mpsi-mp2i.dimension-finie.c, pcsi.dimension-finie.c, ptsi.dimension-finie.c}
+
+\contenu{
+\question{Soit $E$ un $\mathbb{K}$-espace vectoriel de dimension finie $n$ et deux hyperplans $H_1,H_2$ distincts de $E$. Calculer $\dim(H_1\cap H_2)$.}
+\reponse{
+Calculons tout d'abord $\dim(H_1+H_2)$. Remarquons que $H_1+H_2$ est un sous-espace vectoriel de $E$ qui contient $H_1$. On a donc $\dim(H_1+H_2)=n$ ou $\dim(H_1+H_2)=n-1$. Si $\dim(H_1+H_2)=n-1$ alors, comme $\dim H_1=\dim H_2=n-1$ et que $H_1\subset H_1+H_2$, $H_2\subset H_1+H_2$ alors $H_1=H_1+H_2=H_2$ ce qui contredit le fait que $H_1$ et $H_2$ sont distincts. Donc $\dim(H_1+H_2)=\dim E=n$. La formule de Grassmann amène $\dim H_1+\dim H_2=\dim(H_1+H_2)+\dim(H_1\cap H_2)$ et donc $\dim(H_1\cap H_2)=2n-2-n=n-2$.
+
+On peut aussi raisonner avec des formes linéaires. Comme $H_2$ est un hyperplan de $E$, il existe une forme linéaire sur $E$, $\varphi\in E^*$ non nulle telle que $H_2=\operatorname{Ker}\varphi$. Considérons la restriction $\widetilde{\varphi}$ de la forme linéaire $\varphi$ au sous-espace $H_1$. Il est clair que $\widetilde{\varphi}$ est une forme linéaire de $H_1$ : $\widetilde{\varphi}\in H_1^*$.
+\begin{itemize}
+\item $\widetilde{\varphi}\neq0_{H_1^*}$ : par l'absurde, si $\widetilde{\varphi}=0$, on aurait $\forall x\in H_1$, $\widetilde{\varphi}(x)=\varphi(x)=0_\mathbb{K}$ et donc on aurait $H_1\subset H_2$. Mais puisque $\dim H_1=\dim H_2=n-1$, on aurait $H_1=H_2$ ce qui est faux d'après l'énoncé ;
+\item $H_1\cap H_2=\operatorname{Ker}\widetilde{\varphi}$ : si $x\in H_1\cap H_2$, $\widetilde{\varphi}(x)=\varphi(x)=0_\mathbb{K}$ ; si $x\in\operatorname{Ker}\widetilde{\varphi}$, $x\in H_1$ et $\widetilde{\varphi}(x)=\varphi(x)=0_\mathbb{K}$ et donc $x\in H_1\cap H_2$.
+\end{itemize}
+Nous avons donc montré que $H_1\cap H_2$ est un hyperplan de l'espace $H_1$ et puisque $\dim H_1=n-1$, il vient que $\dim(H_1\cap H_2)=n-2$.
+}
+}

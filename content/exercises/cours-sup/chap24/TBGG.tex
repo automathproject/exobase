@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.66, p. 917
+\uuid{TBGG}
+\titre{Isomorphisme d'interpolation avec dérivées}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{isomorphisme, polynômes, interpolation, racine multiple}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.d, ptsi.applications-lineaires.d, mpsi-mp2i.applications-lineaires.a, pcsi.applications-lineaires.a, ptsi.applications-lineaires.a}
+
+\contenu{
+\texte{On définit l'application
+\[
+\varphi:\left\{\begin{array}{ccc}\mathbb{R}_3[X] & \longrightarrow & \mathbb{R}^4\\ P & \longmapsto & (P(0),P'(1),P''(1),P''(2))\end{array}\right.
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $\varphi$ est un isomorphisme.}
+\reponse{
+Il est clair que $\varphi$ est linéaire. Montrons que $\operatorname{Ker}\varphi=\{0\}$. Soit $P\in\mathbb{R}_3[X]$ tel que $\varphi(P)=0$. Considérons $H=P-P(1)$. Comme $H(1)=H'(1)=H''(1)=0$, il vient que $1$ est racine d'ordre au moins $3$ de $H$, donc $H=(X-1)^3Q$ et donc $P=Q(X-1)^3+P(1)$. Mais en examinant les degrés, il faut que $Q=\lambda\in\mathbb{R}$ d'où $P=\lambda(X-1)^3+a$ (avec $a=P(1)\in\mathbb{R}$). Comme $P(0)=0$, $a=\lambda$ et donc $P=\lambda\left((X-1)^3+1\right)$. Mais alors $P''=6\lambda(X-1)$ et comme $P''(2)=0$, il vient que $\lambda=0$ et donc que $P=0$.
+
+Comme $\varphi$ est injective, et que $\dim\mathbb{R}_3[X]=\dim\mathbb{R}^4=4$, $\varphi$ est donc bijective.
+}
+\item \question{En déduire qu'il existe un et un seul polynôme $P\in\mathbb{R}_3[X]$ vérifiant $P(0)=1$, $P'(1)=2$, $P''(1)=-1$ et $P''(2)=1$.}
+\reponse{Comme $\varphi$ est bijective, l'élément $(1,2,-1,1)$ possède un unique antécédent $P\in\mathbb{R}_3[X]$.}
+\end{enumerate}
+}

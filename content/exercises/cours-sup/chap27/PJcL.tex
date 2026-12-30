@@ -1,0 +1,31 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.41, p. 1078
+\uuid{PJcL}
+\titre{Trois vecteurs de produits vectoriels imposés}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace euclidien, espace normé}
+\sousChapitre{Espace vectoriel euclidien de dimension 3}
+\theme{produit vectoriel, produit mixte, base directe}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{ptsi.geometrie-espace.c, psi.endomorphismes-euclidien.c}
+
+\contenu{
+\question{Soit $(x,y,z)$ une base d'un espace vectoriel euclidien orienté $E$ de dimension $3$. Déterminer $u,v,w\in E$ tels que
+\[
+v\wedge w=x,\quad w\wedge u=y,\quad u\wedge v=z.
+\]
+}
+\reponse{
+On sait que $(w\wedge u)\wedge(u\wedge v)=[u,v,w]u$ et que $[v\wedge w,w\wedge u,u\wedge v]=[u,v,w]^2$, c'est-à-dire $[x,y,z]=[u,v,w]^2$. Donc si $[x,y,z]<0$, autrement dit si $(x,y,z)$ est une base indirecte, le problème n'admet pas de solution. Et si $[x,y,z]>0$, autrement dit si $(x,y,z)$ est une base directe, on a $[u,v,w]=\varepsilon\sqrt{[x,y,z]}$ avec $\varepsilon\in\{-1,1\}$.
+
+On a $y\wedge z=(w\wedge u)\wedge(u\wedge v)=[u,v,w]u$, d'où, et ainsi de suite :
+\[
+u=\frac{\varepsilon}{\sqrt{[x,y,z]}}\,y\wedge z,\quad v=\frac{\varepsilon}{\sqrt{[x,y,z]}}\,z\wedge x,\quad w=\frac{\varepsilon}{\sqrt{[x,y,z]}}\,x\wedge y.
+\]
+Réciproquement, ces vecteurs conviennent : par exemple $v\wedge w=\dfrac{1}{[x,y,z]}(z\wedge x)\wedge(x\wedge y)=\dfrac{1}{[x,y,z]}[x,y,z]x=x$. Il y a donc deux solutions. Lorsque $\varepsilon=1$ la base $(u,v,w)$ est directe, et indirecte sinon.
+}
+}

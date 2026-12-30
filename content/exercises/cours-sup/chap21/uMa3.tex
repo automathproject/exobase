@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.65, p. 797
+\uuid{uMa3}
+\titre{Somme des puissances cinquièmes des racines}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{division euclidienne, fonctions symétriques des racines, racine simple}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.b, pcsi.polynomes.b, ptsi.polynomes.b, mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d, mpsi-mp2i.polynomes-fractions-rationnelles.f, pcsi.polynomes.e, ptsi.polynomes.e}
+
+\contenu{
+\texte{Soit $P=X^3+X-1\in\mathbb{C}[X]$. On note $x_k$ avec $k\in\llbracket1,3\rrbracket$ ses trois racines complexes.}
+\begin{enumerate}
+\item \question{Vérifier (sans chercher à les calculer) que les trois racines sont distinctes.}
+\reponse{
+Par l'absurde, si $x$ est une racine double de $P$, alors $P(x)=P'(x)=0$. Mais $P'(x)=0\Longrightarrow3x^2+1=0\Longrightarrow x=\pm\dfrac{i}{\sqrt{3}}$, qui ne sont pas des racines de $P$. Donc toutes les racines complexes de $P$ sont simples.
+}
+
+\item \question{Effectuer la division euclidienne de $X^5$ par $P$.}
+\reponse{
+On trouve que $X^5=(X^2-1)P(X)+X^2+X-1$.
+}
+
+\item \question{En déduire la valeur de
+\[
+S=\sum_{k=1}^3x_k^5
+\]
+}
+\reponse{
+Si $x_k$ est une racine de $P$, alors $x_k^5=(x_k^2-1)P(x_k)+x_k^2+x_k-1=x_k^2+x_k-1$. On peut alors exprimer la somme cherchée en fonction des fonctions symétriques élémentaires des racines de $P$. Si $\sigma_1=x_1+x_2+x_3=0$ et si $\sigma_2=x_1x_2+x_1x_3+x_2x_3=1$ alors
+\[
+S=\sum_{k=1}^3x_k^2+\sigma_1-3=\sigma_1^2-2\sigma_2+\sigma_1-3=-2-3=\boxed{-5}
+\]
+}
+\end{enumerate}
+}

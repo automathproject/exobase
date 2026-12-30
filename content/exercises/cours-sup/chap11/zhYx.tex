@@ -1,0 +1,47 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.36, p. 448
+\uuid{zhYx}
+\titre{Domaine de définition et prolongement par continuité (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : pratique}
+\theme{prolongement par continuité, domaine de définition, limite à gauche, limite à droite}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b}
+
+\contenu{
+\texte{Pour chacune des fonctions suivantes, déterminer où elle est définie, déterminer là où elle est continue, puis la prolonger par continuité, quand c'est possible, là où elle n'est pas définie.}
+\begin{enumerate}
+\item \question{$f(x)=e^{-\frac{1}{x^2}}$}
+\reponse{
+$f$ est définie sur $\mathbb{R}^*$. $f$ est continue sur $\mathbb{R}^*$ comme composée de fonctions continues. Par opérations sur les limites : $f(x)\xrightarrow[x\to0]{}0$. On prolonge donc $f$ par
+continuité en $0$ en posant : $f(0)=0$.
+}
+
+\item \question{$f(x)=\operatorname{argth} x\sin\dfrac{1}{x}$}
+\reponse{
+$f$ est définie sur $I=\left]-1,1\right[\setminus\{0\}$. $f$ est continue sur $I$ comme produit de fonctions continues sur $I$. De plus : $f(x)\underset{x\to0}{\sim}x\sin\dfrac{1}{x}$ et utilisant le
+théorème des gendarmes, on montre que $x\sin\dfrac{1}{x}\xrightarrow[x\to0]{}0$. Il en est alors de même de $f$ et on prolonge $f$ par continuité en $0$ en posant $f(0)=0$. On vérifie facilement que $f$
+est divergente en $1^-$ et en $-1^+$.
+}
+
+\item \question{$f(x)=(x-1)\left(\ln(x-1)\right)$}
+\reponse{
+$f$ est définie et continue sur $I=\left]1,+\infty\right[$. De plus, en posant $X=x-1$ : $f(x)=X\ln X\xrightarrow[X\to0^+]{}0$ donc $f$ est prolongeable par continuité en $1^+$ en posant $f(1)=0$.
+}
+
+\item \question{$f(x)=\arctan\ln(1+x)-\dfrac{\sqrt{\operatorname{ch} x-1}}{\operatorname{sh} x}$}
+\reponse{
+$f$ est définie sur $I=\left]-1,+\infty\right[\setminus\{0\}$. Par opérations sur les fonctions continues, $f$ est continue sur $I$. Par opérations sur les limites,
+$f(x)\xrightarrow[x\to-1^+]{}-\dfrac{\pi}{2}+\dfrac{\sqrt{\operatorname{ch}1-1}}{\operatorname{sh}1}$ et donc $f$ est prolongeable par continuité en $-1$.
+
+De plus : $\arctan\ln(1+x)\underset{x\to0}{\sim}\ln(1+x)\underset{x\to0}{\sim}x\xrightarrow[x\to0]{}0$ et $\dfrac{\sqrt{\operatorname{ch} x-1}}{\operatorname{sh} x}\underset{x\to0}{\sim}\dfrac{|x|}{\sqrt{2}x}$. Donc
+$\dfrac{\sqrt{\operatorname{ch} x-1}}{\operatorname{sh} x}\xrightarrow[x\to0^-]{}-\dfrac{\sqrt{2}}{2}$ et $\dfrac{\sqrt{\operatorname{ch} x-1}}{\operatorname{sh} x}\xrightarrow[x\to0^+]{}\dfrac{\sqrt{2}}{2}$. $f$ n'est donc pas prolongeable par continuité en $0$ ; par
+contre elle admet une limite à gauche et une limite à droite de $0$.
+}
+\end{enumerate}
+}

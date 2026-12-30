@@ -1,0 +1,44 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.61, p. 456
+\uuid{BwtP}
+\titre{Point fixe sur une réunion de deux segments}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : théorie}
+\theme{continuité sur un segment, point fixe, théorème des bornes, raisonnement par l'absurde}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c}
+
+\contenu{
+\question{
+On considère une réunion de deux segments $K=[a,b]\cup[c,d]$ avec $a<b<c<d$. Soit $f:K\to K$ une fonction continue sur l'ensemble $K$. On suppose que $\forall(x,y)\in K^2$,
+\[
+x\neq y\Longrightarrow|f(x)-f(y)|<|x-y|
+\]
+On considère la fonction $\varphi$ définie sur $K$ par $\varphi(x)=|f(x)-x|$. Montrer que la fonction $\varphi$ possède un minimum sur $K$. Montrer par l'absurde que ce minimum est nul. En
+déduire que la fonction $f$ admet un unique point fixe $x_0\in K$.
+}
+\reponse{
+La fonction $\varphi$ est continue comme somme et valeur absolue de fonctions continues. Elle est donc continue en tout point de l'ensemble $K$. Comme la fonction $\varphi$ est continue sur le
+segment $[a,b]$, elle possède un minimum $M_1=\varphi(x_1)$ sur $[a,b]$ avec $x_1\in[a,b]$. De même, elle possède un minimum $M_2$ sur le segment $[c,d]$ avec $M_2=\varphi(x_2)$ où $x_2\in[c,d]$.
+On pose $m=\min\{M_1,M_2\}$ et on vérifie que $m$ est un minimum de la fonction $\varphi$ sur $K$. Donc on a montré que
+\[
+\exists x_0\in K\ :\quad\forall x\in K,\ \varphi(x_0)\leqslant\varphi(x)
+\]
+Si par l'absurde, $\varphi(x_0)\neq0$, en utilisant l'inégalité de l'énoncé, puisque $f(x_0)\neq x_0$, et $f(x_0)\in K$, on aurait
+\[
+\left|f\left(f(x_0)\right)-f(x_0)\right|<|f(x_0)-x_0|
+\]
+et donc $\varphi\left(f(x_0)\right)<\varphi(x_0)$ ce qui est impossible. Par conséquent, $\varphi(x_0)=0$ et donc $f(x_0)=x_0$. Montrons l'unicité du point fixe. S'il existait deux points fixes
+$y_1\in K$ et $y_2\in K$, avec $y_1\neq y_2$ on aurait
+\[
+|f(y_1)-f(y_2)|<|y_1-y_2|
+\]
+et donc $|y_1-y_2|<|y_1-y_2|$, une absurdité.
+
+\textbf{Remarque :} l'hypothèse $f$ continue est superflue, puisque $f$ est lipschitzienne.
+}
+}

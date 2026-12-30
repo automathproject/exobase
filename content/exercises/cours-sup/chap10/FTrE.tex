@@ -1,0 +1,63 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.79, p. 404
+\uuid{FTrE}
+\titre{Suite récurrente associée à 2x/(1 + x²)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suite définie par une relation de récurrence}
+\theme{suite récurrente, point fixe, intervalle stable, tableau de variations}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d}
+
+\contenu{
+\question{
+Étudier la suite définie par $u_0\in\mathbb{R}$ et
+\[
+\forall n\in\mathbb{N},\ u_{n+1}=\frac{2u_n}{1+u_n^2}
+\]
+}
+\reponse{
+Introduisons la fonction $f:\left\{\begin{array}{ccc}\mathbb{R} & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \dfrac{2x}{1+x^2}\end{array}\right.$. La suite $(u_n)$ est donnée par $u_0\in\mathbb{R}$ et pour tout $n\in\mathbb{N}$, $u_{n+1}=f(u_n)$. On montre que
+pour tout $x\in\mathbb{R}$, $f'(x)=2\,\dfrac{1-x^2}{\left(1+x^2\right)^2}$. On en déduit les variations de $f$ :
+
+\[
+\begin{array}{|c|ccccccc|}
+\hline
+x & -\infty & & -1 & & 1 & & +\infty\\
+\hline
+f'(x) & & - & 0 & + & 0 & - &\\
+\hline
+f(x) & 0 & \searrow & -1 & \nearrow & 1 & \searrow & 0\\
+\hline
+\end{array}
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=latex,]
+\draw[->] (-4,0) -- (4,0);
+\draw[->] (0,-2.2) -- (0,2.2);
+\foreach \k in {-3,-2,-1,1,2,3} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-2,-1,1,2} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick,domain=-3.9:3.9,samples=120,smooth] plot ({\x},{2*\x/(1+\x*\x)});
+\draw[blue,dashed] (-2.1,-2.1) -- (2.1,2.1);
+\end{tikzpicture}
+\end{center}
+
+On va donc travailler dans un premier temps sur l'intervalle stable $I=[-1,1]$. Sur $I$, la fonction $f$ est strictement croissante et ses points fixes sont $-1$, $0$ et $1$. En résolvant
+l'inéquation $f(x)\geqslant x$ sur $I$ on montre que $f(x)\leqslant x$ si $x\in I_1=[-1,0]$ et que $f(x)\geqslant x$ si $x\in I_2=[0,1]$. Remarquons que les intervalles $I_1$ et $I_2$ sont
+aussi stables par $f$. Si $u_0=0$, la suite est nulle. Sinon, on en déduit que :
+\begin{itemize}
+\item si $u_0\in\left[-1,0\right[$ alors la suite est bien définie et à valeurs dans $I_1$. De plus, comme $u_0\geqslant f(u_0)$ et que $f$ est croissante alors $(u_n)$ est décroissante.
+Comme elle est minorée par $-1$, d'après le théorème de la limite monotone elle est convergente. Sa limite est forcément un point fixe de $f$, inférieur ou égal à $u_0<0$, donc dans ce cas
+$u_n\xrightarrow[n\to+\infty]{}-1$.
+\item si $u_0\in\left]0,1\right]$ alors la suite est bien définie et à valeurs dans $I_2$. Comme $u_0\leqslant f(u_0)$ et que $f$ est croissante alors $(u_n)$ est croissante. Cette suite est
+majorée par $1$. On termine alors comme précédemment, et on montre que dans ce cas $u_n\xrightarrow[n\to+\infty]{}1$.
+\end{itemize}
+Si $u_0\in\left]-\infty,-1\right[$ alors $u_1\in\left[-1,0\right[$ et donc on est ramené au premier cas. Si $u_0\in\left]1,+\infty\right[$ alors $u_1\in\left]0,1\right]$ et on est ramené
+au second cas.
+}
+}

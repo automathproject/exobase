@@ -1,0 +1,29 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.105, p. 930
+\uuid{FJB4}
+\titre{Noyau et image d'un endomorphisme de polynômes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, polynômes, noyau, image}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.b, mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.b, pcsi.applications-lineaires.d, ptsi.applications-lineaires.b, ptsi.applications-lineaires.d, mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a}
+
+\contenu{
+\question{Soit l'application
+\[
+\varphi:\left\{\begin{array}{ccc}\mathbb{R}[X] & \longrightarrow & \mathbb{R}[X]\\ P & \longmapsto & P-XP'\end{array}\right.
+\]
+Montrer que $\varphi$ est un endomorphisme. Déterminer son noyau et son image.}
+\reponse{
+On montre facilement que $\varphi$ est linéaire. Soit un polynôme $P\in\operatorname{Ker}\varphi$. Si $P\neq0$, on peut écrire $P=a_nX^n+a_{n-1}X^{n-1}+\cdots+a_0$ avec $a_n\neq0$. Alors $P=XP'$ d'où $a_nX^n+\cdots=na_nX^n+\dots$. En identifiant les termes de plus haut degré, on trouve que $a_n(1-n)=0$. Donc, puisque $a_n\neq0$, $n=1$. Mais si $n=1$, $P=aX+b$ et alors $P=XP'\Longrightarrow b=0$. Donc $P=aX$. Réciproquement, si $P=aX$, ($a\in\mathbb{R}$), on a bien $P=XP'$. En conclusion, $\boxed{\operatorname{Ker}\varphi=\operatorname{Vect}(X)}$.
+
+Déterminons $\operatorname{Im}\varphi$. Soit $Q=\displaystyle\sum_{k=0}^nb_kX^k\in\operatorname{Im}\varphi$. Alors il existe $P\in\mathbb{R}[X]$ tel que $P-XP'=Q$. Quitte à augmenter $n$, posons $P=\displaystyle\sum_{k=0}^na_kX^k$. On doit donc avoir $\forall k\in\llbracket0,n\rrbracket$, $(1-k)a_k=b_k$. Une condition nécessaire pour que $Q\in\operatorname{Im}\varphi$ est donc que $b_1=0$. Réciproquement, si $b_1=0$, en posant $a_k=\dfrac{b_k}{1-k}$ pour $k\neq1$ et $a_1=0$, on a bien $\varphi(P)=Q$. En conclusion,
+\[
+\boxed{\operatorname{Im}\varphi=\left\{b_nX^n+\cdots+b_0\in\mathbb{R}[X]\mid b_1=0\right\}}
+\]
+}
+}

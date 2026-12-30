@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice C3.13, p. 1203
+\uuid{B0Zr}
+\titre{Primitive d'une arctangente d'homographie}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégration par parties}
+\theme{primitive, intégration par parties, arctangente}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f}
+
+\contenu{
+\question{Calculer $F(x)=\displaystyle\int\arctan\left(\dfrac{x-1}{x-2}\right)\,\mathrm{d}x$.}
+\reponse{
+En intégrant par parties,
+\[
+F(x)=x\arctan\frac{x-1}{x-2}+\underbrace{\int\frac{x}{2x^2-6x+5}\,\mathrm{d}x}_{G(x)}
+\]
+On calcule ensuite la primitive de la fraction rationnelle :
+\[
+G(x)=\frac14\int\frac{4x-6}{2x^2-6x+5}\,\mathrm{d}x+\frac32\underbrace{\int\frac{\,\mathrm{d}x}{2x^2-6x+5}}_{H(x)}
+\]
+et
+\[
+H(x)=\frac12\int\frac{\,\mathrm{d}x}{(x-3/2)^2+1/4}=\arctan(2x-3)
+\]
+d'où
+\[
+F(x)=x\arctan\frac{x-1}{x-2}+\frac14\ln(2x^2-6x+5)+\frac32\arctan(2x-3)
+\]
+sur chacun des intervalles $]-\infty,2[$ et $]2,+\infty[$.
+}
+}

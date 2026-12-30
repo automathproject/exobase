@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 9.1, p. 343
+\uuid{SKTJ}
+\titre{Produit d'une somme et de la somme des inverses}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Propriétés de R}
+\sousChapitre{Propriétés des nombres réels}
+\theme{inégalité, somme double, somme et inverse}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.c, pcsi.calcul-algebrique-trigonometrie.c, ptsi.calcul-algebrique-trigonometrie.c}
+
+\contenu{
+\question{
+Soient $x_1$, $x_2$, …, $x_n$, $n$ réels strictement positifs. Montrer que
+\[
+\left(x_1+x_2+\ldots+x_n\right)\left(x_1^{-1}+x_2^{-1}+\ldots+x_n^{-1}\right)\geqslant n^2
+\]
+}
+\indication{
+On montrera au préalable que : $\forall x\in\mathbb{R}_+^*$, $x+\dfrac{1}{x}\geqslant2$.
+}
+\reponse{
+Soit $x\in\mathbb{R}_+^*$. On a :
+\[
+x+1/x\geqslant2\Longleftrightarrow x^2-2x+1\geqslant0\Longleftrightarrow(x-1)^2\geqslant0
+\]
+et donc on a toujours $x+1/x\geqslant2$. Par ailleurs :
+\[
+\left(x_1+x_2+\ldots+x_n\right)\left(x_1^{-1}+x_2^{-1}+\ldots+x_n^{-1}\right)=\sum_{1\leqslant i<j\leqslant n}\left(\frac{x_i}{x_j}+\frac{x_j}{x_i}\right)+n
+\]
+La somme $\displaystyle\sum_{1\leqslant i<j\leqslant n}\left(x_i/x_j+x_j/x_i\right)$ contient $\dfrac{n(n-1)}{2}$ termes et d'après l'inégalité
+précédente, on peut affirmer que chacun de ces termes est $\geqslant2$. Il vient donc :
+\[
+\left(x_1+x_2+\ldots+x_n\right)\left(x_1^{-1}+x_2^{-1}+\ldots+x_n^{-1}\right)\geqslant2\,\frac{n(n-1)}{2}+n=n^2
+\]
+}
+}

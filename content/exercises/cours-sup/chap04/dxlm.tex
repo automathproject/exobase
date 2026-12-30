@@ -1,0 +1,173 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 4.5, p. 177
+\uuid{dxlm}
+\titre{Équations avec logarithmes, exponentielles et puissances}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Etude de fonctions}
+\theme{équation, logarithme, exponentielle, puissance, domaine de validité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c}
+
+\contenu{
+\texte{
+Résoudre les équations suivantes après avoir déterminé leur domaine de validité :
+}
+\begin{enumerate}
+\item \question{$\ln(x-1)=\ln(3x-5)$}
+\reponse{
+Domaine de validité : $\left]\frac{5}{3},+\infty\right[$.
+\[
+\begin{aligned}
+& \ln(x-1)=\ln(3x-5)\\
+\Longrightarrow\quad & x-1=3x-5\\
+\Longrightarrow\quad & x=2
+\end{aligned}
+\]
+Réciproquement $\boxed{2}$ est solution de cette équation.
+}
+
+\item \question{$\ln\left(\sqrt{2x-3}\right)=\ln(6-x)-\frac{1}{2}\ln x$}
+\reponse{
+Domaine de validité : $\left]\frac{3}{2},6\right[$.
+\[
+\begin{aligned}
+& \ln\left(\sqrt{2x-3}\right)=\ln(6-x)-\frac{1}{2}\ln x\\
+\Longrightarrow\quad & \ln\left(\sqrt{2x-3}\right)=\ln\left(\frac{6-x}{\sqrt{x}}\right)\\
+\Longrightarrow\quad & \sqrt{2x-3}=\frac{6-x}{\sqrt{x}}
+\end{aligned}
+\]
+Mais :
+\[
+\begin{aligned}
+& \sqrt{2x-3}=\frac{6-x}{\sqrt{x}}\\
+\Longrightarrow\quad & x(2x-3)=(6-x)^2\\
+\Longrightarrow\quad & x^2+9x-36=0\\
+\Longrightarrow\quad & x=3\quad\text{ou}\quad x=-12
+\end{aligned}
+\]
+Mais $-12$ n'est pas dans le domaine de validité. On vérifie par contre que $3$ vérifie l'équation et l'unique solution de
+l'équation est $\boxed{3}$.
+}
+
+\item \question{$2\ln x=\ln(x+4)+\ln(2x)$}
+\reponse{
+Domaine de validité : $\mathbb{R}_+^*$.
+\[
+\begin{aligned}
+& 2\ln x=\ln(x+4)+\ln(2x)\\
+\Longrightarrow\quad & \ln\left(\frac{2x(x+4)}{x^2}\right)=0\\
+\Longrightarrow\quad & \frac{2x(x+4)}{x^2}=1\\
+\Longrightarrow\quad & x(x+8)=0\\
+\Longrightarrow\quad & x=0\quad\text{ou}\quad x=-8
+\end{aligned}
+\]
+Aucun de ces nombres n'est admissible, il n'y a pas de solution.
+}
+
+\item \question{$e^{4x}-3e^{2x}-4=0$}
+\reponse{
+On a :
+\[
+\begin{aligned}
+& e^{4x}-3e^{2x}-4=0\\
+\Longrightarrow\quad & \begin{cases}X=e^{2x}\\ X^2-3X-4=0\end{cases}\\
+\Longrightarrow\quad & \begin{cases}X=e^{2x}\\ X=4\quad\text{ou}\quad X=-1\end{cases}\\
+\Longrightarrow\quad & e^{2x}=4\quad\text{(on ne peut avoir }e^{2x}=-1\text{ !)}\\
+\Longrightarrow\quad & x=\ln2
+\end{aligned}
+\]
+Réciproquement, on montre que $\boxed{\ln2}$ est bien solution de l'équation.
+}
+
+\item \question{$8^{6x}-3\cdot8^{3x}-4=0$}
+\reponse{
+Cette équation est valide sur $\mathbb{R}$. On a la série d'implications :
+\[
+\begin{aligned}
+& 8^{6x}-3\cdot8^{3x}-4=0\\
+\Longrightarrow\quad & \begin{cases}X^2-3X-4=0\\ X=8^{3x}\end{cases}\\
+\Longrightarrow\quad & \begin{cases}X=-1\quad\text{ou}\quad X=4\\ X=8^{3x}\end{cases}\\
+\Longrightarrow\quad & 8^{3x}=4\quad\text{(on ne peut avoir }8^{3x}=-1\text{)}\\
+\Longrightarrow\quad & x=\frac{2}{9}
+\end{aligned}
+\]
+Réciproquement, on vérifie que $\boxed{\frac{2}{9}}$ est bien solution de l'équation.
+}
+
+\item \question{$x^{\sqrt{x}}=\left(\sqrt{x}\right)^x$}
+\reponse{
+\[
+\begin{aligned}
+& x^{\sqrt{x}}=\left(\sqrt{x}\right)^x\\
+\Longrightarrow\quad & \sqrt{x}\ln x=x\ln\sqrt{x}\\
+\Longrightarrow\quad & \sqrt{x}\ln x-\frac{x}{2}\ln x=0\\
+\Longrightarrow\quad & \sqrt{x}\left(1-\frac{\sqrt{x}}{2}\right)\ln x=0\\
+\Longrightarrow\quad & \sqrt{x}=0\quad\text{ou}\quad1-\frac{\sqrt{x}}{2}=0\quad\text{ou}\quad\ln x=0\\
+\Longrightarrow\quad & x=0\quad\text{ou}\quad x=4\quad\text{ou}\quad x=1
+\end{aligned}
+\]
+Réciproquement, seuls $\boxed{1\text{ et }4}$ sont solutions de l'équation.
+}
+
+\item \question{$2^{x^3}=3^{x^2}$}
+\reponse{
+\[
+\begin{aligned}
+& 2^{x^3}=3^{x^2}\\
+\Longrightarrow\quad & x^3\ln2=x^2\ln3\\
+\Longrightarrow\quad & x^2(x\ln2-\ln3)=0\\
+\Longrightarrow\quad & x=0\quad\text{ou}\quad x=\frac{\ln3}{\ln2}
+\end{aligned}
+\]
+Réciproquement, ces deux nombres sont solutions donc les solutions de l'équation sont : $\boxed{0\text{ et }\log_23}$.
+}
+
+\item \question{$\log_ax=\log_xa$ où $a\in\mathbb{R}_+^*\setminus\{1\}$}
+\reponse{
+\[
+\begin{aligned}
+& \log_ax=\log_xa\\
+\Longrightarrow\quad & \frac{\ln x}{\ln a}=\frac{\ln a}{\ln x}\\
+\Longrightarrow\quad & \ln^2x-\ln^2a=0\\
+\Longrightarrow\quad & (\ln x-\ln a)(\ln x+\ln a)=0\\
+\Longrightarrow\quad & x=a\quad\text{ou}\quad x=\frac{1}{a}
+\end{aligned}
+\]
+Réciproquement, les nombres $\boxed{a\text{ et }\frac{1}{a}}$ sont bien solutions de l'équation.
+}
+
+\item \question{$\log_3x-\log_2x=1$}
+\reponse{
+\[
+\begin{aligned}
+& \log_3x-\log_2x=1\\
+\Longrightarrow\quad & \frac{\ln x}{\ln3}-\frac{\ln x}{\ln2}=1\\
+\Longrightarrow\quad & \frac{\ln2-\ln3}{\ln3\ln2}\ln x=1\\
+\Longrightarrow\quad & x=\exp\left(\frac{\ln3\ln2}{\ln\frac{2}{3}}\right)
+\end{aligned}
+\]
+Réciproquement $\boxed{\exp\left(\frac{\ln3\ln2}{\ln\frac{2}{3}}\right)}$ est solution de l'équation.
+}
+
+\item \question{$2^x+2^{x+1}+\ldots+2^{x+n}=3^x+3^{x+1}+\ldots+3^{x+n}$ où $n\in\mathbb{N}$}
+\reponse{
+Reconnaissant des sommes géométriques, on a :
+\[
+\begin{aligned}
+& 2^x+2^{x+1}+\ldots+2^{x+n}=3^x+3^{x+1}+\ldots+3^{x+n}\\
+\Longrightarrow\quad & 2^x\left(1+2+\ldots+2^n\right)=3^x\left(1+3+\ldots+3^n\right)\\
+\Longrightarrow\quad & \left(\frac{2}{3}\right)^x=\frac{\dfrac{1-3^{n+1}}{1-3}}{\dfrac{1-2^{n+1}}{1-2}}\\
+\Longrightarrow\quad & \left(\frac{2}{3}\right)^x=\frac{3^{n+1}-1}{2\left(2^{n+1}-1\right)}\\
+\Longrightarrow\quad & x=\frac{\ln\left(\dfrac{3^{n+1}-1}{2\left(2^{n+1}-1\right)}\right)}{\ln\frac{2}{3}}
+\end{aligned}
+\]
+Réciproquement, on vérifie que : $\boxed{\frac{\ln\left(\dfrac{3^{n+1}-1}{2\left(2^{n+1}-1\right)}\right)}{\ln\frac{2}{3}}}$
+est bien solution de l'équation.
+}
+\end{enumerate}
+}

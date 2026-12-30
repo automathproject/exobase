@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.46, p. 912
+\uuid{r4H1}
+\titre{Espace des suites périodiques}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Dimension}
+\theme{suites périodiques, base, dimension, isomorphisme}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.dimension-finie.c, pcsi.dimension-finie.c, ptsi.dimension-finie.c, mpsi-mp2i.applications-lineaires.c, pcsi.applications-lineaires.c, ptsi.applications-lineaires.c}
+
+\contenu{
+\question{Soit $p\in\mathbb{N}^*$. On considère le sous-ensemble $\mathcal{S}_p(\mathbb{R})$ de $\mathcal{S}(\mathbb{R})$ des suites $p$-périodiques :
+\[
+\mathcal{S}_p(\mathbb{R})=\left\{(u_n)\in\mathcal{S}(\mathbb{R})\mid\forall n\in\mathbb{N},\quad u_{n+p}=u_n\right\}
+\]
+Montrer que $\mathcal{S}_p(\mathbb{R})$ est un sous-espace vectoriel de dimension finie de $\mathcal{S}(\mathbb{R})$ et déterminer sa dimension.}
+\reponse{
+$\mathcal{S}_p(\mathbb{R})$ contient la suite nulle et est stable par combinaison linéaire. C'est donc un sous-espace vectoriel de $\mathcal{S}(\mathbb{R})$. Introduisons la famille $\left((u_n^i)_{n\in\mathbb{N}}\right)_{i\in\llbracket0,p-1\rrbracket}$ de suites données par
+\[
+\forall n\in\mathbb{N},\quad u_n^i=\begin{cases}1&\text{si le reste de la division euclidienne de $n$ par $p$ est $i$}\\0&\text{sinon}\end{cases}
+\]
+Cette famille forme une base de $\mathcal{S}_p(\mathbb{R})$. Si $\alpha_0,\dots,\alpha_{p-1}\in\mathbb{R}$ sont tels que $\displaystyle\sum_{i=0}^{p-1}\alpha_iu^i=0$ alors il vient que la suite $(\alpha_0,\dots,\alpha_{p-1},\alpha_0,\dots,\alpha_{p-1},\alpha_0,\dots)$ est nulle et donc que $\alpha_0=\dots=\alpha_{p-1}=0$. Donc la famille est libre. Considérons une suite $p$-périodique $a=(a_0,\dots,a_{p-1},a_0,\dots,a_{p-1},a_0,\dots)\in\mathcal{S}_p(\mathbb{R})$. On peut écrire que $a=a_0u^0+\dots+a_{p-1}u^{p-1}$ et donc la famille engendre $\mathcal{S}_p(\mathbb{R})$. En conclusion, c'est bien une base de $\mathcal{S}_p(\mathbb{R})$ et $\dim\mathcal{S}_p(\mathbb{R})=p$. On aurait aussi facilement pu résoudre cet exercice en montrant que
+\[
+\theta:\left\{\begin{array}{ccc}\mathcal{S}_p(\mathbb{R}) & \longrightarrow & \mathbb{R}^p\\ (u_n) & \longmapsto & (u_0,\dots,u_{p-1})\end{array}\right.
+\]
+est un isomorphisme d'espaces vectoriels.
+}
+}

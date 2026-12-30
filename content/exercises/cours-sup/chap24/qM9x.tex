@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.65, p. 917
+\uuid{qM9x}
+\titre{Bijectivité d'un endomorphisme de l'espace des polynômes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, polynômes, injectivité, surjectivité, dimension finie}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.d, ptsi.applications-lineaires.d, mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b}
+
+\contenu{
+\texte{On considère l'application linéaire
+\[
+\varphi:\left\{\begin{array}{ccc}\mathbb{R}[X] & \longrightarrow & \mathbb{R}[X]\\ P & \longmapsto & P+P'+P''\end{array}\right.
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que l'endomorphisme $\varphi$ est injectif.}
+\reponse{
+Soit un polynôme $P\in\mathbb{R}[X]$ tel que $P+P'+P''=0$. Alors, si l'on suppose que $P\neq0$, notons $n=\deg P\geqslant0$. On a $P=-(P'+P'')$. Mais alors $n\geqslant1$ sinon $P$ serait constant et alors $P'+P''=0$, ce qui est impossible. Alors, $\deg(P'+P'')\leqslant n-1$, une absurdité. Donc $\varphi$ est injective.
+}
+\item \question{Montrer que l'endomorphisme $\varphi$ est surjectif.}
+\indication{Pour montrer la surjectivité, étudier la restriction de $\varphi$ à $\mathbb{R}_n[X]$ qui est un espace de dimension finie.}
+\reponse{
+Soit un entier $n\in\mathbb{N}$. Notons $\varphi_n$ la restriction de $\varphi$ à $\mathbb{R}_n[X]$. Alors, si $P\in\mathbb{R}_n[X]$, $\varphi_n(P)=P+P'+P''\in\mathbb{R}_n[X]$ car $\deg(\varphi_n(P))\leqslant\max(\deg P,\deg P',\deg P'')\leqslant n$. Donc $\varphi_n$ est un endomorphisme de $\mathbb{R}_n[X]$ injectif, donc surjectif, car $\mathbb{R}_n[X]$ est un espace de dimension finie $n+1$.
+
+Soit alors $P\in\mathbb{R}[X]$ non nul. Notons $n=\deg P$. Alors $P\in\mathbb{R}_n[X]$ et donc $\exists Q\in\mathbb{R}_n[X]$ tel que $\varphi_n(Q)=P$. Mais alors $\varphi(Q)=P$ et on a donc montré que $\varphi$ est surjective !
+}
+\end{enumerate}
+}

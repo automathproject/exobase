@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.84, p. 406
+\uuid{WQAk}
+\titre{Radicaux emboîtés à l'infini}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suite définie par une relation de récurrence}
+\theme{suite récurrente, point fixe, radicaux emboîtés, théorème de la limite monotone}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d}
+
+\contenu{
+\question{
+Soit $a>0$. Étudier la suite de terme général :
+\[
+u_n=\sqrt{a+\sqrt{a+\cdots+\sqrt{a}}}
+\]
+}
+\indication{Écrire une relation de récurrence $u_{n+1}=f(u_n)$ et étudier les points fixes de $f$.}
+\reponse{
+Introduisons la fonction $f:\left\{\begin{array}{ccc}\mathbb{R}_+ & \longrightarrow & \mathbb{R}_+\\ x & \longmapsto & \sqrt{a+x}\end{array}\right.$. La suite $(u_n)$ est définie par récurrence par :
+\[
+\begin{cases}
+u_0=\sqrt{a}\\
+\forall n\in\mathbb{N},\quad u_{n+1}=f(u_n)
+\end{cases}
+\]
+Comme $f$ est strictement croissante et que $u_1=\sqrt{a+\sqrt{a}}>\sqrt{a}=u_0$, la suite $(u_n)$ est strictement croissante. Un point fixe positif de $f$ est une solution positive de
+$x^2-x-a=0$. La seule possibilité est $\alpha=\dfrac{1+\sqrt{1+4a}}{2}$. On en déduit que l'intervalle $[0,\alpha]$ est stable par $f$. De plus $u_0=\sqrt{a}\in[0,\alpha]$ car
+$\alpha^2=a+\alpha\geqslant a$. Par conséquent $u_n\in[0,\alpha]$ pour tout $n\in\mathbb{N}$ et la suite est majorée. On applique le théorème de la limite monotone et on en déduit
+qu'elle converge vers l'unique point fixe positif de $f$. Il vient alors que :
+\[
+\boxed{\sqrt{a+\sqrt{a+\cdots+\sqrt{a}}}\xrightarrow[n\to+\infty]{}\dfrac{1+\sqrt{1+4a}}{2}}
+\]
+}
+}

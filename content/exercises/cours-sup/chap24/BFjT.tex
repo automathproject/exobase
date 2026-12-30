@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.106, p. 930
+\uuid{BFjT}
+\titre{Reste d'une division euclidienne comme projecteur}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Morphismes particuliers}
+\theme{endomorphisme, polynômes, division euclidienne, projecteur}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.b, mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.b, pcsi.applications-lineaires.d, ptsi.applications-lineaires.b, ptsi.applications-lineaires.d, mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a}
+
+\contenu{
+\texte{Soit $A=X^3+X^2+X+1$ et $E=\mathbb{R}_n[X]$, avec $n\geqslant3$. Considérons l'application
+\[
+r:\left\{\begin{array}{ccc}E & \longrightarrow & E\\ P & \longmapsto & r(P)\end{array}\right.
+\]
+où $r(P)$ désigne le reste de la division euclidienne de $P$ par $A$.}
+\begin{enumerate}
+\item \question{Montrer que $r$ est bien définie et que $r\in\mathcal{L}(E)$.}
+\reponse{
+Soit $P\in E$. Par application du théorème de la division euclidienne, il existe un unique couple $(Q,R)\in(\mathbb{R}[X])^2$ tel que $P=AQ+R$ et $\deg R<3$. On a donc $r(P)=R$ et $r$ est bien définie. Si on considère un autre polynôme $\widetilde{P}\in E$, il existe un couple $(\widetilde{Q},\widetilde{R})\in(\mathbb{R}[X])^2$ tel que $\widetilde{P}=A\widetilde{Q}+\widetilde{R}$ et $\deg\widetilde{R}<3$. De plus, pour tous $\alpha,\widetilde{\alpha}\in\mathbb{R}$ :
+\[
+\alpha P+\widetilde{\alpha}\widetilde{P}=A\left(\alpha Q+\widetilde{\alpha}\widetilde{Q}\right)+\left(\alpha R+\widetilde{\alpha}\widetilde{R}\right)
+\]
+et $\deg\left(\alpha R+\widetilde{\alpha}\widetilde{R}\right)<3$. Par unicité du couple quotient-reste dans la division euclidienne de deux polynômes, on peut affirmer que le reste de la division euclidienne de $\alpha P+\widetilde{\alpha}\widetilde{P}$ par $A$ est $\alpha R+\widetilde{\alpha}\widetilde{R}$. On prouve ainsi que $r\left(\alpha P+\widetilde{\alpha}\widetilde{P}\right)=\alpha r(P)+\widetilde{\alpha}r(\widetilde{P})$ et donc $r\in\mathcal{L}(E)$.
+}
+\item \question{Prouver que $r^2=r$. Qu'en déduisez-vous ?}
+\reponse{Avec les notations de la question précédente, $r(P)=R$ avec $\deg R<3$. Donc $R=0A+R$ et par unicité du couple quotient-reste dans la division euclidienne, $r(R)=R$. On prouve ainsi que $r^2=r$. $r$ est donc un projecteur.}
+\item \question{Déterminer l'image et le noyau de $r$.}
+\reponse{Il est clair que le noyau de $r$ est l'ensemble des polynômes de $\mathbb{R}_n[X]$ qui sont divisibles par $A$. Il est aussi clair que $\operatorname{Im} r\subset\mathbb{R}_2[X]$. Mais si $P\in\mathbb{R}_2[X]$ alors $r(P)=P$ donc on a aussi : $\mathbb{R}_2[X]\subset\operatorname{Im} r$ et donc $\operatorname{Im} r=\mathbb{R}_2[X]$.}
+\end{enumerate}
+}

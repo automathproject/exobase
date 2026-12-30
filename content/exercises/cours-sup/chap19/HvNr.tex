@@ -1,0 +1,47 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.5, p. 720
+\uuid{HvNr}
+\titre{Groupe non commutatif sur un produit de deux ensembles de réels}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Groupe, sous-groupe}
+\theme{groupe, sous-groupe, groupe non commutatif}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\texte{Soient $G=\mathbb{R}^*\times\mathbb{R}$ et $\star$ la loi de composition interne définie sur $G$ par
+\[
+(x,y)\star\left(x',y'\right)=\left(xx',xy'+y\right)
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $(G,\star)$ est un groupe.}
+\reponse{
+\begin{itemize}
+\item C'est une loi interne : le produit de deux réels non nuls est non nul.
+\item On a $\left((x,y)\star\left(x',y'\right)\right)\star\left(x'',y''\right)=\left(xx',xy'+y\right)\star\left(x'',y''\right)=\left(xx'x'',xx'y''+xy'+y\right)$ et
+\[
+\begin{aligned}
+(x,y)\star\left(\left(x',y'\right)\star\left(x'',y''\right)\right)&=(x,y)\star\left(x'x'',x'y''+y'\right)=\left(xx'x'',x\left(x'y''+y'\right)+y\right)\\
+&=\left(xx'x'',xx'y''+xy'+y\right).
+\end{aligned}
+\]
+Donc $\star$ est associative.
+\item La loi $\star$ n'est pas commutative : $(2,0)\star(1,1)=(2,2)$ et $(1,1)\star(2,0)=(2,1)$.
+\item $(1,0)$ est élément neutre pour $\star$ : $(1,0)\star(x,y)=(x,y)\star(1,0)=(x,y)$.
+\item Soit $(x,y)\in G$. On pose $\left(x',y'\right)=\left(\dfrac{1}{x},-\dfrac{y}{x}\right)$. $(x,y)\star\left(x',y'\right)=(1,0)$ et $\left(x',y'\right)\star(x,y)=(1,0)$. Donc tout élément $(x,y)\in G$ admet un inverse pour $\star$ : $\left(x',y'\right)$.
+\end{itemize}
+}
+
+\item \question{Montrer que $\mathbb{R}_+^*\times\mathbb{R}$ est un sous-groupe de $(G,\star)$.}
+\reponse{
+L'élément neutre $(1,0)$ appartient à $\mathbb{R}_+^*\times\mathbb{R}$. La stabilité est assurée par le fait que le produit de deux nombres strictement positifs est strictement positif, et l'inverse $\left(\dfrac{1}{x},-\dfrac{y}{x}\right)$ de $(x,y)$ a une première composante strictement positive si $x>0$.
+
+Remarque : les vérifications sont très rapides si on considère les matrices $\begin{pmatrix}x & y\\0 & 1\end{pmatrix}$ qui forment un sous-groupe du groupe des matrices $2\times2$ inversibles. Encore faut-il le voir… et connaître les matrices.
+}
+\end{enumerate}
+}

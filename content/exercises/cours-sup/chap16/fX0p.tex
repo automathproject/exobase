@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 16.3, p. 672
+\uuid{fX0p}
+\titre{Divergence de la suite cos(n²)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{suite extraite, polynômes de Tchebychev, exponentielle complexe}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-reels-suites.f, pcsi.nombres-reels-suites.e, ptsi.nombres-reels-suites.e}
+
+\contenu{
+\question{Démontrer que la suite $\left(\cos n^2\right)_{n\in\mathbb{N}}$ n'est pas convergente.}
+\reponse{
+Supposons le contraire et notons $\ell=\displaystyle\lim_{n\to+\infty}\cos n^2$.
+
+Les suites extraites $\left(\cos4n^2\right)_{n\in\mathbb{N}}$, $\left(\cos9n^2\right)_{n\in\mathbb{N}}$ et $\left(\cos25n^2\right)_{n\in\mathbb{N}}$ convergent vers $\ell$. Or, pour tout $m\in\mathbb{N}$, il existe un polynôme $T_m$ de degré $m$ (polynôme de Tchebychev) tel que $\cos mx=T_m(\cos x)$ pour tout réel $x$. On a donc $T_4(\ell)=T_9(\ell)=T_{25}(\ell)=\ell$ : $\ell$ est une racine commune des polynômes $T_4-X$, $T_9-X$ et $T_{25}-X$.
+
+Pour les racines de $T_4-X$, on cherche les différentes valeurs de $\cos x$ vérifiant $\cos4x=\cos x$, c'est-à-dire $4x=x+2k\pi$ ou $4x=-x+2k\pi$. On prend les $x$ dans $[0,\pi]$ pour avoir des valeurs distinctes du cosinus. On obtient ainsi les quatre valeurs distinctes $\cos0$, $\cos\frac{2\pi}{3}$, $\cos\frac{2\pi}{5}$ et $\cos\frac{4\pi}{5}$. Ce sont donc les quatre racines de $T_4-X$.
+
+On travaille de même pour $T_9-X$ : $\cos9x=\cos x$ équivaut à $8x=2k\pi$ ou $10x=2k\pi$, donc les racines sont les cosinus des multiples de $\frac{\pi}{4}$ et de $\frac{\pi}{5}$ appartenant à $[0,\pi]$. On y retrouve $1$, $\cos\frac{2\pi}{5}$ et $\cos\frac{4\pi}{5}$, mais pas $\cos\frac{2\pi}{3}$.
+
+Enfin, les racines de $T_{25}-X$ sont les cosinus des multiples de $\frac{\pi}{12}$ et de $\frac{\pi}{13}$ appartenant à $[0,\pi]$. Ni $\frac{2\pi}{5}$ ni $\frac{4\pi}{5}$ n'en font partie.
+
+La seule racine commune à $T_4-X$, $T_9-X$ et $T_{25}-X$ est donc $1$ : si $\left(\cos n^2\right)_{n\in\mathbb{N}}$ converge, ce ne peut être que vers $1$. De là, on déduit que $\left(\sin n^2\right)_{n\in\mathbb{N}}$ converge vers $0$, donc que $\left(\exp\left(in^2\right)\right)_{n\in\mathbb{N}}$ converge vers $1$. La suite $\left(\exp\left(i(n+1)^2\right)\right)_{n\in\mathbb{N}}$ converge elle aussi vers $1$. Donc la suite
+\[
+\left(\frac{\exp\left(i(n+1)^2\right)}{\exp\left(in^2\right)}\right)_{n\in\mathbb{N}}=\left(\exp(2in)\exp(i)\right)_{n\in\mathbb{N}}
+\]
+convergerait elle aussi vers $1$. Autrement dit, la suite $\left(\exp(2in)\right)_{n\in\mathbb{N}}$ convergerait vers $\exp(-i)$. Donc la suite constante $\exp(2i)=\dfrac{\exp(2i(n+1))}{\exp(2in)}$ tendrait vers $\dfrac{\exp(-i)}{\exp(-i)}=1$, ce qui n'est pas possible puisque $2\notin2\pi\mathbb{Z}$.
+}
+}

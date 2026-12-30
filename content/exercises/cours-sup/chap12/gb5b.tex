@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.37, p. 495
+\uuid{gb5b}
+\titre{Peut-on appliquer le théorème de Rolle ?}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Théorème de Rolle et accroissements finis}
+\theme{théorème de Rolle, dérivabilité, continuité}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c}
+
+\contenu{
+\texte{Étudier la possibilité d'appliquer le théorème de Rolle aux intervalles et fonctions suivants :}
+\begin{enumerate}
+\item \question{$f:\left\{\begin{array}{ccc}[-1,1] & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \sqrt[3]{x^2}\end{array}\right.$}
+\reponse{
+La fonction $f$ est continue sur $[-1,1]$ et $f(-1)=f(1)$. Elle est dérivable sur $\left]-1,1\right[\setminus\{0\}$ par opérations sur les fonctions dérivables. Par contre, $f$ n'est pas
+dérivable en $0$. En effet, si $x\in[-1,1]\setminus\{0\}$ alors le taux d'accroissement de $f$ en $0$ est
+\[
+\Delta(x)=\frac{\sqrt[3]{x^2}}{x}=\frac{1}{\sqrt[3]{x}}
+\]
+qui diverge quand $x\to0$. On ne peut donc appliquer le théorème de Rolle à $f$.
+}
+
+\item \question{$g:\left\{\begin{array}{ccc}[0,\pi] & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \begin{cases}x\sin\left(\frac{1}{x}\right) & \text{si }x\neq0\\0 & \text{si }x=0\end{cases}\end{array}\right.$}
+\reponse{
+La fonction $g$ est continue sur $\left]0,\pi\right]$ par opérations sur les fonctions continues. On vérifie facilement grâce au théorème des gendarmes que $g$ est aussi continue en $0$. Elle
+est dérivable sur $\left]0,\pi\right[$. Mais $g(\pi)=\pi\sin\dfrac{1}{\pi}\neq0=g(0)$ : on ne peut pas appliquer le théorème de Rolle à $g$ sur $[0,\pi]$. En revanche,
+$g(0)=g\left(\dfrac{1}{\pi}\right)=0$. On peut donc appliquer le théorème de Rolle à $g$ sur le segment $\left[0,\dfrac{1}{\pi}\right]$ : il existe $c\in\left]0,\dfrac{1}{\pi}\right[$ tel que
+$g'(c)=0$.
+}
+\end{enumerate}
+}

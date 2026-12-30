@@ -1,0 +1,75 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.1, p. 480
+\uuid{p1TS}
+\titre{Dérivées de fonctions usuelles par la définition}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Calculs}
+\theme{dérivée, taux d'accroissement, fonction puissance, valeur absolue}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a}
+
+\contenu{
+\texte{En utilisant la définition, déterminer quand les fonctions suivantes sont dérivables et déterminer leur dérivée :}
+\begin{enumerate}
+\item \question{$f:x\longmapsto x$.}
+\reponse{
+Soit $a\in\mathbb{R}$ et soit $x\in\mathbb{R}\setminus\{a\}$.
+\[
+\Delta(x)=\frac{f(x)-f(a)}{x-a}=\frac{x-a}{x-a}=1\xrightarrow[x\to a]{}1
+\]
+donc $f$ est dérivable en tout $a\in\mathbb{R}$ et $\boxed{f'(a)=1}$.
+}
+
+\item \question{$f:x\longmapsto x^2$.}
+\reponse{
+Soit $a\in\mathbb{R}$ et soit $x\in\mathbb{R}\setminus\{a\}$.
+\[
+\Delta(x)=\frac{f(x)-f(a)}{x-a}=\frac{x^2-a^2}{x-a}=x+a\xrightarrow[x\to a]{}2a
+\]
+donc $f$ est dérivable en tout $a\in\mathbb{R}$ et $\boxed{f'(a)=2a}$.
+}
+
+\item \question{$f:x\longmapsto\sqrt{x}$.}
+\reponse{
+Soit $a\in\mathbb{R}_+$ et soit $x\in\mathbb{R}_+\setminus\{a\}$.
+\[
+\Delta(x)=\frac{f(x)-f(a)}{x-a}=\frac{\sqrt{x}-\sqrt{a}}{x-a}=\frac{1}{\sqrt{x}+\sqrt{a}}\xrightarrow[x\to a]{}\begin{cases}\dfrac{1}{2\sqrt{a}} & \text{si }a>0\\+\infty & \text{si }a=0\end{cases}
+\]
+donc $f$ est dérivable en tout $a\in\mathbb{R}_+^*$ et dans ce cas $\boxed{f'(a)=\dfrac{1}{2\sqrt{a}}}$. Par contre $f$ n'est pas dérivable en $0$.
+}
+
+\item \question{$f:x\longmapsto\dfrac{1}{x}$.}
+\reponse{
+Soit $a\in\mathbb{R}^*$ et soit $x\in\mathbb{R}^*\setminus\{a\}$.
+\[
+\Delta(x)=\frac{f(x)-f(a)}{x-a}=\frac{\dfrac{1}{x}-\dfrac{1}{a}}{x-a}=-\frac{1}{ax}\xrightarrow[x\to a]{}-\frac{1}{a^2}
+\]
+donc $f$ est dérivable en tout $a\in\mathbb{R}^*$ et $\boxed{f'(a)=-\dfrac{1}{a^2}}$.
+}
+
+\item \question{$f:x\longmapsto|x|$.}
+\reponse{
+Soit $a\in\mathbb{R}$ et soit $x\in\mathbb{R}\setminus\{a\}$.
+\[
+\Delta(x)=\frac{f(x)-f(a)}{x-a}=\frac{|x|-|a|}{x-a}.
+\]
+Si $a<0$, comme on va calculer la limite de $\Delta(x)$ quand $x$ tend vers $a$, on peut supposer $x<0$ et il s'ensuit que $\Delta(x)=-1$ donc $f$ est dérivable en tout
+$a\in\mathbb{R}_-^*$. De plus $\boxed{f'(a)=-1}$. On montre de même que si $a\in\mathbb{R}_+^*$ alors $f$ est dérivable en $a$ et $\boxed{f'(a)=1}$. Par contre en $0$,
+$\Delta(x)\xrightarrow[x\to0^-]{}-1$ et $\Delta(x)\xrightarrow[x\to0^+]{}1$. $f$ est alors dérivable à gauche et à droite en $0$ mais n'est pas dérivable en $0$.
+}
+
+\item \question{$f:x\longmapsto x^n$ où $n\in\mathbb{N}$.}
+\reponse{
+Soit $a\in\mathbb{R}$ et soit $x\in\mathbb{R}\setminus\{a\}$. En utilisant les formules de factorisation :
+\[
+\Delta(x)=\frac{f(x)-f(a)}{x-a}=\frac{x^n-a^n}{x-a}=\sum_{k=0}^{n-1}x^{n-k-1}a^k\xrightarrow[x\to a]{}\sum_{k=0}^{n-1}a^{n-1}=na^{n-1}
+\]
+donc $f$ est dérivable en tout $a\in\mathbb{R}$ et $\boxed{f'(a)=na^{n-1}}$.
+}
+\end{enumerate}
+}

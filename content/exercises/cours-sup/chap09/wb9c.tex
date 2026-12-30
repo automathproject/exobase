@@ -1,0 +1,44 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 9.7, p. 344
+\uuid{wb9c}
+\titre{Bornes de l'ensemble des valeurs d'une fraction rationnelle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Propriétés de R}
+\sousChapitre{Maximum, minimum, borne supérieure}
+\theme{borne supérieure, borne inférieure, maximum, minimum}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-reels-suites.b, pcsi.nombres-reels-suites.a, ptsi.nombres-reels-suites.a}
+
+\contenu{
+\question{
+On considère la partie de $\mathbb{R}$ suivante :
+\[
+A=\left\{\frac{x^2+2}{x^2+1}\ ;\ x\in\mathbb{R}\right\}
+\]
+Déterminer s'ils existent $\sup A$, $\inf A$, $\min A$, $\max A$.
+}
+\reponse{
+Soit $x\in\mathbb{R}$. Écrivons :
+\[
+\frac{x^2+2}{x^2+1}=1+\frac{1}{x^2+1}
+\]
+Alors on obtient immédiatement que $A$ est minorée par $1$. Soit $\varepsilon>0$. Il existe $x\in\mathbb{R}$ tel que
+$\dfrac{1}{x^2+1}\leqslant\varepsilon$. Il suffit en effet de choisir $x\geqslant\sqrt{1/\varepsilon-1}$ si $\varepsilon\leqslant1$ et $x=0$ si
+$\varepsilon>1$. Alors
+\[
+1\leqslant\frac{x^2+2}{x^2+1}\leqslant1+\varepsilon
+\]
+et par conséquent, $\inf A=1$. $A$ ne possède pas de plus petit élément car $\inf A\notin A$. En effet, si $1\in A$ alors il existe $x\in\mathbb{R}$ tel que
+$x^2+2=x^2+1$ ce qui n'est pas le cas.
+
+Majorons ensuite pour $x\in\mathbb{R}$,
+\[
+1+\frac{1}{x^2+1}\leqslant1+1=2
+\]
+(on a minoré le dénominateur car $x^2\geqslant0$). Par conséquent, $A$ possède une borne supérieure et c'est le plus grand élément de $A$ (il suffit de
+prendre $x=0$). En définitive, $\sup A=\max A=2$.
+}
+}

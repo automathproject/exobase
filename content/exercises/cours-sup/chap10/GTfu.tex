@@ -1,0 +1,62 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.2, p. 370
+\uuid{GTfu}
+\titre{Limites de suites usuelles à partir de la définition}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{définition de la limite, suite convergente, suite divergente vers l'infini}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c}
+
+\contenu{
+\texte{En utilisant les définitions de la convergence vers un réel et de la divergence vers $+\infty$, montrer que :}
+\begin{enumerate}
+\item \question{$\left(\dfrac{1}{n}\right)_{n\in\mathbb{N}^*}$ converge vers $0$.}
+\reponse{
+Soit $\varepsilon>0$. On cherche un rang $N\in\mathbb{N}^*$ tel que si $n\geqslant N$ alors $1/n\leqslant\varepsilon$ ou de manière équivalente
+$n\geqslant1/\varepsilon$. Posons $N=E\left(1/\varepsilon\right)+1$. Soit $n\in\mathbb{N}$ tel que $n\geqslant N$. On a bien :
+$1/n\leqslant1/N\leqslant\varepsilon$ et donc $1/n\xrightarrow[n\to+\infty]{}0$.
+}
+
+\item \question{$\left(\dfrac{1}{n^2}\right)_{n\in\mathbb{N}^*}$ converge vers $0$.}
+\reponse{
+Soit $\varepsilon>0$. On cherche un rang $N\in\mathbb{N}^*$ tel que si $n\geqslant N$ alors $1/n^2\leqslant\varepsilon$ ou de manière équivalente
+$1/n\leqslant\sqrt{\varepsilon}$. Posons $N=E\left(1/\sqrt{\varepsilon}\right)+1$. On a $1/N\leqslant\sqrt{\varepsilon}$. Soit $n\in\mathbb{N}$ tel que
+$n\geqslant N$. On a bien : $1/n^2\leqslant1/N^2\leqslant\varepsilon$ et donc $1/n^2\xrightarrow[n\to+\infty]{}0$.
+}
+
+\item \question{$\left(\dfrac{1}{2^n}\right)_{n\in\mathbb{N}}$ converge vers $0$.}
+\reponse{
+Soit $\varepsilon>0$. On cherche un rang $N\in\mathbb{N}^*$ tel que si $n\geqslant N$ alors $1/2^n\leqslant\varepsilon$ ou de manière équivalente
+$n\geqslant\dfrac{\ln\varepsilon}{\ln(1/2)}$. Posons $N=E\left(\dfrac{\ln\varepsilon}{\ln(1/2)}\right)+1$ (on peut supposer
+$\varepsilon\in\left]0,1\right[$). Soit $n\in\mathbb{N}^*$ tel que $n\geqslant N$. Alors $1/2^n\leqslant1/2^N<\varepsilon$ et donc
+$\dfrac{1}{2^n}\xrightarrow[n\to+\infty]{}0$.
+}
+
+\item \question{$\left(n^2\right)_{n\in\mathbb{N}}$ tend vers $+\infty$.}
+\reponse{
+Soit $M\in\mathbb{R}$. On peut choisir $M$ positif sans que cela ne particularise la démonstration. On cherche un rang $N\in\mathbb{N}$ tel que si
+$n\geqslant N$ alors $n^2\geqslant M$ ou de manière équivalente $n\geqslant\sqrt{M}$. Posons $N=E\left(\sqrt{M}\right)+1$. On a $N^2\geqslant M$. Soit
+$n\in\mathbb{N}$ tel que $n\geqslant N$. On a bien : $n^2\geqslant N^2\geqslant M$ et la suite tend donc vers $+\infty$.
+}
+
+\item \question{$\left(\sqrt{n}\right)_{n\in\mathbb{N}}$ tend vers $+\infty$.}
+\reponse{
+Soit $M\in\mathbb{R}$, qu'on peut encore choisir positif. On cherche un rang $N\in\mathbb{N}$ tel que si $n\geqslant N$ alors $\sqrt{n}\geqslant M$ ou de
+manière équivalente $n\geqslant M^2$. Posons $N=E\left(M^2\right)+1$. On a $\sqrt{N}\geqslant M$. Soit $n\in\mathbb{N}$ tel que $n\geqslant N$. On a bien :
+$\sqrt{n}\geqslant\sqrt{N}\geqslant M$ et la suite tend donc vers $+\infty$.
+}
+
+\item \question{$\left(\ln n\right)_{n\in\mathbb{N}^*}$ tend vers $+\infty$.}
+\reponse{
+Soit $M\in\mathbb{R}$. On cherche un rang $N\in\mathbb{N}$ tel que si $n\geqslant N$ alors $\ln n\geqslant M$ ou de manière équivalente $n\geqslant e^M$.
+Posons $N=E\left(e^M\right)+1$. On a $\ln N\geqslant M$. Soit $n\in\mathbb{N}$ tel que $n\geqslant N$. On a bien : $\ln n\geqslant\ln N\geqslant M$ et la
+suite tend donc vers $+\infty$.
+}
+\end{enumerate}
+}

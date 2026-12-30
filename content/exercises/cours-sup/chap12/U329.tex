@@ -1,0 +1,82 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.23, p. 489
+\uuid{U329}
+\titre{Dérivées n-ièmes de fonctions usuelles}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Calculs}
+\theme{dérivée n-ième, formule de Leibniz, récurrence}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.derivabilite.d, pcsi.derivabilite.d, ptsi.derivabilite.d}
+
+\contenu{
+\texte{Calculer la dérivée $n$-ième de :}
+\begin{enumerate}
+\item \question{$f_1:x\longmapsto\dfrac{1}{1-x}$}
+\reponse{
+Montrons par récurrence que pour tout $n\in\mathbb{N}^*$ et pour tout $x\neq1$ : $\boxed{f_1^{(n)}(x)=\dfrac{n!}{(1-x)^{n+1}}}$. La formule est vraie au rang $1$. Soit
+$n\in\mathbb{N}^*$. Supposons que pour tout $x\neq1$ on ait $f_1^{(n)}(x)=\dfrac{n!}{(1-x)^{n+1}}$ alors pour tout $x\neq1$
+\[
+f_1^{(n+1)}(x)=\left(\frac{n!}{(1-x)^{n+1}}\right)'=-\frac{-(n+1)n!}{(1-x)^{n+2}}=\frac{(n+1)!}{(1-x)^{n+2}}
+\]
+et la formule est encore vraie au rang $n+1$. On conclut en appliquant le théorème de récurrence.
+}
+
+\item \question{$f_2:x\longmapsto\dfrac{1}{1+x}$}
+\reponse{On montre de même que $\boxed{f_2^{(n)}(x)=(-1)^n\dfrac{n!}{(1+x)^{n+1}}}$ pour tout $x\neq-1$ et tout $n\in\mathbb{N}^*$.}
+
+\item \question{$f_3:x\longmapsto\dfrac{1}{1-x^2}$}
+\reponse{
+On a, pour tout $x\in\mathbb{R}\setminus\{\pm1\}$ : $\dfrac{1}{1-x^2}=\dfrac{1}{2}\dfrac{1}{1-x}+\dfrac{1}{2}\dfrac{1}{1+x}$ donc :
+\[
+f_3^{(n)}(x)=\frac{1}{2}\left(\frac{n!}{(1-x)^{n+1}}+(-1)^n\frac{n!}{(1+x)^{n+1}}\right)=\boxed{\frac{n!}{2}\left(\frac{1}{(1-x)^{n+1}}+\frac{(-1)^n}{(1+x)^{n+1}}\right)}
+\]
+}
+
+\item \question{$f_4:x\longmapsto x^2e^x$}
+\reponse{
+On calcule facilement les deux premières dérivées de $f_4$. Si $n\geqslant3$, on applique la formule de Leibniz en remarquant que les dérivées d'ordre $\geqslant3$ de $x\longmapsto x^2$
+sont nulles, pour tout $x\in\mathbb{R}$ :
+\[
+f_4^{(n)}(x)=x^2e^x+2nxe^x+2\frac{n(n-1)}{2}e^x=\boxed{\left(x^2+2nx+n(n-1)\right)e^x}
+\]
+et cette formule est encore valable pour $n=1$ et $n=2$.
+}
+
+\item \question{$f_5:x\longmapsto x^3\ln x$}
+\reponse{
+On calcule facilement les trois premières dérivées de $f_5$ :
+\[
+f_5'(x)=3x^2\ln x+x^2,\quad f_5''(x)=6x\ln x+5x,\quad f_5^{(3)}(x)=6\ln x+11.
+\]
+On montre aussi facilement par récurrence que la dérivée $n$-ième de $\ln$ est $x\longmapsto\dfrac{(-1)^{n-1}(n-1)!}{x^n}$. On remarque que les dérivées d'ordre $\geqslant4$ de
+$x\longmapsto x^3$ sont toutes nulles. On procède alors comme précédemment. La formule de Leibniz nous permet d'écrire pour tout $n\geqslant4$ et tout $x\in\mathbb{R}_+^*$ que :
+\[
+\begin{aligned}
+f_5^{(n)}(x) & =\frac{(-1)^{n-1}(n-1)!}{x^{n-3}}+3n\frac{(-1)^n(n-2)!}{x^{n-3}}+3n(n-1)\frac{(-1)^{n-1}(n-3)!}{x^{n-3}}+n(n-1)(n-2)\frac{(-1)^n(n-4)!}{x^{n-3}}\\
+& =(-1)^nx^{3-n}(n-4)!\left[-(n-1)(n-2)(n-3)+3n(n-2)(n-3)\right.\\
+& \qquad\left.-3n(n-1)(n-3)+n(n-1)(n-2)\right]\\
+& =\boxed{6(-1)^n(n-4)!\,x^{3-n}}
+\end{aligned}
+\]
+On retrouve bien, pour $n=4$, la dérivée $\dfrac{6}{x}$ de $f_5^{(3)}$.
+}
+
+\item \question{$f_6:x\longmapsto\sin x\cos x$}
+\reponse{
+Soit $x\in\mathbb{R}$. D'après les formules de trigonométrie, $f_6(x)=\sin(2x)/2$ donc pour tout $n\in\mathbb{N}^*$,
+$\boxed{f_6^{(n)}(x)=2^{n-1}\sin\left(2x+n\pi/2\right)}$.
+}
+
+\item \question{$f_7:x\longmapsto e^x\sin x$}
+\reponse{
+Soit $x\in\mathbb{R}$. On a $f_7(x)=e^x\sin x=\operatorname{Im}\left(e^{(1+i)x}\right)$. On sait dériver la fonction exponentielle complexe. Comme
+$\left(e^{(1+i)x}\right)^{(n)}=(1+i)^ne^{(1+i)x}=\sqrt{2}^ne^{\frac{in\pi}{4}}e^{(1+i)x}$, on en déduit que
+$f_7^{(n)}(x)=\boxed{\sqrt{2}^n\sin\left(x+\dfrac{n\pi}{4}\right)e^x}$.
+}
+\end{enumerate}
+}

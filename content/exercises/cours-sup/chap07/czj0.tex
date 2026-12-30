@@ -1,0 +1,61 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 7.25, p. 297
+\uuid{czj0}
+\titre{Réduction d'une conique : ellipse centrée à l'origine}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Conique}
+\sousChapitre{Ellipse}
+\theme{conique, ellipse, rotation, excentricité, foyer, directrice}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{pt.courbes-implicites-plan.b}
+
+\contenu{
+\question{
+On considère dans le repère canonique la courbe d'équation
+\[
+x^2+xy+y^2-1=0
+\]
+Déterminer sa nature, puis tracer cette courbe en précisant le centre et l'excentricité.
+}
+\reponse{
+On calcule le discriminant $\Delta=1^2-\left(\frac{1}{2}\right)^2>0$. La courbe est une ellipse ou alors réduite à un point ou vide.
+L'équation ne présente pas de termes en $x$ et $y$. On effectue une rotation des axes d'angle $\theta$ définie par les formules de
+changement de repère
+\[
+\begin{cases}
+x & =\cos\theta X-\sin\theta Y\\
+y & =\sin\theta X+\cos\theta Y
+\end{cases}
+\]
+et pour annuler le terme en $XY$, on choisit $\cos(2\theta)=0$, c'est-à-dire $\theta=\pi/4$. L'équation devient alors dans ce nouveau
+repère
+\[
+\frac{X^2}{\frac{2}{3}}+\frac{Y^2}{2}=1
+\]
+C'est une ellipse de centre $O$, de demi-axes $a=\sqrt{2}$ (porté par l'axe des $Y$) et $b=\sqrt{\frac{2}{3}}$. On a
+$c=\sqrt{a^2-b^2}=\frac{2\sqrt{3}}{3}$ et l'excentricité vaut $e=\frac{c}{a}=\frac{\sqrt{6}}{3}$. Dans le nouveau repère les directrices ont
+pour équation : $Y=\pm\sqrt{3}$ et les foyers ont pour coordonnées : $\left(0,\pm\frac{2\sqrt{3}}{3}\right)$. On trace sans peine cette
+ellipse.
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=1.3]
+\draw[->] (-2.4,0) -- (2.6,0);
+\draw[->] (0,-2.4) -- (0,2.6);
+\foreach \k in {-2,-1,1,2} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-2,-1,1,2} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\begin{scope}[shift={(0,0)},rotate=135]
+\draw[red,thick] (0,0) ellipse (1.41421 and 0.8165);
+\draw[dashdotted] (-2.3,0) -- (2.3,0);
+\draw[dashdotted] (0,-1.8) -- (0,1.8);
+\draw[blue] (1.73205,-1.5) -- (1.73205,1.5);
+\draw[blue] (-1.73205,-1.5) -- (-1.73205,1.5);
+\fill (1.1547,0) circle (1.5pt);
+\fill (-1.1547,0) circle (1.5pt);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+}
+}

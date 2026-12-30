@@ -1,0 +1,77 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 6.20, p. 266
+\uuid{EOwh}
+\titre{Courbe polaire à cercle asymptote}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Courbes planes}
+\sousChapitre{Coordonnées polaires}
+\theme{courbe polaire, cercle asymptote, asymptote, limite usuelle}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{pt.fonctions-vectorielles-courbes.b, pt.fonctions-vectorielles-courbes.c}
+
+\contenu{
+\question{
+Construire la courbe polaire
+\[
+\rho=1+\frac{1}{\theta-2}
+\]
+}
+\reponse{
+\begin{enumerate}
+\item \textbf{Domaine de définition.} La fonction $\rho$ est définie sur $I=\mathbb{R}\setminus\{2\}$.
+\item \textbf{Restriction de l'intervalle d'étude.} La courbe ne présente pas de symétrie évidente.
+\item \textbf{Variations.} Pour tout $\theta\in I$, $\rho'(\theta)=-1/(\theta-2)^2$. Donc $\rho'$ est négative sur $I$. On calcule
+facilement que le seul point de $I$ où $\rho$ s'annule est $1$. On en déduit les variations de $\rho$ :
+\[
+\begin{array}{|c|ccccccc|}
+\hline
+\theta & -\infty & & 1 & & 2 & & +\infty\\
+\hline
+\rho'(\theta) & & - & -1 & - & \| & - &\\
+\hline
+\rho(\theta) & 1 & \searrow & 0 & \searrow & {-\infty}\;\|\;{+\infty} & \searrow & 1\\
+\hline
+\end{array}
+\]
+Remarquons que la courbe passe par le pôle quand $\theta=1$.
+\item \textbf{Étude du point stationnaire.} La courbe ne présente pas de point stationnaire.
+\item \textbf{Étude des branches infinies.} La courbe présente des branches infinies quand $\theta\to\pm\infty$ et quand
+$\theta\to2$.
+\begin{itemize}
+\item Quand $\theta\to\pm\infty$ : comme $\rho(\theta)\xrightarrow[\theta\to\pm\infty]{}1$, la courbe admet le cercle unité comme cercle
+asymptote. Elle est à l'intérieur du cercle quand $\theta\to-\infty$ et à l'extérieur quand $\theta\to+\infty$.
+\item Quand $\theta\to2$ : on étudie la quantité $y(\theta)/x(\theta)$ :
+\[
+\frac{y(\theta)}{x(\theta)}=\frac{\rho(\theta)\sin\theta}{\rho(\theta)\cos\theta}=\tan\theta\xrightarrow[\theta\to2]{}\tan2.
+\]
+On forme maintenant la quantité :
+\[
+\begin{aligned}
+y(\theta)-(\tan2)\,x(\theta) & =\rho(\theta)(\sin\theta-\tan2\cos\theta)=\rho(\theta)\,\frac{\sin\theta\cos2-\sin2\cos\theta}{\cos2}\\
+& =\frac{1}{\cos2}\left(\sin(\theta-2)+\frac{\sin(\theta-2)}{\theta-2}\right).
+\end{aligned}
+\]
+En utilisant la limite usuelle $\sin x/x\xrightarrow[x\to0]{}1$, on montre que $y(\theta)-(\tan2)\,x(\theta)\xrightarrow[\theta\to2]{}1/\cos2$. La droite
+$y=(\tan2)\,x+1/\cos2$ est donc asymptote à la courbe quand $\theta\to2$.
+\end{itemize}
+\item \textbf{Représentation graphique.}
+\begin{center}
+\begin{tikzpicture}[>=latex,]
+\draw[->] (-4,0) -- (3,0);
+\draw[->] (0,-4.5) -- (0,4.8);
+\foreach \k in {-4,-3,-2,2} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-4,-3,2,3,4} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,domain=-900:57.3,samples=400,smooth] plot ({(1+57.2958/(\x-114.5916))*cos(\x)},{(1+57.2958/(\x-114.5916))*sin(\x)});
+\draw[red,domain=57.3:103,samples=80,smooth] plot ({(1+57.2958/(\x-114.5916))*cos(\x)},{(1+57.2958/(\x-114.5916))*sin(\x)});
+\draw[red,domain=128.5:1100,samples=400,smooth] plot ({(1+57.2958/(\x-114.5916))*cos(\x)},{(1+57.2958/(\x-114.5916))*sin(\x)});
+\draw[blue,dashed,thick] (0,0) circle (1);
+\draw[blue,dashed] (-3.2,4.589) -- (0.95,-4.479);
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+}
+}

@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.29, p. 325
+% Mise à jour : édition du 2 juillet 2013, exercice 8.30, p. 336
+\uuid{VkBn}
+\titre{Inégalité de Bernoulli de deux façons}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Binôme de Newton et combinaison}
+\theme{inégalité de Bernoulli, récurrence, formule du binôme}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a, mpsi-mp2i.denombrement.b, pcsi.denombrement.b, ptsi.denombrement.b, mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a, pcsi.raisonnement-vocabulaire-ensembliste.a, ptsi.raisonnement-vocabulaire-ensembliste.a}
+
+\contenu{
+\begin{enumerate}
+\item \question{Montrer par récurrence l'inégalité de Bernoulli : $\forall x\geqslant0,\ \forall n\in\mathbb{N},\quad 1+nx\leqslant(1+x)^n$.}
+\reponse{
+Soit $x\geqslant0$. Si $n=0$ l'inégalité est clairement vérifiée. Soit $n\in\mathbb{N}$. Supposons que l'inégalité est vraie au rang $n$ et
+prouvons-la au rang $n+1$. Par application de l'hypothèse de récurrence :
+\[
+1+(n+1)x=1+nx+x\leqslant(1+x)^n+x\leqslant(1+x)^n+x(1+x)^n=(1+x)^{n+1}
+\]
+car $x\left((1+x)^n-1\right)\geqslant0$. La formule est alors prouvée par application du théorème de récurrence. Remarquons que cette
+démonstration est encore valable si $x>-1$, car $x$ et $(1+x)^n-1$ sont alors encore de même signe.
+}
+
+\item \question{Redémontrer cette inégalité en utilisant la formule du binôme de Newton.}
+\reponse{
+Soient $n\in\mathbb{N}^*$ et $x\geqslant0$. En appliquant la formule du binôme :
+\[
+\begin{aligned}
+(1+x)^n & =\binom{n}{0}+\binom{n}{1}x+\underbrace{\ldots+\binom{n}{n-1}x^{n-1}+\binom{n}{n}x^n}_{\geqslant0}\\
+& \geqslant\binom{n}{0}+\binom{n}{1}x\\
+& =1+nx
+\end{aligned}
+\]
+}
+\end{enumerate}
+}

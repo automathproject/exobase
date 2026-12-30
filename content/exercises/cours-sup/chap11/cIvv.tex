@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.29, p. 445
+\uuid{cIvv}
+\titre{Un quotient avec partie entière sans limite à l'infini}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Limite de fonctions}
+\theme{limite de fonction, partie entière, suite, équivalent}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\question{
+Montrer que la fonction
+\[
+f(x)=\frac{x^x}{E(x)^{E(x)}}
+\]
+n'admet pas de limite lorsque $x\to+\infty$.
+}
+\indication{
+On pourra pour cela introduire deux suites $(u_n)$ et $(v_n)$ de terme général $u_n=n$ et $v_n=n+a_n$ avec $(a_n)$ telle que : $\forall n\geqslant1$, $0<a_n<1$ avec
+$a_n\xrightarrow[n\to+\infty]{}1$.
+}
+\reponse{
+Soit $n\in\mathbb{N}^*$. Il vient que $f(u_n)=1$ et que $f(v_n)=e^{(n+a_n)\ln(n+a_n)-n\ln n}=e^{\alpha_n}$. Posons $\alpha_n=(n+a_n)\ln(n+a_n)-n\ln n$ et développons cette expression :
+\[
+\alpha_n=a_n\ln n+(n+a_n)\ln\left(1+\frac{a_n}{n}\right)
+\]
+Comme $a_n\xrightarrow[n\to+\infty]{}1$, $\dfrac{a_n}{n}\xrightarrow[n\to+\infty]{}0$ et donc
+$(n+a_n)\ln\left(1+\dfrac{a_n}{n}\right)\underset{n\to+\infty}{\sim}\dfrac{(n+a_n)a_n}{n}\underset{n\to+\infty}{\sim}1$. D'autre part, $a_n\ln n\xrightarrow[n\to+\infty]{}+\infty$ et finalement $\alpha_n\xrightarrow[n\to+\infty]{}+\infty$.
+
+En conclusion, $f(u_n)\xrightarrow[n\to+\infty]{}1$, $f(v_n)\xrightarrow[n\to+\infty]{}+\infty$. Par conséquent, $f$ n'admet pas de limite en $+\infty$.
+}
+}

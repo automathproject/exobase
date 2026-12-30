@@ -1,0 +1,68 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.80, p. 568
+\uuid{dmdX}
+\titre{Équation différentielle linéaire d'ordre 2 et intégrale de sin(x − t)g(t)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Résolution d'équation différentielle du deuxième ordre}
+\theme{théorème fondamental de l'analyse, équation différentielle linéaire du second ordre, dérivée}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d, mpsi-mp2i.primitives-equations-differentielles.c, pcsi.techniques-calcul-primitives.c, ptsi.techniques-calcul-primitives.c}
+
+\contenu{
+\texte{
+Soit $g:\mathbb{R}\to\mathbb{R}$ une fonction continue. On pose, pour tout $x\in\mathbb{R}$,
+\[
+f(x)=\int_0^x\sin(x-t)g(t)\,\mathrm{d}t
+\]
+}
+\begin{enumerate}
+\item \question{
+Montrer que $f$ est dérivable sur $\mathbb{R}$ et que
+\[
+f'(x)=\int_0^x\cos(x-t)g(t)\,\mathrm{d}t
+\]
+}
+\reponse{
+Soit $x,t\in\mathbb{R}$. On a : $\sin(x-t)g(t)=\sin(x)\cos(t)g(t)-\cos(x)\sin(t)g(t)$. Les fonctions $t\longmapsto\cos(t)g(t)$ et $t\longmapsto\sin(t)g(t)$ sont continues sur $\mathbb{R}$ par
+opérations sur les fonctions continues. Par application du théorème fondamental, elles admettent, respectivement, des primitives $G_1$ et $G_2$ sur $\mathbb{R}$. On peut supposer de plus que ces
+deux primitives s'annulent en $0$. On a alors d'après les formules d'addition :
+\[
+f(x)=\int_0^x\sin(x-t)g(t)\,\mathrm{d}t=\sin(x)G_1(x)-\cos(x)G_2(x)
+\]
+$G_1$ et $G_2$ étant de classe $\mathcal{C}^1$, il en est de même de $f$ et pour tout $x\in\mathbb{R}$ :
+\[
+\begin{aligned}
+f'(x) & =\cos(x)G_1(x)+\sin(x)\cos(x)g(x)+\sin(x)G_2(x)-\cos(x)\sin(x)g(x)\\
+& =\cos(x)G_1(x)+\sin(x)G_2(x)\\
+& =\int_0^x\cos(x-t)g(t)\,\mathrm{d}t
+\end{aligned}
+\]
+}
+
+\item \question{En déduire que $f$ est solution de l'équation différentielle $y''+y=g(x)$.}
+\reponse{
+En effectuant des calculs analogues au précédent, on obtient :
+\[
+\begin{aligned}
+f''(x) & =-\sin(x)G_1(x)+\cos^2(x)g(x)+\cos(x)G_2(x)+\sin^2(x)g(x)\\
+& =g(x)-\sin(x)G_1(x)+\cos(x)G_2(x)\\
+& =g(x)-f(x)
+\end{aligned}
+\]
+$f$ est donc solution de l'équation différentielle donnée.
+}
+
+\item \question{Résoudre cette équation différentielle.}
+\reponse{
+Les solutions de $y''+y=0$ sont les fonctions : $x\longmapsto\alpha\cos x+\beta\sin x$ où $\alpha,\beta$ sont réels. Les solutions de $y''+y=g$ sont donc les fonctions :
+\[
+x\longmapsto f(x)+\alpha\cos x+\beta\sin x
+\]
+avec $\alpha,\beta\in\mathbb{R}$.
+}
+\end{enumerate}
+}

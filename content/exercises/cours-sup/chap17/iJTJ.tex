@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.20, p. 680
+\uuid{iJTJ}
+\titre{Intégrale dépendant de deux variables}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonction de plusieurs variables}
+\sousChapitre{Différentiabilité}
+\theme{intégrale, dérivées partielles, classe C¹, théorème fondamental}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-deux-variables.b, pcsi.fonctions-deux-variables.b, ptsi.fonctions-deux-variables.b, mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d}
+
+\contenu{
+\texte{Soit $\varphi:\mathbb{R}\to\mathbb{R}$ une fonction continue. On définit $f:\mathbb{R}^2\to\mathbb{R}$ en posant $f(x,y)=\displaystyle\int_0^y(x-t)\varphi(t)\,\mathrm{d}t$.}
+\question{Montrer que $f$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$ et calculer les dérivées partielles de $f$.}
+\reponse{
+On écrit
+\[
+f(x,y)=x\int_0^y\varphi(t)\,\mathrm{d}t-\int_0^yt\varphi(t)\,\mathrm{d}t
+\]
+et puisque $t\longmapsto\varphi(t)$, $t\longmapsto t\varphi(t)$ sont des fonctions continues sur $\mathbb{R}$, d'après le théorème fondamental, $F(y)=\displaystyle\int_0^y\varphi(t)\,\mathrm{d}t$ et $G(y)=\displaystyle\int_0^yt\varphi(t)\,\mathrm{d}t$ sont des fonctions de classe $\mathcal{C}^1$ sur $\mathbb{R}$ avec
+\[
+F'(y)=\varphi(y),\quad G'(y)=y\varphi(y)
+\]
+Par application des théorèmes généraux, $f$ admet des dérivées partielles sur $\mathbb{R}^2$ avec
+\[
+\dfrac{\partial f}{\partial x}(x,y)=\int_0^y\varphi(t)\,\mathrm{d}t,\quad\dfrac{\partial f}{\partial y}(x,y)=x\varphi(y)-y\varphi(y)
+\]
+qui sont encore des fonctions continues sur $\mathbb{R}^2$ par application des théorèmes généraux. Donc $f$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$.
+}
+}

@@ -1,0 +1,91 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.45, p. 985
+\uuid{5dLN}
+\titre{Polynômes de Tchebychev et inverse d'une matrice tridiagonale}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Inverse, méthode de Gauss}
+\theme{polynômes de Tchebychev, matrice tridiagonale, matrice inversible, trigonométrie}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.b, mpsi-mp2i.calcul-matriciel-systemes.e, pcsi.calcul-matriciel-systemes-lineaires.b, pcsi.calcul-matriciel-systemes-lineaires.d, ptsi.calcul-matriciel-systemes-lineaires.b, ptsi.calcul-matriciel-systemes-lineaires.d, mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a}
+
+\contenu{
+\begin{enumerate}
+\item \question{Soit $n\in\mathbb{N}$. Démontrer qu'il existe un unique polynôme $U_n(X)\in\mathbb{Z}[X]$, de degré $n$, vérifiant
+\[
+\forall\theta\in\mathbb{R},\ \sin\theta\,U_n(\cos\theta)=\sin(n+1)\theta.
+\]
+Démontrer que, pour $n\geqslant1$,
+\[
+U_{n+1}(X)+U_{n-1}(X)=2XU_n(X)\qquad(*)
+\]
+Démontrer que
+\[
+\forall n\geqslant1,\ \forall p\geqslant1,\ U_{n+p}=U_pU_n-U_{p-1}U_{n-1}\qquad(**).
+\]
+}
+\reponse{
+On a $U_0(X)=1$, $U_1(X)=2X$ et puisque $\sin(n+2)\theta+\sin n\theta=2\cos\theta\sin(n+1)\theta$ on en déduit que
+\[
+\sin\theta\,U_{n+1}(\cos\theta)+\sin\theta\,U_{n-1}(\cos\theta)=2\cos\theta\sin\theta\,U_n(\cos\theta)
+\]
+donc il suffit de définir $U_{n+1}$ par $U_{n+1}(X)=2XU_n(X)-U_{n-1}(X)$ : on en déduit par récurrence l'existence des $U_n(X)\in\mathbb{Z}[X]$. La différence de deux tels polynômes s'annulerait sur $]-1,1[$ ce qui donne l'unicité. On a bien entendu
+\[
+U_{n+1}(X)+U_{n-1}(X)=2XU_n(X).\qquad(*)
+\]
+$U_n$ est de degré $n$ par une récurrence immédiate. Les $\xi_k=\cos\left(\dfrac{k\pi}{n+1}\right)$, pour $k\in\llbracket1,n\rrbracket$, sont les $n$ racines distinctes de $U_n$.
+
+Enfin, pour tout $\theta\in\mathbb{R}$, en transformant les produits de sinus en différences de cosinus :
+\[
+\begin{aligned}
+\sin^2\theta\left(U_pU_n-U_{p-1}U_{n-1}\right)(\cos\theta)&=\sin(p+1)\theta\sin(n+1)\theta-\sin p\theta\sin n\theta\\
+&=\frac12\left(\cos(n+p)\theta-\cos(n+p+2)\theta\right)\\
+&=\sin(n+p+1)\theta\sin\theta=\sin^2\theta\,U_{n+p}(\cos\theta)
+\end{aligned}
+\]
+Les deux polynômes de $(**)$ coïncident donc sur $]-1,1[$ : ils sont égaux.
+}
+\item \question{Soit, pour $n\geqslant1$,
+\[
+B_n(x)=\begin{pmatrix}2x&1&0&\dots&0\\1&2x&1&\ddots&\vdots\\0&\ddots&\ddots&\ddots&0\\\vdots&\ddots&1&2x&1\\0&\dots&0&1&2x\end{pmatrix}.
+\]
+Démontrer que si $x\neq\cos\dfrac{k\pi}{n+1}$ pour tout $k\in\llbracket1,n\rrbracket$, $B_n(x)$ est inversible et son inverse est la matrice symétrique définie par
+\[
+b'_{ij}=(-1)^{i+j}\frac{U_{i-1}(x)U_{n-j}(x)}{U_n(x)}\text{ pour }i\leqslant j
+\]
+et
+\[
+b'_{ij}=(-1)^{i+j}\frac{U_{j-1}(x)U_{n-i}(x)}{U_n(x)}\text{ pour }i\geqslant j.
+\]
+}
+\reponse{
+D'après la première question, $U_n(x)\neq0$. On pose $U_{-1}=0$, de sorte que $(*)$ reste vraie pour $n=0$, et que les formules donnent $b'_{i,0}=b'_{i,n+1}=0$.
+
+Soit $1\leqslant i<j\leqslant n$.
+\[
+\begin{aligned}
+\sum_{k=1}^nb'_{ik}b_{kj}&=b'_{i,j-1}+2xb'_{ij}+b'_{i,j+1}\\
+&=(-1)^{i+j-1}\frac{U_{i-1}(x)\left(U_{n-j+1}(x)-2xU_{n-j}(x)+U_{n-j-1}(x)\right)}{U_n(x)}=0
+\end{aligned}
+\]
+d'après $(*)$ où l'on remplace $n$ par $n-j$. De même, si $i>j$,
+\[
+\sum_{k=1}^nb'_{ik}b_{kj}=(-1)^{i+j-1}\frac{U_{n-i}(x)\left(U_{j-2}(x)-2xU_{j-1}(x)+U_j(x)\right)}{U_n(x)}=0.
+\]
+Pour $i=j$ :
+\[
+\begin{aligned}
+\sum_{k=1}^nb'_{ik}b_{ki}&=b'_{i,i-1}+2xb'_{ii}+b'_{i,i+1}\\
+&=\frac{-U_{i-2}(x)U_{n-i}(x)+2xU_{i-1}(x)U_{n-i}(x)-U_{i-1}(x)U_{n-i-1}(x)}{U_n(x)}\\
+&=\frac{1}{U_n(x)}\left(-U_{i-2}(x)U_{n-i}(x)+U_{i-1}(x)\left(2xU_{n-i}(x)-U_{n-i-1}(x)\right)\right)\\
+&=\frac{1}{U_n(x)}\left(-U_{i-2}(x)U_{n-i}(x)+U_{i-1}(x)U_{n-i+1}(x)\right)
+\end{aligned}
+\]
+Si $i=1$, ce nombre vaut $\dfrac{U_n(x)}{U_n(x)}=1$, et si $i\geqslant2$, d'après $(**)$, il vaut $\dfrac{1}{U_n(x)}U_{(n-i+1)+(i-1)}(x)=1$. Donc $(b'_{ij})B_n(x)=I_n$.
+}
+\end{enumerate}
+}

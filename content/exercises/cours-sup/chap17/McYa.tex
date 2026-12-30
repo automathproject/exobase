@@ -1,0 +1,53 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.2, p. 674
+\uuid{McYa}
+\titre{Limites en (0,0) de fonctions de deux variables (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonction de plusieurs variables}
+\sousChapitre{Limite}
+\theme{fonction de deux variables, limite, coordonnées polaires}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.fonctions-deux-variables.a, pcsi.fonctions-deux-variables.a, ptsi.fonctions-deux-variables.a}
+
+\contenu{
+\texte{Déterminer, si elle existe, la limite en $(0,0)$ des fonctions $f$ de deux variables réelles données par :}
+\begin{enumerate}
+\item \question{$f(x,y)=\dfrac{x^2y}{x^2+y^2}$}
+\reponse{
+En polaire, $f(\rho\cos\theta,\rho\sin\theta)=\rho\cos^2\theta\sin\theta$ donc $|f(\rho\cos\theta,\rho\sin\theta)|\leqslant\rho$ et donc $\displaystyle\lim_{(x,y)\to(0,0)}f(x,y)=0$.
+}
+
+\item \question{$f(x,y)=\dfrac{1-\cos(xy)}{xy^2}$}
+\reponse{
+$f(x,y)=\dfrac{2\sin^2\left(\frac{xy}{2}\right)}{xy^2}$ donc $|f(x,y)|\leqslant2\left|\dfrac{x^2y^2}{4xy^2}\right|\leqslant\dfrac{|x|}{2}$. Donc $\displaystyle\lim_{(x,y)\to(0,0)}f(x,y)=0$.
+}
+
+\item \question{$f(x,y)=\dfrac{\operatorname{sh} x\operatorname{sh} y}{x+y}$}
+\reponse{
+Pour $x\neq0$, $f_1(x)=f\left(x,-x+x^3\right)=\dfrac{\operatorname{sh} x\operatorname{sh}\left(-x+x^3\right)}{x^3}\underset{x\to0}{\sim}-\dfrac{1}{x}$. Donc $f$ ne peut pas avoir de limite en $(0,0)$.
+}
+
+\item \question{$f(x,y)=\dfrac{x^3+y^3}{xy}$}
+\reponse{
+Pour $x\neq0$, $f_1(x)=f\left(x,x^3\right)=\dfrac{x^3+x^9}{x^4}\underset{x\to0}{\sim}\dfrac{1}{x}$. Donc $f$ ne peut pas avoir de limite en $(0,0)$.
+}
+
+\item \question{$f(x,y)=\dfrac{xy}{\operatorname{sh} x+\operatorname{sh} y}$}
+\reponse{
+$f(x,x)=\dfrac{x^2}{2\operatorname{sh} x}\underset{x\to0}{\sim}\dfrac{x}{2}\xrightarrow[x\to0]{}0$ et en utilisant les formules de trigonométrie hyperbolique, pour $x+y\neq0$, $f(x,y)=\dfrac{xy}{2\operatorname{sh}\left(\frac{x+y}{2}\right)\operatorname{ch}\left(\frac{x-y}{2}\right)}$ donc
+\[
+f\left(x,-x+x^2\right)=\frac{-x^2+x^3}{2\operatorname{sh}\left(\frac{x^2}{2}\right)\operatorname{ch}\left(\frac{2x-x^2}{2}\right)}\underset{x\to0}{\sim}\frac{-x^2}{x^2}=-1
+\]
+donc $f$ n'admet pas de limite en $(0,0)$.
+}
+
+\item \question{$f(x,y)=\dfrac{\sin x-y}{x-\sin y}$}
+\reponse{
+$f(x,0)\xrightarrow[x\to0]{}1$ et $f(x,x)=-1\xrightarrow[x\to0]{}-1$. Donc $f$ n'a pas de limite en $(0,0)$.
+}
+\end{enumerate}
+}

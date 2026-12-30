@@ -1,0 +1,61 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.43, p. 729
+\uuid{m0ej}
+\titre{Matrices de similitude et nombres complexes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Morphisme, isomorphisme}
+\theme{morphisme de groupes, matrices, nombres complexes, sous-groupe distingué}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\texte{Pour tout couple $(a,b)$ de $\mathbb{R}^2$, on pose $M_{a,b}=\begin{pmatrix}a & -b\\b & a\end{pmatrix}$, $\mathcal{S}=\left\{M_{a,b}\mid(a,b)\in\mathbb{R}^2\right\}$ et $\mathcal{S}^*=\mathcal{S}\setminus\left\{M_{0,0}\right\}$. Soit l'application $f:\mathcal{S}\to\mathbb{C},\ M_{a,b}\longmapsto a+ib$ et l'application $\varphi:\mathcal{S}\to\mathbb{R},\ M_{a,b}\longmapsto a^2+b^2$.}
+\begin{enumerate}
+\item \question{Montrer que $\mathcal{S}$ est un sous-groupe du groupe additif usuel $\mathcal{M}_2(\mathbb{R})$.}
+\reponse{
+On a $M_{0,0}\in\mathcal{S}$, donc $\mathcal{S}$ est non vide. De plus $M_{a,b}-M_{a',b'}=M_{a-a',b-b'}\in\mathcal{S}$, donc $\mathcal{S}$ est un sous-groupe de $\mathcal{M}_2(\mathbb{R})$.
+}
+
+\item \question{Montrer que $\mathcal{S}^*$ est un sous-groupe multiplicatif de $GL_2(\mathbb{R})$.}
+\reponse{
+On a $I_2=M_{1,0}\in\mathcal{S}^*$, donc $\mathcal{S}^*$ est non vide. Si $(a,b)\neq(0,0)$, $\det M_{a,b}=a^2+b^2\neq0$ donc $\mathcal{S}^*\subset GL_2(\mathbb{R})$. On a aussi $M_{a,b}\times M_{a',b'}=M_{aa'-bb',ab'+ba'}$, matrice inversible donc non nulle si $M_{a,b}$ et $M_{a',b'}$ appartiennent à $\mathcal{S}^*$. Donc $\mathcal{S}^*$ est stable par multiplication. Par ailleurs, puisque $a^2+b^2\neq0$, $M_{a,b}^{-1}=M_{\frac{a}{a^2+b^2},-\frac{b}{a^2+b^2}}\in\mathcal{S}^*$. Donc $\mathcal{S}^*$ est stable par passage à l'inverse. Donc $\mathcal{S}^*$ est un sous-groupe du groupe des matrices $2\times2$ inversibles.
+}
+
+\item \question{Montrer que $f$ est un isomorphisme du groupe $(\mathcal{S},+)$ sur le groupe additif $\mathbb{C}$.}
+\reponse{
+Morphisme : on a $f\left(M_{a,b}\right)=a+bi$. Donc $f\left(M_{a,b}+M_{a',b'}\right)=f\left(M_{a+a',b+b'}\right)=\left(a+a'\right)+i\left(b+b'\right)=f\left(M_{a,b}\right)+f\left(M_{a',b'}\right)$. Son noyau est réduit à $\left\{M_{0,0}\right\}$ donc $f$ est injectif. Enfin $z=a+ib=f\left(M_{a,b}\right)$, donc $f$ est surjectif. C'est bien dire que $f$ est un isomorphisme de $(\mathcal{S},+)$ sur le groupe $(\mathbb{C},+)$.
+}
+
+\item \question{Montrer que $f$ définit un homomorphisme du groupe $\left(\mathcal{S}^*,\times\right)$ sur le groupe multiplicatif $\mathbb{C}^*$.}
+\reponse{
+On s'intéresse à la (double) restriction $f^*$ de $f$ à $\mathcal{S}^*$. On a, pour $(a,b)\neq(0,0)$, $f^*\left(M_{a,b}\right)=a+bi$. Donc
+\[
+\begin{aligned}
+f^*\left(M_{a,b}\times M_{a',b'}\right)&=f^*\left(M_{aa'-bb',ab'+ba'}\right)=\left(aa'-bb'\right)+i\left(ab'+ba'\right)\\
+&=(a+bi)\left(a'+b'i\right)=f^*\left(M_{a,b}\right).f^*\left(M_{a',b'}\right),
+\end{aligned}
+\]
+ce qu'il fallait vérifier.
+}
+
+\item \question{Déterminer le noyau et l'image de cet homomorphisme.}
+\reponse{
+Comme $f$ est bijectif, $f^*$ l'est aussi, son noyau est $\left\{M_{1,0}\right\}$ et son image est $\mathbb{C}^*$.
+}
+
+\item \question{Montrer que $\varphi$ induit un morphisme du groupe $\left(\mathcal{S}^*,\times\right)$ dans le groupe $\left(\mathbb{R}^*,\times\right)$.}
+\reponse{
+Il s'agit ici de vérifier que $\left(a^2+b^2\right)\left(a'^2+b'^2\right)=\left(aa'-bb'\right)^2+\left(ab'+ba'\right)^2$, ce qui s'obtient en développant.
+}
+
+\item \question{Montrer que $\Omega=\left\{M_{a,b}\mid(a,b)\in\mathbb{R}^2,\ a^2+b^2=1\right\}$ est un sous-groupe distingué du groupe multiplicatif $\mathcal{S}^*$ (c'est-à-dire que $\forall M\in\mathcal{S}^*$, $\forall N\in\Omega$, $MNM^{-1}\in\Omega$).}
+\reponse{
+$\Omega$ est le noyau du morphisme $\varphi:\mathcal{S}^*\to\mathbb{R}^*$. Il est donc distingué dans $\mathcal{S}^*$ (qui est abélien de toute façon).
+}
+\end{enumerate}
+}

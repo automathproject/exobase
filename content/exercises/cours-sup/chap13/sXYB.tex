@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.12, p. 544
+\uuid{sXYB}
+\titre{Formule des trapèzes avec reste intégral}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégration par parties}
+\theme{intégration par parties, intégrale, méthode des trapèzes}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\question{
+Soit une fonction $f$ de classe $\mathcal{C}^2$ sur le segment $[a,b]$. Montrer que
+\[
+\int_a^bf(x)\,\mathrm{d}x=\frac{b-a}{2}\left[f(a)+f(b)\right]+\frac{1}{2}\int_a^b(x-a)(x-b)f''(x)\,\mathrm{d}x
+\]
+}
+\reponse{
+On effectue deux intégrations par parties successives à partir de la seconde intégrale :
+\[
+\begin{aligned}
+\int_a^b(x-a)(x-b)f''(x)\,\mathrm{d}x & =\underbrace{\left[(x-a)(x-b)f'(x)\right]_a^b}_{=0}-\int_a^b\left(2x-(a+b)\right)f'(x)\,\mathrm{d}x\\
+& =-\left[\left(2x-(a+b)\right)f(x)\right]_a^b+2\int_a^bf(x)\,\mathrm{d}x\\
+& =-(b-a)\left(f(a)+f(b)\right)+2\int_a^bf(x)\,\mathrm{d}x
+\end{aligned}
+\]
+et on trouve la formule proposée.
+}
+}

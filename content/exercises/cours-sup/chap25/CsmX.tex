@@ -1,0 +1,61 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.12, p. 971
+\uuid{CsmX}
+\titre{Produit de matrices en sept multiplications}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{matrice, produit matriciel, algorithme de Strassen, complexité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.a, pcsi.calcul-matriciel-systemes-lineaires.a, ptsi.calcul-matriciel-systemes-lineaires.a}
+
+\contenu{
+\texte{On considère deux matrices $A$ et $B$ de $\mathcal{M}_2(\mathbb{R})$, et $C=AB$.}
+\begin{enumerate}
+\item \question{Calculer le nombre d'additions, puis de multiplications nécessaires au calcul de $C$.}
+\reponse{Il y a $4$ coefficients à calculer. Pour chacun d'eux il y a deux multiplications et une addition. Soit $8$ multiplications et $4$ additions.}
+\item \question{On pose :
+\[
+\begin{array}{llll}S_1=a_{21}-a_{11}&S_2=a_{11}+a_{12}&S_3=a_{12}-S_1&S_4=a_{22}-S_3\\S_5=b_{22}-b_{12}&S_6=b_{12}-b_{11}&S_7=b_{11}+S_5&S_8=b_{21}-S_7\end{array}
+\]
+puis
+\[
+\begin{array}{llll}P_1=a_{21}b_{11}&P_2=a_{22}b_{21}&P_3=S_1S_5&P_4=S_2S_6\\P_5=S_4b_{22}&P_6=a_{12}S_8&P_7=S_3S_7&\end{array}
+\]
+Enfin $S_9=P_1+P_7$, $S_{10}=S_9+P_3$ et $S_{11}=P_4+P_5$. Démontrer que
+\[
+c_{11}=S_{10}+P_6,\quad c_{12}=S_{10}+P_4,\quad c_{21}=P_1+P_2,\quad c_{22}=S_9+S_{11}.
+\]
+}
+\reponse{
+Calculons d'abord $S_{10}$ :
+\[
+\begin{aligned}
+S_{10}&=P_1+P_7+P_3=a_{21}b_{11}+(a_{12}-S_1)(b_{11}+S_5)+S_1S_5\\
+&=a_{21}b_{11}+a_{12}(b_{11}+S_5)-S_1b_{11}=a_{11}b_{11}+a_{12}S_7
+\end{aligned}
+\]
+car $a_{21}-S_1=a_{11}$. On en déduit :
+\[
+\begin{aligned}
+S_{10}+P_6&=a_{11}b_{11}+a_{12}S_7+a_{12}(b_{21}-S_7)=a_{11}b_{11}+a_{12}b_{21}=c_{11}\\
+S_{10}+P_4&=a_{11}b_{11}+a_{12}(b_{11}+b_{22}-b_{12})+(a_{11}+a_{12})(b_{12}-b_{11})=a_{11}b_{12}+a_{12}b_{22}=c_{12}
+\end{aligned}
+\]
+Il est clair que $P_1+P_2=a_{21}b_{11}+a_{22}b_{21}=c_{21}$. Enfin, comme $S_9=S_{10}-P_3$ et $S_4=a_{22}-a_{12}+S_1$,
+\[
+\begin{aligned}
+S_9+S_{11}&=(S_{10}+P_4)-P_3+P_5\\
+&=a_{11}b_{12}+a_{12}b_{22}-S_1(b_{22}-b_{12})+(a_{22}-a_{12}+S_1)b_{22}\\
+&=a_{11}b_{12}+S_1b_{12}+a_{22}b_{22}=a_{21}b_{12}+a_{22}b_{22}=c_{22}.
+\end{aligned}
+\]
+}
+\item \question{Calculer le nombre d'additions, puis de multiplications nécessaires au calcul de $C$ par cette nouvelle méthode.}
+\reponse{Il y a $7$ multiplications et $15$ additions ou soustractions : une pour chacun des nombres $S_1,\dots,S_{11}$ et une pour chacun des quatre coefficients de $C$. On économise une multiplication au prix de $11$ additions : le deuxième algorithme est plus rapide dès qu'une addition est plus de $11$ fois plus rapide qu'une multiplication. Dans ce cas on constate que le gain en rapidité est au détriment de la place mémoire utilisée.}
+\end{enumerate}
+}

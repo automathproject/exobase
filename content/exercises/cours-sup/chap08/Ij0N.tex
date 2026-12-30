@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.56, p. 334
+\uuid{Ij0N}
+\titre{Huit tours sur un échiquier}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Cardinal}
+\theme{dénombrement, permutations, parité, échiquier}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.denombrement.a, mpsi-mp2i.denombrement.b, pcsi.denombrement.a, pcsi.denombrement.b, ptsi.denombrement.a, ptsi.denombrement.b}
+
+\contenu{
+\texte{
+On considère un échiquier de $8\times8$ cases.
+}
+\begin{enumerate}
+\item \question{De combien de façons peut-on disposer $8$ tours sur l'échiquier sans qu'elles soient en prise ?}
+\reponse{
+Il est clair que chaque colonne de l'échiquier doit contenir une et une seule tour. Une configuration des tours correspond alors à une application
+$f:\llbracket1,8\rrbracket\to\llbracket1,8\rrbracket$ : pour $i\in\llbracket1,8\rrbracket$, $f(i)$ est la rangée où est placée la tour de la colonne $i$.
+L'hypothèse que les tours ne soient pas en prise se traduit en disant que $f$ est bijective. Il y a donc $\boxed{8!}$ placements possibles.
+}
+
+\item \question{Si l'on a placé les $8$ tours ainsi, montrer qu'il y a un nombre pair de tours placées sur des cases blanches.}
+\reponse{
+La couleur de la case située dans la colonne $i$ et la rangée $j$ ne dépend que de la parité de $i+j$. Comme $f$ est une bijection de
+$\llbracket1,8\rrbracket$,
+\[
+\sum_{i=1}^8\left(i+f(i)\right)=2\sum_{i=1}^8i=72
+\]
+est un nombre pair. Il y a donc un nombre pair d'entiers $i$ pour lesquels $i+f(i)$ est impair, c'est-à-dire un nombre pair de tours sur l'une des deux
+couleurs. Comme il y a $8$ tours en tout, le nombre de tours placées sur l'autre couleur est également pair. Il y a donc un nombre pair de tours sur les cases
+blanches.
+}
+\end{enumerate}
+}

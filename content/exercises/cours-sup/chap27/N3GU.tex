@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.24, p. 1075
+\uuid{N3GU}
+\titre{Projection orthogonale d'un polynôme pour un produit scalaire à poids}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace euclidien, espace normé}
+\sousChapitre{Projection, symétrie}
+\theme{produit scalaire, polynômes, procédé de Schmidt, projection orthogonale}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.espaces-prehilbertiens.e, pcsi.espaces-prehilbertiens.e, mpsi-mp2i.espaces-prehilbertiens.a, mpsi-mp2i.espaces-prehilbertiens.d, pcsi.espaces-prehilbertiens.a, pcsi.espaces-prehilbertiens.d}
+
+\contenu{
+\texte{Soit $n\geqslant3$. Sur l'espace $E=\mathbb{R}_n[X]$, on définit pour deux polynômes $(P,Q)\in E^2$,
+\[
+(P\mid Q)=\int_0^1tP(t)Q(t)\,\mathrm{d}t
+\]
+}
+\begin{enumerate}
+\item \question{Vérifier que c'est un produit scalaire.}
+\reponse{La bilinéarité, la symétrie et la positivité sont immédiates. Si $(P\mid P)=0$, la fonction $t\longmapsto tP(t)^2$, continue et positive, est nulle sur $[0,1]$, donc $P$ a une infinité de racines et $P=0$.}
+\item \question{Déterminer une base orthonormale du sous-espace $F=\mathbb{R}_2[X]$ pour ce produit scalaire.}
+\reponse{Utilisons l'algorithme de Schmidt pour redresser la base canonique de $F$ : $e_0=1$, $e_1=X$, $e_2=X^2$. On trouve $\left\|e_0\right\|=\dfrac{1}{\sqrt2}$ donc $\varepsilon_0=\sqrt2$. Ensuite on trouve $\varepsilon_1=6\left(X-\dfrac23\right)$ puis $\varepsilon_2=10\sqrt6\left(X^2-\dfrac65X+\dfrac{3}{10}\right)$.}
+\item \question{Déterminer le projeté orthogonal du polynôme $P=X^3$ sur le sous-espace $F$.}
+\reponse{
+On détermine $p(P)=a_2\varepsilon_2+a_1\varepsilon_1+a_0\varepsilon_0$ et les conditions d'orthogonalité donnent : $a_0=(P\mid\varepsilon_0)=\dfrac{\sqrt2}{5}$, $a_1=(P\mid\varepsilon_1)=\dfrac15$, $a_2=(P\mid\varepsilon_2)=\dfrac{\sqrt6}{35}$ et alors le projeté orthogonal vaut
+\[
+p(P)=\frac{4}{35}-\frac67X+\frac{12}{7}X^2
+\]
+}
+\end{enumerate}
+}

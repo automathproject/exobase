@@ -1,0 +1,45 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.29, p. 908
+\uuid{AsTH}
+\titre{Base des sommes partielles}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Base}
+\theme{base, coordonnées, système triangulaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.dimension-finie.a, mpsi-mp2i.dimension-finie.b, pcsi.dimension-finie.a, pcsi.dimension-finie.b, ptsi.dimension-finie.a, ptsi.dimension-finie.b}
+
+\contenu{
+\texte{Soit $E$ un $\mathbb{K}$-espace vectoriel muni d'une base $e=(e_1,\dots,e_n)$. Pour tout $i\in\llbracket1,n\rrbracket$, on pose $\varepsilon_i=e_1+\dots+e_i$.}
+\begin{enumerate}
+\item \question{Montrer que $\varepsilon=(\varepsilon_i)_{i\in\llbracket1,n\rrbracket}$ forme une base de $E$.}
+\reponse{
+Soit $(\alpha_1,\dots,\alpha_n)\in\mathbb{K}^n$ tel que $\displaystyle\sum_{i=1}^n\alpha_i\varepsilon_i=0$. On a alors
+\[
+(\alpha_1+\alpha_2+\cdots+\alpha_n)e_1+(\alpha_2+\cdots+\alpha_n)e_2+\dots+\alpha_ne_n=0
+\]
+qui conduit, de par la liberté de $e$, à :
+\[
+\left\{\begin{aligned}\alpha_1+\alpha_2+\cdots+\alpha_n&=0\\\alpha_2+\cdots+\alpha_n&=0\\&\ \ \vdots\\\alpha_n&=0\end{aligned}\right.
+\]
+et donc $\alpha_n=\dots=\alpha_1=0$. La famille $\varepsilon$ est libre et compte $n=\dim E$ vecteurs : c'est une base de $E$.
+}
+\item \question{Exprimer les composantes d'un vecteur de $E$ dans $\varepsilon$ en fonction de ses composantes dans $e$.}
+\reponse{
+Soit $x\in E$. On a $x=\alpha_1e_1+\dots+\alpha_ne_n=\alpha_1'\varepsilon_1+\dots+\alpha_n'\varepsilon_n$. On a donc :
+\[
+\left\{\begin{aligned}\alpha_1'+\alpha_2'+\cdots+\alpha_n'&=\alpha_1\\\alpha_2'+\cdots+\alpha_n'&=\alpha_2\\&\ \ \vdots\\\alpha_n'&=\alpha_n\end{aligned}\right.
+\qquad\text{ce qui amène}\qquad
+\left\{\begin{aligned}\alpha_1'&=\alpha_1-\alpha_2\\&\ \ \vdots\\\alpha_{n-1}'&=\alpha_{n-1}-\alpha_n\\\alpha_n'&=\alpha_n\end{aligned}\right.
+\]
+et
+\[
+\boxed{x=(\alpha_1-\alpha_2)\varepsilon_1+(\alpha_2-\alpha_3)\varepsilon_2+\dots+(\alpha_{n-1}-\alpha_n)\varepsilon_{n-1}+\alpha_n\varepsilon_n}
+\]
+}
+\end{enumerate}
+}

@@ -1,0 +1,51 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.12, p. 317
+\uuid{Oywv}
+\titre{Écriture d'un entier en base factorielle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Récurrence}
+\theme{factorielle, récurrence forte, division euclidienne, numération, télescopage}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a, pcsi.raisonnement-vocabulaire-ensembliste.a, ptsi.raisonnement-vocabulaire-ensembliste.a, mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a}
+
+\contenu{
+\begin{enumerate}
+\item \question{
+Montrer que $\forall n\geqslant1$,
+\[
+\sum_{k=1}^nk\,k!=(n+1)!-1
+\]
+}
+\reponse{
+On a $\forall k\in\mathbb{N}$, $(k+1)!-k!=k!(k+1-1)=k\,k!$. En sommant ces égalités, la somme se télescope en
+$\displaystyle\sum_{k=1}^nk\,k!=(n+1)!-1$.
+}
+
+\item \question{
+Montrer que tout entier $N\geqslant1$ se décompose de façon unique sous la forme
+\[
+N=\sum_{k=1}^na_kk!,\quad0\leqslant a_k\leqslant k,\quad a_n\neq0
+\]
+}
+\reponse{
+\textbf{Unicité :} on considère deux écritures $N=\displaystyle\sum_{k=1}^na_kk!=\sum_{k=1}^mb_kk!$. Quitte à rajouter des $a_k$ ou des $b_k$
+nuls, on peut supposer $n=m$. On suppose que les deux suites sont distinctes et on appelle $p$ le plus grand entier pour lequel
+$a_p\neq b_p$. Pour fixer les idées, $a_p<b_p$. On a donc
+\[
+p!\leqslant(b_p-a_p)p!=\sum_{k=1}^{p-1}(a_k-b_k)k!\leqslant\sum_{k=1}^{p-1}k\,k!=p!-1
+\]
+puisque $a_k-b_k\leqslant k$ pour tout entier $k$. On a bien une contradiction.
+
+\textbf{Existence :} par récurrence sur $N$. On a bien $1=1\times1!$ donc $n=1$ et $a_1=1$. Supposons la propriété vraie jusqu'au rang $N-1$.
+La suite $(n!)_{n\in\mathbb{N}^*}$ est strictement croissante et tend vers $+\infty$ donc on peut trouver un (unique) entier $n$ tel que
+$n!\leqslant N<(n+1)!$. On écrit la division euclidienne de $N$ par $n!$ : $N=a_nn!+r$ avec $0\leqslant r<n!\leqslant N$. On a
+$a_n\geqslant1$ et $a_n\leqslant n$, sinon on aurait $N\geqslant(n+1)n!$ ce qui ne convient pas. Si $r=0$, on a une écriture ($a_k=0$ pour
+$k\in\llbracket1,n-1\rrbracket$), sinon on écrit $r=\displaystyle\sum_{k=1}^pa_kk!$ d'après la propriété de récurrence. On a
+$p\leqslant n-1$, sinon on aurait $r\geqslant n!$. On a donc une écriture en prenant, le cas échéant, $a_k=0$ pour $k=p+1,\ldots,n-1$.
+}
+\end{enumerate}
+}

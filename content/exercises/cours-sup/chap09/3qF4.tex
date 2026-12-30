@@ -1,0 +1,120 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 9.15, p. 347
+\uuid{3qF4}
+\titre{Fonctions additives et multiplicatives sur les réels positifs}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Propriétés de R}
+\sousChapitre{Intervalle, densité}
+\theme{équation fonctionnelle, densité des rationnels, fonction croissante}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.nombres-reels-suites.a, pcsi.raisonnement-vocabulaire-ensembliste.c, ptsi.raisonnement-vocabulaire-ensembliste.c}
+
+\contenu{
+\texte{
+Soit $f:\mathbb{R}_+\to\mathbb{R}$ une fonction non nulle vérifiant :
+\[
+(\star)\quad\forall(x,y)\in\mathbb{R}_+^2,\quad f(x+y)=f(x)+f(y)
+\]
+\[
+(\star\star)\quad\forall(x,y)\in\mathbb{R}_+^2,\quad f(xy)=f(x)f(y)
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $f(1)=1$ et $f(0)=0$.}
+\reponse{
+Comme $f$ n'est pas la fonction nulle, il existe $\alpha\in\mathbb{R}_+$ tel que $f(\alpha)\neq0$. Alors, puisque
+\[
+f(\alpha)=f(1\cdot\alpha)=f(1)f(\alpha)
+\]
+on en déduit que
+\[
+f(\alpha)\left[f(1)-1\right]=0
+\]
+et puisque $f(\alpha)\neq0$, on obtient que $f(1)=1$. Puisque d'après $(\star)$,
+\[
+f(0)=f(0+0)=f(0)+f(0)
+\]
+on obtient que $f(0)=0$.
+}
+
+\item \question{Montrer que $\forall n\in\mathbb{N}$, $f(n)=n$.}
+\reponse{
+Montrons la propriété par récurrence sur $n$.
+\[
+\mathscr{P}(n):f(n)=n
+\]
+$\mathscr{P}(0)$ est vraie d'après la question 1.
+
+$\mathscr{P}(n)\Longrightarrow\mathscr{P}(n+1)$ : en utilisant $(\star)$ et $\mathscr{P}(n)$ :
+\[
+f(n+1)=f(n)+f(1)=f(n)+1=n+1
+\]
+}
+
+\item \question{Montrer que $\forall r\in\mathbb{Q}_+$, $f(r)=r$.}
+\reponse{
+Soit $r\in\mathbb{Q}_+$. Il existe $(p,q)\in\mathbb{N}\times\mathbb{N}^*$ tels que
+\[
+r=\frac{p}{q}
+\]
+Alors, en utilisant $(\star\star)$ :
+\[
+qf\left(\frac{p}{q}\right)=f(q)f\left(\frac{p}{q}\right)=f(p)=p
+\]
+On en tire donc que
+\[
+f\left(\frac{p}{q}\right)=\frac{p}{q}
+\]
+}
+
+\item \question{Montrer que $\forall x\in\mathbb{R}_+$, $f(x)\geqslant0$.}
+\reponse{
+Soit $x\in\mathbb{R}_+$. Écrivons en utilisant $(\star\star)$ :
+\[
+f(x)=f\left(\sqrt{x}\cdot\sqrt{x}\right)=\left[f\left(\sqrt{x}\right)\right]^2\geqslant0
+\]
+}
+
+\item \question{Montrer que $f$ est une fonction croissante.}
+\reponse{
+Soit $(x,y)\in\mathbb{R}_+^2$, tels que $x\leqslant y$. Comme $y-x\geqslant0$, d'après la question 4, on en déduit que
+\[
+f(y-x)\geqslant0
+\]
+et d'après $(\star)$ que
+\[
+f(y)=f(y-x+x)=f(y-x)+f(x)\geqslant f(x)
+\]
+Donc $f$ est croissante.
+}
+
+\item \question{
+Montrer que $\forall x\in\mathbb{R}_+$, $f(x)=x$. (On raisonnera par l'absurde, en supposant par exemple que $x<f(x)$ et on introduira un rationnel $r$ tel que
+$x<r<f(x)$.)
+}
+\reponse{
+Par l'absurde, si $f\neq\mathrm{id}_{\mathbb{R}_+}$, il existerait $x\in\mathbb{R}_+$ tel que $f(x)\neq x$. Distinguons les deux cas possibles :
+\begin{enumerate}
+\item $x<f(x)$ : comme $\mathbb{Q}$ est dense dans $\mathbb{R}$, il existe $r\in\mathbb{Q}$ vérifiant
+\[
+x<r<f(x)
+\]
+Comme d'après la question 3, $f(r)=r$, on aurait puisque $f$ est croissante :
+\[
+f(x)\leqslant f(r)
+\]
+et donc
+\[
+x<r<f(x)\leqslant f(r)=r
+\]
+ce qui est absurde.
+\item $f(x)<x$ : ce cas se traite de la même façon. Il existe $r\in\mathbb{Q}$ vérifiant $f(x)<r<x$, et on aurait $r=f(r)\leqslant f(x)<r$, ce qui est
+absurde.
+\end{enumerate}
+}
+\end{enumerate}
+}

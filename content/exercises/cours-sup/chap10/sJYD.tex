@@ -1,0 +1,103 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.87, p. 407
+% Mise à jour : édition du 2 juillet 2013, exercice 10.86, p. 419
+\uuid{sJYD}
+\titre{Suite des solutions d'une équation polynomiale de degré n}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Autre}
+\theme{suite implicite, équivalent, encadrement, logarithme}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c}
+
+\contenu{
+\begin{enumerate}
+\item \question{
+Montrer que l'équation
+\[
+x^n+x-1=0
+\]
+possède une unique solution $u_n\in[0,1]$, pour $n\in\mathbb{N}^*$.
+}
+\reponse{
+Soit $f_n(x)=x^n+x-1$ pour $0\leqslant x\leqslant1$. On a $f_n'(x)=nx^{n-1}+1>0$, $f_n(0)=-1$ et $f_n(1)=1$. De ce fait l'équation $f_n(x)=0$ admet une unique
+solution sur $[0,1]$, et cette solution est dans $\left]0,1\right[$.
+}
+
+\item \question{Montrer que la suite $(u_n)$ converge vers $1$.}
+\reponse{
+On a $f_{n+1}(u_n)=u_nu_n^n+u_n-1$. Comme $u_n\in\left]0,1\right[$, on a $f_{n+1}(u_n)<u_n^n+u_n-1=0=f_{n+1}(u_{n+1})$. D'après la croissance stricte de $f_{n+1}$ sur
+$[0,1]$, on en déduit que $u_n<u_{n+1}$. La suite $(u_n)$ est donc strictement croissante et majorée, elle converge donc vers $\ell\in[0,1]$. Comme la suite $(u_n)$ est
+strictement croissante, on a $\forall n\in\mathbb{N}^*$, $u_n<\ell$ et donc $f_n(u_n)=0<\ell^n+\ell-1$. Si on suppose $\ell<1$, en passant à la limite on aurait
+$0\leqslant\ell-1$. Impossible. Donc $\ell=1$.
+}
+
+\item \question{
+En posant $y_n=1-u_n$, montrer que $n\ln(1-y_n)=\ln y_n$, et que, pour tout $n\geqslant2$,
+\[
+\frac{\ln n}{2n}\leqslant y_n\leqslant\frac{2\ln n}{n}
+\]
+}
+\reponse{
+On va se servir de trois inégalités :
+\[
+\forall u\in\left[0,\tfrac{1}{2}\right],\ -u-u^2\leqslant\ln(1-u),\qquad\forall u\in\left[0,1\right[,\ \ln(1-u)\leqslant-u\qquad\text{et}\qquad\forall t\in\left]0,+\infty\right[,\ \frac{\ln t}{t}\leqslant\frac{1}{e}.
+\]
+Les deux premières se démontrent en étudiant les fonctions $u\mapsto\ln(1-u)+u+u^2$ (de dérivée $\frac{u(1-2u)}{1-u}$) et $u\mapsto\ln(1-u)+u$, la troisième en étudiant les
+variations de $t\mapsto\frac{\ln t}{t}$, qui atteint son maximum en $t=e$.
+
+À partir de $u_n^n=1-u_n$ on obtient $(1-y_n)^n=y_n$ et comme $1-y_n$ est strictement positif, $n\ln(1-y_n)=\ln y_n$. Soit $f(x)=\dfrac{\ln(1-x)}{\ln(x)}$ pour $0<x<1$. On a
+\[
+f'(x)=\frac{-\frac{1}{1-x}\ln x-\frac{1}{x}\ln(1-x)}{\ln^2x}>0.
+\]
+Donc $f$ est strictement croissante sur $\left]0,1\right[$, et $f(y_n)=\dfrac{1}{n}$.
+
+Soit $n\geqslant2$. En partant de $\ln(1-u)\leqslant-u$, on obtient, en prenant $u=\dfrac{2\ln n}{n}\leqslant\dfrac{2}{e}<1$, puisque $\ln\left(\frac{2\ln n}{n}\right)<0$,
+\[
+f\left(\frac{2\ln n}{n}\right)\geqslant-\frac{\frac{2\ln n}{n}}{\ln\ln n+\ln2-\ln n}=\frac{2}{n}\,\frac{1}{1-\frac{\ln(2\ln n)}{\ln n}}\geqslant\frac{2}{n}\geqslant\frac{1}{n}
+\]
+car $2\ln n\geqslant2\ln2>1$. Comme on a $f(y_n)=\dfrac{1}{n}$, la croissance de $f$ assure que $\dfrac{2\ln n}{n}\geqslant y_n$.
+
+En partant de $-u-u^2\leqslant\ln(1-u)$, on obtient, en prenant $u=\dfrac{\ln n}{2n}\leqslant\dfrac{1}{2e}<\dfrac{1}{2}$, puisque $\ln\left(\frac{\ln n}{2n}\right)<0$,
+\[
+f\left(\frac{\ln n}{2n}\right)\leqslant-\frac{\frac{\ln n}{2n}+\frac{\ln^2n}{4n^2}}{\ln\ln n-\ln2-\ln n}=\frac{1}{2n}\,\frac{1+\frac{\ln n}{2n}}{1+\frac{\ln2}{\ln n}-\frac{\ln\ln n}{\ln n}}.
+\]
+Au numérateur, on majore $\frac{\ln n}{2n}$ par $\frac{1}{2e}$ et au dénominateur on minore $\frac{\ln2}{\ln n}-\frac{\ln\ln n}{\ln n}$ par $0-\frac{1}{e}$. Ainsi
+\[
+f\left(\frac{\ln n}{2n}\right)\leqslant\frac{1}{n}\,\frac{1+\frac{1}{2e}}{2\left(1-\frac{1}{e}\right)}\leqslant\frac{1}{n}=f(y_n).
+\]
+On en déduit, toujours grâce à la croissance de $f$, que $\dfrac{\ln n}{2n}\leqslant y_n$, et ce pour $n\geqslant2$.
+}
+
+\item \question{En déduire un équivalent de la suite $(y_n)$.}
+\reponse{
+On va remplacer les facteurs $\frac{1}{2}$ et $2$ de la question précédente par $1-\varepsilon$ et $1+\varepsilon$. On n'obtiendra plus des inégalités globales, mais des inégalités à
+partir d'un certain rang.
+
+Soit $\varepsilon\in\left]0,1\right[$ et soit $n\geqslant3$, assez grand pour que $\frac{(1+\varepsilon)\ln n}{n}<\frac{1}{2}$. On a
+$\ln\left(1-\frac{(1+\varepsilon)\ln n}{n}\right)\leqslant-\frac{(1+\varepsilon)\ln n}{n}$ donc
+\[
+f\left(\frac{(1+\varepsilon)\ln n}{n}\right)\geqslant-\frac{\frac{(1+\varepsilon)\ln n}{n}}{\ln\ln n+\ln(1+\varepsilon)-\ln n}=\frac{1+\varepsilon}{n}\,\frac{1}{1-\frac{\ln((1+\varepsilon)\ln n)}{\ln n}}\geqslant\frac{1+\varepsilon}{n}\geqslant\frac{1}{n}.
+\]
+On en déduit que $\dfrac{(1+\varepsilon)\ln n}{n}\geqslant y_n$.
+
+Dans l'autre sens, $\ln\left(1-\frac{(1-\varepsilon)\ln n}{n}\right)\geqslant-\frac{(1-\varepsilon)\ln n}{n}-\frac{(1-\varepsilon)^2\ln^2n}{n^2}$ donc
+\[
+f\left(\frac{(1-\varepsilon)\ln n}{n}\right)\leqslant\frac{1-\varepsilon}{n}\,\frac{1+(1-\varepsilon)\frac{\ln n}{n}}{1-\frac{\ln(1-\varepsilon)}{\ln n}-\frac{\ln\ln n}{\ln n}}.
+\]
+Or
+\[
+\lim_{n\to+\infty}(1-\varepsilon)\frac{1+(1-\varepsilon)\frac{\ln n}{n}}{1-\frac{\ln(1-\varepsilon)}{\ln n}-\frac{\ln\ln n}{\ln n}}=1-\varepsilon<1,
+\]
+donc à partir d'un certain rang $N_\varepsilon$, $f\left(\frac{(1-\varepsilon)\ln n}{n}\right)\leqslant\frac{1}{n}=f(y_n)$. On en déduit que pour $n\geqslant N_\varepsilon$,
+$\dfrac{(1-\varepsilon)\ln n}{n}\leqslant y_n$.
+
+En résumé, à partir d'un certain rang, $1-\varepsilon\leqslant y_n\dfrac{n}{\ln n}\leqslant1+\varepsilon$. On a bien démontré que $\lim_{n\to+\infty}y_n\dfrac{n}{\ln n}=1$, c'est-à-dire que
+$\boxed{y_n\underset{n\to+\infty}{\sim}\frac{\ln n}{n}}$.
+}
+\end{enumerate}
+}

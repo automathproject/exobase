@@ -1,0 +1,54 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.6, p. 436
+\uuid{OifL}
+\titre{Calculs de limites de fonctions (4)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Limite de fonctions}
+\theme{limite de fonction, quantité conjuguée, taux d'accroissement, sinus hyperbolique}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a}
+
+\contenu{
+\texte{Déterminer les limites suivantes :}
+\begin{enumerate}
+\item \question{$\displaystyle\lim_{x\to+\infty}\frac{\operatorname{sh}\left(x^2e^{-x}\right)}{e^{-x}}$}
+\reponse{
+On a : $\dfrac{\operatorname{sh}\left(x^2e^{-x}\right)}{e^{-x}}=x^2\,\dfrac{\operatorname{sh}\left(x^2e^{-x}\right)}{x^2e^{-x}}$. En posant $X=x^2e^{-x}\xrightarrow[x\to+\infty]{}0$, comme $\dfrac{\operatorname{sh} X}{X}\xrightarrow[X\to0]{}1$, on obtient
+$\dfrac{\operatorname{sh}\left(x^2e^{-x}\right)}{x^2e^{-x}}\xrightarrow[x\to+\infty]{}1$. Donc $\displaystyle\lim_{x\to+\infty}\frac{\operatorname{sh}\left(x^2e^{-x}\right)}{e^{-x}}=\boxed{+\infty}$.
+}
+
+\item \question{$\displaystyle\lim_{x\to3}\frac{\sqrt{x}-\sqrt{3}}{x-3}$}
+\reponse{
+On reconnaît le taux d'accroissement de $x\longmapsto\sqrt{x}$ en $x=3$. Cette fonction est dérivable en $x=3$ donc on obtient :
+$\displaystyle\lim_{x\to3}\frac{\sqrt{x}-\sqrt{3}}{x-3}=\boxed{\dfrac{\sqrt{3}}{6}}$.
+}
+
+\item \question{$\displaystyle\lim_{x\to+\infty}x\left(\sqrt{x+\sqrt{x+1}}-\sqrt{x+\sqrt{x-1}}\right)$}
+\reponse{
+\[
+\begin{aligned}
+& x\left(\sqrt{x+\sqrt{x+1}}-\sqrt{x+\sqrt{x-1}}\right)\\
+= {} & x\,\frac{\left(\sqrt{x+\sqrt{x+1}}-\sqrt{x+\sqrt{x-1}}\right)\left(\sqrt{x+\sqrt{x+1}}+\sqrt{x+\sqrt{x-1}}\right)}{\sqrt{x+\sqrt{x+1}}+\sqrt{x+\sqrt{x-1}}}\\
+= {} & x\,\frac{\sqrt{x+1}-\sqrt{x-1}}{\sqrt{x+\sqrt{x+1}}+\sqrt{x+\sqrt{x-1}}}\\
+= {} & x\,\frac{\left(\sqrt{x+1}-\sqrt{x-1}\right)\left(\sqrt{x+1}+\sqrt{x-1}\right)}{\left(\sqrt{x+\sqrt{x+1}}+\sqrt{x+\sqrt{x-1}}\right)\left(\sqrt{x+1}+\sqrt{x-1}\right)}\\
+= {} & x\,\frac{2}{\left(\sqrt{x+\sqrt{x+1}}+\sqrt{x+\sqrt{x-1}}\right)\left(\sqrt{x+1}+\sqrt{x-1}\right)}\\
+= {} & x\,\frac{2}{\sqrt{x}\left(\sqrt{1+\sqrt{\frac{1}{x}+\frac{1}{x^2}}}+\sqrt{1+\sqrt{\frac{1}{x}-\frac{1}{x^2}}}\right)\sqrt{x}\left(\sqrt{1+\frac{1}{x}}+\sqrt{1-\frac{1}{x}}\right)}\\
+= {} & \frac{2}{\left(\sqrt{1+\sqrt{\frac{1}{x}+\frac{1}{x^2}}}+\sqrt{1+\sqrt{\frac{1}{x}-\frac{1}{x^2}}}\right)\left(\sqrt{1+\frac{1}{x}}+\sqrt{1-\frac{1}{x}}\right)}\xrightarrow[x\to+\infty]{}\boxed{\frac{1}{2}}
+\end{aligned}
+\]
+}
+
+\item \question{$\displaystyle\lim_{x\to-1}\frac{x^3-4x^2+x+6}{x^2+3x+2}$}
+\reponse{$\dfrac{x^3-4x^2+x+6}{x^2+3x+2}=\dfrac{(x+1)\left(x^2-5x+6\right)}{(x+1)(x+2)}\xrightarrow[x\to-1]{}\boxed{12}$}
+
+\item \question{$\displaystyle\lim_{x\to+\infty}\frac{2x^3-5x+10}{x^2+2x+2}$}
+\reponse{$\dfrac{2x^3-5x+10}{x^2+2x+2}=\dfrac{x^3}{x^2}\,\dfrac{2-\dfrac{5}{x^2}+\dfrac{10}{x^3}}{1+\dfrac{2}{x}+\dfrac{2}{x^2}}\xrightarrow[x\to+\infty]{}\boxed{+\infty}$}
+
+\item \question{$\displaystyle\lim_{x\to+\infty}\sqrt{x^2+x-1}-x\sqrt{x}$}
+\reponse{$\sqrt{x^2+x-1}-x\sqrt{x}=x\sqrt{x}\left(\sqrt{\dfrac{1}{x}+\dfrac{1}{x^2}-\dfrac{1}{x^3}}-1\right)\xrightarrow[x\to+\infty]{}\boxed{-\infty}$}
+\end{enumerate}
+}

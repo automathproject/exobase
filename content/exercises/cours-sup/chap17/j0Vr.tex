@@ -1,0 +1,51 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.27, p. 682
+\uuid{j0Vr}
+\titre{Dérivées croisées différentes en (0,0)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonction de plusieurs variables}
+\sousChapitre{Différentielle seconde}
+\theme{dérivées partielles d'ordre 2, théorème de Schwarz, contre-exemple}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mp-mpi.calcul-differentiel-optimisation, pt.fonctions-deux-trois-variables.e, pc.fonctions-plusieurs-variables, psi.fonctions-plusieurs-variables, mpsi-mp2i.fonctions-deux-variables.b, pcsi.fonctions-deux-variables.b, ptsi.fonctions-deux-variables.b}
+
+\contenu{
+\texte{Soit $f:\mathbb{R}^2\to\mathbb{R}$ donnée par :
+\[
+f(x,y)=\begin{cases}\dfrac{xy^3}{x^2+y^2} & \text{si }(x,y)\neq(0,0)\\0 & \text{si }(x,y)=(0,0)\end{cases}
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $f$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$.}
+\reponse{
+On a, pour $(x,y)\neq(0,0)$,
+\[
+\begin{aligned}
+\dfrac{\partial f}{\partial x}(x,y)&=\frac{y^3\left(x^2+y^2\right)-2x^2y^3}{\left(x^2+y^2\right)^2}=\frac{y^3\left(y^2-x^2\right)}{\left(x^2+y^2\right)^2}\\
+\dfrac{\partial f}{\partial y}(x,y)&=\frac{3y^2x\left(x^2+y^2\right)-2xy^4}{\left(x^2+y^2\right)^2}=\frac{y^2x\left(3x^2+y^2\right)}{\left(x^2+y^2\right)^2}.
+\end{aligned}
+\]
+On en déduit que
+\[
+\begin{aligned}
+\dfrac{\partial f}{\partial x}(\rho\cos\theta,\rho\sin\theta)&=\rho\sin^3\theta\left(\sin^2\theta-\cos^2\theta\right)\\
+\dfrac{\partial f}{\partial y}(\rho\cos\theta,\rho\sin\theta)&=\rho\sin^2\theta\cos\theta\left(3\cos^2\theta+\sin^2\theta\right)
+\end{aligned}
+\]
+et ces deux quantités tendent vers $0$ quand $\rho\to0$. Par ailleurs $f(x,0)=f(0,y)=0$ donc $\dfrac{\partial f}{\partial x}(0,0)=\dfrac{\partial f}{\partial y}(0,0)=0$. Ce qui veut dire que $\dfrac{\partial f}{\partial x}$ et $\dfrac{\partial f}{\partial y}$ sont continues en $(0,0)$. $f$ est bien de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$.
+}
+
+\item \question{Montrer que $\dfrac{\partial^2f}{\partial x\partial y}(0,0)$ et $\dfrac{\partial^2f}{\partial y\partial x}(0,0)$ existent et diffèrent. Qu'en déduire ?}
+\reponse{
+$\dfrac{1}{y}\dfrac{\partial f}{\partial x}(0,y)=\dfrac{1}{y}\cdot\dfrac{y^5}{y^4}=1$. On en déduit, à la limite, que $\dfrac{\partial}{\partial y}\left[\dfrac{\partial f}{\partial x}\right](0,0)=1$.
+
+$\dfrac{1}{x}\dfrac{\partial f}{\partial y}(x,0)=\dfrac{1}{x}\times0=0$. On en déduit, à la limite, que $\dfrac{\partial}{\partial x}\left[\dfrac{\partial f}{\partial y}\right](0,0)=0$.
+
+Comme les deux dérivées croisées sont différentes en $(0,0)$, d'après le théorème de Schwarz, c'est le signe que $f$ n'est pas de classe $\mathcal{C}^2$ sur $\mathbb{R}^2$.
+}
+\end{enumerate}
+}

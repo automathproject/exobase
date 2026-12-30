@@ -1,0 +1,66 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 4.1, p. 173
+\uuid{H9Cq}
+\titre{Étude de la fonction x puissance x+1}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Etude de fonctions}
+\theme{étude de fonction, exponentielle, logarithme, tableau de variations, branche parabolique}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.a, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.c}
+
+\contenu{
+\question{
+Étudier la fonction définie par $f(x)=x^{x+1}$.
+}
+\reponse{
+\begin{enumerate}
+\item Comme :
+\[
+f(x)=x^{x+1}=e^{(x+1)\ln x}
+\]
+$f$ est définie sur $\mathbb{R}_+^*$.
+\item Soit $x\in\mathbb{R}_+^*$. On a : $f'(x)=\dfrac{x\ln x+x+1}{x}x^{x+1}$ donc $f'$ est du signe de $x\ln x+x+1$.
+Introduisons la fonction : $g:\left\{\begin{array}{ccc}\mathbb{R}_+^* & \longrightarrow & \mathbb{R}\\ x & \longmapsto & x\ln x+x+1\end{array}\right.$. Pour tout $x\in\mathbb{R}_+^*$ : $g'(x)=\ln x+2$. On en
+déduit les variations de $g$ et le signe de $f'$ :
+\[
+\begin{array}{|c|ccccc|}
+\hline
+x & 0 & & e^{-2} & & +\infty\\ \hline
+g'(x) & & - & 0 & + & \\ \hline
+g(x) & 1 & \searrow & g\left(e^{-2}\right) & \nearrow & +\infty\\ \hline
+f'(x) & & + & & + & \\ \hline
+\end{array}
+\]
+Remarquons que $g\left(e^{-2}\right)=1-e^{-2}>0$ et en utilisant les limites usuelles, on obtient : $g(x)\xrightarrow[x\to0^+]{}1$.
+\item Le tableau de variation de $f$ est donc :
+\[
+\begin{array}{|c|ccc|}
+\hline
+x & 0 & & +\infty\\ \hline
+f'(x) & 1 & + & \\ \hline
+f(x) & 0 & \nearrow & +\infty\\ \hline
+\end{array}
+\]
+les limites étant obtenues en utilisant les limites usuelles et par opération sur les limites.
+\item Le graphe de $f$ admet une branche infinie quand $x\to+\infty$. Si $x\in\mathbb{R}_+^*$ :
+\[
+\frac{x^{x+1}}{x}=x^x\xrightarrow[x\to+\infty]{}+\infty.
+\]
+Le graphe de $f$ n'admet donc pas d'asymptote quand $x\to+\infty$. On a affaire à une branche parabolique de direction $Oy$.
+\item On en déduit le graphe de $f$ :
+
+\begin{tikzpicture}[>=latex]
+\draw[->] (-0.5,0) -- (3,0);
+\draw[->] (0,-0.5) -- (0,3);
+\foreach \k in {1,2} {\draw (\k,-0.08) -- (\k,0.08); \draw (-0.08,\k) -- (0.08,\k); \node[below] at (\k,-0.08) {$\k$}; \node[left] at (-0.08,\k) {$\k$};}
+\draw[dotted] (-0.5,-0.5) -- (2.4,2.4) node[right] {$y=x$};
+\draw[red,thick,domain=0.01:1.5,samples=80] plot (\x,{exp((\x+1)*ln(\x))}) node[above] {$y=f(x)$};
+\end{tikzpicture}
+\end{enumerate}
+}
+}

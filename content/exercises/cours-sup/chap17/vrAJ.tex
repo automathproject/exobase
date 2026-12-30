@@ -1,0 +1,29 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.4, p. 675
+\uuid{vrAJ}
+\titre{Limite en (0,0) d'un quotient avec valeurs absolues (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonction de plusieurs variables}
+\sousChapitre{Limite}
+\theme{fonction de deux variables, limite, coordonnées polaires}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-deux-variables.a, pcsi.fonctions-deux-variables.a, ptsi.fonctions-deux-variables.a}
+
+\contenu{
+\texte{Déterminer la limite lorsque $(x,y)\to(0,0)$ de}
+\question{
+\[
+f(x,y)=\frac{\operatorname{sh} x\operatorname{sh} y}{|x|+|y|}
+\]
+}
+\reponse{
+Il est clair que si la limite existe, c'est $0$. Par ailleurs, pour $x$ et $y$ non nuls, $f(x,y)=\dfrac{\operatorname{sh} x\operatorname{sh} y}{xy}\cdot\dfrac{xy}{|x|+|y|}$. Les deux fonctions
+\[
+(x,y)\longmapsto\begin{cases}\dfrac{\operatorname{sh} x}{x} & \text{si }x\neq0\\1 & \text{si }x=0\end{cases}\quad\text{et}\quad(x,y)\longmapsto\begin{cases}\dfrac{\operatorname{sh} y}{y} & \text{si }y\neq0\\1 & \text{si }y=0\end{cases}
+\]
+sont continues sur $\mathbb{R}^2$, il en est de même de leur produit. Reste $g:(x,y)\longmapsto\dfrac{xy}{|x|+|y|}$. En polaire, $g(\rho\cos\theta,\rho\sin\theta)=\dfrac{\rho\cos\theta\sin\theta}{|\cos\theta|+|\sin\theta|}$. La fonction $\theta\longmapsto|\cos\theta|+|\sin\theta|$ ne s'annule pas sur $[0,2\pi]$ et admet donc un minimum strictement positif $m$ (il n'est pas difficile de voir que $m=1$). Donc $|g(\rho\cos\theta,\rho\sin\theta)|\leqslant\dfrac{\rho}{m}$ et donc $\displaystyle\lim_{(x,y)\to(0,0)}g(x,y)=0$ et donc finalement $\displaystyle\lim_{(x,y)\to(0,0)}f(x,y)=0$.
+}
+}

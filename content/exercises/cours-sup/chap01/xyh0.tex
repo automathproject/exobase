@@ -1,0 +1,66 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 1.25, p. 50
+% Mise à jour : édition du 2 juillet 2013, exercice 1.25, p. 52
+\uuid{xyh0}
+\titre{Sommes de cosinus et de sinus de multiples d'un angle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Trigonométrie}
+\theme{somme géométrique, angle moitié, parties réelle et imaginaire, dérivation}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-complexes.c, pcsi.nombres-complexes.c, ptsi.nombres-complexes.c, mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a}
+
+\contenu{
+\texte{
+Soient $n\in\mathbb{N}$ et $\theta\in\mathbb{R}\setminus2\pi\mathbb{Z}$.
+}
+\begin{enumerate}
+\item \question{Montrer que :
+\[
+\sum_{k=0}^{n}e^{ik\theta}=e^{in\frac{\theta}{2}}\frac{\sin\frac{(n+1)\theta}{2}}{\sin\frac{\theta}{2}}
+\]}
+\reponse{
+Comme $\theta\in\mathbb{R}\setminus2\pi\mathbb{Z}$, $e^{i\theta}\neq1$ et en reconnaissant la somme des $n+1$ premiers
+termes d'une suite géométrique de raison $e^{i\theta}$, on a :
+\[
+\sum_{k=0}^{n}e^{ik\theta}=\sum_{k=0}^{n}\left(e^{i\theta}\right)^k=\frac{1-e^{i(n+1)\theta}}{1-e^{i\theta}}
+=\frac{e^{i\frac{(n+1)\theta}{2}}}{e^{i\frac{\theta}{2}}}\,\frac{e^{-i\frac{(n+1)\theta}{2}}-e^{i\frac{(n+1)\theta}{2}}}{e^{-i\frac{\theta}{2}}-e^{i\frac{\theta}{2}}}
+=\boxed{e^{in\frac{\theta}{2}}\frac{\sin\frac{(n+1)\theta}{2}}{\sin\frac{\theta}{2}}}
+\]
+}
+
+\item \question{En déduire :
+\[
+\sum_{k=0}^{n}\cos(k\theta)\quad\text{et}\quad\sum_{k=0}^{n}\sin(k\theta)
+\]}
+\reponse{
+Par ailleurs :
+\[
+\sum_{k=0}^{n}\cos(k\theta)=\operatorname{Re}\left(\sum_{k=0}^{n}e^{ik\theta}\right)=\boxed{\cos\left(n\frac{\theta}{2}\right)\frac{\sin\frac{(n+1)\theta}{2}}{\sin\frac{\theta}{2}}}
+\]
+\[
+\sum_{k=0}^{n}\sin(k\theta)=\operatorname{Im}\left(\sum_{k=0}^{n}e^{ik\theta}\right)=\boxed{\sin\left(n\frac{\theta}{2}\right)\frac{\sin\frac{(n+1)\theta}{2}}{\sin\frac{\theta}{2}}}
+\]
+}
+
+\item \question{En déduire :
+\[
+\sum_{k=0}^{n}k\sin(k\theta)
+\]}
+\reponse{
+Pour la dernière somme, il suffit de dériver par rapport à $\theta$ l'égalité
+\[
+\sum_{k=0}^{n}\cos(k\theta)=\cos\left(n\frac{\theta}{2}\right)\frac{\sin\frac{(n+1)\theta}{2}}{\sin\frac{\theta}{2}}
+=\frac{\sin\frac{(2n+1)\theta}{2}}{2\sin\frac{\theta}{2}}+\frac{1}{2}.
+\]
+On trouve alors
+\[
+\sum_{k=0}^{n}k\sin(k\theta)=\boxed{\frac{\sin\frac{(2n+1)\theta}{2}\cos\frac{\theta}{2}-(2n+1)\cos\frac{(2n+1)\theta}{2}\sin\frac{\theta}{2}}{4\sin^2\frac{\theta}{2}}}.
+\]
+}
+\end{enumerate}
+}

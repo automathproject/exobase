@@ -1,0 +1,43 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.9, p. 438
+\uuid{GgO0}
+\titre{Calculs de limites de fonctions (7)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Limite de fonctions}
+\theme{limite de fonction, croissances comparées, partie entière, comparaison}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a}
+
+\contenu{
+\texte{Déterminer les limites suivantes :}
+\begin{enumerate}
+\item \question{$\displaystyle\lim_{x\to+\infty}e^{x-\sin x}$}
+\reponse{$e^{x-\sin x}\geqslant e^{x-1}$ donc par comparaison $\displaystyle\lim_{x\to+\infty}e^{x-\sin x}=\boxed{+\infty}$.}
+
+\item \question{$\displaystyle\lim_{x\to+\infty}x^{\frac{1}{x}}$}
+\reponse{$x^{\frac{1}{x}}=e^{\frac{\ln x}{x}}\xrightarrow[x\to+\infty]{}\boxed{1}$ par composition et car $\ln x=\underset{x\to+\infty}{o}(x)$.}
+
+\item \question{$\displaystyle\lim_{x\to+\infty}x\ln\left(1+\frac{1}{x}\right)$}
+\reponse{
+$x\ln\left(1+\dfrac{1}{x}\right)=\dfrac{\ln\left(1+\frac{1}{x}\right)}{\frac{1}{x}}=\dfrac{\ln(1+X)}{X}$ avec $X=\dfrac{1}{x}\xrightarrow[x\to+\infty]{}0$ et $\displaystyle\lim_{X\to0}\frac{\ln(1+X)}{X}=1$ donc
+$\displaystyle\lim_{x\to+\infty}x\ln\left(1+\frac{1}{x}\right)=\boxed{1}$ par utilisation des limites usuelles.
+}
+
+\item \question{$\displaystyle\lim_{x\to+\infty}\frac{3x-5}{\sqrt{x^2-1}}$}
+\reponse{$\dfrac{3x-5}{\sqrt{x^2-1}}=\dfrac{x}{x}\,\dfrac{3-\frac{5}{x}}{\sqrt{1-\frac{1}{x^2}}}\xrightarrow[x\to+\infty]{}\boxed{3}$}
+
+\item \question{$\displaystyle\lim_{x\to1}\frac{1}{1-x}-\frac{3}{1-x^3}$}
+\reponse{$\dfrac{1}{1-x}-\dfrac{3}{1-x^3}=\dfrac{x^2+x-2}{1-x^3}=-\dfrac{2+x}{x^2+x+1}\xrightarrow[x\to1]{}\boxed{-1}$}
+
+\item \question{$\displaystyle\lim_{x\to+\infty}\left(\ln x+2x+1-E(x)\right)$}
+\reponse{
+Pour tout $x\in\mathbb{R}_+^*$, $E(x)\leqslant x$. Donc : $\ln x+x+1\leqslant\ln x+2x+1-E(x)$ et comme $\ln x+x+1\xrightarrow[x\to+\infty]{}+\infty$, par comparaison :
+$\displaystyle\lim_{x\to+\infty}\left(\ln x+2x+1-E(x)\right)=\boxed{+\infty}$.
+}
+\end{enumerate}
+}

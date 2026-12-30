@@ -1,0 +1,55 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.94, p. 577
+\uuid{28u2}
+\titre{Limite de la somme des inverses des factorielles}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Autre}
+\theme{intégrale, intégration par parties, relation de récurrence, nombre e}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\texte{
+Soit $n\in\mathbb{N}$. On pose
+\[
+I_n=\int_0^1\frac{t^n}{n!}e^{1-t}\,\mathrm{d}t
+\]
+}
+\begin{enumerate}
+\item \question{Déterminer $\displaystyle\lim_{n\to+\infty}I_n$ ;}
+\reponse{
+Pour tout $t\in[0,1]$, on a $0\leqslant\dfrac{t^n}{n!}e^{1-t}\leqslant\dfrac{e}{n!}$. Donc :
+\[
+0\leqslant I_n\leqslant\int_0^1\frac{e}{n!}\,\mathrm{d}t=\frac{e}{n!}.
+\]
+Par le théorème des gendarmes, $I_n\xrightarrow[n\to+\infty]{}0$.
+}
+
+\item \question{Trouver une relation de récurrence entre $I_{n+1}$ et $I_n$ ;}
+\reponse{
+On effectue une intégration par parties :
+\[
+I_n=\int_0^1\frac{t^n}{n!}e^{1-t}\,\mathrm{d}t=\left[\frac{t^{n+1}}{(n+1)!}e^{1-t}\right]_0^1+\int_0^1\frac{t^{n+1}}{(n+1)!}e^{1-t}\,\mathrm{d}t=\frac{1}{(n+1)!}+I_{n+1}
+\]
+donc $\boxed{I_{n+1}=I_n-\dfrac{1}{(n+1)!}}$.
+}
+
+\item \question{
+En déduire la limite de la suite de terme général
+\[
+S_n=\sum_{k=0}^n\frac{1}{k!}
+\]
+}
+\reponse{
+Par télescopage, on en déduit que
+\[
+\sum_{k=0}^n\frac{1}{k!}=I_0-I_n+1
+\]
+et donc que $S_n\xrightarrow[n\to+\infty]{}I_0+1$. Comme $I_0=e-1$, $\boxed{S_n\xrightarrow[n\to+\infty]{}e}$.
+}
+\end{enumerate}
+}

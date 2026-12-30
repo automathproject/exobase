@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 20.22, p. 751
+\uuid{NDfJ}
+\titre{Petit théorème de Fermat}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Nombres premiers, nombres premiers entre eux}
+\theme{petit théorème de Fermat, coefficients binomiaux, nombres premiers}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.arithmetique-entiers.d, mpsi-mp2i.arithmetique-entiers.e}
+
+\contenu{
+\texte{Soit $p$ un nombre premier.}
+\begin{enumerate}
+\item \question{Montrer que $\forall k\in\llbracket1,p-1\rrbracket,\quad p\mid\dbinom{p}{k}$.}
+\reponse{
+Soit $k\in\llbracket1,p-1\rrbracket$. On sait que $k!\dbinom{p}{k}=p(p-1)\cdots(p-k+1)$. Donc $p$ divise $k!\dbinom{p}{k}$ et, comme $p$ est premier, $p\mid k!$ ou $p\mid\dbinom{p}{k}$. Si $p\mid k!$ alors $p$ divise un des entiers $1,2,\dots,k<p$ ce qui n'est pas possible et prouve la propriété.
+}
+
+\item \question{En déduire le petit théorème de Fermat :
+\[
+\forall n\in\mathbb{Z},\quad p\mid n^p-n.
+\]
+}
+\reponse{
+On effectue un raisonnement par récurrence. Si $n=0$ alors la propriété est vérifiée. Soit $n\in\mathbb{N}$. On la suppose vraie au rang $n$ : $p\mid n^p-n$ et on montre que $p\mid(n+1)^p-(n+1)$. On utilise la formule du binôme :
+\[
+(n+1)^p-(n+1)=\sum_{k=0}^p\binom{p}{k}n^k-(n+1)=n^p-n+\sum_{k=1}^{p-1}\binom{p}{k}n^k
+\]
+Comme $p\mid n^p-n$ et que $p\mid\dbinom{p}{k}$ pour $k\in\llbracket1,p-1\rrbracket$, on sait que $p\mid(n+1)^p-(n+1)$ et le petit théorème de Fermat est prouvé par récurrence pour $n\geqslant0$. Si $n<0$ et si $p=2$ alors $n^2-n=n(n-1)$ est clairement divisible par $2$. Si $p>2$, comme $p$ est premier il est impair et en notant $m=-n$, on a $n^p-n=-m^p+m=-\left(m^p-m\right)$ qui est divisible par $p$.
+}
+\end{enumerate}
+}

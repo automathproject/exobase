@@ -1,0 +1,55 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 20.11, p. 747
+\uuid{NpNE}
+\titre{Résolution générale de l'équation diophantienne Ax + By = C}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Pgcd, ppcm, algorithme d'Euclide}
+\theme{équation diophantienne, théorème de Bézout, théorème de Gauss}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.arithmetique-entiers.b, mpsi-mp2i.arithmetique-entiers.c}
+
+\contenu{
+\texte{On se donne trois entiers non nuls $(A,B,C)\in\left(\mathbb{Z}^*\right)^3$, et on considère l'équation diophantienne :
+\[
+(E):Ax+By=C\quad(x,y)\in\mathbb{Z}^2
+\]
+Résoudre cette équation consiste à déterminer l'ensemble des solutions $\mathcal{S}=\left\{(x,y)\in\mathbb{Z}^2\mid Ax+By=C\right\}$.}
+\begin{enumerate}
+\item \question{Notons $\delta=A\wedge B$. Montrer que si $\delta$ ne divise pas $C$, alors $\mathcal{S}=\varnothing$.}
+\reponse{
+Par contraposée, si $\mathcal{S}\neq\varnothing$ alors il existe $(x,y)\in\mathbb{Z}^2$ tel que $Ax+By=C$. Comme $\delta\mid A$ et $\delta\mid B$, $\delta\mid C$.
+}
+
+\item \question{On suppose désormais que $\delta\mid C$. Il existe trois entiers non nuls $\left(A',B',C'\right)\in\left(\mathbb{Z}^*\right)^3$ tels que $A=\delta A'$, $B=\delta B'$ avec $A'\wedge B'=1$, et $C=\delta C'$. Montrer que l'équation $(E)$ a même ensemble de solutions que l'équation
+\[
+\left(E'\right):A'x+B'y=C'
+\]
+}
+\reponse{
+Soit $(x,y)$ une solution de $(E)$. Alors $Ax+By=C$. Comme $A,B,C$ sont divisibles par $\delta$, on peut écrire $A'x+B'y=C'$ et $(x,y)$ est solution de $\left(E'\right)$. Réciproquement, si $(x,y)$ est solution de $\left(E'\right)$ alors $A'x+B'y=C'$ et en multipliant par $\delta$, on obtient $Ax+By=C$ et $(x,y)$ est solution de $(E)$.
+}
+
+\item \question{Comment trouver une solution particulière de l'équation $\left(E'\right)$ ?}
+\reponse{
+Comme $A'$ et $B'$ sont premiers entre eux, on peut déterminer un couple $(u,v)$ de coefficients de Bézout tels que $A'u+B'v=1$. Alors $\left(C'u,C'v\right)$ est une solution de $\left(E'\right)$.
+}
+
+\item \question{En déduire l'ensemble $\mathcal{S}$ de toutes les solutions.}
+\reponse{
+On considère une solution particulière $(u,v)$ de $\left(E'\right)$. On cherche une autre solution de $\left(E'\right)$. On peut l'écrire $(u+a,v+b)$ où $a,b\in\mathbb{Z}$. On doit alors avoir $A'(u+a)+B'(v+b)=C'$ soit $A'a+B'b=0$. Comme $A'\wedge B'=1$, on en déduit grâce au théorème de Gauss que $a$ est un multiple de $B'$ et que $b$ est un multiple de $A'$ : $a=kB'$ et $b=lA'$. On injecte dans $A'a+B'b=0$ et on trouve que $l=-k$. Donc une solution de $\left(E'\right)$ est de la forme $\left(u+kB',v-kA'\right)$ où $k\in\mathbb{Z}$. Réciproquement, on vérifie facilement que tout couple de cette forme est solution de $\left(E'\right)$. On en déduit que $\boxed{\mathcal{S}=\left\{\left(u+kB',v-kA'\right)\mid k\in\mathbb{Z}\right\}}$.
+}
+
+\item \question{Résoudre dans $\mathbb{Z}$ l'équation
+\[
+(E):24x+20y=36
+\]
+}
+\reponse{
+On applique les questions précédentes. Les solutions de $(E)$ sont celles de $\left(E'\right):6x+5y=9$. Un couple de coefficients de Bézout pour $6$ et $5$ est $(1,-1)$. Donc une solution particulière de $\left(E'\right)$ est $(9,-9)$. Les solutions de $(E)$ sont les couples $\boxed{(9+5k,-9-6k)}$ où $k\in\mathbb{Z}$.
+}
+\end{enumerate}
+}

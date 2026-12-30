@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.26, p. 491
+\uuid{XqQm}
+\titre{Dérivée n-ième d'une puissance de x fois ln(x + 1)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Calculs}
+\theme{dérivée n-ième, formule de Leibniz, récurrence, logarithme}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.derivabilite.d, pcsi.derivabilite.d, ptsi.derivabilite.d}
+
+\contenu{
+\question{
+On considère la fonction définie sur $\left]-1,+\infty\right[$ par
+\[
+f_n(x)=x^{n-1}\ln(x+1)
+\]
+Déterminer $f_n^{(n)}(x)$ en effectuant un raisonnement par récurrence.
+}
+\reponse{
+Montrons par récurrence que pour tout $n\in\mathbb{N}^*$ et $x\in\left]-1,+\infty\right[\setminus\{0\}$,
+$f_n^{(n)}(x)=\dfrac{(n-1)!}{x}\left[1-\dfrac{1}{(1+x)^n}\right]$. On vérifie facilement la propriété au rang $1$ :
+$f_1'(x)=\dfrac{1}{1+x}=\dfrac{1}{x}\left[1-\dfrac{1}{1+x}\right]$. Soit $n\geqslant2$. Supposons la propriété vraie au rang $n-1$ :
+$f_{n-1}^{(n-1)}(x)=\dfrac{(n-2)!}{x}\left[1-\dfrac{1}{(1+x)^{n-1}}\right]$. Remarquons que : $f_n(x)=xf_{n-1}(x)$. La fonction $f_n$ est un produit de fonctions $\mathcal{C}^\infty$ sur
+$\left]-1,+\infty\right[$ et elle est donc $\mathcal{C}^\infty$. On peut alors appliquer la formule de Leibniz et en utilisant l'hypothèse de récurrence, on obtient :
+\[
+\begin{aligned}
+f_n^{(n)}(x) & =xf_{n-1}^{(n)}(x)+nf_{n-1}^{(n-1)}(x)\\
+& =x\frac{(n-2)!}{x^2}\left(\frac{nx+1}{(1+x)^n}-1\right)+n\frac{(n-2)!}{x}\left[1-\frac{1}{(1+x)^{n-1}}\right]\\
+& =\frac{(n-2)!}{x}\left(\frac{nx+1}{(1+x)^n}-1+n-\frac{nx+n}{(1+x)^n}\right)\\
+& =\boxed{\frac{(n-1)!}{x}\left[1-\frac{1}{(1+x)^n}\right]}
+\end{aligned}
+\]
+On termine en appliquant le principe de récurrence. En $0$, par continuité de $f_n^{(n)}$, on obtient $f_n^{(n)}(0)=(n-1)!\times n=n!$.
+}
+}

@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.11, p. 543
+\uuid{Wg3L}
+\titre{Intégrale de t² sin²(t)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégration par parties}
+\theme{intégration par parties, linéarisation, intégrale}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\question{Calculer $I=\displaystyle\int_0^{\pi/2}t^2\sin^2(t)\,\mathrm{d}t$.}
+\reponse{
+Pour tout $t\in\mathbb{R}$, $\sin^2t=\dfrac{1-\cos(2t)}{2}$. Donc
+\[
+I=\frac{\pi^3}{48}-\frac{1}{2}\int_0^{\pi/2}t^2\cos(2t)\,\mathrm{d}t.
+\]
+Pour calculer cette dernière intégrale, on effectue deux intégrations par parties successives, les fonctions considérées étant bien de classe $\mathcal{C}^1$ sur $[0,\pi/2]$ :
+\[
+\begin{aligned}
+\int_0^{\pi/2}t^2\cos(2t)\,\mathrm{d}t & =\left[\frac{t^2\sin(2t)}{2}\right]_0^{\pi/2}-\int_0^{\pi/2}t\sin(2t)\,\mathrm{d}t\\
+& =\left[\frac{t\cos(2t)}{2}\right]_0^{\pi/2}-\frac{1}{2}\int_0^{\pi/2}\cos(2t)\,\mathrm{d}t\\
+& =-\frac{\pi}{4}-\frac{1}{4}\left[\sin(2t)\right]_0^{\pi/2}\\
+& =-\frac{\pi}{4}
+\end{aligned}
+\]
+donc $\boxed{I=\dfrac{\pi^3}{48}+\dfrac{\pi}{8}}$.
+}
+}

@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice C3.8, p. 1176
+\uuid{QP4v}
+\titre{Développement limité à l'ordre 13}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Calculs}
+\theme{développement limité, produit, sinus hyperbolique, logarithme}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b}
+
+\contenu{
+\question{Calculer le développement limité à l'ordre $13$ en $0$ de $f(x)=\operatorname{sh}^3(x)\ln^4(1+x^2)$.}
+\reponse{
+Comme $\operatorname{sh} x=x+\cdots$ et $\ln(1+x^2)=x^2-\cdots$, écrivons
+\[
+f(x)=x^3\times x^8\left[\frac{\operatorname{sh} x}{x}\right]^3\left[\frac{\ln(1+x^2)}{x^2}\right]^4
+\]
+Il suffit d'avoir le développement limité des deux crochets à l'ordre $2$ :
+\[
+\frac{\operatorname{sh} x}{x}=1+\frac{x^2}{6}+o(x^2)\qquad\left(\frac{\operatorname{sh} x}{x}\right)^3=1+\frac{x^2}{2}+o(x^2)
+\]
+\[
+\frac{\ln(1+x^2)}{x^2}=1-\frac{x^2}{2}+o(x^2)\qquad\left(\frac{\ln(1+x^2)}{x^2}\right)^4=1-2x^2+o(x^2)
+\]
+et finalement,
+\[
+\begin{aligned}
+f(x)&=x^{11}\left[1+\frac{x^2}{2}+o(x^2)\right]\left[1-2x^2+o(x^2)\right]=x^{11}\left[1-\frac32x^2+o(x^2)\right]\\
+&=x^{11}-\frac32x^{13}+o(x^{13})
+\end{aligned}
+\]
+}
+}

@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.32, p. 553
+\uuid{UrgB}
+\titre{Primitive de (cos x − sin x)/(1 + cos² x)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Fraction rationnelle en sin, cos ou en sh, ch}
+\theme{changement de variable, règles de Bioche, primitive}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\question{Calculer $\displaystyle\int\frac{\cos x-\sin x}{1+\cos^2x}\,\mathrm{d}x$ sur $\mathbb{R}$ (justifier l'intervalle).}
+\reponse{
+La fonction à intégrer est continue sur $\mathbb{R}$, car $1+\cos^2x$ ne s'annule pas. On sépare en deux primitives pour appliquer la règle de Bioche à chacune. En posant $u=\cos x$ et
+$v=\sin x$,
+\[
+\int\frac{\cos x-\sin x}{1+\cos^2x}\,\mathrm{d}x=\int\frac{\cos x}{2-\sin^2x}\,\mathrm{d}x-\int\frac{\sin x}{1+\cos^2x}\,\mathrm{d}x=\int\frac{\mathrm{d}v}{2-v^2}+\int\frac{\mathrm{d}u}{1+u^2}.
+\]
+En posant $v=\sqrt{2}w$, $\mathrm{d}v=\sqrt{2}\,\mathrm{d}w$, on a
+\[
+\int\frac{\mathrm{d}v}{2-v^2}=\frac{\sqrt{2}}{2}\int\frac{\mathrm{d}w}{1-w^2}=\frac{\sqrt{2}}{4}\ln\left|\frac{1+w}{1-w}\right|+C=\frac{\sqrt{2}}{4}\ln\left(\frac{\sqrt{2}+\sin x}{\sqrt{2}-\sin x}\right)+C
+\]
+D'où
+\[
+\int\frac{\cos x-\sin x}{1+\cos^2x}\,\mathrm{d}x=\frac{\sqrt{2}}{4}\ln\left(\frac{\sqrt{2}+\sin x}{\sqrt{2}-\sin x}\right)+\arctan\left(\cos x\right)+C
+\]
+}
+}

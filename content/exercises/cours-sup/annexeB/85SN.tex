@@ -1,0 +1,63 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice B2.12, p. 1203
+\uuid{85SN}
+\titre{Factorisation d'un déterminant d'ordre 4, par trois méthodes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{déterminant, factorisation, polynôme, produit matriciel}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b, mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c}
+
+\contenu{
+\question{Soit $a,b,c,x$ quatre complexes. Factoriser
+\[
+D=\begin{vmatrix}x&a&b&c\\a&x&c&b\\b&c&x&a\\c&b&a&x\end{vmatrix}
+\]}
+\reponse{
+\textbf{Première méthode : opérations élémentaires.} En additionnant toutes les lignes dans la première, on fait apparaître $x+a+b+c$ :
+\[
+D=(x+a+b+c)\begin{vmatrix}1&1&1&1\\a&x&c&b\\b&c&x&a\\c&b&a&x\end{vmatrix}
+\]
+La présence des $1$ sur la première ligne incite à soustraire par exemple la dernière colonne des autres :
+\[
+D=(x+a+b+c)\begin{vmatrix}0&0&0&1\\a-b&x-b&c-b&b\\b-a&c-a&x-a&a\\c-x&b-x&a-x&x\end{vmatrix}=-(x+a+b+c)\begin{vmatrix}a-b&x-b&c-b\\b-a&c-a&x-a\\c-x&b-x&a-x\end{vmatrix}
+\]
+On additionne la deuxième ligne dans la première :
+\[
+D=-(x+a+b+c)\begin{vmatrix}0&x-b+c-a&x-a+c-b\\b-a&c-a&x-a\\c-x&b-x&a-x\end{vmatrix}=-(x+a+b+c)(x-a-b+c)\begin{vmatrix}0&1&1\\b-a&c-a&x-a\\c-x&b-x&a-x\end{vmatrix}
+\]
+On soustrait la troisième colonne de la deuxième, on développe ensuite suivant la première ligne :
+\[
+\begin{aligned}
+D&=-(x+a+b+c)(x-a-b+c)\begin{vmatrix}0&0&1\\b-a&c-x&x-a\\c-x&b-a&a-x\end{vmatrix}\\
+&=-(x+a+b+c)(x-a-b+c)\begin{vmatrix}b-a&c-x\\c-x&b-a\end{vmatrix}\\
+&=(x+a+b+c)(x-a-b+c)\left[(c-x)^2-(b-a)^2\right]
+\end{aligned}
+\]
+Finalement
+\[
+\boxed{D=(x+a+b+c)(x-a-b+c)(x+a-b-c)(x-a+b-c)}
+\]
+
+\textbf{Deuxième méthode : polynôme en $x$.} Notons $P_{a,b,c}(x)$ le déterminant. $P_{a,b,c}$ est un polynôme de degré inférieur ou égal à $4$. Le coefficient de $x^4$ ne peut être obtenu qu'en prenant les $x$ de la diagonale principale. Donc ce coefficient égale $1$.
+
+En additionnant toutes les lignes dans la première, on trouve que le polynôme $X+a+b+c$ divise $P_{a,b,c}(X)$. Si l'on multiplie la deuxième et la quatrième ligne par $-1$ et que l'on additionne le tout dans la première ligne, on peut factoriser $x-a+b-c$ : cette fois, c'est $X-a+b-c$ qui divise $P_{a,b,c}(X)$. En multipliant la deuxième et la troisième ligne par $-1$, on trouve que $X-a-b+c$ divise $P_{a,b,c}(X)$ et, en multipliant la troisième et la quatrième ligne par $-1$, on trouve que $X+a-b-c$ divise $P_{a,b,c}(X)$.
+
+Lorsque les quatre nombres $a+b+c$, $-a+b-c$, $-a-b+c$, $a-b-c$ sont distincts deux à deux, ces quatre polynômes de degré $1$ sont premiers entre eux deux à deux, donc leur produit divise $P_{a,b,c}(X)$. Comme ce sont deux polynômes de degré $4$, que le deuxième est divisible par le premier et qu'ils sont tous deux unitaires, on a
+\[
+\forall x\in\mathbb{C},\quad P_{a,b,c}(x)=(x+a+b+c)(x-a+b-c)(x-a-b+c)(x+a-b-c)
+\]
+Dans le cas où au moins deux de ces nombres sont égaux, c'est-à-dire si $a=\pm b$, $a=\pm c$ ou $b=\pm c$, on remplace $b$ par $b'=b+h$ et $c$ par $c'=c+2h$. Il n'y a qu'un nombre fini de valeurs de $h$ pour lesquelles $a=\pm b'$, $a=\pm c'$ ou $b'=\pm c'$, donc l'égalité est vraie avec $(a,b',c')$ pour $h>0$ assez petit. À $x$ fixé, les deux membres sont des polynômes en $h$, donc des fonctions continues : en faisant tendre $h$ vers $0$, on obtient l'égalité pour $(a,b,c)$.
+
+\textbf{Troisième méthode : produit de matrices.} Après une bonne contemplation, il saute aux yeux que
+\[
+\begin{pmatrix}x&a&b&c\\a&x&c&b\\b&c&x&a\\c&b&a&x\end{pmatrix}\begin{pmatrix}1&-1&1&-1\\1&-1&-1&1\\1&1&1&1\\1&1&-1&-1\end{pmatrix}=\begin{pmatrix}\lambda_1&-\lambda_2&\lambda_3&-\lambda_4\\\lambda_1&-\lambda_2&-\lambda_3&\lambda_4\\\lambda_1&\lambda_2&\lambda_3&\lambda_4\\\lambda_1&\lambda_2&-\lambda_3&-\lambda_4\end{pmatrix}
+\]
+avec $\lambda_1=x+a+b+c$, $\lambda_2=x+a-b-c$, $\lambda_3=x-a+b-c$ et $\lambda_4=x-a-b+c$. En notant $V$ la deuxième matrice, on a donc $D\det V=\lambda_1\lambda_2\lambda_3\lambda_4\det V$. Il suffit de vérifier que $\det V$ est non nul. Or les vecteurs colonnes de $V$ sont non nuls et orthogonaux deux à deux : ${}^tVV=4I_4$. On retrouve bien $D=\lambda_1\lambda_2\lambda_3\lambda_4$.
+}
+}

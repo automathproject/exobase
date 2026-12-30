@@ -1,0 +1,67 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 6.19, p. 265
+% Mise à jour : édition du 2 juillet 2013, exercice 6.19, p. 272
+\uuid{vDUI}
+\titre{Courbe polaire à quatre boucles}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Courbes planes}
+\sousChapitre{Coordonnées polaires}
+\theme{courbe polaire, linéarisation, symétrie, prolongement par continuité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{pt.fonctions-vectorielles-courbes.b, pt.fonctions-vectorielles-courbes.c}
+
+\contenu{
+\question{
+Construire la courbe polaire
+\[
+\rho=\frac{\sin3\theta}{\sin\theta}
+\]
+}
+\reponse{
+\begin{enumerate}
+\item \textbf{Domaine de définition.} La fonction $\rho$ est définie sur $\mathbb{R}\setminus\pi\mathbb{Z}$. Mais en utilisant la
+trigonométrie, on montre que $\forall\theta\in\mathbb{R}$, $\sin3\theta=4\sin\theta\cos^2\theta-\sin\theta$ donc
+$\forall\theta\in\mathbb{R}\setminus\pi\mathbb{Z}$, $\rho(\theta)=4\cos^2\theta-1$ et $\rho$ se prolonge par continuité en chaque
+point de $\pi\mathbb{Z}$. On travaille donc sur $\mathbb{R}$.
+\item \textbf{Restriction de l'intervalle d'étude.} $\rho$ est $2\pi$-périodique et on travaille alors sur un intervalle de longueur
+$2\pi$. Mais $\forall\theta\in\mathbb{R}$, $\rho(\theta+\pi)=\rho(\theta)$ donc la courbe est symétrique par rapport au pôle et on
+peut travailler sur un intervalle de longueur $\pi$. Enfin, comme $\rho$ est paire, son support admet une symétrie d'axe $(Ox)$ et on
+étudie la courbe sur $I=[0,\pi/2]$.
+\item \textbf{Variations.} Pour tout $\theta\in I$, $\rho'(\theta)=-8\sin\theta\cos\theta=-4\sin(2\theta)$. Donc $\rho'$ est
+négative sur $I$. On calcule facilement que les seuls points de $I$ où $\rho'$ s'annule sont $0$ et $\pi/2$. Par ailleurs, le seul
+point de $I$ où $\rho$ s'annule est $\pi/3$. On en déduit les variations de $\rho$ :
+\[
+\begin{array}{|c|ccccc|}
+\hline
+\theta & 0 & & \frac{\pi}{3} & & \frac{\pi}{2}\\
+\hline
+\rho'(\theta) & 0 & - & -2\sqrt{3} & - & 0\\
+\hline
+\rho(\theta) & 3 & \searrow & 0 & \searrow & -1\\
+\hline
+\end{array}
+\]
+La courbe présente un vecteur tangent orthoradial en $\theta=0$ et en $\theta=\pi/2$.
+\item \textbf{Étude du point stationnaire.} La courbe ne présente pas de point stationnaire.
+\item \textbf{Étude de la branche infinie.} La courbe ne présente pas de branche infinie.
+\item \textbf{Représentation graphique.}
+\begin{center}
+\begin{tikzpicture}[>=latex,]
+\draw[->] (-3.8,0) -- (3.8,0);
+\draw[->] (0,-1.6) -- (0,1.6);
+\foreach \k in {-3,-2,-1,1,2,3} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-1,1} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick,domain=0:360,samples=240,smooth] plot ({(4*cos(\x)^2-1)*cos(\x)},{(4*cos(\x)^2-1)*sin(\x)});
+\draw[<->,blue,thick] (3,-0.6) -- (3,0.6);
+\draw[<->,blue,thick] (-0.6,-1) -- (0.6,-1);
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+
+Il s'agit de la \emph{trisectrice de Ceva}.
+}
+}

@@ -1,0 +1,44 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 26.5, p. 1036
+% Mise à jour : édition du 2 juillet 2013, exercice 26.5, p. 1070
+\uuid{0BcG}
+\titre{Permutations ayant exactement une inversion}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Groupe de permutation}
+\theme{permutation, inversion, dénombrement}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.groupe-symetrique.a, mpsi-mp2i.groupe-symetrique.b}
+
+\contenu{
+\question{Trouver le nombre de permutations de $\mathfrak{S}_n$ qui ont exactement une inversion.}
+\reponse{
+Soit $\sigma$ une telle permutation, et $i<j$ les deux éléments tels que $\sigma(i)>\sigma(j)$. Représentons $\sigma$ par des flèches : une inversion, c'est une paire de flèches qui se coupent. Pour n'avoir qu'une seule inversion, seules les flèches issues de $i$ et de $j$ doivent se couper.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=0.8]
+\draw[thick,->] (0,2)--(12.4,2);
+\draw[thick,->] (0,0)--(12.4,0);
+\foreach \x in {0,1,...,12}{\fill (\x,2) circle (2pt);\fill (\x,0) circle (2pt);}
+\node[above] at (0,2) {$1$};\node[above] at (4,2) {$i$};\node[above] at (8,2) {$j$};\node[above] at (12,2) {$n$};
+\node[below] at (0,0) {$1$};\node[below] at (3,0) {$\sigma(j)$};\node[below] at (9,0) {$\sigma(i)$};\node[below] at (12,0) {$n$};
+\draw[red,thick,->] (4,2)--(9,0);
+\draw[red,thick,->] (8,2)--(3,0);
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+\item Si $i>1$, on a $\sigma(1)=1$, sinon $1$ serait l'image d'un $k>1$ et la flèche $1\to\sigma(1)$ couperait la flèche $k\to1$. De même, de proche en proche, $\forall p\in\llbracket1,i-1\rrbracket$, $\sigma(p)=p$.
+\item On a alors $\sigma(i)>\sigma(j)\geqslant i$. Donc $i$ est l'image d'un $k>i$, dont la flèche $k\to i$ coupe la flèche $i\to\sigma(i)$. Comme il n'y en a qu'une seule qui coupe cette flèche, à savoir la flèche $j\to\sigma(j)$, on en déduit que $k=j$ et $\sigma(j)=i$.
+\item Supposons l'espace d'un instant que $i+1\neq j$. Alors $\sigma(i+1)>i$, puisque les places $1,2,\dots,i$ sont déjà prises pour les images, et la flèche $i+1\to\sigma(i+1)$ couperait la flèche $j\to i$, ce qui n'est pas possible par hypothèse. Donc $j=i+1$.
+\item L'élément $i+1$ est l'image de $i$ : sinon il serait l'image d'un $k>i+1$, et la flèche $k\to i+1$ couperait la flèche $i\to\sigma(i)$. Enfin, les flèches issues des $p>i+1$ (s'il en existe) ne se coupent pas, donc $\sigma(p)=p$.
+\end{itemize}
+Ainsi $\sigma$ est la transposition qui échange $i$ et $i+1$. Réciproquement, une permutation de cette forme ne possède qu'une inversion.
+
+On a donc $n-1$ possibilités pour $i$, et donc $\boxed{n-1}$ permutations de $\mathfrak{S}_n$ qui ont exactement une inversion.
+}
+}

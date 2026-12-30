@@ -1,0 +1,48 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.82, p. 570
+\uuid{9c2C}
+\titre{Équivalent à l'infini d'une intégrale entre x et 2x}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{théorème fondamental de l'analyse, changement de variable, équivalent}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d, mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\texte{Pour tout $x\in\mathbb{R}$, on pose $f(x)=\displaystyle\int_x^{2x}\frac{1}{\sqrt{1+t^4}}\,\mathrm{d}t$.}
+\begin{enumerate}
+\item \question{Montrer que $f$ est bien définie.}
+\reponse{
+La fonction $\varphi:t\longmapsto\dfrac{1}{\sqrt{1+t^4}}$ est continue sur $\mathbb{R}$ par opérations sur les fonctions continues. Par application du théorème fondamental, on en déduit qu'elle
+admet une primitive $F$ sur $\mathbb{R}$ et pour tout $x\in\mathbb{R}$, $f(x)=F(2x)-F(x)$. $f$ est donc bien définie sur $\mathbb{R}$. On remarque de plus que $\varphi$ étant de classe
+$\mathcal{C}^\infty$ sur $\mathbb{R}$, il en est de même de $F$.
+}
+
+\item \question{En effectuant un changement de variable, montrer que, pour tout $x\in\mathbb{R}^*$ : $f(x)=f\left(\dfrac{1}{2x}\right)$.}
+\reponse{
+Soit $x\in\mathbb{R}^*$. On a, en posant $u=\dfrac{1}{t}$ :
+\[
+\begin{aligned}
+f\left(\frac{1}{2x}\right) & =\int_{\frac{1}{2x}}^{\frac{1}{x}}\frac{1}{\sqrt{1+t^4}}\,\mathrm{d}t=\int_{2x}^x-\frac{1}{u^2}\frac{1}{\sqrt{1+\frac{1}{u^4}}}\,\mathrm{d}u\\
+& =\int_x^{2x}\frac{1}{\sqrt{1+u^4}}\,\mathrm{d}u=f(x)
+\end{aligned}
+\]
+}
+
+\item \question{En déduire un équivalent simple de $f$ en $+\infty$.}
+\reponse{
+Chercher un équivalent de $f(x)$ en $+\infty$ revient à chercher un équivalent de $f\left(\dfrac{1}{x}\right)$ en $0$. D'après la question précédente,
+$f\left(\dfrac{1}{x}\right)=f\left(\dfrac{x}{2}\right)$. D'après la première question, on peut affirmer que $x\longmapsto f\left(\dfrac{x}{2}\right)$ est de classe $\mathcal{C}^\infty$ sur
+$\mathbb{R}$ et admet donc un développement limité à l'ordre $1$ en $0$. Au voisinage de $0$, on a donc :
+\[
+f\left(\frac{x}{2}\right)=f(0)+\frac{x}{2}f'(0)+\underset{x\to0}{o}(x).
+\]
+Mais, d'après la première question, $f'(x)=2\varphi(2x)-\varphi(x)$ donc $f'(0)=1$. Il est clair d'autre part que $f(0)=0$. On a donc : $f\left(\dfrac{x}{2}\right)=\dfrac{x}{2}+\underset{x\to0}{o}(x)$, ce
+qui amène $f\left(\dfrac{x}{2}\right)\underset{x\to0}{\sim}\dfrac{x}{2}$ et il vient $\boxed{f(x)\underset{x\to+\infty}{\sim}\dfrac{1}{2x}}$.
+}
+\end{enumerate}
+}

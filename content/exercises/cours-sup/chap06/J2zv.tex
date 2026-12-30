@@ -1,0 +1,74 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 6.15, p. 262
+\uuid{J2zv}
+\titre{Courbe polaire à asymptote horizontale et point double}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Courbes planes}
+\sousChapitre{Coordonnées polaires}
+\theme{courbe polaire, asymptote, point double, passage au pôle}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{pt.fonctions-vectorielles-courbes.b, pt.fonctions-vectorielles-courbes.c}
+
+\contenu{
+\question{
+Tracer la courbe polaire $\rho=1+\tan\dfrac{\theta}{2}$. On précisera les coordonnées du point double.
+}
+\reponse{
+\begin{enumerate}
+\item \textbf{Domaine de définition de $\rho$ :} la fonction $\rho$ est définie sur
+$\mathbb{R}\setminus\{(2k+1)\pi\ ;\ k\in\mathbb{Z}\}$.
+\item \textbf{Restriction de l'intervalle d'étude :} puisque $\rho(\theta+2\pi)=\rho(\theta)$, $M(\theta+2\pi)=M(\theta)$ et il
+suffit donc de faire l'étude sur $[0,2\pi]\setminus\{\pi\}$.
+\item \textbf{Tableau de signe de $\rho$ :} il est clair que $\rho$ est croissante sur chacun des deux intervalles, et s'annule en
+$3\pi/2$.
+\[
+\begin{array}{|c|ccccccccc|}
+\hline
+\theta & 0 & & \frac{\pi}{2} & & \pi & & \frac{3\pi}{2} & & 2\pi\\
+\hline
+\rho(\theta) & 1 & \nearrow & 2 & \nearrow & {+\infty}\;\|\;{-\infty} & \nearrow & 0 & \nearrow & 1\\
+\hline
+\end{array}
+\]
+\item \textbf{Passage au pôle :} le passage au pôle correspond à un point ordinaire, à tangente verticale ($\rho$ change de signe).
+\item \textbf{Branche infinie} lorsque $\theta\to\pi$ : il y a une direction asymptotique horizontale. Pour chercher une droite
+asymptote, étudions $y(\theta)=\rho(\theta)\sin\theta$. En posant $u=\theta-\pi$,
+$\widetilde{y}(u)=y(\pi+u)=-\sin u+2\cos^2(u/2)=2-u+o(u)$. La droite d'équation $y=2$ est donc asymptote à la courbe, et lorsque
+$\theta\to\pi^-$, la courbe arrive au-dessus de l'asymptote, et lorsque $\theta\to\pi^+$, la courbe arrive sous l'asymptote.
+\item \textbf{Point double :} on voit sur le dessin que le point double vérifie $M(\theta_1)=M(\theta_1+\pi)$ avec
+$\theta_1\in[0,\pi/2]$, c'est-à-dire
+\[
+\rho(\theta_1)=-\rho(\theta_1+\pi)
+\]
+En posant $t=\tan(\theta_1/2)$, on obtient
+\[
+t^2+2t-1=0
+\]
+c'est-à-dire $t=\sqrt{2}-1$ (pour avoir $\theta_1\in[0,\pi/2]$). Alors si le point double a pour coordonnées $M=(x_1,y_1)$, on
+trouve, puisque $\rho(\theta_1)=\sqrt{2}$, que :
+\[
+\begin{aligned}
+x_1 & =\rho(\theta_1)\cos(\theta_1)=\sqrt{2}\,\frac{1-t^2}{1+t^2}=1\\
+y_1 & =\rho(\theta_1)\sin(\theta_1)=\sqrt{2}\,\frac{2t}{1+t^2}=1
+\end{aligned}
+\]
+Donc le point double est $M=(1,1)$.
+\item \textbf{Représentation graphique :}
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=0.8]
+\draw[->] (-7,0) -- (7,0);
+\draw[->] (0,-1) -- (0,3);
+\foreach \k in {-7,-6,-5,-4,-3,-2,-1,2,3,4,5,6} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {1} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick,domain=194.5:521,samples=250,smooth] plot ({(1+tan(\x/2))*cos(\x)},{(1+tan(\x/2))*sin(\x)});
+\draw[blue,dashed] (-7,2) -- (7,2);
+\draw[<->,blue,thick] (0,-0.6) -- (0,0.6);
+\fill (1,1) circle (2pt) node[above right] {$(1,1)$};
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+}
+}

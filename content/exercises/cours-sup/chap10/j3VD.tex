@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.25, p. 378
+\uuid{j3VD}
+\titre{Somme de n² termes divergeant vers l'infini}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{somme, somme des carrés, minoration}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c}
+
+\contenu{
+\question{
+Étudier la suite de terme général
+\[
+u_n=\sum_{k=1}^{n^2}\frac{k^2}{n^3+k^2}
+\]
+}
+\reponse{
+Pour tout $k\in\llbracket1,n^2\rrbracket$, $\dfrac{k^2}{n^3+k^2}\geqslant\dfrac{k^2}{n^3+n^4}$ donc
+\[
+\frac{1}{n^3+n^4}\sum_{k=1}^{n^2}k^2\leqslant u_n.
+\]
+Mais on sait que $\displaystyle\sum_{k=1}^{N}k^2=\frac{N(N+1)(2N+1)}{6}$, d'où $\displaystyle\sum_{k=1}^{n^2}k^2=\frac{n^2\left(n^2+1\right)\left(2n^2+1\right)}{6}$
+et donc
+\[
+u_n\geqslant\frac{n^2\left(n^2+1\right)\left(2n^2+1\right)}{6\left(n^3+n^4\right)}\xrightarrow[n\to+\infty]{}+\infty.
+\]
+On en déduit par comparaison que $\boxed{u_n\xrightarrow[n\to+\infty]{}+\infty}$.
+}
+}

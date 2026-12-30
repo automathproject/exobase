@@ -1,0 +1,75 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 3.24, p. 145
+\uuid{2Mgb}
+\titre{Perpendiculaire commune et distance entre deux droites}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie de l'espace}
+\sousChapitre{Distance}
+\theme{perpendiculaire commune, distance entre deux droites, produit vectoriel, produit mixte}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{ptsi.geometrie-espace.c, ptsi.geometrie-espace.d, ptsi.geometrie-espace.e}
+
+\contenu{
+\texte{
+Dans l'espace euclidien $E=\mathbb{R}^3$, rapporté à un repère orthonormé direct, on considère deux droites $\mathscr{D}_1$ et
+$\mathscr{D}_2$ d'équation cartésienne
+\[
+(\mathscr{D}_1):\begin{cases}x+y-3z+4=0\\ 2x-z+1=0\end{cases}\quad\text{et}\quad(\mathscr{D}_2):\begin{cases}x-z+1=0\\ y-z+1=0\end{cases}
+\]
+}
+\begin{enumerate}
+\item \question{Trouvez une équation cartésienne de la perpendiculaire commune $\Delta$ à $\mathscr{D}_1$ et $\mathscr{D}_2$.}
+\reponse{
+Le vecteur $\overrightarrow{d_1}\left|\begin{matrix}1\\5\\2\end{matrix}\right.$ dirige la droite $\mathscr{D}_1$ et le vecteur $\overrightarrow{d_2}\left|\begin{matrix}1\\1\\1\end{matrix}\right.$ dirige la droite $\mathscr{D}_2$. Par
+conséquent, le vecteur $\overrightarrow{d_1}\wedge\overrightarrow{d_2}\left|\begin{matrix}3\\1\\-4\end{matrix}\right.$ dirige la perpendiculaire commune $\Delta$. Écrivons une équation du plan
+$\mathscr{P}_1$ contenant les droites $\mathscr{D}_1$ et $\Delta$. En fixant $z=0$ dans l'équation cartésienne de
+$\mathscr{D}_1$, on trouve qu'un point de $\mathscr{D}_1$ est $A_1(-1/2,-7/2,0)$. Le plan $\mathscr{P}_1$ passe par $A_1$ et
+est engendré par $\overrightarrow{d_1}$ et $\overrightarrow{d_1}\wedge\overrightarrow{d_2}$. Il admet donc comme vecteur normal
+\[
+\overrightarrow{d_1}\wedge\left(\overrightarrow{d_1}\wedge\overrightarrow{d_2}\right)=\left|\begin{matrix}1\\5\\2\end{matrix}\right.\wedge\left|\begin{matrix}3\\1\\-4\end{matrix}\right.=\left|\begin{matrix}-22\\10\\-14\end{matrix}\right.
+\]
+ou encore $(11,-5,7)$. On a donc : $\mathscr{P}_1:11x-5y+7z-12=0$.
+
+De même, on détermine une équation cartésienne du plan $\mathscr{P}_2$ contenant $\mathscr{D}_2$ et $\Delta$. En fixant $z=0$
+dans l'équation cartésienne de $\mathscr{D}_2$, on trouve qu'un point de $\mathscr{D}_2$ est $A_2(-1,-1,0)$. Le vecteur
+\[
+\overrightarrow{d_2}\wedge\left(\overrightarrow{d_1}\wedge\overrightarrow{d_2}\right)=\left|\begin{matrix}1\\1\\1\end{matrix}\right.\wedge\left|\begin{matrix}3\\1\\-4\end{matrix}\right.=\left|\begin{matrix}-5\\7\\-2\end{matrix}\right.
+\]
+est normal à $\mathscr{P}_2$ donc $\mathscr{P}_2:5x-7y+2z-2=0$.
+
+On en tire une équation cartésienne de $\Delta$ :
+\[
+\boxed{(\Delta):\begin{cases}11x-5y+7z-12=0\\ 5x-7y+2z-2=0\end{cases}}
+\]
+}
+
+\item \texte{Déterminez la distance entre les droites $\mathscr{D}_1$ et $\mathscr{D}_2$ par deux méthodes différentes :}
+\begin{enumerate}
+\item \question{la première utilisant le cours.}
+\reponse{
+D'après le cours
+\[
+d(\mathscr{D}_1,\mathscr{D}_2)=\frac{\left|\det\left(\overrightarrow{d_1},\overrightarrow{d_2},\overrightarrow{A_1A_2}\right)\right|}{\left\|\overrightarrow{d_1}\wedge\overrightarrow{d_2}\right\|}
+=\frac{1}{\sqrt{26}}\left|\begin{vmatrix}1 & 1 & -1/2\\ 5 & 1 & 5/2\\ 2 & 1 & 0\end{vmatrix}\right|=\boxed{\frac{1}{\sqrt{26}}}
+\]
+}
+
+\item \question{la seconde utilisant le plan $\mathscr{P}$ contenant la droite $\mathscr{D}_2$ et parallèle à la droite $\mathscr{D}_1$.}
+\reponse{
+Pour calculer $d(\mathscr{D}_1,\mathscr{D}_2)$, considérons le plan $\mathscr{P}$ contenant la droite $\mathscr{D}_2$ et
+parallèle à la droite $\mathscr{D}_1$. Un vecteur normal à ce plan est $\overrightarrow{d_1}\wedge\overrightarrow{d_2}$ et comme $A_2\in\mathscr{P}$, une
+équation cartésienne de $\mathscr{P}$ est $3x+y-4z+4=0$.
+
+La distance entre $\mathscr{D}_1$ et $\mathscr{D}_2$ est la distance entre un point quelconque de $\mathscr{D}_1$ et le plan
+$\mathscr{P}$. On trouve
+\[
+d(\mathscr{D}_1,\mathscr{D}_2)=d(A_1,\mathscr{P})=\frac{|3\times(-1/2)-7/2+4|}{\sqrt{26}}=\boxed{\frac{1}{\sqrt{26}}}.
+\]
+}
+\end{enumerate}
+\end{enumerate}
+}

@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 28.5, p. 1137
+\uuid{j4nm}
+\titre{Point fixe et projections successives entre deux droites}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie affine dans le plan et dans l'espace}
+\sousChapitre{Applications affines}
+\theme{projection affine, théorème de Thalès, repère affine}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.sous-espaces-affines}
+
+\contenu{
+\question{Soit $D$ et $D'$ deux droites sécantes en $O$. Soit $A$ et $B$ deux points fixés sur $D$, distincts de $O$. On considère $M$ et $N$ sur $D'$ et $P$ sur $D$ tels que $(AM)$ et $(BN)$ sont parallèles et $(BM)$ et $(PN)$ sont parallèles. Démontrer que le point $P$ reste fixe lorsque $M$ se déplace sur la droite $D'$ (privée de $O$).}
+\reponse{
+C'est un exercice emprunté à un manuel de seconde. Il peut se traiter avec le théorème de Thalès.
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw (-1.5,-0.3) -- (7.2,1.44) node[above] {$D$};
+\draw (-1.2,-0.9) -- (4.4,3.3) node[left] {$D'$};
+\coordinate (A) at (2.4,0.48);\coordinate (B) at (3.36,0.672);\coordinate (P) at (4.704,0.9408);
+\coordinate (M) at (1.8,1.35);\coordinate (N) at (2.52,1.89);
+\draw[red,thick] (M) -- (A) (N) -- (B);
+\draw[blue,thick] (M) -- (B) (N) -- (P);
+\foreach \p/\n/\s in {A/A/below,B/B/below,P/P/below,M/M/above left,N/N/above left} {\fill (\p) circle (1.5pt) node[\s] {\footnotesize $\n$};}
+\fill (0,0) circle (1.5pt) node[above left] {\footnotesize $O$};
+\end{tikzpicture}
+\end{center}
+Or, avec le vocabulaire des applications affines, le théorème de Thalès s'énonce : les projections sont des applications affines.
+
+On considère donc $p_M$ la projection sur $D'$ parallèlement à $(AM)$ et $p_B$ la projection sur $D$ parallèlement à $(BM)$. $p_B\circ p_M$ est une application affine qui envoie la droite $D$ dans elle-même. Donc la (double) restriction $f_M$ de $p_B\circ p_M$ à $D$ est affine. On a $f_M(A)=p_B(M)=B$ et $f_M(O)=O$. Donc toutes les $f_M$ sont égales sur un repère affine de $D$, donc elles sont toutes égales entre elles, et $f_M(B)=p_B(N)=P$ ne dépend pas de la position de $M$, ce qu'il fallait démontrer.
+
+Plus précisément, $f_M$ est l'homothétie de centre $O$ qui envoie $A$ sur $B$, donc $P$ est défini par $\overrightarrow{OP}=\dfrac{\overline{OB}}{\overline{OA}}\,\overrightarrow{OB}$.
+}
+}

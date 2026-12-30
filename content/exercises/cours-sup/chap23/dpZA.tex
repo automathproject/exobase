@@ -1,0 +1,49 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.97, p. 879
+\uuid{dpZA}
+\titre{Projecteur construit à partir de deux projecteurs}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Morphismes particuliers}
+\theme{projecteur, noyau, image, somme directe}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b, mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d}
+
+\contenu{
+\texte{Soit un $\mathbb{K}$-espace vectoriel $E$ et deux projecteurs $p$, $q$ de $E$ vérifiant $p\circ q=0$. On pose $r=p+q-q\circ p$.}
+\begin{enumerate}
+\item \question{Montrer que $r$ est un projecteur.}
+\indication{Interpréter la relation $p\circ q=0$ en fonction des images et noyaux de $p$, $q$. Dans les démonstrations, on pourra utiliser le fait que si $r$ est un projecteur, et $x\in E$, $x\in\operatorname{Im} r\Longleftrightarrow r(x)=x$.}
+\reponse{
+Calculons
+\[
+\begin{aligned}
+r^2&=p^2+pq-pqp+qp+q^2-q^2p-qp^2-qpq+qpqp\\
+&=p+qp+q-qp-qp=p+q-qp=r
+\end{aligned}
+\]
+(on a utilisé que $p^2=p$, $q^2=q$ et $pq=0$). Donc $r$ est un projecteur ($r$ est linéaire).
+}
+\item \question{Montrer que $\operatorname{Ker} r=\operatorname{Ker} p\cap\operatorname{Ker} q$.}
+\reponse{
+$\operatorname{Ker} r\subset\operatorname{Ker} p\cap\operatorname{Ker} q$ : soit $x\in\operatorname{Ker} r$, alors $p(x)+q(x)-qp(x)=0$, et en appliquant $p$, on trouve que $p^2(x)+pq(x)-pqp(x)=0$, d'où $p(x)=0$, c'est-à-dire $x\in\operatorname{Ker} p$. En reportant dans la première égalité, on obtient $q(x)=0$, donc $x\in\operatorname{Ker} q$.
+
+$\operatorname{Ker} p\cap\operatorname{Ker} q\subset\operatorname{Ker} r$, c'est évident.
+}
+\item \question{Montrer que $\operatorname{Im} r=\operatorname{Im} p\oplus\operatorname{Im} q$.}
+\reponse{
+$\operatorname{Im} p\cap\operatorname{Im} q=\{0\}$ : soit $x\in\operatorname{Im} p\cap\operatorname{Im} q$, alors $pq(x)=0\Longrightarrow p(x)=0$ (car $x\in\operatorname{Im} q$, donc $q(x)=x$) et alors $x=0$ ($p(x)=x$, car $x\in\operatorname{Im} p$). La somme est donc directe.
+
+$\operatorname{Im} r\subset\operatorname{Im} p+\operatorname{Im} q$ : soit $x\in\operatorname{Im} r$, puisque $r$ est un projecteur, $r(x)=x$ et donc
+\[
+x=p(x)+q(x)-qp(x)=p(x)+q\left[x-p(x)\right]
+\]
+et $p(x)\in\operatorname{Im} p$, $q(x-p(x))\in\operatorname{Im} q$.
+
+$\operatorname{Im} p+\operatorname{Im} q\subset\operatorname{Im} r$ : soit $x\in\operatorname{Im} p+\operatorname{Im} q$, $\exists x_1\in\operatorname{Im} p$, $\exists x_2\in\operatorname{Im} q$ tels que $x=x_1+x_2$. Alors, $r(x)=p(x_1)+p(x_2)+q(x_1)+q(x_2)-qp(x_1)-qp(x_2)=x_1+x_2+p(x_2)+q(x_1)-qp(x_1)-qp(x_2)$. Mais $p\circ q=0\Longrightarrow\operatorname{Im} q\subset\operatorname{Ker} p$, donc $p(x_2)=0$. Alors $r(x)=x+q(x_1-p(x_1))$, mais puisque $x_1\in\operatorname{Im} p$, on sait que $p(x_1)=x_1$, et donc $r(x)=x$, ce qui prouve que $x\in\operatorname{Im} r$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,46 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.18, p. 973
+\uuid{dtHJ}
+\titre{Produit scalaire canonique sur les matrices}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace euclidien, espace normé}
+\sousChapitre{Produit scalaire, norme}
+\theme{trace, produit scalaire, inégalité de Cauchy-Schwarz, transposée}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.changements-bases.c, pc.complements-espaces-vectoriels.c, psi.complements-espaces-vectoriels.c, pt.complements-algebre-lineaire.c}
+
+\contenu{
+\texte{Soient deux matrices $A,B\in\mathcal{M}_n(\mathbb{R})$. On note
+\[
+\langle A,B\rangle=\operatorname{Tr}(A{}^t\!B)
+\]
+}
+\begin{enumerate}
+\item \question{Calculer $\langle A,B\rangle$ en fonction des coefficients de $A$ et $B$.}
+\reponse{
+On utilise la formule du produit matriciel. Si $A=(a_{ij})$ et si $B=(b_{ij})$, pour tout $i,j\in\llbracket1,n\rrbracket$, $\left[A{}^t\!B\right]_{ij}=\displaystyle\sum_{k=1}^na_{ik}b_{jk}$ donc
+\[
+\boxed{\langle A,B\rangle=\operatorname{Tr}\left(A{}^t\!B\right)=\sum_{i=1}^n\sum_{k=1}^na_{ik}b_{ik}}
+\]
+}
+\item \question{Vérifier que $\langle A,B\rangle=\langle B,A\rangle$.}
+\reponse{C'est évident d'après la formule précédente.}
+\item \question{On note $\left\|A\right\|=\sqrt{\langle A,A\rangle}$. Montrer que $\left\|A\right\|=0\Longleftrightarrow A=0$.}
+\reponse{On utilise à nouveau la formule précédente : $\left\|A\right\|^2=\displaystyle\sum_{i=1}^n\sum_{k=1}^na_{ik}^2$. Le résultat en découle immédiatement.}
+\item \question{Montrer que $A\mapsto\langle A,B\rangle$ et $B\mapsto\langle A,B\rangle$ sont des formes linéaires sur $\mathcal{M}_n(\mathbb{R})$.}
+\reponse{On montre facilement la linéarité de $A\mapsto\langle A,B\rangle$ en utilisant la linéarité de $\operatorname{Tr}$. D'après la question 2, $B\mapsto\langle A,B\rangle$ est aussi linéaire.}
+\item \question{Montrer que $\left|\langle A,B\rangle\right|\leqslant\left\|A\right\|\left\|B\right\|$.}
+\reponse{
+Si $B=0$, l'inégalité est évidente. Sinon, pour tout $t\in\mathbb{R}$,
+\[
+0\leqslant\left\|A+tB\right\|^2=\langle A+tB,A+tB\rangle=\left\|B\right\|^2t^2+2\langle A,B\rangle t+\left\|A\right\|^2.
+\]
+On obtient ainsi un trinôme du second degré en $t$. Son discriminant réduit est $\Delta'=\langle A,B\rangle^2-\left\|A\right\|^2\left\|B\right\|^2$. Comme ce trinôme est positif, il admet au plus une racine réelle et donc $\Delta'\leqslant0$. On en déduit que $\langle A,B\rangle^2-\left\|A\right\|^2\left\|B\right\|^2\leqslant0$ et donc que $\left|\langle A,B\rangle\right|\leqslant\left\|A\right\|\left\|B\right\|$.
+
+On a prouvé que $\langle\cdot,\cdot\rangle$ est un produit scalaire sur $\mathcal{M}_n(\mathbb{R})$. L'inégalité prouvée dans cette dernière question n'est autre que celle de Cauchy-Schwarz.
+}
+\end{enumerate}
+}

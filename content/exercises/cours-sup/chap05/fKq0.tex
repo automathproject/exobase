@@ -1,0 +1,48 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 5.33, p. 227
+\uuid{fKq0}
+\titre{Équation intégrale ramenée au second ordre}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Résolution d'équation différentielle du deuxième ordre}
+\theme{équation intégrale, théorème fondamental de l'analyse, équation différentielle linéaire du second ordre}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.c, pcsi.techniques-calcul-primitives.c, ptsi.techniques-calcul-primitives.c}
+
+\contenu{
+\question{
+Trouver les fonctions $f:\mathbb{R}\to\mathbb{R}$ continues vérifiant :
+\[
+\forall x\in\mathbb{R},\ f(x)=\cos x-x-\int_0^x(x-t)f(t)\,\mathrm{d}t
+\]
+}
+\reponse{
+D'après le théorème fondamental, puisque les fonctions $f$ et $t\mapsto tf(t)$ sont continues sur $\mathbb{R}$, la fonction
+définie par $F(x)=x\int_0^xf(t)\,\mathrm{d}t-\int_0^xtf(t)\,\mathrm{d}t$ est de classe $\mathscr{C}^1$ sur $\mathbb{R}$, avec
+$\forall x\in\mathbb{R}$, $F'(x)=\int_0^xf(t)\,\mathrm{d}t+xf(x)-xf(x)=\int_0^xf(t)\,\mathrm{d}t$. Par conséquent, la fonction
+$f$ est de classe $\mathscr{C}^1$ sur $\mathbb{R}$ et
+\[
+\forall x\in\mathbb{R},\quad f'(x)=-\sin x-1-\int_0^xf(t)\,\mathrm{d}t
+\]
+En appliquant encore une fois le théorème fondamental, on montre que $f$ est de classe $\mathscr{C}^2$ sur $\mathbb{R}$ et que
+\[
+\forall x\in\mathbb{R},\quad f''(x)=-\cos x-f(x)
+\]
+donc que $f$ vérifie une équation différentielle du second ordre à coefficients constants. En résolvant cette équation, il
+existe deux constantes $(A,B)\in\mathbb{R}^2$ telles que
+\[
+\forall x\in\mathbb{R},\ f(x)=A\cos x+B\sin x-\frac{x}{2}\sin x
+\]
+Mais comme d'après l'équation vérifiée par $f$, $f(0)=1$, et l'équation vérifiée par $f'$, $f'(0)=-1$, on en tire $A=1$ et
+$B=-1$. Par conséquent, la seule solution possible est
+\[
+f(x)=\cos x-\sin x-\frac{x}{2}\sin x
+\]
+On vérifie réciproquement que cette fonction est bien solution de notre problème en calculant l'intégrale
+$\int_0^x(x-t)f(t)\,\mathrm{d}t$.
+}
+}

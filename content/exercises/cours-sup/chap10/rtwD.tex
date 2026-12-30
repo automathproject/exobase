@@ -1,0 +1,71 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.69, p. 397
+\uuid{rtwD}
+\titre{Limites à l'aide d'équivalents (4)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suites équivalentes, suites négligeables}
+\theme{équivalent, croissances comparées, quantité conjuguée, exponentielle}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c}
+
+\contenu{
+\texte{Utiliser des équivalents ou des croissances comparées pour étudier la convergence des suites suivantes.}
+\begin{enumerate}
+\item \question{$u_n=n\left(e^{\sin\left(\frac{\pi}{n}\right)}-1\right)+(\ln n)^{\frac{1}{n}}$}
+\reponse{
+D'une part, $n\left(e^{\sin\left(\frac{\pi}{n}\right)}-1\right)\underset{n\to+\infty}{\sim}n\sin\left(\dfrac{\pi}{n}\right)\underset{n\to+\infty}{\sim}n\,\dfrac{\pi}{n}=\pi$. D'autre part, pour $n\geqslant2$ :
+$(\ln n)^{\frac{1}{n}}=e^{\frac{\ln(\ln n)}{n}}$ et $\dfrac{\ln(\ln n)}{n}=\dfrac{\ln n}{n}\,\dfrac{\ln(\ln n)}{\ln n}\xrightarrow[n\to+\infty]{}0$. Finalement
+$(\ln n)^{\frac{1}{n}}\xrightarrow[n\to+\infty]{}e^0=1$ et : $u_n\xrightarrow[n\to+\infty]{}\boxed{\pi+1}$.
+}
+
+\item \question{$u_n=\sqrt{n^4+4}-n^2$}
+\reponse{
+Pour tout $n\in\mathbb{N}$ :
+\[
+u_n=\sqrt{n^4+4}-n^2=\frac{\left(\sqrt{n^4+4}-n^2\right)\left(\sqrt{n^4+4}+n^2\right)}{\sqrt{n^4+4}+n^2}=\frac{4}{\sqrt{n^4+4}+n^2}\xrightarrow[n\to+\infty]{}\boxed{0}
+\]
+}
+
+\item \question{$u_n=\sqrt[4]{n^4+4}-n$}
+\reponse{
+Pour tout $n\in\mathbb{N}$ :
+\[
+u_n=\sqrt[4]{n^4+4}-n=\frac{\left(\sqrt[4]{n^4+4}-n\right)\left(\sqrt[4]{n^4+4}+n\right)}{\sqrt[4]{n^4+4}+n}=\frac{\sqrt{n^4+4}-n^2}{\sqrt[4]{n^4+4}+n}.
+\]
+En utilisant la question précédente, le numérateur tend vers $0$ et il est facile de montrer que le dénominateur tend vers $+\infty$. La suite tend donc vers $\boxed{0}$.
+}
+
+\item \question{$u_n=\dfrac{\cos n-n^2}{2^n+n\sin n}$}
+\reponse{
+$u_n=\dfrac{\cos n-n^2}{2^n+n\sin n}=\dfrac{n^2}{2^n}\,\dfrac{\dfrac{\cos n}{n^2}-1}{1+\dfrac{n\sin n}{2^n}}$. Mais, en utilisant le théorème des gendarmes et les croissances
+comparées, on montre facilement que $\dfrac{\cos n}{n^2}\xrightarrow[n\to+\infty]{}0$ et $\dfrac{n\sin n}{2^n}\xrightarrow[n\to+\infty]{}0$. Par conséquent, comme $n^2=\underset{n\to+\infty}{o}(2^n)$, il est clair que $u_n\xrightarrow[n\to+\infty]{}\boxed{0}$.
+}
+
+\item \question{$u_n=\left(\dfrac{1-1/n}{\cos(1/n)}\right)^n$}
+\reponse{
+Écrivons, pour $n\geqslant2$, $u_n=e^{a_n}$ avec
+\[
+a_n=n\ln\left(\frac{1-\dfrac{1}{n}}{\cos\dfrac{1}{n}}\right)=n\ln\left(1+\frac{1-\dfrac{1}{n}-\cos\dfrac{1}{n}}{\cos\dfrac{1}{n}}\right)
+\]
+et comme $1-\cos\dfrac{1}{n}\underset{n\to+\infty}{\sim}\dfrac{1}{2n^2}=\underset{n\to+\infty}{o}\left(-\dfrac{1}{n}\right)$, il vient que
+\[
+\frac{1-\dfrac{1}{n}-\cos\dfrac{1}{n}}{\cos\dfrac{1}{n}}\underset{n\to+\infty}{\sim}-\frac{1}{n}\xrightarrow[n\to+\infty]{}0
+\]
+Et par conséquent,
+\[
+a_n\underset{n\to+\infty}{\sim}-1\quad\text{et}\quad\boxed{u_n\xrightarrow[n\to+\infty]{}\frac{1}{e}}
+\]
+}
+
+\item \question{$u_n=\left(1+\sqrt{1+\dfrac{1}{n}}\right)^n$}
+\reponse{
+$u_n=\left(1+\sqrt{1+\dfrac{1}{n}}\right)^n=e^{n\ln\left(1+\sqrt{1+\frac{1}{n}}\right)}$ et $1+\sqrt{1+\dfrac{1}{n}}\xrightarrow[n\to+\infty]{}2$ donc
+$n\ln\left(1+\sqrt{1+\dfrac{1}{n}}\right)\xrightarrow[n\to+\infty]{}+\infty$ et il en est de même de $u_n$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,43 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.54, p. 501
+\uuid{hsQ9}
+\titre{Limite de f(t)/t à partir de celle de la dérivée}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Théorème de Rolle et accroissements finis}
+\theme{théorème des accroissements finis, limite de fonction, définition de la limite}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c}
+
+\contenu{
+\texte{Soit un réel $a\in\mathbb{R}$ et une fonction $f:\left[a,+\infty\right[\to\mathbb{R}$ dérivable sur $\left[a,+\infty\right[$.}
+\begin{enumerate}
+\item \question{On suppose que $f'(t)\xrightarrow[t\to+\infty]{}0$. Montrer que $\dfrac{f(t)}{t}\xrightarrow[t\to+\infty]{}0$.}
+\reponse{
+Soit $\varepsilon>0$. Comme $f'(t)\xrightarrow[t\to+\infty]{}0$, il existe $A_1>0$ tel que $A_1\geqslant a$ et $\forall x\geqslant A_1$, $\left|f'(x)\right|\leqslant\varepsilon$. Soit alors $x>A_1$. En
+utilisant le théorème des accroissements finis entre $A_1$ et $x$, on peut affirmer qu'il existe $c_x\in\left]A_1,x\right[$ tel que $f(x)=f(A_1)+f'(c_x)(x-A_1)$. Alors
+\[
+\frac{f(x)}{x}=\frac{f(A_1)}{x}+f'(c_x)\left(1-\frac{A_1}{x}\right)
+\]
+Comme $\dfrac{f(A_1)}{x}\xrightarrow[x\to+\infty]{}0$, il existe $A_2>0$ tel que $\forall x\geqslant A_2$, $\left|\dfrac{f(A_1)}{x}\right|\leqslant\varepsilon$.
+
+De plus, pour $x>A_1$, $0\leqslant1-\dfrac{A_1}{x}\leqslant1$.
+
+Posons $A=\max(A_1,A_2)$. Si $x>A$, on obtient l'encadrement suivant :
+\[
+\left|\frac{f(x)}{x}\right|\leqslant\left|\frac{f(A_1)}{x}\right|+\left|f'(c_x)\right|\left|1-\frac{A_1}{x}\right|\leqslant\varepsilon+\varepsilon\times1\leqslant2\varepsilon
+\]
+Il suffit alors de reprendre la démonstration avec au départ $\widetilde{\varepsilon}=\dfrac{\varepsilon}{2}$ pour avoir $\left|f(x)/x\right|\leqslant\varepsilon$ si $x>A$. On prouve ainsi
+que $f(x)/x\xrightarrow[x\to+\infty]{}0$.
+}
+
+\item \question{En déduire ensuite que si $f'(t)\xrightarrow[t\to+\infty]{}l\in\mathbb{R}$, $\dfrac{f(t)}{t}\xrightarrow[t\to+\infty]{}l$.}
+\reponse{
+Définissons une fonction $g$ par $g(x)=f(x)-lx$. Elle est dérivable sur $\left[a,+\infty\right[$ et $\forall x\geqslant a$, $g'(x)=f'(x)-l\xrightarrow[x\to+\infty]{}0$. Donc d'après la première partie,
+$\dfrac{g(x)}{x}\xrightarrow[x\to+\infty]{}0$. On trouve alors que $\dfrac{f(x)}{x}-l\xrightarrow[x\to+\infty]{}0$ ce qui prouve que $\dfrac{f(x)}{x}\xrightarrow[x\to+\infty]{}l$.
+}
+\end{enumerate}
+}

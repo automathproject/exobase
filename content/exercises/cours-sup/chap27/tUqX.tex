@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.29, p. 1076
+\uuid{tUqX}
+\titre{Meilleure approximation trigonométrique de l'exponentielle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace euclidien, espace normé}
+\sousChapitre{Projection, symétrie}
+\theme{projection orthogonale, moindres carrés, fonctions trigonométriques, intégrale}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.espaces-prehilbertiens.e, pcsi.espaces-prehilbertiens.e}
+
+\contenu{
+\question{Soit $E=\mathcal{C}([-\pi,\pi],\mathbb{R})$. Trouver $(a,b,c)\in\mathbb{R}^3$ tels que la quantité
+\[
+\frac1\pi\int_{-\pi}^\pi\left(e^t-(a+b\sin t+c\cos t)\right)^2\,\mathrm{d}t
+\]
+soit minimale.}
+\reponse{
+On se place dans $\mathcal{C}^0([-\pi,\pi],\mathbb{R})$, muni du produit scalaire $(f\mid g)=\displaystyle\int_{-\pi}^\pi f(t)g(t)\,\mathrm{d}t$, on note $u:t\longmapsto e^t$ et on considère le sous-espace engendré par $e_1=1$, $e_2=\sin t$ et $e_3=\cos t$. Il est bon de remarquer que la famille $(e_1,e_2,e_3)$ est une famille orthogonale avec $\left\|e_1\right\|^2=2\pi$, $\left\|e_2\right\|^2=\left\|e_3\right\|^2=\pi$. On cherche à minimiser $\left\|u-(ae_1+be_2+ce_3)\right\|^2$. Autrement dit, $ae_1+be_2+ce_3$ doit être la projection orthogonale de $u$ sur le sous-espace engendré par $e_1,e_2,e_3$. Autrement dit, $u-(ae_1+be_2+ce_3)$ doit être orthogonal à chacun des $e_k$, $1\leqslant k\leqslant3$. Ce qui donne :
+\[
+(u-(ae_1+be_2+ce_3)\mid e_1)=(u\mid e_1)-a\left\|e_1\right\|^2=0\quad\text{d'où}\quad a=\frac{e^\pi-e^{-\pi}}{2\pi}.
+\]
+De même $(u\mid e_2)-b\left\|e_2\right\|^2=0$ et $(u\mid e_3)-c\left\|e_3\right\|^2=0$. Or
+\[
+\int_{-\pi}^\pi e^{(1+i)t}\,\mathrm{d}t=\frac{1}{1+i}\left[e^{(1+i)t}\right]_{-\pi}^\pi=-\frac{1-i}{2}\left(e^\pi-e^{-\pi}\right),
+\]
+dont la partie imaginaire est $(u\mid e_2)$ et la partie réelle $(u\mid e_3)$. D'où
+\[
+\boxed{a=b=\frac{e^\pi-e^{-\pi}}{2\pi}=\frac{\operatorname{sh}\pi}{\pi}\quad\text{et}\quad c=-\frac{\operatorname{sh}\pi}{\pi}.}
+\]
+}
+}

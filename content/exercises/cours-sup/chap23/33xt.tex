@@ -1,0 +1,29 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.89, p. 876
+\uuid{33xt}
+\titre{Expression analytique d'une projection}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Morphismes particuliers}
+\theme{projecteur, base, coordonnées, système linéaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b, mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d}
+
+\contenu{
+\question{Dans l'espace $\mathbb{R}^3$, on considère les sous-espaces $E_1=\operatorname{Vect}((1,1,1))$ et $E_2=\left\{(x,y,z)\in\mathbb{R}^3\mid x+y+z=0\right\}$. Déterminer l'expression analytique du projecteur $p$ sur $E_2$ parallèlement à $E_1$.}
+\reponse{
+On vérifie facilement que $E_1$ et $E_2$ sont supplémentaires dans $E=\mathbb{R}^3$. On note $e=(e_1,e_2,e_3)$ la base de $E$ formée de $e_1=(1,0,0)$, $e_2=(0,1,0)$ et $e_3=(0,0,1)$. On remarque que $E_1=\operatorname{Vect}(f_1)$ avec $f_1=(1,1,1)$ et que $E_2=\operatorname{Vect}(f_2,f_3)$ avec $f_2=(1,0,-1)$ et $f_3=(0,1,-1)$. On montre que $f_1,f_2,f_3$ ne sont pas coplanaires et qu'ils forment donc une base $f$ de $E$. Soit $v\in E$. On note $(x,y,z)$ les coordonnées de $v$ dans $e$ et $(\alpha,\beta,\gamma)$ ses coordonnées dans $f$. De l'égalité $v=xe_1+ye_2+ze_3=\alpha f_1+\beta f_2+\gamma f_3$ on tire le système
+\[
+\left\{\begin{aligned}x&=\alpha+\beta\\y&=\alpha+\gamma\\z&=\alpha-\beta-\gamma\end{aligned}\right.\quad\text{qui est équivalent à}\quad\left\{\begin{aligned}\alpha&=\tfrac{1}{3}(x+y+z)\\\beta&=\tfrac{1}{3}(2x-y-z)\\\gamma&=\tfrac{1}{3}(-x+2y-z)\end{aligned}\right.
+\]
+Comme $f_1\in E_1$ et que $f_2,f_3\in E_2$ on doit avoir
+\[
+p(v)=\beta f_2+\gamma f_3=\frac{1}{3}\left((2x-y-z)(1,0,-1)+(-x+2y-z)(0,1,-1)\right)
+\]
+et donc $\boxed{p(x,y,z)=\dfrac{1}{3}(2x-y-z,-x+2y-z,-x-y+2z)}$.
+}
+}

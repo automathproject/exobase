@@ -1,0 +1,66 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.46, p. 787
+\uuid{Mymp}
+\titre{Suite de polynômes de type Tchebychev}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{polynômes de Tchebychev, récurrence, factorisation}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a, mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.f, pcsi.polynomes.e, ptsi.polynomes.e, mpsi-mp2i.nombres-complexes.b, pcsi.nombres-complexes.b, ptsi.nombres-complexes.b}
+
+\contenu{
+\texte{On définit par récurrence la suite de polynômes $\left(P_n\right)$ :
+\[
+\begin{cases}P_0=2,\quad P_1=X\\\forall n\in\mathbb{N},\quad P_{n+2}=XP_{n+1}-P_n\end{cases}
+\]
+}
+\begin{enumerate}
+\item \question{Calculer $P_2$ et $P_3$.}
+\reponse{
+$P_2=X^2-2$, $P_3=X^3-3X$.
+}
+
+\item \question{Déterminer le degré et le coefficient du terme dominant de $P_n$ pour tout $n\in\mathbb{N}$.}
+\reponse{
+$P_0$ est de degré $0$ et de coefficient dominant $2$. Par récurrence, montrons que pour tout $n\geqslant1$, le coefficient du terme dominant de $P_n$ est $1$ et $\deg P_n=n$. La propriété est clairement vraie aux rangs $1$ et $2$. Soit $n\geqslant2$. Supposons que le coefficient du terme dominant de $P_n$ et de $P_{n-1}$ est $1$ et que $\deg P_n=n$, $\deg P_{n-1}=n-1$. Comme $P_{n+1}=XP_n-P_{n-1}$, il est clair que $\deg P_{n+1}=\deg P_n+1=n+1$ et que le coefficient du terme dominant de $P_{n+1}$ est $1$. La propriété est prouvée par récurrence.
+}
+
+\item \question{Montrer que pour tout $n\in\mathbb{N}$ et pour tout $z\in\mathbb{C}^*$ :
+\[
+P_n\left(z+\frac{1}{z}\right)=z^n+\frac{1}{z^n}
+\]
+}
+\reponse{
+Démontrons à nouveau cette propriété par récurrence. Celle-ci est vraie aux rangs $0$ et $1$. Soit $n\in\mathbb{N}$. Supposons que la propriété est vraie au rang $n$ et au rang $n+1$ et prouvons-la au rang $n+2$ :
+\[
+\begin{aligned}
+P_{n+2}\left(z+\frac{1}{z}\right)&=\left(z+\frac{1}{z}\right)P_{n+1}\left(z+\frac{1}{z}\right)-P_n\left(z+\frac{1}{z}\right)\\
+&=\left(z+\frac{1}{z}\right)\left(z^{n+1}+\frac{1}{z^{n+1}}\right)-\left(z^n+\frac{1}{z^n}\right)\\
+&=z^{n+2}+\frac{1}{z^{n+2}}
+\end{aligned}
+\]
+La propriété est alors prouvée par récurrence.
+}
+
+\item \question{En déduire une expression simple de $P_n(2\cos\theta)$ pour tout $\theta\in\mathbb{R}$.}
+\reponse{
+Soit $\theta\in\mathbb{R}$. Par application de la question précédente et utilisation des relations d'Euler :
+\[
+P_n(2\cos\theta)=P_n\left(e^{i\theta}+\frac{1}{e^{i\theta}}\right)=e^{in\theta}+\frac{1}{e^{in\theta}}=\boxed{2\cos(n\theta)}
+\]
+}
+
+\item \question{Pour $n\geqslant1$, déterminer les racines de $P_n$ et en déduire une factorisation de $P_n$.}
+\reponse{
+La question précédente nous invite à chercher les racines de $P_n$ sous la forme $z=2\cos\theta$. Remarquons que si $z\in[-2,2]$, il existe un unique $\theta\in[0,\pi]$ tel que $z=2\cos\theta$. Considérons donc $\theta\in[0,\pi]$ tel que $P_n(2\cos\theta)=0$. On a alors : $\cos(n\theta)=0$ c'est-à-dire $\theta=\dfrac{(2k+1)\pi}{2n}$ avec $k\in\llbracket0,n-1\rrbracket$. Les $n$ nombres $2\cos\left(\dfrac{(2k+1)\pi}{2n}\right)$ pour $k\in\llbracket0,n-1\rrbracket$ sont tous distincts et comme $\deg P_n=n$, ce sont les $n$ racines de $P_n$. Le coefficient du terme dominant de $P_n$ étant $1$ on obtient :
+\[
+\boxed{P_n=\prod_{k=0}^{n-1}\left(X-2\cos\left(\frac{(2k+1)\pi}{2n}\right)\right)}
+\]
+}
+\end{enumerate}
+}

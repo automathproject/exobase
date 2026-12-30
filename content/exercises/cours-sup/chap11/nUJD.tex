@@ -1,0 +1,59 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.21, p. 442
+\uuid{nUJD}
+\titre{Limites à l'aide d'équivalents (3)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Fonctions équivalentes, fonctions négligeables}
+\theme{équivalent, limite de fonction, taux d'accroissement, argument sinus hyperbolique}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\texte{Déterminer lorsqu'elles existent les limites en le nombre indiqué des fonctions suivantes :}
+\begin{enumerate}
+\item \question{$f(x)=\dfrac{\sqrt{1+x}-1}{\sqrt[3]{1+x}-1}$ en $x=0$.}
+\reponse{$f(x)=\dfrac{\sqrt{1+x}-1}{\sqrt[3]{1+x}-1}\underset{x\to0}{\sim}\dfrac{\frac{1}{2}x}{\frac{1}{3}x}=\dfrac{3}{2}$ donc $f(x)\xrightarrow[x\to0]{}\boxed{\dfrac{3}{2}}$.}
+
+\item \question{$f(x)=\dfrac{\ln x}{x^2-1}$ en $x=1$.}
+\reponse{
+Posant $h=x-1$, $f(x)=\dfrac{\ln x}{x^2-1}=\dfrac{\ln(1+h)}{2h+h^2}\underset{h\to0}{\sim}\dfrac{h}{2h}=\dfrac{1}{2}$ donc $f(x)\xrightarrow[x\to1]{}\boxed{\dfrac{1}{2}}$.
+}
+
+\item \question{$f(x)=\dfrac{\sin\left(e^x\right)}{\tan\left(\ln\left(1+\dfrac{1}{x}\right)\right)}$ en $x=-\infty$.}
+\reponse{
+Comme $e^x\xrightarrow[x\to-\infty]{}0$, on a :
+\[
+f(x)=\frac{\sin\left(e^x\right)}{\tan\left(\ln\left(1+\dfrac{1}{x}\right)\right)}\underset{x\to-\infty}{\sim}\frac{e^x}{\ln\left(1+\frac{1}{x}\right)}\underset{x\to-\infty}{\sim}\frac{e^x}{\frac{1}{x}}=xe^x
+\]
+donc $f(x)\xrightarrow[x\to-\infty]{}\boxed{0}$.
+}
+
+\item \question{$f(x)=\dfrac{\arctan x-\arctan a}{\log_ax-1}$ en $x=a\in\mathbb{R}_+^*\setminus\{1\}$.}
+\reponse{
+$f(x)=\dfrac{\arctan x-\arctan a}{\log_ax-1}=\dfrac{\arctan x-\arctan a}{x-a}\,\dfrac{x-a}{\log_ax-1}$. Mais, en reconnaissant des taux d'accroissement :
+$\dfrac{\arctan x-\arctan a}{x-a}\xrightarrow[x\to a]{}\dfrac{1}{a^2+1}$ et $\dfrac{\log_ax-1}{x-a}\xrightarrow[x\to a]{}\dfrac{1}{a\ln a}$ donc $f(x)\xrightarrow[x\to a]{}\boxed{\dfrac{a\ln a}{a^2+1}}$.
+}
+
+\item \question{$f(x)=\dfrac{\operatorname{argsh} x}{\ln x}$ en $x=+\infty$.}
+\reponse{
+\[
+f(x)=\frac{\operatorname{argsh} x}{\ln x}=\frac{\ln\left(x+\sqrt{x^2+1}\right)}{\ln x}=\frac{\ln x+\ln\left(1+\sqrt{1+\frac{1}{x^2}}\right)}{\ln x}=1+\frac{\ln\left(1+\sqrt{1+\frac{1}{x^2}}\right)}{\ln x}\xrightarrow[x\to+\infty]{}\boxed{1}
+\]
+car $\ln\left(1+\sqrt{1+\dfrac{1}{x^2}}\right)\xrightarrow[x\to+\infty]{}\ln2$. On peut aussi effectuer ce calcul par le changement de variable $x=\operatorname{sh} X$ :
+\[
+\frac{\operatorname{argsh} x}{\ln x}=\frac{X}{\ln\operatorname{sh} X}=\frac{X}{X+\ln\left(\frac{1-e^{-2X}}{2}\right)}=\frac{1}{1+\dfrac{\ln\left(\frac{1-e^{-2X}}{2}\right)}{X}}\xrightarrow[X\to+\infty]{}1.
+\]
+}
+
+\item \question{$f(x)=(\ln x-1)\left(\ln(x-e)\right)$ en $x=e^+$ (limite à droite en $e$).}
+\reponse{
+$f(x)=(\ln x-1)\ln(x-e)=\dfrac{\ln x-\ln e}{x-e}(x-e)\ln(x-e)$. Mais, en reconnaissant le taux d'accroissement de la fonction $\ln$ en $e$ :
+$\dfrac{\ln x-\ln e}{x-e}\xrightarrow[x\to e]{}\dfrac{1}{e}$ et, en posant $X=x-e$, $(x-e)\ln(x-e)=X\ln X\xrightarrow[X\to0^+]{}0$. Donc $f(x)\xrightarrow[x\to e^+]{}\boxed{0}$.
+}
+\end{enumerate}
+}

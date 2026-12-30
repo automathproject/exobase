@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.39, p. 1078
+\uuid{RGto}
+\titre{Double produit vectoriel et produit mixte}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace euclidien, espace normé}
+\sousChapitre{Espace vectoriel euclidien de dimension 3}
+\theme{double produit vectoriel, produit mixte, base orthonormée directe}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{ptsi.geometrie-espace.c, psi.endomorphismes-euclidien.c}
+
+\contenu{
+\texte{Soit $u,v,w$ trois vecteurs d'un espace vectoriel euclidien orienté de dimension $3$. Démontrer :}
+\begin{enumerate}
+\item \question{$(u\wedge v)\wedge w=(u\mid w)v-(v\mid w)u$ (double produit vectoriel).}
+\reponse{On choisit une base orthonormée directe $(i,j,k)$ telle que $u=ai$, $v=bi+cj$, $w=di+ej+fk$. On trouve $u\wedge v=ack$ puis $(u\wedge v)\wedge w=acdj-acei$. D'autre part : $(u\mid w)v-(v\mid w)u=ad(bi+cj)-(bd+ce)ai=acdj-acei$. Ce qu'il fallait vérifier.}
+\item \question{$(w\wedge u)\wedge(u\wedge v)=[u,v,w]u$.}
+\reponse{
+D'après le double produit vectoriel,
+\[
+\begin{aligned}
+(w\wedge u)\wedge(u\wedge v)&=-(u\wedge v)\wedge(w\wedge u)=-(u\mid w\wedge u)v+(v\mid w\wedge u)u\\
+&=-\underbrace{[w,u,u]}_{=0}v+[w,u,v]u=[u,v,w]u.
+\end{aligned}
+\]
+}
+\item \question{$[v\wedge w,w\wedge u,u\wedge v]=[u,v,w]^2$.}
+\reponse{
+\[
+\begin{aligned}
+[v\wedge w,w\wedge u,u\wedge v]&=\left(v\wedge w\mid(w\wedge u)\wedge(u\wedge v)\right)=\left(v\wedge w\mid[u,v,w]u\right)\\
+&=[u,v,w](v\wedge w\mid u)=[u,v,w]^2.
+\end{aligned}
+\]
+}
+\end{enumerate}
+}

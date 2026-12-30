@@ -1,0 +1,31 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.92, p. 1007
+\uuid{xJMv}
+\titre{Puissances par changement de base}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Changement de base, matrice de passage}
+\theme{changement de base, puissances d'une matrice, matrice diagonale}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.changements-bases.a, pcsi.matrices-applications-lineaires.c, ptsi.matrices-applications-lineaires.c, mpsi-mp2i.matrices-applications-lineaires.a, pcsi.matrices-applications-lineaires.a, ptsi.matrices-applications-lineaires.a}
+
+\contenu{
+\texte{Soit $E$ un $\mathbb{K}$-espace vectoriel muni d'une base $e=(e_1,e_2,e_3)$. On considère $u\in\mathcal{L}(E)$ représenté dans la base $e$ par la matrice $A=\begin{pmatrix}1&0&0\\1&2&0\\-1&0&2\end{pmatrix}$.}
+\begin{enumerate}
+\item \question{Montrer que la famille $\varepsilon=(\varepsilon_1,\varepsilon_2,\varepsilon_3)$ avec $\varepsilon_1=(-1,1,-1)$, $\varepsilon_2=(0,1,0)$ et $\varepsilon_3=(0,1,1)$ (coordonnées dans la base $e$) est une base de $E$. Écrire la matrice de passage de la base $e$ à la base $\varepsilon$.}
+\reponse{Comme $\operatorname{Mat}_e(\varepsilon)=\begin{pmatrix}-1&0&0\\1&1&1\\-1&0&1\end{pmatrix}$ et que $\det(\operatorname{Mat}_e(\varepsilon))=-1$, la famille $\varepsilon$ est de rang $3$ et forme donc une base de $E$. De plus $P_{e\to\varepsilon}=\operatorname{Mat}_e(\varepsilon)$.}
+\item \question{Calculer la matrice de $u$ dans la base $\varepsilon$.}
+\reponse{Appliquant les formules de changement de bases : $\operatorname{Mat}_\varepsilon(u)=P_{\varepsilon\to e}\operatorname{Mat}_e(u)P_{e\to\varepsilon}$ avec $P_{\varepsilon\to e}=(P_{e\to\varepsilon})^{-1}=\begin{pmatrix}-1&0&0\\2&1&-1\\-1&0&1\end{pmatrix}$ et $\operatorname{Mat}_e(u)=A$. On en déduit que $\operatorname{Mat}_\varepsilon(u)=\begin{pmatrix}1&0&0\\0&2&0\\0&0&2\end{pmatrix}$.}
+\item \question{En déduire la matrice de $u^n$ dans la base $e$.}
+\reponse{
+Notons $P=P_{e\to\varepsilon}$ et $A_0=\operatorname{Mat}_\varepsilon(u)$. On a donc :
+\[
+\operatorname{Mat}_e(u^n)=A^n=\left(PA_0P^{-1}\right)^n=PA_0^nP^{-1}=\begin{pmatrix}1&0&0\\-1+2^n&2^n&0\\1-2^n&0&2^n\end{pmatrix}
+\]
+}
+\end{enumerate}
+}

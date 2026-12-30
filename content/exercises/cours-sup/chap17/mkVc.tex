@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.16, p. 678
+\uuid{mkVc}
+\titre{Simplification d'un arccos de deux variables}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonction de plusieurs variables}
+\sousChapitre{Dérivée partielle}
+\theme{dérivées partielles, arccosinus, arctangente}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-deux-variables.b, pcsi.fonctions-deux-variables.b, ptsi.fonctions-deux-variables.b}
+
+\contenu{
+\texte{On considère la fonction $f$ donnée par
+\[
+f(x,y)=\arccos\left(\frac{1-xy}{\sqrt{1+x^2+y^2+x^2y^2}}\right).
+\]
+}
+\begin{enumerate}
+\item \question{Calculer les dérivées partielles de $f$.}
+\reponse{
+On remarque que $1+x^2+y^2+x^2y^2=\left(1+x^2\right)\left(1+y^2\right)$. Pour $x+y\neq0$,
+\[
+\begin{aligned}
+\dfrac{\partial f}{\partial x}(x,y)&=-\frac{1}{\sqrt{1-\dfrac{(1-xy)^2}{\left(1+x^2\right)\left(1+y^2\right)}}}\times\left(-\frac{y}{\sqrt{\left(1+x^2\right)\left(1+y^2\right)}}-\frac{1-xy}{\left(\left(1+x^2\right)\left(1+y^2\right)\right)^{3/2}}\times\frac{1}{2}\left(2x+2xy^2\right)\right)\\
+&=\frac{\sqrt{\left(1+x^2\right)\left(1+y^2\right)}}{\sqrt{1+x^2+y^2+x^2y^2-1-x^2y^2+2xy}}\left(\frac{y\left(1+x^2\right)\left(1+y^2\right)+(1-xy)x\left(1+y^2\right)}{\left(\left(1+x^2\right)\left(1+y^2\right)\right)^{3/2}}\right)\\
+&=\frac{1}{\sqrt{x^2+2xy+y^2}}\cdot\frac{\left(1+y^2\right)\left(y+yx^2+x-x^2y\right)}{\left(1+x^2\right)\left(1+y^2\right)}=\boxed{\varepsilon\frac{1}{1+x^2}}
+\end{aligned}
+\]
+où $\varepsilon$ désigne le signe de $x+y$. De même $\boxed{\dfrac{\partial f}{\partial y}(x,y)=\varepsilon\dfrac{1}{1+y^2}}$.
+}
+
+\item \question{En déduire une expression simplifiée de $f$.}
+\reponse{
+En intégrant $\dfrac{\partial f}{\partial y}(x,y)=\dfrac{1}{1+y^2}$ pour $x+y>0$ on obtient que $f(x,y)=\arctan y+\varphi(x)$. En dérivant par rapport à $x$, on obtient $\varphi'(x)=\dfrac{1}{1+x^2}$, d'où $\varphi(x)=\arctan x+C$ et $f(x,y)=\arctan y+\arctan x+C$. En faisant tendre $y$ vers $-x$ par valeurs supérieures, on trouve $C=\arccos1=0$. Donc pour tout $(x,y)\in\mathbb{R}^2$ tel que $x+y>0$, $\boxed{f(x,y)=\arctan x+\arctan y}$. Si $x+y<0$ alors comme précédemment, on trouve que $f(x,y)=-\arctan y-\arctan x+C'$ et en faisant tendre $y$ vers $-x$ par valeurs inférieures, il vient que $C'=\arccos(1)=0$ et on trouve que $f(x,y)=-\arctan x-\arctan y$. Si $x+y=0$, alors il est clair que $f(x,y)=0$.
+}
+\end{enumerate}
+}

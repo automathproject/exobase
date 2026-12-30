@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.35, p. 554
+\uuid{r8xQ}
+\titre{Primitive avec une différence de racines carrées au dénominateur}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégrale abélienne}
+\theme{quantité conjuguée, changement de variable, fonctions hyperboliques, primitive}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\question{Calculer $\displaystyle\int\frac{\mathrm{d}x}{\sqrt{x^2+1}-\sqrt{x^2-1}}$ sur $I=\left]1,+\infty\right[$.}
+\reponse{
+On multiplie par les quantités conjuguées et on se ramène au calcul de deux primitives simples.
+\[
+\int\frac{\mathrm{d}x}{\sqrt{x^2+1}-\sqrt{x^2-1}}=\int\frac{\sqrt{x^2+1}+\sqrt{x^2-1}}{2}\,\mathrm{d}x=\frac{1}{2}\int\operatorname{ch}^2u\,\mathrm{d}u+\frac{1}{2}\int\operatorname{sh}^2v\,\mathrm{d}v
+\]
+en posant $x=\operatorname{sh} u$ puis $x=\operatorname{ch} v$. Maintenant
+\[
+\begin{aligned}
+\int\operatorname{ch}^2u\,\mathrm{d}u & =\int\frac{\operatorname{ch}2u+1}{2}\,\mathrm{d}u=\frac{1}{4}\operatorname{sh}2u+\frac{u}{2}+C=\frac{1}{2}\operatorname{sh} u\operatorname{ch} u+\frac{u}{2}+C\\
+& =\frac{1}{2}x\sqrt{x^2+1}+\frac{1}{2}\ln\left(x+\sqrt{x^2+1}\right)+C
+\end{aligned}
+\]
+et
+\[
+\begin{aligned}
+\int\operatorname{sh}^2v\,\mathrm{d}v & =\int\frac{\operatorname{ch}2v-1}{2}\,\mathrm{d}v=\frac{1}{4}\operatorname{sh}2v-\frac{v}{2}+C=\frac{1}{2}\operatorname{ch} v\operatorname{sh} v-\frac{v}{2}+C\\
+& =\frac{1}{2}x\sqrt{x^2-1}-\frac{1}{2}\ln\left(x+\sqrt{x^2-1}\right)+C
+\end{aligned}
+\]
+Finalement,
+\[
+\int\frac{\mathrm{d}x}{\sqrt{x^2+1}-\sqrt{x^2-1}}=\frac{1}{4}\left(x\sqrt{x^2+1}+\ln\left(x+\sqrt{x^2+1}\right)+x\sqrt{x^2-1}-\ln\left(x+\sqrt{x^2-1}\right)\right)+C
+\]
+}
+}

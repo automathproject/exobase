@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.32, p. 494
+\uuid{tbJc}
+\titre{Bijectivité d'une perturbation de l'identité}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Applications}
+\theme{bijection, accroissements finis, fonction strictement croissante, limite de fonction}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c}
+
+\contenu{
+\texte{
+On considère un réel $M>0$ et une fonction $g:\mathbb{R}\to\mathbb{R}$ dérivable telle que $\forall x\in\mathbb{R}$, $|g'(x)|\leqslant M$. Soit un réel $\varepsilon>0$. On définit la
+fonction $f:\mathbb{R}\to\mathbb{R}$ par $\forall x\in\mathbb{R}$, $f(x)=x+\varepsilon g(x)$.
+}
+\begin{enumerate}
+\item \question{Trouver une condition suffisante sur $\varepsilon$ pour que $\forall x\in\mathbb{R}$, $f'(x)>0$.}
+\reponse{
+Soit $x\in\mathbb{R}$. On calcule $f'(x)=1+\varepsilon g'(x)\geqslant1-\varepsilon M$. Par conséquent, si $\varepsilon<1/M$, on est assuré que $\forall x\in\mathbb{R}$, $f'(x)>0$.
+}
+
+\item \question{Montrer que si cette condition est remplie, la fonction $f$ est une bijection de $\mathbb{R}$ vers $\mathbb{R}$.}
+\reponse{
+Dans ce cas, la fonction $f$ est strictement croissante sur $\mathbb{R}$, et d'après le théorème de la bijection, elle réalise une bijection de $\mathbb{R}$ vers $J=f(\mathbb{R})$. Montrons
+que $J=\mathbb{R}$. Comme $\forall x\in\mathbb{R}$, $f'(x)\geqslant1-\varepsilon M$, en notant $k=1-\varepsilon M>0$, on a $\left[f-kx\right]'\geqslant0$ et donc la fonction
+$x\longmapsto f(x)-kx$ est croissante sur $\mathbb{R}$. En particulier, pour $x\geqslant0$, on a $f(x)\geqslant f(0)+kx$. Or $f(0)+kx\xrightarrow[x\to+\infty]{}+\infty$ et d'après le théorème de
+majoration, on en déduit que $f(x)\xrightarrow[x\to+\infty]{}+\infty$.
+
+De même, pour $x\leqslant0$, $f(x)-kx\leqslant f(0)$, c'est-à-dire $f(x)\leqslant f(0)+kx$. Mais puisque $f(0)+kx\xrightarrow[x\to-\infty]{}-\infty$, il vient que $f(x)\xrightarrow[x\to-\infty]{}-\infty$. Donc
+$J=\left]-\infty,+\infty\right[$.
+}
+\end{enumerate}
+}

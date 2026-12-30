@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.72, p. 997
+\uuid{REsE}
+\titre{Commutant d'une matrice d'ordre 2}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Autre}
+\theme{commutant, matrice, sous-espace vectoriel, dimension}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.espaces-vectoriels.b, pcsi.espaces-vectoriels.b, ptsi.espaces-vectoriels.b, mpsi-mp2i.calcul-matriciel-systemes.a, mpsi-mp2i.calcul-matriciel-systemes.e, pcsi.calcul-matriciel-systemes-lineaires.a, pcsi.calcul-matriciel-systemes-lineaires.d, ptsi.calcul-matriciel-systemes-lineaires.a, ptsi.calcul-matriciel-systemes-lineaires.d, mpsi-mp2i.dimension-finie.b, pcsi.dimension-finie.b, ptsi.dimension-finie.b}
+
+\contenu{
+\question{Soit la matrice $A=\begin{pmatrix}1&1\\-1&1\end{pmatrix}$. On note $\mathcal{C}$ l'ensemble des matrices qui commutent avec $A$. Montrer que $\mathcal{C}$ est un sous-espace vectoriel de $\mathcal{M}_2(\mathbb{R})$ et déterminer sa dimension.}
+\reponse{
+\textbf{Première méthode.} $\mathcal{C}$ est le noyau de $f_A:\left\{\begin{array}{ccc}\mathcal{M}_2(\mathbb{R}) & \longrightarrow & \mathcal{M}_2(\mathbb{R})\\ X & \longmapsto & AX-XA\end{array}\right.$ et en tant que tel est un sous-espace vectoriel de $\mathcal{M}_2(\mathbb{R})$. On a clairement $A\in\mathcal{C}$ et $I_2\in\mathcal{C}$. Remarquons aussi que les matrices de $\mathcal{C}$ commutent aussi avec $S=A-I_2=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$. Soit $M=\begin{pmatrix}a&c\\b&d\end{pmatrix}\in\mathcal{C}$, $SM=\begin{pmatrix}b&d\\-a&-c\end{pmatrix}$ et $MS=\begin{pmatrix}-c&a\\-d&b\end{pmatrix}$. On a donc $b=-c$ et $a=d$. Donc $\mathcal{C}$ est bien le sous-espace vectoriel de $\mathcal{M}_2(\mathbb{R})$ engendré par $A$ et $I_2$ (ou par $S$ et $I_2$), et $\dim\mathcal{C}=2$.
+
+\textbf{Deuxième méthode.} On montre facilement que $\mathcal{C}$ est un sous-espace vectoriel de $\mathcal{M}_2(\mathbb{R})$. Soit $X=\begin{pmatrix}a&c\\b&d\end{pmatrix}\in\mathcal{M}_2(\mathbb{R})$ une matrice quelconque. On calcule :
+\[
+AX=\begin{pmatrix}a+b&c+d\\-a+b&-c+d\end{pmatrix}\text{ et }XA=\begin{pmatrix}a-c&a+c\\b-d&b+d\end{pmatrix}
+\]
+On en déduit que $AX=XA$ si et seulement si
+\[
+b=-c\text{ et }a=d\Longleftrightarrow X=\begin{pmatrix}a&c\\-c&a\end{pmatrix}=aI_2+c\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+\]
+Par conséquent, $\left(I_2,\begin{pmatrix}0&1\\-1&0\end{pmatrix}\right)$ est un système générateur de $\mathcal{C}$ et on vérifie facilement qu'il est libre. C'est une base de $\mathcal{C}$ et donc $\dim\mathcal{C}=2$.
+}
+}

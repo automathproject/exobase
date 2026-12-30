@@ -1,0 +1,44 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.57, p. 560
+\uuid{TKj9}
+\titre{Zéros d'une fonction orthogonale aux polynômes de degré au plus n}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{intégrale, polynôme, changement de signe, raisonnement par récurrence}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b}
+
+\contenu{
+\question{
+Soit $f$ une fonction continue sur $[a,b]$. On suppose que $\forall k\in\llbracket0,n\rrbracket$, $\displaystyle\int_a^bt^kf(t)\,\mathrm{d}t=0$. Montrer que $f$ s'annule au moins $n+1$ fois sur
+$[a,b]$.
+}
+\reponse{
+Si $f$ est la fonction identiquement nulle sur $[a,b]$ alors le résultat est évident. On suppose dans toute la suite que $f$ n'est pas identiquement nulle sur $[a,b]$.
+
+Remarquons que l'hypothèse de l'énoncé est équivalente au fait que pour tout polynôme $P$ de degré $\leqslant n$ on a $\displaystyle\int_a^bP(t)f(t)\,\mathrm{d}t=0$.
+
+On va montrer par récurrence la propriété $P_n$ suivante, pour toute fonction $f$ continue et non identiquement nulle sur $[a,b]$ :
+\[
+P_n:\left[\left[\forall k\in\llbracket0,n\rrbracket,\quad\int_a^bt^kf(t)\,\mathrm{d}t=0\right]\Longrightarrow f\text{ change au moins }n+1\text{ fois de signe sur }[a,b]\right].
+\]
+Le résultat découle de cette propriété par application du théorème des valeurs intermédiaires.
+
+Montrons $P_0$. Si $f$ ne change pas de signe sur $[a,b]$ alors $f$ est positive ou négative sur $[a,b]$ et comme $f$ est continue et n'est pas identiquement nulle sur $[a,b]$, on ne peut avoir
+$\displaystyle\int_a^bf(t)\,\mathrm{d}t=0$. Donc $f$ change de signe au moins une fois sur $[a,b]$ et $P_0$ est vraie.
+
+Soit $n\in\mathbb{N}^*$. Supposons que $P_{n-1}$ est vraie et prouvons que $P_n$ est vraie. On suppose donc que pour toute fonction polynomiale $P$ de degré $\leqslant n$,
+$\displaystyle\int_a^bP(t)f(t)\,\mathrm{d}t=0$. D'après l'hypothèse de récurrence, on sait que $f$ change au moins $n$ fois de signe sur $[a,b]$. Par l'absurde, supposons que $f$ ne change pas $n+1$ fois
+de signe sur $[a,b]$ : elle change alors exactement $n$ fois de signe. Notons $\alpha_1<\dots<\alpha_n$ des points de $\left]a,b\right[$ en lesquels $f$ change de signe (ce sont des zéros
+distincts de $f$). Notons aussi $\alpha_0=a$ et $\alpha_{n+1}=b$. Considérons une fonction polynomiale $P$ du signe de $f$ sur chaque intervalle $[\alpha_i,\alpha_{i+1}]$ pour
+$i\in\llbracket0,n\rrbracket$. Une telle fonction existe, il suffit par exemple de considérer $P(t)=(t-\alpha_1)\dots(t-\alpha_n)$ ou son opposé, suivant le signe de $f$ sur
+$[\alpha_0,\alpha_1]$. La fonction $Pf$ est alors positive et continue sur $[a,b]$. Mais par hypothèse, son intégrale est nulle, donc $Pf=0$. Comme $P$ ne s'annule qu'aux points $\alpha_i$, la
+fonction $f$ est nulle en dehors de ces points, donc sur $[a,b]$ par continuité, ce qui n'est pas possible. Donc $f$ change au moins $n+1$ fois de signe sur $[a,b]$ et la propriété est prouvée
+par récurrence.
+}
+}

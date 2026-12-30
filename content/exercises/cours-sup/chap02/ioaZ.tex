@@ -1,0 +1,60 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 2.11, p. 89
+\uuid{ioaZ}
+\titre{Trapèze à diagonales perpendiculaires}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie du plan}
+\sousChapitre{Distance, norme, produit scalaire}
+\theme{trapèze, intersection de droites, orthogonalité, aire}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{ptsi.geometrie-plan.b, ptsi.geometrie-plan.c, ptsi.geometrie-plan.d}
+
+\contenu{
+\texte{
+Dans le plan muni d'un repère orthonormal direct, on considère les $4$ points $A(-1,3)$, $B(-6,-2)$, $C(2,-6)$ et $D(3,1)$.
+}
+\begin{enumerate}
+\item \question{Montrer que $ABCD$ est un trapèze.}
+\reponse{
+Comme $\overrightarrow{AD}=(4,-2)$ et $\overrightarrow{BC}=(8,-4)$ il est clair que $\overrightarrow{BC}=2\overrightarrow{AD}$ et que les droites $(AD)$ et $(BC)$ sont parallèles.
+Par suite, $ABCD$ est un trapèze.
+}
+
+\item \question{Calculer les coordonnées de l'intersection de ses diagonales.}
+\reponse{
+On calcule une équation cartésienne de $(AC)$. Cette droite est dirigée par $\overrightarrow{AC}=(3,-9)$ ou encore par le vecteur
+$\overrightarrow{u}=(1,-3)$. Un vecteur normal à cette droite est donc $\overrightarrow{n}=(3,1)$. Une équation cartésienne de $(AC)$ est donc de la
+forme $3x+y+c=0$ avec $c\in\mathbb{R}$. Comme $A\in(AC)$, il vient que $c=0$. Donc $(AC):3x+y=0$. On montre de même que
+$(BD):-x+3y=0$. On remarque que ces deux droites passent par l'origine du repère donc leur point d'intersection est $O$.
+}
+
+\item \question{Montrer que ses diagonales sont perpendiculaires.}
+\reponse{
+Un vecteur normal à $(AC)$ est $\overrightarrow{n}=(3,1)$ et un vecteur normal à $(BD)$ est $\overrightarrow{n}'=(-1,3)$. Il est clair que
+$\overrightarrow{n}\cdot\overrightarrow{n}'=0$ et donc que les diagonales sont perpendiculaires.
+}
+
+\item \question{Calculer l'aire de $ABCD$.}
+\reponse{
+On utilise la formule vue au collège. Si $\mathscr{A}$ désigne l'aire de $ABCD$ alors
+\[
+\mathscr{A}=\frac{\left(\text{petite base}+\text{grande base}\right)\times\text{hauteur}}{2}.
+\]
+On sait que
+\[
+\text{petite base}=\left\|\overrightarrow{AD}\right\|=2\sqrt{5}\quad\text{et}\quad\text{grande base}=\left\|\overrightarrow{BC}\right\|=4\sqrt{5}.
+\]
+De plus
+\[
+\text{hauteur}=d(A,(BC))=\frac{\left|\det\left(\overrightarrow{AB},\overrightarrow{BC}\right)\right|}{\|\overrightarrow{BC}\|}
+=\frac{\left|\begin{vmatrix}-5 & 8\\ -5 & -4\end{vmatrix}\right|}{4\sqrt{5}}
+=\frac{\left|-20\begin{vmatrix}1 & 2\\ 1 & -1\end{vmatrix}\right|}{4\sqrt{5}}=\frac{60}{4\sqrt{5}}
+\]
+et $\mathscr{A}=45$.
+}
+\end{enumerate}
+}

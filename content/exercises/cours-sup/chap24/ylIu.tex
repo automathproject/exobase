@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.80, p. 922
+\uuid{ylIu}
+\titre{Sommes d'images et de noyaux égales à l'espace}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, noyau, image, formule de Grassmann, somme directe}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.d, ptsi.applications-lineaires.d, mpsi-mp2i.dimension-finie.c, pcsi.dimension-finie.c, ptsi.dimension-finie.c}
+
+\contenu{
+\question{Soit $E$ un $\mathbb{K}$-espace vectoriel de dimension finie $n$ et $u,v\in\mathcal{L}(E)$. On suppose que $E=\operatorname{Im} u+\operatorname{Im} v=\operatorname{Ker} u+\operatorname{Ker} v$. Montrer que ces deux sommes sont directes.}
+\reponse{
+On a, car $E=\operatorname{Im} u+\operatorname{Im} v$, puis d'après la formule de Grassmann, la formule du rang, la formule de Grassmann à nouveau, et enfin car $E=\operatorname{Ker} u+\operatorname{Ker} v$ :
+\[
+\begin{aligned}
+n&=\dim(\operatorname{Im} u+\operatorname{Im} v)\\
+&=\dim\operatorname{Im} u+\dim\operatorname{Im} v-\dim(\operatorname{Im} u\cap\operatorname{Im} v)\\
+&=n-\dim\operatorname{Ker} u+n-\dim\operatorname{Ker} v-\dim(\operatorname{Im} u\cap\operatorname{Im} v)\\
+&=2n-\left(\dim(\operatorname{Ker} u+\operatorname{Ker} v)+\dim(\operatorname{Ker} u\cap\operatorname{Ker} v)\right)-\dim(\operatorname{Im} u\cap\operatorname{Im} v)\\
+&=2n-n-\dim(\operatorname{Ker} u\cap\operatorname{Ker} v)-\dim(\operatorname{Im} u\cap\operatorname{Im} v)
+\end{aligned}
+\]
+donc $0=-\dim(\operatorname{Ker} u\cap\operatorname{Ker} v)-\dim(\operatorname{Im} u\cap\operatorname{Im} v)$ et ceci n'est possible que si $\dim(\operatorname{Ker} u\cap\operatorname{Ker} v)=\dim(\operatorname{Im} u\cap\operatorname{Im} v)=0$. On en déduit que les deux sommes sont directes.
+}
+}

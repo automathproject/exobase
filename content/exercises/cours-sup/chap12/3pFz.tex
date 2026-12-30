@@ -1,0 +1,62 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.40, p. 496
+\uuid{3pFz}
+\titre{Racines de la dérivée d'un produit de facteurs affines}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Théorème de Rolle et accroissements finis}
+\theme{théorème de Rolle, polynôme, tableau de variations, courbe}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c}
+
+\contenu{
+\texte{
+Soit
+\[
+f:\left\{\begin{array}{ccc}\mathbb{R} & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \prod_{k=1}^5(x-k)\end{array}\right.
+\]
+}
+\begin{enumerate}
+\item \question{Sans calculer $f'$, montrer que $f'$ s'annule entre $1$ et $2$, entre $2$ et $3$, entre $3$ et $4$ et entre $4$ et $5$.}
+\reponse{
+La fonction $f$ est dérivable (et donc continue) sur $[1,2]$ car polynomiale. De plus $f(1)=f(2)=0$. D'après le théorème de Rolle, $f'$ s'annule entre $1$ et $2$. On fait de même sur les
+trois autres segments.
+}
+
+\item \question{En déduire que les seules racines de $f'$ sont celles trouvées précédemment.}
+\reponse{
+Comme $f$ est de degré $5$, $f'$ est de degré $4$. Donc $f'$ admet au plus $4$ racines réelles. Les $4$ racines trouvées dans la question précédente sont donc les seules racines de $f'$. On
+note $\alpha_i$ la racine de $f'$ appartenant à $\left]i,i+1\right[$.
+}
+
+\item \question{Tracer le graphe de $f$.}
+\reponse{
+On en déduit facilement le tableau de variations suivant, où $f$ s'annule en $1$, $2$, $3$, $4$ et $5$ :
+\[
+\begin{array}{|c|ccccccccccc|}
+\hline
+x & -\infty & & \alpha_1 & & \alpha_2 & & \alpha_3 & & \alpha_4 & & +\infty\\
+\hline
+f'(x) & & + & 0 & - & 0 & + & 0 & - & 0 & + &\\
+\hline
+f(x) & -\infty & \nearrow & f(\alpha_1)>0 & \searrow & f(\alpha_2)<0 & \nearrow & f(\alpha_3)>0 & \searrow & f(\alpha_4)<0 & \nearrow & +\infty\\
+\hline
+\end{array}
+\]
+On trace alors le graphe de $f$ :
+\begin{center}
+\begin{tikzpicture}[>=latex,xscale=1.4,yscale=0.6]
+\draw[->] (-0.4,0) -- (6,0);
+\draw[->] (0,-4.6) -- (0,4.6);
+\foreach \k in {1,2,3,4,5} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-4,-2,2,4} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick,domain=0.87:5.13,samples=120,smooth] plot ({\x},{(\x-1)*(\x-2)*(\x-3)*(\x-4)*(\x-5)});
+\end{tikzpicture}
+\end{center}
+}
+\end{enumerate}
+}

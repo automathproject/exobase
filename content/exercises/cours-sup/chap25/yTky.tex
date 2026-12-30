@@ -1,0 +1,56 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.43, p. 983
+\uuid{yTky}
+\titre{Inverse d'une matrice circulante d'ordre 6}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Inverse, méthode de Gauss}
+\theme{matrice circulante, matrice inversible, racines de l'unité, système linéaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.b, mpsi-mp2i.calcul-matriciel-systemes.e, pcsi.calcul-matriciel-systemes-lineaires.b, pcsi.calcul-matriciel-systemes-lineaires.d, ptsi.calcul-matriciel-systemes-lineaires.b, ptsi.calcul-matriciel-systemes-lineaires.d, mpsi-mp2i.nombres-complexes.f, pcsi.nombres-complexes.f, ptsi.nombres-complexes.f}
+
+\contenu{
+\question{Inverser la matrice suivante :
+\[
+A=\begin{pmatrix}1&6&5&4&3&2\\2&1&6&5&4&3\\3&2&1&6&5&4\\4&3&2&1&6&5\\5&4&3&2&1&6\\6&5&4&3&2&1\end{pmatrix}
+\]
+}
+\reponse{
+Avec la forme de la matrice $A$, on peut faire le pari que la matrice inverse peut s'écrire, si elle existe,
+\[
+A^{-1}=\begin{pmatrix}x&y&z&t&u&v\\v&x&y&z&t&u\\u&v&x&y&z&t\\t&u&v&x&y&z\\z&t&u&v&x&y\\y&z&t&u&v&x\end{pmatrix}.
+\]
+L'égalité $AA^{-1}=I_6$ se traduit, pour la première colonne de $AA^{-1}$, par
+\[
+\left\{\begin{array}{rrrrrrcl}
+x&+6v&+5u&+4t&+3z&+2y&=&1\\2x&+v&+6u&+5t&+4z&+3y&=&0\\3x&+2v&+u&+6t&+5z&+4y&=&0\\4x&+3v&+2u&+t&+6z&+5y&=&0\\5x&+4v&+3u&+2t&+z&+6y&=&0\\6x&+5v&+4u&+3t&+2z&+y&=&0
+\end{array}\right.
+\]
+Il n'est pas difficile de voir qu'une solution de ce système fournit une solution pour les autres colonnes.
+
+En additionnant les lignes, on obtient $21(x+v+u+t+z+y)=1$.
+
+Soit $\zeta=\exp\left(\dfrac{2i\pi}{6}\right)$. On multiplie la $k$-ième ligne par $\zeta^{k-1}$ et on additionne le tout :
+\[
+xS+\zeta vS+\zeta^2uS+\zeta^3tS+\zeta^4zS+\zeta^5yS=1
+\]
+en posant $S=1+2\zeta+3\zeta^2+4\zeta^3+5\zeta^4+6\zeta^5$. Soit $P(X)=X\dfrac{X^6-1}{X-1}$, on a $S=P'(\zeta)$. Or $P'(X)=\dfrac{X^6-1}{X-1}+X\dfrac{6X^5(X-1)-(X^6-1)}{(X-1)^2}$, d'où $S=\dfrac{6}{\zeta-1}$.
+
+On obtient ainsi, en faisant jouer le rôle de $\zeta$ par $\zeta^2,\zeta^3,\dots$
+\[
+\left\{\begin{array}{rrrrrrcl}
+x&+v&+u&+t&+z&+y&=&\dfrac{1}{21}\\x&+\zeta v&+\zeta^2u&+\zeta^3t&+\zeta^4z&+\zeta^5y&=&\dfrac{\zeta-1}{6}\\x&+\zeta^2v&+\zeta^4u&+\zeta^6t&+\zeta^8z&+\zeta^{10}y&=&\dfrac{\zeta^2-1}{6}\\x&+\zeta^3v&+\zeta^6u&+\zeta^9t&+\zeta^{12}z&+\zeta^{15}y&=&\dfrac{\zeta^3-1}{6}\\x&+\zeta^4v&+\zeta^8u&+\zeta^{12}t&+\zeta^{16}z&+\zeta^{20}y&=&\dfrac{\zeta^4-1}{6}\\x&+\zeta^5v&+\zeta^{10}u&+\zeta^{15}t&+\zeta^{20}z&+\zeta^{25}y&=&\dfrac{\zeta^5-1}{6}
+\end{array}\right.
+\]
+On trouve $x$ en additionnant les lignes, en utilisant $1+\zeta^k+\zeta^{2k}+\zeta^{3k}+\zeta^{4k}+\zeta^{5k}=0$ pour $1\leqslant k\leqslant5$ : $6x=\dfrac{1}{21}-1$ d'où $x=-\dfrac{10}{63}$. Pour trouver $v$, on multiplie la ligne contenant $\zeta^kv$ par $\zeta^{5k}$, pour $0\leqslant k\leqslant5$, et on additionne le tout : $6v=1+\dfrac{1}{21}$ d'où $v=\dfrac{11}{63}$.
+
+Pour trouver $u$, on multiplie cette même ligne par $\zeta^{4k}$ et on additionne le tout : $6u=\dfrac{1}{21}$ d'où $u=\dfrac{1}{126}$. Le même calcul donne le même résultat pour les autres inconnues : $t=z=y=\dfrac{1}{126}$. On vérifie que ces valeurs conviennent :
+\[
+A^{-1}=\frac{1}{126}\begin{pmatrix}-20&1&1&1&1&22\\22&-20&1&1&1&1\\1&22&-20&1&1&1\\1&1&22&-20&1&1\\1&1&1&22&-20&1\\1&1&1&1&22&-20\end{pmatrix}.
+\]
+}
+}

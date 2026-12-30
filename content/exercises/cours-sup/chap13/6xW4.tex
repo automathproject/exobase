@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.72, p. 566
+\uuid{6xW4}
+\titre{Limite de l'intégrale de f(a x puissance n)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{intégrale, limite, continuité}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\question{
+Soit une fonction $f:[0,1]\to\mathbb{R}$ continue et un réel $a\in[0,1]$. Trouver la limite de la suite de terme général
+\[
+I_n=\int_0^1f\left(ax^n\right)\,\mathrm{d}x
+\]
+}
+\reponse{
+Soit $\varepsilon>0$. Comme $f$ est continue en $0$, il existe $\eta>0$ tel que si $x\in[0,1]$ et $x\leqslant\eta$ alors $\left|f(x)-f(0)\right|\leqslant\varepsilon$. Pour tout
+$c\in\left]0,1\right[$, on a :
+\[
+\left|I_n-f(0)\right|\leqslant\int_0^c\left|f\left(ax^n\right)-f(0)\right|\,\mathrm{d}x+\int_c^1\left|f\left(ax^n\right)-f(0)\right|\,\mathrm{d}x
+\]
+\begin{itemize}
+\item La fonction $f$ est bornée sur le segment $[0,1]$ ; notons $M=\sup_{[0,1]}|f|$. Alors $\displaystyle\int_c^1\left|f\left(ax^n\right)-f(0)\right|\,\mathrm{d}x\leqslant2M(1-c)$. On peut alors fixer
+$c\in\left]0,1\right[$, assez proche de $1$ et indépendant de $n$, en sorte que cette intégrale soit $\leqslant\varepsilon$ pour tout $n\in\mathbb{N}$.
+\item Comme $c^n\xrightarrow[n\to+\infty]{}0$, il existe $N\in\mathbb{N}$ tel que pour tout $n\geqslant N$, on a $0\leqslant ac^n\leqslant\eta$. Si $0\leqslant x\leqslant c$, on a $ax^n\in[0,\eta]$. Il
+vient alors : $\left|f\left(ax^n\right)-f(0)\right|\leqslant\varepsilon$ et $\displaystyle\int_0^c\left|f\left(ax^n\right)-f(0)\right|\,\mathrm{d}x\leqslant c\varepsilon\leqslant\varepsilon$ car
+$c\in\left]0,1\right[$.
+\end{itemize}
+Au final, pour $n\geqslant N$, on a : $\left|I_n-f(0)\right|\leqslant2\varepsilon$ et donc $\boxed{I_n\xrightarrow[n\to+\infty]{}f(0)}$.
+}
+}

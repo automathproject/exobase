@@ -1,0 +1,51 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.59, p. 391
+\uuid{VzGH}
+\titre{Somme alternée des inverses de racines carrées}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{suites extraites, suites adjacentes, valeur approchée}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-reels-suites.f, pcsi.nombres-reels-suites.e, ptsi.nombres-reels-suites.e, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d}
+
+\contenu{
+\begin{enumerate}
+\item \question{
+Montrer que la suite de terme général
+\[
+S_n=\sum_{k=1}^n\frac{(-1)^k}{\sqrt{k}}
+\]
+converge vers une limite finie $l\in\mathbb{R}$.
+}
+\indication{Étudier les suites extraites $(S_{2n})$ et $(S_{2n+1})$ et montrer qu'elles sont adjacentes.}
+\reponse{
+Définissons les deux suites extraites $(u_n)=(S_{2n})$ et $(v_n)=(S_{2n+1})$. On calcule pour $n\in\mathbb{N}^*$ :
+\[
+u_{n+1}-u_n=\frac{1}{\sqrt{2n+2}}-\frac{1}{\sqrt{2n+1}}\leqslant0
+\]
+\[
+v_{n+1}-v_n=\frac{1}{\sqrt{2n+2}}-\frac{1}{\sqrt{2n+3}}\geqslant0
+\]
+donc $(u_n)$ est décroissante et $(v_n)$ croissante. Si $(d_n)=(u_n-v_n)$,
+\[
+d_n=\frac{1}{\sqrt{2n+1}}\xrightarrow[n\to+\infty]{}0
+\]
+Les deux suites $(S_{2n})$ et $(S_{2n+1})$ sont adjacentes et convergent donc vers la même limite finie $l$, donc $(S_n)$ converge vers $l$.
+}
+
+\item \question{Calculer une valeur approchée de $l$ à $10^{-1}$ près.}
+\reponse{
+Pour tout $n\in\mathbb{N}^*$, $l$ est toujours compris entre $S_n$ et $S_{n+1}$. Il vient donc que
+\[
+|S_n-l|\leqslant|S_n-S_{n+1}|=\frac{1}{\sqrt{n+1}}
+\]
+Pour que $S_n$ soit une valeur approchée de $l$ à $10^{-1}$ près, il suffit que $\dfrac{1}{\sqrt{n+1}}\leqslant10^{-1}$, c'est-à-dire $\boxed{n\geqslant99}$. On calcule
+alors $S_{99}\approx-0{,}655$. (Plus précisément, $l\in[S_{99},S_{100}]$ avec $S_{100}\approx-0{,}555$.)
+}
+\end{enumerate}
+}

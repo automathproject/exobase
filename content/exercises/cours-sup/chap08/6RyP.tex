@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.9, p. 316
+\uuid{6RyP}
+\titre{Développement d'une fonction d'entiers sur les coefficients binomiaux}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Récurrence}
+\theme{récurrence, coefficients binomiaux, formule d'inversion}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a, pcsi.raisonnement-vocabulaire-ensembliste.a, ptsi.raisonnement-vocabulaire-ensembliste.a, mpsi-mp2i.denombrement.b, pcsi.denombrement.b, ptsi.denombrement.b}
+
+\contenu{
+\question{
+Soit une fonction $f:\mathbb{N}\to\mathbb{Z}$. Montrer qu'il existe une suite d'entiers relatifs $(\alpha_k)$ telle que
+\[
+\forall n\in\mathbb{N},\quad f(n)=\sum_{k=0}^n\alpha_k\binom{n}{k}
+\]
+}
+\reponse{
+Pour tout $n\in\mathbb{N}$, notons $\mathscr{P}(n)$ la propriété :
+\[
+\mathscr{P}(n):\exists(\alpha_0,\ldots,\alpha_n)\in\mathbb{Z}^{n+1}:\quad\forall p\in\llbracket0,n\rrbracket,\ \sum_{k=0}^p\alpha_k\binom{p}{k}=f(p).
+\]
+Effectuons une récurrence sur $n$. La propriété $\mathscr{P}(0)$ est vraie : il suffit de poser $\alpha_0=f(0)$. Soit $n\in\mathbb{N}$.
+Montrons que $\mathscr{P}(n)\Longrightarrow\mathscr{P}(n+1)$. Si $\mathscr{P}(n)$ est vraie, il existe
+$(\alpha_0,\ldots,\alpha_n)\in\mathbb{Z}^{n+1}$ vérifiant l'hypothèse. Définissons $\alpha_{n+1}$ par
+\[
+\alpha_{n+1}=f(n+1)-\sum_{k=0}^n\alpha_k\binom{n+1}{k}.
+\]
+On a alors toujours, pour tout $p\in\llbracket0,n\rrbracket$, $f(p)=\sum_{k=0}^p\alpha_k\binom{p}{k}$. De plus, par construction :
+\[
+f(n+1)=\sum_{k=0}^n\alpha_k\binom{n+1}{k}+\alpha_{n+1}\binom{n+1}{n+1}=\sum_{k=0}^{n+1}\alpha_k\binom{n+1}{k}.
+\]
+Les termes $\alpha_0,\ldots,\alpha_n$ étant inchangés d'une étape à l'autre, on construit ainsi de proche en proche la suite $(\alpha_k)$
+cherchée.
+}
+}

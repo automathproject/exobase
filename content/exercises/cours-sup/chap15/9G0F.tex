@@ -1,0 +1,55 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 15.1, p. 643
+\uuid{9G0F}
+\titre{Calculs de longueurs de courbes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Courbes planes}
+\sousChapitre{Propriétés métriques : longueur, courbure,...}
+\theme{longueur d'une courbe, courbe paramétrée, courbe polaire, chaînette}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{pt.fonctions-vectorielles-courbes.d}
+
+\contenu{
+\texte{Calculer les longueurs des courbes données par :}
+\begin{enumerate}
+\item \question{le paramétrage $\begin{cases}x(t)=3\cos t-\cos3t\\y(t)=3\sin t-\sin3t\end{cases}$}
+\reponse{
+On utilise la trigonométrie :
+\[
+\begin{aligned}
+L(\gamma)&=\int_0^{2\pi}\sqrt{9(-\sin t+\sin3t)^2+9(\cos t-\cos3t)^2}\,\mathrm{d}t\\
+&=3\int_0^{2\pi}\sqrt{2(1-\sin t\sin3t-\cos t\cos3t)}\,\mathrm{d}t\\
+&=3\sqrt{2}\int_0^{2\pi}\sqrt{1-\cos2t}\,\mathrm{d}t=6\int_0^{2\pi}\sqrt{\sin^2t}\,\mathrm{d}t=12\int_0^{\pi}\sin t\,\mathrm{d}t=\boxed{24}
+\end{aligned}
+\]
+}
+
+\item \question{l'équation polaire $\rho(\theta)=\cos^2\theta$}
+\reponse{
+Dans le repère polaire $\left(O,\overrightarrow{u_r},\overrightarrow{u_{\theta}}\right)$, on considère la fonction vectorielle $\overrightarrow{F}(\theta)=\cos^2\theta\,\overrightarrow{u_r}$ et on calcule :
+\[
+\overrightarrow{F}\,'(\theta)=-2\sin\theta\cos\theta\,\overrightarrow{u_r}+\cos^2\theta\,\overrightarrow{u_{\theta}}.
+\]
+En raison des symétries de la courbe, on peut calculer la longueur de la courbe par une intégrale de $0$ à $\pi/2$. On multipliera le résultat obtenu par $4$. Comme $\overrightarrow{u_r}$ et $\overrightarrow{u_{\theta}}$ sont orthogonaux :
+\[
+\begin{aligned}
+L(\gamma)&=4\int_0^{\pi/2}\cos\theta\sqrt{4\sin^2\theta+\cos^2\theta}\,\mathrm{d}\theta=4\int_0^{\pi/2}\cos\theta\sqrt{1+3\sin^2\theta}\,\mathrm{d}\theta\\
+&=4\int_0^1\sqrt{1+3u^2}\,\mathrm{d}u=\boxed{4+\frac{2\sqrt{3}}{3}\ln\left(2+\sqrt{3}\right)}
+\end{aligned}
+\]
+en posant $u=\sin\theta$.
+}
+
+\item \question{l'équation cartésienne $y=\operatorname{ch} x$ pour $x\in[-a,a]$ avec $a>0$.}
+\reponse{
+On note $f=\operatorname{ch}$ et on se limite à l'intervalle $[0,a]$ en raison des symétries de la courbe :
+\[
+L(\gamma)=2\int_0^a\sqrt{1+\left(f'(t)\right)^2}\,\mathrm{d}t=2\int_0^a\sqrt{1+\operatorname{sh}^2t}\,\mathrm{d}t=2\int_0^a\operatorname{ch} t\,\mathrm{d}t=\boxed{2\operatorname{sh} a}
+\]
+}
+\end{enumerate}
+}

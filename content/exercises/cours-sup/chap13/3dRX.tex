@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.46, p. 557
+\uuid{3dRX}
+\titre{Intégrale de x fois la racine de (x − a)(b − x)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégrale abélienne}
+\theme{intégrale, symétrie, aire d'un disque}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\question{
+Soit $a,b\in\mathbb{R}$ tels que $a<b$. Calculer
+\[
+I=\int_a^bx\sqrt{(x-a)(b-x)}\,\mathrm{d}x
+\]
+}
+\reponse{
+On écrit $(x-a)+(x-b)=2x-(a+b)$. Or
+\[
+\int_a^b\left((x-a)+(x-b)\right)\sqrt{(x-a)(b-x)}\,\mathrm{d}x=\int_a^b(x-a)^{3/2}(b-x)^{1/2}\,\mathrm{d}x-\int_a^b(x-a)^{1/2}(b-x)^{3/2}\,\mathrm{d}x=0,
+\]
+comme le montre le changement de variable $y=a+b-x$ dans la dernière intégrale. D'où
+\[
+2\int_a^bx\sqrt{(x-a)(b-x)}\,\mathrm{d}x=(a+b)\int_a^b\sqrt{(x-a)(b-x)}\,\mathrm{d}x=(a+b)\frac{\pi}{2}\left(\frac{b-a}{2}\right)^2
+\]
+grâce à l'aire du demi-disque. Le résultat
+\[
+\boxed{I=\frac{\pi}{16}(a+b)(b-a)^2}
+\]
+en découle.
+}
+}

@@ -1,0 +1,62 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.79, p. 568
+\uuid{jiNk}
+\titre{Étude de l'intégrale de sh(t)/t entre x et 2x}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{théorème fondamental de l'analyse, intégrale, fonctions hyperboliques, étude de fonction}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d}
+
+\contenu{
+\texte{
+On considère $\varphi:\mathbb{R}\to\mathbb{R}$ définie par $\varphi(t)=\begin{cases}\dfrac{\operatorname{sh} t}{t} & \text{si }t\neq0\\1 & \text{si }t=0\end{cases}$. Soit $f:\mathbb{R}\to\mathbb{R}$ définie
+par $\forall x\in\mathbb{R}$, $f(x)=\displaystyle\int_x^{2x}\varphi(t)\,\mathrm{d}t$.
+}
+\begin{enumerate}
+\item \question{Déterminer l'ensemble de définition de $f$.}
+\reponse{
+$\varphi$ est continue sur $\mathbb{R}^*$. De plus, $\dfrac{\operatorname{sh} x}{x}\xrightarrow[x\to0]{}1$ donc $\varphi$ est aussi continue en $0$. Par application du théorème fondamental de l'analyse, on en déduit que
+$\varphi$ admet une primitive $F$ sur $\mathbb{R}$. Pour tout $x\in\mathbb{R}$, $f(x)=F(2x)-F(x)$. $f$ est donc définie et de classe $\mathcal{C}^1$ sur $\mathbb{R}$.
+}
+
+\item \question{Montrer que $f$ est impaire.}
+\reponse{
+Soit $x\in\mathbb{R}$. Par le changement de variable $u=-t$ et comme $\varphi$ est paire (par imparité de $\operatorname{sh}$),
+$f(-x)=\displaystyle\int_{-x}^{-2x}\varphi(t)\,\mathrm{d}t=-\displaystyle\int_x^{2x}\varphi(-u)\,\mathrm{d}u=-\displaystyle\int_x^{2x}\varphi(u)\,\mathrm{d}u=-f(x)$ : $f$ est impaire.
+}
+
+\item \question{Déterminer la dérivée de $f$ et en déduire ses variations.}
+\reponse{
+Pour tout $x\in\mathbb{R}$, $f'(x)=2F'(2x)-F'(x)=2\varphi(2x)-\varphi(x)=\begin{cases}\dfrac{\operatorname{sh}2x-\operatorname{sh} x}{x} & \text{si }x\in\mathbb{R}^*\\1 & \text{si }x=0\end{cases}$. Comme $\operatorname{sh}$ est
+strictement croissante sur $\mathbb{R}$, $\operatorname{sh}2x-\operatorname{sh} x$ est du signe de $x$, donc $f'>0$ et $f$ est strictement croissante sur $\mathbb{R}$.
+}
+
+\item \question{Déterminer la limite de $f$ en $+\infty$.}
+\reponse{
+Soit $x>0$ et soit $t\in[x,2x]$. On a : $\dfrac{\operatorname{sh} t}{t}\geqslant\dfrac{\operatorname{sh} x}{x}$ car $\varphi$ est croissante sur $\mathbb{R}_+^*$. Donc :
+$f(x)=\displaystyle\int_x^{2x}\frac{\operatorname{sh} t}{t}\,\mathrm{d}t\geqslant\operatorname{sh} x\xrightarrow[x\to+\infty]{}+\infty$. On en déduit que $f(x)\xrightarrow[x\to+\infty]{}+\infty$. Par symétrie, on a aussi : $f(x)\xrightarrow[x\to-\infty]{}-\infty$.
+}
+
+\item \question{Tracer la tangente à l'origine, puis la courbe représentative de $f$.}
+\reponse{
+Comme $f(0)=0$ et $f'(0)=1$, la courbe de $f$ admet la première bissectrice comme tangente en $0$.
+\begin{center}
+\begin{tikzpicture}[>=latex,xscale=1.4,yscale=0.3]
+\draw[->] (-3,0) -- (3,0);
+\draw[->] (0,-11) -- (0,11);
+\foreach \k in {-2,-1,1,2} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-10,-5,5,10} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick] plot[smooth] coordinates {(-2.050,-7.932) (-1.982,-7.102) (-1.913,-6.360) (-1.845,-5.697) (-1.777,-5.104) (-1.708,-4.573) (-1.640,-4.098) (-1.572,-3.672) (-1.503,-3.290) (-1.435,-2.948) (-1.367,-2.640) (-1.298,-2.364) (-1.230,-2.116) (-1.162,-1.892) (-1.093,-1.689) (-1.025,-1.507) (-0.957,-1.341) (-0.888,-1.191) (-0.820,-1.054) (-0.752,-0.930) (-0.683,-0.815) (-0.615,-0.710) (-0.547,-0.613) (-0.478,-0.522) (-0.410,-0.437) (-0.342,-0.357) (-0.273,-0.281) (-0.205,-0.208) (-0.137,-0.138) (-0.068,-0.068) (0.000,0.000) (0.068,0.068) (0.137,0.138) (0.205,0.208) (0.273,0.281) (0.342,0.357) (0.410,0.437) (0.478,0.522) (0.547,0.613) (0.615,0.710) (0.683,0.815) (0.752,0.930) (0.820,1.054) (0.888,1.191) (0.957,1.341) (1.025,1.507) (1.093,1.689) (1.162,1.892) (1.230,2.116) (1.298,2.364) (1.367,2.640) (1.435,2.948) (1.503,3.290) (1.572,3.672) (1.640,4.098) (1.708,4.573) (1.777,5.104) (1.845,5.697) (1.913,6.360) (1.982,7.102) (2.050,7.932)};
+\draw[blue,dashed] (-2.8,-2.8) -- (2.8,2.8);
+\node[blue,below right] at (2.2,2.2) {\footnotesize $y=x$};
+\end{tikzpicture}
+\end{center}
+}
+\end{enumerate}
+}

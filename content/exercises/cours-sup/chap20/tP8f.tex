@@ -1,0 +1,45 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 20.20, p. 750
+\uuid{tP8f}
+\titre{Nombres de Fermat}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Nombres premiers, nombres premiers entre eux}
+\theme{nombres de Fermat, entiers premiers entre eux, divisibilité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.arithmetique-entiers.a, mpsi-mp2i.arithmetique-entiers.c}
+
+\contenu{
+\texte{On appelle nombres de Fermat les entiers de la forme
+\[
+F_n=2^{2^n}+1,\quad n\in\mathbb{N}
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que pour tous entiers $x\in\mathbb{N}$ et $p\in\mathbb{N}^*$, l'entier $x^{2^p}-1$ est divisible par $x+1$.}
+\reponse{
+Posons $m=2^{p-1}\in\mathbb{N}^*$. On a $x^{2^p}-1=\left(x^2\right)^m-1=\left(x^2-1\right)\left(1+x^2+\cdots+x^{2(m-1)}\right)$, qui est divisible par $x^2-1=(x-1)(x+1)$, donc par $x+1$.
+}
+
+\item \question{Montrer que deux nombres de Fermat distincts sont premiers entre eux.}
+\reponse{
+Soient deux entiers $n<m$. Posons $p=m-n$ et écrivons
+\[
+F_m-2=2^{2^m}-1=2^{2^{n+p}}-1=2^{2^n2^p}-1=\left(2^{2^n}\right)^{2^p}-1
+\]
+Mais pour tout entier $x$, l'entier $x^{2^p}-1$ est divisible par $x+1$. Il existe donc un entier $q\in\mathbb{N}$ tel que
+\[
+F_m-2=\left(2^{2^n}+1\right)q
+\]
+c'est-à-dire
+\[
+F_m-F_nq=2
+\]
+Il en résulte que $F_m\wedge F_n$ est un diviseur de $2$. Mais puisque les nombres de Fermat sont impairs, le seul diviseur possible est $1$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice C3.14, p. 1204
+\uuid{GtXJ}
+\titre{Primitive d'une fraction rationnelle impaire}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Fraction rationnelle}
+\theme{primitive, fraction rationnelle, éléments simples, changement de variable}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f}
+
+\contenu{
+\question{Calculer $F(x)=\displaystyle\int\dfrac{\,\mathrm{d}x}{x^3(x^2+1)}$.}
+\reponse{
+On écrit $F(x)=\displaystyle\int\dfrac{1}{x^2(x^2+1)}\dfrac{\,\mathrm{d}x}{x}$ et avec le changement de variable $y=x^2$, $\dfrac{\,\mathrm{d}y}{y}=2\dfrac{\,\mathrm{d}x}{x}$,
+\[
+G(y)=\frac12\int\frac{\,\mathrm{d}y}{y^2(y+1)}
+\]
+On décompose la fraction rationnelle :
+\[
+\frac{1}{y^2(y+1)}=\frac ay+\frac{b}{y^2}+\frac{c}{y+1}
+\]
+En multipliant par $y^2$ (resp. $y+1$) et en prenant $y=0$ (resp. $y=-1$), on tire $b=1$, $c=1$. En multipliant par $y$ et en faisant tendre $y$ vers $+\infty$, on obtient la relation $0=a+c$.
+\[
+G(y)=-\frac12\ln|y|-\frac12\frac1y+\frac12\ln|y+1|
+\]
+\[
+F(x)=-\ln|x|-\frac{1}{2x^2}+\frac12\ln(x^2+1)
+\]
+}
+}

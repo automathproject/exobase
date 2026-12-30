@@ -1,0 +1,28 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.7, p. 776
+\uuid{jzyJ}
+\titre{Une fonction polynôme nulle a tous ses coefficients nuls}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Définition, degré, produit}
+\theme{fonction polynôme, coefficients, exponentielle complexe, intégrale}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a, mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c}
+
+\contenu{
+\question{Soit $f(z)=a_0+a_1z+\cdots+a_nz^n$ une fonction polynôme définie sur $\mathbb{C}$. $a_0,a_1,\dots,a_n$ sont $n+1$ nombres complexes tels que $\forall z\in\mathbb{C}$, $f(z)=0$. On se propose de redémontrer que les $a_k$ sont tous nuls. Pour cela on calculera pour tout $k\in\llbracket0,n\rrbracket$ l'intégrale $I_k=\displaystyle\int_0^{2\pi}f\left(e^{i\theta}\right)e^{-ik\theta}\,\mathrm{d}\theta$ de deux façons différentes.}
+\reponse{
+On a $f(z)=0$ pour tout $z$ complexe, c'est donc vrai \emph{a fortiori} pour tous les complexes de module $1$. Donc $\forall\theta\in[0,2\pi]$, $f\left(e^{i\theta}\right)=0$ et donc $I_k=0$.
+
+D'autre part
+\[
+I_k=\displaystyle\int_0^{2\pi}\left(\sum_{m=0}^na_me^{im\theta}\right)e^{-ik\theta}\,\mathrm{d}\theta=\sum_{m=0}^na_m\displaystyle\int_0^{2\pi}e^{i(m-k)\theta}\,\mathrm{d}\theta.
+\]
+Or pour $p\in\mathbb{Z}^*$, $J_p=\displaystyle\int_0^{2\pi}e^{ip\theta}\,\mathrm{d}\theta=\left[\dfrac{e^{ip\theta}}{ip}\right]_0^{2\pi}=0$ et $J_0=2\pi$. Donc $I_k=2\pi a_k$.
+
+On en déduit $a_k=0$ et ce pour tout $k\in\llbracket0,n\rrbracket$.
+}
+}

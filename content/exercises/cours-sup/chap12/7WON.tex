@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.44, p. 499
+\uuid{7WON}
+\titre{Erreur d'interpolation en trois points}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Théorème de Rolle et accroissements finis}
+\theme{théorème de Rolle, interpolation, dérivée troisième, fonction auxiliaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c}
+
+\contenu{
+\question{
+Soit une fonction $f$ de classe $\mathcal{C}^3$ sur le segment $[a,b]$. On suppose qu'il existe trois points $a<a_1<a_2<a_3<b$ tels que $f(a_1)=f(a_2)=f(a_3)=0$. Soit un réel $x\in[a,b]$.
+Montrer qu'il existe un réel $c\in\left]a,b\right[$ tel que
+\[
+f(x)=\frac{(x-a_1)(x-a_2)(x-a_3)}{6}f^{(3)}(c).
+\]
+}
+\reponse{
+Si $x$ est égal à $a_1$, $a_2$ ou $a_3$, les deux membres sont nuls et tout $c\in\left]a,b\right[$ convient. Supposons maintenant $x$ distinct de ces trois points et définissons la fonction
+auxiliaire $\varphi$ suivante :
+\[
+\varphi:\left\{\begin{array}{ccc}[a,b] & \longrightarrow & \mathbb{R}\\ t & \longmapsto & f(t)-\frac{(t-a_1)(t-a_2)(t-a_3)}{6}K\end{array}\right.
+\]
+où $K$ est une constante choisie telle que $\varphi(x)=0$. La fonction $\varphi$ est de classe $\mathcal{C}^3$ sur le segment $[a,b]$ comme somme de la fonction $f$ et d'une fonction
+polynomiale. Comme $\varphi(a_1)=\varphi(a_2)=\varphi(a_3)=\varphi(x)=0$, en appliquant le théorème de Rolle trois fois, on montre qu'il existe trois réels distincts
+$b_1,b_2,b_3\in\left]a,b\right[$ tels que $\varphi'(b_1)=\varphi'(b_2)=\varphi'(b_3)=0$. En appliquant ensuite le théorème de Rolle à la fonction $\varphi'$ deux fois, on montre l'existence de
+deux réels distincts $c_1,c_2\in\left]a,b\right[$ tels que $\varphi''(c_1)=\varphi''(c_2)=0$ et en réappliquant le théorème de Rolle entre les points $c_1$ et $c_2$, on montre l'existence
+d'un réel $c\in\left]a,b\right[$ tel que $\varphi^{(3)}(c)=0$. Mais on calcule pour $t\in[a,b]$,
+\[
+\varphi^{(3)}(t)=f^{(3)}(t)-K
+\]
+et donc $K=f^{(3)}(c)$. Comme la constante $K$ a été choisie pour que $\varphi(x)=0$, en écrivant cette condition et en remplaçant $K$ par $f^{(3)}(c)$, on obtient l'égalité de l'énoncé.
+}
+}

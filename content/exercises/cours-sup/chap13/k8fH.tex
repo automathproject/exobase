@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.36, p. 554
+\uuid{k8fH}
+\titre{Primitive avec les racines de x + 1 et de x + 2}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégrale abélienne}
+\theme{changement de variable, fonctions hyperboliques, primitive}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\question{Calculer $\displaystyle\int\frac{2+\sqrt{x+1}}{1+\sqrt{x+2}}\,\mathrm{d}x$.}
+\reponse{
+On pose $t=\sqrt{x+2}$, et ensuite on effectue un changement de variables en $\operatorname{ch}$ : $t^2=x+2$, $2t\,\mathrm{d}t=\mathrm{d}x$, $x+1=t^2-1$, puis $t=\operatorname{ch} u$ avec $u\geqslant0$.
+\[
+\begin{aligned}
+\int\frac{2+\sqrt{x+1}}{1+\sqrt{x+2}}\,\mathrm{d}x & =2\int\frac{2+\sqrt{t^2-1}}{1+t}t\,\mathrm{d}t=2\int\frac{2+\operatorname{sh} u}{1+\operatorname{ch} u}\operatorname{ch} u\operatorname{sh} u\,\mathrm{d}u\\
+& =2\int\frac{2+\operatorname{sh} u}{1+\operatorname{ch} u}(1+\operatorname{ch} u)\operatorname{sh} u\,\mathrm{d}u-2\int\frac{2+\operatorname{sh} u}{1+\operatorname{ch} u}\operatorname{sh} u\,\mathrm{d}u\\
+& =4\int\operatorname{sh} u\,\mathrm{d}u+2\int\operatorname{sh}^2u\,\mathrm{d}u-4\int\frac{\operatorname{sh} u\,\mathrm{d}u}{1+\operatorname{ch} u}-2\int\frac{\operatorname{sh}^2u\,\mathrm{d}u}{1+\operatorname{ch} u}\\
+& =4\operatorname{ch} u+\operatorname{ch} u\operatorname{sh} u-u-4\ln(1+\operatorname{ch} u)-2\int\frac{\left(\operatorname{ch}^2u-1\right)\,\mathrm{d}u}{1+\operatorname{ch} u}\\
+& =4\operatorname{ch} u+\operatorname{ch} u\operatorname{sh} u-u-4\ln(1+\operatorname{ch} u)-2\operatorname{sh} u+2u+C\\
+& =4\sqrt{x+2}+\sqrt{(x+2)(x+1)}-4\ln\left(1+\sqrt{x+2}\right)-2\sqrt{x+1}\\
+& \qquad+\ln\left(\sqrt{x+2}+\sqrt{x+1}\right)+C,
+\end{aligned}
+\]
+puisque $u=\ln\left(t+\sqrt{t^2-1}\right)$ avec $t=\sqrt{x+2}$ et donc $\sqrt{t^2-1}=\sqrt{x+1}$.
+}
+}

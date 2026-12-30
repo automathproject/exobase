@@ -1,0 +1,48 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.18, p. 441
+% Mise à jour : édition du 2 juillet 2013, exercice 11.20, p. 456
+\uuid{OGsl}
+\titre{Équivalents simples de fonctions (3)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Fonctions équivalentes, fonctions négligeables}
+\theme{équivalent, fonctions usuelles, changement de variable}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\texte{Déterminer un équivalent simple pour les fonctions suivantes au voisinage du point considéré :}
+\begin{enumerate}
+\item \question{$f(x)=\ln(\cos x)$ en $\dfrac{\pi}{2}^-$.}
+\reponse{
+En posant $X=\dfrac{\pi}{2}-x$,
+\[
+f(x)=\ln(\cos x)=\ln\left(\cos\left(\frac{\pi}{2}-X\right)\right)=\ln(\sin X)=\ln\frac{\sin X}{X}+\ln X=\ln(X)\left(\frac{\ln\frac{\sin X}{X}}{\ln(X)}+1\right)\underset{X\to0^+}{\sim}\ln X.
+\]
+Donc $f(x)\underset{x\to\frac{\pi}{2}^-}{\sim}\boxed{\ln\left(\dfrac{\pi}{2}-x\right)}$.
+}
+
+\item \question{$f(x)=\ln(1+\sin x)$ en $0$.}
+\reponse{$f(x)=\ln(1+\sin x)\underset{x\to0}{\sim}\sin x\underset{x\to0}{\sim}\boxed{x}$}
+
+\item \question{$f(x)=\dfrac{x}{1-\sin x}-x$ en $0$.}
+\reponse{$f(x)=\dfrac{x}{1-\sin x}-x=\dfrac{x\sin x}{1-\sin x}\underset{x\to0}{\sim}\boxed{x^2}$. On peut aussi remarquer que
+$f(x)=x\left((1-\sin x)^{-1}-1\right)\underset{x\to0}{\sim}x\sin x\underset{x\to0}{\sim}x^2$.}
+
+\item \question{$f(x)=\sqrt{\ln(x+1)-\ln(x)}$ en $+\infty$.}
+\reponse{
+$f(x)=\sqrt{\ln(x+1)-\ln(x)}=\sqrt{\ln\left(\dfrac{x+1}{x}\right)}=\sqrt{\ln\left(1+\dfrac{1}{x}\right)}\underset{x\to+\infty}{\sim}\boxed{\dfrac{1}{\sqrt{x}}}$
+}
+
+\item \question{$f(x)=\dfrac{x^3-2x^2-1}{2x^5+x^2}\ln\left(1+\sqrt{x}\right)$ en $0^+$.}
+\reponse{
+$f(x)=\dfrac{x^3-2x^2-1}{2x^5+x^2}\ln\left(1+\sqrt{x}\right)\underset{x\to0^+}{\sim}-\dfrac{\sqrt{x}}{x^2\left(2x^3+1\right)}\underset{x\to0^+}{\sim}\boxed{-x^{-\frac{3}{2}}}$ car $2x^3+1\underset{x\to0^+}{\sim}1$.
+}
+
+\item \question{$f(x)=\ln\left(\sqrt{1+\sin x}\right)$ en $0$.}
+\reponse{$f(x)=\ln\left(\sqrt{1+\sin x}\right)=\dfrac{1}{2}\ln(1+\sin x)\underset{x\to0}{\sim}\dfrac{\sin x}{2}\underset{x\to0}{\sim}\boxed{\dfrac{x}{2}}$}
+\end{enumerate}
+}

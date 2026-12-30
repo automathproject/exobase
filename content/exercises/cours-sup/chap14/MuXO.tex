@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.20, p. 612
+\uuid{MuXO}
+\titre{Limite de (e − (1 + 1/x) puissance x) puissance 1/x}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\theme{limite, développement limité, croissances comparées}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b}
+
+\contenu{
+\texte{Déterminer la limite lorsque $x\to+\infty$ de la fonction définie par :}
+\question{
+\[
+u(x)=\left(e-\left(1+\frac{1}{x}\right)^x\right)^{\frac{1}{x}}
+\]
+}
+\reponse{
+Par opérations sur les développements limités, on calcule :
+\[
+\left(1+\frac{1}{x}\right)^x=\exp\left(x\ln\left(1+\frac{1}{x}\right)\right)=e-\frac{e}{2x}+\underset{x\to+\infty}{o}\left(\frac{1}{x}\right)
+\]
+donc
+\[
+u(x)=\left(\frac{e}{2x}+\underset{x\to+\infty}{o}\left(\frac{1}{x}\right)\right)^{1/x}=\exp\left(\frac{1}{x}\ln\left(\frac{e}{2x}+\underset{x\to+\infty}{o}\left(\frac{1}{x}\right)\right)\right)
+\]
+mais, en posant $X=\dfrac{e}{2x}$,
+\[
+\frac{1}{x}\ln\left(\frac{e}{2x}+\underset{x\to+\infty}{o}\left(\frac{1}{x}\right)\right)=\frac{2X}{e}\ln\left(X+\underset{X\to0^+}{o}(X)\right)\xrightarrow[X\to0^+]{}0
+\]
+donc $\boxed{u(x)\xrightarrow[x\to+\infty]{}1}$.
+}
+}

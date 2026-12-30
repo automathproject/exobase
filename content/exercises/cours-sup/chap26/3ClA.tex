@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 26.40, p. 1043
+\uuid{3ClA}
+\titre{Déterminant des sommes de colonnes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Forme multilinéaire}
+\theme{déterminant, opérations sur les colonnes, polynôme, produit matriciel}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b}
+
+\contenu{
+\question{On considère une matrice $A\in\mathcal{M}_n(\mathbb{R})$ de colonnes $(A_i)_{1\leqslant i\leqslant n}$. On définit à partir des colonnes de $A$, la matrice $B\in\mathcal{M}_n(\mathbb{R})$ de vecteurs colonnes $(B_i)_{1\leqslant i\leqslant n}$ où :
+\[
+B_i=\sum_{j\neq i}A_j
+\]
+Exprimer le déterminant de la matrice $B$ en fonction du déterminant de la matrice $A$.}
+\reponse{
+Qui dit opérations sur les colonnes dit multiplication à droite par une matrice. Quelle matrice ? Il suffit pour cela de prendre $A=I_n$. On voit ainsi que $B=AC$ avec $C=J-I_n$ où $J$ est la matrice qui ne comporte que des $1$.
+
+Pour calculer $\det C$, on peut calculer $\det(J-\lambda I_n)=(-1)^n\lambda^{n-1}(\lambda-n)$ puis faire $\lambda=1$. On va utiliser ici un principe voisin : « plus une expression comporte de variables et plus elle est facile à évaluer ». On calcule le déterminant de la matrice $M_h$ qui comporte des zéros sur la diagonale, des $1$ au-dessus et des $1+h$ au-dessous. On prendra alors la valeur en $h=0$ de ce polynôme en $h$. Pour cela, on calcule $F(x)=\det(M_h-xJ)$ (on soustrait $x$ à tous les éléments).
+
+D'abord $F$ est un polynôme de degré inférieur ou égal à $n$. Maintenant on soustrait la première colonne à toutes les autres. Les $x$ disparaissent des $n-1$ dernières colonnes. De ce fait $F$ est un polynôme de degré inférieur ou égal à $1$. $F$ est donc déterminé par deux valeurs, en $1$ et en $1+h$. C'est l'idée d'introduire ce $1+h$. On a $F(1)=(-1)^n$ comme déterminant d'une matrice triangulaire. De même $F(1+h)=(-1-h)^n$. Enfin, pour $h\neq0$,
+\[
+\frac{F(1)-F(0)}{1}=\frac{F(1+h)-F(1)}{h}\quad\text{d'où}\quad F(0)=(-1)^n\left(1-\frac{(1+h)^n-1}{h}\right).
+\]
+On fait ensuite tendre $h$ vers $0$, soit en dérivant soit par la formule du binôme, pour trouver $\det C=(-1)^n(1-n)$. Finalement
+\[
+\boxed{\det(B)=(-1)^{n-1}(n-1)\det(A)}
+\]
+}
+}

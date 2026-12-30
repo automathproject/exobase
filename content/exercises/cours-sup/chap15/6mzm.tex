@@ -1,0 +1,57 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 15.3, p. 644
+\uuid{6mzm}
+\titre{Centre de courbure d'une hyperbole équilatère}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Courbes planes}
+\sousChapitre{Propriétés métriques : longueur, courbure,...}
+\theme{hyperbole équilatère, normale, centre de courbure, rayon de courbure}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{pt.fonctions-vectorielles-courbes.d}
+
+\contenu{
+\texte{On considère une hyperbole équilatère $\mathcal{H}$ et un point $M$ de cette hyperbole. On note $I$ le centre de courbure à l'hyperbole au point $M$. La normale à l'hyperbole au point $M$ recoupe l'hyperbole en un autre point $N$.}
+\question{Montrer que
+\[
+\overrightarrow{NM}=2\overrightarrow{MI}
+\]
+}
+\reponse{
+Considérons un repère orthonormé $\left(O,\overrightarrow{i},\overrightarrow{j}\right)$ défini par les asymptotes à l'hyperbole. Quitte à effectuer une homothétie de centre $O$, qui conserve l'égalité à démontrer, l'équation de l'hyperbole dans ce repère est
+\[
+(\mathcal{H}):\quad xy=1
+\]
+Soit $M\left|\begin{matrix}x\\1/x\end{matrix}\right.$ un point de l'hyperbole ; par symétrie par rapport à $O$, on peut supposer $x>0$. Comme le vecteur $\overrightarrow{u}\left|\begin{matrix}1\\-1/x^2\end{matrix}\right.$ dirige la tangente à l'hyperbole au point $M$, le vecteur $\overrightarrow{n}\left|\begin{matrix}1\\x^2\end{matrix}\right.$ dirige la normale. On a $N=M+\lambda\overrightarrow{n}$ avec $N\in\mathcal{H}$ et $\lambda\neq0$. On tire $\lambda=-\dfrac{x^4+1}{x^3}$ et
+\[
+N\left|\begin{matrix}-1/x^3\\-x^3\end{matrix}\right.\quad\text{et}\quad\overrightarrow{NM}\left|\begin{matrix}\dfrac{x^4+1}{x^3}\\[2mm]\dfrac{x^4+1}{x}\end{matrix}\right.
+\]
+Pour déterminer le centre de courbure au point $M$, calculons le rayon de courbure défini par
+\[
+R=\frac{\mathrm{d}s}{\mathrm{d}\alpha}=\frac{\mathrm{d}s}{\mathrm{d}x}\times\frac{\mathrm{d}x}{\mathrm{d}\alpha}
+\]
+Comme
+\[
+\frac{\mathrm{d}s}{\mathrm{d}x}=\sqrt{1+1/x^4}=\frac{\sqrt{x^4+1}}{x^2}
+\]
+et que
+\[
+\tan\alpha(x)=-\frac{1}{x^2}\Longrightarrow\frac{\mathrm{d}\alpha}{\mathrm{d}x}=\frac{2x}{x^4+1}
+\]
+on tire
+\[
+R=\frac{\left(x^4+1\right)^{3/2}}{2x^3}
+\]
+et puisque le vecteur normal unitaire au point $M$ s'écrit
+\[
+\overrightarrow{\nu}\left|\begin{matrix}1/\sqrt{x^4+1}\\x^2/\sqrt{x^4+1}\end{matrix}\right.
+\]
+on détermine
+\[
+\overrightarrow{MI}=R\,\overrightarrow{\nu}\left|\begin{matrix}\dfrac{x^4+1}{2x^3}\\[2mm]\dfrac{x^4+1}{2x}\end{matrix}\right.=\frac{1}{2}\overrightarrow{NM}
+\]
+}
+}

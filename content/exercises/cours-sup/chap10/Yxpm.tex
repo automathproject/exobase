@@ -1,0 +1,86 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.65, p. 394
+\uuid{Yxpm}
+\titre{Équivalents simples de six suites (5)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suites équivalentes, suites négligeables}
+\theme{équivalent, quantité conjuguée, coefficients binomiaux, négligeabilité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c}
+
+\contenu{
+\texte{Donner des équivalents simples lorsque $n$ tend vers $+\infty$ pour les suites de terme général :}
+\begin{enumerate}
+\item \question{$u_n=2n^4\left(1-\cos\dfrac{1}{n}\right)\ln\left(1+\dfrac{1}{n}\right)\tan\left(\dfrac{1}{n^2}\right)$}
+\reponse{
+$u_n=2n^4\left(1-\cos\dfrac{1}{n}\right)\ln\left(1+\dfrac{1}{n}\right)\tan\left(\dfrac{1}{n^2}\right)\underset{n\to+\infty}{\sim}2n^4\times\dfrac{1}{2n^2}\times\dfrac{1}{n}\times\dfrac{1}{n^2}=\boxed{\dfrac{1}{n}}$
+par application des formules usuelles.
+}
+
+\item \question{$u_n=\ln(5+n^2+n)-\ln(n^2-n+3)$}
+\reponse{
+Écrivons en utilisant les propriétés du logarithme :
+\[
+u_n=\ln\frac{n^2+n+5}{n^2-n+3}=\ln\frac{n^2-n+3+2n+2}{n^2-n+3}=\ln\left(1+\frac{2n+2}{n^2-n+3}\right)\underset{n\to+\infty}{\sim}\frac{2n+2}{n^2-n+3}
+\]
+car $\dfrac{2n+2}{n^2-n+3}=\dfrac{2n}{n^2}\,\dfrac{1+1/n}{1-1/n+3/n^2}\underset{n\to+\infty}{\sim}\dfrac{2}{n}\xrightarrow[n\to+\infty]{}0$ et on peut utiliser l'équivalent usuel $\ln(1+v_n)\underset{n\to+\infty}{\sim}v_n$ lorsque
+$v_n\xrightarrow[n\to+\infty]{}0$. Finalement $\boxed{u_n\underset{n\to+\infty}{\sim}\dfrac{2}{n}}$.
+}
+
+\item \question{$u_n=\dfrac{1+(-1)^nn}{n+\sqrt{n}}$}
+\reponse{
+$u_n=\dfrac{1+(-1)^nn}{n+\sqrt{n}}=\dfrac{(-1)^nn}{n}\,\dfrac{1+\frac{1}{(-1)^nn}}{1+\frac{1}{\sqrt{n}}}\underset{n\to+\infty}{\sim}\boxed{(-1)^n}$ car
+$\dfrac{1+\frac{1}{(-1)^nn}}{1+\frac{1}{\sqrt{n}}}\xrightarrow[n\to+\infty]{}1$.
+}
+
+\item \question{$u_n=\sqrt{n+\sqrt{n^2+1}}-\sqrt{n+\sqrt{n^2-1}}$}
+\reponse{
+En utilisant deux fois les quantités conjuguées, écrivons :
+\[
+u_n=\frac{2}{\left(\sqrt{n+\sqrt{n^2+1}}+\sqrt{n+\sqrt{n^2-1}}\right)\left(\sqrt{n^2+1}+\sqrt{n^2-1}\right)}=\frac{2}{v_nw_n}
+\]
+Ensuite, on cherche un équivalent de chaque partie du produit. En factorisant les termes dominants dans les sommes, écrivons
+\[
+v_n=\sqrt{n}\left[\sqrt{1+\sqrt{1+\frac{1}{n^2}}}+\sqrt{1+\sqrt{1-\frac{1}{n^2}}}\right]
+\]
+Comme le crochet tend vers $2\sqrt{2}$, il est équivalent à cette limite non nulle et finalement $v_n\underset{n\to+\infty}{\sim}2\sqrt{2n}$. De la même façon,
+\[
+w_n=n\left[\sqrt{1+\frac{1}{n^2}}+\sqrt{1-\frac{1}{n^2}}\right]\underset{n\to+\infty}{\sim}2n
+\]
+et finalement, $\boxed{u_n\underset{n\to+\infty}{\sim}\dfrac{1}{2n\sqrt{2n}}}$.
+}
+
+\item \question{$u_n=\dbinom{n+k}{k},\quad(k\in\mathbb{N})$}
+\reponse{
+\[
+\begin{aligned}
+u_n & =\binom{n+k}{k}=\frac{(n+k)!}{k!\,n!}=\frac{(n+k)(n+k-1)\ldots(n+2)(n+1)}{k!}\\
+& =\frac{n^k}{k!}\left(1+\frac{k}{n}\right)\times\left(1+\frac{k-1}{n}\right)\times\ldots\times\left(1+\frac{2}{n}\right)\times\left(1+\frac{1}{n}\right)\underset{n\to+\infty}{\sim}\boxed{\frac{n^k}{k!}}
+\end{aligned}
+\]
+car $\left(1+\dfrac{k}{n}\right)\times\left(1+\dfrac{k-1}{n}\right)\times\ldots\times\left(1+\dfrac{2}{n}\right)\times\left(1+\dfrac{1}{n}\right)\xrightarrow[n\to+\infty]{}1$.
+}
+
+\item \question{$u_n=e^{\sin\sqrt{\frac{\ln n}{n}}}-\cos\dfrac{1}{\sqrt[4]{n}}$}
+\reponse{
+Écrivons d'abord
+\[
+u_n=\left(e^{\theta_n}-1\right)+\left(1-\cos\frac{1}{\sqrt[4]{n}}\right)=a_n+b_n
+\]
+Comme $\dfrac{\ln n}{n}\xrightarrow[n\to+\infty]{}0$,
+\[
+\theta_n=\sin\sqrt{\frac{\ln n}{n}}\underset{n\to+\infty}{\sim}\sqrt{\frac{\ln n}{n}}\xrightarrow[n\to+\infty]{}0
+\]
+et d'après l'équivalent classique de l'exponentielle, $a_n\underset{n\to+\infty}{\sim}\sqrt{\dfrac{\ln n}{n}}$. En utilisant l'équivalent classique du cosinus, $b_n\underset{n\to+\infty}{\sim}\dfrac{1}{2\sqrt{n}}$. Mais
+puisque $\dfrac{b_n}{a_n}\underset{n\to+\infty}{\sim}\dfrac{1}{2\sqrt{\ln n}}\xrightarrow[n\to+\infty]{}0$, $b_n=\underset{n\to+\infty}{o}(a_n)$ et donc $a_n+b_n\underset{n\to+\infty}{\sim}a_n$ :
+\[
+u_n\underset{n\to+\infty}{\sim}a_n\underset{n\to+\infty}{\sim}\boxed{\sqrt{\frac{\ln n}{n}}}
+\]
+}
+\end{enumerate}
+}

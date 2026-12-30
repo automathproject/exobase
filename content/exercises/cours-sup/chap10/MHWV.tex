@@ -1,0 +1,58 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.78, p. 403
+\uuid{MHWV}
+\titre{Suite récurrente associée à une fraction rationnelle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suite définie par une relation de récurrence}
+\theme{suite récurrente, point fixe, intervalle stable, théorème de la limite monotone}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d}
+
+\contenu{
+\question{Étudier la suite définie par $u_0\in\mathbb{R}$ et $\forall n\in\mathbb{N}$, $u_{n+1}=\dfrac{u_n^3+6u_n}{3u_n^2+2}$.}
+\reponse{
+Introduisons la fonction $f:\left\{\begin{array}{ccc}\mathbb{R} & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \dfrac{x^3+6x}{3x^2+2}\end{array}\right.$. La suite $(u_n)$ est donnée par $u_0\in\mathbb{R}$ et pour tout $n\in\mathbb{N}$, $u_{n+1}=f(u_n)$. On
+montre que pour tout $x\in\mathbb{R}$, $f'(x)=\dfrac{3\left(x^2-2\right)^2}{\left(3x^2+2\right)^2}$. Donc $f$ est strictement croissante sur $\mathbb{R}$. On trouve les points fixes
+de $f$ en résolvant l'équation $f(x)=x$. Ce sont les nombres : $\sqrt{2},0,-\sqrt{2}$.
+
+\begin{center}
+\begin{tikzpicture}[>=latex,]
+\draw[->] (-4,0) -- (4,0);
+\draw[->] (0,-2.2) -- (0,2.2);
+\foreach \k in {-3,-2,-1,1,2,3} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-2,-1,1,2} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick,domain=-3.9:3.9,samples=120,smooth] plot ({\x},{(\x*\x*\x+6*\x)/(3*\x*\x+2)});
+\draw[blue,dashed] (-2.1,-2.1) -- (2.1,2.1);
+\end{tikzpicture}
+\end{center}
+
+Appliquons maintenant le cours. Les intervalles $I_1=\left]-\infty,-\sqrt{2}\right]$, $I_2=\left[-\sqrt{2},0\right]$, $I_3=\left[0,\sqrt{2}\right]$ et
+$I_4=\left[\sqrt{2},+\infty\right[$ sont stables par $f$. Soit $k\in\llbracket1,4\rrbracket$. Prenons $u_0\in I_k$. La suite $(u_n)$ est donc bien définie et à valeurs dans $I_k$. En
+résolvant l'inéquation $f(x)\leqslant x$ sur $\mathbb{R}$, on vérifie facilement, puisque $f(x)-x=\dfrac{2x\left(2-x^2\right)}{3x^2+2}$, que
+\[
+\begin{cases}
+f(x)\geqslant x & \text{si }x\in I_1\\
+f(x)\leqslant x & \text{si }x\in I_2\\
+f(x)\geqslant x & \text{si }x\in I_3\\
+f(x)\leqslant x & \text{si }x\in I_4
+\end{cases}
+\]
+et donc que $(u_n)$ est croissante si $u_0\in I_1\cup I_3$, décroissante si $u_0\in I_2\cup I_4$. Elle est donc à chaque fois soit décroissante et minorée, soit croissante et majorée.
+La suite $(u_n)$ est donc, d'après le théorème de la limite monotone, dans chaque cas convergente et sa limite est nécessairement un point fixe de $f$. Si $u_0=0$, la suite est nulle. Si
+$u_0\in\left[-\sqrt{2},0\right[$, la suite décroît donc sa limite est inférieure ou égale à $u_0<0$ : c'est $-\sqrt{2}$. De même, si $u_0\in\left]0,\sqrt{2}\right]$, la limite est
+$\sqrt{2}$. On obtient :
+\[
+u_n\xrightarrow[n\to+\infty]{}
+\begin{cases}
+-\sqrt{2} & \text{si }u_0<0\\
+0 & \text{si }u_0=0\\
+\sqrt{2} & \text{si }u_0>0
+\end{cases}
+\]
+}
+}

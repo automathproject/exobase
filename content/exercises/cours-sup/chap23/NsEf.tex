@@ -1,0 +1,49 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.46, p. 863
+\uuid{NsEf}
+\titre{Applications linéaires ou non}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Définition}
+\theme{application linéaire, combinaison linéaire, contre-exemple}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.applications-lineaires.a, pcsi.applications-lineaires.a, ptsi.applications-lineaires.a}
+
+\contenu{
+\texte{Vérifier si les applications suivantes, entre $\mathbb{R}$-espaces vectoriels, sont linéaires ou pas.}
+\begin{enumerate}
+\item \question{$f:\left\{\begin{array}{ccc}\mathbb{R}^2 & \longrightarrow & \mathbb{R}\\ (x,y) & \longmapsto & x-y\end{array}\right.$}
+\reponse{Soient $\alpha,\alpha'\in\mathbb{R}$ et $u=(x,y),u'=(x',y')\in\mathbb{R}^2$. On a : $f(\alpha u+\alpha'u')=f(\alpha x+\alpha'x',\alpha y+\alpha'y')=(\alpha x+\alpha'x')-(\alpha y+\alpha'y')=\alpha(x-y)+\alpha'(x'-y')=\alpha f(u)+\alpha'f(u')$. $f$ est bien linéaire.}
+\item \question{$f:\left\{\begin{array}{ccc}\mathbb{R}^2 & \longrightarrow & \mathbb{R}\\ (x,y) & \longmapsto & x+y+1\end{array}\right.$}
+\reponse{$f(0,0)=1$. $f$ n'est donc pas linéaire.}
+\item \question{$f:\left\{\begin{array}{ccc}\mathbb{R}^2 & \longrightarrow & \mathbb{R}^2\\ (x,y) & \longmapsto & (x+y,x-y)\end{array}\right.$}
+\reponse{
+Soient $\alpha,\alpha'\in\mathbb{R}$ et $u=(x,y),u'=(x',y')\in\mathbb{R}^2$. On a :
+\[
+\begin{aligned}
+f(\alpha u+\alpha'u')&=f(\alpha x+\alpha'x',\alpha y+\alpha'y')\\
+&=\left((\alpha x+\alpha'x')+(\alpha y+\alpha'y'),(\alpha x+\alpha'x')-(\alpha y+\alpha'y')\right)\\
+&=\alpha(x+y,x-y)+\alpha'(x'+y',x'-y')=\alpha f(u)+\alpha'f(u').
+\end{aligned}
+\]
+$f$ est bien linéaire.
+}
+\item \question{$f:\left\{\begin{array}{ccc}\mathbb{R}^3 & \longrightarrow & \mathbb{R}^2\\ (x,y,z) & \longmapsto & (x-y,x+z)\end{array}\right.$}
+\reponse{Par un calcul analogue au précédent, on montre que $f$ est linéaire.}
+\item \question{$f:\left\{\begin{array}{ccc}\mathbb{R}^3 & \longrightarrow & \mathbb{R}\\ (x,y,z) & \longmapsto & xyz\end{array}\right.$}
+\reponse{Soit $(x,y,z)\in\mathbb{R}^3$. On a : $f(2(x,y,z))=f(2x,2y,2z)=2^3xyz$, qui diffère de $2f(x,y,z)$ dès que $xyz\neq0$. $f$ n'est donc pas linéaire.}
+\item \question{$\theta:\left\{\begin{array}{ccc}\mathcal{F}(\mathbb{R},\mathbb{R}) & \longrightarrow & \mathbb{R}\\ f & \longmapsto & f(1)\end{array}\right.$}
+\reponse{Soient $\alpha,\beta\in\mathbb{R}$ et $f,g\in\mathcal{F}(\mathbb{R},\mathbb{R})$. On a : $\theta(\alpha f+\beta g)=(\alpha f+\beta g)(1)=\alpha f(1)+\beta g(1)=\alpha\theta(f)+\beta\theta(g)$. $\theta$ est bien linéaire.}
+\item \question{$\theta:\left\{\begin{array}{ccc}\mathcal{C}^1(\mathbb{R}) & \longrightarrow & \mathcal{C}^0(\mathbb{R})\\ f & \longmapsto & 2f+f'\end{array}\right.$}
+\reponse{Soient $\alpha,\beta\in\mathbb{R}$ et $f,g\in\mathcal{C}^1(\mathbb{R})$. On a, par linéarité de la dérivation : $\theta(\alpha f+\beta g)=2(\alpha f+\beta g)+(\alpha f+\beta g)'=\alpha(2f+f')+\beta(2g+g')=\alpha\theta(f)+\beta\theta(g)$. $\theta$ est bien linéaire.}
+\item \question{$\theta:\left\{\begin{array}{ccc}\mathcal{C}^0(\mathbb{R}) & \longrightarrow & \mathbb{R}\\ f & \longmapsto & \displaystyle\int_0^1f(t)\,\mathrm{d}t\end{array}\right.$}
+\reponse{Soient $\alpha,\beta\in\mathbb{R}$ et $f,g\in\mathcal{C}^0(\mathbb{R})$. On a, par linéarité de l'intégrale : $\theta(\alpha f+\beta g)=\displaystyle\int_0^1(\alpha f+\beta g)(t)\,\mathrm{d}t=\alpha\int_0^1f(t)\,\mathrm{d}t+\beta\int_0^1g(t)\,\mathrm{d}t=\alpha\theta(f)+\beta\theta(g)$. $\theta$ est bien linéaire.}
+\item \question{$\theta:\left\{\begin{array}{ccc}\mathcal{S}(\mathbb{R}) & \longrightarrow & \mathbb{R}^2\\ (u_n) & \longmapsto & (u_0,u_1)\end{array}\right.$}
+\reponse{Soient $\alpha,\beta\in\mathbb{R}$ et $u,v\in\mathcal{S}(\mathbb{R})$. On a : $\theta(\alpha u+\beta v)=(\alpha u_0+\beta v_0,\alpha u_1+\beta v_1)=\alpha(u_0,u_1)+\beta(v_0,v_1)=\alpha\theta(u)+\beta\theta(v)$. $\theta$ est bien linéaire.}
+\item \question{$\theta:\left\{\begin{array}{ccc}\mathbb{R}[X] & \longrightarrow & \mathbb{R}[X]\\ P & \longmapsto & (X^2+1)P\end{array}\right.$}
+\reponse{Soient $\alpha,\beta\in\mathbb{R}$ et $P,Q\in\mathbb{R}[X]$. On a : $\theta(\alpha P+\beta Q)=(X^2+1)(\alpha P+\beta Q)=\alpha(X^2+1)P+\beta(X^2+1)Q=\alpha\theta(P)+\beta\theta(Q)$. $\theta$ est bien linéaire.}
+\end{enumerate}
+}

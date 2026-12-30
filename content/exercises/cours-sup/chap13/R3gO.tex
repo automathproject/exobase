@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.61, p. 561
+\uuid{R3gO}
+\titre{Borne inférieure du produit des intégrales de f et de 1/f}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{intégrale, inégalité de Cauchy-Schwarz, borne inférieure}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\question{
+Soit l'ensemble $E=\left\{f\in\mathcal{C}([a,b])\mid\forall x\in[a,b],f(x)>0\right\}$. Déterminer
+\[
+\alpha=\inf_{f\in E}\left(\int_a^bf(x)\,\mathrm{d}x\right)\left(\int_a^b\frac{\mathrm{d}x}{f(x)}\right)
+\]
+}
+\reponse{
+Soit $f\in E$. D'après l'inégalité de Cauchy-Schwarz, on a :
+\[
+\left(\int_a^bf(x)\,\mathrm{d}x\right)\left(\int_a^b\frac{\mathrm{d}x}{f(x)}\right)\geqslant\left(\int_a^b\frac{\sqrt{f(x)}}{\sqrt{f(x)}}\,\mathrm{d}x\right)^2=(b-a)^2
+\]
+donc $(b-a)^2\leqslant\alpha$. Mais la fonction $f_0$ constante égale à $1$ sur $[a,b]$ est élément de $E$ et vérifie :
+\[
+\left(\int_a^bf_0(x)\,\mathrm{d}x\right)\left(\int_a^b\frac{\mathrm{d}x}{f_0(x)}\right)=(b-a)^2
+\]
+donc $\boxed{\alpha=(b-a)^2}$.
+}
+}

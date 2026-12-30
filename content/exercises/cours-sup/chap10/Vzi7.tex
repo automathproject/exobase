@@ -1,0 +1,57 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.75, p. 400
+\uuid{Vzi7}
+\titre{Équivalents et sommes partielles divergentes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suites équivalentes, suites négligeables}
+\theme{équivalent, sommes partielles, série divergente, définition de la limite}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c}
+
+\contenu{
+\question{
+Soient $(a_n)$ et $(b_n)$ deux suites à termes strictement positifs. On note $A_n=\displaystyle\sum_{k=0}^na_k$ et $B_n=\displaystyle\sum_{k=0}^nb_k$. Si $a_n\underset{n\to+\infty}{\sim}b_n$ et si la série
+$\sum b_k$ diverge, montrer que $A_n\underset{n\to+\infty}{\sim}B_n$.
+}
+\reponse{
+Puisque $a_n\underset{n\to+\infty}{\sim}b_n$, $a_n/b_n\xrightarrow[n\to+\infty]{}1$. Soit $\varepsilon>0$. Il existe alors un rang $N_0\in\mathbb{N}^*$ tel que pour $n\geqslant N_0$, on a :
+\[
+\left|\frac{a_n}{b_n}-1\right|\leqslant\varepsilon
+\]
+et donc puisque $(b_n)$ est strictement positive :
+\[
+(1-\varepsilon)b_n\leqslant a_n\leqslant(1+\varepsilon)b_n.
+\]
+Donc, pour $n\geqslant N_0$ :
+\[
+(1-\varepsilon)\sum_{k=N_0}^nb_k\leqslant\sum_{k=N_0}^na_k\leqslant(1+\varepsilon)\sum_{k=N_0}^nb_k,
+\]
+ce qui s'écrit aussi :
+\[
+(1-\varepsilon)\left(B_n-B_{N_0-1}\right)\leqslant A_n-A_{N_0-1}\leqslant(1+\varepsilon)\left(B_n-B_{N_0-1}\right)
+\]
+ou encore
+\[
+\left(1-\varepsilon-\frac{(1-\varepsilon)B_{N_0-1}-A_{N_0-1}}{B_n}\right)B_n\leqslant A_n\leqslant\left(1+\varepsilon-\frac{(1+\varepsilon)B_{N_0-1}-A_{N_0-1}}{B_n}\right)B_n
+\]
+Mais comme la série à termes positifs $\sum b_k$ diverge, $B_n\xrightarrow[n\to+\infty]{}+\infty$ et
+\[
+\lim_{n\to+\infty}\frac{(1-\varepsilon)B_{N_0-1}-A_{N_0-1}}{B_n}=\lim_{n\to+\infty}\frac{(1+\varepsilon)B_{N_0-1}-A_{N_0-1}}{B_n}=0.
+\]
+Il existe alors des rangs
+$N_1,N_2\in\mathbb{N}$ tels que
+\[
+n\geqslant N_1\Longrightarrow-\varepsilon\leqslant\frac{(1-\varepsilon)B_{N_0-1}-A_{N_0-1}}{B_n}\leqslant\varepsilon\quad\text{et}\quad n\geqslant N_2\Longrightarrow-\varepsilon\leqslant\frac{(1+\varepsilon)B_{N_0-1}-A_{N_0-1}}{B_n}\leqslant\varepsilon.
+\]
+Posons $N=\max(N_0,N_1,N_2)$. On a alors, pour $n\geqslant N$ :
+\[
+(1-2\varepsilon)B_n\leqslant A_n\leqslant(1+2\varepsilon)B_n
+\]
+ce qui prouve que $\boxed{A_n\underset{n\to+\infty}{\sim}B_n}$.
+}
+}

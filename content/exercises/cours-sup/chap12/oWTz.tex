@@ -1,0 +1,49 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.18, p. 487
+\uuid{oWTz}
+\titre{Limite d'une somme binomiale de valeurs de f}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Calculs}
+\theme{dérivée, développement limité, formule du binôme, suite}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c}
+
+\contenu{
+\question{
+Soit $f:\mathbb{R}\longrightarrow\mathbb{R}$ dérivable en $0$ telle que $f(0)=0$. Trouver la limite de la suite de terme général
+\[
+u_n=\sum_{k=0}^n\binom{n}{k}f\left(\frac{2^k}{3^n}\right)
+\]
+}
+\indication{
+Utiliser le développement limité à l'ordre $1$ de $f$ en $0$ : $f(x)=xf'(0)+x\varepsilon(x)$. L'idée est que pour $x$ petit, « $f(x)$ ressemble à $xf'(0)$ ». La suite se comporte comme
+$f'(0)\displaystyle\sum_{k=0}^n\binom{n}{k}\frac{2^k}{3^n}=f'(0)$.
+}
+\reponse{
+Écrivons le développement limité à l'ordre $1$ de $f$ en $0$ :
+\[
+f(x)=xf'(0)+x\varepsilon(x)\text{ avec }\varepsilon(x)\xrightarrow[x\to0]{}0
+\]
+Alors pour tout $n\in\mathbb{N}$
+\[
+u_n=f'(0)\sum_{k=0}^n\binom{n}{k}\frac{2^k}{3^n}+\sum_{k=0}^n\binom{n}{k}\frac{2^k}{3^n}\varepsilon\left(\frac{2^k}{3^n}\right)=f'(0)+v_n\text{ avec }v_n=\sum_{k=0}^n\binom{n}{k}\frac{2^k}{3^n}\varepsilon\left(\frac{2^k}{3^n}\right)
+\]
+car d'après la formule du binôme $\displaystyle\sum_{k=0}^n\binom{n}{k}2^k=(1+2)^n=3^n$.
+
+Montrons que $v_n\xrightarrow[n\to+\infty]{}0$. Soit $\mu>0$. Il existe $\alpha>0$ tel que $\forall x\in[-\alpha,\alpha]$, $|\varepsilon(x)|\leqslant\mu$. Comme la suite
+$\dfrac{2^n}{3^n}\xrightarrow[n\to+\infty]{}0$, il existe $N\in\mathbb{N}$ tel que $\forall n\geqslant N$, $\dfrac{2^n}{3^n}\leqslant\alpha$. Soit alors $n\geqslant N$. Puisque
+$\forall k\in\llbracket0,n\rrbracket$, $0\leqslant\dfrac{2^k}{3^n}\leqslant\dfrac{2^n}{3^n}\leqslant\alpha$, il vient que
+\[
+\forall k\in\llbracket0,n\rrbracket,\ \left|\varepsilon\left(\frac{2^k}{3^n}\right)\right|\leqslant\mu
+\]
+Mais alors
+\[
+|v_n|\leqslant\sum_{k=0}^n\binom{n}{k}\frac{2^k}{3^n}\left|\varepsilon\left(\frac{2^k}{3^n}\right)\right|\leqslant\mu\sum_{k=0}^n\binom{n}{k}\frac{2^k}{3^n}=\mu
+\]
+Par conséquent, $\boxed{u_n\xrightarrow[n\to+\infty]{}f'(0)}$.
+}
+}

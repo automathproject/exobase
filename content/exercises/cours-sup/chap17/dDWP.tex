@@ -1,0 +1,106 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.29, p. 683
+\uuid{dDWP}
+\titre{Extremums locaux de neuf fonctions de deux variables}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonction de plusieurs variables}
+\sousChapitre{Extremums locaux}
+\theme{extremum local, point critique, point selle}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-deux-variables.d, pcsi.fonctions-deux-variables.d, ptsi.fonctions-deux-variables.d}
+
+\contenu{
+\texte{Déterminer les extremums locaux des fonctions $f:\mathbb{R}^2\to\mathbb{R}$ suivantes :}
+\begin{enumerate}
+\item \question{$f(x,y)=x^2+xy+y^2-3x-6y$}
+\reponse{
+La recherche des points critiques conduit à résoudre le système : $\begin{cases}2x+y-3=0\\x+2y-6=0\end{cases}$ qui donne $(x,y)=(0,3)$. On se place alors au voisinage de $(0,3)$ en regardant
+\[
+f(h,3+k)=h^2+h(3+k)+(3+k)^2-3h-6(3+k)=h^2+hk+k^2-9.
+\]
+Pour tous $h$ et $k$, $h^2+hk+k^2=\left(h+\frac{1}{2}k\right)^2+\frac{3}{4}k^2\geqslant0$, on en déduit que $f$ présente un minimum en $(0,3)$.
+}
+
+\item \question{$f(x,y)=x^2+2y^2-2xy-2y+5$}
+\reponse{
+La recherche des points critiques conduit à résoudre le système : $\begin{cases}2x-2y=0\\-2x+4y-2=0\end{cases}$ qui donne $(x,y)=(1,1)$. On se place alors au voisinage de $(1,1)$ en regardant
+\[
+f(1+h,1+k)=(1+h)^2+2(1+k)^2-2(1+h)(1+k)-2(1+k)+5=h^2-2hk+2k^2+4.
+\]
+Pour tous $h$ et $k$, $h^2-2hk+2k^2=(h-k)^2+k^2\geqslant0$, on en déduit que $f$ présente un minimum en $(1,1)$.
+}
+
+\item \question{$f(x,y)=x^3+y^3$}
+\reponse{
+La recherche des points critiques conduit à $(x,y)=(0,0)$. On a un point selle car dans le premier quadrant $f$ prend des valeurs positives et dans le troisième, des valeurs négatives.
+}
+
+\item \question{$f(x,y)=(x-y)^2+(x+y)^3$}
+\reponse{
+La recherche des points critiques conduit à résoudre le système :
+\[
+\begin{cases}2x-2y+3x^2+6xy+3y^2=0\\-2x+2y+3x^2+6xy+3y^2=0\end{cases}
+\]
+En soustrayant les deux lignes on obtient $x=y$. En reportant dans l'une des lignes, on a $12x^2=0$. Donc le seul point critique est $(0,0)$. On a un point selle. En effet la fonction $\varphi(x)=f(x,x)=8x^3$ admet un point d'inflexion en $0$.
+}
+
+\item \question{$f(x,y)=x^3+xy^2+x^2-y^2$}
+\reponse{
+La recherche des points critiques conduit à résoudre le système : $\begin{cases}3x^2+y^2+2x=0\\2xy-2y=0\end{cases}$ On déduit de la deuxième égalité que $x=1$ ou $y=0$. $x=1$ ne donne pas de solution et $y=0$ donne $x=0$ ou $x=-\frac{2}{3}$.
+
+En $(0,0)$ : $f(x,0)=x^3+x^2=x^2(1+x)$ présente en $0$ un minimum, tandis que $f(0,y)=-y^2$ présente en $0$ un maximum. On a un point selle.
+
+En $\left(-\frac{2}{3},0\right)$ :
+\[
+f\left(-\frac{2}{3}+h,k\right)=\frac{4}{27}-h^2+h^3-\frac{5}{3}k^2+hk^2=\frac{4}{27}-h^2(1-h)-k^2\left(\frac{5}{3}-h\right).
+\]
+Or $-h^2(1-h)-k^2\left(\dfrac{5}{3}-h\right)\leqslant0$ pour $|h|<1$. Donc $f$ présente un maximum local.
+}
+
+\item \question{$f(x,y)=x^3+y^3-3xy$}
+\reponse{
+La recherche des points critiques conduit à résoudre le système : $\begin{cases}3y^2-3x=0\\3x^2-3y=0\end{cases}$ Donc $y^2=x$ et $x^2=y$ donc $x^4=x$ donc les points critiques sont $(1,1)$ et $(0,0)$. En $(0,0)$, la fonction $\varphi(x)=f(x,0)=x^3$ admet un point d'inflexion en $0$. On a un point selle en $(0,0)$.
+
+$f(1+h,1+k)=-1+3h^2+3k^2-3hk+h^3+k^3$. Or
+\[
+\begin{aligned}
+3h^2+3k^2-3hk+h^3+k^3&=(3+h)h^2-3hk+(3+k)k^2\\
+&=(3+h)\left(h-\frac{3}{2(3+h)}k\right)^2+\left(\frac{4(3+h)(3+k)-9}{4(3+h)}\right)k^2.
+\end{aligned}
+\]
+Pour $h$ et $k$ assez petits, $4(3+h)(3+k)-9\geqslant0$ ce qui veut dire que $f$ admet un minimum local en $(1,1)$. Ce minimum n'est pas global.
+}
+
+\item \question{$f(x,y)=x^4+y^4-2x^2-2y^2+4xy$}
+\reponse{
+La recherche des points critiques conduit à résoudre le système : $\begin{cases}4x^3-4x+4y=0\\4y^3+4x-4y=0\end{cases}$ En additionnant on trouve $4\left(x^3+y^3\right)=0$ d'où $x=-y$, avec $x$ racine de $4x^3-8x=0$, soit $x=0$ ou $x=\pm\sqrt{2}$.
+
+En $(0,0)$, $f(x,y)=-2(x-y)^2+x^4+y^4$. Or $f(x,x)=2x^4$ présente un minimum en $0$, et $f(x,0)=-2x^2+x^4$ présente un maximum en $0$. On a donc un point selle en $(0,0)$.
+
+En $\left(\sqrt{2},-\sqrt{2}\right)$ :
+\[
+\begin{aligned}
+f\left(\sqrt{2}+h,-\sqrt{2}+k\right)&=-8+10\left(h^2+k^2\right)+4hk+4\sqrt{2}\left(h^3-k^3\right)+h^4+k^4\\
+&=-8+2(h+k)^2+h^2\left(8+4\sqrt{2}h+h^2\right)+k^2\left(8-4\sqrt{2}k+k^2\right).
+\end{aligned}
+\]
+Comme les deux derniers termes sont positifs au voisinage de $h=0$ et $k=0$ respectivement, $f$ présente en $\left(\sqrt{2},-\sqrt{2}\right)$ un minimum local. Il en est de même pour des raisons de symétrie en $\left(-\sqrt{2},\sqrt{2}\right)$.
+}
+
+\item \question{$f(x,y)=xe^y+ye^x$}
+\reponse{
+La recherche des points critiques conduit à résoudre le système : $\begin{cases}e^y+ye^x=0\\xe^y+e^x=0\end{cases}$ On en déduit $xy=1$ (par exemple en calculant un déterminant) et $x<0$, puis $x+e^{x-1/x}=0$. Comme $x\longmapsto x+e^{x-1/x}$ est strictement croissante sur $\left]-\infty,0\right[$, on a au plus une solution. Donc $-1$ est l'unique solution et donc $(-1,-1)$ est l'unique point critique pour $f$.
+
+Maintenant $\varphi(h)=f(-1+h,-1+h)=2(-1+h)e^{-1+h}=\dfrac{2}{e}(h-1)e^h$ admet un minimum en $0$ ($\varphi'(0)=0$ et $\varphi''(0)=\dfrac{2}{e}>0$), tandis que $\psi(h)=f(-1+h,-1)=(-1+h)\dfrac{1}{e}-e^{-1+h}=\dfrac{1}{e}\left(h-1-e^h\right)$ admet un maximum en $0$ ($\psi'(0)=0$ et $\psi''(0)=-\dfrac{1}{e}<0$). Donc $f$ admet un point selle.
+}
+
+\item \question{$f(x,y)=\sqrt{(x-1)^2+y^2}+\sqrt{x^2+(y-1)^2}$}
+\reponse{
+La recherche des points critiques n'est pas commode ici : $f$ n'est pas différentiable partout et, comme on va le voir, ses points de minimum ne sont pas isolés. Il s'agit de remarquer que $f(x,y)=AM+MB$ avec $A(1,0)$, $B(0,1)$ et $M(x,y)$. D'après l'inégalité triangulaire, $AM+MB\geqslant AB=\sqrt{2}$, avec égalité si et seulement si $M\in[AB]$. Les points où $f$ atteint son minimum forment le segment $[AB]$.
+}
+\end{enumerate}
+}

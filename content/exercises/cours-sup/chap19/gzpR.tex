@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.49, p. 732
+\uuid{gzpR}
+\titre{Inversibilité de 1 − ab et de 1 − ba}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Anneau}
+\theme{anneau, élément inversible, nilpotent}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.structures-algebriques.c}
+
+\contenu{
+\texte{Soit un anneau $(A,+,\times)$ et deux éléments $a,b$ de $A$.}
+\begin{enumerate}
+\item \question{Si $(ab)$ est un élément nilpotent, montrer que $1-ab$ est inversible et déterminer $(1-ab)^{-1}$.}
+\reponse{
+Si $(ab)^n=0$, alors $(1-ab)^{-1}=1+ab+(ab)^2+\cdots+(ab)^{n-1}$ : en effet le produit, dans un sens ou dans l'autre, de $1-ab$ et de cette somme vaut $1-(ab)^n=1$.
+}
+
+\item \question{Si $(ab)$ et $(ba)$ sont nilpotents, exprimer $(1-ba)^{-1}$ en fonction de $(1-ab)^{-1}$.}
+\reponse{
+Si $(ab)^n=0$ et $(ba)^p=0$, on peut écrire la formule précédente, et son analogue pour $ba$, avec un même exposant $N\geqslant\max(n,p)$. Écrivons alors
+\[
+(1-ba)^{-1}=1+ba+(ba)^2+\cdots+(ba)^N=1+b\left(1+ab+\cdots+(ab)^{N-1}\right)a=1+b(1-ab)^{-1}a
+\]
+}
+
+\item \question{On ne suppose plus $(ab)$ ni $(ba)$ nilpotents. Montrer que si $1-ab$ est inversible, alors $1-ba$ est également inversible.}
+\reponse{
+Posons $c=(1-ab)^{-1}$. Montrons que $(1-ba)$ est inversible et que $\boxed{(1-ba)^{-1}=1+bca}$. Pour cela, calculons
+\[
+\begin{aligned}
+(1-ba)(1+bca)&=1-ba+bca-babca=1+b\left[-1+(1-ab)c\right]a=1+b\times0\times a=1\\
+(1+bca)(1-ba)&=1-ba+bca-bcaba=1+b\left[-1+c(1-ab)\right]a=1
+\end{aligned}
+\]
+}
+\end{enumerate}
+}

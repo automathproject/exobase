@@ -1,0 +1,44 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 1.19, p. 47
+\uuid{fygc}
+\titre{Racines primitives n-ièmes de l'unité}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Racine n-ieme}
+\theme{racines primitives de l'unité, entiers premiers entre eux, théorème de Bézout}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.nombres-complexes.f, pcsi.nombres-complexes.f, ptsi.nombres-complexes.f, mpsi-mp2i.arithmetique-entiers.c, mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\texte{
+Soit $n\in\mathbb{N}$, $n\geqslant1$ et soit $\omega\in\mathbb{U}_n$. On dit que $\omega$ est une racine primitive
+$n$-ième de l'unité si et seulement si toute racine $n$-ième de l'unité s'écrit comme une puissance de $\omega$.
+Autrement dit :
+\[
+\mathbb{U}_n=\left\{\omega^k\mid k\in\mathbb{Z}\right\}
+\]
+}
+\question{
+Soit $k\in\llbracket 0,n-1\rrbracket$. Montrer que $\omega=e^{\frac{2ik\pi}{n}}$ est une racine primitive $n$-ième de
+l'unité si et seulement si $k$ est premier avec $n$.
+}
+\reponse{
+$\boxed{\Rightarrow}$ Par contraposition, si $k$ et $n$ ne sont pas premiers entre eux, alors ils admettent un diviseur
+commun $d\neq\pm1$ : $n=dn'$ et $k=dk'$ avec $n',k'\in\mathbb{N}$. En particulier,
+$\omega^{n'}=\left(e^{\frac{2i\pi k'd}{n}}\right)^{n'}=1$ et
+\[
+\left\{\omega^r\mid r\in\mathbb{N}\right\}\subset\mathbb{U}_{n'}\subsetneq\mathbb{U}_n
+\]
+car $n'<n$. On en déduit que $\omega$ n'est pas primitive.
+
+$\boxed{\Leftarrow}$ Si $k$ et $n$ sont premiers entre eux alors d'après le théorème de Bezout, il existe
+$a,b\in\mathbb{Z}$ tels que $ak+bn=1$. Donc pour tout $l\in\llbracket 0,n-1\rrbracket$,
+\[
+\left(e^{\frac{2ik\pi}{n}}\right)^{al}=e^{\frac{2ikal\pi}{n}}=e^{\frac{2i(1-bn)l\pi}{n}}=e^{\frac{2il\pi}{n}}
+\]
+et $\omega$ est bien primitive.
+}
+}

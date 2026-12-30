@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.72, p. 459
+\uuid{vBdq}
+\titre{Équation fonctionnelle f(2x + 1) = f(x)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Autre}
+\theme{équation fonctionnelle, suite récurrente, point fixe, continuité}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d}
+
+\contenu{
+\begin{enumerate}
+\item \question{
+Soit $x\in\mathbb{R}$. Étudier la suite
+\[
+u_0=x\text{ et }\forall n\in\mathbb{N},\quad u_{n+1}=\frac{u_n-1}{2}
+\]
+}
+\reponse{
+La suite s'étudie classiquement. La fonction $h:\mathbb{R}\to\mathbb{R}$, $x\longmapsto\dfrac{x-1}{2}$ est strictement croissante, admet comme seul point fixe $-1$ et vérifie $h(x)\geqslant x$ si
+$x\in\left]-\infty,-1\right]$ et $h(x)\leqslant x$ si $x\in\left[-1,+\infty\right[$. Donc si $u_0\in\left]-\infty,-1\right]$, la suite $(u_n)$ est croissante et majorée par $-1$. Elle converge alors
+vers l'unique point fixe de $h$. De même, si $u_0\in\left[-1,+\infty\right[$, la suite $(u_n)$ est décroissante et minorée par $-1$ et converge aussi vers $-1$. En résumé :
+$u_n\xrightarrow[n\to+\infty]{}-1$.
+}
+
+\item \question{
+Trouver les fonctions $f:\mathbb{R}\to\mathbb{R}$ continues vérifiant
+\[
+\forall x\in\mathbb{R},\quad f(2x+1)=f(x)
+\]
+}
+\reponse{
+Puisque $f$ est continue en $-1$, $f(u_n)\xrightarrow[n\to+\infty]{}f(-1)$. Mais $\forall n\in\mathbb{N}$, $f(u_{n+1})=f(2u_{n+1}+1)=f(u_n)$ et par conséquent, la suite $\left(f(u_n)\right)$ est constante. On
+en déduit que $f(x)=f(-1)$ et donc $f$ est une fonction constante. Réciproquement, les fonctions constantes vérifient la propriété de l'énoncé.
+}
+\end{enumerate}
+}

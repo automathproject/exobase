@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 28.4, p. 1136
+\uuid{OQ3f}
+\titre{Composée de deux homothéties et théorème de Ménélaüs}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie affine dans le plan et dans l'espace}
+\sousChapitre{Applications affines}
+\theme{homothétie, composée, théorème de Ménélaüs, alignement}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.sous-espaces-affines}
+
+\contenu{
+\begin{enumerate}
+\item \question{Prouver que la composée de deux homothéties de centres respectifs $A_1$ et $A_2$ ($A_1\neq A_2$) et de rapports $k_1$ et $k_2$ avec $k_1k_2\neq1$ est une homothétie de rapport $k_1k_2$ et de centre aligné avec $A_1$ et $A_2$. Que se passe-t-il si $k_1k_2=1$ ?}
+\reponse{Notons $h_1$ et $h_2$ les deux homothéties. Soit $M$ un point du plan. Alors $M'=h_1(M)=A_1+k_1\overrightarrow{A_1M}$ et
+\[
+h_2\circ h_1(M)=h_2(M')=A_2+k_2\overrightarrow{A_2M'}=A_2+k_2\left(\overrightarrow{A_2A_1}+\overrightarrow{A_1M'}\right)=A_2+k_2\overrightarrow{A_2A_1}+k_1k_2\overrightarrow{A_1M}
+\]
+Un point $\Omega$ est donc fixe par $h_2\circ h_1$ si et seulement si $\overrightarrow{A_1\Omega}=(1-k_2)\overrightarrow{A_1A_2}+k_1k_2\overrightarrow{A_1\Omega}$. Si $k_1k_2\neq1$, il existe un unique point fixe, défini par
+\[
+\overrightarrow{A_1\Omega}=\frac{1-k_2}{1-k_1k_2}\,\overrightarrow{A_1A_2}
+\]
+et on reconnaît que $h_2\circ h_1$ est l'homothétie de centre $\Omega$ et de rapport $k_1k_2$. Il est clair que $\Omega$ est un point de $(A_1A_2)$.
+
+Si $k_1k_2=1$, on a $h_2\circ h_1(M)=M+(1-k_2)\overrightarrow{A_1A_2}$ : c'est une translation, de vecteur colinéaire à $\overrightarrow{A_1A_2}$.}
+\item \question{En déduire le \textbf{théorème de Ménélaüs} : soient $ABC$ un triangle et $A'$, $B'$, $C'$ trois points du plan, distincts des sommets, tels que $A'\in(BC)$, $B'\in(AC)$ et $C'\in(AB)$. Alors $A'$, $B'$ et $C'$ sont alignés si et seulement s'ils vérifient
+\[
+\frac{\overline{A'B}}{\overline{A'C}}\cdot\frac{\overline{B'C}}{\overline{B'A}}\cdot\frac{\overline{C'A}}{\overline{C'B}}=1
+\]}
+\reponse{
+On considère l'homothétie $h_1$ de centre $A'$ et de rapport $k_1=\overline{A'B}/\overline{A'C}$, l'homothétie $h_2$ de centre $B'$ et de rapport $k_2=\overline{B'C}/\overline{B'A}$ et l'homothétie $h_3$ de centre $C'$ et de rapport $k_3=\overline{C'A}/\overline{C'B}$. Alors $h_1(C)=B$, $h_2(A)=C$ et $h_3(B)=A$, donc si $h=h_3\circ h_1\circ h_2$, $h(A)=A$. L'application linéaire associée à $h$ est l'homothétie vectorielle de rapport $k_1k_2k_3$, qui est le produit de l'énoncé.
+\begin{itemize}
+\item $\boxed{\Rightarrow}$ On suppose que $A'$, $B'$ et $C'$ sont alignés sur une droite $\Delta$. Cette droite est globalement invariante par $h_1$, $h_2$ et $h_3$, donc par $h$. Si $k_1k_2k_3\neq1$, $h$ est une homothétie de rapport différent de $1$, dont le centre est le point fixe $A$ ; comme une telle homothétie ne laisse globalement invariantes que les droites passant par son centre, $A\in\Delta$. Donc $\Delta=(AB')=(AC)$ et $A'\in(AC)\cap(BC)=\{C\}$, ce qui est exclu. Donc $k_1k_2k_3=1$, d'où l'égalité.
+\item $\boxed{\Leftarrow}$ Réciproquement, supposons $k_1k_2k_3=1$. Alors $h$ est une translation qui fixe $A$, donc $h=\operatorname{id}$ et $h_1\circ h_2=h_3^{-1}$. Mais $h_3^{-1}$ est l'homothétie de centre $C'$ et de rapport $\overline{C'B}/\overline{C'A}\neq1$ et, d'après la première question (on a $A'\neq B'$, car $A'=B'$ entraînerait $A'=C$), le centre de l'homothétie $h_1\circ h_2$ est sur la droite $(A'B')$. On en déduit que les points $A'$, $B'$ et $C'$ sont alignés.
+\end{itemize}
+}
+\end{enumerate}
+}

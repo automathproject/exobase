@@ -1,0 +1,73 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 18.13, p. 701
+\uuid{tmN1}
+\titre{Intégrales doubles et foyers d'une ellipse}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Intégration}
+\sousChapitre{Intégrale multiple}
+\theme{intégrale double, changement de variables, ellipse, foyers}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+
+\contenu{
+\texte{Soit $\mathcal{E}$ l'ellipse d'équation $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ $(0<b<a)$. On pose $c=\sqrt{a^2-b^2}$. On note $E$ le domaine limité par $\mathcal{E}$ et $F$, $F'$ les foyers de $\mathcal{E}$.}
+\begin{enumerate}
+\item \question{Calculer $I=\displaystyle\iint_{M\in E}\left(MF^2+MF'^2\right)\,\mathrm{d}x\,\mathrm{d}y$.}
+\reponse{
+On a par exemple $MF^2=(x+c)^2+y^2$ et $MF'^2=(x-c)^2+y^2$. D'où
+\[
+I=2\iint_E\left(x^2+y^2+c^2\right)\,\mathrm{d}x\,\mathrm{d}y.
+\]
+En effectuant le changement de variables $x=ar\cos\varphi$, $y=br\sin\varphi$,
+\[
+\begin{aligned}
+I&=2\int_0^{2\pi}\,\mathrm{d}\varphi\int_0^1\left(a^2r^2\cos^2\varphi+b^2r^2\sin^2\varphi+c^2\right)abr\,\mathrm{d}r=2ab\int_0^{2\pi}\frac{a^2\cos^2\varphi+b^2\sin^2\varphi+2c^2}{4}\,\mathrm{d}\varphi\\
+&=2ab\times2\pi\times\left(\frac{a^2+b^2+4c^2}{8}\right)=ab\times\frac{\pi}{2}\times\left(a^2+b^2+4\left(a^2-b^2\right)\right)=ab\times\frac{\pi}{2}\times\left(5a^2-3b^2\right)
+\end{aligned}
+\]
+}
+
+\item \question{Calculer $J=\displaystyle\iint_{M\in E}\left(MF+MF'\right)\,\mathrm{d}x\,\mathrm{d}y$.}
+\reponse{
+Pour $M$ appartenant à l'ellipse $\mathcal{E}_u$ de mêmes foyers et de demi petit axe $u$, la quantité $MF+MF'$ est constante et vaut deux fois le demi grand axe, soit $2\sqrt{u^2+c^2}$. On effectue le changement de variables $x=\sqrt{u^2+c^2}\cos v$, $y=u\sin v$, $u\in[0,b]$ et $v\in[0,2\pi]$.
+\[
+\frac{\partial(x,y)}{\partial(u,v)}=\begin{vmatrix}\dfrac{\partial x}{\partial u} & \dfrac{\partial x}{\partial v}\\[3mm]\dfrac{\partial y}{\partial u} & \dfrac{\partial y}{\partial v}\end{vmatrix}=\begin{vmatrix}\dfrac{u}{\sqrt{u^2+c^2}}\cos v & -\sqrt{u^2+c^2}\sin v\\[4mm]\sin v & u\cos v\end{vmatrix}=\frac{u^2+c^2\sin^2v}{\sqrt{u^2+c^2}}
+\]
+\[
+\begin{aligned}
+J&=\int_0^b\,\mathrm{d}u\int_0^{2\pi}2\sqrt{u^2+c^2}\,\frac{u^2+c^2\sin^2v}{\sqrt{u^2+c^2}}\,\mathrm{d}v=2\int_0^b\,\mathrm{d}u\int_0^{2\pi}\left(u^2+c^2\sin^2v\right)\,\mathrm{d}v=2\int_0^b2\pi\left(u^2+\frac{c^2}{2}\right)\,\mathrm{d}u\\
+&=4\pi\left(\frac{b^3}{3}+\frac{c^2b}{2}\right)=\frac{2\pi b}{3}\left(2b^2+3\left(a^2-b^2\right)\right)=2\pi b\left(a^2-\frac{b^2}{3}\right)
+\end{aligned}
+\]
+}
+
+\item \question{Calculer $K=\displaystyle\iint_{M\in E}\left(MF\cdot MF'\right)\,\mathrm{d}x\,\mathrm{d}y$.}
+\reponse{
+Soit $L=\displaystyle\iint_{M\in E}\left(MF+MF'\right)^2\,\mathrm{d}x\,\mathrm{d}y=I+2K$. En reprenant le changement de variables précédent,
+\[
+\begin{aligned}
+L&=\int_0^b\,\mathrm{d}u\int_0^{2\pi}\left(2\sqrt{u^2+c^2}\right)^2\frac{u^2+c^2\sin^2v}{\sqrt{u^2+c^2}}\,\mathrm{d}v=4\int_0^b\,\mathrm{d}u\int_0^{2\pi}\sqrt{u^2+c^2}\left(u^2+c^2\sin^2v\right)\,\mathrm{d}v\\
+&=4\int_0^b2\pi\sqrt{u^2+c^2}\left(u^2+\frac{c^2}{2}\right)\,\mathrm{d}u
+\end{aligned}
+\]
+En posant $u=c\operatorname{sh} t$, $\,\mathrm{d}u=c\operatorname{ch} t\,\mathrm{d}t$ et $\alpha=\operatorname{argsh}\left(\dfrac{b}{c}\right)=\ln\left(\dfrac{b}{c}+\sqrt{\dfrac{b^2}{c^2}+1}\right)=\ln\dfrac{a+b}{c}$,
+\[
+\begin{aligned}
+L&=4\pi\int_0^{\alpha}c^2\left(2\operatorname{sh}^2t+1\right)\cdot c\operatorname{ch} t\cdot c\operatorname{ch} t\,\mathrm{d}t=4\pi c^4\int_0^{\alpha}\left(2\operatorname{sh}^2t\operatorname{ch}^2t+\operatorname{ch}^2t\right)\,\mathrm{d}t\\
+&=2\pi c^4\int_0^{\alpha}\left(\operatorname{sh}^22t+1+\operatorname{ch}2t\right)\,\mathrm{d}t=\pi c^4\int_0^{\alpha}\left(\operatorname{ch}4t-1+2+2\operatorname{ch}2t\right)\,\mathrm{d}t=\pi c^4\left[\alpha+\operatorname{sh}2\alpha+\frac{1}{4}\operatorname{sh}4\alpha\right]
+\end{aligned}
+\]
+Or $\operatorname{sh}2\alpha=2\operatorname{sh}\alpha\operatorname{ch}\alpha=2\dfrac{b}{c}\sqrt{\dfrac{b^2}{c^2}+1}=\dfrac{2ab}{c^2}$ et $\operatorname{sh}4\alpha=2\operatorname{sh}2\alpha\operatorname{ch}2\alpha=2\dfrac{2ab}{c^2}\sqrt{\dfrac{4a^2b^2}{c^4}+1}=\dfrac{4ab}{c^4}\left(a^2+b^2\right)$. D'où
+\[
+L=\pi c^4\ln\frac{a+b}{c}+\pi ab\left(2c^2+a^2+b^2\right)=\pi c^4\ln\frac{a+b}{c}+\pi ab\left(3a^2-b^2\right)
+\]
+Enfin
+\[
+K=\frac{1}{2}(L-I)=\frac{1}{2}\pi c^4\ln\frac{a+b}{c}+\frac{\pi}{4}ab\left(a^2+b^2\right)=\frac{\pi}{4}\left(\left(a^2-b^2\right)^2\ln\left(\frac{a+b}{a-b}\right)+ab\left(a^2+b^2\right)\right).
+\]
+}
+\end{enumerate}
+}

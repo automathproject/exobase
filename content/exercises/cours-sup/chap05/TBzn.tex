@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 5.17, p. 221
+\uuid{TBzn}
+\titre{Changement de fonction inconnue avec une gaussienne}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Résolution d'équation différentielle du deuxième ordre}
+\theme{équation différentielle linéaire du second ordre, changement de fonction inconnue}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.c, pcsi.techniques-calcul-primitives.c, ptsi.techniques-calcul-primitives.c}
+
+\contenu{
+\question{
+Résoudre sur $\mathbb{R}$ l'équation différentielle :
+\[
+(E):\quad y''+4ty'+(11+4t^2)y=0
+\]
+en introduisant la fonction $z(t)=e^{t^2}y(t)$.
+}
+\reponse{
+Supposons qu'il existe une solution $y$ de $(E)$. Considérons, pour tout $t\in\mathbb{R}$, la fonction $z$ donnée par :
+$z(t)=e^{t^2}y(t)$, soit $y=e^{-t^2}z$. D'où $y'=(z'-2tz)e^{-t^2}$ et $y''=\left(z''-4tz'+(4t^2-2)z\right)e^{-t^2}$. Donc
+\[
+\begin{aligned}
+0 & =y''+4ty'+(11+4t^2)y\\
+& =\left(z''-4tz'+(4t^2-2)z+4tz'-8t^2z+(11+4t^2)z\right)e^{-t^2}\\
+& =(z''+9z)e^{-t^2}.
+\end{aligned}
+\]
+Donc $z$ vérifie l'équation du second ordre à coefficients constants : $z''+9z=0$. Les solutions de cette équation
+différentielle sont de la forme : $\varphi_{\alpha,\beta}:\left\{\begin{array}{ccc}\mathbb{R} & \longrightarrow & \mathbb{R}\\ t & \longmapsto & \alpha\cos3t+\beta\sin3t\end{array}\right.$ où
+$\alpha,\beta\in\mathbb{R}$. Par conséquent $y$ est de la forme :
+\[
+\boxed{\psi_{\alpha,\beta}:\left\{\begin{array}{ccc}\mathbb{R} & \longrightarrow & \mathbb{R}\\ t & \longmapsto & \left(\alpha\cos3t+\beta\sin3t\right)e^{-t^2}\end{array}\right.}
+\]
+avec $\alpha,\beta\in\mathbb{R}$. On vérifie réciproquement que les fonctions de cette forme sont solutions de l'équation.
+}
+}

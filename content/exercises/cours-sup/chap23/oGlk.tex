@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.8, p. 854
+\uuid{oGlk}
+\titre{Suites récurrentes linéaires d'ordre 2 : sous-espace vectoriel}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Définition, sous-espace}
+\theme{sous-espace vectoriel, suite récurrente linéaire, suite géométrique}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.espaces-vectoriels.b, pcsi.espaces-vectoriels.b, ptsi.espaces-vectoriels.b, mpsi-mp2i.nombres-reels-suites.h}
+
+\contenu{
+\texte{Soit $E$ l'espace vectoriel des suites réelles, et $(a,b)\in\mathbb{R}^2$. On note $F$ l'ensemble des suites $(u_n)$ vérifiant :
+\[
+\forall n\in\mathbb{N},\quad u_{n+2}=au_{n+1}+bu_n.
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $F$ est un sous-espace vectoriel de $E$.}
+\reponse{
+On vérifie facilement que $F$ est non vide (la suite nulle est élément de $F$ !) et que $F$ est stable par combinaison linéaire. En effet, soient $(u_n)$ et $(v_n)$ des éléments de $F$ et $\alpha,\beta\in\mathbb{R}$. Alors pour tout $n\in\mathbb{N}$, $\alpha u_{n+2}+\beta v_{n+2}=a(\alpha u_{n+1}+\beta v_{n+1})+b(\alpha u_n+\beta v_n)$. La suite $\alpha(u_n)+\beta(v_n)$ satisfait donc bien la relation de récurrence et cette suite est alors bien élément de $F$.
+}
+\item \question{Si $k\in\mathbb{R}$, à quelle condition une suite géométrique de raison $k$ appartient-elle à $F$ ?}
+\reponse{
+Soit $(u_n)$ une suite géométrique de raison $k\in\mathbb{R}$ et de premier terme $\alpha\in\mathbb{R}$ : $u_n=\alpha k^n$ (avec $k^0=1$). Si $\alpha=0$ alors $(u_n)$ est la suite nulle qui est élément de $F$. Sinon, $(u_n)$ vérifie la relation de récurrence si et seulement si $\forall n\in\mathbb{N}$, $\alpha k^{n+2}=a\alpha k^{n+1}+b\alpha k^n$, c'est-à-dire $k^n(k^2-ak-b)=0$. Pour $n=0$, on obtient que $k$ est racine de $X^2-aX-b$, et cette condition est suffisante.
+}
+\end{enumerate}
+}

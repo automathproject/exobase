@@ -1,0 +1,57 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.56, p. 502
+\uuid{TtEa}
+\titre{Équation différentielle avec raccordement en 1}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Raccordement de solutions}
+\theme{équation différentielle linéaire du premier ordre, variation de la constante, raccordement, limite de la dérivée}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.b, pcsi.techniques-calcul-primitives.b, ptsi.techniques-calcul-primitives.b, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a}
+
+\contenu{
+\texte{
+On considère l'équation différentielle :
+\[
+(E):\quad\left(1-x^2\right)y'+xy+\left(x^2-1\right)=0
+\]
+}
+\begin{enumerate}
+\item \question{Déterminer toutes les solutions de $(E)$ sur $\left]-1,1\right[$.}
+\reponse{
+La quantité $\left(x^2-1\right)$ ne s'annule pas sur $I_1=\left]-1,1\right[$. La solution générale de l'équation homogène est
+\[
+y_0(x)=C\sqrt{1-x^2}\text{ où }C\in\mathbb{R}.
+\]
+En utilisant la méthode de variation de la constante, on cherche une solution particulière de la forme $\widetilde{y}(x)=C(x)\sqrt{1-x^2}$. Il suffit que
+$C'(x)=\dfrac{1}{\sqrt{1-x^2}}$ et donc par exemple $C(x)=\arcsin(x)$. La solution générale s'écrit donc
+\[
+\boxed{y(x)=\left(\arcsin x+C\right)\sqrt{1-x^2}}.
+\]
+}
+
+\item \question{Existe-t-il une solution sur $I=\left]-1,1\right]$ ? (On admettra que $\pi/2-\arcsin x\underset{x\to1^-}{\sim}\sqrt{2(1-x)}$.)}
+\reponse{
+Soit $y$ une solution sur $I$. Pour que l'équation soit vérifiée en $1$, il faut que $y(1)=0$. Comme $\forall x<1$, $y(x)=\left(\arcsin x+C\right)\sqrt{1-x^2}$, cette fonction se prolonge
+par continuité en $1$ avec $y(1)=0$. Étudions la dérivabilité en $1$ de la fonction ainsi prolongée. Puisque $y$ vérifie l'équation différentielle, on en tire que $\forall x<1$,
+\[
+y'(x)=1-x\frac{\arcsin x+C}{\sqrt{1-x^2}}
+\]
+Pour que $y'$ ait une limite finie en $1$, il faut que $C=-\arcsin1=-\dfrac{\pi}{2}$. En effet, si $C\neq-\dfrac{\pi}{2}$, alors $\left|y'(x)\right|\xrightarrow[x\to1^-]{}+\infty$, $y'(x)$ gardant un
+signe constant au voisinage de $1$, et d'après le théorème de la limite de la dérivée, $y$ ne serait pas dérivable en $1$.
+
+Si $C=-\dfrac{\pi}{2}$, alors
+\[
+y'(x)=1-x\frac{\arcsin x-\pi/2}{\sqrt{1-x^2}}\xrightarrow[x\to1^-]{}2\text{ car }\frac{\arcsin x-\pi/2}{\sqrt{1-x^2}}\underset{x\to1^-}{\sim}-\frac{\sqrt{2(1-x)}}{\sqrt{1-x^2}}=-\frac{\sqrt{2}}{\sqrt{x+1}}\xrightarrow[x\to1^-]{}-1
+\]
+et donc d'après le théorème de la limite de la dérivée, $y$ est dérivable en $1$ avec $y'(1)=2$. Réciproquement, on vérifie que la fonction
+\[
+\boxed{x\longmapsto\left(\arcsin x-\frac{\pi}{2}\right)\sqrt{1-x^2}}
+\]
+est solution de $(E)$ sur $\left]-1,1\right]$. C'est la seule solution de cette équation sur $\left]-1,1\right]$.
+}
+\end{enumerate}
+}

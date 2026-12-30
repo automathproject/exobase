@@ -1,0 +1,43 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice A1.3, p. 1109
+\uuid{q42f}
+\titre{Ensemble des parties d'une réunion, d'une intersection, d'un produit}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Ensemble}
+\theme{ensemble des parties, réunion, intersection, produit cartésien}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.b, pcsi.raisonnement-vocabulaire-ensembliste.b, ptsi.raisonnement-vocabulaire-ensembliste.b}
+
+\contenu{
+\texte{Soient deux ensembles $E$ et $F$. Quelle relation y a-t-il}
+\begin{enumerate}
+\item \question{entre les ensembles $\mathcal{P}(E\cup F)$ et $\mathcal{P}(E)\cup\mathcal{P}(F)$ ?}
+\reponse{
+Montrons que $\mathcal{P}(E)\cup\mathcal{P}(F)\subset\mathcal{P}(E\cup F)$. Soit $A\in\mathcal{P}(E)\cup\mathcal{P}(F)$. Étudions les deux cas possibles :
+\begin{itemize}
+\item Si $A\in\mathcal{P}(E)$, cela signifie que $A\subset E$ et donc que $A\subset E\cup F$. Par conséquent, $A\in\mathcal{P}(E\cup F)$.
+\item De même si $A\in\mathcal{P}(F)$.
+\end{itemize}
+L'inclusion réciproque est fausse, comme le montre l'exemple $E=\{e\}$, $F=\{f\}$ (avec $e\neq f$) : $\mathcal{P}(E\cup F)=\{\varnothing,\{e\},\{f\},\{e,f\}\}$ et $\mathcal{P}(E)\cup\mathcal{P}(F)=\{\varnothing,\{e\},\{f\}\}$.
+}
+\item \question{entre les ensembles $\mathcal{P}(E\cap F)$ et $\mathcal{P}(E)\cap\mathcal{P}(F)$ ?}
+\reponse{
+Montrons que $\mathcal{P}(E\cap F)=\mathcal{P}(E)\cap\mathcal{P}(F)$.
+\begin{itemize}
+\item $\mathcal{P}(E\cap F)\subset\mathcal{P}(E)\cap\mathcal{P}(F)$ : soit $A\in\mathcal{P}(E\cap F)$. On a $A\subset E\cap F$. Puisque $A\subset E$, $A\in\mathcal{P}(E)$. Puisque $A\subset F$, $A\in\mathcal{P}(F)$. Par conséquent, $A\in\mathcal{P}(E)\cap\mathcal{P}(F)$.
+\item $\mathcal{P}(E)\cap\mathcal{P}(F)\subset\mathcal{P}(E\cap F)$ : soit $A\in\mathcal{P}(E)\cap\mathcal{P}(F)$. Comme $A\in\mathcal{P}(E)$, $A\subset E$. De même puisque $A\in\mathcal{P}(F)$, $A\subset F$. Donc $A\subset E\cap F$ et donc $A\in\mathcal{P}(E\cap F)$.
+\end{itemize}
+}
+\item \question{entre les ensembles $\mathcal{P}(E\times F)$ et $\mathcal{P}(E)\times\mathcal{P}(F)$ ?}
+\reponse{
+Il n'y a aucune inclusion entre les deux ensembles, comme le montre le contre-exemple suivant : $E=\{e\}$ et $F=\{f\}$. $E\times F=\{(e,f)\}$, $\mathcal{P}(E\times F)=\{\varnothing,\{(e,f)\}\}$. D'autre part, $\mathcal{P}(E)=\{\varnothing,\{e\}\}$, $\mathcal{P}(F)=\{\varnothing,\{f\}\}$ et
+\[
+\mathcal{P}(E)\times\mathcal{P}(F)=\{(\varnothing,\varnothing),(\varnothing,\{f\}),(\{e\},\varnothing),(\{e\},\{f\})\}.
+\]
+}
+\end{enumerate}
+}

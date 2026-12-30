@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.116, p. 1015
+\uuid{Qg0o}
+\titre{Système de Vandermonde et racines d'un polynôme}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Système linéaire, rang}
+\theme{système linéaire, déterminant de Vandermonde, racines d'un polynôme, fonctions symétriques}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.c, mpsi-mp2i.matrices-applications-lineaires.c, pcsi.calcul-matriciel-systemes-lineaires.c, ptsi.calcul-matriciel-systemes-lineaires.c, pcsi.matrices-applications-lineaires.d, ptsi.matrices-applications-lineaires.d, mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c}
+
+\contenu{
+\question{Résoudre le système :
+\[
+\begin{cases}x+y+z=0\\ax+by+cz=2\\a^2x+b^2y+c^2z=3\end{cases}\quad\text{où }(a,b,c)\text{ sont les racines de }P(X)=X^3-X+1
+\]
+}
+\reponse{
+Les racines complexes de $P$ sont distinctes, car $P'(X)=3X^2-1$ ne s'annule pas en même temps que $P$ : le système est de Cramer, son déterminant étant un déterminant de Vandermonde. En ajoutant à la troisième équation la deuxième multipliée par $-(b+c)$ et la première multipliée par $bc$, on élimine $y$ et $z$ :
+\[
+(a-b)(a-c)x=3-2(b+c)\quad\text{d'où}\quad x=\frac{3-2b-2c}{(a-b)(a-c)}.
+\]
+Or $a+b+c=0$, donc $3-2b-2c=3+2a$, et $(a-b)(a-c)=P'(a)=3a^2-1$. Finalement, en procédant de même pour $y$ et $z$ :
+\[
+\boxed{x=\frac{2a+3}{3a^2-1},\quad y=\frac{2b+3}{3b^2-1},\quad z=\frac{2c+3}{3c^2-1}.}
+\]
+}
+}

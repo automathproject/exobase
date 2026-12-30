@@ -1,0 +1,103 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 3.8, p. 137
+\uuid{IIFL}
+\titre{Équations cartésiennes et paramétriques de plans}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie de l'espace}
+\sousChapitre{Plans}
+\theme{plan, équation cartésienne, équation paramétrique, vecteur normal, produit vectoriel}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{ptsi.geometrie-espace.c, ptsi.geometrie-espace.e}
+
+\contenu{
+\texte{
+Pour chacun des plans $\mathscr{P}$ suivants, calculer une équation cartésienne et une équation paramétrée :
+}
+\begin{enumerate}
+\item \question{Le plan $\mathscr{P}$ passant par $A(1,0,1)$ et de vecteur normal $\overrightarrow{n}=(1,-1,2)$.}
+\reponse{
+Une équation de $\mathscr{P}$ est de la forme $x-y+2z+d=0$ avec $d\in\mathbb{R}$. Mais comme $A\in\mathscr{P}$, $d=-3$ et
+donc $\mathscr{P}:x-y+2z-3=0$. Pour trouver une équation paramétrée de $\mathscr{P}$, il nous faut connaître deux vecteurs
+$\overrightarrow{u}$ et $\overrightarrow{v}$ qui engendrent $\mathscr{P}$. Il suffit de prendre deux vecteurs non colinéaires et orthogonaux à $\overrightarrow{n}$. C'est
+le cas par exemple de $\overrightarrow{u}=(1,1,0)$ et $\overrightarrow{v}=(2,0,-1)$. Donc
+$\mathscr{P}:\begin{cases}x & =1+s+2t\\ y & =s\\ z & =1-t\end{cases}$ ; $s,t\in\mathbb{R}$.
+}
+
+\item \question{Le plan $\mathscr{P}$ passant par $A(0,1,1)$ et engendré par $\overrightarrow{u}=(1,-1,0)$ et $\overrightarrow{v}=(0,0,2)$.}
+\reponse{
+Comme $\mathscr{P}$ est engendré par $\overrightarrow{u}=(1,-1,0)$ et $\overrightarrow{v}=(0,0,2)$, il admet $\overrightarrow{n}'=(-2,-2,0)$ ou encore $\overrightarrow{n}=(1,1,0)$ comme
+vecteur normal. Son équation cartésienne est donc de la forme $x+y+d=0$ avec $d\in\mathbb{R}$. Comme $A\in\mathscr{P}$,
+$d=-1$ et $\mathscr{P}:x+y-1=0$. On trouve facilement une équation paramétrée
+$\mathscr{P}:\begin{cases}x & =s\\ y & =1-s\\ z & =1+t\end{cases}$ ; $s,t\in\mathbb{R}$.
+}
+
+\item \question{Le plan $\mathscr{P}$ passant par $A(1,-1,0)$ et parallèle au plan $\mathscr{Q}:x-2z+1=0$.}
+\reponse{
+Comme le plan $\mathscr{P}$ est parallèle au plan $\mathscr{Q}:x-2z+1=0$ il admet $\overrightarrow{n}=(1,0,-2)$ comme vecteur normal. Son
+équation est donc de la forme $x-2z+d=0$ avec $d\in\mathbb{R}$. On utilise les coordonnées de $A$ pour calculer $d=-1$. Donc
+$\mathscr{P}:x-2z-1=0$. Pour déterminer une équation paramétrique de $\mathscr{P}$, il nous faut connaître deux vecteurs
+$\overrightarrow{u}$ et $\overrightarrow{v}$ engendrant $\mathscr{P}$. On peut procéder comme dans la première question. On peut aussi chercher ces vecteurs
+dans le plan vectoriel $P:x-2z=0$. On choisit par exemple $\overrightarrow{u}=(2,0,1)$ et $\overrightarrow{v}=(0,1,0)$. Il vient alors
+$\mathscr{P}:\begin{cases}x & =1+2t\\ y & =-1+s\\ z & =t\end{cases}$ ; $s,t\in\mathbb{R}$.
+}
+
+\item \question{Le plan $\mathscr{P}$ passant par $A(1,-1,1)$ et perpendiculaire à la droite $\mathscr{D}:\begin{cases}2x-y+1 & =0\\ x-y+z-2 & =0\end{cases}$.}
+\reponse{
+Un vecteur directeur à $\mathscr{D}$ est donné par $(2,-1,0)\wedge(1,-1,1)=(-1,-2,-1)$ et ce vecteur est normal à
+$\mathscr{P}$. On termine alors comme dans la première question et une équation de $\mathscr{P}$ est $x+2y+z=0$. On cherche
+alors deux vecteurs engendrant ce plan. On peut prendre $\overrightarrow{u}=(1,0,-1)$ et $\overrightarrow{v}=(2,-1,0)$ et une équation paramétrée de
+$\mathscr{P}$ est $\begin{cases}x & =s+2t\\ y & =-t\\ z & =-s\end{cases}$ ; $s,t\in\mathbb{R}$.
+}
+
+\item \question{Le plan $\mathscr{P}$ passant par les points $A(1,0,1)$, $B(0,1,-1)$ et $C(2,1,0)$.}
+\reponse{
+Les vecteurs $\overrightarrow{AB}=(-1,1,-2)$ et $\overrightarrow{AC}=(1,1,-1)$ ne sont pas colinéaires et ils engendrent $\mathscr{P}$. Un vecteur normal au
+plan est donc $\overrightarrow{n}=\overrightarrow{AB}\wedge\overrightarrow{AC}=(1,-3,-2)$. On termine alors comme dans la première question et on a
+$\mathscr{P}:x-3y-2z+1=0$. Une équation paramétrée est
+$\mathscr{P}:\begin{cases}x & =1-s+t\\ y & =s+t\\ z & =1-2s-t\end{cases}$ ; $s,t\in\mathbb{R}$.
+}
+
+\item \question{Le plan $\mathscr{P}$ contenant les droites $\mathscr{D}:\begin{cases}x-y+1 & =0\\ y-z-2 & =0\end{cases}$ et $\mathscr{D}':\begin{cases}x & =-3+t\\ y & =2-t\\ z & =2-2t\end{cases}$.}
+\reponse{
+Comme le système :
+\[
+\begin{cases}
+x-y+1 & =0\\
+y-z-2 & =0\\
+x & =-3+t\\
+y & =2-t\\
+z & =2-2t
+\end{cases}
+\]
+admet $(-1,0,-2)$ comme solution, les deux droites sont sécantes en le point $A(-1,0,-2)$ et elles définissent bien un plan.
+Un vecteur directeur de $\mathscr{D}$ est $\overrightarrow{u}=(1,-1,0)\wedge(0,1,-1)=(1,1,1)$. On lit sur l'équation paramétrée de
+$\mathscr{D}'$ un vecteur directeur de $\mathscr{D}'$ qui est $\overrightarrow{v}=(1,-1,-2)$. Donc un vecteur normal à $\mathscr{P}$ est
+$\overrightarrow{n}=\overrightarrow{u}\wedge\overrightarrow{v}=(-1,3,-2)$ et en utilisant les coordonnées de $A$, on trouve que $\mathscr{P}:-x+3y-2z-5=0$. Comme les
+vecteurs $\overrightarrow{u}$ et $\overrightarrow{v}$ engendrent $\mathscr{P}$, on a
+$\mathscr{P}:\begin{cases}x & =-1+s+t\\ y & =s-t\\ z & =-2+s-2t\end{cases}$ ; $s,t\in\mathbb{R}$.
+}
+
+\item \question{Le plan $\mathscr{P}$ passant par $A(1,0,0)$ et perpendiculaire aux plans $\mathscr{Q}:x-2y+z-1=0$ et $\mathscr{Q}':y-2z+1=0$.}
+\reponse{
+Les plans $\mathscr{Q}:x-2y+z-1=0$ et $\mathscr{Q}':y-2z+1=0$ ne sont pas parallèles et s'intersectent suivant la droite
+$\mathscr{D}:\begin{cases}x-2y+z-1 & =0\\ y-2z+1 & =0\end{cases}$. Cette droite est encore perpendiculaire à $\mathscr{P}$ et
+un vecteur directeur pour cette droite donné par $(1,-2,1)\wedge(0,1,-2)=(3,2,1)$ est normal à $\mathscr{P}$. On en déduit que
+$\mathscr{P}:3x+2y+z-3=0$. Par ailleurs, tout vecteur normal à $\mathscr{Q}$ ou à $\mathscr{Q}'$ est élément du plan vectoriel
+associé à $\mathscr{P}$ donc $\mathscr{P}$ est le plan passant par $A$ et engendré par $(1,-2,1)$ et $(0,1,-2)$. On en déduit
+une équation paramétrée : $\mathscr{P}:\begin{cases}x & =1+s\\ y & =-2s+t\\ z & =s-2t\end{cases}$ ; $s,t\in\mathbb{R}$.
+}
+
+\item \question{Le plan $\mathscr{P}$ passant par les points $A(1,0,-2)$ et $B(0,-1,1)$ et perpendiculaire au plan $\mathscr{Q}:x-y+z=1$.}
+\reponse{
+Le vecteur $\overrightarrow{n}=(1,-1,1)$ normal à $\mathscr{Q}:x-y+z=1$ est élément du plan vectoriel associé à $\mathscr{P}$. Le vecteur
+$\overrightarrow{AB}=(-1,-1,3)$ est aussi élément de ce plan vectoriel et donc $\mathscr{P}$ est le plan passant par $A$ et engendré par
+$\overrightarrow{n}$ et $\overrightarrow{AB}$. En particulier, $\overrightarrow{n}\wedge\overrightarrow{AB}=(-2,-4,-2)$ est normal à $\mathscr{P}$. Une équation cartésienne de
+$\mathscr{P}$ est donc $x+2y+z+1=0$. Une équation paramétrée est
+$\mathscr{P}:\begin{cases}x & =1+s-t\\ y & =-s-t\\ z & =-2+s+3t\end{cases}$ ; $s,t\in\mathbb{R}$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,27 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.98, p. 879
+\uuid{HKIy}
+\titre{Équation linéaire avec un projecteur}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Morphismes particuliers}
+\theme{projecteur, équation linéaire, sous-espaces supplémentaires}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b}
+
+\contenu{
+\question{Soit $E$ un $\mathbb{K}$-espace vectoriel et $p$ un projecteur de $E$. Résoudre l'équation $p(x)+3x=y$ où $y\in E$.}
+\reponse{
+Comme $p$ est un projecteur, les sous-espaces $\operatorname{Ker} p$ et $\operatorname{Im} p$ sont supplémentaires dans $E$. Donc il existe un unique couple $(x',x'')\in\operatorname{Ker} p\times\operatorname{Im} p$ tel que $x=x'+x''$ et il existe un unique couple $(y',y'')\in\operatorname{Ker} p\times\operatorname{Im} p$ tel que $y=y'+y''$. Il vient :
+\[
+\begin{aligned}
+p(x)+3x=y&\Longleftrightarrow x''+3x'+3x''=y'+y''\Longleftrightarrow\underbrace{3x'}_{\in\operatorname{Ker} p}+\underbrace{4x''}_{\in\operatorname{Im} p}=\underbrace{y'}_{\in\operatorname{Ker} p}+\underbrace{y''}_{\in\operatorname{Im} p}\\
+&\Longleftrightarrow\begin{cases}3x'=y'\\4x''=y''\end{cases}\Longleftrightarrow x=\frac{y'}{3}+\frac{y''}{4}
+\end{aligned}
+\]
+par unicité de la décomposition des vecteurs dans $E=\operatorname{Ker} p\oplus\operatorname{Im} p$. En conclusion, $\boxed{x=\dfrac{y-p(y)}{3}+\dfrac{p(y)}{4}}$.
+}
+}

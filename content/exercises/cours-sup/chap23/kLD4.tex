@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.83, p. 875
+\uuid{kLD4}
+\titre{Morphisme de composition à gauche}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Morphismes particuliers}
+\theme{groupe linéaire, morphisme de groupes, injectivité}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b, mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\question{Soit un $\mathbb{K}$-espace vectoriel $E$ et un endomorphisme $k\in\mathrm{GL}(E)$. On considère l'application
+\[
+\varphi_k:\left\{\begin{array}{ccc}\mathcal{L}(E) & \longrightarrow & \mathcal{L}(E)\\ u & \longmapsto & k\circ u\end{array}\right.
+\]
+Montrer que $\varphi_k\in\mathrm{GL}(\mathcal{L}(E))$ puis que l'application
+\[
+\psi:\left\{\begin{array}{ccc}\mathrm{GL}(E) & \longrightarrow & \mathrm{GL}(\mathcal{L}(E))\\ k & \longmapsto & \varphi_k\end{array}\right.
+\]
+est un morphisme de groupes injectif.}
+\reponse{
+On vérifie que $\varphi_k$ est linéaire. Soient $\alpha,\beta\in\mathbb{K}$ et $u,v\in\mathcal{L}(E)$. On a $\varphi_k(\alpha u+\beta v)=k\circ(\alpha u+\beta v)=\alpha k\circ u+\beta k\circ v=\alpha\varphi_k(u)+\beta\varphi_k(v)$ par linéarité de $k$.
+
+$\varphi_k$ est bien à valeurs dans $\mathcal{L}(E)$ car la composée de deux applications linéaires est encore linéaire.
+
+Enfin, $\varphi_k$ est bijective. En effet, comme $k$ est inversible, on a $\varphi_k\circ\varphi_{k^{-1}}=\varphi_{k^{-1}}\circ\varphi_k=\mathrm{id}_{\mathcal{L}(E)}$.
+
+Soient $k,k'\in\mathrm{GL}(E)$. On a $\psi(k\circ k')=\varphi_{k\circ k'}=\varphi_k\circ\varphi_{k'}$ donc $\psi$ est un morphisme de groupes. De plus, si $k\in\operatorname{Ker}\psi$ alors $\varphi_k=\mathrm{id}_{\mathcal{L}(E)}$ et, en particulier, $k=\varphi_k(\mathrm{id}_E)=\mathrm{id}_E$ donc $\operatorname{Ker}\psi=\{\mathrm{id}_E\}$ et $\psi$ est injectif.
+}
+}

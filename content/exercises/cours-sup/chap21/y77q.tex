@@ -1,0 +1,39 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.60, p. 795
+\uuid{y77q}
+\titre{Polynômes réels positifs et sommes de deux carrés}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{polynôme positif, somme de deux carrés, polynômes irréductibles}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.f, pcsi.polynomes.e, ptsi.polynomes.e}
+
+\contenu{
+\texte{On note
+\[
+\mathscr{E}=\left\{P\in\mathbb{R}[X]\mid\exists(Q,R)\in\mathbb{R}[X]^2,\text{ avec }P=Q^2+R^2\right\}
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $\mathscr{E}$ est stable pour la multiplication.}
+\reponse{
+Si $P_1=Q_1^2+R_1^2\in\mathscr{E}$, $P_2=Q_2^2+R_2^2\in\mathscr{E}$, alors $P_1P_2=(Q_1Q_2+R_1R_2)^2+(Q_1R_2-Q_2R_1)^2$ et $P_1P_2\in\mathscr{E}$.
+}
+
+\item \question{En déduire que $\mathscr{E}=\left\{P\in\mathbb{R}[X]\mid\forall x\in\mathbb{R},\ P(x)\geqslant0\right\}$.}
+\reponse{
+Effectuons un raisonnement par double inclusion. L'inclusion directe $\subset$ est claire. Montrons l'inclusion réciproque $\supset$. Soit $P\in\mathbb{R}[X]$ un polynôme positif, que l'on peut supposer non nul. Décomposons $P$ en produit de polynômes irréductibles unitaires distincts de $\mathbb{R}[X]$ :
+\[
+P=\lambda P_1^{\alpha_1}\cdots P_k^{\alpha_k}
+\]
+où les $P_i$, pour $i\in\llbracket1,k\rrbracket$ sont soit des polynômes de degré $1$, soit des polynômes de degré $2$ à discriminant strictement négatif.
+
+Si $P_i=X-a$ est de degré $1$, alors $\alpha_i$ est pair, sinon $P$ changerait de signe en $a$. Donc $P_i^{\alpha_i}=\left((X-a)^{\alpha_i/2}\right)^2+0^2$ est élément de $\mathscr{E}$. Si $P_i$ est de degré $2$, il est de la forme $X^2+pX+q$ où $p,q\in\mathbb{R}$ sont tels que $p^2-4q<0$. Un tel polynôme est élément de $\mathscr{E}$ car il s'écrit $X^2+pX+q=\left(X+p/2\right)^2+\left(\sqrt{q-p^2/4}\right)^2$. Enfin, la constante $\lambda$ est nécessairement positive et elle s'écrit par exemple $\lambda=0^2+\left(\sqrt{\lambda}\right)^2$. Comme $\mathscr{E}$ est stable pour le produit, on en déduit que $P\in\mathscr{E}$.
+}
+\end{enumerate}
+}

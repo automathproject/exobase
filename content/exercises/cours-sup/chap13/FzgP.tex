@@ -1,0 +1,47 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.49, p. 558
+\uuid{FzgP}
+\titre{Primitive de (x + 1)² fois la racine d'un trinôme}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégrale abélienne}
+\theme{changement de variable, trinôme, forme canonique, primitive}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\question{
+Calculer une primitive (préciser l'intervalle)
+\[
+F=\int(x+1)^2\sqrt{-x^2-2x+1}\,\mathrm{d}x
+\]
+}
+\reponse{
+La fonction à primitiver est continue sur l'intervalle $I=\left[-1-\sqrt{2},\sqrt{2}-1\right]$. On cherche une primitive sur cet intervalle. C'est une primitive d'une fraction rationnelle en
+$x$ et la racine d'un trinôme. On commence par réduire le trinôme sous forme canonique :
+\[
+-x^2-2x+1=-\left((x+1)^2-2\right)=2\left(1-\left(\frac{x+1}{\sqrt{2}}\right)^2\right)
+\]
+et après le changement de variables $y=\dfrac{x+1}{\sqrt{2}}$, on se ramène au calcul d'une primitive sur $J=[-1,1]$ :
+\[
+G=4\int y^2\sqrt{1-y^2}\,\mathrm{d}y
+\]
+En posant alors $y=\sin t$ (pour éliminer la racine), on se ramène au calcul d'une primitive sur l'intervalle $J'=[-\pi/2,\pi/2]$ :
+\[
+H=4\int\sin^2t\cos^2t\,\mathrm{d}t=\int\sin^2(2t)\,\mathrm{d}t=\int\frac{1-\cos(4t)}{2}\,\mathrm{d}t=\frac{t}{2}-\frac{\sin(4t)}{8}+C
+\]
+Comme $\sin(4t)=4\sin t\cos t\left(1-2\sin^2t\right)=4y\sqrt{1-y^2}\left(1-2y^2\right)$, on obtient en revenant à la variable $x$ :
+\[
+\boxed{F=\frac{1}{2}\arcsin\left(\frac{x+1}{\sqrt{2}}\right)+\frac{1}{4}(x+1)\left(x^2+2x\right)\sqrt{-x^2-2x+1}+C}
+\]
+Une autre méthode consiste à écrire ($a$ et $b$ sont les racines du trinôme avec $a<b$) :
+\[
+\sqrt{-x^2-2x+1}=\sqrt{(x-a)(b-x)}=(x-a)\sqrt{\frac{b-x}{x-a}}
+\]
+et à se ramener au calcul d'une primitive d'une fraction rationnelle en $x$ et en la racine d'une homographie. Poser alors $t$ la racine de l'homographie.
+}
+}

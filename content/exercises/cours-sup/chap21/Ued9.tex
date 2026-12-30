@@ -1,0 +1,46 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.66, p. 797
+\uuid{Ued9}
+\titre{Deux racines dont la somme égale le produit}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{relations coefficients-racines, polynôme de degré 3}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.f, pcsi.polynomes.e, ptsi.polynomes.e}
+
+\contenu{
+\question{Trouver $m\in\mathbb{C}$ pour que le polynôme
+\[
+P=X^3+X^2+mX+6\in\mathbb{C}[X]
+\]
+possède deux racines $x_1,x_2$ vérifiant
+\[
+x_1+x_2=x_1x_2
+\]
+Déterminer alors explicitement ces racines.}
+\reponse{
+Notons $x_1,x_2,x_3$ les racines de $P$. En écrivant les relations coefficients-racines, il vient que :
+\[
+x_1+x_2+x_3=-1\quad x_1x_2+x_1x_3+x_2x_3=m\quad x_1x_2x_3=-6
+\]
+En supposant que $x_1+x_2=x_1x_2$, de la troisième relation, on tire
+\[
+(x_1+x_2)x_3=-6.
+\]
+Mais de la première, on tire aussi
+\[
+(-1-x_3)x_3=-6\Longrightarrow x_3^2+x_3-6=0
+\]
+et par conséquent, l'une des racines de $P$ doit être égale à $2$ ou alors à $-3$. Étudions les deux cas :
+\begin{itemize}
+\item $x_3=2$ : comme $P(2)=0$, $m=-9$ et alors $P=(X-2)(X^2+3X-3)$. Alors comme $x_1,x_2$ sont les racines du trinôme $X^2+3X-3$, $x_1x_2=-3$ et $x_1+x_2=-3$ conviennent. Ces racines sont $\dfrac{-3+\sqrt{21}}{2}$ et $\dfrac{-3-\sqrt{21}}{2}$.
+\item $x_3=-3$ : comme $P(-3)=0$, $m=-4$ et alors $P=(X+3)(X^2-2X+2)$ et dans ce cas, $x_1x_2=2$, $x_1+x_2=2$ conviennent également. Ces racines sont $1+i$ et $1-i$.
+\end{itemize}
+En conclusion, $\boxed{m=-9}$ ou $\boxed{m=-4}$.
+}
+}

@@ -1,0 +1,68 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 6.4, p. 249
+\uuid{mgJF}
+\titre{Astroïde}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Courbes planes}
+\sousChapitre{Courbes paramétrées}
+\theme{courbe paramétrée, symétrie, point stationnaire, point de rebroussement}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{pt.fonctions-vectorielles-courbes.b, pt.fonctions-vectorielles-courbes.c}
+
+\contenu{
+\question{
+Étudier la courbe paramétrée définie par
+$\begin{cases}x(t)=\cos^3t\\ y(t)=\sin^3t\end{cases}$
+}
+\reponse{
+\begin{enumerate}
+\item Les fonctions $x$ et $y$ sont définies sur $\mathbb{R}$.
+\item \textbf{Restriction de l'intervalle d'étude.} Les fonctions $x$ et $y$ sont périodiques de période $2\pi$. On restreint
+le domaine d'étude à $[-\pi,\pi]$. De plus : $x(-t)=x(t)$ et $y(-t)=-y(t)$. La courbe admet donc l'axe $(Ox)$ comme axe de
+symétrie et on restreint l'étude à $[0,\pi]$. On a aussi : $x(\pi-t)=-x(t)$ et $y(\pi-t)=y(t)$. La courbe admet aussi comme axe
+de symétrie l'axe des ordonnées $(Oy)$. On restreint l'étude à $\left[0,\frac{\pi}{2}\right]$. On a encore :
+$x\left(\frac{\pi}{2}-t\right)=y(t)$ et $y\left(\frac{\pi}{2}-t\right)=x(t)$ ce qui permet d'affirmer que la bissectrice
+principale est axe de symétrie de la courbe. On travaille finalement sur $I=\left[0,\frac{\pi}{4}\right]$.
+\item \textbf{Variations.} Soit $t\in I$. On calcule
+\[
+x'(t)=-3\cos^2(t)\sin(t)\qquad y'(t)=3\sin^2(t)\cos(t)
+\]
+On en déduit le tableau de variations suivant :
+\[
+\begin{array}{|c|ccc|}
+\hline
+t & 0 & & \frac{\pi}{4}\\
+\hline
+x'(t) & 0 & - & -\frac{3\sqrt{2}}{4}\\
+\hline
+x(t) & 1 & \searrow & \frac{\sqrt{2}}{4}\\
+\hline
+y(t) & 0 & \nearrow & \frac{\sqrt{2}}{4}\\
+\hline
+y'(t) & 0 & + & \frac{3\sqrt{2}}{4}\\
+\hline
+\end{array}
+\]
+\item \textbf{Étude du point stationnaire.} Le point de paramètre $t=0$ est stationnaire. Mais
+\[
+x''(t)=-3\cos(t)\left(3\cos^2(t)-2\right)\qquad y''(t)=3\left(3\cos^2(t)-1\right)\sin(t)
+\]
+et $x''(0)=-3$, $y''(0)=0$ donc le vecteur $\overrightarrow{v}(-1,0)$ est tangent à la courbe au point de paramètre $t=0$.
+\item \textbf{Étude des branches infinies.} La courbe ne présente pas de branche infinie.
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=2]
+\draw[->] (-1.5,0) -- (1.5,0);
+\draw[->] (0,-1.5) -- (0,1.5);
+\foreach \k in {-1,1} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-1,1} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick,domain=0:360,samples=200,smooth] plot ({cos(\x)^3},{sin(\x)^3});
+\draw[->,blue,very thick] (1,0) -- (0.5,0);
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+}
+}

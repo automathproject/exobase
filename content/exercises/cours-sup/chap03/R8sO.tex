@@ -1,0 +1,48 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 3.10, p. 139
+\uuid{R8sO}
+\titre{Intersection de deux plans et plan perpendiculaire}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie de l'espace}
+\sousChapitre{Plans}
+\theme{plan, intersection de plans, vecteur normal, représentation paramétrique, produit vectoriel}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{ptsi.geometrie-espace.c, ptsi.geometrie-espace.e}
+
+\contenu{
+\texte{
+On considère les plans $\mathscr{P}$ et $\mathscr{P}'$ d'équations respectives $x-y+z+1=0$ et $2x+y-z-1=0$.
+}
+\begin{enumerate}
+\item \question{Vérifier que ces deux plans ne sont pas parallèles.}
+\reponse{
+Un vecteur normal à $\mathscr{P}$ est $\overrightarrow{n}\left|\begin{matrix}1\\-1\\1\end{matrix}\right.$ et un vecteur normal à $\mathscr{P}'$ est $\overrightarrow{n'}\left|\begin{matrix}2\\1\\-1\end{matrix}\right.$. Ces deux
+vecteurs ne sont pas colinéaires donc les plans ne sont pas parallèles. Leur intersection est alors une droite $\mathscr{D}$.
+}
+
+\item \question{Déterminer une paramétrisation de leur intersection $\mathscr{D}$.}
+\reponse{
+$\mathscr{D}$ est dirigée par le vecteur
+\[
+\overrightarrow{n}\wedge\overrightarrow{n'}=\left|\begin{matrix}1\\-1\\1\end{matrix}\right.\wedge\left|\begin{matrix}2\\1\\-1\end{matrix}\right.=\left|\begin{matrix}0\\3\\3\end{matrix}\right.
+\]
+ou encore par le vecteur $\overrightarrow{u}=\left|\begin{matrix}0\\1\\1\end{matrix}\right.$. Un point de $\mathscr{D}$ est : $M\left|\begin{matrix}0\\0\\-1\end{matrix}\right.$. On l'obtient à partir du système
+\[
+\begin{cases}x-y+z+1 & =0\\ 2x+y-z-1 & =0\end{cases}
+\]
+en fixant $y=0$ et en résolvant le système à deux équations et deux
+inconnues ainsi obtenu. Une paramétrisation de $\mathscr{D}$ est alors :
+$\boxed{\begin{cases}x & =0\\ y & =t\\ z & =-1+t\end{cases},\quad t\in\mathbb{R}}$.
+}
+
+\item \question{Donner une équation cartésienne du plan $\mathscr{Q}$ passant par $A=(1,1,0)$ et perpendiculaire aux deux plans $\mathscr{P}$ et $\mathscr{P}'$.}
+\reponse{
+Le plan $\mathscr{Q}$ passant par $A=(1,1,0)$ et perpendiculaire aux deux plans $\mathscr{P}$ et $\mathscr{P}'$ admet $\overrightarrow{u}$
+comme vecteur normal. Son équation est donc de la forme : $y+z+c=0$. Comme $A\in\mathscr{Q}$, $c=-1$ et une équation de
+$\mathscr{Q}$ est $\boxed{y+z-1=0}$.
+}
+\end{enumerate}
+}

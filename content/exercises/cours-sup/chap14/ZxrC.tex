@@ -1,0 +1,43 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.36, p. 621
+\uuid{ZxrC}
+\titre{Prolongement et branches infinies de x³/((x² + 1) arctan x)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\theme{branche infinie, asymptote, prolongement, arctangente}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.analyse-asymptotique.d, pcsi.analyse-asymptotique.d}
+
+\contenu{
+\texte{Étudier le prolongement en $0$ et les branches infinies de la fonction définie par}
+\question{
+\[
+f(x)=\frac{x^3}{\left(x^2+1\right)\arctan x}
+\]
+}
+\reponse{
+On a au voisinage de $0$ :
+\[
+f(x)=\frac{x^3}{\left(x^2+1\right)\arctan x}=\frac{x^3}{x+\frac{2}{3}x^3+\underset{x\to0}{o}\left(x^4\right)}=\frac{x^2}{1+\frac{2}{3}x^2+\underset{x\to0}{o}\left(x^3\right)}=x^2+\underset{x\to0}{o}\left(x^3\right)
+\]
+donc $f$ est prolongeable par continuité en $0$ en posant $f(0)=0$. Son prolongement est dérivable en $0$. La tangente au graphe de $f$ en $0$ est l'axe des abscisses et le graphe est au-dessus de la tangente.
+
+Pour étudier le comportement de $f$ au voisinage de $+\infty$, calculons un développement asymptotique au voisinage de $0^+$ de $f(1/x)$. On sait que pour tout $x>0$, $\arctan x+\arctan\dfrac{1}{x}=\dfrac{\pi}{2}$ donc $\arctan\dfrac{1}{x}=\dfrac{\pi}{2}-x+\underset{x\to0^+}{o}\left(x^2\right)$ et on a :
+\[
+\begin{aligned}
+f\left(\frac{1}{x}\right)&=\frac{1}{x\left(1+x^2\right)\left(\frac{\pi}{2}-x+\underset{x\to0^+}{o}\left(x^2\right)\right)}=\frac{2}{\pi x}\cdot\frac{1}{1+x^2}\cdot\frac{1}{1-\frac{2}{\pi}x+\underset{x\to0^+}{o}\left(x^2\right)}\\
+&=\frac{2}{\pi x}\left(1+\frac{2}{\pi}x+\left(\frac{4}{\pi^2}-1\right)x^2+\underset{x\to0^+}{o}\left(x^2\right)\right)
+\end{aligned}
+\]
+et
+\[
+f(x)=\frac{2}{\pi}x+\frac{4}{\pi^2}+\frac{2}{\pi}\left(\frac{4}{\pi^2}-1\right)\frac{1}{x}+\underset{x\to+\infty}{o}\left(\frac{1}{x}\right)
+\]
+donc la droite d'équation $y=\dfrac{2}{\pi}x+\dfrac{4}{\pi^2}$ est asymptote à la courbe en $+\infty$. Comme $\dfrac{4}{\pi^2}<1$, la courbe est située en dessous. La fonction $f$ est paire : par symétrie, la droite d'équation $y=-\dfrac{2}{\pi}x+\dfrac{4}{\pi^2}$ est asymptote à la courbe en $-\infty$.
+}
+}

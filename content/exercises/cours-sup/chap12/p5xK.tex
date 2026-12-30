@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.16, p. 486
+\uuid{p5xK}
+\titre{Fonction dérivable en un seul point}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Calculs}
+\theme{dérivabilité, densité, nombres rationnels, continuité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a}
+
+\contenu{
+\question{
+Soit
+\[
+f:\left\{\begin{array}{ccc}\mathbb{R} & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \begin{cases}x^2 & \text{si }x\in\mathbb{Q}\\0 & \text{si }x\not\in\mathbb{Q}\end{cases}\end{array}\right.
+\]
+Étudier la dérivabilité de $f$ en $x_0\in\mathbb{R}$.
+}
+\reponse{
+\begin{enumerate}
+\item Si $x_0=0$, formons le taux d'accroissement $\Delta$ de $f$ en $0$. Pour $x\neq0$, on a : $\Delta(x)=\left(f(x)-0\right)/x$ et donc $|\Delta(x)|\leqslant x^2/|x|=|x|$. On en déduit
+que $\Delta(x)\xrightarrow[x\to0]{}0$ et que $f$ est dérivable en $0$. De plus $f'(0)=0$.
+\item Si $x_0\neq0$, montrons que $f$ n'est pas dérivable en $x_0$ en montrant que $f$ n'est pas continue en $x_0$. Comme $\mathbb{Q}$ et $\mathbb{R}\setminus\mathbb{Q}$ sont denses dans
+$\mathbb{R}$, il existe une suite de rationnels $(r_n)$ et une suite d'irrationnels $(q_n)$ qui convergent toutes deux vers $x_0$. Alors, pour tout $n\in\mathbb{N}$,
+$f(r_n)=r_n^2\xrightarrow[n\to+\infty]{}x_0^2$ et $f(q_n)=0\xrightarrow[n\to+\infty]{}0$. Comme $x_0^2\neq0$, $f$ n'est pas continue en $x_0$ et a fortiori $f$ n'est pas dérivable en $x_0$.
+\end{enumerate}
+}
+}

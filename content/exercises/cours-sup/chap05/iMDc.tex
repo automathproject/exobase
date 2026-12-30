@@ -1,0 +1,39 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 5.24, p. 224
+\uuid{iMDc}
+\titre{Changement de variable x = sin t rédigé rigoureusement}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Résolution d'équation différentielle du deuxième ordre}
+\theme{changement de variable, équation différentielle linéaire du second ordre}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.c, pcsi.techniques-calcul-primitives.c, ptsi.techniques-calcul-primitives.c}
+
+\contenu{
+\question{
+Résoudre sur $\left]-1,1\right[$, l'équation différentielle
+\[
+(E):(1-x^2)y''-xy'+y=0
+\]
+On pourra « poser » $x=\sin t$ et écrire une solution mathématiquement rigoureuse.
+}
+\reponse{
+Soit $y$ une solution de $(E)$. Définissons la fonction $f$ sur $J=\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$ par
+$\forall t\in J$, $f(t)=y(\sin t)$. Comme $y$ est deux fois dérivable, $f$ est également deux fois dérivable et l'on calcule :
+\[
+\begin{cases}
+f(t) & =y(\sin t)\\
+f'(t) & =y'(\sin t)\cos t\\
+f''(t) & =y''(\sin t)\cos^2t-y'(\sin t)\sin t
+\end{cases}
+\]
+Puisque $y$ vérifie l'équation différentielle $(E)$, la fonction $f$ vérifie $\forall t\in J$, $f''(t)+f(t)=0$. Par conséquent,
+il existe $(A,B)\in\mathbb{R}^2$ tels que $\forall t\in J$, $f(t)=A\cos t+B\sin t=A\sqrt{1-\sin^2(t)}+B\sin t$. On trouve
+alors que $\forall x\in\left]-1,1\right[$, $y(x)=A\sqrt{1-x^2}+Bx$. On vérifie réciproquement que ces fonctions sont bien
+solutions de $(E)$.
+}
+}

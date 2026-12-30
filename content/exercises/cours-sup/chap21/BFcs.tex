@@ -1,0 +1,46 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.31, p. 782
+\uuid{BFcs}
+\titre{Divisibilité entre deux trinômes trigonométriques}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Division euclidienne}
+\theme{divisibilité de polynômes, exponentielle complexe, trigonométrie}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.b, pcsi.polynomes.b, ptsi.polynomes.b, mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.nombres-complexes.b, pcsi.nombres-complexes.b, ptsi.nombres-complexes.b, mpsi-mp2i.nombres-complexes.c, pcsi.nombres-complexes.c, ptsi.nombres-complexes.c}
+
+\contenu{
+\question{Pour $m\in\mathbb{N}^*$ et $\theta\in\mathbb{R}$, on considère $F_{m,\theta}=X^{2m}-2X^m\cos m\theta+1\in\mathbb{C}[X]$. Vérifier que $F_{m,\theta}$ est divisible par $F_{1,\theta}$. Calculer le quotient.}
+\reponse{
+D'abord, il est bon de remarquer que $F_{m,\theta}=\left[X^m-\left(e^{i\theta}\right)^m\right]\left[X^m-\left(e^{-i\theta}\right)^m\right]$. On en déduit que $F_{1,\theta}$ divise $F_{m,\theta}$ et que le quotient égale
+\[
+\left[X^{m-1}+e^{i\theta}X^{m-2}+\cdots+e^{i(m-1)\theta}\right]\left[X^{m-1}+e^{-i\theta}X^{m-2}+\cdots+e^{-i(m-1)\theta}\right].
+\]
+Les coefficients se calculent plutôt bien : $1$ pour $X^{2m-2}$, $e^{i\theta}+e^{-i\theta}=2\cos\theta$ pour $X^{2m-3}$, $e^{2i\theta}+1+e^{-2i\theta}=1+2\cos2\theta$, etc.
+
+Si $\theta\equiv0\pmod\pi$, en notant $\varepsilon=\cos\theta=\pm1$, le quotient est $\left(\displaystyle\sum_{k=0}^{m-1}\varepsilon^kX^{m-1-k}\right)^2$. Pour la suite on prend $\theta\not\equiv0\pmod\pi$.
+
+Pour $0\leqslant k\leqslant m-1$, le coefficient de $X^{2m-2-k}$ égale $\displaystyle\sum_{j=0}^ke^{ij\theta}e^{-i(k-j)\theta}$. On a la somme d'une suite géométrique de $k+1$ termes de raison $e^{2i\theta}$, soit
+\[
+e^{-ik\theta}\frac{e^{2i(k+1)\theta}-1}{e^{2i\theta}-1}=e^{-ik\theta}\frac{e^{ik\theta}\left(e^{i(k+1)\theta}-e^{-i(k+1)\theta}\right)}{e^{i\theta}-e^{-i\theta}}=\frac{\sin(k+1)\theta}{\sin\theta}.
+\]
+Les coefficients sont symétriques, c'est-à-dire que le coefficient de $X^k$ est aussi $\dfrac{\sin(k+1)\theta}{\sin\theta}$. Le quotient est donc
+\[
+\boxed{\frac{1}{\sin\theta}\left(\sin\theta X^{2m-2}+\sin2\theta X^{2m-3}+\cdots+\sin m\theta X^{m-1}+\sin(m-1)\theta X^{m-2}+\cdots+\sin\theta\right)}
+\]
+
+Une dernière vérification, car il en faut pour tous les goûts. Il s'agit de calculer les coefficients du produit de $X^2-2X\cos\theta+1$ par le polynôme entre parenthèses. Le coefficient constant et celui de $X^{2m}$ valent $\sin\theta$. Pour $1\leqslant k\leqslant m-1$, le coefficient de $X^k$ et celui de $X^{2m-k}$ valent
+\[
+\sin(k+1)\theta-2\cos\theta\sin k\theta+\sin(k-1)\theta=0.
+\]
+Le coefficient de $X^m$ vaut
+\[
+2\sin(m-1)\theta-2\cos\theta\sin m\theta=-2\cos m\theta\sin\theta.
+\]
+On retrouve bien $\sin\theta\left(X^{2m}-2X^m\cos m\theta+1\right)$.
+}
+}

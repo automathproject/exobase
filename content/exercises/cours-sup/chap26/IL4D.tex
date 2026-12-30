@@ -1,0 +1,57 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 26.19, p. 1040
+\uuid{IL4D}
+\titre{Déterminant de Cauchy}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{déterminant de Cauchy, fraction rationnelle, éléments simples, récurrence}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b, mpsi-mp2i.polynomes-fractions-rationnelles.i}
+
+\contenu{
+\texte{On considère $2n$ scalaires $a_1,b_1,\dots,a_n,b_n$ tels que tous les $a_i$ sont distincts et $\forall(i,j)\in\llbracket1,n\rrbracket^2$, $a_i+b_j\neq0$. On veut calculer le \emph{déterminant de Cauchy} suivant :
+\[
+\Delta_n=\begin{vmatrix}\frac{1}{a_1+b_1}&\dots&\frac{1}{a_1+b_n}\\\vdots&&\vdots\\\frac{1}{a_n+b_1}&\dots&\frac{1}{a_n+b_n}\end{vmatrix}
+\]
+}
+\begin{enumerate}
+\item \question{Décomposer en éléments simples la fraction rationnelle
+\[
+R(X)=\frac{(b_1-X)\dots(b_{n-1}-X)}{(X+a_1)\dots(X+a_n)}
+\]
+}
+\reponse{
+Puisque $\deg R(X)=-1$, et que tous les pôles $-a_i$ sont simples, la décomposition s'écrit :
+\[
+R(X)=\sum_{k=1}^n\frac{\lambda_k}{X+a_k}\quad\text{où}\quad\lambda_k=\frac{\displaystyle\prod_{j=1}^{n-1}(b_j+a_k)}{\displaystyle\prod_{j\neq k}(a_j-a_k)}\neq0
+\]
+}
+\item \question{Exprimer $\Delta_n$ en fonction de $\Delta_{n-1}$.}
+\reponse{
+En effectuant l'opération $L_n\leftarrow\displaystyle\sum_{i=1}^n\lambda_iL_i$, on obtient
+\[
+\Delta_n=\frac{1}{\lambda_n}\begin{vmatrix}L_1\\\vdots\\L_{n-1}\\\sum_{i=1}^n\lambda_iL_i\end{vmatrix}=\frac{1}{\lambda_n}\begin{vmatrix}\dfrac{1}{a_1+b_1}&\dots&\dfrac{1}{a_1+b_n}\\\vdots&&\vdots\\\dfrac{1}{a_{n-1}+b_1}&\dots&\dfrac{1}{a_{n-1}+b_n}\\R(b_1)&\dots&R(b_n)\end{vmatrix}
+\]
+Mais comme $R(b_1)=\cdots=R(b_{n-1})=0$,
+\[
+\Delta_n=\frac{1}{\lambda_n}\begin{vmatrix}\dfrac{1}{a_1+b_1}&\dots&\dfrac{1}{a_1+b_{n-1}}&\dfrac{1}{a_1+b_n}\\\vdots&&\vdots&\vdots\\\dfrac{1}{a_{n-1}+b_1}&\dots&\dfrac{1}{a_{n-1}+b_{n-1}}&\dfrac{1}{a_{n-1}+b_n}\\0&\dots&0&R(b_n)\end{vmatrix}
+\]
+En développant par rapport à la dernière ligne, on tire
+\[
+\Delta_n=\frac{R(b_n)}{\lambda_n}\Delta_{n-1}=\frac{\displaystyle\prod_{i=1}^{n-1}(b_n-b_i)\prod_{i=1}^{n-1}(a_n-a_i)}{\displaystyle\prod_{i=1}^n(b_n+a_i)\prod_{i=1}^{n-1}(a_n+b_i)}\Delta_{n-1}
+\]
+}
+\item \question{Calculer $\Delta_n$.}
+\reponse{
+Puisque $\Delta_1=\dfrac{1}{a_1+b_1}$, la relation de récurrence précédente donne
+\[
+\Delta_n=\frac{\displaystyle\prod_{i<j}(a_j-a_i)\prod_{i<j}(b_j-b_i)}{\displaystyle\prod_{1\leqslant i,j\leqslant n}(a_i+b_j)}
+\]
+}
+\end{enumerate}
+}

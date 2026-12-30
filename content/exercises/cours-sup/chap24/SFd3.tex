@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.36, p. 910
+\uuid{SFd3}
+\titre{Base d'un hyperplan (1)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Dimension}
+\theme{sous-espace vectoriel, hyperplan, base, dimension}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.dimension-finie.c, pcsi.dimension-finie.c, ptsi.dimension-finie.c}
+
+\contenu{
+\question{Dans $\mathbb{R}^4$, on considère le sous-ensemble
+\[
+F=\left\{(x,y,z,t)\in\mathbb{R}^4\mid2x-y+3z+t=0\right\}
+\]
+Montrer que $F$ est un sous-espace vectoriel de $\mathbb{R}^4$ et en déterminer une base.}
+\reponse{
+On a
+\[
+\begin{aligned}
+F&=\left\{(x,y,z,t)\in\mathbb{R}^4\mid2x-y+3z+t=0\right\}=\left\{(x,2x+3z+t,z,t)\mid x,z,t\in\mathbb{R}\right\}\\
+&=\operatorname{Vect}((1,2,0,0),(0,3,1,0),(0,1,0,1)).
+\end{aligned}
+\]
+Donc $F$ est un sous-espace vectoriel de $\mathbb{R}^4$. La famille $(e_1,e_2,e_3)$ où $e_1=(1,2,0,0)$, $e_2=(0,3,1,0)$ et $e_3=(0,1,0,1)$ engendre $F$. Montrons qu'elle est libre. Soient $\alpha_1,\alpha_2,\alpha_3\in\mathbb{R}$ tels que $\alpha_1e_1+\alpha_2e_2+\alpha_3e_3=0$. Le triplet $(\alpha_1,\alpha_2,\alpha_3)$ vérifie
+\[
+\begin{cases}\alpha_1=0\\2\alpha_1+3\alpha_2+\alpha_3=0\\\alpha_2=0\\\alpha_3=0\end{cases}
+\]
+et donc $\alpha_1=\alpha_2=\alpha_3=0$. La famille est bien libre. Alors $(e_1,e_2,e_3)$ est une base de $F$ et $\dim F=3$.
+}
+}

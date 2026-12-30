@@ -1,0 +1,163 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.33, p. 816
+\uuid{aH3f}
+\titre{Neuf primitives de fractions rationnelles}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Fraction rationnelle}
+\theme{primitives, fractions rationnelles, intégration par parties, changement de variable}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f, mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\texte{Calculer les primitives suivantes :}
+\begin{enumerate}
+\item \question{$\displaystyle\int\dfrac{\mathrm{d}x}{x(x^2+1)^2}$}
+\reponse{
+En posant $t=x^2$, $\displaystyle\int\dfrac{\mathrm{d}x}{x(x^2+1)^2}=\displaystyle\int\dfrac{x\,\mathrm{d}x}{x^2(x^2+1)^2}=\dfrac{1}{2}\displaystyle\int\dfrac{\mathrm{d}t}{t(t+1)^2}$. $\dfrac{1}{t(t+1)^2}=\dfrac{A}{t}+\dfrac{B}{(t+1)^2}+\dfrac{C}{t+1}$. On trouve $A=1$ et en développant $\dfrac{1}{-1+h}=-1-h+o(h)$ on trouve $B=-1$ et $C=-1$. Donc
+\[
+\int\frac{\mathrm{d}x}{x(x^2+1)^2}=\frac{1}{2}\ln\left|\frac{t}{t+1}\right|+\frac{1}{2(t+1)}+C=\frac{1}{2}\ln\left(\frac{x^2}{x^2+1}\right)+\frac{1}{2(x^2+1)}+C.
+\]
+}
+
+\item \question{$\displaystyle\int\dfrac{(x+1)\,\mathrm{d}x}{(x^2+4x+5)^2}$}
+\reponse{
+Puisque $x^2+4x+5=(x+2)^2+1$, en posant $u=x+2$, on a
+\[
+\begin{aligned}
+\int\frac{(u-1)\,\mathrm{d}u}{(u^2+1)^2}&=\int\frac{u\,\mathrm{d}u}{(u^2+1)^2}-\int\frac{\mathrm{d}u}{u^2+1}+\int\frac{u^2\,\mathrm{d}u}{(u^2+1)^2}\\
+&=-\frac{1}{2(u^2+1)}-\arctan u+\int u\frac{u\,\mathrm{d}u}{(u^2+1)^2},
+\end{aligned}
+\]
+et en intégrant par parties la dernière intégrale,
+\[
+\begin{aligned}
+\int\frac{(x+1)\,\mathrm{d}x}{(x^2+4x+5)^2}&=-\frac{1}{2(u^2+1)}-\arctan u-\frac{u}{2(u^2+1)}+\frac{1}{2}\arctan u+C\\
+&=-\frac{u+1}{2(u^2+1)}-\frac{1}{2}\arctan u+C\\
+&=-\frac{x+3}{2(x^2+4x+5)}-\frac{1}{2}\arctan(x+2)+C.
+\end{aligned}
+\]
+}
+
+\item \question{$\displaystyle\int\dfrac{(1-x^2)\,\mathrm{d}x}{x^4-x^2+1}$}
+\reponse{
+Le dénominateur est $(x^2+\sqrt{3}x+1)(x^2-\sqrt{3}x+1)$. D'où
+\[
+\frac{1-x^2}{x^4-x^2+1}=\frac{\frac{x}{\sqrt{3}}+\frac{1}{2}}{x^2+\sqrt{3}x+1}-\frac{\frac{x}{\sqrt{3}}-\frac{1}{2}}{x^2-\sqrt{3}x+1}=\frac{1}{2\sqrt{3}}\left(\frac{2x+\sqrt{3}}{x^2+\sqrt{3}x+1}-\frac{2x-\sqrt{3}}{x^2-\sqrt{3}x+1}\right).
+\]
+Donc
+\[
+\int\frac{(1-x^2)\,\mathrm{d}x}{x^4-x^2+1}=\frac{1}{2\sqrt{3}}\ln\left(\frac{x^2+\sqrt{3}x+1}{x^2-\sqrt{3}x+1}\right)+C.
+\]
+}
+
+\item \question{$\displaystyle\int\dfrac{x^4+1}{x^6+1}\,\mathrm{d}x$}
+\reponse{
+\[
+\begin{aligned}
+\int\frac{(x^4+1)\,\mathrm{d}x}{x^6+1}&=\int\frac{\left((x^4-x^2+1)+(x^2+1)-1\right)\,\mathrm{d}x}{(x^2+1)(x^4-x^2+1)}\\
+&=\int\frac{\mathrm{d}x}{x^2+1}+\int\frac{\mathrm{d}x}{x^4-x^2+1}-\int\frac{\mathrm{d}x}{1+x^6}\\
+&=\int\frac{\mathrm{d}x}{1+x^2}+\int\frac{\mathrm{d}x}{x^4-x^2+1}-\int\frac{(x^2+1-x^2)\,\mathrm{d}x}{x^6+1}\\
+&=\arctan x+\int\frac{\mathrm{d}x}{x^4-x^2+1}-\int\frac{(x^2+1)\,\mathrm{d}x}{(x^2+1)(x^4-x^2+1)}+\int\frac{x^2\,\mathrm{d}x}{1+x^6}\\
+&=\arctan x+\frac{1}{3}\arctan x^3+C.
+\end{aligned}
+\]
+Vérification en dérivant :
+\[
+\frac{1}{1+x^2}+\frac{x^2}{1+x^6}=\frac{1}{1+x^2}+\frac{x^2}{(1+x^2)(1-x^2+x^4)}=\frac{1-x^2+x^4+x^2}{1+x^6}=\frac{x^4+1}{x^6+1}.
+\]
+Sur chaque intervalle où les expressions suivantes sont définies, on a aussi, à une constante près, $\arctan x=\dfrac{1}{3}\arctan\dfrac{x^3-3x}{3x^2-1}$, et
+\[
+\arctan x+\frac{1}{3}\arctan x^3=\frac{1}{3}\arctan\frac{\frac{x^3-3x}{3x^2-1}+x^3}{1-\left(\frac{x^3-3x}{3x^2-1}\right)x^3}=\frac{1}{3}\arctan\frac{3x(1-x^2)}{x^4-4x^2+1}.
+\]
+}
+
+\item \question{$\displaystyle\int\dfrac{x^2-x+2}{x^5+2x^3+3x^2}\,\mathrm{d}x$}
+\reponse{
+On écrit $\dfrac{x^2-x+2}{x^5+2x^3+3x^2}=\dfrac{x^2-x+2}{x^2(x+1)(x^2-x+3)}=\dfrac{A}{x^2}+\dfrac{B}{x}+\dfrac{C}{x+1}+\dfrac{Dx+E}{x^2-x+3}$. Par division suivant les puissances croissantes de $2-x$ par $3+2x$ on trouve $A=\dfrac{2}{3}$ et $B=-\dfrac{7}{9}$. $C=\dfrac{4}{5}$. Les racines de $x^2-x+3=0$ sont $\alpha$ et $\overline{\alpha}$, avec $\alpha\overline{\alpha}=3$ et $\alpha+\overline{\alpha}=1$. On a
+\[
+\begin{aligned}
+D\alpha+E&=\frac{\alpha^2-\alpha+2}{\alpha^2(\alpha+1)}=\frac{\alpha-3-\alpha+2}{(\alpha-3)(\alpha+1)}=\frac{-1}{\alpha^2-2\alpha-3}=\frac{-1}{\alpha-3-2\alpha-3}\\
+&=\frac{1}{\alpha+6}=\frac{\overline{\alpha}+6}{\alpha\overline{\alpha}+6(\alpha+\overline{\alpha})+36}=\frac{\overline{\alpha}+6}{3+6+36}=\frac{7-\alpha}{45}.
+\end{aligned}
+\]
+D'où $D=-\dfrac{1}{45}$ et $E=\dfrac{7}{45}$. En écrivant
+\[
+\frac{x-7}{x^2-x+3}=\frac{x-\frac{1}{2}}{x^2-x+3}-\frac{13}{2}\frac{1}{\left(x-\frac{1}{2}\right)^2+\frac{11}{4}}=\frac{x-\frac{1}{2}}{x^2-x+3}-\frac{26}{11}\frac{1}{1+\left(\frac{2x-1}{\sqrt{11}}\right)^2},
+\]
+on obtient que $\displaystyle\int\dfrac{x^2-x+2}{x^5+2x^3+3x^2}\,\mathrm{d}x$ égale
+\[
+-\frac{2}{3x}-\frac{7}{9}\ln|x|+\frac{4}{5}\ln|x+1|-\frac{1}{90}\ln(x^2-x+3)+\frac{13}{45\sqrt{11}}\arctan\left(\frac{2x-1}{\sqrt{11}}\right)+C.
+\]
+}
+
+\item \question{$\displaystyle\int\dfrac{x^4+4x}{(x^2-1)^3}\,\mathrm{d}x$}
+\reponse{
+En intégrant par parties,
+\[
+\begin{aligned}
+\int(x^3+4)\frac{x\,\mathrm{d}x}{(x^2-1)^3}&=-\frac{1}{4}\frac{x^3+4}{(x^2-1)^2}+\frac{1}{4}\int\frac{3x^2}{(x^2-1)^2}\,\mathrm{d}x\\
+&=-\frac{1}{4}\frac{x^3+4}{(x^2-1)^2}-\frac{3}{8}\frac{x}{x^2-1}+\frac{3}{8}\int\frac{\mathrm{d}x}{x^2-1}\\
+&=-\frac{1}{4}\frac{x^3+4}{(x^2-1)^2}-\frac{3}{8}\frac{x}{x^2-1}-\frac{3}{16}\ln\left|\frac{x+1}{x-1}\right|+C_k.
+\end{aligned}
+\]
+}
+
+\item \question{$\displaystyle\int\dfrac{x^4\,\mathrm{d}x}{(x^4+1)^2}$}
+\reponse{
+$\displaystyle\int x\dfrac{x^3\,\mathrm{d}x}{(x^4+1)^2}=-\dfrac{x}{4(x^4+1)}+\dfrac{1}{4}\displaystyle\int\dfrac{\mathrm{d}x}{x^4+1}$. On utilise la décomposition
+\[
+\frac{1}{x^4+1}=\frac{\sqrt{2}}{4}\left(\frac{\sqrt{2}+x}{x^2+\sqrt{2}x+1}+\frac{\sqrt{2}-x}{x^2-\sqrt{2}x+1}\right),
+\]
+d'où
+\[
+\int\frac{x^4\,\mathrm{d}x}{(x^4+1)^2}=-\frac{x}{4(x^4+1)}+\frac{1}{16\sqrt{2}}\ln\left(\frac{x^2+\sqrt{2}x+1}{x^2-\sqrt{2}x+1}\right)+\frac{\arctan(\sqrt{2}x+1)+\arctan(\sqrt{2}x-1)}{8\sqrt{2}}+C.
+\]
+}
+
+\item \question{$\displaystyle\int\dfrac{\mathrm{d}x}{x^7-x}$}
+\reponse{
+Première méthode :
+\[
+\begin{aligned}
+\int\frac{\mathrm{d}x}{x^7-x}&=\int\left(\frac{x^5}{x^6-1}-\frac{1}{x}\right)\,\mathrm{d}x=\int\frac{\frac{1}{6}(x^6-1)'}{x^6-1}\,\mathrm{d}x-\int\frac{1}{x}\,\mathrm{d}x\\
+&=\frac{1}{6}\ln\left|x^6-1\right|-\ln|x|+C.
+\end{aligned}
+\]
+Seconde méthode : $\dfrac{1}{x^7-x}=\dfrac{1}{x^4\left(x^3-\frac{1}{x^3}\right)}$. Avec $\dfrac{1}{x^3}=u$ d'où $\mathrm{d}u=-\dfrac{3}{x^4}\,\mathrm{d}x$, $\dfrac{1}{x^4}\,\mathrm{d}x=-\dfrac{\mathrm{d}u}{3}$. L'intégrale devient :
+\[
+\begin{aligned}
+\int\frac{\mathrm{d}x}{x^7-x}&=-\frac{1}{3}\int\frac{1}{\frac{1}{u}-u}\,\mathrm{d}u=-\frac{1}{3}\int\frac{u}{1-u^2}\,\mathrm{d}u=\frac{1}{6}\int\frac{-2u}{1-u^2}\,\mathrm{d}u\\
+&=\frac{1}{6}\ln\left|1-u^2\right|+C=\frac{1}{6}\left(\ln\left|x^6-1\right|-6\ln|x|\right)+C\\
+&=\frac{1}{6}\ln\left|x^6-1\right|-\ln|x|+C.
+\end{aligned}
+\]
+}
+
+\item \question{$\displaystyle\int\dfrac{\mathrm{d}x}{(x+1)^7-x^7-1}$}
+\reponse{
+Soit $P(X)=(X+1)^7-X^7-1$. On a $P(0)=0$, $P(-1)=0$. D'où $P(X)=7X(X+1)(X^4+2X^3+3X^2+2X+1)$. $X^4+2X^3+3X^2+2X+1$ est un polynôme réciproque. C'est $X^2\left(X^2+\dfrac{1}{X^2}+2+2X+\dfrac{2}{X}+1\right)$. En posant $Y=X+\dfrac{1}{X}$, on cherche les racines de $Y^2+2Y+1$, soit $-1$ (racine double). On cherche donc les racines de $X+\dfrac{1}{X}+1$ soit $j$ et $j^2$. Finalement, $P(X)=7X(X+1)(X^2+X+1)^2$.
+
+On décompose donc la fraction $\dfrac{1}{X(X+1)(X^2+X+1)^2}=\dfrac{A}{X}+\dfrac{B}{X+1}+\dfrac{CX+D}{(X^2+X+1)^2}+\dfrac{EX+F}{X^2+X+1}$. $A=1$, $B=\dfrac{1}{-1\times1^2}=-1$, $Cj+D=\dfrac{1}{j(j+1)}=\dfrac{1}{j\cdot(-j^2)}=-1$. D'où $C=0$ et $D=-1$. Par soustraction, $\dfrac{1}{X(X+1)(X^2+X+1)^2}+\dfrac{1}{(X^2+X+1)^2}=\dfrac{1}{X(X+1)(X^2+X+1)}$. La partie polaire de cette dernière fraction, par le calcul précédent, donne aussi $E=0$ et $F=-1$. Donc
+\[
+\frac{1}{X(X+1)(X^2+X+1)^2}=\frac{1}{X}-\frac{1}{X+1}-\frac{1}{(X^2+X+1)^2}-\frac{1}{X^2+X+1}.
+\]
+En écrivant $x^2+x+1=\left(x+\frac{1}{2}\right)^2+\left(\frac{\sqrt{3}}{2}\right)^2$, on obtient $\displaystyle\int\dfrac{\mathrm{d}x}{x^2+x+1}=\dfrac{2}{\sqrt{3}}\arctan\left(\dfrac{2x+1}{\sqrt{3}}\right)+C$. En intégrant par parties,
+\[
+\begin{aligned}
+\int\frac{\mathrm{d}x}{x^2+x+1}&=\frac{x}{x^2+x+1}+\int\frac{x(2x+1)\,\mathrm{d}x}{(x^2+x+1)^2}\\
+&=\frac{x}{x^2+x+1}+2\int\frac{\mathrm{d}x}{x^2+x+1}-\frac{1}{2}\int\frac{(2x+1)\,\mathrm{d}x}{(x^2+x+1)^2}-\frac{3}{2}\int\frac{\mathrm{d}x}{(x^2+x+1)^2}\\
+&=\frac{x}{x^2+x+1}+2\int\frac{\mathrm{d}x}{x^2+x+1}+\frac{1}{2}\frac{1}{x^2+x+1}-\frac{3}{2}\int\frac{\mathrm{d}x}{(x^2+x+1)^2}.
+\end{aligned}
+\]
+Donc $\displaystyle\int\dfrac{\mathrm{d}x}{(x^2+x+1)^2}=\dfrac{2}{3}\dfrac{2}{\sqrt{3}}\arctan\left(\dfrac{2x+1}{\sqrt{3}}\right)+\dfrac{1}{3}\dfrac{2x+1}{x^2+x+1}+C$. Finalement,
+\[
+\int\frac{\mathrm{d}x}{(x+1)^7-x^7-1}=\frac{1}{7}\left(\ln\left|\frac{x}{x+1}\right|-\frac{10}{3\sqrt{3}}\arctan\left(\frac{2x+1}{\sqrt{3}}\right)-\frac{1}{3}\frac{2x+1}{x^2+x+1}\right)+C.
+\]
+}
+\end{enumerate}
+}

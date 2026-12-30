@@ -1,0 +1,78 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.47, p. 788
+\uuid{msQE}
+\titre{Polynômes réciproques}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{polynômes réciproques, racines, équation de degré 5}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a, mpsi-mp2i.polynomes-fractions-rationnelles.b, pcsi.polynomes.b, ptsi.polynomes.b, mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d}
+
+\contenu{
+\texte{On appelle polynôme réciproque un polynôme dont la suite des coefficients est symétrique. Par exemple $1-2X+X^2$ ou $1+2X+2X^2+X^3$ sont réciproques.}
+\begin{enumerate}
+\item \question{Démontrer qu'un polynôme $P$ de degré $n$ est réciproque si et seulement si $\forall x\in\mathbb{K}^*$, $P(x)=x^nP\left(\dfrac{1}{x}\right)$.}
+\reponse{
+Si on pose $P(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0$ on a $P\left(\dfrac{1}{x}\right)=\dfrac{a_n}{x^n}+\dfrac{a_{n-1}}{x^{n-1}}+\cdots+\dfrac{a_1}{x}+a_0$ et donc $x^nP\left(\dfrac{1}{x}\right)=a_n+a_{n-1}x+\cdots+a_1x^{n-1}+a_0x^n$. D'où le résultat.
+}
+
+\item \question{Démontrer qu'un polynôme réciproque de degré impair admet $-1$ comme racine.}
+\reponse{
+Pour $P$ polynôme réciproque de degré $2p+1$, on a $P(-1)=(-1)^{2p+1}P\left(\dfrac{1}{-1}\right)=-P(-1)$. D'où le résultat.
+}
+
+\item \question{On suppose que $P=(X+1)Q$. Démontrer que si $P$ est un polynôme réciproque alors $Q$ l'est aussi.}
+\reponse{
+Soit $n=\deg P$. On a $\deg Q=n-1$ et $\forall x\in\mathbb{K}^*$, $P(x)=x^nP\left(\dfrac{1}{x}\right)$. On en déduit $x^nP\left(\dfrac{1}{x}\right)=x^n\left(\dfrac{1}{x}+1\right)Q\left(\dfrac{1}{x}\right)$ d'où $(x+1)Q(x)=(x+1)x^{n-1}Q\left(\dfrac{1}{x}\right)$ d'où $Q(x)=x^{n-1}Q\left(\dfrac{1}{x}\right)$ pour $x\neq-1$, et donc pour tout $x\in\mathbb{K}^*$ (deux polynômes égaux en une infinité de points sont égaux), ce qu'il fallait vérifier.
+}
+
+\item \question{Démontrer que le produit de deux polynômes réciproques est réciproque.}
+\reponse{
+Soit $P$ et $Q$ deux polynômes réciproques de degrés respectifs $n$ et $m$. On a $P(x)=x^nP\left(\dfrac{1}{x}\right)$ et $Q(x)=x^mQ\left(\dfrac{1}{x}\right)$. $PQ$ est un polynôme de degré $n+m$ et on a $PQ(x)=x^{n+m}P\left(\dfrac{1}{x}\right)Q\left(\dfrac{1}{x}\right)=x^{n+m}PQ\left(\dfrac{1}{x}\right)$ ce qu'il fallait vérifier.
+}
+
+\item \question{Résoudre dans $\mathbb{C}$ l'équation $x^5+3x^4-2x^3-2x^2+3x+1=0$. (On utilisera les questions précédentes et on posera $y=x+\dfrac{1}{x}$.)}
+\reponse{
+On a un polynôme réciproque de degré impair. $-1$ est racine (évidente ?). On peut factoriser par $(x+1)$ et on trouve (algorithme de Horner) $x^5+3x^4-2x^3-2x^2+3x+1=(x+1)(x^4+2x^3-4x^2+2x+1)$. On est donc amené à annuler
+\[
+x^2\left(x^2+\frac{1}{x^2}+2\left(x+\frac{1}{x}\right)-4\right)=x^2(y^2+2y-6)\quad\text{avec }y=x+\frac{1}{x}.
+\]
+On trouve $y=-1-\sqrt{7}$ ou $y=-1+\sqrt{7}$.
+
+On résout donc $x+\dfrac{1}{x}=-1-\sqrt{7}$, c'est-à-dire $x^2+\left(1+\sqrt{7}\right)x+1=0$, de discriminant $4+2\sqrt{7}>0$, ce qui donne deux racines réelles
+\[
+x_1=\frac{-1-\sqrt{7}+\sqrt{4+2\sqrt{7}}}{2}\text{ et }x_2=\frac{-1-\sqrt{7}-\sqrt{4+2\sqrt{7}}}{2}.
+\]
+$x+\dfrac{1}{x}=-1+\sqrt{7}$ donne $x^2+\left(1-\sqrt{7}\right)x+1=0$, de discriminant $4-2\sqrt{7}<0$, et deux racines complexes conjuguées
+\[
+x_3=\frac{-1+\sqrt{7}+i\sqrt{2\sqrt{7}-4}}{2}\text{ et }x_4=\frac{-1+\sqrt{7}-i\sqrt{2\sqrt{7}-4}}{2},
+\]
+sans oublier $x_5=-1$.
+}
+
+\item \question{On considère la suite de polynômes : $P_0=1$ et $P_n=(1+nX)P_{n-1}+X(1-X)P_{n-1}'$, $(n\geqslant1)$. Démontrer que les $P_n$ sont des polynômes réciproques.}
+\reponse{
+Par récurrence, on montre d'abord que $P_n$ est de degré $n$ et unitaire : si $P_{n-1}$ est unitaire de degré $n-1$, le coefficient de $X^n$ dans $P_n$ est $n-(n-1)=1$.
+
+$P_0=1$ est réciproque. On suppose que $P_{n-1}$ l'est aussi. On a alors, pour $x\neq0$, $P_{n-1}(x)=x^{n-1}P_{n-1}\left(\dfrac{1}{x}\right)$ et, en dérivant, $P_{n-1}'(x)=(n-1)x^{n-2}P_{n-1}\left(\dfrac{1}{x}\right)-x^{n-3}P_{n-1}'\left(\dfrac{1}{x}\right)$. En multipliant par $x$, on en tire
+\[
+x^{n-2}P_{n-1}'\left(\frac{1}{x}\right)=(n-1)P_{n-1}(x)-xP_{n-1}'(x).
+\]
+D'où
+\[
+\begin{aligned}
+x^nP_n\left(\frac{1}{x}\right)&=x^n\left(1+\frac{n}{x}\right)P_{n-1}\left(\frac{1}{x}\right)+x^n\frac{1}{x}\left(1-\frac{1}{x}\right)P_{n-1}'\left(\frac{1}{x}\right)\\
+&=(x+n)P_{n-1}(x)+(x-1)x^{n-2}P_{n-1}'\left(\frac{1}{x}\right)\\
+&=(x+n)P_{n-1}(x)+(x-1)(n-1)P_{n-1}(x)-x(x-1)P_{n-1}'(x)\\
+&=(nx+1)P_{n-1}(x)+x(1-x)P_{n-1}'(x)=P_n(x).
+\end{aligned}
+\]
+Ce qu'il fallait vérifier.
+}
+\end{enumerate}
+}

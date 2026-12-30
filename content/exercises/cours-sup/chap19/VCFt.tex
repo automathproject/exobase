@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 19.49, p. 752
+\uuid{VCFt}
+\titre{Algorithme d'exponentiation rapide}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Anneau}
+\theme{anneau, exponentiation rapide, complexité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.structures-algebriques.c}
+
+\contenu{
+\texte{Soit un anneau $A$, un élément $a\in A$ et un entier $n\geqslant1$. On rappelle que
+\[
+a^1=a\quad\text{et}\quad a^n=a\,a^{n-1}
+\]}
+\begin{enumerate}
+\item \question{Combien de multiplications faut-il pour calculer $a^n$ avec cette méthode ?}
+\reponse{Il faut en calculer $n-1$.}
+\item \question{Si l'on écrit
+\[
+b=a^2,\quad c=b^2,\quad d=c^2
+\]
+combien de multiplications sont-elles nécessaires pour calculer $a^8$ ?}
+\reponse{Il faut en calculer $3$ : une pour $b$, une pour $c$, une pour $d$.}
+\item \question{Plus généralement, si l'on écrit :
+\[
+a^n=\begin{cases}\left(a^k\right)\times\left(a^k\right)&\text{si }n=2k\\a\times\left(a^k\right)\times\left(a^k\right)&\text{si }n=2k+1\end{cases}
+\]
+et si on note $T(n)$ le nombre de multiplications nécessaires pour calculer $a^n$, trouver une relation entre $T(n)$ et $T\left(\left\lfloor\frac{n}{2}\right\rfloor\right)$.}
+\reponse{On a $T(1)=0$ et, pour $n\geqslant2$, $T(n)=T\left(\left\lfloor\frac{n}{2}\right\rfloor\right)+1$ si $n$ est pair et $T(n)=T\left(\left\lfloor\frac{n}{2}\right\rfloor\right)+2$ si $n$ est impair.}
+\item \question{Lorsque l'exposant $n$ est une puissance de $2$ : $n=2^p$, calculer $T(n)$.}
+\reponse{Comme $T\left(2^p\right)=T\left(2^{p-1}\right)+1$ pour $p\geqslant1$ et $T(1)=0$, on a $T\left(2^p\right)=p$.}
+\item \question{Si un ordinateur met $10^{-6}$ seconde pour effectuer une multiplication, comparer les temps de calcul de $a^{100000}$ en utilisant les méthodes des questions 1 et 3.}
+\reponse{Un peu moins de $0{,}1$ seconde avec la méthode de la question 1. Avec celle de la question 3, on écrit $100000$ en binaire : $100000=(11000011010100000)_2$, autrement dit $10^5=2^5+2^7+2^9+2^{10}+2^{15}+2^{16}$. Il y a $16$ divisions par $2$ successives avant d'arriver à $1$, et $6-1$ d'entre elles partent d'un entier impair. On a donc $16+6-1=21$ opérations, donc $2{,}1\times10^{-5}$ seconde.}
+\end{enumerate}
+}

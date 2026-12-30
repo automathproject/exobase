@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 4.33, p. 194
+\uuid{Yw5J}
+\titre{Somme télescopique de tangentes hyperboliques}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonctions circulaires et hyperboliques inverses}
+\sousChapitre{Fonctions hyperboliques et hyperboliques inverses}
+\theme{tangente hyperbolique, somme télescopique, formules d'addition}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a}
+
+\contenu{
+\question{
+Montrer que $\forall x\neq0$,
+\[
+\operatorname{th} x=\frac{2}{\operatorname{th}2x}-\frac{1}{\operatorname{th} x}
+\]
+Calculer alors la somme
+\[
+S_n=\sum_{k=0}^{n-1}2^k\operatorname{th}(2^kx)
+\]
+}
+\reponse{
+En utilisant les formules d'addition pour la tangente hyperbolique :
+\[
+\frac{2}{\operatorname{th}2x}-\frac{1}{\operatorname{th} x}=\frac{2}{\frac{2\operatorname{th} x}{1+\operatorname{th}^2x}}-\frac{1}{\operatorname{th} x}=\frac{1+\operatorname{th}^2x-1}{\operatorname{th} x}=\operatorname{th} x.
+\]
+En remplaçant dans la somme, on trouve
+\[
+S_n=\sum_{k=0}^{n-1}2^k\left(\frac{2}{\operatorname{th}2^{k+1}x}-\frac{1}{\operatorname{th}2^kx}\right)=\sum_{k=0}^{n-1}\frac{2^{k+1}}{\operatorname{th}2^{k+1}x}-\sum_{k=0}^{n-1}\frac{2^k}{\operatorname{th}2^kx}
+=\boxed{\frac{2^n}{\operatorname{th}2^nx}-\frac{1}{\operatorname{th} x}}
+\]
+}
+}

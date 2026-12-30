@@ -1,0 +1,58 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 4.19, p. 187
+\uuid{aG53}
+\titre{Étude de la fonction cos³x + sin³x}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Etude de fonctions}
+\theme{étude de fonction, fonctions trigonométriques, périodicité, tableau de variations}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.a, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.c, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d}
+
+\contenu{
+\question{
+Étudier la fonction $f$ donnée par :
+\[
+f:x\mapsto\cos^3x+\sin^3x.
+\]
+}
+\reponse{
+$f$ est définie sur $\mathbb{R}$ mais est $2\pi$-périodique. On peut donc restreindre le domaine d'étude à $I=[-\pi,\pi]$. Si
+$x\in I$, $f'(x)=3\cos x\sin x(\sin x-\cos x)$. Résolvons l'inéquation : $\sin x-\cos x\geqslant0$ pour $x\in I$ afin de
+connaître le signe de $f'$ sur $I$ :
+\[
+\begin{aligned}
+& \sin x-\cos x\geqslant0\\
+\Longleftrightarrow\quad & \frac{\sqrt{2}}{2}\cos x-\frac{\sqrt{2}}{2}\sin x\leqslant0\\
+\Longleftrightarrow\quad & \cos\left(x+\frac{\pi}{4}\right)\leqslant0\\
+\Longleftrightarrow\quad & x\in\left[-\pi,-\frac{3\pi}{4}\right]\cup\left[\frac{\pi}{4},\pi\right]
+\end{aligned}
+\]
+On en déduit le tableau de variation suivant :
+\[
+\begin{array}{|c|ccccccccccccc|}
+\hline
+x & -\pi & & -\frac{3\pi}{4} & & -\frac{\pi}{2} & & 0 & & \frac{\pi}{4} & & \frac{\pi}{2} & & \pi\\ \hline
+\sin x & 0 & - & & - & & - & 0 & + & & + & & + & 0\\ \hline
+\cos x & & - & & - & 0 & + & & + & & + & 0 & - & \\ \hline
+\sin x-\cos x & & + & 0 & - & & - & & - & 0 & + & & + & \\ \hline
+f'(x) & 0 & + & 0 & - & 0 & + & 0 & - & 0 & + & 0 & - & 0\\ \hline
+f & -1 & \nearrow & -\frac{\sqrt{2}}{2} & \searrow & -1 & \nearrow & 1 & \searrow & \frac{\sqrt{2}}{2} & \nearrow & 1 & \searrow & -1\\ \hline
+\end{array}
+\]
+ainsi que le graphe :
+
+\begin{tikzpicture}[>=latex]
+\draw[->] (-3.4,0) -- (3.6,0);
+\draw[->] (0,-1.6) -- (0,1.8);
+\draw[blue,thick,domain=-3.1416:3.1416,samples=150] plot (\x,{(cos(\x r))^3+(sin(\x r))^3});
+\foreach \k/\t in {-3.1416/{-\pi},-2.3562/{-\frac{3\pi}{4}},-1.5708/{-\frac{\pi}{2}}} {\draw (\k,-0.06) -- (\k,0.06); \node[above] at (\k,0.06) {$\t$};}
+\foreach \k/\t in {0.7854/{\frac{\pi}{4}},1.5708/{\frac{\pi}{2}},3.1416/{\pi}} {\draw (\k,-0.06) -- (\k,0.06); \node[below] at (\k,-0.06) {$\t$};}
+\node[above right] at (0,1) {$1$};
+\end{tikzpicture}
+}
+}

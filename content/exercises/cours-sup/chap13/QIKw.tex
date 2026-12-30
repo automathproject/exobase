@@ -1,0 +1,50 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.7, p. 541
+\uuid{QIKw}
+\titre{Primitives par linéarisation}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Polynôme en sin, cos ou en sh, ch}
+\theme{primitive, linéarisation, trigonométrie, fonctions hyperboliques}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.nombres-complexes.c, pcsi.nombres-complexes.c, ptsi.nombres-complexes.c}
+
+\contenu{
+\texte{Déterminer les primitives suivantes :}
+\begin{enumerate}
+\item \question{$\displaystyle\int\sin^2x\,\mathrm{d}x$}
+\reponse{
+On utilise le procédé de linéarisation des expressions trigonométriques et on obtient, pour tout $x\in\mathbb{R}$ : $\sin^2x=\dfrac{1-\cos2x}{2}$ et
+$\displaystyle\int\sin^2x\,\mathrm{d}x=\dfrac{x-\sin x\cos x}{2}+C$.
+}
+
+\item \question{$\displaystyle\int\cos^4x\,\mathrm{d}x$}
+\reponse{
+$\cos^4x=\dfrac{\cos4x}{8}+\dfrac{\cos2x}{2}+\dfrac{3}{8}$ et $\displaystyle\int\cos^4x\,\mathrm{d}x=\dfrac{1}{32}\sin4x+\dfrac{1}{4}\sin2x+\dfrac{3}{8}x+C$.
+}
+
+\item \question{$\displaystyle\int\operatorname{sh}^5x\,\mathrm{d}x$}
+\reponse{
+$\operatorname{sh}^5x=\dfrac{1}{16}\operatorname{sh}5x-\dfrac{5}{16}\operatorname{sh}3x+\dfrac{5}{8}\operatorname{sh} x$ et $\displaystyle\int\operatorname{sh}^5x\,\mathrm{d}x=\dfrac{1}{80}\operatorname{ch}5x-\dfrac{5}{48}\operatorname{ch}3x+\dfrac{5}{8}\operatorname{ch} x+C$.
+
+On peut aussi remarquer que $\operatorname{sh}^5x=\operatorname{sh} x\left(\operatorname{ch}^2x-1\right)^2=\operatorname{sh} x\left(\operatorname{ch}^4x-2\operatorname{ch}^2x+1\right)$ et que $\displaystyle\int\operatorname{sh}^5x\,\mathrm{d}x=\dfrac{\operatorname{ch}^5x}{5}-\dfrac{2\operatorname{ch}^3x}{3}+\operatorname{ch} x+C$.
+}
+
+\item \question{$\displaystyle\int\cos^2x\sin2x\,\mathrm{d}x$}
+\reponse{
+$\cos^2x\sin2x=\dfrac{1}{4}\sin4x+\dfrac{1}{2}\sin2x$ et $\displaystyle\int\cos^2x\sin2x\,\mathrm{d}x=-\dfrac{1}{16}\cos4x-\dfrac{1}{4}\cos2x+C$.
+
+On peut aussi remarquer que $\cos^2x\sin2x=2\sin x\cos^3x$ et donc $\displaystyle\int\cos^2x\sin2x\,\mathrm{d}x=-\dfrac{1}{2}\cos^4x+C$.
+}
+
+\item \question{$\displaystyle\int\operatorname{ch}^2x\operatorname{sh}^2x\,\mathrm{d}x$}
+\reponse{$\operatorname{ch}^2x\operatorname{sh}^2x=\dfrac{\operatorname{ch}4x-1}{8}$ et $\displaystyle\int\operatorname{ch}^2x\operatorname{sh}^2x\,\mathrm{d}x=\dfrac{\operatorname{sh}4x}{32}-\dfrac{1}{8}x+C$.}
+
+\item \question{$\displaystyle\int\operatorname{sh} x\operatorname{ch} x\,\mathrm{d}x$}
+\reponse{Inutile de linéariser : $\displaystyle\int\operatorname{sh} x\operatorname{ch} x\,\mathrm{d}x=\dfrac{\operatorname{ch}^2x}{2}+C$.}
+\end{enumerate}
+}

@@ -1,0 +1,48 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 5.28, p. 225
+\uuid{bE08}
+\titre{Raccord en 0 : une seule solution sur l'ensemble des réels}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Raccordement de solutions}
+\theme{raccordement de solutions, équation différentielle linéaire du premier ordre}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.b, pcsi.techniques-calcul-primitives.b, ptsi.techniques-calcul-primitives.b}
+
+\contenu{
+\question{
+Résoudre l'équation différentielle
+\[
+(E)\quad xy'+y=1
+\]
+sur un intervalle $I\subset\mathbb{R}$.
+}
+\reponse{
+Soit $I$ un intervalle ne contenant pas $0$. Les solutions de $(E)$ sur $I$ sont les solutions de l'équation normalisée
+\[
+(E')\quad y'+\frac{1}{x}y=\frac{1}{x}
+\]
+L'équation homogène associée s'écrit :
+\[
+(H)\quad y'+\frac{1}{x}y=0
+\]
+Notons $a(x)=\dfrac{1}{x}$, dont une primitive est $A(x)=\ln|x|$. L'ensemble des solutions de l'équation homogène est alors
+\[
+S_H=\left\{x\mapsto ce^{-\ln|x|}=\frac{C}{x}\mid C\in\mathbb{R}\right\}
+\]
+(en posant $C=-c$ si $I\subset\left]-\infty,0\right[$). On trouve ensuite une solution particulière évidente,
+$\widetilde{y}(x)=1$. Les solutions de $(E)$ sur $I$ sont donc de la forme
+\[
+\boxed{y(x)=1+\frac{C}{x}}
+\]
+Si maintenant $0\in I$, et $y$ est une solution sur $I$, alors il existe $C_1\in\mathbb{R}$ tel que
+$\forall x\in I\cap\left]0,+\infty\right[$, $y(x)=1+\dfrac{C_1}{x}$ et il existe $C_2\in\mathbb{R}$ tel que
+$\forall x\in I\cap\left]-\infty,0\right[$, $y(x)=1+\dfrac{C_2}{x}$. Pour que $y$ soit solution en $0$, il faut d'après
+l'équation que $y(0)=1$. Pour qu'une telle fonction soit dérivable en $0$, il faut et il suffit que $C_1=C_2=0$. La seule
+solution de $(E)$ sur $I$ est donc la fonction constante égale à $1$.
+}
+}

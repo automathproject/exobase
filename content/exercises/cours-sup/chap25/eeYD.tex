@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.93, p. 1007
+\uuid{eeYD}
+\titre{Diagonalisation d'un endomorphisme de l'espace}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Changement de base, matrice de passage}
+\theme{polynôme caractéristique, valeur propre, vecteur propre, changement de base}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.changements-bases.a, pcsi.matrices-applications-lineaires.c, ptsi.matrices-applications-lineaires.c, mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.d, ptsi.applications-lineaires.d}
+
+\contenu{
+\texte{On considère le $\mathbb{R}$-espace vectoriel $E=\mathbb{R}^3$ muni de sa base canonique $e=(e_1,e_2,e_3)$. Soit $u$ l'endomorphisme de $E$ représenté dans la base $e$ par la matrice $A=\begin{pmatrix}0&-2&1\\-3&-1&3\\-2&-2&3\end{pmatrix}$. Le but de cet exercice est de trouver une base $\varepsilon$ de $E$ telle que dans cette base la matrice de $u$ est diagonale. On dira alors qu'on a diagonalisé $u$.}
+\begin{enumerate}
+\item \question{Développer le polynôme $P(\lambda)=\det(A-\lambda I_3)$. $P$ est appelé \textbf{polynôme caractéristique} de $u$.}
+\reponse{On a : $A-\lambda I_3=\begin{pmatrix}-\lambda&-2&1\\-3&-1-\lambda&3\\-2&-2&3-\lambda\end{pmatrix}$ et un calcul élémentaire amène : $P(\lambda)=\det(A-\lambda I_3)=-\lambda^3+2\lambda^2+\lambda-2$.}
+\item \question{Calculer les racines de $P$. Les trois réels trouvés sont appelés \textbf{valeurs propres} de $u$.}
+\reponse{On a $P(\lambda)=-(\lambda-1)(\lambda+1)(\lambda-2)$. Les valeurs propres de $u$ sont $1$, $-1$ et $2$.}
+\item \question{Déterminer des vecteurs $\varepsilon_1,\varepsilon_2,\varepsilon_3$ de $E$ en sorte que $(\varepsilon_1)$ forme une base de $\operatorname{Ker}(u-\mathrm{id})$, $(\varepsilon_2)$ forme une base de $\operatorname{Ker}(u-2\,\mathrm{id})$ et $(\varepsilon_3)$ forme une base de $\operatorname{Ker}(u+\mathrm{id})$. Ces trois vecteurs sont des \textbf{vecteurs propres} de $u$.}
+\reponse{Soit $(x,y,z)\in\mathbb{R}^3$. Posons $X=\begin{pmatrix}x\\y\\z\end{pmatrix}$. On a : $u(x,y,z)-(x,y,z)=0$ si et seulement si $AX-X=0$ qui est équivalent au système $\begin{cases}-x-2y+z=0\\-3x-2y+3z=0\\-2x-2y+2z=0\end{cases}$. On vérifie que l'ensemble des solutions de ce système est donné par $\operatorname{Vect}(\varepsilon_1)$ avec $\varepsilon_1=(1,0,1)$. Donc $\operatorname{Ker}(u-\mathrm{id})=\operatorname{Vect}(\varepsilon_1)$. On montre de même que $\operatorname{Ker}(u-2\,\mathrm{id})=\operatorname{Vect}(\varepsilon_2)$ avec $\varepsilon_2=(-1,1,0)$ et que $\operatorname{Ker}(u+\mathrm{id})=\operatorname{Vect}(\varepsilon_3)$ avec $\varepsilon_3=(1,1,1)$.}
+\item \question{Montrer que $\varepsilon=(\varepsilon_1,\varepsilon_2,\varepsilon_3)$ est une base de $E$.}
+\reponse{Comme $\operatorname{Mat}_e(\varepsilon)=\begin{pmatrix}1&-1&1\\0&1&1\\1&0&1\end{pmatrix}$ et que $\det(\operatorname{Mat}_e(\varepsilon))=-1$, la famille $\varepsilon$ est de rang $3$ et forme une base de $E$.}
+\item \question{Vérifier que la matrice de $u$ dans la base $\varepsilon$ est diagonale.}
+\reponse{On a : $\operatorname{Mat}_\varepsilon(u)=P_{\varepsilon\to e}\operatorname{Mat}_e(u)P_{e\to\varepsilon}$ avec $P_{\varepsilon\to e}=(\operatorname{Mat}_e(\varepsilon))^{-1}=\begin{pmatrix}-1&-1&2\\-1&0&1\\1&1&-1\end{pmatrix}$ et donc : $\operatorname{Mat}_\varepsilon(u)=\begin{pmatrix}1&0&0\\0&2&0\\0&0&-1\end{pmatrix}$.}
+\end{enumerate}
+}

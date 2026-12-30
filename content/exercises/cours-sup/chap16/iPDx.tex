@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 16.2, p. 654
+\uuid{iPDx}
+\titre{Limite de (1 + z/n) puissance n pour z complexe}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{suite complexe, exponentielle complexe, module, argument}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-reels-suites.h, pcsi.nombres-reels-suites.f, ptsi.nombres-reels-suites.f}
+
+\contenu{
+\question{Soit $z\in\mathbb{C}$. Démontrer que $\displaystyle\lim_{n\to+\infty}\left(1+\dfrac{z}{n}\right)^n=e^z$.}
+\reponse{
+On pose $z=x+iy$ et $u_n(z)=\left(1+\dfrac{z}{n}\right)^n$. On a
+\[
+\left|u_n(z)\right|^2=\left(1+\frac{2x}{n}+\frac{x^2+y^2}{n^2}\right)^n\quad\text{et}\quad\ln\left|u_n(z)\right|^2=n\ln\left(1+\frac{2x}{n}+\frac{x^2+y^2}{n^2}\right).
+\]
+Pour $x\neq0$, $\ln\left|u_n(z)\right|^2\sim n\cdot\dfrac{2x}{n}=2x$. D'où $\displaystyle\lim_{n\to+\infty}\ln\left|u_n(z)\right|^2=2x$ (même pour $x=0$) et $\displaystyle\lim_{n\to+\infty}\left|u_n(z)\right|=e^x$.
+
+Comme $1+\dfrac{z}{n}\xrightarrow[n\to+\infty]{}1$, la partie réelle de $1+\dfrac{z}{n}$ est strictement positive à partir d'un certain rang. On peut alors choisir un argument $\theta_n$ de $1+\dfrac{z}{n}$ dans $\left]-\dfrac{\pi}{2},\dfrac{\pi}{2}\right[$, et
+\[
+\tan\theta_n=\frac{y/n}{1+x/n}=\frac{y}{n+x}.
+\]
+D'où $\displaystyle\lim_{n\to+\infty}\tan\theta_n=0$ et donc $\theta_n=\arctan\left(\dfrac{y}{n+x}\right)\xrightarrow[n\to+\infty]{}0$. Donc, si $y\neq0$, $\tan\theta_n\sim\theta_n$ et $n\tan\theta_n\sim n\theta_n$. Or $\displaystyle\lim_{n\to+\infty}n\tan\theta_n=y$. Ainsi $n\theta_n$, qui est un argument de $u_n(z)$, tend vers $y$ (c'est évident si $y=0$). Finalement
+\[
+u_n(z)=\left|u_n(z)\right|\left(\cos n\theta_n+i\sin n\theta_n\right)\xrightarrow[n\to+\infty]{}e^x(\cos y+i\sin y)=e^z.
+\]
+}
+}

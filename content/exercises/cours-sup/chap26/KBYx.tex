@@ -1,0 +1,28 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 26.43, p. 1044
+\uuid{KBYx}
+\titre{Famille libre de fonctions et matrice d'évaluation inversible}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Applications}
+\theme{famille libre, fonctions, déterminant, récurrence}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.determinants.e, pcsi.determinants.d, ptsi.determinants.b, mpsi-mp2i.espaces-vectoriels.c, pcsi.espaces-vectoriels.c, ptsi.espaces-vectoriels.c}
+
+\contenu{
+\question{On considère un système $(f_1,\dots,f_n)$ de fonctions de $\mathbb{R}$ dans $\mathbb{R}$ qui est libre dans $\mathcal{F}(\mathbb{R},\mathbb{R})$. Montrer qu'il existe $n$ réels $(x_1,\dots,x_n)\in\mathbb{R}^n$ tels que la matrice $A=(f_i(x_j))\in\mathcal{M}_n(\mathbb{R})$ soit inversible.}
+\reponse{
+Par récurrence. Si $n=1$, le résultat est clair. Supposons la propriété vraie pour un système de $n-1$ fonctions. Puisque $(f_1,\dots,f_{n-1})$ est libre, d'après l'hypothèse de récurrence, il existe $n-1$ réels $(x_1,\dots,x_{n-1})$ tels que la matrice $A_{n-1}=(f_i(x_j))_{1\leqslant i,j\leqslant n-1}$ soit inversible. Par l'absurde, supposons que $\forall x\in\mathbb{R}$, la matrice
+\[
+A(x)=\begin{pmatrix}f_1(x_1)&\dots&f_1(x_{n-1})&f_1(x)\\\vdots&&\vdots&\vdots\\f_n(x_1)&\dots&f_n(x_{n-1})&f_n(x)\end{pmatrix}
+\]
+ne soit pas inversible. En développant $\det(A(x))$ par rapport à la dernière colonne, on trouve alors que
+\[
+\forall x\in\mathbb{R},\quad\Delta_{1n}f_1(x)+\cdots+\Delta_{nn}f_n(x)=0
+\]
+Mais comme $(f_1,\dots,f_n)$ est libre, on aurait en particulier $\Delta_{nn}=0$, mais $\Delta_{nn}=\det(A_{n-1})\neq0$ ce qui est absurde.
+}
+}

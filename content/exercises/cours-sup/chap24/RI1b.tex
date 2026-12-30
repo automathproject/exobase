@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.56, p. 914
+\uuid{RI1b}
+\titre{Deux plans supplémentaires de l'espace à quatre dimensions}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Somme directe}
+\theme{sous-espaces supplémentaires, formule de Grassmann, dimension}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d, mpsi-mp2i.dimension-finie.c, pcsi.dimension-finie.c, ptsi.dimension-finie.c}
+
+\contenu{
+\texte{Dans l'espace vectoriel $\mathbb{R}^4$, on considère les sous-espaces vectoriels
+\[
+F=\operatorname{Vect}((1,2,1,3),(2,0,0,1))\text{ et }G=\left\{(x,y,z,t)\in\mathbb{R}^4\mid2x+y+z=0,\ x=y\right\}
+\]
+}
+\begin{enumerate}
+\item \question{Déterminer les dimensions des sous-espaces vectoriels $F$ et $G$.}
+\reponse{
+Par définition, $S_1=(f_1,f_2)$, avec $f_1=(1,2,1,3)$ et $f_2=(2,0,0,1)$, est générateur de $F$. On vérifie que ce système est libre. C'est une base de $F$ et donc $\dim F=2$. Il faut déterminer un système générateur de $G$ :
+\[
+G=\left\{x(1,1,-3,0)+t(0,0,0,1)\mid(x,t)\in\mathbb{R}^2\right\}
+\]
+Donc $g_1=(1,1,-3,0)$ et $g_2=(0,0,0,1)$ forment un système générateur de $G$. On vérifie qu'il est libre. C'est donc une base de $G$ et $\dim G=2$.
+}
+\item \question{Montrer que $F\cap G=\{0\}$.}
+\reponse{
+Soit $u\in F\cap G$. Il existe $a,b\in\mathbb{R}$ tels que $u=af_1+bf_2=(a+2b,2a,a,3a+b)$. Comme $u\in G$, on a
+\[
+\begin{cases}2(a+2b)+2a+a=0\\a+2b=2a\end{cases}\quad\text{c'est-à-dire}\quad\begin{cases}5a+4b=0\\a=2b\end{cases}
+\]
+d'où $a=b=0$ et $u=0$. Donc $F\cap G=\{0\}$.
+}
+\item \question{En déduire que $\mathbb{R}^4=F\oplus G$.}
+\reponse{D'après la formule de Grassmann, puisque $\dim F+\dim G=\dim\mathbb{R}^4$ et que $F\cap G=\{0\}$, il vient que $\dim(F+G)=\dim\mathbb{R}^4$ et donc que $F+G=\mathbb{R}^4$. On peut alors écrire que $\mathbb{R}^4=F\oplus G$.}
+\end{enumerate}
+}

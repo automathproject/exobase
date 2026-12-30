@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.9, p. 776
+\uuid{PGXW}
+\titre{Trois équations différentielles polynomiales}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Définition, degré, produit}
+\theme{polynômes, dérivation, degré}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a, mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d}
+
+\contenu{
+\texte{Trouver tous les polynômes $P\in\mathbb{R}[X]$ vérifiant :}
+\begin{enumerate}
+\item \question{$P-XP'=X$.}
+\reponse{
+Soit $P\in\mathbb{R}[X]$. Supposons que $P-XP'=X$. Alors $P\neq0$. Notons $n=\deg P$. Comme $\deg\left(P-XP'\right)\leqslant n$, il faut que $n\geqslant1$. Mais si l'on cherche le coefficient de $X^n$ dans $P-XP'$, on trouve $(1-n)a_n$. Par conséquent, si $n=1$, $\deg\left(P-XP'\right)\leqslant0$ et ce n'est pas possible, et si $n\geqslant2$, $\deg\left(P-XP'\right)=n$, ce qui n'est pas possible non plus. Il n'existe donc aucun polynôme vérifiant la propriété.
+}
+
+\item \question{$P'^2=9P$.}
+\reponse{
+Le polynôme nul est solution de l'équation, et c'est la seule solution constante. Supposons que $P\in\mathbb{R}[X]$ soit une solution non constante. Alors $2\left(\deg P-1\right)=\deg P$ et donc $\deg P=2$. On a alors $P=aX^2+bX+c$ avec $a,b,c\in\mathbb{R}$, $a\neq0$, et l'équation s'écrit
+\[
+4a^2X^2+4abX+b^2=9aX^2+9bX+9c,
+\]
+ce qui équivaut à $a=\dfrac{9}{4}$ et $c=\dfrac{b^2}{9}$. En posant $\alpha=\dfrac{2b}{9}$, on obtient $P=\dfrac{9}{4}(X+\alpha)^2$. Les solutions sont donc le polynôme nul et les polynômes $\boxed{\dfrac{9}{4}(X+\alpha)^2}$, $\alpha\in\mathbb{R}$.
+}
+
+\item \question{$\left(X^2+4\right)P''=6P$.}
+\reponse{
+Le polynôme nul est solution de l'équation, c'est même le seul polynôme de degré $\leqslant1$ solution de l'équation. Supposons que $P\in\mathbb{R}[X]$ soit solution et de degré $n\geqslant2$. En raisonnant sur le monôme de degré $n$ dans $P$, on obtient : $n(n-1)=6$ ce qui donne $n=3$. On vérifie par ailleurs que les seuls polynômes de la forme $aX^3+bX^2+cX+d\in\mathbb{R}_3[X]$ solutions de l'équation sont ceux de la forme : $aX^3+4aX$ avec $a\in\mathbb{R}$.
+}
+\end{enumerate}
+}

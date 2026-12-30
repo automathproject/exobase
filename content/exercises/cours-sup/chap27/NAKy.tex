@@ -1,0 +1,49 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.13, p. 1071
+\uuid{NAKy}
+\titre{Endomorphismes conservant l'orthogonalité}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Endomorphisme particulier}
+\sousChapitre{Endomorphisme orthogonal}
+\theme{similitude, orthogonalité, norme, identité de polarisation}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.espaces-prehilbertiens.b, mpsi-mp2i.espaces-prehilbertiens.c, pcsi.espaces-prehilbertiens.b, pcsi.espaces-prehilbertiens.c}
+
+\contenu{
+\texte{Soit $E$ un espace euclidien.}
+\begin{enumerate}
+\item \question{Soit $f\in\mathcal{L}(E)$, non nul, tel que
+\[
+\forall(x,y)\in E^2,\quad(x\mid y)=0\Longrightarrow(f(x)\mid f(y))=0
+\]
+Montrer qu'il existe $\alpha>0$ tel que
+\[
+\forall x,y\in E,\quad(f(x)\mid f(y))=\alpha(x\mid y)
+\]
+}
+\reponse{
+Soit $u$ et $v$ deux vecteurs unitaires. On a $(u+v\mid u-v)=\left\|u\right\|^2-\left\|v\right\|^2=0$. On en déduit que $(f(u+v)\mid f(u-v))=0$ et donc $\left\|f(u)\right\|^2=\left\|f(v)\right\|^2$. Donc tous les vecteurs unitaires $u$ ont des images qui ont la même norme. Appelons $\beta$ cette norme commune. Soit $x\neq0$, on pose $u=\dfrac{x}{\left\|x\right\|}$, on a $\left\|u\right\|=1$, donc $\beta=\left\|f(u)\right\|=\dfrac{1}{\left\|x\right\|}\left\|f(x)\right\|$. D'où $\left\|f(x)\right\|=\beta\left\|x\right\|$, égalité qui reste vraie pour $x=0$. Comme $f$ est non nul, $\beta>0$. Avec la formule de polarisation, on en déduit que
+\[
+\begin{aligned}
+(f(x)\mid f(y))&=\frac12\left(\left\|f(x+y)\right\|^2-\left\|f(x)\right\|^2-\left\|f(y)\right\|^2\right)\\
+&=\frac12\left(\beta^2\left\|x+y\right\|^2-\beta^2\left\|x\right\|^2-\beta^2\left\|y\right\|^2\right)=\beta^2(x\mid y).
+\end{aligned}
+\]
+D'où le résultat en prenant $\alpha=\beta^2$.
+}
+\item \question{Si $f\in\mathrm{GL}(E)$ vérifie :
+\[
+\forall(x,y)\in E^2\text{ non nuls},\quad\frac{(f(x)\mid f(y))}{\left\|f(x)\right\|\,\left\|f(y)\right\|}=\frac{(x\mid y)}{\left\|x\right\|\,\left\|y\right\|}
+\]
+montrer qu'il existe $\alpha>0$ tel que :
+\[
+\forall x\in E,\quad\left\|f(x)\right\|=\alpha\left\|x\right\|
+\]
+}
+\reponse{Si $(x\mid y)=0$, on a $(f(x)\mid f(y))=0$ (par hypothèse si $x$ et $y$ sont non nuls, et c'est évident sinon). La première question s'applique donc, et on a vu que $\left\|f(x)\right\|=\beta\left\|x\right\|$ pour tout $x\in E$, avec $\beta>0$. Il suffit de prendre $\alpha=\beta$.}
+\end{enumerate}
+}

@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 28.1, p. 1135
+\uuid{aKpG}
+\titre{Caractérisation des sous-espaces affines par les droites}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie affine dans le plan et dans l'espace}
+\sousChapitre{Sous-espaces affines}
+\theme{sous-espace affine, droite, milieu, parallélogramme}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.sous-espaces-affines}
+
+\contenu{
+\question{On considère une partie non vide $\mathcal{F}$ d'un espace affine réel $\mathcal{E}$ de dimension finie. Montrer que $\mathcal{F}$ est un sous-espace affine de $\mathcal{E}$ si et seulement si pour tous points distincts $A,B\in\mathcal{F}$, la droite $(AB)$ est incluse dans $\mathcal{F}$.}
+\reponse{
+\begin{itemize}
+\item $\boxed{\Rightarrow}$ Supposons que $\mathcal{F}$ est un sous-espace affine de $\mathcal{E}$ de direction $F$. Soient $A,B$ deux points distincts de $\mathcal{F}$ et $M$ un point de $(AB)$. Alors il existe $\alpha\in\mathbb{R}$ tel que $\overrightarrow{AM}=\alpha\overrightarrow{AB}$. Mais alors $M=A+\alpha\overrightarrow{AB}\in\mathcal{F}$ car $\overrightarrow{AB}\in F$. Donc $(AB)\subset\mathcal{F}$.
+\item $\boxed{\Leftarrow}$ Supposons que pour tout couple $(A,B)$ de points distincts de $\mathcal{F}$, on a $(AB)\subset\mathcal{F}$. Montrons que $\mathcal{F}$ est un sous-espace affine de $\mathcal{E}$. Soit $A\in\mathcal{F}$ et $F=\left\{\overrightarrow{AM}\mid M\in\mathcal{F}\right\}$. Il faut montrer que $F$ est un sous-espace vectoriel. Soient $\overrightarrow{u}=\overrightarrow{AM}$, $\overrightarrow{v}=\overrightarrow{AN}\in F$ et $\alpha\in\mathbb{R}$.
+
+Soit $P\in\mathcal{E}$ tel que $P=A+\alpha\overrightarrow{u}$. Si $M\neq A$, $P$ est élément de la droite $(AM)$ et, comme cette droite est incluse dans $\mathcal{F}$, $P\in\mathcal{F}$. Si $M=A$, $P=A\in\mathcal{F}$. Donc $\alpha\overrightarrow{u}\in F$.
+
+Soit $Q\in\mathcal{E}$ tel que $Q=A+\overrightarrow{u}+\overrightarrow{v}$. Le milieu $I$ de $[MN]$ est élément de $\mathcal{F}$ : c'est clair si $M=N$ et, sinon, $(MN)\subset\mathcal{F}$. Mais comme $AMQN$ est un parallélogramme (éventuellement aplati), $I$ est aussi le milieu de $[AQ]$. Donc $Q\in(AI)$ si $I\neq A$, et $Q=A$ sinon. On a bien $Q\in\mathcal{F}$, ce qui prouve que $\overrightarrow{u}+\overrightarrow{v}\in F$.
+
+Alors $F$ est bien un sous-espace vectoriel et $\mathcal{F}$ est un sous-espace affine de $\mathcal{E}$.
+\end{itemize}
+}
+}

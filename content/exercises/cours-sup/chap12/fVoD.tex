@@ -1,0 +1,39 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.45, p. 499
+\uuid{fVoD}
+\titre{Formule des trapèzes par le théorème de Rolle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Théorème de Rolle et accroissements finis}
+\theme{théorème de Rolle, fonction auxiliaire, dérivée troisième}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c}
+
+\contenu{
+\question{
+Soit $f\in\mathcal{C}^3\left([a,b]\right)$. Montrer qu'il existe $c\in\left]a,b\right[$ tel que :
+\[
+f(b)-f(a)=\frac{b-a}{2}\left[f'(a)+f'(b)\right]-\frac{(b-a)^3}{12}f^{(3)}(c).
+\]
+}
+\reponse{
+Considérons la fonction auxiliaire
+\[
+\varphi(t)=f(t)-f(a)-\frac{t-a}{2}\left[f'(a)+f'(t)\right]+\frac{(t-a)^3}{12}K
+\]
+définie pour tout $t\in[a,b]$ où $K$ est une constante choisie en sorte que $\varphi(b)=0$. La fonction $\varphi$ s'annule aussi en $a$, est dérivable sur $[a,b]$ par opérations sur les
+fonctions dérivables. On applique alors le théorème de Rolle. Il existe $c'\in\left]a,b\right[$ tel que $\varphi'(c')=0$. Par ailleurs, pour tout $t\in[a,b]$, on a :
+\[
+\varphi'(t)=\frac{1}{2}\left(f'(t)-f'(a)\right)-\frac{t-a}{2}f''(t)+\frac{(t-a)^2}{4}K.
+\]
+On remarque que $\varphi'$ s'annule aussi en $a$ et qu'elle est dérivable sur $[a,c']$. On applique alors une nouvelle fois le théorème de Rolle. Il existe $c\in\left]a,c'\right[$ tel que
+$\varphi''(c)=0$. Mais pour tout $t\in[a,b]$,
+\[
+\varphi''(t)=\frac{t-a}{2}\left(K-f^{(3)}(t)\right).
+\]
+Comme $\varphi''(c)=0$ et $c\neq a$, il vient que $K=f^{(3)}(c)$ et l'égalité est prouvée.
+}
+}

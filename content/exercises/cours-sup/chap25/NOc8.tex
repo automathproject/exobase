@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.38, p. 982
+\uuid{NOc8}
+\titre{Inverse d'une matrice triangulaire à deux diagonales}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Inverse, méthode de Gauss}
+\theme{matrice triangulaire, matrice inversible, changement de base}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.b, mpsi-mp2i.calcul-matriciel-systemes.e, pcsi.calcul-matriciel-systemes-lineaires.b, pcsi.calcul-matriciel-systemes-lineaires.d, ptsi.calcul-matriciel-systemes-lineaires.b, ptsi.calcul-matriciel-systemes-lineaires.d, mpsi-mp2i.matrices-applications-lineaires.a, pcsi.matrices-applications-lineaires.a, ptsi.matrices-applications-lineaires.a}
+
+\contenu{
+\question{Déterminer l'inverse de la matrice carrée $A=\begin{pmatrix}1&&&(0)\\a&\ddots&&\\&\ddots&\ddots&\\(0)&&a&1\end{pmatrix}$}
+\reponse{
+Soit $e=(e_1,\dots,e_n)$ une base de $\mathbb{K}^n$ et $f=(f_1,\dots,f_n)$ la famille de vecteurs de $\mathbb{K}^n$ admettant $A$ comme matrice dans la base $e$. On a donc :
+\[
+f_1=e_1+ae_2,\ f_2=e_2+ae_3,\ \dots,\ f_{n-2}=e_{n-2}+ae_{n-1},\ f_{n-1}=e_{n-1}+ae_n,\ f_n=e_n.
+\]
+On en déduit que :
+\[
+\begin{aligned}
+e_n&=f_n\\
+e_{n-1}&=f_{n-1}-af_n\\
+e_{n-2}&=f_{n-2}-af_{n-1}+a^2f_n\\
+&\ \,\vdots\\
+e_2&=f_2-af_3+a^2f_4-a^3f_5+\dots+(-1)^{n-2}a^{n-2}f_n\\
+e_1&=f_1-af_2+a^2f_3-a^3f_4+\dots+(-1)^{n-1}a^{n-1}f_n
+\end{aligned}
+\]
+donc $f$ est une base de $\mathbb{K}^n$, $A$ est inversible et
+\[
+A^{-1}=\operatorname{Mat}_f(e)=\begin{pmatrix}1&0&\dots&\dots&0\\-a&1&\ddots&&\vdots\\a^2&-a&\ddots&\ddots&\vdots\\\vdots&\ddots&\ddots&1&0\\(-1)^{n-1}a^{n-1}&\dots&a^2&-a&1\end{pmatrix}
+\]
+}
+}

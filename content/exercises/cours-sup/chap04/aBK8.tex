@@ -1,0 +1,48 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 4.25, p. 190
+\uuid{aBK8}
+\titre{Étude de la fonction arccos((1−x²)/(1+x²)) − 2 arctan x}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonctions circulaires et hyperboliques inverses}
+\sousChapitre{Fonctions circulaires inverses}
+\theme{étude de fonction, arccosinus, arctangente, dérivation, trigonométrie}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.a, pcsi.techniques-calcul-fonctions.b, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.c, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d}
+
+\contenu{
+\question{
+Étudier la fonction
+\[
+f(x)=\arccos\frac{1-x^2}{1+x^2}-2\arctan x
+\]
+}
+\reponse{
+\begin{enumerate}
+\item Puisque $\arccos$ est définie sur $[-1,1]$, il faut que $\left|\dfrac{1-x^2}{1+x^2}\right|\leqslant1$, ce qui est
+toujours vérifié car $\forall x\in\mathbb{R}$, $1-x^2\leqslant1+x^2$ et $1-x^2\geqslant-(1+x^2)$. Donc
+$\boxed{D_f=\mathbb{R}}$. Il n'y a pas de parité.
+\item Puisque $\arccos$ est dérivable sur $\left]-1,1\right[$ et que
+$\left|\dfrac{1-x^2}{1+x^2}\right|=1\Longleftrightarrow x=0$, $f$ est dérivable sur $I_1=\left]-\infty,0\right[$ et sur
+$I_2=\left]0,+\infty\right[$ comme composée de fonctions dérivables. Et $\forall x\in I_1\cup I_2$ :
+\[
+f'(x)=\frac{-1}{\sqrt{1-\dfrac{(1-x^2)^2}{(1+x^2)^2}}}\,\frac{-2}{(1+x^2)^2}(2x)-\frac{2}{1+x^2}=\frac{2\operatorname{sg}(x)}{1+x^2}-\frac{2}{1+x^2}
+\]
+où $\operatorname{sg}(x)$ désigne le signe de $x$. Par conséquent, puisque $f'=0$ sur $I_2$, $\exists C_2\in\mathbb{R}$, tel que
+$\forall x\in I_2$, $f(x)=C_2$ et en faisant $x\to+\infty$, $C_2=0$. Sur $I_1$, $f'(x)=-\dfrac{4}{1+x^2}$ et donc
+$\exists C_1\in\mathbb{R}$, tel que $\forall x\in I_1$, $f(x)=-4\arctan x+C_1$. En faisant $x\to-\infty$, on trouve que
+$C_1=0$.
+\item Montrons par la trigonométrie que
+\[
+\forall x\geqslant0,\quad\arccos\left(\frac{1-x^2}{1+x^2}\right)=2\arctan x
+\]
+Soit $x\geqslant0$. Il existe un unique $\theta\in\left[0,\pi\right[$ tel que $x=\tan(\theta/2)$. Alors $2\arctan x=\theta$ et
+\[
+\arccos\left(\frac{1-x^2}{1+x^2}\right)=\arccos(\cos\theta)=\theta\quad(\theta\in[0,\pi])
+\]
+\end{enumerate}
+}
+}

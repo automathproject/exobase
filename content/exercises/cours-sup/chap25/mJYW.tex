@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.53, p. 988
+\uuid{mJYW}
+\titre{Puissances d'une matrice triangulaire et d'une matrice circulante}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{puissances d'une matrice, matrice circulante, formule du binôme, racines cubiques de l'unité}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.a, mpsi-mp2i.calcul-matriciel-systemes.e, pcsi.calcul-matriciel-systemes-lineaires.a, pcsi.calcul-matriciel-systemes-lineaires.d, ptsi.calcul-matriciel-systemes-lineaires.a, ptsi.calcul-matriciel-systemes-lineaires.d, mpsi-mp2i.nombres-complexes.f, pcsi.nombres-complexes.f, ptsi.nombres-complexes.f}
+
+\contenu{
+\question{Soient les matrices $A=\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}$, $B=\begin{pmatrix}a&b&0\\0&a&b\\b&0&a\end{pmatrix}$. Calculer les puissances des matrices $A$, $B$.}
+\reponse{
+Écrire $A=I+J$ avec $J=\begin{pmatrix}0&1&1\\0&0&1\\0&0&0\end{pmatrix}$. On calcule $J^2=\begin{pmatrix}0&0&1\\0&0&0\\0&0&0\end{pmatrix}$ et $J^3=0$. En appliquant le binôme, $A^n=I+nJ+\dfrac{n(n-1)}{2}J^2$.
+
+On écrit $B=aI+bP$ avec $P=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}$. Alors $P^2=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}$ et $P^3=I$. En appliquant le binôme, $B^n=\alpha I+\beta P+\gamma P^2$ avec
+\[
+\alpha=\sum_{\substack{0\leqslant k\leqslant n\\k\equiv0\,[3]}}\binom{n}{k}a^{n-k}b^k,\quad\beta=\sum_{\substack{0\leqslant k\leqslant n\\k\equiv1\,[3]}}\binom{n}{k}a^{n-k}b^k\quad\text{et}\quad\gamma=\sum_{\substack{0\leqslant k\leqslant n\\k\equiv2\,[3]}}\binom{n}{k}a^{n-k}b^k.
+\]
+Pour calculer ces trois sommes, on développe $(a+b)^n$, $(a+jb)^n$ et $(a+j^2b)^n$, où $j=e^{\frac{2i\pi}{3}}$ :
+\[
+\begin{cases}\alpha+\beta+\gamma=(a+b)^n\\\alpha+j\beta+j^2\gamma=(a+jb)^n\\\alpha+j^2\beta+j\gamma=(a+j^2b)^n\end{cases}\quad\text{d'où}\quad\begin{cases}\alpha=\frac13\left((a+b)^n+(a+jb)^n+(a+j^2b)^n\right)\\\beta=\frac13\left((a+b)^n+j^2(a+jb)^n+j(a+j^2b)^n\right)\\\gamma=\frac13\left((a+b)^n+j(a+jb)^n+j^2(a+j^2b)^n\right)\end{cases}
+\]
+}
+}

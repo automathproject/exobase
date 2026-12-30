@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.22, p. 550
+\uuid{Nibn}
+\titre{Intégrales dépendant de paramètres par changement de variable}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Changement de variables}
+\theme{changement de variable, intégrale, paramètre}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\question{
+Soit $a,b\in\mathbb{R}_+^*$ et $n\in\mathbb{N}$. Calculer à l'aide de changements de variables, les intégrales
+\[
+I_1=\int_0^a\frac{\mathrm{d}x}{\sqrt{a^2-x^2}},\quad I_2=\int_0^a\frac{\mathrm{d}x}{a^2+x^2},\quad I_3=\int_a^b(x-a)^n\,\mathrm{d}x
+\]
+}
+\reponse{
+Pour les deux premières intégrales, on effectue le changement de variable $\begin{cases}u=x/a\\\mathrm{d}u=\mathrm{d}x/a\end{cases}$. On obtient alors :
+\[
+I_1=\int_0^a\frac{\mathrm{d}x}{\sqrt{a^2-x^2}}=\int_0^1\frac{a\,\mathrm{d}u}{\sqrt{a^2-a^2u^2}}=\int_0^1\frac{\mathrm{d}u}{\sqrt{1-u^2}}=\arcsin1=\boxed{\frac{\pi}{2}}
+\]
+(la fonction n'étant pas définie en $a$, il s'agit de la limite, lorsque $X\to a^-$, des intégrales sur $[0,X]$)
+\[
+I_2=\int_0^a\frac{\mathrm{d}x}{a^2+x^2}=\int_0^1\frac{a\,\mathrm{d}u}{a^2+a^2u^2}=\frac{1}{a}\int_0^1\frac{\mathrm{d}u}{1+u^2}=\frac{\arctan1}{a}=\boxed{\frac{\pi}{4a}}
+\]
+Pour la troisième, on pose $\begin{cases}u=x-a\\\mathrm{d}u=\mathrm{d}x\end{cases}$ :
+\[
+I_3=\int_a^b(x-a)^n\,\mathrm{d}x=\int_0^{b-a}u^n\,\mathrm{d}u=\boxed{\frac{(b-a)^{n+1}}{n+1}}.
+\]
+}
+}

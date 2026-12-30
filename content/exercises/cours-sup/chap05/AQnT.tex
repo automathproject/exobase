@@ -1,0 +1,39 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 5.18, p. 222
+\uuid{AQnT}
+\titre{Changement de fonction inconnue z = y/(1+x²)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Résolution d'équation différentielle du deuxième ordre}
+\theme{équation différentielle linéaire du second ordre, changement de fonction inconnue}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.c, pcsi.techniques-calcul-primitives.c, ptsi.techniques-calcul-primitives.c}
+
+\contenu{
+\question{
+Résoudre sur $\mathbb{R}$ l'équation différentielle :
+\[
+(E)\quad-\left(x^4+2x^2+1\right)y''+4x\left(x^2+1\right)y'+\left(x^4-4x^2+3\right)y=0
+\]
+en introduisant la fonction $z(x)=\dfrac{y(x)}{1+x^2}$.
+}
+\reponse{
+Supposons qu'il existe une solution $y$ de $(E)$. Considérons pour tout $x\in\mathbb{R}$ la fonction donnée par
+$z(x)=\dfrac{y(x)}{1+x^2}$. Comme :
+\[
+y(x)=\left(1+x^2\right)z(x),\quad y'(x)=\left(1+x^2\right)z'(x)+2xz(x)\quad\text{et}\quad y''(x)=\left(1+x^2\right)z''(x)+4xz'(x)+2z(x),
+\]
+en remplaçant dans $(E)$, on trouve que la fonction $z$ est alors solution de l'équation du second ordre à coefficients
+constants : $z''-z=0$. Les solutions de cette équation différentielle sont les fonctions :
+$\varphi_{\alpha,\beta}:\left\{\begin{array}{ccc}\mathbb{R} & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \alpha e^x+\beta e^{-x}\end{array}\right.$ où $\alpha,\beta\in\mathbb{R}$. Par conséquent $y$
+est de la forme :
+\[
+\boxed{\psi_{\alpha,\beta}:\left\{\begin{array}{ccc}\mathbb{R} & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \left(\alpha e^x+\beta e^{-x}\right)\left(1+x^2\right)\end{array}\right.}
+\]
+avec $\alpha,\beta\in\mathbb{R}$. On vérifie réciproquement que toute fonction de cette forme est solution de $(E)$.
+}
+}

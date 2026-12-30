@@ -1,0 +1,57 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.55, p. 734
+\uuid{fFQu}
+\titre{Anneau dans lequel (xy)² = x²y²}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Anneau}
+\theme{anneau commutatif, calcul dans un anneau}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.structures-algebriques.c}
+
+\contenu{
+\texte{Soit $(A,+,\times)$ un anneau tel que
+\[
+\forall(x,y)\in A^2,\quad(xy)^2=x^2y^2
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $\forall(x,y)\in A^2$, $xyx=x^2y=yx^2$.}
+\reponse{
+Soit $(x,y)\in A^2$. En utilisant la propriété de l'énoncé avec $x$ et $(1+y)$, on trouve que
+\[
+\begin{aligned}
+\left[x(1+y)\right]^2&=x^2(1+y)^2\\
+x^2+x^2y+xyx+(xy)^2&=x^2+2x^2y+x^2y^2\\
+xyx&=x^2y
+\end{aligned}
+\]
+(car $(xy)^2=x^2y^2$). De même, en utilisant la propriété avec $(1+y)$ et $x$ on démontre que $xyx=yx^2$.
+}
+
+\item \question{En déduire que $A$ est un anneau commutatif.}
+\reponse{
+Soit $(x,y)\in A^2$. En utilisant la question 1 avec $(1+x)$ et $y$, on trouve que
+\[
+\begin{aligned}
+(1+x)^2y&=y(1+x)^2\\
+y+2xy+x^2y&=y+2yx+yx^2\\
+2xy&=2yx
+\end{aligned}
+\]
+Ce qui ne suffit pas à conclure que $xy=yx$ ! (Penser à l'anneau $\mathbb{Z}/2\mathbb{Z}$, dans lequel $2.1_A=0_A$.) Mais avec la même idée, développons $(1+x)^3y$. Comme $x^3y=x\left(x^2y\right)=x\left(yx^2\right)=(xyx)x=\left(yx^2\right)x=yx^3$, on a de même
+\[
+\begin{aligned}
+(1+x)^3y&=y(1+x)^3\\
+y+3xy+3x^2y+x^3y&=y+3yx+3yx^2+yx^3\\
+3xy&=3yx
+\end{aligned}
+\]
+Donc $3xy-2xy=3yx-2yx$ et par conséquent, $xy=yx$.
+}
+\end{enumerate}
+}

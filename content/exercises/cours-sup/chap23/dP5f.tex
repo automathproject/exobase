@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.13, p. 855
+\uuid{dP5f}
+\titre{Somme avec un sous-espace fixé}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Définition, sous-espace}
+\theme{sous-espace vectoriel, somme, injection, surjection}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.espaces-vectoriels.b, mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.b, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.b, ptsi.espaces-vectoriels.d, mpsi-mp2i.raisonnement-vocabulaire-ensembliste.c, pcsi.raisonnement-vocabulaire-ensembliste.c, ptsi.raisonnement-vocabulaire-ensembliste.c}
+
+\contenu{
+\texte{On considère un $\mathbb{K}$-espace vectoriel $E$, et l'on note $\mathcal{V}(E)$ l'ensemble de tous les sous-espaces vectoriels de $E$. On se donne un sous-espace vectoriel $V\in\mathcal{V}(E)$ et l'on définit l'application
+\[
+\varphi_V:\left\{\begin{array}{ccc}\mathcal{V}(E) & \longrightarrow & \mathcal{V}(E)\\ X & \longmapsto & X+V\end{array}\right.
+\]
+}
+\question{Montrer que
+\[
+(i)\ \ \varphi_V\text{ injective}\Longleftrightarrow(ii)\ \ \varphi_V\text{ surjective}\Longleftrightarrow(iii)\ \ V=\{0_E\}
+\]
+}
+\reponse{
+\begin{itemize}
+\item $(iii)\Longrightarrow(i)$ et $(iii)\Longrightarrow(ii)$ sont claires puisque si $V=\{0_E\}$, $\varphi_V=\mathrm{id}_{\mathcal{V}(E)}$.
+\item $(i)\Longrightarrow(iii)$ : par l'absurde, si $V\neq\{0_E\}$, il existe $v\in V$ tel que $v\neq0_E$. En prenant $X_1=\{0_E\}$ et $X_2=\operatorname{Vect}(v)$, on aboutit à une contradiction car $\varphi_V(X_1)=V=\varphi_V(X_2)$.
+\item $(ii)\Longrightarrow(iii)$ : par l'absurde, si $V\neq\{0_E\}$, il existe $v\in V$ avec $v\neq0_E$. En posant $Y=\{0_E\}$, on ne lui trouve pas d'antécédent par $\varphi_V$, puisque $X+V$ contient toujours $v$.
+\end{itemize}
+}
+}

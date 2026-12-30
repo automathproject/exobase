@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.9, p. 606
+\uuid{io82}
+\titre{Développement limité de (sin x/x) puissance 3/x²}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Calculs}
+\theme{développement limité, forme exponentielle}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b}
+
+\contenu{
+\texte{Trouver le développement limité à l'ordre $2$ en $0$ de la fonction définie par}
+\question{
+\[
+\left(\frac{\sin x}{x}\right)^{3/x^2}
+\]
+}
+\reponse{
+Écrivons la fonction sous forme exponentielle et utilisons les développements limités classiques :
+\[
+\begin{aligned}
+\left(\frac{\sin x}{x}\right)^{3/x^2}&=\exp\left(\frac{3}{x^2}\ln\left(\frac{\sin x}{x}\right)\right)\\
+&=\exp\left(\frac{3}{x^2}\ln\left(1-\frac{1}{6}x^2+\frac{1}{120}x^4+\underset{x\to0}{o}\left(x^4\right)\right)\right)\\
+&=\exp\left(\frac{3}{x^2}\left(-\frac{1}{6}x^2-\frac{1}{180}x^4+\underset{x\to0}{o}\left(x^4\right)\right)\right)\\
+&=\exp\left(-\frac{1}{2}-\frac{1}{60}x^2+\underset{x\to0}{o}\left(x^2\right)\right)\\
+&=e^{-1/2}\exp\left(-\frac{1}{60}x^2+\underset{x\to0}{o}\left(x^2\right)\right)\\
+&=e^{-1/2}\left(1-\frac{1}{60}x^2+\underset{x\to0}{o}\left(x^2\right)\right)\\
+&=\boxed{\frac{1}{\sqrt{e}}-\frac{1}{60\sqrt{e}}x^2+\underset{x\to0}{o}\left(x^2\right)}
+\end{aligned}
+\]
+}
+}

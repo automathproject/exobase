@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.62, p. 561
+\uuid{7jOH}
+\titre{Fonctions dont les intégrales du carré, du cube et de la puissance quatrième sont égales}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{intégrale, inégalité de Cauchy-Schwarz, cas d'égalité, théorème des valeurs intermédiaires}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\question{
+Soient $a,b\in\mathbb{R}$ tels que $a<b$. Déterminer les fonctions $f:[a,b]\to\mathbb{R}$ continues vérifiant
+\[
+\int_a^bf^2(x)\,\mathrm{d}x=\int_a^bf^3(x)\,\mathrm{d}x=\int_a^bf^4(x)\,\mathrm{d}x
+\]
+}
+\reponse{
+Soit une telle fonction $f$. Utilisons l'inégalité de Cauchy-Schwarz :
+\[
+\left|\int_a^bf^3(x)\,\mathrm{d}x\right|=\left|\int_a^bf(x)f^2(x)\,\mathrm{d}x\right|\leqslant\left(\int_a^bf^2(x)\,\mathrm{d}x\right)^{1/2}\left(\int_a^bf^4(x)\,\mathrm{d}x\right)^{1/2}
+\]
+En notant $I=\displaystyle\int_a^bf^2(x)\,\mathrm{d}x=\int_a^bf^3(x)\,\mathrm{d}x=\int_a^bf^4(x)\,\mathrm{d}x$, on trouve donc le cas d'égalité de Cauchy-Schwarz : $I=\sqrt{I}\sqrt{I}$. Si $f$ n'est pas nulle, on sait alors
+qu'il existe une constante $\lambda\in\mathbb{R}$ telle que $f^2=\lambda f$. Donc $\forall x\in[a,b]$, $f(x)=0$ ou bien $f(x)=\lambda$. Supposons qu'il existe $x_0\in[a,b]$ tel que
+$f(x_0)=0$ et qu'il existe $x_1\in[a,b]$ tel que $f(x_1)=\lambda$. Si $\lambda\neq0$, d'après le théorème des valeurs intermédiaires, il devrait exister $c$ entre $x_0$ et $x_1$ tel que
+$f(c)=\lambda/2$, ce qui est impossible. Par conséquent, la fonction $f$ est constante sur $[a,b]$. On voit que cette constante vaut $0$ ou $1$. La réciproque est immédiate.
+}
+}

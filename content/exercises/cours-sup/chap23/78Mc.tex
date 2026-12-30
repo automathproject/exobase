@@ -1,0 +1,43 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.66, p. 869
+\uuid{78Mc}
+\titre{Noyau et image du carré d'un endomorphisme}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, noyau, image, endomorphisme nilpotent}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b, mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d}
+
+\contenu{
+\texte{Soient $E$ un $\mathbb{K}$-espace vectoriel et $u$ un endomorphisme de $E$.}
+\begin{enumerate}
+\item \texte{On suppose dans cette question que $u^2=0$.}
+\begin{enumerate}
+\item \question{Montrer que $\operatorname{Im} u\subset\operatorname{Ker} u$.}
+\reponse{Soit $y\in\operatorname{Im} u$. Il existe donc $x\in E$ tel que $u(x)=y$. Par conséquent : $u(y)=u\circ u(x)=0$. Donc $y\in\operatorname{Ker} u$.}
+\item \question{Montrer que $\mathrm{id}_E+u$ est un automorphisme de $E$.}
+\reponse{On a $(\mathrm{id}+u)\circ(\mathrm{id}-u)=(\mathrm{id}-u)\circ(\mathrm{id}+u)=\mathrm{id}$ donc $\mathrm{id}+u$ est bijective d'inverse $\mathrm{id}-u$. $\mathrm{id}+u$ est donc un automorphisme de $E$.}
+\end{enumerate}
+\item \texte{On revient au cas général.}
+\begin{enumerate}
+\item \question{Montrer que : $\operatorname{Im} u\cap\operatorname{Ker} u=\{0\}\Longleftrightarrow\operatorname{Ker} u^2=\operatorname{Ker} u$.}
+\reponse{
+\begin{itemize}
+\item $\boxed{\Rightarrow}$ Supposons que $\operatorname{Im} u\cap\operatorname{Ker} u=\{0\}$. Si $x\in\operatorname{Ker} u$ alors naturellement $x\in\operatorname{Ker} u^2$. Réciproquement, si $x\in\operatorname{Ker} u^2$ alors $u(x)\in\operatorname{Im} u$ et $u(u(x))=0$. Donc, par application de l'hypothèse $u(x)=0$, donc $x\in\operatorname{Ker} u$.
+\item $\boxed{\Leftarrow}$ Si on a : $\operatorname{Ker} u^2=\operatorname{Ker} u$ et si $y\in\operatorname{Im} u\cap\operatorname{Ker} u$ alors il existe $x\in E$ tel que $y=u(x)$ et $u(y)=u(u(x))=0$. Donc $x\in\operatorname{Ker} u^2=\operatorname{Ker} u$ et $y=u(x)=0$.
+\end{itemize}
+}
+\item \question{Montrer que : $\operatorname{Ker} u+\operatorname{Im} u=E\Longleftrightarrow\operatorname{Im} u^2=\operatorname{Im} u$.}
+\reponse{
+\begin{itemize}
+\item $\boxed{\Rightarrow}$ Supposons que $\operatorname{Ker} u+\operatorname{Im} u=E$. Soit $y\in\operatorname{Im} u$. Alors il existe $x\in E$ tel que $u(x)=y$. Appliquant l'hypothèse, il existe $(x_1,x_2)\in\operatorname{Ker} u\times\operatorname{Im} u$ tel que $x=x_1+x_2$. On a alors $y=u(x)=u(x_2)$. Comme $x_2\in\operatorname{Im} u$, on a : $y\in\operatorname{Im} u^2$. Réciproquement, si $y\in\operatorname{Im} u^2$ alors évidemment, $y\in\operatorname{Im} u$.
+\item $\boxed{\Leftarrow}$ Supposons maintenant que : $\operatorname{Im} u^2=\operatorname{Im} u$. Si $y\in E$ il existe $x\in E$ tel que $u(y)=u(u(x))$. Comme $u(y-u(x))=u(y)-u^2(x)=u(y)-u(y)=0$, $y-u(x)\in\operatorname{Ker} u$ et on peut décomposer $y$ en la somme d'un vecteur de $\operatorname{Ker} u$ et d'un vecteur de $\operatorname{Im} u$ : $y=(y-u(x))+u(x)$. Donc $\operatorname{Ker} u+\operatorname{Im} u=E$.
+\end{itemize}
+}
+\end{enumerate}
+\end{enumerate}
+}

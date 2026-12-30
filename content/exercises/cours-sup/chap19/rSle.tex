@@ -1,0 +1,139 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 19.58, p. 755
+\uuid{rSle}
+\titre{Un anneau de nombres quadratiques et l'approximation de racine de 7}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Anneau}
+\theme{anneau, éléments inversibles, équation de Pell-Fermat, approximation rationnelle}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.structures-algebriques.c}
+
+\contenu{
+\begin{enumerate}
+\item \question{On rappelle que tout sous-groupe de $(\mathbb{R},+)$ est soit de la forme $a\mathbb{Z}$ où $a\in\mathbb{R}_+$, soit dense dans $\mathbb{R}$. Soit $H$ un sous-groupe de $\left(\mathbb{R}_+^*,\times\right)$. Démontrer que
+\begin{itemize}
+\item soit il existe $a\geqslant1$ tel que $H=\left\{a^n,\ n\in\mathbb{Z}\right\}$ ;
+\item soit, pour tout $(\alpha,\beta)\in\mathbb{R}_+^2$ avec $\alpha<\beta$, $\left]\alpha,\beta\right[\cap H\neq\varnothing$.
+\end{itemize}
+(On pourra utiliser le logarithme.)}
+\reponse{
+On considère l'image $G$ de $H$ par le logarithme. On vérifie que $G$ est un sous-groupe de $(\mathbb{R},+)$.
+\begin{itemize}
+\item Supposons que $G$ soit de la forme $m\mathbb{Z}$, $m\in\mathbb{R}_+$. En posant $a=e^m$, on a bien $a\geqslant1$ et $H=\left\{a^n,\ n\in\mathbb{Z}\right\}$.
+\item Sinon, $G$ est dense dans $\mathbb{R}$. Soit $0<\alpha<\beta$ (si $\alpha=0$, on remplace $\alpha$ par $\beta/2$). On peut donc trouver un élément $x$ de $G$ dans $\left]\ln\alpha,\ln\beta\right[$, et $e^x$ appartient à la fois à $H$ et à $\left]\alpha,\beta\right[$.
+\end{itemize}
+}
+\item \texte{Dans toute la suite, $\mathcal{A}=\left\{a+b\sqrt{7}\mid(a,b)\in\mathbb{Z}^2\right\}$. On admet que $\sqrt{7}\notin\mathbb{Q}$.}
+\begin{enumerate}
+\item \question{Démontrer que pour tout $x\in\mathcal{A}$, il existe un unique couple $(a,b)\in\mathbb{Z}^2$ tel que $x=a+b\sqrt{7}$.}
+\reponse{Supposons $a+b\sqrt{7}=a'+b'\sqrt{7}$, soit $a-a'=(b'-b)\sqrt{7}$. On a $b'-b=0$, sinon on aurait $\sqrt{7}=\dfrac{a-a'}{b'-b}\in\mathbb{Q}$, ce qui est impossible. On en déduit $a-a'=0$, ce qu'il fallait démontrer.}
+\item \question{Démontrer que $\mathcal{A}$ est un sous-anneau de $(\mathbb{R},+,\times)$.}
+\reponse{
+\begin{itemize}
+\item $\mathcal{A}$ est stable pour la soustraction : $a+b\sqrt{7}-\left(a'+b'\sqrt{7}\right)=(a-a')+(b-b')\sqrt{7}\in\mathcal{A}$.
+\item $\mathcal{A}$ est stable pour la multiplication : $\left(a+b\sqrt{7}\right)\times\left(a'+b'\sqrt{7}\right)=(aa'+7bb')+(ab'+ba')\sqrt{7}\in\mathcal{A}$.
+\item L'élément unité $1$ de $(\mathbb{R},+,\times)$ appartient bien à $\mathcal{A}$ : $1=1+0\sqrt{7}$.
+\end{itemize}
+Donc $\mathcal{A}$ est un sous-anneau de $(\mathbb{R},+,\times)$.
+}
+\item \question{Démontrer que l'ensemble $U(\mathcal{A})$ des éléments inversibles de $\mathcal{A}$ est un sous-groupe de $\left(\mathbb{R}^*,\times\right)$.}
+\reponse{On a $1\in U(\mathcal{A})$. Si $x,y\in U(\mathcal{A})$, on a $y^{-1}\in U(\mathcal{A})$ et par suite $xy^{-1}\in U(\mathcal{A})$, son inverse $yx^{-1}$ appartenant à $\mathcal{A}$.}
+\end{enumerate}
+\item \texte{Pour $x=a+b\sqrt{7}\in\mathcal{A}$, on note $\overline{x}$ le réel $a-b\sqrt{7}$ et on note $N(x)=x\overline{x}=a^2-7b^2$.}
+\begin{enumerate}
+\item \question{Expliquer rapidement pourquoi $\overline{x}$ et $N(x)$ sont bien définis.}
+\reponse{Lorsqu'on écrit $x=a+b\sqrt{7}$, les entiers $a$ et $b$ sont uniques. Par suite $\overline{x}$ et $N(x)$ sont définis.}
+\item \question{Démontrer que pour tout $(x,y)\in\mathcal{A}^2$, $N(xy)=N(x)N(y)$.}
+\reponse{Soit $(x,y)\in\mathcal{A}^2$. On pose $x=a+b\sqrt{7}$ et $y=a'+b'\sqrt{7}$. On a $xy=(aa'+7bb')+(ab'+ba')\sqrt{7}$, donc $\overline{xy}=(aa'+7bb')-(ab'+ba')\sqrt{7}$. Ensuite $\overline{x}\,\overline{y}=\left(aa'+7(-b)(-b')\right)+\left(a(-b')-ba'\right)\sqrt{7}=\overline{xy}$. Puis $N(xy)=xy\,\overline{xy}=x\overline{x}\,y\overline{y}=N(x)N(y)$.}
+\item \question{On admet que l'équation $N(x)=-1$ n'admet pas de solution dans $\mathcal{A}$. Démontrer que pour tout $x\in\mathcal{A}$, $x\in U(\mathcal{A})\iff N(x)=1$. Le cas échéant, que vaut l'inverse de $x$ ?}
+\reponse{Si $N(x)=1$, alors $x\overline{x}=1$ et donc $x\in U(\mathcal{A})$ : $\overline{x}$ est bien l'inverse de $x$ dans $\mathcal{A}$.
+
+Réciproquement, si $x$ est inversible dans $\mathcal{A}$, il existe $y$ dans $\mathcal{A}$ tel que $xy=1$. Donc $N(x)N(y)=N(1)=1$. Donc $N(x)$ et $N(y)$ sont des entiers dont le produit vaut $1$, ils sont donc égaux à $1$ ou $-1$. Comme l'équation $N(x)=-1$ n'admet pas de solution, c'est que $N(x)=1$. Ce qu'il fallait démontrer.}
+\end{enumerate}
+\item
+\begin{enumerate}
+\item \question{Soit $a+b\sqrt{7}\in U(\mathcal{A})$. Démontrer que $(a\geqslant0\text{ et }b\geqslant0)\iff\left(a+b\sqrt{7}\geqslant1\right)$.}
+\reponse{Posons $x=a+b\sqrt{7}$. D'après la question précédente, $a^2-7b^2=1$ et $\dfrac{1}{x}=a-b\sqrt{7}$.
+
+Si $a\geqslant0$ et $b\geqslant0$, comme $a^2=1+7b^2\geqslant1$, on a $a\geqslant1$, donc $x\geqslant1$.
+
+Réciproquement, si $x\geqslant1$, alors $0<\dfrac{1}{x}\leqslant1\leqslant x$, donc $a=\dfrac{1}{2}\left(x+\dfrac{1}{x}\right)\geqslant0$ et $b=\dfrac{1}{2\sqrt{7}}\left(x-\dfrac{1}{x}\right)\geqslant0$.}
+\item \question{Démontrer que $U(\mathcal{A})$ n'est pas réduit à $\{-1,1\}$.}
+\reponse{On a $8^2-7\times3^2=1$, donc $8+3\sqrt{7}\in U(\mathcal{A})$.}
+\item \question{Démontrer que l'intervalle $\left]1,3\sqrt{7}\right[$ ne contient pas d'éléments de $U(\mathcal{A})$.}
+\reponse{Tous les éléments de $U(\mathcal{A})$ plus grands que $1$ ont des coefficients $a$ et $b$ positifs, et $b\neq0$ puisque $b=0$ donne $a=1$. On regarde donc les valeurs de $b\in\mathbb{N}^*$ pour lesquelles $a^2-7b^2=1$ a une solution. Les valeurs $b=1$ et $b=2$ ne conviennent pas, car ni $8$ ni $29$ ne sont des carrés, donc on a $b\geqslant3$. Comme $a\geqslant0$, on en déduit que $a+b\sqrt{7}\geqslant3\sqrt{7}$. C'est bien dire qu'il n'y a pas d'élément de $U(\mathcal{A})$ dans $\left]1,3\sqrt{7}\right[$.}
+\item \question{Démontrer qu'il existe un élément $u$ de $U(\mathcal{A})\cap\left]1,+\infty\right[$ tel que
+\[
+U(\mathcal{A})=\left\{\varepsilon u^n\ ;\ \varepsilon=\pm1\text{ et }n\in\mathbb{Z}\right\}
+\]
+Le nombre $u$, évidemment (?) unique, est appelé \emph{unité principale} de $\mathcal{A}$.}
+\reponse{$U(\mathcal{A})\cap\mathbb{R}_+^*$ est un sous-groupe de $\left(\mathbb{R}_+^*,\times\right)$. La question précédente montre qu'il n'est pas dense, puisqu'il évite $\left]1,3\sqrt{7}\right[$. Donc, d'après la question 1, il est de la forme $\left\{u^n\mid n\in\mathbb{Z}\right\}$ avec $u\geqslant1$, et $u\neq1$ puisqu'il contient $8+3\sqrt{7}$. En rajoutant les opposés, on obtient le résultat.}
+\end{enumerate}
+\item \texte{On pose pour tout $n\in\mathbb{N}$, $u^n=a_n+b_n\sqrt{7}$.}
+\begin{enumerate}
+\item \question{Démontrer que les suites $(a_n)_{n\in\mathbb{N}}$ et $(b_n)_{n\in\mathbb{N}}$ sont positives et strictement croissantes.}
+\reponse{Comme $u^n\geqslant1$, on a $a_n\geqslant0$ et $b_n\geqslant0$, et même $a_n\geqslant1$ puisque $a_n^2=1+7b_n^2$. Comme $u>1$, on a $b_1\geqslant1$, donc $a_1^2\geqslant8$ et $a_1\geqslant3$. Comme $u^{n+1}=\left(a_1+b_1\sqrt{7}\right)\left(a_n+b_n\sqrt{7}\right)$, on en déduit
+\[
+a_{n+1}=a_na_1+7b_nb_1>a_n\quad\text{et}\quad b_{n+1}=a_nb_1+b_na_1>b_n
+\]
+D'où le résultat.}
+\item \question{En déduire la valeur de $u$.}
+\reponse{Les éléments de $U(\mathcal{A})\cap\left]1,+\infty\right[$ sont les $u^n$ avec $n\geqslant1$, donc $u$ en est le plus petit. D'après la question 4 (c), un tel élément $a+b\sqrt{7}$ vérifie $b\geqslant3$, donc $a=\sqrt{1+7b^2}\geqslant8$ : il est supérieur ou égal à $8+3\sqrt{7}$, qui appartient à $U(\mathcal{A})$. Donc $u=8+3\sqrt{7}$.}
+\item \question{Donner, dans l'ordre croissant des valeurs de $x$, les quatre plus petites solutions dans $\mathbb{N}^*\times\mathbb{N}^*$ de l'équation dite de Pell-Fermat :
+\[
+x^2-7y^2=1
+\]}
+\reponse{D'après ce qui précède, ce sont les $(a_k,b_k)$ fournis par les $u^k$ pour $k=1,2,3$ et $4$. Soit $(8,3)$, $(127,48)$, $(2024,765)$ et $(32257,12192)$.}
+\end{enumerate}
+\item \texte{On pose $\alpha_n=a_{2^n}$ et $\beta_n=b_{2^n}$.}
+\begin{enumerate}
+\item \question{Établir des relations de récurrence entre les $\alpha_{n+1}$ et $\beta_{n+1}$ d'une part et les $\alpha_n$ et $\beta_n$ d'autre part.}
+\reponse{On a $\alpha_{n+1}+\beta_{n+1}\sqrt{7}=\left(\alpha_n+\beta_n\sqrt{7}\right)^2$. On en déduit $\alpha_{n+1}=\alpha_n^2+7\beta_n^2$ et $\beta_{n+1}=2\alpha_n\beta_n$.}
+\item \question{Démontrer que $\dfrac{\alpha_n}{\beta_n}$ converge vers une limite finie $\lambda$ que l'on déterminera.}
+\reponse{Comme on a, pour tout $n\in\mathbb{N}$, $\alpha_n^2-7\beta_n^2=1$, en divisant par $\beta_n^2$ on a
+\[
+\frac{\alpha_n^2}{\beta_n^2}-7=\frac{1}{\beta_n^2}
+\]
+La suite $(\beta_n)_{n\in\mathbb{N}}$ est une suite d'entiers strictement croissante, qui tend donc vers $+\infty$. Donc $\dfrac{\alpha_n^2}{\beta_n^2}$ tend vers $7$ et par suite $\lambda=\sqrt{7}$.}
+\item \question{Démontrer que, pour tout $n\in\mathbb{N}$,
+\[
+\varepsilon_n=\left|\frac{\alpha_n}{\beta_n}-\lambda\right|\leqslant\frac{1}{2\sqrt{7}\,\beta_n^2}
+\]}
+\reponse{Pour tout $n\in\mathbb{N}$, $\alpha_n^2=7\beta_n^2+1>7\beta_n^2$, donc $\dfrac{\alpha_n}{\beta_n}+\sqrt{7}>2\sqrt{7}$. Or, d'après la question précédente,
+\[
+\left(\frac{\alpha_n}{\beta_n}-\sqrt{7}\right)\left(\frac{\alpha_n}{\beta_n}+\sqrt{7}\right)=\frac{1}{\beta_n^2}
+\]
+On en déduit $\left|\dfrac{\alpha_n}{\beta_n}-\sqrt{7}\right|\leqslant\dfrac{1}{2\sqrt{7}}\,\dfrac{1}{\beta_n^2}$.}
+\item \question{Donner une majoration explicite de l'erreur $\varepsilon_n$ en fonction de $n$. (On pourra, faute de mieux, démontrer que pour tout $n\in\mathbb{N}^*$, $\alpha_n\geqslant3^{2^n}$ et $\beta_n\geqslant3^{2^n}$.)}
+\reponse{Pour $n=1$, on a $\beta_1=b_2=48=\sqrt{48}^{\,2^1}$ et $\alpha_1=a_2=127\geqslant\sqrt{48}^{\,2^1}$. On montre par récurrence que pour $n\geqslant1$, $\alpha_n\geqslant\sqrt{48}^{\,2^n}$ et $\beta_n\geqslant\sqrt{48}^{\,2^n}$. En effet, on a alors $\alpha_{n+1}=\alpha_n^2+7\beta_n^2\geqslant\sqrt{48}^{\,2^{n+1}}$ et $\beta_{n+1}=2\alpha_n\beta_n\geqslant2\sqrt{48}^{\,2^n}\sqrt{48}^{\,2^n}\geqslant\sqrt{48}^{\,2^{n+1}}$, ce qu'il fallait vérifier. Finalement, pour $n\geqslant1$,
+\[
+\left|\frac{\alpha_n}{\beta_n}-\sqrt{7}\right|\leqslant\frac{1}{2\sqrt{7}}\,\frac{1}{48^{2^n}}
+\]}
+\item \question{En déduire une approximation rationnelle de $\sqrt{7}$ à $10^{-20}$ près.}
+\reponse{On cherche à avoir $2\sqrt{7}\times48^{2^n}\geqslant10^{20}$. En prenant les logarithmes décimaux, cela revient à $\log_{10}\left(2\sqrt{7}\right)+2^n\log_{10}(48)\geqslant20$. On calcule $\dfrac{20-\log_{10}\left(2\sqrt{7}\right)}{\log_{10}(48)}<11{,}5$, donc il suffit d'avoir $2^n>11{,}5$, par exemple $n=4$.
+\[
+\begin{array}{|c|r|r|}
+\hline
+n&\alpha_n&\beta_n\\
+\hline
+0&8&3\\
+\hline
+1&127&48\\
+\hline
+2&32257&12192\\
+\hline
+3&2081028097&786554688\\
+\hline
+4&8661355881006882817&3273684811110137472\\
+\hline
+\end{array}
+\]
+Donc $\sqrt{7}\simeq\dfrac{8661355881006882817}{3273684811110137472}$ à $10^{-20}$ près.}
+\end{enumerate}
+\end{enumerate}
+}

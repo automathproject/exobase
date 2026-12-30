@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.18, p. 723
+\uuid{lnIb}
+\titre{Transport de structure de groupe par une bijection}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Groupe, sous-groupe}
+\theme{groupe, isomorphisme de groupes, transport de structure}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\texte{Soit $(G,.)$ un groupe et $E$ un ensemble. Soit $f:E\to G$ une bijection. On définit sur $E$ la loi de composition interne suivante :
+\[
+\forall(x,y)\in E^2,\quad x\star y=f^{-1}\left(f(x).f(y)\right)
+\]
+}
+\question{Montrer que $(E,\star)$ est un groupe, puis que $f$ est un isomorphisme de groupes.}
+\reponse{
+La loi $\star$ est interne. Elle est associative :
+\[
+\begin{aligned}
+(x\star y)\star z&=f^{-1}\left(f\left(f^{-1}\left(f(x).f(y)\right)\right).f(z)\right)=f^{-1}\left(\left(f(x).f(y)\right).f(z)\right)\\
+&=f^{-1}\left(f(x).\left(f(y).f(z)\right)\right)=\cdots=x\star(y\star z).
+\end{aligned}
+\]
+Si on appelle $e$ l'élément neutre de $(G,.)$, $\varepsilon=f^{-1}(e)$ est élément neutre de $E$. Soit $x\in E$, on pose $y=f^{-1}\left(f(x)^{-1}\right)$. On a $f(y)=f(x)^{-1}$ donc $f(x).f(y)=f(y).f(x)=e$ et donc $x\star y=f^{-1}\left(f(x).f(y)\right)=f^{-1}(e)=\varepsilon$ et de même $y\star x=\varepsilon$. Donc $y$ est l'inverse de $x$ pour $\star$.
+
+Par ailleurs, $f(x\star y)=f\left(f^{-1}\left(f(x).f(y)\right)\right)=f(x).f(y)$. C'est bien dire que $f$ est un morphisme de groupes. Comme $f$ est une bijection, c'est un isomorphisme.
+}
+}

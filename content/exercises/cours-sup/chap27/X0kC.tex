@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.21, p. 1074
+\uuid{X0kC}
+\titre{Inégalité intégrale sous une condition d'orthogonalité}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace euclidien, espace normé}
+\sousChapitre{Produit scalaire, norme}
+\theme{produit scalaire, intégrale, projection orthogonale, théorème de Pythagore}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.espaces-prehilbertiens.a, mpsi-mp2i.espaces-prehilbertiens.b, mpsi-mp2i.espaces-prehilbertiens.c, pcsi.espaces-prehilbertiens.a, pcsi.espaces-prehilbertiens.b, pcsi.espaces-prehilbertiens.c, mpsi-mp2i.espaces-prehilbertiens.e, pcsi.espaces-prehilbertiens.e}
+
+\contenu{
+\question{Soit $f$ une fonction $[0,1]\to\mathbb{R}$ continue, $n>0$ un entier naturel fixé tel que $\displaystyle\int_0^1(1-x^n)f(x)\,\mathrm{d}x=0$. Montrer que :
+\[
+(2n+2)\left(\int_0^1f(x)\,\mathrm{d}x\right)^2\leqslant\int_0^1(f(x))^2\,\mathrm{d}x.
+\]
+}
+\reponse{
+Sur $E=\mathcal{C}^0([0,1],\mathbb{R})$ on définit un produit scalaire par $(f\mid g)=\displaystyle\int_0^1f(x)g(x)\,\mathrm{d}x$. On veut donc montrer que, si $f$ satisfait $(1-x^n\mid f)=0$, alors $(2n+2)(1\mid f)^2\leqslant(f\mid f)$.
+
+On note $V=\operatorname{Vect}(1,x^n)$. Si $f$ appartient à $V^\perp$, alors le résultat est immédiat. Si $f$ appartient à $V$, alors $f(x)=a+bx^n$. La condition $(1-x^n\mid f)=0$ se traduit par $\displaystyle\int_0^1(1-x^n)(a+bx^n)\,\mathrm{d}x=0$, soit $a+\dfrac{b}{n+1}-\dfrac{a}{n+1}-\dfrac{b}{2n+1}=0$ donc $a\dfrac{n}{n+1}=b\dfrac{n+1-2n-1}{(n+1)(2n+1)}$ d'où $b=-(2n+1)a$. Sous cette condition,
+\[
+(2n+2)(1\mid f)^2=(2n+2)\left(a-\frac{(2n+1)a}{n+1}\right)^2=\frac{2a^2}{n+1}\left((n+1)-(2n+1)\right)^2=\frac{2a^2n^2}{n+1}
+\]
+et
+\[
+(f\mid f)=a^2\left(1-2\frac{2n+1}{n+1}+(2n+1)\right)=\frac{a^2}{n+1}\left((2n+2)(n+1)-2(2n+1)\right)=\frac{2a^2n^2}{n+1}.
+\]
+Là encore l'inégalité $(2n+2)(1\mid f)^2\leqslant(f\mid f)$ est vérifiée.
+
+Maintenant $E=V\oplus V^\perp$, car $V$ est de dimension finie, donc si $f$ vérifie $(1-x^n\mid f)=0$, alors $f=g+h$ avec $g\in V$ et $h\in V^\perp$. On a encore $(1-x^n\mid g)=(1-x^n\mid f)=0$ et $(1\mid f)=(1\mid g)+(1\mid h)=(1\mid g)$ puisque $h\in V^\perp$. Donc $(2n+2)(1\mid f)^2=(2n+2)(1\mid g)^2\leqslant(g\mid g)\leqslant(g\mid g)+(h\mid h)=(f\mid f)$ d'après la relation de Pythagore.
+}
+}

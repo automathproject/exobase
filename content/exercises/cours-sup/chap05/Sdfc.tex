@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 5.29, p. 226
+\uuid{Sdfc}
+\titre{Inégalité f(x) + f(x + pi) positif lorsque f'' + f est positive}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Résolution d'équation différentielle du deuxième ordre}
+\theme{équation différentielle linéaire du second ordre, inégalité, variation des constantes, intégrale}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.c, pcsi.techniques-calcul-primitives.c, ptsi.techniques-calcul-primitives.c}
+
+\contenu{
+\question{
+Soit $f:\mathbb{R}\to\mathbb{R}$ de classe $\mathscr{C}^2$ telle que $\forall x\in\mathbb{R}$, $f''(x)+f(x)\geqslant0$. Montrer
+que :
+\[
+\forall x\in\mathbb{R},\quad f(x)+f(x+\pi)\geqslant0
+\]
+}
+\reponse{
+Considérons $g(x)=f''(x)+f(x)$ et résolvons l'équation différentielle $y''+y=g$ avec l'hypothèse $g\geqslant0$. La fonction
+\[
+h:x\mapsto\int_0^x\sin(x-t)g(t)\,\mathrm{d}t=\sin x\int_0^x\cos t\,g(t)\,\mathrm{d}t-\cos x\int_0^x\sin t\,g(t)\,\mathrm{d}t
+\]
+en est une solution particulière : $h'(x)=\cos x\int_0^x\cos t\,g(t)\,\mathrm{d}t+\sin x\int_0^x\sin t\,g(t)\,\mathrm{d}t$, puis
+$h''(x)=-h(x)+g(x)$. Il existe donc $(A,B)\in\mathbb{R}^2$ tel que
+\[
+\forall x\in\mathbb{R},\quad f(x)=A\cos x+B\sin x+\int_0^x\sin(x-t)g(t)\,\mathrm{d}t.
+\]
+Comme $\cos(x+\pi)=-\cos x$, $\sin(x+\pi)=-\sin x$ et $\sin(x-t)=-\sin(x+\pi-t)$, il vient
+\[
+f(x)+f(x+\pi)=\int_0^{x+\pi}\sin(x+\pi-t)g(t)\,\mathrm{d}t-\int_0^x\sin(x+\pi-t)g(t)\,\mathrm{d}t=\int_x^{x+\pi}\sin(x+\pi-t)g(t)\,\mathrm{d}t.
+\]
+Pour $t\in[x,x+\pi]$, $x+\pi-t\in[0,\pi]$ donc $\sin(x+\pi-t)g(t)\geqslant0$ et $f(x)+f(x+\pi)\geqslant0$.
+}
+}

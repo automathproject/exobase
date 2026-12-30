@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.65, p. 563
+\uuid{Lkc1}
+\titre{Majoration de l'écart quadratique à la valeur moyenne}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{intégrale, inégalité de Cauchy-Schwarz, valeur moyenne}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d}
+
+\contenu{
+\question{
+Pour $f:[a,b]\to\mathbb{R}$, on note $\overline{f}=\dfrac{1}{b-a}\displaystyle\int_a^bf(t)\,\mathrm{d}t$ sa valeur moyenne. Montrer qu'il existe une constante $C$ ne dépendant que de $a$ et $b$ telle que
+pour toute fonction $f\in\mathcal{C}^1([a,b])$,
+\[
+\int_a^b\left|f(x)-\overline{f}\right|^2\,\mathrm{d}x\leqslant C\int_a^b\left(f'(x)\right)^2\,\mathrm{d}x
+\]
+}
+\reponse{
+D'après le théorème de la moyenne, il existe $c\in[a,b]$ tel que $\overline{f}=f(c)$. Pour tout $x\in[a,b]$, on a $f(x)=f(c)+\displaystyle\int_c^xf'(t)\,\mathrm{d}t$. Donc, d'après l'inégalité de
+Cauchy-Schwarz :
+\[
+\left|f(x)-\overline{f}\right|^2=\left(\int_c^xf'(t)\,\mathrm{d}t\right)^2\leqslant|x-c|\left|\int_c^x\left(f'(t)\right)^2\,\mathrm{d}t\right|.
+\]
+On intègre par rapport à $x$ entre $a$ et $b$ cette inégalité :
+\[
+\begin{aligned}
+\int_a^b\left|f(x)-\overline{f}\right|^2\,\mathrm{d}x & \leqslant\int_a^c(c-x)\left(\int_x^c\left(f'(t)\right)^2\,\mathrm{d}t\right)\,\mathrm{d}x+\int_c^b(x-c)\left(\int_c^x\left(f'(t)\right)^2\,\mathrm{d}t\right)\,\mathrm{d}x\\
+& \leqslant\int_a^c(c-a)\left(\int_a^b\left(f'(t)\right)^2\,\mathrm{d}t\right)\,\mathrm{d}x+\int_c^b(b-c)\left(\int_a^b\left(f'(t)\right)^2\,\mathrm{d}t\right)\,\mathrm{d}x\\
+& \leqslant\left((c-a)^2+(b-c)^2\right)\left(\int_a^b\left(f'(t)\right)^2\,\mathrm{d}t\right)
+\end{aligned}
+\]
+Enfin la fonction (convexe) $c\longmapsto(c-a)^2+(b-c)^2$ prend son maximum aux bornes $a$ et $b$ et l'inégalité est prouvée avec $C=(b-a)^2$.
+}
+}

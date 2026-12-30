@@ -1,0 +1,54 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.10, p. 721
+% Mise à jour : édition du 2 juillet 2013, exercice 19.11, p. 741
+\uuid{soZM}
+\titre{Groupe produit}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Groupe, sous-groupe}
+\theme{groupe produit, table d'un groupe, isomorphisme}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\texte{Soient $(G,\star)$ et $(H,\triangle)$ deux groupes. On définit sur $G\times H$ la loi $\heartsuit$ par $(x,y)\heartsuit\left(x',y'\right)=\left(x\star x',y\triangle y'\right)$.}
+\begin{enumerate}
+\item \question{Montrer que $(G\times H,\heartsuit)$ est un groupe.}
+\reponse{
+La loi $\heartsuit$ est bien interne et associative car $\star$ et $\triangle$ le sont. L'élément neutre est $\left(e_G,e_H\right)$ et l'inverse de $(x,y)$ est $\left(x^{-1},y^{-1}\right)$.
+}
+
+\item \question{Si $G$ est de cardinal $2$, dresser la table de $G\times G$ et la comparer à celle du groupe des quatre fonctions de $\mathbb{R}^*$ dans $\mathbb{R}^*$, muni de la loi $\circ$ :
+\[
+f_1(x)=x\qquad f_2(x)=\frac{1}{x}\qquad f_3(x)=-x\qquad f_4(x)=-\frac{1}{x}
+\]
+}
+\reponse{
+Soit $G=\{1,-1\}$ le groupe à deux éléments (pour la multiplication). On pose $e=(1,1)$, $a=(1,-1)$, $b=(-1,1)$, $c=(-1,-1)$. L'élément neutre pour $\heartsuit$ est $e$. On a $x^2=e$ pour tout $x$, ce qui remplit la diagonale. On a $ab=c$, puis $ac=a(ab)=(aa)b=b$ et enfin $bc=(ac)c=a$. On complète par symétrie puisque la loi $\heartsuit$ est commutative. La table de $G\times G$ est
+\[
+\begin{array}{|c|c|c|c|c|}
+\hline
+& e & a & b & c\\
+\hline
+e & e & a & b & c\\
+\hline
+a & a & e & c & b\\
+\hline
+b & b & c & e & a\\
+\hline
+c & c & b & a & e\\
+\hline
+\end{array}
+\]
+On reconnaît la table du groupe $\left\{f_1,f_2,f_3,f_4\right\}$ pour la loi $\circ$, avec
+\[
+e=f_1\qquad b=f_2\qquad a=f_3\qquad c=f_4.
+\]
+Ces deux groupes sont isomorphes.
+}
+\end{enumerate}
+}

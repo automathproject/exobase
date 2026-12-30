@@ -1,0 +1,46 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.48, p. 731
+\uuid{cLTp}
+\titre{Éléments nilpotents d'un anneau}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Anneau}
+\theme{nilpotent, anneau, formule du binôme}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.structures-algebriques.c}
+
+\contenu{
+\texte{Soit un anneau $(A,+,\times)$. On dit qu'un élément $a\in A$ est nilpotent s'il existe un entier $n\in\mathbb{N}^*$ tel que $a^n=0$.}
+\begin{enumerate}
+\item \question{Montrer que si $a$ est nilpotent, alors $1-a$ est inversible et calculer son inverse.}
+\reponse{
+Si $a^n=0$, alors $(1-a)\left(1+a+\cdots+a^{n-1}\right)=\left(1+a+\cdots+a^{n-1}\right)(1-a)=1-a^n=1$. Donc $1+a+\cdots+a^{n-1}$ est l'inverse de $1-a$.
+}
+
+\item \question{Montrer que si $a$ et $b$ sont nilpotents et commutent, alors $ab$ et $a+b$ sont nilpotents.}
+\reponse{
+Puisque $a$ et $b$ commutent, on a $(ab)^n=a^nb^n$. Si $a^n=0$, alors on a $(ab)^n=0$, ce qu'il fallait vérifier.
+
+Puisque $a$ et $b$ commutent, on peut appliquer la formule du binôme : $(a+b)^p=\displaystyle\sum_{k=0}^p\binom{p}{k}a^kb^{p-k}$. Si $a^n=0$ et $b^m=0$, alors en prenant $p=n+m$, pour tout entier $k$ variant de $0$ à $p$, on a $k\geqslant n$ (auquel cas $a^k=0$) ou $p-k\geqslant m$ (et dans ce cas $b^{p-k}=0$). Tous les termes $\dbinom{p}{k}a^kb^{p-k}$ sont donc nuls et $(a+b)^p=0$, ce qu'il fallait vérifier.
+}
+
+\item \question{Soit un élément $a\in A$. On définit l'application $u:\left\{\begin{array}{ccc}A & \longrightarrow & A\\ x & \longmapsto & ax-xa\end{array}\right.$. Calculer l'application $u^p=\underbrace{u\circ\cdots\circ u}_{p\text{ fois}}$.}
+\indication{Commencer par déterminer $u^2$, $u^3$, puis deviner la formule générale que l'on démontrera par récurrence.}
+\reponse{
+On montre par récurrence, grâce à la formule de Pascal, que
+\[
+\forall x\in A,\quad u^p(x)=\sum_{k=0}^p\binom{p}{k}(-1)^ka^{p-k}xa^k.
+\]
+On peut aussi remarquer que $u=g-d$, où $g:x\longmapsto ax$ et $d:x\longmapsto xa$ sont deux éléments de l'anneau des endomorphismes du groupe $(A,+)$ qui commutent (car $(ax)a=a(xa)$), et appliquer la formule du binôme.
+}
+
+\item \question{Montrer que si $a$ est nilpotent, il existe $p\in\mathbb{N}^*$ tel que $u^p$ soit l'application nulle.}
+\reponse{
+Soit $n\in\mathbb{N}^*$ tel que $a^n=0$. Si l'on choisit $p\geqslant2n-1$, pour $k\geqslant n$, $a^{p-k}xa^k=0$, et si $k\leqslant n-1$, alors $p-k\geqslant p-n+1\geqslant n$ et alors on a également $a^{p-k}xa^k=0$. Finalement, tous les termes de la somme sont nuls, et ceci quel que soit $x\in A$. Donc $u^p=0$.
+}
+\end{enumerate}
+}

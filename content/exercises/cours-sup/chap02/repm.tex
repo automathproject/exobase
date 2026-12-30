@@ -1,0 +1,55 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 2.27, p. 98
+\uuid{repm}
+\titre{Aire du triangle des symétriques successifs des sommets}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie affine dans le plan et dans l'espace}
+\sousChapitre{Propriétés des triangles}
+\theme{aire d'un triangle, déterminant, symétrie centrale, relation de Chasles}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{ptsi.geometrie-plan.c}
+
+\contenu{
+\question{
+On considère un triangle $(ABC)$. On note $A'$, $B'$, $C'$ les symétriques respectifs des points $A$, $B$, $C$ par rapport
+aux points $B$, $C$, $A$. Quel rapport y a-t-il entre les aires des triangles $(A'B'C')$ et $(ABC)$ ?
+\begin{center}
+\begin{tikzpicture}
+\coordinate (A) at (2,1);
+\coordinate (B) at (0,0);
+\coordinate (C) at (3.5,0);
+\coordinate (A') at (-2,-1);
+\coordinate (B') at (7,0);
+\coordinate (C') at (0.5,2);
+\draw (B) -- (A') (C) -- (B') (A) -- (C');
+\draw[red,thick] (A') -- (B') -- (C') -- cycle;
+\draw[blue,thick] (A) -- (B) -- (C) -- cycle;
+\node[above] at (A) {$A$};
+\node[above left] at (B) {$B$};
+\node[above right] at (C) {$C$};
+\node[below] at (A') {$A'$};
+\node[below] at (B') {$B'$};
+\node[above] at (C') {$C'$};
+\end{tikzpicture}
+\end{center}
+}
+\reponse{
+L'aire d'un triangle $(ABC)$ est la moitié de l'aire du parallélogramme, soit $\dfrac{1}{2}\det(\overrightarrow{AB},\overrightarrow{AC})$ si le triangle est direct. En notant
+$\mathscr{A}$ le double de l'aire du triangle $ABC$ et $\mathscr{A}'$ le double de celle de $A'B'C'$, on calcule en
+utilisant la relation de Chasles :
+\[
+\begin{aligned}
+\mathscr{A}' & =\det(\overrightarrow{A'B'},\overrightarrow{A'C'})\\
+& =\det(\overrightarrow{A'B}+\overrightarrow{BB'},\overrightarrow{A'A}+\overrightarrow{AC'})\\
+& =\det(\overrightarrow{BA}+2\overrightarrow{BC},2\overrightarrow{BA}+\overrightarrow{CA})\\
+& =\det(\overrightarrow{AB},\overrightarrow{AC})+4\det(\overrightarrow{BC},\overrightarrow{BA})-2\det(\overrightarrow{CB},\overrightarrow{CA})\\
+& =\mathscr{A}+4\mathscr{A}+2\mathscr{A}=7\mathscr{A}
+\end{aligned}
+\]
+L'aire du triangle $(A'B'C')$ vaut donc $7$ fois l'aire du triangle $(ABC)$.
+}
+}

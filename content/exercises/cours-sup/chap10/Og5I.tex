@@ -1,0 +1,44 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.37, p. 382
+\uuid{Og5I}
+\titre{Convergence d'un produit associé à une suite géométrique}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{produit, exponentielle, théorème de la limite monotone, somme géométrique}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c}
+
+\contenu{
+\texte{
+Soit $(u_n)$ la suite de terme général : $u_n=(1+a)\left(1+a^2\right)\ldots\left(1+a^n\right)$ avec $0<a<1$.
+}
+\begin{enumerate}
+\item \question{Étudier les variations de cette suite.}
+\reponse{
+Soit $n\in\mathbb{N}^*$. On a : $\dfrac{u_{n+1}}{u_n}=1+a^{n+1}>1$ et $u_n>0$ donc $(u_n)$ est croissante.
+}
+
+\item \question{
+Prouver l'inégalité :
+\[
+\forall x\in\mathbb{R},\quad1+x\leqslant e^x
+\]
+}
+\reponse{
+Il suffit d'étudier la fonction $f:\left\{\begin{array}{ccc}\mathbb{R} & \longrightarrow & \mathbb{R}\\ x & \longmapsto & e^x-(1+x)\end{array}\right.$, qui est décroissante sur $\mathbb{R}_-$, croissante sur $\mathbb{R}_+$ et nulle en $0$.
+}
+
+\item \question{En déduire que la suite $(u_n)$ est convergente.}
+\reponse{
+Appliquant $n$ fois l'inégalité précédente avec successivement $x=a$, $x=a^2$, …, $x=a^n$ on obtient :
+\[
+u_n=(1+a)\left(1+a^2\right)\ldots\left(1+a^n\right)\leqslant e^ae^{a^2}e^{a^3}\ldots e^{a^n}=e^{a\frac{1-a^n}{1-a}}\leqslant e^{\frac{a}{1-a}}
+\]
+La suite $(u_n)$ est donc majorée et en appliquant le théorème de la limite monotone, on en déduit que $(u_n)$ converge.
+}
+\end{enumerate}
+}

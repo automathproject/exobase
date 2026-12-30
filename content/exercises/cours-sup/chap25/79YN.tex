@@ -1,0 +1,26 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.89, p. 1005
+\uuid{79YN}
+\titre{Noyau et image lus dans une base adaptée (1)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Changement de base, matrice de passage}
+\theme{changement de base, noyau, image, endomorphisme}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.changements-bases.a, pcsi.matrices-applications-lineaires.c, ptsi.matrices-applications-lineaires.c, mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.d, ptsi.applications-lineaires.d}
+
+\contenu{
+\texte{Soient $A=\begin{pmatrix}2&1&-2\\0&1&0\\4&1&-4\end{pmatrix}$ et $e=(e_1,e_2,e_3)$ la base canonique de $\mathbb{R}^3$. Soit $f$ l'endomorphisme de $\mathbb{R}^3$ représenté par $A$ dans la base $e$. On pose $\varepsilon_1=(1,0,1)$, $\varepsilon_2=(0,1,0)$, $\varepsilon_3=(1,0,2)$ et $\varepsilon=(\varepsilon_1,\varepsilon_2,\varepsilon_3)$.}
+\begin{enumerate}
+\item \question{Montrer que $\varepsilon$ est une base de $\mathbb{R}^3$.}
+\reponse{On vérifie que $\operatorname{Mat}_e(\varepsilon)=\begin{pmatrix}1&0&1\\0&1&0\\1&0&2\end{pmatrix}$ est inversible donc $\varepsilon$ est une base de $\mathbb{R}^3$.}
+\item \question{Écrire la matrice de $f$ dans cette base.}
+\reponse{D'après la formule de changement de base $\operatorname{Mat}_\varepsilon(f)=P_{\varepsilon\to e}\operatorname{Mat}_e(f)P_{e\to\varepsilon}$ avec $P_{e\to\varepsilon}=\operatorname{Mat}_e(\varepsilon)$ et $P_{\varepsilon\to e}=(P_{e\to\varepsilon})^{-1}=\begin{pmatrix}2&0&-1\\0&1&0\\-1&0&1\end{pmatrix}$. Il vient $\operatorname{Mat}_\varepsilon(f)=\begin{pmatrix}0&1&0\\0&1&0\\0&0&-2\end{pmatrix}$.}
+\item \question{Déterminer une base de $\operatorname{Ker} f$ et de $\operatorname{Im} f$.}
+\reponse{Les deux derniers vecteurs colonnes de $\operatorname{Mat}_\varepsilon(f)$ sont non colinéaires et le premier est nul donc $\operatorname{rg} f=2$ et $\dim\operatorname{Im} f=2$. Les vecteurs $f(\varepsilon_2)=\varepsilon_1+\varepsilon_2=(1,1,1)$ et $f(\varepsilon_3)=-2\varepsilon_3=(-2,0,-4)$ sont non colinéaires et dans l'image de $f$. Ils forment donc une base de $\operatorname{Im} f$. La formule du rang permet d'affirmer que $\dim\operatorname{Ker} f=1$. Comme $f(\varepsilon_1)=0$, une base de $\operatorname{Ker} f$ est $(\varepsilon_1)$.}
+\end{enumerate}
+}

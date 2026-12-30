@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.13, p. 544
+\uuid{tf7Q}
+\titre{Relation de récurrence pour les intégrales de 1/(1 + x²) puissance n}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégration par parties}
+\theme{intégration par parties, relation de récurrence, arctangente}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\question{
+On définit la suite de terme général
+\[
+I_n=\int_0^1\frac{\mathrm{d}x}{\left(1+x^2\right)^n}
+\]
+Soit $n\in\mathbb{N}^*$. Trouver une relation de récurrence simple entre $I_n$ et $I_{n+1}$ puis calculer $I_1$ et $I_2$.
+}
+\reponse{
+Soit $n\in\mathbb{N}^*$. On effectue une intégration par parties :
+\[
+\begin{aligned}
+I_n & =\left[\frac{x}{\left(1+x^2\right)^n}\right]_0^1+\int_0^1\frac{2nx^2}{\left(1+x^2\right)^{n+1}}\,\mathrm{d}x\\
+& =\frac{1}{2^n}+2n\int_0^1\frac{\left(1+x^2\right)-1}{\left(1+x^2\right)^{n+1}}\,\mathrm{d}x=\frac{1}{2^n}+2nI_n-2nI_{n+1}
+\end{aligned}
+\]
+donc $\boxed{I_{n+1}=\dfrac{1}{2n}\left(\dfrac{1}{2^n}+(2n-1)I_n\right)}$. Il est par ailleurs clair que $I_1=\left[\arctan x\right]_0^1=\boxed{\dfrac{\pi}{4}}$ donc
+$\boxed{I_2=\dfrac{1}{4}+\dfrac{\pi}{8}}$.
+}
+}

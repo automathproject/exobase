@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.65, p. 995
+\uuid{psSS}
+\titre{Matrice de la multiplication à gauche}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Matrice et application linéaire}
+\theme{matrice d'une application linéaire, rang d'une matrice, endomorphisme}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.matrices-applications-lineaires.a, pcsi.matrices-applications-lineaires.a, ptsi.matrices-applications-lineaires.a, mpsi-mp2i.matrices-applications-lineaires.b, pcsi.matrices-applications-lineaires.b, ptsi.matrices-applications-lineaires.b}
+
+\contenu{
+\texte{Soit $A\in\mathcal{M}_2(\mathbb{R})$. On définit l'application
+\[
+f_A:\left\{\begin{array}{ccc}\mathcal{M}_2(\mathbb{R}) & \longrightarrow & \mathcal{M}_2(\mathbb{R})\\ X & \longmapsto & AX\end{array}\right.
+\]
+}
+\begin{enumerate}
+\item \question{Vérifier que $f_A$ est un endomorphisme de $\mathcal{M}_2(\mathbb{R})$, et déterminer sa matrice dans la base canonique de $\mathcal{M}_2(\mathbb{R})$.}
+\reponse{$f_A$ est linéaire par distributivité du produit matriciel. Si $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, on trouve, dans la base $(E_{11},E_{12},E_{21},E_{22})$, $M=\begin{pmatrix}a&0&b&0\\0&a&0&b\\c&0&d&0\\0&c&0&d\end{pmatrix}$.}
+\item \question{Comparer $\operatorname{rg} f_A$ et $\operatorname{rg} u_A$ où $u_A$ est l'unique endomorphisme de matrice $A$ dans la base canonique de $\mathbb{R}^2$.}
+\reponse{
+En général on a $\operatorname{rg} f_A=2\operatorname{rg} u_A$. Si $A$ est inversible, alors $f_A$ est inversible, et $f_A^{-1}$ est définie par $f_A^{-1}:\left\{\begin{array}{ccc}\mathcal{M}_2(\mathbb{R}) & \longrightarrow & \mathcal{M}_2(\mathbb{R})\\ X & \longmapsto & A^{-1}X\end{array}\right.$. Donc $\operatorname{rg} f_A=4=2\operatorname{rg} u_A$.
+
+Si $A$ est nulle, il en est de même pour $f_A$.
+
+Si $A$ est de rang $1$, alors il existe une relation de dépendance linéaire entre les deux colonnes de $A$. On retrouve cette relation entre la première et la troisième colonne de $M$ d'une part et entre la deuxième et la quatrième d'autre part. Donc l'espace engendré par les colonnes de $M$ est de dimension inférieure ou égale à $2$. Par ailleurs, l'une au moins des colonnes de $A$ n'est pas nulle : si c'est la première, les deux premières colonnes de $M$ sont linéairement indépendantes ; si c'est la seconde, les deux dernières le sont. D'où le résultat.
+}
+\end{enumerate}
+}

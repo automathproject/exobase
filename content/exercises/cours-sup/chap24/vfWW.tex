@@ -1,0 +1,31 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.63, p. 916
+\uuid{vfWW}
+\titre{Rang et noyau d'un endomorphisme de polynômes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, polynômes, noyau, image, théorème du rang}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.d, ptsi.applications-lineaires.d, mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b}
+
+\contenu{
+\texte{Soit $\theta:\left\{\begin{array}{ccc}\mathbb{R}_3[X] & \longrightarrow & \mathbb{R}_3[X]\\ P & \longmapsto & XP'-2P\end{array}\right.$}
+\begin{enumerate}
+\item \question{Montrer que $\theta$ est un endomorphisme de $\mathbb{R}_3[X]$.}
+\reponse{
+Si $P\in\mathbb{R}_3[X]$, il est clair que $\deg(XP'-2P)\leqslant3$ et donc que $\theta(P)\in\mathbb{R}_3[X]$. Soient $\alpha,\beta\in\mathbb{R}$ et $P,Q\in\mathbb{R}_3[X]$ alors
+\[
+\theta(\alpha P+\beta Q)=X(\alpha P+\beta Q)'-2(\alpha P+\beta Q)=\alpha(XP'-2P)+\beta(XQ'-2Q)=\alpha\theta(P)+\beta\theta(Q)
+\]
+donc $\theta$ est linéaire.
+}
+\item \question{Déterminer $\operatorname{Im}\theta$ et en déduire le rang de $\theta$.}
+\reponse{Soit $P=aX^3+bX^2+cX+d\in\mathbb{R}_3[X]$. On calcule que $\theta(P)=aX^3-cX-2d$. Donc $\operatorname{Im}\theta=\operatorname{Vect}(1,X,X^3)$. La famille $(1,X,X^3)$ étant libre, il vient que $\operatorname{rg}\theta=3$.}
+\item \question{Donner la dimension de $\operatorname{Ker}\theta$ et déterminer $\operatorname{Ker}\theta$.}
+\reponse{D'après la formule du rang, $\dim\operatorname{Ker}\theta=1$. Comme $\theta(X^2)=0$, $\operatorname{Ker}\theta=\operatorname{Vect}(X^2)$.}
+\end{enumerate}
+}

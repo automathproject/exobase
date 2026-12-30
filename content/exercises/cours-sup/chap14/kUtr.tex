@@ -1,0 +1,52 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.41, p. 624
+% Mise à jour : édition du 2 juillet 2013, exercice 14.40, p. 642
+\uuid{kUtr}
+\titre{Limites de suites par développements limités}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\theme{suite, limite, développement limité}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c}
+
+\contenu{
+\texte{Déterminer, en utilisant les développements limités, les limites suivantes :}
+\begin{enumerate}
+\item \question{$\displaystyle\lim_{n\to+\infty}n\sin\left(\dfrac{1}{n}\right)$}
+\reponse{
+\[
+n\sin\left(\frac{1}{n}\right)=n\left(\frac{1}{n}+\underset{n\to+\infty}{o}\left(\frac{1}{n}\right)\right)=1+\underset{n\to+\infty}{o}\left(1\right)\xrightarrow[n\to+\infty]{}\boxed{1}
+\]
+}
+
+\item \question{$\displaystyle\lim_{n\to+\infty}\left(n\sin\left(\dfrac{1}{n}\right)\right)^{n^2}$}
+\reponse{
+\[
+\begin{aligned}
+\left(n\sin\left(\frac{1}{n}\right)\right)^{n^2}&=\exp\left(n^2\ln\left(n\sin\frac{1}{n}\right)\right)\\
+&=\exp\left(n^2\ln\left(n\left(\frac{1}{n}-\frac{1}{6n^3}+\underset{n\to+\infty}{o}\left(\frac{1}{n^3}\right)\right)\right)\right)\\
+&=\exp\left(n^2\ln\left(1-\frac{1}{6n^2}+\underset{n\to+\infty}{o}\left(\frac{1}{n^2}\right)\right)\right)\\
+&=\exp\left(-n^2\left(\frac{1}{6n^2}+\underset{n\to+\infty}{o}\left(\frac{1}{n^2}\right)\right)\right)\\
+&=\exp\left(-\frac{1}{6}+\underset{n\to+\infty}{o}\left(1\right)\right)\xrightarrow[n\to+\infty]{}\boxed{e^{-\frac{1}{6}}}
+\end{aligned}
+\]
+}
+
+\item \question{$\displaystyle\lim_{n\to+\infty}n^2\left((n+1)^{\frac{1}{n}}-n^{\frac{1}{n}}\right)$}
+\reponse{
+\[
+\begin{aligned}
+n^2\left((n+1)^{\frac{1}{n}}-n^{\frac{1}{n}}\right)&=n^2\left(e^{\frac{\ln(n+1)}{n}}-e^{\frac{\ln n}{n}}\right)\\
+&=n^2e^{\frac{\ln n}{n}}\left(\exp\left(\frac{1}{n}\ln\left(1+\frac{1}{n}\right)\right)-1\right)\\
+&=n^2e^{\frac{\ln n}{n}}\left(\exp\left(\frac{1}{n^2}+\underset{n\to+\infty}{o}\left(\frac{1}{n^2}\right)\right)-1\right)\\
+&=n^2e^{\frac{\ln n}{n}}\left(\frac{1}{n^2}+\underset{n\to+\infty}{o}\left(\frac{1}{n^2}\right)\right)\\
+&=e^{\frac{\ln n}{n}}\left(1+\underset{n\to+\infty}{o}\left(1\right)\right)\xrightarrow[n\to+\infty]{}\boxed{1}
+\end{aligned}
+\]
+}
+\end{enumerate}
+}

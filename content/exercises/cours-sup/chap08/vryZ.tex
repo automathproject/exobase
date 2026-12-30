@@ -1,0 +1,62 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.13, p. 318
+\uuid{vryZ}
+\titre{Deux intervalles d'entiers en bijection ont le même nombre d'éléments}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Récurrence}
+\theme{récurrence, bijection, injection, surjection, cardinal}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a, pcsi.raisonnement-vocabulaire-ensembliste.a, ptsi.raisonnement-vocabulaire-ensembliste.a, mpsi-mp2i.denombrement.a, pcsi.denombrement.a, ptsi.denombrement.a}
+
+\contenu{
+\question{
+Soit $(m,n)\in\mathbb{N}^2$. Démontrer que s'il existe une bijection de $\llbracket1,m\rrbracket$ dans $\llbracket1,n\rrbracket$ alors $m=n$.
+}
+\reponse{
+Quitte à considérer la bijection réciproque, on peut toujours supposer $n\leqslant m$. On démontre par récurrence la propriété $H_n$ :
+$\forall m\geqslant n$, s'il existe une bijection de $\llbracket1,m\rrbracket$ dans $\llbracket1,n\rrbracket$ alors $m=n$.
+
+$H_0$ est vraie, c'est immédiat certes lorsqu'on sait travailler avec l'ensemble vide… Formellement, on peut se passer de cette vérification
+grâce à celle de $H_1$ qui suit.
+
+$H_1$ est vraie. Soit $f$ une bijection de $\llbracket1,m\rrbracket$ dans $\llbracket1,1\rrbracket=\{1\}$.
+$\forall k\in\llbracket1,m\rrbracket$, $f(k)=1$. Supposons l'espace d'un instant que $m>1$, on aurait alors $f(1)=f(2)$ et $f$ ne serait pas
+injective. Donc $m=1$, ce qu'il fallait démontrer.
+
+Soit $n\in\mathbb{N}^*$. Démontrons que $H_n\Longrightarrow H_{n+1}$. Pour cela, supposons $H_n$ et soit $f$ une bijection de
+$\llbracket1,m\rrbracket$ dans $\llbracket1,n+1\rrbracket$, avec $m\geqslant n+1$.
+
+\textbf{Premier cas : $f(m)=n+1$.} On considère $f_1:\llbracket1,m-1\rrbracket\longrightarrow\llbracket1,n\rrbracket$ défini par $f_1(k)=f(k)$
+pour $k\in\llbracket1,m-1\rrbracket$. C'est la (double) restriction de $f$ à $\llbracket1,m-1\rrbracket$ et à $\llbracket1,n\rrbracket$. On
+vérifie immédiatement que :
+\begin{itemize}
+\item $f_1$ est bien une application : $\forall k\in\llbracket1,m-1\rrbracket$, $f_1(k)\in\llbracket1,n\rrbracket$ ;
+\item $f_1$ est bien une surjection ;
+\item $f_1$ est bien une injection.
+\end{itemize}
+Donc $f_1$ est une bijection. D'après $H_n$, on en déduit que $m-1=n$ et donc que $m=n+1$.
+
+\textbf{Deuxième cas : $f(m)<n+1$.} Posons $a=f^{-1}(n+1)\in\llbracket1,m-1\rrbracket$ et $b=f(m)\in\llbracket1,n\rrbracket$. On définit
+$f_1:\llbracket1,m-1\rrbracket\longrightarrow\llbracket1,n\rrbracket$ par $f_1(a)=b$ et $f_1(k)=f(k)$ pour
+$k\in\llbracket1,m-1\rrbracket$, $k\neq a$.
+\begin{itemize}
+\item $f_1$ est bien une application : $\forall k\in\llbracket1,m-1\rrbracket$, $f_1(k)\in\llbracket1,n\rrbracket$.
+\item $f_1$ est bien une surjection. Soit $y\in\llbracket1,n\rrbracket$. Si $y=b$, alors $y=f_1(a)$. Sinon, comme $f$ est une surjection de
+$\llbracket1,m\rrbracket$ sur $\llbracket1,n+1\rrbracket$, $\exists k\in\llbracket1,m\rrbracket$ tel que $f(k)=y$. On ne peut pas avoir $k=a$
+puisque $f(a)=n+1\neq y$ et on ne peut pas avoir $k=m$ puisque $f(m)=b\neq y$. Donc $f_1(k)=f(k)=y$.
+\item $f_1$ est bien une injection. Supposons $f_1(k)=f_1(\ell)$ avec $k,\ell\in\llbracket1,m-1\rrbracket$.
+
+Supposons $k=a$ et donc $f_1(\ell)=f_1(a)=b$. $\ell\neq a$ est impossible, car alors $f_1(\ell)=f(\ell)=b$ et comme on a aussi $f(m)=b$, $f$ ne
+serait plus une injection. Donc on a bien $\ell=k=a$.
+
+Prenons le cas qui reste, $k,\ell\in\llbracket1,m-1\rrbracket\setminus\{a\}$. On a donc $f(k)=f_1(k)=f_1(\ell)=f(\ell)$. Comme $f$ est
+injective, on en déduit que $k=\ell$, ce qu'il fallait démontrer.
+\end{itemize}
+Donc $f_1$ est une bijection. D'après $H_n$, on en déduit que $m-1=n$ et donc que $m=n+1$. On a bien $H_{n+1}$.
+}
+}

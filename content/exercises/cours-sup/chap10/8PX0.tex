@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.41, p. 384
+\uuid{8PX0}
+\titre{Somme de tangentes hyperboliques}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{tangente hyperbolique, comparaison somme-intégrale, théorème de la limite monotone}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c}
+
+\contenu{
+\question{Étudier la suite $u_n=\operatorname{th}1+\operatorname{th}2+\ldots+\operatorname{th} n-\ln\left(\operatorname{ch} n\right)$.}
+\reponse{
+On commence par remarquer que $x\longmapsto\ln\left(\operatorname{ch} x\right)$ est une primitive de $x\longmapsto\operatorname{th} x$. La suite $(u_n)$ est croissante :
+\[
+u_{n+1}-u_n=\operatorname{th}(n+1)-\ln\left(\operatorname{ch}(n+1)\right)+\ln\left(\operatorname{ch} n\right)=\operatorname{th}(n+1)-\int_n^{n+1}\operatorname{th} x\,\mathrm{d}x.
+\]
+Or $x\longmapsto\operatorname{th} x$ est croissante sur $[n,n+1]$ donc $\forall x\in[n,n+1]$, $\operatorname{th} x\leqslant\operatorname{th}(n+1)$ donc
+$\displaystyle\int_n^{n+1}\operatorname{th} x\,\mathrm{d}x\leqslant\int_n^{n+1}\operatorname{th}(n+1)\,\mathrm{d}x=\operatorname{th}(n+1)$ soit $u_{n+1}-u_n\geqslant0$.
+
+Pour les mêmes raisons, $\operatorname{th} k\leqslant\displaystyle\int_k^{k+1}\operatorname{th} x\,\mathrm{d}x$ donc en sommant pour $k$ variant de $1$ à $n$,
+$\displaystyle\sum_{k=1}^n\operatorname{th} k\leqslant\int_1^{n+1}\operatorname{th} x\,\mathrm{d}x$ soit
+\[
+u_n\leqslant\ln\left(\frac{\operatorname{ch}(n+1)}{\operatorname{ch} n}\right)-\ln\left(\operatorname{ch}1\right).
+\]
+La suite $\left(\dfrac{\operatorname{ch}(n+1)}{\operatorname{ch} n}\right)$ converge vers $e$, donc la suite $\left(\ln\left(\dfrac{\operatorname{ch}(n+1)}{\operatorname{ch} n}\right)-\ln\left(\operatorname{ch}1\right)\right)$ converge vers
+$1-\ln\left(\operatorname{ch}1\right)$. Elle est donc majorée. La suite $(u_n)$ est croissante et majorée, elle est convergente.
+}
+}

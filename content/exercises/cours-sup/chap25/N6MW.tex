@@ -1,0 +1,29 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.37, p. 982
+\uuid{N6MW}
+\titre{Matrice identité plus une matrice antisymétrique}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Inverse, méthode de Gauss}
+\theme{matrice antisymétrique, matrice inversible, matrice colonne}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.b, mpsi-mp2i.calcul-matriciel-systemes.e, pcsi.calcul-matriciel-systemes-lineaires.b, pcsi.calcul-matriciel-systemes-lineaires.d, ptsi.calcul-matriciel-systemes-lineaires.b, ptsi.calcul-matriciel-systemes-lineaires.d}
+
+\contenu{
+\texte{Soit une matrice $A\in\mathcal{M}_n(\mathbb{R})$ antisymétrique. On pose $M=I+A$.}
+\begin{enumerate}
+\item \question{Soit une matrice colonne $X\in\mathcal{M}_{n,1}(\mathbb{R})$. Calculer la matrice ${}^t\!XAX$.}
+\reponse{Si $A=(a_{ij})$ alors ${}^t\!XAX=\displaystyle\sum_{i=1}^n\sum_{j=1}^na_{ij}x_ix_j$. Comme $A$ est antisymétrique, pour tout $i\neq j$, $a_{ji}x_ix_j=-a_{ij}x_ix_j$ et $a_{ii}=0$. Alors $\boxed{{}^t\!XAX=0}$.}
+\item \question{En déduire que la matrice $M$ est inversible.}
+\reponse{
+Soit $X\in\mathcal{M}_{n,1}(\mathbb{R})$. Alors
+\[
+MX=0\Longrightarrow{}^t\! XMX=0\Longrightarrow{}^t\! X(I+A)X=0\Longrightarrow{}^t\! XX+{}^t\!XAX=0\Longrightarrow{}^t\! XX=0
+\]
+en vertu de la première question. Mais si $X=(x_i)$, ${}^t\!XX=\displaystyle\sum_{i=1}^nx_i^2$ et ${}^t\!XX=0$ implique que $\forall i\in\llbracket1,n\rrbracket$, $x_i=0$ et que $X=0$. On en déduit que $M$ est inversible.
+}
+\end{enumerate}
+}

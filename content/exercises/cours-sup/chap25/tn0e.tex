@@ -1,0 +1,31 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.85, p. 1003
+\uuid{tn0e}
+\titre{Changement de base dans l'espace des polynômes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Changement de base, matrice de passage}
+\theme{changement de base, matrice de passage, polynômes, endomorphisme}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.changements-bases.a, pcsi.matrices-applications-lineaires.c, ptsi.matrices-applications-lineaires.c, mpsi-mp2i.matrices-applications-lineaires.a, pcsi.matrices-applications-lineaires.a, ptsi.matrices-applications-lineaires.a}
+
+\contenu{
+\texte{Soient :
+\[
+P_1=X^2+1,\quad P_2=X+1\quad\text{et}\quad P_3=2X^2-X
+\]
+On note $\mathcal{B}=(1,X,X^2)$ la base canonique de $\mathbb{R}_2[X]$.}
+\begin{enumerate}
+\item \question{Montrer que $\mathcal{B}'=(P_1,P_2,P_3)$ forme une base de $\mathbb{R}_2[X]$.}
+\reponse{On a $\operatorname{Mat}_{\mathcal{B}}(\mathcal{B}')=\begin{pmatrix}1&1&0\\0&1&-1\\1&0&2\end{pmatrix}$ et $\det\operatorname{Mat}_{\mathcal{B}}(\mathcal{B}')=1$ donc la famille $\mathcal{B}'$ est libre. Cette famille est de plus de cardinal égal à la dimension de $\mathbb{R}_2[X]$ ce qui prouve que c'est une base de $\mathbb{R}_2[X]$.}
+\item \question{Écrire la matrice de passage de $\mathcal{B}$ à $\mathcal{B}'$, puis celle de $\mathcal{B}'$ à $\mathcal{B}$.}
+\reponse{On a $P_{\mathcal{B}\to\mathcal{B}'}=\operatorname{Mat}_{\mathcal{B}}(\mathcal{B}')$ et $P_{\mathcal{B}'\to\mathcal{B}}=(P_{\mathcal{B}\to\mathcal{B}'})^{-1}=\begin{pmatrix}2&-2&-1\\-1&2&1\\-1&1&1\end{pmatrix}$.}
+\item \question{Soit $P(X)=X^2-X+2$. Donner les composantes de $P$ dans la base $\mathcal{B}'$.}
+\reponse{On a $\operatorname{Mat}_{\mathcal{B}'}(P)=P_{\mathcal{B}'\to\mathcal{B}}\operatorname{Mat}_{\mathcal{B}}(P)=\begin{pmatrix}5\\-3\\-2\end{pmatrix}$.}
+\item \question{On considère l'endomorphisme de $\mathbb{R}_2[X]$ donné par $\theta:\left\{\begin{array}{ccc}\mathbb{R}_2[X] & \longrightarrow & \mathbb{R}_2[X]\\ P & \longmapsto & XP'\end{array}\right.$. Déterminer la matrice de $\theta$ dans la base $\mathcal{B}'$.}
+\reponse{On a $\operatorname{Mat}_{\mathcal{B}}(\theta)=\begin{pmatrix}0&0&0\\0&1&0\\0&0&2\end{pmatrix}$ et $\operatorname{Mat}_{\mathcal{B}'}(\theta)=P_{\mathcal{B}'\to\mathcal{B}}\operatorname{Mat}_{\mathcal{B}}(\theta)P_{\mathcal{B}\to\mathcal{B}'}=\begin{pmatrix}-2&-2&-2\\2&2&2\\2&1&3\end{pmatrix}$.}
+\end{enumerate}
+}

@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.55, p. 913
+\uuid{q7XM}
+\titre{Supplémentaire dans un espace de polynômes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Somme directe}
+\theme{sous-espaces supplémentaires, polynômes, racine multiple, base}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d, mpsi-mp2i.dimension-finie.c, pcsi.dimension-finie.c, ptsi.dimension-finie.c, mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a}
+
+\contenu{
+\texte{Soit l'espace vectoriel $E$ des polynômes à coefficients réels de degré $\leqslant4$. On considère l'ensemble
+\[
+F=\left\{P\in E\mid P(0)=P'(0)=P'(1)=0\right\}
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $F$ est un $\mathbb{R}$-espace vectoriel, déterminer une base de $F$ et préciser sa dimension.}
+\reponse{
+Déterminons $F$. Soit $P\in F$. Puisque $P(0)=P'(0)=0$, $0$ est racine double (au moins) de $P$. Donc $\exists Q\in\mathbb{R}[X]$ tel que $P=X^2Q$. En examinant les degrés, on obtient que $\deg Q\leqslant2$. Donc $Q=aX^2+bX+c$. Alors $Q'=2aX+b$. Comme $P'=2XQ+X^2Q'$, et $P'(1)=0$, on trouve que $4a+3b+2c=0$. Donc $P=X^2\left(aX^2+bX-2a-\dfrac{3}{2}b\right)$. On vérifie réciproquement qu'un polynôme de cette forme est dans $F$. Donc
+\[
+\begin{aligned}
+F&=\left\{aX^4+bX^3-\left(2a+\frac{3}{2}b\right)X^2\mid(a,b)\in\mathbb{R}^2\right\}\\
+&=\left\{a(X^4-2X^2)+b\left(X^3-\frac{3}{2}X^2\right)\mid(a,b)\in\mathbb{R}^2\right\}=\operatorname{Vect}(P_1,P_2)
+\end{aligned}
+\]
+où $P_1=X^4-2X^2$ et $P_2=X^3-\dfrac{3}{2}X^2$. On vérifie que $(P_1,P_2)$ est un système libre (degrés distincts). C'est donc une base de $F$ et alors $\dim F=2$.
+}
+\item \question{Montrer que le sous-espace vectoriel $G=\operatorname{Vect}(1,X,1+X+X^2)$ est un supplémentaire de $F$ dans $E$.}
+\reponse{
+On vérifie que $(1,X,1+X+X^2)$ est un système libre (degrés étagés). C'est donc une base de $G$ et alors $\dim G=3$. On montre ensuite que $F\cap G=\{0\}$. Soit $P\in F\cap G$. Alors comme $P\in G$, il existe $a,b,c\in\mathbb{R}$ tels que $P=a+bX+c(1+X+X^2)$. Mais comme $P\in F$, on a aussi $P(0)=P'(0)=P'(1)=0$ et on aboutit au système
+\[
+\begin{cases}a+c=0\\b+c=0\\b+3c=0\end{cases}
+\]
+dont l'unique solution est le triplet nul. Donc $P=0$ et $F$ et $G$ sont bien en somme directe. Puisque $\dim E=5=\dim F+\dim G$, $E=F\oplus G$.
+}
+\end{enumerate}
+}

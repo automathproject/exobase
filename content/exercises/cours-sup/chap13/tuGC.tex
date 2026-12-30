@@ -1,0 +1,48 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.16, p. 545
+\uuid{tuGC}
+\titre{Intégrale de sin(nx)/sin(x)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Autre}
+\theme{intégrale, prolongement par continuité, relation de récurrence, trigonométrie}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\texte{
+Pour un entier $n\in\mathbb{N}$, on pose
+\[
+I_n=\int_0^{\pi/2}\frac{\sin nx}{\sin x}\,\mathrm{d}x
+\]
+}
+\begin{enumerate}
+\item \question{Justifier que pour tout entier $n\geqslant0$, l'intégrale $I_n$ existe.}
+\reponse{
+L'intégrale $I_0$ est clairement bien définie. Soit $n\in\mathbb{N}^*$. La fonction $f:x\longmapsto\dfrac{\sin nx}{\sin x}$ est définie et continue sur $\left]0,\pi/2\right]$ par opérations
+sur les fonctions continues. De plus, par équivalents usuels, $\sin nx/\sin x\underset{x\to0}{\sim}n$. Donc $f(x)\xrightarrow[x\to0^+]{}n$. On prolonge alors $f$ par continuité en $0$ en posant $f(0)=n$. La fonction
+ainsi prolongée est continue sur $[0,\pi/2]$ et l'intégrale $I_n$ existe.
+}
+
+\item \question{Calculer pour $n\geqslant2$, $I_n-I_{n-2}$, $I_0$ et $I_1$.}
+\reponse{
+Soit $n\geqslant2$. On utilise la formule valable pour tous $p,q\in\mathbb{R}$ : $\sin p-\sin q=2\cos\dfrac{p+q}{2}\sin\dfrac{p-q}{2}$. Elle livre :
+\[
+I_n-I_{n-2}=\int_0^{\pi/2}2\cos\left((n-1)x\right)\,\mathrm{d}x=\left[2\frac{\sin\left((n-1)x\right)}{n-1}\right]_0^{\pi/2}=\frac{2\sin\left((n-1)\pi/2\right)}{n-1}
+\]
+donc $\boxed{I_n=I_{n-2}+\dfrac{2\sin\left((n-1)\pi/2\right)}{n-1}}$. Par ailleurs $I_0=0$ et $I_1=\pi/2$.
+}
+
+\item \question{En déduire la valeur de $I_n$ pour tout entier $n$.}
+\reponse{
+On utilise les résultats de la question précédente. Si $n=2p$ où $p\in\mathbb{N}^*$ alors
+\[
+I_n=2\left(1-\frac{1}{3}+\frac{1}{5}-\frac{1}{7}+\dots+\frac{(-1)^{p+1}}{2p-1}\right)=\boxed{2\sum_{k=1}^p\frac{(-1)^{k+1}}{2k-1}}.
+\]
+Si $n=2p+1$ avec $p\in\mathbb{N}$ alors $\boxed{I_n=\pi/2}$.
+}
+\end{enumerate}
+}

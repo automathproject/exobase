@@ -1,0 +1,99 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 6.8, p. 253
+\uuid{Irdt}
+\titre{Courbe paramétrée à branches paraboliques et asymptotes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Courbes planes}
+\sousChapitre{Branches infinies}
+\theme{courbe paramétrée, branche parabolique, asymptote, position relative}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{pt.fonctions-vectorielles-courbes.b, pt.fonctions-vectorielles-courbes.c}
+
+\contenu{
+\texte{
+On se donne la courbe paramétrée
+\[
+\Gamma:\quad\begin{cases}
+x(t)=2t+\dfrac{1}{2t-1}\\[1ex]
+y(t)=t^2-\dfrac{1}{2t+1}
+\end{cases}
+\]
+}
+\begin{enumerate}
+\item \question{
+Préciser le domaine de définition de $f:t\mapsto(x(t),y(t))$. Étudier ensuite les variations de $x$ et de $y$ en fonction du
+paramètre $t$.
+}
+\reponse{
+$x$ et $y$ sont toutes deux définies sur $I=\mathbb{R}\setminus\left\{\pm\frac{1}{2}\right\}$. La courbe ne présente pas de
+symétrie évidente. Soit $t\in I$. On a :
+\[
+x'(t)=\frac{8t(t-1)}{(2t-1)^2}\quad\text{et}\quad y'(t)=2\,\frac{4t^3+4t^2+t+1}{(2t+1)^2}=\frac{2(t+1)\left(4t^2+1\right)}{(2t+1)^2}
+\]
+la factorisation du numérateur de $y'$ étant obtenue en remarquant que $-1$ est une racine évidente de $4t^3+4t^2+t+1$. On en
+déduit le tableau de variations suivant :
+\[
+\begin{array}{|c|ccccccccccccc|}
+\hline
+t & -\infty & & -1 & & -\frac{1}{2} & & 0 & & \frac{1}{2} & & 1 & & +\infty\\
+\hline
+x'(t) & & + & \frac{16}{9} & + & \frac{3}{2} & + & 0 & - & \| & - & 0 & + &\\
+\hline
+x(t) & -\infty & \nearrow & -\frac{7}{3} & \nearrow & -\frac{3}{2} & \nearrow & -1 & \searrow & {-\infty}\;\|\;{+\infty} & \searrow & 3 & \nearrow & +\infty\\
+\hline
+y(t) & +\infty & \searrow & 2 & \nearrow & {+\infty}\;\|\;{-\infty} & \nearrow & -1 & \nearrow & -\frac{1}{4} & \nearrow & \frac{2}{3} & \nearrow & +\infty\\
+\hline
+y'(t) & & - & 0 & + & \| & + & 2 & + & \frac{3}{2} & + & \frac{20}{9} & + &\\
+\hline
+\end{array}
+\]
+}
+
+\item
+\begin{enumerate}
+\item \question{Quelle est la nature des branches infinies de $\Gamma$ lorsque $t$ tend vers $\pm\infty$ ?}
+\reponse{
+On vérifie que $\dfrac{y(t)}{x(t)}\xrightarrow[t\to+\infty]{}+\infty$ et $\dfrac{y(t)}{x(t)}\xrightarrow[t\to-\infty]{}-\infty$. Ces deux branches
+infinies sont donc des branches paraboliques de direction $(Oy)$.
+}
+
+\item \question{
+Montrer que lorsque $t$ tend vers $-\frac{1}{2}$ (respectivement $\frac{1}{2}$), $\Gamma$ possède une asymptote dont on
+précisera l'équation. Préciser la position de la courbe par rapport à cette asymptote.
+}
+\reponse{
+Lorsque $t$ tend vers $-\frac{1}{2}$, $\Gamma$ admet une asymptote verticale d'équation $x=-\frac{3}{2}$ et quand $t$ tend vers
+$\frac{1}{2}$, $\Gamma$ admet une asymptote horizontale d'équation $y=-\frac{1}{4}$.
+
+D'après le tableau de variations, $x$ est croissante au voisinage de $-\frac{1}{2}$ : la courbe est à gauche de la première
+asymptote lorsque $t\to-\frac{1}{2}^-$ et à sa droite lorsque $t\to-\frac{1}{2}^+$. De même, $y$ est croissante au voisinage de
+$\frac{1}{2}$ : la courbe est en dessous de la seconde asymptote lorsque $t\to\frac{1}{2}^-$ et au-dessus lorsque
+$t\to\frac{1}{2}^+$.
+}
+
+\item \question{Tracer le support de $\Gamma$.}
+\reponse{
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=0.8]
+\draw[->] (-5,0) -- (5.3,0);
+\draw[->] (0,-5) -- (0,5.6);
+\foreach \k in {-5,-4,-3,-2,-1,1,2,3,4,5} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-4,-3,-2,-1,1,2,3,4,5} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick,domain=-2.1:-0.6,samples=120,smooth] plot ({2*\x+1/(2*\x-1)},{\x*\x-1/(2*\x+1)});
+\draw[red,thick,domain=-0.4:0.415,samples=120,smooth] plot ({2*\x+1/(2*\x-1)},{\x*\x-1/(2*\x+1)});
+\draw[red,thick,domain=0.62:2.3,samples=120,smooth] plot ({2*\x+1/(2*\x-1)},{\x*\x-1/(2*\x+1)});
+\draw[blue,dashed] (-1.5,-5) -- (-1.5,5.5);
+\draw[blue,dashed] (-5,-0.25) -- (5.3,-0.25);
+\draw[<->,blue,thick] (-2.9,2) -- (-1.8,2);
+\draw[<->,blue,thick] (-1,-1.5) -- (-1,-0.5);
+\draw[<->,blue,thick] (3,0.17) -- (3,1.17);
+\end{tikzpicture}
+\end{center}
+}
+\end{enumerate}
+\end{enumerate}
+}

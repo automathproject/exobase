@@ -1,0 +1,43 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.11, p. 777
+\uuid{hKH2}
+\titre{Polynômes de différence seconde nulle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Définition, degré, produit}
+\theme{formule de Taylor, polynômes, différence finie}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d}
+
+\contenu{
+\question{Déterminer tous les polynômes $P\in\mathbb{R}[X]$ vérifiant :
+\[
+P(X+1)-2P(X)+P(X-1)=0
+\]
+}
+\indication{Utiliser une formule de Taylor.}
+\reponse{
+Écrivons les deux formules de Taylor :
+\[
+P(X+1)=P(X)+P'(X)+\frac{1}{2!}P''(X)+\cdots+\frac{1}{n!}P^{(n)}(X)
+\]
+\[
+P(X-1)=P(X)-P'(X)+\frac{1}{2!}P''(X)+\cdots+\frac{(-1)^n}{n!}P^{(n)}(X)
+\]
+Alors la condition de l'énoncé dit que :
+\[
+\frac{1}{2!}P''(X)+\frac{1}{4!}P^{(4)}(X)+\cdots=0
+\]
+Mais alors $P''(X)=0$. En effet, si $P''(X)\neq0$, $P''(X)=a_mX^m+\cdots$ avec $a_m\neq0$. Mais en cherchant le terme en $X^m$ dans l'égalité précédente, on trouve qu'il vaut $\dfrac{a_m}{2}X^m$ (tous les polynômes $P^{(4)},\dots$ sont de degré strictement inférieur à $m$), ce qui est impossible. Donc $P$ est un polynôme de degré $\leqslant1$ :
+\[
+P(X)=aX+b
+\]
+Et on vérifie réciproquement que tout polynôme de cette forme convient.
+
+\textbf{Une autre solution.} On résout $P(X+1)-P(X)=0$. L'ensemble des solutions est l'ensemble des polynômes constants. On résout ensuite $P(X+1)-P(X)=c$. L'ensemble des solutions est l'ensemble des polynômes $cX+d$. Maintenant $P(X+2)-2P(X+1)+P(X)=D\left(D(P)\right)$ avec $D(P)=P(X+1)-P(X)$. On en déduit que les polynômes de degré $\leqslant1$ sont les solutions de $P(X+2)-2P(X+1)+P(X)=0$ puis que les polynômes de degré $\leqslant1$ sont les solutions de $P(X+1)-2P(X)+P(X-1)=0$.
+}
+}

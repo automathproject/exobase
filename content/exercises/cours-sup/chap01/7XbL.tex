@@ -1,0 +1,57 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 1.18, p. 46
+\uuid{7XbL}
+\titre{Trois sommes de racines de l'unité}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Racine n-ieme}
+\theme{racines de l'unité, somme géométrique, formule du binôme, angle moitié}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-complexes.c, pcsi.nombres-complexes.c, ptsi.nombres-complexes.c, mpsi-mp2i.nombres-complexes.f, pcsi.nombres-complexes.f, ptsi.nombres-complexes.f, mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a}
+
+\contenu{
+\texte{
+Pour $n\geqslant2$, on note $\omega=e^{\frac{2i\pi}{n}}$. Calculer les sommes suivantes :
+}
+\begin{enumerate}
+\item \question{$S_1=\displaystyle\sum_{k=0}^{n-1}\omega^{kp}\quad(p\in\mathbb{Z})$}
+\reponse{
+La première somme est géométrique de raison $\omega^p$. La raison est différente de $1$ si et seulement si $p$ n'est pas
+un multiple de $n$. Alors
+\[
+S_1=\frac{\omega^{pn}-1}{\omega^p-1}=\boxed{0}
+\]
+Si $p$ est un multiple de $n$, on trouve $S_1=n$.
+}
+
+\item \question{$S_2=\displaystyle\sum_{k=0}^{n-1}\binom{n}{k}\omega^k$}
+\reponse{
+La deuxième somme se calcule grâce à la formule du binôme :
+\[
+S_2=\sum_{k=0}^{n}\binom{n}{k}\omega^k-\omega^n=(1+\omega)^n-1=\boxed{-2^n\cos^n\frac{\pi}{n}-1}
+\]
+en utilisant la factorisation par l'angle moitié.
+}
+
+\item \question{$S_3=\displaystyle\sum_{k=0}^{n-1}\left|\omega^k-1\right|$}
+\reponse{
+La troisième somme se calcule en remarquant que
+\[
+\left|\omega^k-1\right|=2\left|\sin\frac{k\pi}{n}\right|=2\sin\frac{k\pi}{n}
+\]
+La première égalité est une conséquence de la factorisation de l'angle moitié et la seconde provient du fait que sinus
+est positif si $k\in\llbracket 0,n-1\rrbracket$. On introduit alors la somme $E$ des exponentielles imaginaires
+correspondante que l'on calcule et finalement,
+\[
+E=2\sum_{k=0}^{n-1}e^{\frac{ik\pi}{n}}=2\frac{e^{i\pi}-1}{e^{i\frac{\pi}{n}}-1}=\frac{2ie^{-\frac{i\pi}{2n}}}{\sin\frac{\pi}{2n}}
+\]
+\[
+S_3=\operatorname{Im}(E)=\boxed{2\operatorname{cotan}\left(\frac{\pi}{2n}\right)}
+\]
+}
+\end{enumerate}
+}

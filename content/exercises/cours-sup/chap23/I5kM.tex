@@ -1,0 +1,52 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.58, p. 867
+\uuid{I5kM}
+\titre{Endomorphisme du plan complexe (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, nombres complexes, noyau, image, droite affine}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.a, mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.a, pcsi.applications-lineaires.b, ptsi.applications-lineaires.a, ptsi.applications-lineaires.b, mpsi-mp2i.nombres-complexes.a, pcsi.nombres-complexes.a, ptsi.nombres-complexes.a}
+
+\contenu{
+\texte{On considère $\mathbb{C}$ comme un $\mathbb{R}$-espace vectoriel. Soit $a\in\mathbb{R}$ et
+\[
+f:\left\{\begin{array}{ccc}\mathbb{C} & \longrightarrow & \mathbb{C}\\ z & \longmapsto & (1+ia)z+(1-ia)\overline{z}\end{array}\right.
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $f$ est linéaire.}
+\reponse{On vérifie sans peine que $f$ est linéaire.}
+\item \question{Déterminer $\operatorname{Ker} f$ et le représenter dans le plan complexe (on prendra $a=1$).}
+\reponse{
+Soit $z\in\operatorname{Ker} f$. Alors $f(z)=0$. En notant $u=1+ia$ et en remarquant que $f(z)=(uz)+\overline{(uz)}=2\operatorname{Re}(uz)$, on obtient que $\operatorname{Re}(uz)=0$. Donc il existe $\lambda\in\mathbb{R}$ tel que $uz=i\lambda$, et donc $z=\dfrac{i\lambda}{u}=\lambda\left(\dfrac{a}{1+a^2}+\dfrac{i}{1+a^2}\right)$. On vérifie que réciproquement, tout complexe de cette forme est dans $\operatorname{Ker} f$. Par conséquent,
+\[
+\boxed{\operatorname{Ker} f=\operatorname{Vect}(a+i)}
+\]
+Pour $a=1$, c'est la droite d'équation $y=x$.
+}
+\item \question{Déterminer $\operatorname{Im} f$ et le représenter dans le plan complexe (lorsque $a=1$).}
+\reponse{
+Soit $Z\in\mathbb{C}$. Cherchons $z\in\mathbb{C}$ tel que $f(z)=Z$. Puisque $Z=2\operatorname{Re}(uz)$, il faut nécessairement que $Z\in\mathbb{R}$. Réciproquement, si $Z\in\mathbb{R}$, alors il suffit de choisir $z$ tel que $\operatorname{Re}(2uz)=Z$, c'est-à-dire tel qu'il existe $\lambda\in\mathbb{R}$ avec $2uz=Z+i\lambda$. Par conséquent, $\boxed{\operatorname{Im} f=\mathbb{R}}$. C'est l'axe des réels.
+}
+\item \question{Lorsque $a=1$, trouver les antécédents de $1$ par $f$ et représenter l'ensemble $f^{-1}(\{1\})$.}
+\reponse{
+Lorsque $Z=1$ et $a=1$, on trouve que $z=\dfrac{1}{2(1+i)}+\dfrac{i\lambda}{2(1+i)}=\dfrac{1-i}{4}+\lambda\dfrac{1+i}{4}$. C'est une droite affine passant par le point $\dfrac{1-i}{4}$ et parallèle à la droite vectorielle $\operatorname{Ker} f$.
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=1.6]
+\draw[->,blue,thick] (-1.5,0) -- (1.9,0) node[below] {$\operatorname{Im}f$};
+\draw[->] (0,-1.4) -- (0,1.6);
+\draw[red,thick] (-1.2,-1.2) -- (1.3,1.3) node[above] {$\operatorname{Ker}f$};
+\draw[green!50!black,thick] (-0.8,-1.3) -- (1.7,1.2) node[right] {$f^{-1}(\{1\})$};
+\fill (0.25,-0.25) circle (1pt) node[right] {$\frac{1-i}{4}$};
+\fill (1,1) circle (1pt) node[above left] {$1+i$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+}
+\end{enumerate}
+}

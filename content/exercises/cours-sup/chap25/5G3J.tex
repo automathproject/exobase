@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.83, p. 1002
+\uuid{5G3J}
+\titre{Changement de base dans le plan}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Changement de base, matrice de passage}
+\theme{changement de base, matrice de passage, endomorphisme}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.changements-bases.a, pcsi.matrices-applications-lineaires.c, ptsi.matrices-applications-lineaires.c, mpsi-mp2i.matrices-applications-lineaires.a, pcsi.matrices-applications-lineaires.a, ptsi.matrices-applications-lineaires.a}
+
+\contenu{
+\texte{On considère l'espace vectoriel $\mathbb{R}^2$ muni de sa base canonique $e=(e_1,e_2)$. On considère l'endomorphisme $f$ de $\mathbb{R}^2$ donné par :
+\[
+f(e_1)=e_1+e_2\quad\text{et}\quad f(e_2)=-e_1+2e_2
+\]
+}
+\begin{enumerate}
+\item \question{Déterminer la matrice $A$ de $f$ dans la base canonique $e$.}
+\reponse{$A=\begin{pmatrix}1&-1\\1&2\end{pmatrix}$}
+\item \question{Soit $v=xe_1+ye_2\in\mathbb{R}^2$. Calculer les composantes $x'$ et $y'$ de $f(v)$ dans la base canonique $e$.}
+\reponse{Par linéarité de $f$ : $f(v)=(x-y,x+2y)$.}
+\item \question{On pose : $\varepsilon_1=e_2$ et $\varepsilon_2=e_1+e_2$. Prouver que $\varepsilon=(\varepsilon_1,\varepsilon_2)$ est une base de $\mathbb{R}^2$.}
+\reponse{Comme $\operatorname{Mat}_e(\varepsilon)=\begin{pmatrix}0&1\\1&1\end{pmatrix}$ et que cette matrice est inversible, la famille $\varepsilon$ est une base de $\mathbb{R}^2$.}
+\item \question{Déterminer $P_{e\to\varepsilon}$ ainsi que $P_{\varepsilon\to e}$.}
+\reponse{On a $P_{e\to\varepsilon}=\operatorname{Mat}_e(\varepsilon)$ et $P_{\varepsilon\to e}=(P_{e\to\varepsilon})^{-1}=\begin{pmatrix}-1&1\\1&0\end{pmatrix}$.}
+\item \question{En déduire la matrice $B$ de $f$ dans la base $\varepsilon$ et en déduire les expressions de $f(\varepsilon_1)$ et $f(\varepsilon_2)$ en fonction de $\varepsilon_1$ et $\varepsilon_2$.}
+\reponse{La formule de changement de base amène $B=\operatorname{Mat}_\varepsilon(f)=P_{\varepsilon\to e}\operatorname{Mat}_e(f)P_{e\to\varepsilon}$. Après calcul, on trouve : $B=\begin{pmatrix}3&3\\-1&0\end{pmatrix}$. Donc $f(\varepsilon_1)=3\varepsilon_1-\varepsilon_2$ et $f(\varepsilon_2)=3\varepsilon_1$.}
+\end{enumerate}
+}

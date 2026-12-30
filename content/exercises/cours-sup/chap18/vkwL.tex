@@ -1,0 +1,29 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 18.23, p. 704
+\uuid{vkwL}
+\titre{Intégrale double sur un disque décentré}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Intégration}
+\sousChapitre{Intégrale multiple}
+\theme{intégrale double, translation, coordonnées polaires}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+
+\contenu{
+\question{Calculer $\displaystyle\iint_Dy\exp\left(x^2+y^2-2y\right)\,\mathrm{d}x\,\mathrm{d}y$ avec $D=\left\{(x,y)\in\mathbb{R}^2\mid x^2+y^2-2y\leqslant0\right\}$.}
+\reponse{
+En prenant la translation $u=x$, $v=y-1$, on obtient
+\[
+\begin{aligned}
+\iint_Dy\exp\left(x^2+y^2-2y\right)\,\mathrm{d}x\,\mathrm{d}y&=\iint_{u^2+v^2\leqslant1}\frac{v+1}{e}\exp\left(u^2+v^2\right)\,\mathrm{d}u\,\mathrm{d}v\\
+&=\frac{1}{e}\iint_{u^2+v^2\leqslant1}\exp\left(u^2+v^2\right)\,\mathrm{d}u\,\mathrm{d}v,
+\end{aligned}
+\]
+car l'intégrale $\displaystyle\iint_{u^2+v^2\leqslant1}v\exp\left(u^2+v^2\right)\,\mathrm{d}u\,\mathrm{d}v$ est nulle pour des raisons de symétrie. Donc en passant en polaires,
+\[
+\iint_Dy\exp\left(x^2+y^2-2y\right)\,\mathrm{d}x\,\mathrm{d}y=\frac{2\pi}{e}\int_0^1\rho e^{\rho^2}\,\mathrm{d}\rho=\frac{\pi}{e}\int_0^1e^t\,\mathrm{d}t=\frac{\pi}{e}(e-1)=\pi\left(1-\frac{1}{e}\right).
+\]
+}
+}

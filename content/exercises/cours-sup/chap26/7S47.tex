@@ -1,0 +1,39 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 26.34, p. 1078
+\uuid{7S47}
+\titre{Inversibilité d'une matrice d'entiers par réduction modulo 2}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{déterminant, congruence, matrice inversible}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b}
+
+\contenu{
+\question{Démontrer que la matrice
+\[
+A=\begin{pmatrix}
+167&72&152&396&82&670&742&160\\
+54&315&116&262&764&128&808&784\\
+338&146&83&418&804&468&504&312\\
+658&268&114&203&622&98&580&566\\
+290&590&258&110&805&58&512&346\\
+226&994&294&572&744&93&288&8\\
+392&698&594&372&416&340&343&702\\
+968&274&110&674&260&646&608&217
+\end{pmatrix}
+\]
+est inversible.}
+\reponse{
+Soit $A=(a_{ij})_{1\leqslant i,j\leqslant8}$ et $I_8=(a'_{ij})_{1\leqslant i,j\leqslant8}$. Les coefficients diagonaux de $A$ sont impairs et les autres sont pairs, donc pour tous $1\leqslant i,j\leqslant8$, $a_{ij}\equiv a'_{ij}\pmod2$ et
+\[
+\det(A)=\sum_{\sigma\in\mathfrak{S}_8}\varepsilon(\sigma)a_{\sigma(1),1}\dots a_{\sigma(8),8}\equiv\sum_{\sigma\in\mathfrak{S}_8}\varepsilon(\sigma)a'_{\sigma(1),1}\dots a'_{\sigma(8),8}\equiv\det(I_8)\equiv1\pmod2
+\]
+Donc $\det(A)$ est impair, et donc non nul. Par suite, $A$ est inversible.
+
+Les amateurs de calcul à la main doivent savoir que $\det(A)=-3060949331422362741897$ avant de s'engager dans cette voie.
+}
+}

@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.23, p. 1075
+\uuid{BTaM}
+\titre{Somme de deux projecteurs orthogonaux}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace euclidien, espace normé}
+\sousChapitre{Projection, symétrie}
+\theme{projecteur orthogonal, endomorphisme symétrique, orthogonalité}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.espaces-prehilbertiens.e, pcsi.espaces-prehilbertiens.e}
+
+\contenu{
+\question{Soit $(E,(\cdot\mid\cdot))$ un espace préhilbertien réel, et $p,q$ deux projecteurs orthogonaux. Montrer que les propositions suivantes sont équivalentes :
+\begin{itemize}
+\item $(i)$ $p+q$ est un projecteur orthogonal ;
+\item $(ii)$ $\forall x\in E$, $(p(x)\mid q(x))=0$ ;
+\item $(iii)$ $p\circ q=q\circ p=0$ ;
+\item $(iv)$ $\operatorname{Im} p\perp\operatorname{Im} q$.
+\end{itemize}}
+\reponse{
+\begin{itemize}
+\item $(i)\Longrightarrow(iii)$ : $(p+q)^2=p+q$ donc $p\circ q+q\circ p=0$. En composant par $p$ à gauche, puis à droite, $p\circ q=-p\circ q\circ p=q\circ p$, d'où $p\circ q=q\circ p=0$.
+\item $(iii)\Longrightarrow(ii)$ : $p(x)\in\operatorname{Im} p\subset\operatorname{Ker} q$, et $q(x)\in\operatorname{Im} q$. Comme $\operatorname{Ker} q\perp\operatorname{Im} q$, $(p(x)\mid q(x))=0$.
+\item $(ii)\Longrightarrow(iv)$ : soit $x\in\operatorname{Im} p$. On a $x=p(x)$ et, $q$ étant un projecteur orthogonal, $0=(p(x)\mid q(x))=(x\mid q(x))=\left\|q(x)\right\|^2$. Donc $x\in\operatorname{Ker} q=(\operatorname{Im} q)^\perp$ : $\operatorname{Im} p\perp\operatorname{Im} q$.
+\item $(iv)\Longrightarrow(i)$ : $\operatorname{Im} q\subset(\operatorname{Im} p)^\perp=\operatorname{Ker} p$, donc $p\circ q=0$, et de même $q\circ p=0$. Donc $(p+q)^2=p+q$ et $p+q$ est un projecteur. Comme $((p+q)(x)\mid y)=(x\mid(p+q)(y))$, c'est un projecteur orthogonal.
+\end{itemize}
+}
+}

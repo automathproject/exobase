@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.27, p. 781
+\uuid{updG}
+\titre{Reste de la division par (X − a)(X − b)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Division euclidienne}
+\theme{division euclidienne, reste, formule de Taylor}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.b, pcsi.polynomes.b, ptsi.polynomes.b, mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d}
+
+\contenu{
+\question{Soit $P\in\mathbb{K}[X]$ et $r$ et $s$ les restes de la division de $P$ par $(X-a)$ et par $(X-b)$. Quel est le reste de la division de $P$ par $(X-a)(X-b)$ ? (On déterminera ce reste en fonction de $r,s$ lorsque $a\neq b$ et, si $a=b$, en fonction de $P(a)$ et $P'(a)$.)}
+\indication{Lorsque $a=b$, utiliser la formule de Taylor.}
+\reponse{
+Par division euclidienne, il existe un unique couple $(Q,R)\in\left(\mathbb{K}[X]\right)^2$ tel que $P=(X-a)(X-b)Q+R$ et $\deg R\leqslant1$. Donc $R=\alpha X+\beta$ où $\alpha,\beta\in\mathbb{K}$.
+\begin{itemize}
+\item Si $a\neq b$, alors l'égalité précédente amène $P(a)=\alpha a+\beta$ et $P(b)=\alpha b+\beta$. On résout le système formé par ces deux équations et on trouve $R=\dfrac{P(a)-P(b)}{a-b}X+\dfrac{bP(a)-aP(b)}{b-a}$. Comme $r=P(a)$ et $s=P(b)$, il vient
+\[
+\boxed{R=\frac{r-s}{a-b}X+\frac{br-as}{b-a}}.
+\]
+\item Si $a=b$, on écrit la formule de Taylor :
+\[
+P(X)=P(a)+(X-a)P'(a)+(X-a)^2Q(X)
+\]
+et le reste vaut alors $\boxed{R=P(a)+(X-a)P'(a)}$.
+\end{itemize}
+}
+}

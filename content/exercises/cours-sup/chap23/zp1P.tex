@@ -1,0 +1,47 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.78, p. 873
+\uuid{zp1P}
+\titre{Endomorphismes g tels que fgf = 0}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, sous-espace vectoriel, noyau, image}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b}
+
+\contenu{
+\texte{Soit $E$ un $\mathbb{K}$-espace vectoriel et $f\in\mathcal{L}(E)$. On note
+\[
+A(f)=\left\{g\in\mathcal{L}(E)\mid f\circ g\circ f=0_{\mathcal{L}(E)}\right\}
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $A(f)$ est un sous-espace vectoriel de $\mathcal{L}(E)$.}
+\reponse{
+L'endomorphisme nul est clairement dans $A(f)$ donc $A(f)$ n'est pas vide. Soient $g,g'\in A(f)$ et $\alpha,\alpha'\in\mathbb{K}$. Alors par linéarité de $f$ :
+\[
+f\circ(\alpha g+\alpha'g')\circ f=\alpha f\circ g\circ f+\alpha'f\circ g'\circ f=0
+\]
+car $g,g'\in A(f)$. Donc $A(f)$ est stable par combinaison linéaire. C'est bien un sous-espace vectoriel de $\mathcal{L}(E)$.
+}
+\item \question{Montrer que si $f$ est injective, alors
+\[
+A(f)=\left\{g\in\mathcal{L}(E)\mid\operatorname{Im} f\subset\operatorname{Ker} g\right\}
+\]
+}
+\reponse{
+Supposons que $f$ est injective. Si $g\in\mathcal{L}(E)$ est tel que $\operatorname{Im} f\subset\operatorname{Ker} g$ alors pour tout $x\in E$, $f\circ g\circ f(x)=0$ (car $f(x)\in\operatorname{Ker} g$) donc $g\in A(f)$. Réciproquement, si $g\in A(f)$ alors pour tout $x\in E$, $g(f(x))\in\operatorname{Ker} f$. Mais comme $\operatorname{Ker} f=\{0\}$, il vient que $g(f(x))=0$ et donc que $\operatorname{Im} f\subset\operatorname{Ker} g$.
+}
+\item \question{Montrer que si $f$ est surjective, alors
+\[
+A(f)=\left\{g\in\mathcal{L}(E)\mid\operatorname{Im} g\subset\operatorname{Ker} f\right\}
+\]
+}
+\reponse{
+Supposons maintenant que $f$ est surjective. Si $g\in\mathcal{L}(E)$ est tel que $\operatorname{Im} g\subset\operatorname{Ker} f$ alors pour tout $x\in E$, $f\circ g\circ f(x)=0$ car $g(f(x))\in\operatorname{Im} g\subset\operatorname{Ker} f$. Donc $g\in A(f)$. Réciproquement, si $g\in A(f)$ et si $y\in\operatorname{Im} g$ alors il existe $x\in E$ tel que $g(x)=y$ et comme $f$ est surjective, il existe $x'\in E$ tel que $x=f(x')$. Alors $g\circ f(x')=y$. Mais $f(y)=f\circ g\circ f(x')=0$ car $f\circ g\circ f=0$. Donc $y\in\operatorname{Ker} f$ et $\operatorname{Im} g\subset\operatorname{Ker} f$.
+}
+\end{enumerate}
+}

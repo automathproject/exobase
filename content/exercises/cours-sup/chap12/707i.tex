@@ -1,0 +1,43 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.30, p. 493
+\uuid{707i}
+\titre{Dérivabilité d'une bijection réciproque (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Applications}
+\theme{bijection réciproque, dérivabilité, théorème de la bijection, limite de la dérivée}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c}
+
+\contenu{
+\texte{
+Soit
+\[
+f:\left\{\begin{array}{ccc}\left[\frac{\pi}{2},\pi\right[ & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \frac{1}{\sin x}\end{array}\right.
+\]
+}
+\begin{enumerate}
+\item \question{Vérifier que $f$ réalise une bijection de $\left[\dfrac{\pi}{2},\pi\right[$ sur $\left[1,+\infty\right[$.}
+\reponse{
+La fonction $\sin:\left[\dfrac{\pi}{2},\pi\right[\to\left]0,1\right]$ est strictement décroissante et la fonction $x\longmapsto1/x$ est strictement décroissante sur $\left]0,1\right]$. Donc
+par utilisation de la règle des signes pour la composition des fonctions, $f$ est strictement croissante sur $I=\left[\dfrac{\pi}{2},\pi\right[$. On en déduit que $f$ réalise une bijection
+de $I$ sur $J=f(I)$. Par opérations sur les fonctions continues, $f$ est continue sur $I$ et donc d'après le théorème des valeurs intermédiaires, $J$ est un intervalle de $\mathbb{R}$. Comme
+$f(x)\xrightarrow[x\to\pi^-]{}+\infty$ et que $f(\pi/2)=1$, on en déduit que $J=\left[1,+\infty\right[$.
+}
+
+\item \question{Sans calculer $f^{-1}$, déterminer son ensemble de dérivabilité et calculer sa dérivée.}
+\reponse{
+$f$ est dérivable sur $I$ comme quotient de fonctions dérivables sur $I$. De plus si $x\in I$, $f'(x)=-\cos x/\sin^2x$. On remarque que $f'$ ne s'annule qu'en $\pi/2$. Donc $f^{-1}$ est
+dérivable sur $\left]1,+\infty\right[$. De plus, pour tout $y\in\left]1,+\infty\right[$ :
+\[
+\left(f^{-1}\right)'(y)=\frac{1}{f'\left(f^{-1}(y)\right)}=-\frac{\sin^2f^{-1}(y)}{\cos f^{-1}(y)}.
+\]
+Mais $f^{-1}(y)\xrightarrow[y\to1^+]{}\dfrac{\pi}{2}$ par valeurs supérieures, où le cosinus est négatif. On en déduit que $\left(f^{-1}\right)'(y)\xrightarrow[y\to1^+]{}+\infty$ et donc $f^{-1}$ est, d'après
+le théorème de la limite de la dérivée, non dérivable en $1$. En conclusion $f^{-1}$ est dérivable sur $\left]1,+\infty\right[$.
+}
+\end{enumerate}
+}

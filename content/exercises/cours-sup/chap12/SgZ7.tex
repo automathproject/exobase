@@ -1,0 +1,29 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.66, p. 508
+\uuid{SgZ7}
+\titre{Continuité d'une fonction convexe à l'intérieur de l'intervalle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Fonctions convexes}
+\theme{convexité, inégalité des trois pentes, continuité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.convexite.a, mpsi-mp2i.convexite.b, pcsi.derivabilite.e}
+
+\contenu{
+\question{Montrer qu'une fonction convexe sur un intervalle $I$ est continue sur l'intérieur de l'intervalle $I$.}
+\reponse{
+Soit $x\in I$, un point intérieur. Il existe donc deux points $(z_1,z_2)\in I^2$ tels que $z_1<x<z_2$. Soit $y\in\left]x,z_2\right]$. En utilisant l'inégalité des trois pentes, on trouve que
+\[
+\frac{f(x)-f(z_1)}{x-z_1}\leqslant\frac{f(y)-f(x)}{y-x}\leqslant\frac{f(z_2)-f(x)}{z_2-x}
+\]
+Notons pour $i=1,2$, $\Delta_i=\dfrac{f(x)-f(z_i)}{x-z_i}$. L'inégalité précédente devient :
+\[
+\Delta_1(y-x)\leqslant f(y)-f(x)\leqslant\Delta_2(y-x)
+\]
+et d'après le théorème des gendarmes, $f(y)\xrightarrow[y\to x^+]{}f(x)$. Par les mêmes arguments, en prenant $y\in\left[z_1,x\right[$, on montre également que $f(y)\xrightarrow[y\to x^-]{}f(x)$, et donc que
+$f(y)\xrightarrow[y\to x]{}f(x)$. On a alors montré que $f$ est continue au point $x$.
+}
+}

@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.68, p. 870
+\uuid{BwBF}
+\titre{Caractérisation des homothéties}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Morphismes particuliers}
+\theme{homothétie, endomorphisme, famille liée}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b, mpsi-mp2i.espaces-vectoriels.c, pcsi.espaces-vectoriels.c, ptsi.espaces-vectoriels.c}
+
+\contenu{
+\question{Soit un $\mathbb{K}$-espace vectoriel $E$ et un endomorphisme $u\in\mathcal{L}(E)$ tel que $\forall x\in E$, le système de vecteurs $(x,u(x))$ est lié. Montrer que l'application $u$ est une homothétie.}
+\reponse{
+Par hypothèse, $\forall x\in E\setminus\{0_E\}$, $\exists\lambda(x)\in\mathbb{K}$ tel que $u(x)=\lambda(x).x$. Il faut montrer que l'application $\lambda$ est constante. Soient deux vecteurs non nuls $(x,y)\in E^2$. Nous allons montrer que $\lambda(x)=\lambda(y)$. Étudions deux cas :
+\begin{itemize}
+\item Si le système $(x,y)$ est libre, alors $x+y\neq0_E$ et, comme l'application $u$ est linéaire, on a $u(x+y)=u(x)+u(y)$ et donc $\lambda(x+y).(x+y)=\lambda(x).x+\lambda(y).y$. Donc
+\[
+\left(\lambda(x+y)-\lambda(x)\right).x+\left(\lambda(x+y)-\lambda(y)\right).y=0_E
+\]
+et on tire de cette relation que $\lambda(x)=\lambda(x+y)=\lambda(y)$.
+\item Si le système $(x,y)$ est lié, l'un des vecteurs est combinaison linéaire de l'autre. Il existe donc $\alpha\in\mathbb{K}$, $\alpha\neq0_\mathbb{K}$ tel que $y=\alpha.x$. Puisque $u$ est linéaire, $u(y)=u(\alpha.x)=\alpha.u(x)$ et donc
+\[
+\lambda(y).y=\left(\alpha\times\lambda(x)\right).x
+\]
+d'où puisque $y=\alpha.x$,
+\[
+\left(\alpha\times(\lambda(y)-\lambda(x))\right).x=0_E
+\]
+et comme $x\neq0_E$, et $\alpha\neq0_\mathbb{K}$, on obtient également dans ce cas que $\lambda(x)=\lambda(y)$.
+\end{itemize}
+On a donc montré que la fonction $\lambda$ était constante sur $E\setminus\{0_E\}$ : il existe $\lambda\in\mathbb{K}$ tel que $\forall x\in E\setminus\{0_E\}$, $u(x)=\lambda.x$. Cette égalité est aussi vraie pour $x=0_E$, donc $u=\lambda.\mathrm{id}_E$. Par conséquent, l'endomorphisme $u$ est une homothétie vectorielle.
+}
+}

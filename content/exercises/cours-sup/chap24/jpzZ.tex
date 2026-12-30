@@ -1,0 +1,53 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.102, p. 928
+\uuid{jpzZ}
+\titre{Polynômes à valeurs entières sur les entiers}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Base}
+\theme{polynômes, base, coefficients binomiaux, récurrence}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.dimension-finie.a, mpsi-mp2i.dimension-finie.b, pcsi.dimension-finie.a, pcsi.dimension-finie.b, ptsi.dimension-finie.a, ptsi.dimension-finie.b, mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a, mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a}
+
+\contenu{
+\texte{On pose $P_0=1$ et pour tout $k\in\llbracket1,n\rrbracket$, on pose
+\[
+P_k=\frac{X(X-1)\dots(X-k+1)}{k!}
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $\mathcal{P}=(P_0,\dots,P_n)$ est une base de $\mathbb{R}_n[X]$.}
+\reponse{Pour tout $k\in\llbracket0,n\rrbracket$, $\deg P_k=k$. La famille $\mathcal{P}$, échelonnée en degré et formée de $n+1$ polynômes non nuls, est libre et c'est donc une base de $\mathbb{R}_n[X]$.}
+\item \question{Montrer que : $\forall k\in\llbracket0,n\rrbracket$, $\forall l\in\mathbb{Z}$, $P_k(l)\in\mathbb{Z}$.}
+\reponse{
+Si $k=0$, le résultat est évident. Supposons $k\geqslant1$. Si $l\geqslant k$ alors :
+\[
+P_k(l)=\frac{l(l-1)\dots(l-k+1)}{k!}=\boxed{\binom{l}{k}}
+\]
+Si $l\in\llbracket0,k-1\rrbracket$ on a $P_k(l)=\boxed{0}$ et enfin si $l<0$, en posant $m=-l>0$, on a :
+\[
+\begin{aligned}
+P_k(l)&=\frac{-m(-m-1)\dots(-m-k+1)}{k!}\\
+&=(-1)^k\frac{m(m+1)\dots(m+k-1)}{k!}\\
+&=\boxed{(-1)^k\binom{m+k-1}{k}}
+\end{aligned}
+\]
+Dans chacun des trois cas, $P_k(l)\in\mathbb{Z}$.
+}
+\item \question{Déterminer l'ensemble des polynômes $P$ de $\mathbb{R}_n[X]$ vérifiant : $\forall i\in\mathbb{Z}$, $P(i)\in\mathbb{Z}$.}
+\reponse{
+Soit $P\in\mathbb{R}_n[X]$ vérifiant : $\forall i\in\mathbb{Z}$, $P(i)\in\mathbb{Z}$. Dans la base $\mathcal{P}$, $P$ s'écrit : $P=\displaystyle\sum_{k=0}^na_kP_k$ avec $a_k\in\mathbb{R}$. Mais, $P(0)=a_0$ donc $a_0\in\mathbb{Z}$. De même $P(1)=a_0+a_1$ donc $a_1\in\mathbb{Z}$. Supposons que $a_0,a_1,\dots,a_k\in\mathbb{Z}$ pour $k\in\llbracket1,n-1\rrbracket$ et montrons qu'il en est de même de $a_{k+1}$. On a, comme $P_j(k+1)=0$ si $j>k+1$ et $P_{k+1}(k+1)=1$ :
+\[
+P(k+1)=\underbrace{a_0P_0(k+1)+a_1P_1(k+1)+\dots+a_kP_k(k+1)}_{\in\mathbb{Z}}+a_{k+1}
+\]
+et comme $P(k+1)\in\mathbb{Z}$, il en est de même de $a_{k+1}$. On montre ainsi que toutes les coordonnées de $P$ dans la base $\mathcal{P}$ sont entières. Réciproquement, un polynôme dont les coordonnées dans la base $\mathcal{P}$ sont entières est à valeurs entières sur les entiers. En résumé, l'ensemble recherché est
+\[
+\boxed{\left\{\sum_{k=0}^na_kP_k\ \middle|\ (a_0,\dots,a_n)\in\mathbb{Z}^{n+1}\right\}}
+\]
+}
+\end{enumerate}
+}

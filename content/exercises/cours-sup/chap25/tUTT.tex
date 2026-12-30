@@ -1,0 +1,27 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.102, p. 1010
+\uuid{tUTT}
+\titre{Matrices élémentaires semblables entre elles}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Changement de base, matrice de passage}
+\theme{matrices semblables, matrice élémentaire, trace, permutation}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.changements-bases.b, mpsi-mp2i.changements-bases.c, pcsi.matrices-applications-lineaires.c, ptsi.matrices-applications-lineaires.c, mpsi-mp2i.matrices-applications-lineaires.a, pcsi.matrices-applications-lineaires.a, ptsi.matrices-applications-lineaires.a}
+
+\contenu{
+\question{À quelle condition deux matrices $E_{pq}$ et $E_{kl}$ de la base canonique de $\mathcal{M}_n(\mathbb{R})$ sont-elles semblables ?}
+\reponse{
+Considérons l'espace vectoriel $E=\mathbb{R}^n$ muni de sa base canonique $e$.
+\begin{enumerate}
+\item Une condition nécessaire est que les matrices aient même trace. Donc si $p=q$ et $k\neq l$ (ou bien $p\neq q$ et $k=l$), les deux matrices ne sont pas semblables.
+\item Montrons que deux matrices $E_{pp}$ et $E_{qq}$ ($p\neq q$) sont semblables. Soit $u$ l'unique endomorphisme de $E$ tel que $\operatorname{Mat}_e(u)=E_{pp}$. Considérons la base $e'$ obtenue en permutant les deux vecteurs $e_p$ et $e_q$. Dans la base $e'$, la matrice de $u$ est $E_{qq}$. Par conséquent, les deux matrices $E_{pp}$ et $E_{qq}$ représentent le même endomorphisme dans deux bases différentes : elles sont semblables. Complément : écrivez la matrice de passage de la base $e$ vers la base $e'$, et son inverse.
+\item Soient quatre indices $(p,q)\in\llbracket1,n\rrbracket^2$ avec $p\neq q$ et $(k,l)\in\llbracket1,n\rrbracket^2$ avec $k\neq l$. Notons $u$ l'unique endomorphisme ayant pour matrice $E_{pq}$ dans la base $e$ : $u(e_q)=e_p$ et $u(e_i)=0$ si $i\neq q$. Soit $\sigma$ une permutation de $\llbracket1,n\rrbracket$ telle que $\sigma(p)=k$ et $\sigma(q)=l$, et $e'$ la base obtenue en réordonnant les vecteurs de $e$ de sorte que $e'_{\sigma(i)}=e_i$ pour tout $i$. Alors $u(e'_l)=e'_k$ et $u$ s'annule sur les autres vecteurs de $e'$ : la matrice de l'endomorphisme $u$ dans la base $e'$ est la matrice $E_{kl}$. Donc les matrices $E_{pq}$ et $E_{kl}$ sont semblables. Pouvez-vous écrire la matrice de passage $P_{e\to e'}$ correspondante ? Quel est son inverse ?
+\end{enumerate}
+En conclusion, $E_{pq}$ et $E_{kl}$ sont semblables si et seulement si elles sont toutes les deux diagonales ($p=q$ et $k=l$) ou toutes les deux non diagonales ($p\neq q$ et $k\neq l$).
+}
+}

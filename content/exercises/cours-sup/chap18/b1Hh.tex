@@ -1,0 +1,46 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 18.8, p. 699
+\uuid{b1Hh}
+\titre{Inégalité de Tchebychev pour les intégrales}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Intégration}
+\sousChapitre{Intégrale multiple}
+\theme{intégrale double, inégalité, fonctions croissantes}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+
+\contenu{
+\texte{Soit $f$ et $g$ deux applications continues, croissantes sur $[0,1]$.}
+\question{Démontrer que
+\[
+\int_0^1f(x)g(x)\,\mathrm{d}x\geqslant\int_0^1f(x)\,\mathrm{d}x\cdot\int_0^1g(x)\,\mathrm{d}x.
+\]
+}
+\reponse{
+Dans un premier temps,
+\[
+\int_0^1f(x)\,\mathrm{d}x\cdot\int_0^1g(x)\,\mathrm{d}x=\int_0^1f(x)\,\mathrm{d}x\cdot\int_0^1g(y)\,\mathrm{d}y=\iint_Df(x)g(y)\,\mathrm{d}x\,\mathrm{d}y
+\]
+avec $D=[0,1]^2$. On écrit $D=D_1\cup D_2$ avec $D_1=\left\{(x,y)\in D,\ y\leqslant x\right\}$ et $D_2=\left\{(x,y)\in D,\ x\leqslant y\right\}$.
+
+Comme $f$ et $g$ sont croissantes sur $[0,1]$, sur $D_1$ on a $f(y)\leqslant f(x)$ et $g(y)\leqslant g(x)$, et sur $D_2$ on a $f(x)\leqslant f(y)$ et $g(x)\leqslant g(y)$. Donc on a
+\[
+\left[f(x)-f(y)\right]\left[g(x)-g(y)\right]\geqslant0
+\]
+que ce soit sur $D_1$ ou sur $D_2$, donc sur $D$ tout entier :
+\[
+\iint_D\left[f(x)-f(y)\right]\left[g(x)-g(y)\right]\,\mathrm{d}x\,\mathrm{d}y\geqslant0
+\]
+Soit en développant,
+\[
+\iint_Df(x)g(x)\,\mathrm{d}x\,\mathrm{d}y+\iint_Df(y)g(y)\,\mathrm{d}x\,\mathrm{d}y\geqslant\iint_Df(y)g(x)\,\mathrm{d}x\,\mathrm{d}y+\iint_Df(x)g(y)\,\mathrm{d}x\,\mathrm{d}y
+\]
+Comme $\displaystyle\iint_Df(x)g(x)\,\mathrm{d}x\,\mathrm{d}y=\int_0^1f(x)g(x)\,\mathrm{d}x=\int_0^1f(y)g(y)\,\mathrm{d}y=\iint_Df(y)g(y)\,\mathrm{d}x\,\mathrm{d}y$, on en déduit bien, en divisant par $2$, que
+\[
+\int_0^1f(x)g(x)\,\mathrm{d}x\geqslant\int_0^1f(x)\,\mathrm{d}x\cdot\int_0^1g(x)\,\mathrm{d}x.
+\]
+}
+}

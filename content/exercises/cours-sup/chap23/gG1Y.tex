@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.93, p. 878
+\uuid{gG1Y}
+\titre{Projecteurs de même noyau}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Morphismes particuliers}
+\theme{projecteur, noyau, composition}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b}
+
+\contenu{
+\texte{Soient $E$ un $\mathbb{K}$-espace vectoriel et $p,q\in\mathcal{L}(E)$.}
+\question{Montrer l'équivalence entre :
+\begin{itemize}
+\item $p\circ q=p$ et $q\circ p=q$.
+\item $p$ et $q$ sont des projecteurs et $\operatorname{Ker} p=\operatorname{Ker} q$.
+\end{itemize}
+}
+\reponse{
+\begin{itemize}
+\item $\boxed{\Rightarrow}$ Comme
+\[
+p^2=(p\circ q)\circ p=p\circ(q\circ p)=p\circ q=p,
+\]
+$p$ est un projecteur. On montre de même que $q$ est un projecteur. Si $x\in\operatorname{Ker} p$ alors $q(x)=q\circ p(x)=0$ donc $x\in\operatorname{Ker} q$ et $\operatorname{Ker} p\subset\operatorname{Ker} q$. On montre de même que $\operatorname{Ker} q\subset\operatorname{Ker} p$. Donc $\operatorname{Ker} p=\operatorname{Ker} q$.
+\item $\boxed{\Leftarrow}$ Comme $q$ est un projecteur, $\operatorname{Ker} q$ et $\operatorname{Im} q$ sont supplémentaires dans $E$. Soit $x\in E$. Il existe un unique couple $(x',x'')\in\operatorname{Ker} q\times\operatorname{Im} q$ tel que $x=x'+x''$. Alors
+\[
+p\circ q(x)=p\circ q(x'')=p(x'')\quad\text{et}\quad p(x)=p(x'+x'')=p(x'')
+\]
+car $\operatorname{Ker} p=\operatorname{Ker} q$ et que $q(x'')=x''$. Donc $p\circ q(x)=p(x)$ et $p\circ q=p$. On montre de même que $q\circ p=q$.
+\end{itemize}
+}
+}

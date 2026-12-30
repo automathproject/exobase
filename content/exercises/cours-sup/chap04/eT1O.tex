@@ -1,0 +1,71 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 4.31, p. 193
+\uuid{eT1O}
+\titre{Simplifications avec les fonctions hyperboliques réciproques}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonctions circulaires et hyperboliques inverses}
+\sousChapitre{Fonctions hyperboliques et hyperboliques inverses}
+\theme{fonctions hyperboliques, fonctions hyperboliques réciproques}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c}
+
+\contenu{
+\texte{
+Simplifier, là où elles sont définies, les expressions suivantes :
+}
+\begin{enumerate}
+\item \question{$\operatorname{ch}(\operatorname{argsh} x)$}
+\reponse{
+Soit $x\in\mathbb{R}$. Comme $\operatorname{ch}$ est strictement positive sur $\mathbb{R}$, $\operatorname{ch} x=\sqrt{1+\operatorname{sh}^2x}$ et :
+\[
+\operatorname{ch}(\operatorname{argsh} x)=\sqrt{1+\operatorname{sh}^2(\operatorname{argsh} x)}=\boxed{\sqrt{1+x^2}}.
+\]
+}
+
+\item \question{$\operatorname{th}(\operatorname{argsh} x)$}
+\reponse{
+Soit $x\in\mathbb{R}$. Comme $\operatorname{th} x=\dfrac{\operatorname{sh} x}{\operatorname{ch} x}$ :
+\[
+\operatorname{th}(\operatorname{argsh} x)=\frac{\operatorname{sh}(\operatorname{argsh} x)}{\operatorname{ch}(\operatorname{argsh} x)}=\boxed{\frac{x}{\sqrt{1+x^2}}}.
+\]
+}
+
+\item \question{$\operatorname{sh}(2\operatorname{argsh} x)$}
+\reponse{
+Soit $x\in\mathbb{R}$. En utilisant les formules d'addition,
+\[
+\operatorname{sh}(2\operatorname{argsh} x)=2\operatorname{ch}(\operatorname{argsh} x)\operatorname{sh}(\operatorname{argsh} x)=\boxed{2x\sqrt{1+x^2}}.
+\]
+}
+
+\item \question{$\operatorname{sh}(\operatorname{argch} x)$}
+\reponse{
+Soit $x\in\left[1,+\infty\right[$. Comme $\operatorname{sh}$ est positive sur $\left[0,+\infty\right[$, $\operatorname{sh} y=\sqrt{\operatorname{ch}^2y-1}$ pour tout
+$y\geqslant0$ et
+\[
+\operatorname{sh}(\operatorname{argch} x)=\sqrt{\operatorname{ch}^2(\operatorname{argch} x)-1}=\boxed{\sqrt{x^2-1}}.
+\]
+}
+
+\item \question{$\operatorname{th}(\operatorname{argch} x)$}
+\reponse{
+Soit $x\in\left[1,+\infty\right[$.
+\[
+\operatorname{th}(\operatorname{argch} x)=\frac{\operatorname{sh}(\operatorname{argch} x)}{\operatorname{ch}(\operatorname{argch} x)}=\boxed{\frac{\sqrt{x^2-1}}{x}}.
+\]
+}
+
+\item \question{$\operatorname{ch}(\operatorname{argth} x)$}
+\reponse{
+Soit $x\in\left]-1,1\right[$. De : $1-\operatorname{th}^2y=\dfrac{1}{\operatorname{ch}^2y}$, on déduit, $\operatorname{ch}$ étant positive sur $\mathbb{R}$ :
+$\operatorname{ch} y=\dfrac{1}{\sqrt{1-\operatorname{th}^2y}}$. Par suite :
+\[
+\operatorname{ch}(\operatorname{argth} x)=\frac{1}{\sqrt{1-\operatorname{th}^2(\operatorname{argth} x)}}=\boxed{\frac{1}{\sqrt{1-x^2}}}.
+\]
+}
+\end{enumerate}
+}

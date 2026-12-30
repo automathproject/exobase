@@ -1,0 +1,74 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.17, p. 320
+\uuid{4qJs}
+\titre{Somme des cubes des impairs et somme télescopique}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Propriétés de R}
+\sousChapitre{Autre}
+\theme{récurrence, somme télescopique, décomposition en éléments simples}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a, mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a, pcsi.raisonnement-vocabulaire-ensembliste.a, ptsi.raisonnement-vocabulaire-ensembliste.a}
+
+\contenu{
+\texte{
+Soit $n\geqslant1$. On considère les deux sommes
+\[
+S_n=\sum_{k=1}^n(2k-1)^3=1^3+3^3+5^3+\ldots+(2n-1)^3
+\]
+\[
+\widetilde{S}_n=\sum_{k=1}^n\frac{1}{k(k+1)}=\frac{1}{1\times2}+\frac{1}{2\times3}+\frac{1}{3\times4}+\ldots+\frac{1}{n\times(n+1)}
+\]
+}
+\begin{enumerate}
+\item
+\begin{enumerate}
+\item \question{Calculer $S_1$, $S_2$ et $S_3$.}
+\reponse{
+$S_1=1$, $S_2=28$ et $S_3=153$.
+}
+
+\item \question{Démontrer par récurrence que : $\forall n\geqslant1,\quad S_n=2n^4-n^2$.}
+\reponse{
+La formule est vraie au rang $1$. Soit $n\in\mathbb{N}^*$. Supposons la formule vraie au rang $n$ et démontrons-la au rang $n+1$. En appliquant
+l'hypothèse de récurrence, on calcule que
+$S_{n+1}=S_n+(2n+1)^3=2n^4-n^2+8n^3+12n^2+6n+1=2n^4+8n^3+11n^2+6n+1$. Par ailleurs $2(n+1)^4-(n+1)^2=2n^4+8n^3+11n^2+6n+1$ et donc
+$S_{n+1}=2(n+1)^4-(n+1)^2$. La propriété est prouvée par récurrence.
+}
+\end{enumerate}
+
+\item
+\begin{enumerate}
+\item \question{Déterminer deux réels $\alpha$ et $\beta$ tels que : $\forall p\in\mathbb{N}^*,\quad\dfrac{1}{p(p+1)}=\dfrac{\alpha}{p}+\dfrac{\beta}{p+1}$.}
+\reponse{
+Après mise au même dénominateur et identification, on trouve : $\alpha=1$ et $\beta=-1$.
+}
+
+\item \question{En déduire une expression simple de $\widetilde{S}_n$.}
+\reponse{
+On en déduit que :
+\[
+\begin{aligned}
+\widetilde{S}_n & =\frac{1}{1\times2}+\frac{1}{2\times3}+\frac{1}{3\times4}+\ldots+\frac{1}{n\times(n+1)}\\
+& =\left(\frac{1}{1}-\frac{1}{2}\right)+\left(\frac{1}{2}-\frac{1}{3}\right)+\left(\frac{1}{3}-\frac{1}{4}\right)+\ldots+\left(\frac{1}{n}-\frac{1}{n+1}\right)\\
+& =1-\frac{1}{n+1}
+\end{aligned}
+\]
+par télescopage.
+}
+
+\item \question{Retrouver ce résultat en effectuant un raisonnement par récurrence.}
+\reponse{
+La propriété est vraie au rang $1$. Soit $n\in\mathbb{N}^*$. Supposons la formule vraie au rang $n$ et démontrons-la au rang $n+1$. Appliquant
+l'hypothèse de récurrence :
+\[
+\widetilde{S}_{n+1}=\widetilde{S}_n+\frac{1}{(n+1)\times(n+2)}=1-\frac{1}{n+1}+\frac{1}{n+1}-\frac{1}{n+2}=1-\frac{1}{n+2}
+\]
+et la formule est prouvée par récurrence.
+}
+\end{enumerate}
+\end{enumerate}
+}

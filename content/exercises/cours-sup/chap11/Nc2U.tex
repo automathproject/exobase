@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.57, p. 455
+\uuid{Nc2U}
+\titre{Minimum d'une fonction continue tendant vers l'infini}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : théorie}
+\theme{continuité sur un segment, théorème des bornes, minimum, limite de fonction}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c}
+
+\contenu{
+\question{
+Soit une fonction $f$ continue sur $\mathbb{R}$. On suppose que
+\[
+f(x)\xrightarrow[x\to+\infty]{}+\infty\text{ et }f(x)\xrightarrow[x\to-\infty]{}+\infty
+\]
+Montrer que la fonction $f$ possède un minimum.
+}
+\reponse{
+Soit $x_0\in\mathbb{R}$. Posons $A=f(x_0)$. Comme $f(x)\xrightarrow[x\to\pm\infty]{}+\infty$, d'après la définition de la limite, il existe $B>0$ tel que $\forall x\in\mathbb{R}$,
+$|x|\geqslant B\Longrightarrow f(x)\geqslant A$. Quitte à augmenter $B$, on peut supposer que $x_0\in[-B,B]$. La fonction $f$ est continue sur le segment $[-B,B]$ et donc possède un minimum sur ce
+segment :
+\[
+\exists c\in[-B,B]\mid\forall x\in[-B,B],\ f(c)\leqslant f(x)
+\]
+Montrons que $\forall x\in\mathbb{R}$, $f(x)\geqslant f(c)$ ce qui montrera que $f(c)$ est un minimum de $f$ sur $\mathbb{R}$. Soit $x\in\mathbb{R}$. Si $x\in[-B,B]$, on a bien
+$f(c)\leqslant f(x)$. Si $x\not\in[-B,B]$, alors $f(x)\geqslant A=f(x_0)$ et comme $x_0\in[-B,B]$, il vient que $f(x)\geqslant f(x_0)\geqslant f(c)$.
+}
+}

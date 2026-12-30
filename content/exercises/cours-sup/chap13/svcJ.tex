@@ -1,0 +1,48 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.74, p. 566
+\uuid{svcJ}
+\titre{Dérivées de fonctions définies par une intégrale}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{théorème fondamental de l'analyse, intégrale, dérivée}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d}
+
+\contenu{
+\texte{
+Soit $f:\mathbb{R}\to\mathbb{R}$ une fonction continue. Montrer que les fonctions $g$ suivantes sont de classe $\mathcal{C}^1$ sur un intervalle à déterminer et calculer leur dérivée en
+fonction de $f$ :
+}
+\begin{enumerate}
+\item \question{$g(x)=\displaystyle\int_{2x}^{x^2}f(t)\,\mathrm{d}t$}
+\reponse{
+Comme $f$ est continue sur $\mathbb{R}$, elle admet une primitive $F$ sur $\mathbb{R}$ d'après le théorème fondamental de l'analyse. Pour tout $x\in\mathbb{R}$, $g(x)=F\left(x^2\right)-F(2x)$.
+La fonction $g$ est donc de classe $\mathcal{C}^1$ sur $\mathbb{R}$ par opérations sur les fonctions $\mathcal{C}^1$ sur $\mathbb{R}$ et $g'(x)=2xf\left(x^2\right)-2f(2x)$.
+}
+
+\item \question{$g(x)=\displaystyle\int_0^{x^2}\operatorname{sh}(t)f\left(\operatorname{ch} t\right)\,\mathrm{d}t$}
+\reponse{
+La fonction $t\longmapsto F\left(\operatorname{ch} t\right)$ est une primitive de $t\longmapsto\operatorname{sh}(t)f\left(\operatorname{ch} t\right)$ donc, pour tout $x\in\mathbb{R}$, $g(x)=F\left(\operatorname{ch}\left(x^2\right)\right)-F(1)$. La
+fonction $g$ est donc de classe $\mathcal{C}^1$ sur $\mathbb{R}$ par opérations sur les fonctions $\mathcal{C}^1$ sur $\mathbb{R}$. De plus pour tout $x\in\mathbb{R}$,
+$g'(x)=2x\operatorname{sh}\left(x^2\right)f\left(\operatorname{ch}\left(x^2\right)\right)$.
+}
+
+\item \question{$g(x)=\displaystyle\int_0^xf(t+x)\,\mathrm{d}t$}
+\reponse{
+Pour tout $x\in\mathbb{R}$, $t\longmapsto F(t+x)$ est une primitive de $t\longmapsto f(t+x)$ donc la fonction $g$, donnée pour tout $x\in\mathbb{R}$ par $g(x)=F(2x)-F(x)$, est de classe
+$\mathcal{C}^1$ sur $\mathbb{R}$ par opérations sur les fonctions $\mathcal{C}^1$. De plus $g'(x)=2f(2x)-f(x)$.
+}
+
+\item \question{$g(x)=\displaystyle\int_1^x\frac{f\left(\ln t\right)}{t}\,\mathrm{d}t$}
+\reponse{
+La fonction $t\longmapsto F\left(\ln t\right)$ est une primitive de $t\longmapsto\dfrac{f\left(\ln t\right)}{t}$ sur $\mathbb{R}_+^*$ donc la fonction $g$, donnée pour tout
+$x\in\mathbb{R}_+^*$ par $g(x)=F\left(\ln x\right)-F(0)$, est de classe $\mathcal{C}^1$ sur $\mathbb{R}_+^*$ par opérations sur les fonctions $\mathcal{C}^1$. De plus
+$g'(x)=\dfrac{f\left(\ln x\right)}{x}$.
+}
+\end{enumerate}
+}

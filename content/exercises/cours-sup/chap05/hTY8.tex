@@ -1,0 +1,60 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 5.20, p. 223
+\uuid{hTY8}
+\titre{Changement de variable t = √x et raccord en 0}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Résolution d'équation différentielle du deuxième ordre}
+\theme{équation différentielle linéaire du second ordre, changement de variable, raccordement de solutions}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.c, pcsi.techniques-calcul-primitives.c, ptsi.techniques-calcul-primitives.c}
+
+\contenu{
+\question{
+Résoudre sur $\left]0,+\infty\right[$ puis sur $\mathbb{R}$ :
+\[
+(E)\quad4xy''+2y'-y=0
+\]
+(on posera $t=\sqrt{x}$).
+}
+\reponse{
+Soit $y$ une solution de $(E)$ sur $\left]0,+\infty\right[$. Posons $z(t)=y\left(t^2\right)$. Comme $y$ est deux fois
+dérivable il en est de même de $z$ et on a :
+\[
+\begin{cases}
+z(t) & =y\left(t^2\right)\\
+z'(t) & =2ty'\left(t^2\right)\\
+z''(t) & =2y'\left(t^2\right)+4t^2y''\left(t^2\right)
+\end{cases}.
+\]
+Comme $y$ est solution de la première équation, $z$ est solution de : $f''-f=0$. Par conséquent, il existe
+$(A,B)\in\mathbb{R}^2$ tel que $z:t\mapsto A\operatorname{ch} t+B\operatorname{sh} t$. La fonction $y$ est alors donnée par :
+$y:x\mapsto A\operatorname{ch}(\sqrt{x})+B\operatorname{sh}(\sqrt{x})$. Réciproquement, on vérifie que les fonctions de cette forme sont solutions de
+l'équation sur $\left]0,+\infty\right[$.
+
+Sur $\left]-\infty,0\right[$, on pose $x=-t^2$ et $z(t)=y\left(-t^2\right)$.
+\[
+\begin{cases}
+z(t) & =y\left(-t^2\right)\\
+z'(t) & =-2ty'\left(-t^2\right)\\
+z''(t) & =-2y'\left(-t^2\right)+4t^2y''\left(-t^2\right)
+\end{cases}.
+\]
+Donc $z''(t)=-z(t)$. Donc il existe $(A',B')\in\mathbb{R}^2$ tel que $z:t\mapsto A'\cos t+B'\sin t$. La fonction $y$ est alors
+donnée par : $y:x\mapsto A'\cos(\sqrt{-x})+B'\sin(\sqrt{-x})$. Réciproquement, on vérifie que les fonctions de cette forme sont
+solutions de l'équation sur $\left]-\infty,0\right[$.
+
+Pour avoir une solution sur $\mathbb{R}$, la continuité en zéro impose $A=A'$. Pour $x>0$,
+\[
+y'(x)=\frac{A\operatorname{sh}(\sqrt{x})+B\operatorname{ch}(\sqrt{x})}{2\sqrt{x}}
+\]
+n'a de limite finie en $0^+$ que si $B=0$ ; de même, la dérivabilité à gauche impose $B'=0$. Réciproquement, si on se donne
+$A\in\mathbb{R}$, la fonction $\psi_A$ définie par $\psi_A(x)=A\operatorname{ch}(\sqrt{x})$ pour $x\geqslant0$ et
+$\psi_A(x)=A\cos(\sqrt{-x})$ pour $x\leqslant0$ est solution sur $\mathbb{R}$ : elle est deux fois dérivable en $0$ car
+$\psi_A(x)=A\left(1+\dfrac{x}{2}+\dfrac{x^2}{24}+\ldots\right)$ des deux côtés de $0$.
+}
+}

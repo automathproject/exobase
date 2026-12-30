@@ -1,0 +1,46 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.17, p. 678
+\uuid{kfud}
+\titre{Continuité et classe C¹ en (0,0) de trois fonctions}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonction de plusieurs variables}
+\sousChapitre{Différentiabilité}
+\theme{continuité, dérivées partielles, classe C¹, coordonnées polaires}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-deux-variables.b, pcsi.fonctions-deux-variables.b, ptsi.fonctions-deux-variables.b, mpsi-mp2i.fonctions-deux-variables.a, pcsi.fonctions-deux-variables.a, ptsi.fonctions-deux-variables.a}
+
+\contenu{
+\texte{Étudier la continuité, l'existence et la continuité des dérivées partielles premières de $f$ :}
+\begin{enumerate}
+\item \question{$f(x,y)=\begin{cases}x^2y^2\ln\left(x^2+y^2\right) & \text{si }(x,y)\neq(0,0)\\0 & \text{si }(x,y)=(0,0)\end{cases}$}
+\reponse{
+En polaire, $f(\rho\cos\theta,\rho\sin\theta)=\rho^4\cos^2\theta\sin^2\theta\ln\left(\rho^2\right)$. Donc $|f(\rho\cos\theta,\rho\sin\theta)|\leqslant-\rho^4\ln\left(\rho^2\right)$ (pour $\rho<1$). Comme $\displaystyle\lim_{\rho\to0}\rho^4\ln\left(\rho^2\right)=0$ on en déduit que $\displaystyle\lim_{(x,y)\to(0,0)}f(x,y)=0$. Donc $f$ est continue en $(0,0)$.
+
+En dehors de $(0,0)$, $f$ est de classe $\mathcal{C}^1$. On a, pour $(x,y)\neq(0,0)$, $\dfrac{\partial f}{\partial x}(x,y)=2xy^2\ln\left(x^2+y^2\right)+x^2y^2\dfrac{2x}{x^2+y^2}$. Toujours en polaire,
+\[
+\dfrac{\partial f}{\partial x}(\rho\cos\theta,\rho\sin\theta)=2\rho^3\cos\theta\sin^2\theta\ln\left(\rho^2\right)+\frac{2\rho^5\cos^3\theta\sin^2\theta}{\rho^2}.
+\]
+Donc $\left|\dfrac{\partial f}{\partial x}(\rho\cos\theta,\rho\sin\theta)\right|\leqslant-2\rho^3\ln\left(\rho^2\right)+2\rho^3$ (pour $\rho<1$). Là encore, comme $\displaystyle\lim_{\rho\to0}\left(-2\rho^3\ln\left(\rho^2\right)+2\rho^3\right)=0$, $\displaystyle\lim_{(x,y)\to(0,0)}\dfrac{\partial f}{\partial x}(x,y)=0$. Par ailleurs, pour $x\neq0$, $\dfrac{f(x,0)-f(0,0)}{x}=0$, donc $\dfrac{\partial f}{\partial x}(0,0)=0$.
+
+On a donc $\displaystyle\lim_{(x,y)\to(0,0)}\dfrac{\partial f}{\partial x}(x,y)=\dfrac{\partial f}{\partial x}(0,0)=0$. C'est bien dire que $\dfrac{\partial f}{\partial x}$ est continue en $(0,0)$. De même $\dfrac{\partial f}{\partial y}$ est continue en $(0,0)$ et donc $f$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$.
+}
+
+\item \question{$f(x,y)=\begin{cases}\left(x^2+y^2\right)\sin\dfrac{1}{\sqrt{x^2+y^2}} & \text{si }(x,y)\neq(0,0)\\0 & \text{si }(x,y)=(0,0)\end{cases}$}
+\reponse{
+Comme $|f(x,y)|\leqslant x^2+y^2$, $f$ est continue en $(0,0)$, donc sur $\mathbb{R}^2$. Elle est de classe $\mathcal{C}^1$ en dehors de $(0,0)$.
+
+La fonction $r\longmapsto r^2\sin\left(\dfrac{1}{r}\right)$, prolongée par $0$ en $0$, est dérivable sur $\mathbb{R}$ mais n'est pas de classe $\mathcal{C}^1$ car sa dérivée $2r\sin\left(\dfrac{1}{r}\right)-\cos\left(\dfrac{1}{r}\right)$ n'a pas de limite en zéro. De même, la première fonction partielle en $(0,0)$, $x\longmapsto x^2\sin\left(\dfrac{1}{|x|}\right)$, est dérivable en $0$, de dérivée $\dfrac{\partial f}{\partial x}(0,0)=0$, et admet pour $x\neq0$ comme dérivée $\dfrac{\partial f}{\partial x}(x,0)=2x\sin\left(\dfrac{1}{|x|}\right)-\operatorname{signe}(x)\cos\left(\dfrac{1}{|x|}\right)$ qui n'a pas de limite en $0$, et où $\operatorname{signe}(x)$ représente le signe de $x$. A fortiori $(x,y)\longmapsto\dfrac{\partial f}{\partial x}(x,y)$ n'admet pas de limite en $(0,0)$. Il en est de même de $\dfrac{\partial f}{\partial y}$. Les dérivées partielles existent donc sur $\mathbb{R}^2$ mais ne sont pas continues en $(0,0)$.
+}
+
+\item \question{$f(x,y)=\begin{cases}\dfrac{e^{x^4}-e^{y^4}}{\left(x^2+y^2\right)^2} & \text{si }(x,y)\neq(0,0)\\1 & \text{si }(x,y)=(0,0)\end{cases}$}
+\reponse{
+Aïe ! En polaire, on a $f(\rho\cos\theta,\rho\sin\theta)=\dfrac{\exp\left(\rho^4\cos^4\theta\right)-\exp\left(\rho^4\sin^4\theta\right)}{\rho^4}=\cos^4\theta-\sin^4\theta+o(1)$ et on se rend compte qu'il y a un problème en zéro et que la limite dépend de la direction choisie : pour $x\neq0$, on a $f(x,x)=0$ et $f(2x,x)=\dfrac{e^{16x^4}-e^{x^4}}{\left(5x^2\right)^2}\xrightarrow[x\to0]{}\dfrac{3}{5}$ donc $f$ n'admet pas de limite en $(0,0)$. Elle n'y est pas continue, il n'est donc pas question de classe $\mathcal{C}^1$.
+
+En $(0,0)$, $\dfrac{f(x,0)-f(0,0)}{x}=\dfrac{e^{x^4}-1-x^4}{x^5}\xrightarrow[x\to0]{}0$ donc $\dfrac{\partial f}{\partial x}(0,0)=0$ ; mais $f(0,y)=\dfrac{1-e^{y^4}}{y^4}\xrightarrow[y\to0]{}-1$ donc $\dfrac{f(0,y)-f(0,0)}{y}$ n'a pas de limite finie en $0$ : $f$ n'admet pas de dérivée partielle par rapport à $y$ en $(0,0)$.
+}
+\end{enumerate}
+}

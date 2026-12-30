@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice B2.19, p. 1208
+\uuid{gWWH}
+\titre{Déterminant de sommes de puissances}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{déterminant de Vandermonde, produit matriciel}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b}
+
+\contenu{
+\question{Soit $a,b,c,d\in\mathbb{C}$. Calculer
+\[
+\begin{vmatrix}b+c+d&a+c+d&a+b+d&a+b+c\\b^2+c^2+d^2&a^2+c^2+d^2&a^2+b^2+d^2&a^2+b^2+c^2\\b^3+c^3+d^3&a^3+c^3+d^3&a^3+b^3+d^3&a^3+b^3+c^3\\b^4+c^4+d^4&a^4+c^4+d^4&a^4+b^4+d^4&a^4+b^4+c^4\end{vmatrix}
+\]}
+\reponse{
+La matrice de ce déterminant est égale au produit
+\[
+\begin{pmatrix}a&b&c&d\\a^2&b^2&c^2&d^2\\a^3&b^3&c^3&d^3\\a^4&b^4&c^4&d^4\end{pmatrix}\times\begin{pmatrix}0&1&1&1\\1&0&1&1\\1&1&0&1\\1&1&1&0\end{pmatrix}
+\]
+À l'aide d'un déterminant de Vandermonde :
+\[
+\begin{vmatrix}a&b&c&d\\a^2&b^2&c^2&d^2\\a^3&b^3&c^3&d^3\\a^4&b^4&c^4&d^4\end{vmatrix}=abcd\begin{vmatrix}1&1&1&1\\a&b&c&d\\a^2&b^2&c^2&d^2\\a^3&b^3&c^3&d^3\end{vmatrix}=abcd(d-c)(d-b)(d-a)(c-b)(c-a)(b-a)
+\]
+En additionnant toutes les lignes dans la première, puis en soustrayant la première ligne des autres après mise en facteur :
+\[
+\begin{vmatrix}0&1&1&1\\1&0&1&1\\1&1&0&1\\1&1&1&0\end{vmatrix}=3\begin{vmatrix}1&1&1&1\\1&0&1&1\\1&1&0&1\\1&1&1&0\end{vmatrix}=3\begin{vmatrix}1&1&1&1\\0&-1&0&0\\0&0&-1&0\\0&0&0&-1\end{vmatrix}=-3
+\]
+Donc le déterminant cherché vaut
+\[
+\boxed{-3abcd(d-c)(d-b)(d-a)(c-b)(c-a)(b-a)}
+\]
+}
+}

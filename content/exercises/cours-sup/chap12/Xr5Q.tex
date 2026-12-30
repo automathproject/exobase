@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 12.61, p. 522
+\uuid{Xr5Q}
+\titre{Convexité du logarithme d'une fonction}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Fonctions convexes}
+\theme{fonction convexe, convexité logarithmique, discriminant}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.convexite.a, mpsi-mp2i.convexite.b, pcsi.derivabilite.e}
+
+\contenu{
+\question{Soit $f:\mathbb{R}\to\mathbb{R}$ une fonction à valeurs strictement positives. On suppose que, pour tout $\alpha\in\mathbb{R}$, $f_\alpha:x\mapsto e^{\alpha x}f(x)$ est convexe sur $\mathbb{R}$. Démontrer que $g:x\mapsto\ln(f(x))$ est convexe sur $\mathbb{R}$.}
+\reponse{
+\begin{enumerate}
+\item Si on suppose $f$ deux fois dérivable sur $\mathbb{R}$, on a
+\[
+f_\alpha'(x)=\left(\alpha f(x)+f'(x)\right)e^{\alpha x}\quad\text{et}\quad f_\alpha''(x)=\left(\alpha^2f(x)+2\alpha f'(x)+f''(x)\right)e^{\alpha x}
+\]
+Par hypothèse, on a $f_\alpha''(x)\geqslant0$, et ceci pour tout $\alpha$. On en déduit que le discriminant du trinôme en $\alpha$ est négatif ou nul. Donc $\left(f'(x)\right)^2-f''(x)f(x)\leqslant0$, et ceci pour tout $x$ réel.
+
+Or $g$ est deux fois dérivable et $g''(x)=\dfrac{f''(x)f(x)-\left(f'(x)\right)^2}{f(x)^2}\geqslant0$. On en déduit que $g$ est convexe.
+\item Si on ne suppose plus $f$ deux fois dérivable sur $\mathbb{R}$, la démonstration est plus acrobatique. Pour $x\neq y$ et $t\in[0,1]$, on pose $\alpha=-\dfrac{\ln(f(x))-\ln(f(y))}{x-y}$. Par hypothèse, $f_\alpha$ est convexe sur $\mathbb{R}$, donc
+\[
+\exp\left(\alpha(tx+(1-t)y)\right)f(tx+(1-t)y)\leqslant te^{\alpha x}f(x)+(1-t)e^{\alpha y}f(y)
+\]
+soit
+\[
+\begin{aligned}
+f(tx+(1-t)y)&\leqslant t\exp\left(\alpha(x-y)(1-t)\right)f(x)+(1-t)\exp\left(-\alpha(x-y)t\right)f(y)\\
+&\leqslant t\left(\frac{f(x)}{f(y)}\right)^{t-1}f(x)+(1-t)\left(\frac{f(x)}{f(y)}\right)^{t}f(y)\\
+&\leqslant f(x)^tf(y)^{1-t}
+\end{aligned}
+\]
+En prenant les logarithmes, on obtient la convexité de $g$ sur $\mathbb{R}$.
+\end{enumerate}
+}
+}

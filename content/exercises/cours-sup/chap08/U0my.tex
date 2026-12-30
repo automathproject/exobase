@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.3, p. 314
+\uuid{U0my}
+\titre{Divisibilité par 6 démontrée par récurrence}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Récurrence}
+\theme{récurrence, divisibilité}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a, pcsi.raisonnement-vocabulaire-ensembliste.a, ptsi.raisonnement-vocabulaire-ensembliste.a}
+
+\contenu{
+\question{
+Montrer par récurrence que pour tout $n\in\mathbb{N}$, $n\left(n^2+5\right)$ est divisible par $6$.
+}
+\reponse{
+La propriété est clairement vraie au rang $0$ ce qui nous permet d'initialiser la récurrence. Soit $n\in\mathbb{N}$. On suppose que $6$
+divise $n\left(n^2+5\right)$. Montrons que $6$ divise $(n+1)\left((n+1)^2+5\right)$. Mais :
+\[
+(n+1)\left((n+1)^2+5\right)=n\left(n^2+5\right)+3n^2+3n+6=n\left(n^2+5\right)+3n(n+1)+6
+\]
+et :
+\begin{itemize}
+\item $n\left(n^2+5\right)$ est divisible par $6$ d'après l'hypothèse de récurrence ;
+\item $3n(n+1)$ est divisible par $6$ car l'un des deux entiers $n$ ou $n+1$ est pair donc divisible par $2$.
+\end{itemize}
+Donc $(n+1)\left((n+1)^2+5\right)$ est divisible par $6$ et la propriété est prouvée par récurrence.
+}
+}

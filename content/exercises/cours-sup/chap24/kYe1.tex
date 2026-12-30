@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.101, p. 928
+% Mise à jour : édition du 2 juillet 2013, exercice 24.104, p. 960
+\uuid{kYe1}
+\titre{Base de polynômes de même degré}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Base}
+\theme{base, polynômes, famille libre}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.dimension-finie.a, mpsi-mp2i.dimension-finie.b, pcsi.dimension-finie.a, pcsi.dimension-finie.b, ptsi.dimension-finie.a, ptsi.dimension-finie.b, mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a}
+
+\contenu{
+\question{Soit $a\in\mathbb{C}^*$. Pour tout $k\in\llbracket0,n\rrbracket$, on pose $P_k=X^k(a-X)^{n-k}$. Montrer que la famille $\mathcal{P}=(P_0,\dots,P_n)$ est une base de $\mathbb{C}_n[X]$.}
+\reponse{
+\textbf{Première démonstration.} Soient $\alpha_0,\dots,\alpha_n\in\mathbb{C}$ tels que $\displaystyle\sum_{k=0}^n\alpha_kX^k(a-X)^{n-k}=0$.
+\begin{itemize}
+\item En remplaçant $X$ par $0$ dans cette égalité, on trouve : $\alpha_0a^n=0$ donc $\alpha_0=0$ et celle-ci devient : $\displaystyle\sum_{k=1}^n\alpha_kX^k(a-X)^{n-k}=0$.
+\item Le terme de gauche de cette dernière égalité est un polynôme divisible par $X$. On a alors : $\displaystyle\sum_{k=1}^n\alpha_kX^{k-1}(a-X)^{n-k}=0$. On recommence comme précédemment, on montre que $\alpha_1=0$.
+\item On répète ces opérations et on montre que $\alpha_2=\dots=\alpha_n=0$.
+\end{itemize}
+On a ainsi montré que $\mathcal{P}$ est libre. Comme cette famille est de cardinal égal à la dimension de $\mathbb{C}_n[X]$, on en déduit que c'est une base de $\mathbb{C}_n[X]$.
+
+\textbf{Seconde démonstration.} À partir de $P_k(X)=X^k(a-X)^{n-k}$, on définit $\widetilde{P}_k(X)=X^nP_k\left(\dfrac{1}{X}\right)=(aX-1)^{n-k}$. Les $\left(\widetilde{P}_k\right)_{0\leqslant k\leqslant n}$ forment une famille de polynômes de degrés deux à deux distincts, donc libre. Comme une relation $\displaystyle\sum_{k=0}^n\alpha_kP_k=0$ entraîne $\displaystyle\sum_{k=0}^n\alpha_k\widetilde{P}_k=0$, la famille $\mathcal{P}$ est libre elle aussi, et c'est une base de $\mathbb{C}_n[X]$.
+}
+}

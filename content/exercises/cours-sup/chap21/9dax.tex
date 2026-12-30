@@ -1,0 +1,103 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.55, p. 791
+\uuid{9dax}
+\titre{Une démonstration du théorème de d'Alembert-Gauss}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{théorème de d'Alembert-Gauss, théorème de Bolzano-Weierstrass, borne supérieure, inégalité triangulaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.f, pcsi.polynomes.e, ptsi.polynomes.e, mpsi-mp2i.nombres-reels-suites.b, pcsi.nombres-reels-suites.a, ptsi.nombres-reels-suites.a, mpsi-mp2i.nombres-reels-suites.f, pcsi.nombres-reels-suites.e, ptsi.nombres-reels-suites.e, mpsi-mp2i.nombres-reels-suites.h, pcsi.nombres-reels-suites.f, ptsi.nombres-reels-suites.f}
+
+\contenu{
+\texte{Soit $P\in\mathbb{C}[X]$, non constant, n'admettant aucune racine complexe. $P(X)=a_0+a_1X+\cdots+a_nX^n$ $(a_n\neq0,\ n\geqslant1)$.}
+\begin{enumerate}
+\item \question{Démontrer que $a_0\neq0$.}
+\reponse{
+On a $a_0=P(0)$. Comme $P$ n'a pas de racine, $a_0\neq0$.
+}
+
+\item \texte{On considère $f:z\longmapsto\dfrac{1}{\left|P(z)\right|}$.}
+\begin{enumerate}
+\item \question{Démontrer que $\forall z\in\mathbb{C}$, $\left|P(z)\right|\geqslant\left|a_n\right||z|^n-\displaystyle\sum_{k=0}^{n-1}\left|a_k\right||z|^k$.}
+\reponse{
+On a $\displaystyle\sum_{k=0}^{n-1}a_kz^k=P(z)-a_nz^n$, donc d'après l'inégalité triangulaire, $\left|a_n\right||z|^n\leqslant\left|P(z)\right|+\left|\displaystyle\sum_{k=0}^{n-1}a_kz^k\right|$. Donc
+\[
+\left|P(z)\right|\geqslant\left|a_n\right||z|^n-\left|\sum_{k=0}^{n-1}a_kz^k\right|\geqslant\left|a_n\right||z|^n-\sum_{k=0}^{n-1}\left|a_k\right||z|^k.
+\]
+}
+
+\item \question{Démontrer que $\forall\varepsilon>0$, $\exists M_\varepsilon>0$, $|z|>M_\varepsilon\Longrightarrow f(z)<\varepsilon$.}
+\reponse{
+On pose, pour $r>0$,
+\[
+g(r)=\left|a_n\right|r^n-\sum_{k=0}^{n-1}\left|a_k\right|r^k=\left|a_n\right|r^n\left(1-\sum_{k=0}^{n-1}\left|\frac{a_k}{a_n}\right|\frac{1}{r^{n-k}}\right).
+\]
+Comme $\displaystyle\lim_{r\to+\infty}\left(1-\displaystyle\sum_{k=0}^{n-1}\left|\frac{a_k}{a_n}\right|\frac{1}{r^{n-k}}\right)=1$, on a $\displaystyle\lim_{r\to+\infty}g(r)=+\infty$. Donc $\forall\varepsilon>0$, $\exists M_\varepsilon>0$, $r>M_\varepsilon\Longrightarrow g(r)>\dfrac{1}{\varepsilon}$. Et comme $\left|P(z)\right|\geqslant g(|z|)$, on a pour $|z|>M_\varepsilon$, $f(z)<\varepsilon$.
+}
+
+\item \question{Démontrer que si $(u_n)_{n\in\mathbb{N}}$ est une suite de nombres complexes qui converge vers $\ell\in\mathbb{C}$ alors la suite $\left(f(u_n)\right)_{n\in\mathbb{N}}$ converge vers $f(\ell)$.}
+\reponse{
+La démonstration est identique à celle de la propriété pour les fonctions (continues) de $\mathbb{R}$ dans $\mathbb{R}$ et les suites réelles. On remplace simplement les valeurs absolues $|\ |$ par des modules $|\ |$, c'est dire si ça ne se voit pas !
+}
+\end{enumerate}
+
+\item \texte{On pose $\varepsilon=f(0)$.}
+\begin{enumerate}
+\item \question{Démontrer que $f$ est majorée sur $D_\varepsilon=\left\{z\in\mathbb{C},|z|\leqslant M_\varepsilon\right\}$. (On pourra penser au théorème de Bolzano-Weierstrass au milieu d'une démonstration par l'absurde.)}
+\reponse{
+Supposons que $f$ ne soit pas majorée sur $D_\varepsilon$. Alors $\forall n\in\mathbb{N}$, $\exists u_n\in D_\varepsilon$, $f(u_n)\geqslant n$. Comme la suite $(u_n)_{n\in\mathbb{N}}$ est bornée, d'après le théorème de Bolzano-Weierstrass, on peut en extraire une sous-suite $\left(u_{n_k}\right)_{k\in\mathbb{N}}$ qui converge vers $\ell$. On aurait alors $f\left(u_{n_k}\right)\geqslant n_k\geqslant k$ et donc $\displaystyle\lim_{k\to\infty}f\left(u_{n_k}\right)=+\infty$ et $\displaystyle\lim_{k\to\infty}f\left(u_{n_k}\right)=f(\ell)$. Contradiction.
+}
+
+\item \question{Démontrer qu'il existe une suite convergente $(u_n)_{n\in\mathbb{N}}$ d'éléments de $D_\varepsilon$ telle que $\left(f(u_n)\right)_{n\in\mathbb{N}}$ converge vers la borne supérieure des $f(z)$ pour $z\in D_\varepsilon$. (On pourra penser au théorème de Bolzano-Weierstrass.)}
+\reponse{
+L'ensemble $\left\{f(z)\mid z\in D_\varepsilon\right\}$ est non vide et majoré. Il admet donc une borne supérieure $m$. D'après la caractérisation de la borne supérieure, $\forall n\in\mathbb{N}^*$, $\exists u_n\in D_\varepsilon$, $m-\dfrac{1}{n}\leqslant f(u_n)\leqslant m$. Toujours d'après le théorème de Bolzano-Weierstrass, on peut en extraire une sous-suite $\left(u_{n_k}\right)_{k\in\mathbb{N}^*}$ qui converge vers un complexe $z'$, et $\left|z'\right|\leqslant M_\varepsilon$ par passage à la limite. On a alors $m-\dfrac{1}{k}\leqslant m-\dfrac{1}{n_k}\leqslant f\left(u_{n_k}\right)\leqslant m$. La limite de la suite $f\left(u_{n_k}\right)$ est $m$ d'après le théorème des gendarmes, et $f(z')$ d'après la question 2. Donc $f(z')=m$.
+}
+
+\item \question{Démontrer que $f$ est majorée sur $\mathbb{C}$, et que $m=\displaystyle\sup_{z\in\mathbb{C}}f(z)$ existe.}
+\reponse{
+On a $\forall z\in D_\varepsilon$, $f(z)\leqslant m$ et $\forall z\notin D_\varepsilon$, $f(z)\leqslant\varepsilon=f(0)\leqslant m$, car $0\in D_\varepsilon$. Donc $m$ est un majorant de $\left\{f(z)\mid z\in\mathbb{C}\right\}$. C'est aussi la borne supérieure et le maximum puisque $m=f(z')$.
+}
+
+\item \question{Démontrer que $\exists z'\in\mathbb{C}$, $f(z')=m$. En déduire que $m\neq0$.}
+\reponse{
+L'existence de $z'$ a été vue plus haut. $m=0$ voudrait dire que $\dfrac{1}{\left|P(z')\right|}=0$ ce qui est impossible.
+}
+\end{enumerate}
+
+\item \texte{On pose $Q(z)=\dfrac{P(z+z')}{P(z')}$.}
+\begin{enumerate}
+\item \question{Démontrer que $\exists(b_k)_{1\leqslant k\leqslant n}\in\mathbb{C}^n$, $Q(X)=1+b_1X+\cdots+b_nX^n$ avec $b_n\neq0$.}
+\reponse{
+$Q$ est un polynôme de degré $n$ qui vérifie $Q(0)=\dfrac{1}{P(z')}\times P(z')=1$. D'où le résultat.
+}
+
+\item \question{Démontrer que $\displaystyle\inf_{z\in\mathbb{C}}\left|Q(z)\right|=1$.}
+\reponse{
+On a $\forall z\in\mathbb{C}$, $\left|Q(z)\right|=f(z')\times\dfrac{1}{f(z+z')}=\dfrac{m}{f(z+z')}\geqslant\dfrac{m}{m}=1$. Comme $\left|Q(0)\right|=1$, on a bien $\displaystyle\inf_{z\in\mathbb{C}}\left|Q(z)\right|=1$.
+}
+\end{enumerate}
+
+\item \texte{Soit $p$ la valuation de $Q(X)-1$, c'est-à-dire le plus petit indice $k\geqslant1$ tel que $b_k\neq0$, et soit $\alpha$ une racine $p$-ième de $-b_p$.}
+\begin{enumerate}
+\item \question{Démontrer que $\forall z\in\mathbb{C}$, $1\leqslant\left|1-z^p\right|+\left|\displaystyle\sum_{k=p+1}^nb_k\left(\frac{z}{\alpha}\right)^k\right|$.}
+\reponse{
+On a
+\[
+Q\left(\frac{z}{\alpha}\right)=1+b_p\left(\frac{z}{\alpha}\right)^p+\sum_{k=p+1}^nb_k\left(\frac{z}{\alpha}\right)^k=1-z^p+\sum_{k=p+1}^nb_k\left(\frac{z}{\alpha}\right)^k
+\]
+puisque $b_p\left(\dfrac{z}{\alpha}\right)^p=b_p\dfrac{z^p}{\alpha^p}=b_p\dfrac{z^p}{-b_p}=-z^p$. Il ne reste plus qu'à écrire $1\leqslant\left|Q\left(\dfrac{z}{\alpha}\right)\right|\leqslant\left|1-z^p\right|+\left|\displaystyle\sum_{k=p+1}^nb_k\left(\frac{z}{\alpha}\right)^k\right|$ grâce à l'inégalité triangulaire.
+}
+
+\item \question{En prenant $z$ réel dans $]0,1[$ et en faisant tendre $z$ vers zéro, quel théorème avez-vous démontré ?}
+\reponse{
+On prend $z=t$ réel dans $]0,1[$, on a $\left|1-t^p\right|=1-t^p$. On a donc $t^p\leqslant t^{p+1}\left|\displaystyle\sum_{k=p+1}^n\frac{b_k}{\alpha^k}t^{k-p-1}\right|$, puis $1\leqslant t\left|\displaystyle\sum_{k=p+1}^n\frac{b_k}{\alpha^k}t^{k-p-1}\right|$. On fait tendre $t$ vers zéro pour obtenir $1\leqslant0$.
+
+L'hypothèse de départ, à savoir que $P$ n'admet aucune racine complexe, est donc absurde. On a donc démontré par l'absurde le théorème fondamental de l'algèbre.
+}
+\end{enumerate}
+\end{enumerate}
+}

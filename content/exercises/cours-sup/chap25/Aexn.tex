@@ -1,0 +1,31 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.68, p. 996
+\uuid{Aexn}
+\titre{Groupes de matrices à coefficients entiers}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Groupe, sous-groupe}
+\theme{groupe, sous-groupe, matrice inversible, déterminant}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.a, pcsi.calcul-matriciel-systemes-lineaires.a, ptsi.calcul-matriciel-systemes-lineaires.a, mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\question{Pour la multiplication usuelle des matrices carrées, les ensembles suivants sont-ils des groupes :
+\[
+\mathrm{GL}_2(\mathbb{R})\cap\mathcal{M}_2(\mathbb{Z}),\quad\left\{M\in\mathcal{M}_2(\mathbb{Z})\mid\det M=1\right\}\ ?
+\]
+}
+\reponse{
+Le premier ensemble n'est pas un groupe car, par exemple, la matrice $\begin{pmatrix}2&0\\0&2\end{pmatrix}$ ne peut avoir pour inverse que $\begin{pmatrix}\frac12&0\\0&\frac12\end{pmatrix}$ qui n'appartient pas à l'ensemble.
+
+Notons $G=\left\{M\in\mathcal{M}_2(\mathbb{Z})\mid\det M=1\right\}$ et montrons que $G$ est un sous-groupe de $\mathrm{GL}_2(\mathbb{R})$.
+\begin{itemize}
+\item La matrice identité appartient à $G$.
+\item Si $A,B\in G$ alors $AB\in\mathcal{M}_2(\mathbb{Z})$ et $\det AB=\det A\times\det B=1\times1=1$, et donc $AB\in G$.
+\item Si $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ ($a,b,c,d\in\mathbb{Z}$) alors $\dfrac{1}{\det A}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$ appartient à $G$ et est l'inverse de $A$.
+\end{itemize}
+}
+}

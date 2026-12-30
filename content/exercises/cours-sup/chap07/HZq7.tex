@@ -1,0 +1,67 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 7.4, p. 285
+\uuid{HZq7}
+\titre{Propriétés des tangentes à une parabole}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Conique}
+\sousChapitre{Parabole}
+\theme{parabole, tangente, directrice, foyer, bissectrice}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{pt.courbes-implicites-plan.b}
+
+\contenu{
+\texte{
+Soit $\mathscr{P}$ une parabole de paramètre $p>0$, de foyer $F$ et de directrice $\mathscr{D}$. Soient $M$ un point de $\mathscr{P}$
+distinct du sommet et $H$ son projeté orthogonal sur $\mathscr{D}$. Montrer que :
+}
+\begin{enumerate}
+\item \question{La tangente $\mathscr{T}_M$ à $\mathscr{P}$ en $M$ coupe la tangente au sommet de $\mathscr{P}$ en $I$, milieu du segment $[FH]$.}
+\reponse{
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=1.7]
+\draw[->] (-1.4,0) -- (3.2,0);
+\draw[->] (0,-1.7) -- (0,2.8);
+\draw (-0.5,-1.7) -- (-0.5,2.8) node[above] {$\mathcal{D}$};
+\draw[blue,thick,domain=-1.7:2.4,samples=80,smooth] plot ({\x*\x/2},{\x});
+\draw[red,domain=-1.3:3.1] plot (\x,{\x/2+1}) node[right] {$\mathcal{T}_M$};
+\draw[domain=-1.35:0.35] plot (\x,{-2*\x-0.25});
+\node[right] at (-1.35,2.4) {$\mathcal{T}_N$};
+\draw (-0.5,2) -- (2,2) -- (0.5,0) -- cycle;
+\draw (0.12,1.06) -- (0.18,0.94) -- (0.06,0.88);
+\fill (2,2) circle (1pt) node[above] {$M$} (-0.5,2) circle (1pt) node[above left] {$H$} (0.5,0) circle (1pt) node[below right] {$F$} (0,1) circle (1pt) node[above left] {$I$} (0.125,-0.5) circle (1pt) node[right] {$N$} (0,0) node[below left] {$O$} (-0.5,0.75) circle (1pt);
+\end{tikzpicture}
+\end{center}
+On choisit un repère orthonormé dans lequel $\mathscr{P}$ a pour équation $y^2=2px$, paramétrée par
+$t\mapsto\left(\frac{pt^2}{2},pt\right)$ ; alors $F\left(\frac{p}{2},0\right)$ et, si $t_0$ est le paramètre de $M$,
+$H\left(-\frac{p}{2},pt_0\right)$. D'après le cours, la tangente au sommet admet pour équation cartésienne $x=0$ et $\mathscr{T}_M$ :
+$x-t_0y+p\dfrac{t_0^2}{2}=0$. Ces deux droites se coupent au point de coordonnées $\left(0,\frac{pt_0}{2}\right)$ qui est bien le
+milieu $I$ du segment $[FH]$.
+}
+
+\item \question{La tangente $\mathscr{T}_M$ à $\mathscr{P}$ en $M$ est la bissectrice principale du triangle isocèle $FMH$.}
+\reponse{
+Comme le triangle $FMH$ est isocèle en $M$, la bissectrice principale de l'angle $\widehat{HMF}$ est aussi la médiane issue de $M$. Or,
+on vient de prouver que la droite passant par $M$ et par le milieu de $[FH]$ est la tangente en $M$ à $\mathscr{P}$.
+}
+
+\item \question{Le projeté orthogonal du foyer de $\mathscr{P}$ sur les tangentes à $\mathscr{P}$ décrit la tangente au sommet.}
+\reponse{
+La droite $(MI)$ est aussi la hauteur du triangle $FMH$ issue de $M$. Par conséquent, les droites $(FH)$ et $\mathscr{T}_M$ sont
+perpendiculaires en $I$. Le projeté orthogonal de $F$ sur $\mathscr{T}_M$ est donc $I$. Il est clair que le point $I$, ses coordonnées
+étant $\left(0,\frac{pt_0}{2}\right)$, est élément de la tangente au sommet et la décrit lorsque $t_0$ varie.
+}
+
+\item \question{Deux tangentes à $\mathscr{P}$ perpendiculaires se coupent sur la directrice $\mathscr{D}$ de $\mathscr{P}$.}
+\reponse{
+Soient $\mathscr{T}_M:x-ty+p\frac{t^2}{2}=0$ et $\mathscr{T}_{M'}:x-t'y+p\frac{t'^2}{2}=0$ deux tangentes à $\mathscr{P}$ aux points $M$
+de paramètre $t$ et $M'$ de paramètre $t'$. Ces deux droites se coupent au point de coordonnées
+$\left(ptt'/2,p(t+t')/2\right)$ et sont orthogonales si et seulement si $1+tt'=0$. Si c'est le cas, les coordonnées de leur point
+d'intersection s'écrivent $\left(-p/2,p(t-1/t)/2\right)$. Ce point est bien un point de la directrice $\mathscr{D}$ car une équation
+cartésienne de cette dernière est $x=-p/2$.
+}
+\end{enumerate}
+}

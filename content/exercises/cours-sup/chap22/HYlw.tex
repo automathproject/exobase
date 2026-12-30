@@ -1,0 +1,63 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.45, p. 823
+\uuid{HYlw}
+\titre{Somme harmonique et coefficients binomiaux par décomposition}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Fraction rationnelle}
+\theme{décomposition en éléments simples, coefficients binomiaux, dérivée logarithmique, série harmonique}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a}
+
+\contenu{
+\question{Décomposer en éléments simples la fraction rationnelle
+\[
+F(X)=\frac{n!}{X(X+1)\dots(X+n)}
+\]
+En déduire l'identité :
+\[
+\sum_{p=1}^n\frac{(-1)^p}{p}\binom{n}{p}=-\sum_{p=1}^n\frac{1}{p}
+\]
+}
+\reponse{
+La décomposition s'écrit :
+\[
+\frac{n!}{X(X+1)\dots(X+n)}=\sum_{p=0}^n\frac{\lambda_p}{X+p}
+\]
+En multipliant par $(X+p)$ et en faisant $x=-p$, on en déduit le coefficient $\lambda_p$ :
+\[
+\lambda_p=\frac{n!}{(-p)(-p+1)\dots(-1)(1)(2)\dots(n-p)}=\frac{n!}{(-1)^pp!(n-p)!}=(-1)^p\binom{n}{p}
+\]
+Finalement :
+\[
+F(X)=\sum_{p=0}^n\frac{(-1)^p\binom{n}{p}}{X+p}
+\]
+En faisant passer l'élément simple $\dfrac{\lambda_0}{X}$ dans le membre gauche, on obtient :
+\[
+\frac{1}{X}\left[\frac{n!}{(X+1)\dots(X+n)}-1\right]=\sum_{p=1}^n\frac{(-1)^p\binom{n}{p}}{X+p}
+\]
+Notons $\varphi$ la fonction rationnelle
+\[
+\varphi(x)=\frac{n!}{(x+1)\dots(x+n)}
+\]
+On reconnaît alors un taux d'accroissement :
+\[
+\frac{\varphi(x)-\varphi(0)}{x}=\sum_{p=1}^n(-1)^p\frac{\binom{n}{p}}{x+p}
+\]
+L'idée consiste à prendre la limite lorsque $x\to0$. Cherchons donc $\varphi'(0)$. Comme $\varphi(0)=1>0$, et que $\varphi$ est continue en $0$, il existe un voisinage de $0$, $V=\left]-\alpha,\alpha\right[$ $(\alpha>0)$ sur lequel $\varphi$ est strictement positive. Nous pouvons donc considérer $\psi(x)=\ln\left(\varphi(x)\right)$ sur ce voisinage $V$. Alors $\forall x\in V$,
+\[
+\psi(x)=\ln(n!)-\sum_{p=1}^n\ln(x+p)
+\]
+en dérivant :
+\[
+\psi'(x)=\frac{\varphi'(x)}{\varphi(x)}=-\sum_{p=1}^n\frac{1}{x+p}
+\]
+et en prenant la limite lorsque $x\to0$, puisque $\varphi(0)=1$, on trouve que
+\[
+\varphi'(0)=-\sum_{p=1}^n\frac{1}{p}=\sum_{p=1}^n\frac{(-1)^p\binom{n}{p}}{p}
+\]
+}
+}

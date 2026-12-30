@@ -1,0 +1,96 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.54, p. 791
+\uuid{lVll}
+\titre{Racines rationnelles d'un polynôme à coefficients entiers}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{racines rationnelles, théorème de Gauss, polynôme irréductible, factorisation}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.b, pcsi.polynomes.b, ptsi.polynomes.b, mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.f, pcsi.polynomes.e, ptsi.polynomes.e, mpsi-mp2i.arithmetique-entiers.c}
+
+\contenu{
+\begin{enumerate}
+\item \question{On considère le polynôme $P=a_nX^n+\cdots+a_0\in\mathbb{Z}[X]$ un polynôme à \textbf{coefficients entiers} tel que $a_n\neq0$ et $a_0\neq0$. On suppose que $P$ admet une racine rationnelle $\dfrac{p}{q}\in\mathbb{Q}$ où $p\wedge q=1$. Montrer que $p\mid a_0$ et que $q\mid a_n$.}
+\reponse{
+Comme $P\left(\dfrac{p}{q}\right)=0$, il vient : $a_n\dfrac{p^n}{q^n}+\cdots+a_1\dfrac{p}{q}+a_0=0$ ce qui amène :
+\[
+a_np^n+a_{n-1}p^{n-1}q+\cdots+a_1pq^{n-1}+a_0q^n=0.
+\]
+Comme $a_np^n=-\left(a_{n-1}p^{n-1}q+\cdots+a_1pq^{n-1}+a_0q^n\right)$, $q$ divise $a_np^n$ et comme $p$ et $q$ sont premiers entre eux, $q$ divise $a_n$. On montre de même que $p\mid a_0$.
+}
+
+\item \question{En déduire une factorisation de $P=2X^3-X^2-X-3$ dans $\mathbb{C}$.}
+\reponse{
+Le résultat prouvé dans la question précédente nous invite à vérifier si $3/2$ est une racine évidente de $P$, ce qui est le cas. On vérifie alors que
+\[
+P=(2X-3)(X^2+X+1)=\boxed{(2X-3)\left(X-e^{\frac{2i\pi}{3}}\right)\left(X-e^{-\frac{2i\pi}{3}}\right)}.
+\]
+}
+
+\item \question{Vérifier si le polynôme $P=X^5+3X^2+2$ est irréductible dans $\mathbb{Q}[X]$. (On admettra que si un polynôme unitaire à coefficients entiers est le produit de deux polynômes unitaires à coefficients rationnels, alors ceux-ci sont à coefficients entiers.)}
+\reponse{
+Si le polynôme $P$ n'était pas irréductible dans $\mathbb{Q}[X]$, il aurait un facteur unitaire de degré $1$ ou $2$.
+
+S'il avait un facteur de degré $1$, il aurait une racine $p/q\in\mathbb{Q}$ avec $p\wedge q=1$. Comme $p\mid2$ et $q\mid1$, cette racine doit être un des entiers relatifs : $\pm2$ ou $\pm1$. On vérifie qu'aucun de ces nombres n'est une racine de $P$.
+
+S'il avait un facteur de degré $2$, on aurait $P=(X^2+aX+b)(X^3+cX^2+dX+e)$ avec, d'après le résultat admis, $a,b,c,d,e\in\mathbb{Z}$. En identifiant les coefficients de $X^4$ et de $X^3$, $c=-a$ et $d=a^2-b$. Les autres coefficients donnent
+\[
+be=2,\quad ae+b(a^2-b)=0,\quad e+a^3-2ab=3.
+\]
+\begin{itemize}
+\item Si $b=1$ et $e=2$ : $a^2+2a-1=0$, sans solution entière.
+\item Si $b=2$ et $e=1$ : $2a^2+a-4=0$, sans solution entière.
+\item Si $b=-1$ et $e=-2$ : $a^2+2a+1=0$ donc $a=-1$, mais alors $e+a^3-2ab=-5\neq3$.
+\item Si $b=-2$ et $e=-1$ : $2a^2+a+4=0$, sans solution réelle.
+\end{itemize}
+$P$ est donc irréductible dans $\mathbb{Q}[X]$.
+}
+
+\item \question{Avec les notations de la première question, démontrer que $p-q\mid P(1)$ puis, sans effort, que $p+q\mid P(-1)$.}
+\reponse{
+On écrit
+\[
+\begin{aligned}
+q^nP(1)&=q^n\left(P(1)-P\left(\frac{p}{q}\right)\right)\\
+&=a_n\left(q^n-p^n\right)+a_{n-1}q\left(q^{n-1}-p^{n-1}\right)+\cdots+a_kq^{n-k}\left(q^k-p^k\right)+\cdots+a_1q^{n-1}(q-p).
+\end{aligned}
+\]
+Or $\forall k\in\llbracket1,n\rrbracket$, $p-q$ divise $a_kq^{n-k}\left(q^k-p^k\right)=a_kq^{n-k}(q-p)\left(q^{k-1}+pq^{k-2}+\cdots+p^{k-1}\right)$ donc il divise leur somme $q^nP(1)$.
+
+Maintenant, $q$ est premier avec $p-q$ (Bézout, algorithme des différences ou tout ce que vous voudrez) donc $q^n$ est premier avec $p-q$. Il est l'heure d'utiliser le lemme de Gauss : $p-q$ divise $P(1)$.
+
+Pour démontrer sans effort que $p+q\mid P(-1)$, on applique le résultat précédent à $Q=P(-X)$, qui admet la racine $\dfrac{-p}{q}$.
+}
+
+\item \question{Factoriser dans $\mathbb{R}$ le polynôme $3X^4-19X^3+9X^2-19X+6$.}
+\reponse{
+Comme il n'existe pas de méthode simple pour factoriser un polynôme de degré $4$ un jour d'oral, il faut chercher les racines rationnelles. On a $a_0=6$ et $a_n=3$ : les candidats sont, au signe près, $1,2,3,6,\dfrac{1}{3},\dfrac{2}{3}$. De plus $P(1)=-20$ et $P(-1)=56$, donc $\pm1$ sont exclus, $|p-q|$ doit diviser $20$ et $|p+q|$ doit diviser $56$.
+\[
+\begin{array}{|c|c|c|c|}
+\hline
+\dfrac{p}{q}&|p+q|&|p-q|&\text{conclusion}\\ \hline
+2&3&1&\text{exclu}\\ \hline
+-2&1&3&\text{exclu}\\ \hline
+3&4&2&\text{candidat}\\ \hline
+-3&2&4&\text{candidat}\\ \hline
+6&7&5&\text{candidat}\\ \hline
+-6&5&7&\text{exclu}\\ \hline
+1/3&4&2&\text{candidat}\\ \hline
+-1/3&2&4&\text{candidat}\\ \hline
+2/3&5&1&\text{exclu}\\ \hline
+-2/3&1&5&\text{candidat}\\ \hline
+\end{array}
+\]
+Les candidats sont donc $\dfrac{1}{3},-\dfrac{1}{3},-\dfrac{2}{3},3,-3,6$. On trouve enfin $\dfrac{1}{3}$ et $6$. Après division par $(3X-1)(X-6)$ on a
+\[
+\boxed{3X^4-19X^3+9X^2-19X+6=(3X-1)(X-6)(X^2+1)}.
+\]
+Remarque : lorsqu'on programme la recherche des racines rationnelles, le raffinement avec $P(1)$ et $P(-1)$ est inutile. Lorsqu'on travaille à la main, il n'est pas de trop.
+}
+\end{enumerate}
+}

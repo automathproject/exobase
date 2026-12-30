@@ -1,0 +1,54 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.83, p. 406
+\uuid{gdaX}
+\titre{Suite récurrente et nombre d'or}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suite définie par une relation de récurrence}
+\theme{suite récurrente, point fixe, nombre d'or, intervalle stable}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d}
+
+\contenu{
+\question{
+Étudier la suite récurrente définie par $u_0>0$ et $\forall n\in\mathbb{N}$,
+\[
+u_{n+1}=\sqrt{u_n+1}
+\]
+}
+\reponse{
+On vérifie par récurrence que $\forall n\in\mathbb{N}$, $u_n>0$ et donc que la suite $(u_n)$ est bien définie.
+
+Introduisons la fonction $f:\left\{\begin{array}{ccc}\mathbb{R}_+ & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \sqrt{x+1}\end{array}\right.$. Cette fonction est croissante comme composée de fonctions croissantes. Étudions la position de son graphe par rapport
+à la bissectrice principale. Pour ce faire, considérons la fonction $g(x)=f(x)-x$, et cherchons son signe. Pour tout $x\in\mathbb{R}_+$ :
+\[
+g(x)=\frac{1+x-x^2}{\sqrt{1+x}+x}=-\frac{x^2-x-1}{\sqrt{1+x}+x}
+\]
+Notons $\alpha=\dfrac{1+\sqrt{5}}{2}$. La fonction $g$ est positive sur $[0,\alpha]$, négative sur $\left[\alpha,+\infty\right[$. En particulier, la fonction $f$ possède un unique point
+fixe $\alpha\in\left[0,+\infty\right[$.
+
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=1.3]
+\draw[->] (-0.6,0) -- (3.3,0);
+\draw[->] (0,-0.6) -- (0,2.8);
+\foreach \k in {1,2,3} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {1,2} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick,domain=0:3.1,samples=120,smooth] plot ({\x},{sqrt(\x+1)});
+\draw[blue,dashed] (-0.5,-0.5) -- (2.7,2.7);
+\end{tikzpicture}
+\end{center}
+
+Puisque pour tout $n\in\mathbb{N}$, $u_{n+1}-u_n=g(u_n)$, si $u_n\leqslant\alpha$, $u_{n+1}\geqslant u_n$ et si $u_n\geqslant\alpha$, $u_{n+1}\leqslant u_n$. On vérifie en utilisant
+les variations de $f$ que les intervalles $[0,\alpha]$ et $\left[\alpha,+\infty\right[$ sont stables. On étudie alors deux cas :
+\begin{enumerate}
+\item Si $u_0\in\left]0,\alpha\right]$, alors pour tout $n\in\mathbb{N}$, $u_n\in[0,\alpha]$ et la suite $(u_n)$ est croissante et majorée par $\alpha$. Elle converge alors vers
+l'unique point fixe de $f$, $\alpha$.
+\item Si $u_0\in\left[\alpha,+\infty\right[$, alors pour tout $n\in\mathbb{N}$, $u_n\in\left[\alpha,+\infty\right[$ et la suite $(u_n)$ est décroissante et minorée par $\alpha$. Elle
+converge donc vers l'unique point fixe de $f$, $\alpha$.
+\end{enumerate}
+On a donc montré que $\forall u_0>0$, $\boxed{u_n\xrightarrow[n\to+\infty]{}\dfrac{1+\sqrt{5}}{2}}$.
+}
+}

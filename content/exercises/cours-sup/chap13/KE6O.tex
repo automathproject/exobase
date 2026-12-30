@@ -1,0 +1,39 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.73, p. 566
+\uuid{KE6O}
+\titre{Limite en 0 de l'intégrale de x f(t)/(x² + t²)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{intégrale, limite, changement de variable, continuité}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\question{
+Soit une fonction $f$ continue sur $\mathbb{R}$. Déterminer la limite lorsque $x\to0$ de la fonction définie pour tout $x\in\mathbb{R}^*$ par
+\[
+I(x)=\int_0^x\frac{x}{x^2+t^2}f(t)\,\mathrm{d}t.
+\]
+}
+\indication{Faire un changement de variables qui fera apparaître la variable $x$ à l'intérieur de $f$.}
+\reponse{
+Par le changement de variables $t=xu$, on trouve que
+\[
+I(x)=\int_0^1\frac{f(xu)}{1+u^2}\,\mathrm{d}u
+\]
+Montrons que $I(x)\xrightarrow[x\to0]{}\dfrac{\pi}{4}f(0)$. Soit $\varepsilon>0$. Comme $f$ est continue au point $0$, il existe un réel $\alpha>0$ tel que $\forall x\in[-\alpha,\alpha]$,
+$|f(x)-f(0)|\leqslant\varepsilon$. Soit alors $x\in[-\alpha,\alpha]$ non nul,
+\[
+\left|I(x)-f(0)\int_0^1\frac{\mathrm{d}u}{1+u^2}\right|\leqslant\int_0^1\frac{|f(ux)-f(0)|}{1+u^2}\,\mathrm{d}u\leqslant\varepsilon
+\]
+En effet, si $u\in[0,1]$, on a $|ux|\leqslant|x|\leqslant\alpha$ et donc $\dfrac{|f(ux)-f(0)|}{1+u^2}\leqslant\varepsilon$, ce qui permet de majorer l'intégrale et d'aboutir au résultat :
+\[
+\boxed{I(x)\xrightarrow[x\to0]{}\frac{\pi}{4}f(0)}
+\]
+}
+}

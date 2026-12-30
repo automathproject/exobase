@@ -1,0 +1,102 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.24, p. 614
+\uuid{vxRg}
+\titre{Équivalents par développements limités}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Equivalents}
+\theme{équivalent, développement limité, fonctions composées}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\texte{Déterminer un équivalent des fonctions suivantes au voisinage du point indiqué :}
+\begin{enumerate}
+\item \question{$f(x)=\dfrac{e^x-\sqrt{1+x}}{\left(x^2+1\right)(x+3)}$ en $x=0$.}
+\reponse{
+\[
+\begin{aligned}
+\frac{e^x-\sqrt{1+x}}{\left(x^2+1\right)(x+3)}&\underset{x\to0}{\sim}\frac{e^x-\sqrt{1+x}}{3}\\
+&=\frac{(1+x)-\left(1+\dfrac{x}{2}\right)+\underset{x\to0}{o}\left(x\right)}{3}\\
+&=\frac{x}{6}+\underset{x\to0}{o}\left(x\right)\underset{x\to0}{\sim}\boxed{\frac{x}{6}}
+\end{aligned}
+\]
+}
+
+\item \question{$f(x)=\left(\dfrac{\operatorname{sh} x}{x}\right)^{\sin x}-\left(\dfrac{\sin x}{x}\right)^{\operatorname{sh} x}$ en $x=0$.}
+\reponse{
+On a : $\left(\dfrac{\operatorname{sh} x}{x}\right)^{\sin x}=1+\dfrac{x^3}{6}+\underset{x\to0}{o}\left(x^3\right)$ et $\left(\dfrac{\sin x}{x}\right)^{\operatorname{sh} x}=1-\dfrac{x^3}{6}+\underset{x\to0}{o}\left(x^3\right)$ donc :
+\[
+\left(\frac{\operatorname{sh} x}{x}\right)^{\sin x}-\left(\frac{\sin x}{x}\right)^{\operatorname{sh} x}=\frac{1}{3}x^3+\underset{x\to0}{o}\left(x^3\right)\underset{x\to0}{\sim}\boxed{\frac{1}{3}x^3}
+\]
+}
+
+\item \question{$f(x)=\dfrac{x^2+\cos x-\operatorname{ch} x}{\sqrt{x}}$ en $x=0^+$.}
+\reponse{
+\[
+\frac{x^2+\cos x-\operatorname{ch} x}{\sqrt{x}}=\frac{-\dfrac{1}{360}x^6+\underset{x\to0}{o}\left(x^6\right)}{\sqrt{x}}\underset{x\to0^+}{\sim}\boxed{-\frac{x^{\frac{11}{2}}}{360}}
+\]
+}
+
+\item \question{$f(x)=\sqrt{x}-\sqrt{\sin x}$ en $x=0^+$.}
+\reponse{
+\[
+\begin{aligned}
+\sqrt{x}-\sqrt{\sin x}&=\sqrt{x}-\sqrt{x-\frac{x^3}{6}+\underset{x\to0}{o}\left(x^3\right)}\\
+&=\sqrt{x}\left(1-\sqrt{1-\frac{x^2}{6}+\underset{x\to0}{o}\left(x^2\right)}\right)\\
+&=\sqrt{x}\left(\frac{1}{12}x^2+\underset{x\to0}{o}\left(x^2\right)\right)\underset{x\to0^+}{\sim}\boxed{\frac{x^{\frac{5}{2}}}{12}}
+\end{aligned}
+\]
+}
+
+\item \question{$f(x)=\operatorname{sh}(\sin x)-\sin(\operatorname{sh} x)$ en $x=0$.}
+\reponse{
+On a : $\operatorname{sh}(\sin x)=x-\dfrac{x^5}{15}+\dfrac{x^7}{90}+\underset{x\to0}{o}\left(x^7\right)$ et $\sin(\operatorname{sh} x)=x-\dfrac{x^5}{15}-\dfrac{x^7}{90}+\underset{x\to0}{o}\left(x^7\right)$ donc :
+\[
+\operatorname{sh}(\sin x)-\sin(\operatorname{sh} x)=\frac{x^7}{45}+\underset{x\to0}{o}\left(x^7\right)\underset{x\to0}{\sim}\boxed{\frac{x^7}{45}}
+\]
+}
+
+\item \question{$f(x)=\arctan(2x)-2\arctan(x)$ en $x=0$.}
+\reponse{
+On a : $\arctan x=x-\dfrac{x^3}{3}+\underset{x\to0}{o}\left(x^3\right)$ et donc $\arctan2x=2x-\dfrac{8x^3}{3}+\underset{x\to0}{o}\left(x^3\right)$, ce qui amène :
+\[
+\arctan(2x)-2\arctan(x)=-2x^3+\underset{x\to0}{o}\left(x^3\right)\underset{x\to0}{\sim}\boxed{-2x^3}
+\]
+}
+
+\item \question{$f(x)=\arctan(\sin x)-\sin(\arctan x)$ en $x=0$.}
+\reponse{
+On a
+\[
+\begin{aligned}
+\arctan(\sin x)&=x-\frac{1}{2}x^3+\frac{3}{8}x^5-\frac{83}{240}x^7+\underset{x\to0}{o}\left(x^7\right)\\
+\sin(\arctan x)&=x-\frac{1}{2}x^3+\frac{3}{8}x^5-\frac{5}{16}x^7+\underset{x\to0}{o}\left(x^7\right)
+\end{aligned}
+\]
+donc :
+\[
+\arctan(\sin x)-\sin(\arctan x)=-\frac{x^7}{30}+\underset{x\to0}{o}\left(x^7\right)\underset{x\to0}{\sim}\boxed{-\frac{x^7}{30}}
+\]
+}
+
+\item \question{$f(x)=e^{\frac{1}{x}}-e^{\frac{1}{x+1}}$ en $x=+\infty$.}
+\reponse{
+Posons $X=\dfrac{1}{x}$.
+\[
+\begin{aligned}
+e^{\frac{1}{x}}-e^{\frac{1}{x+1}}&=e^X-\exp\left(\frac{X}{1+X}\right)\\
+&=e^X-\exp\left(X\left(1-X+\underset{X\to0}{o}\left(X\right)\right)\right)\\
+&=e^X-\exp\left(X-X^2+\underset{X\to0}{o}\left(X^2\right)\right)\\
+&=1+X+\frac{X^2}{2}-\left(1+X-\frac{X^2}{2}\right)+\underset{X\to0}{o}\left(X^2\right)\\
+&=X^2+\underset{X\to0}{o}\left(X^2\right)\underset{X\to0}{\sim}X^2
+\end{aligned}
+\]
+donc $f(x)\underset{x\to+\infty}{\sim}\boxed{\dfrac{1}{x^2}}$.
+}
+\end{enumerate}
+}

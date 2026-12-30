@@ -1,0 +1,27 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.66, p. 457
+\uuid{NVZG}
+\titre{Une fonction continue périodique est uniformément continue}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : théorie}
+\theme{continuité uniforme, fonction périodique, théorème de Heine}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.integration.a}
+
+\contenu{
+\question{Soit une fonction $f:\mathbb{R}\to\mathbb{R}$ continue et périodique. Montrer que la fonction $f$ est uniformément continue sur $\mathbb{R}$.}
+\reponse{
+Comme la fonction $f$ est périodique, il existe $T>0$ tel que $\forall x\in\mathbb{R}$, $f(x+T)=f(x)$. Soit $\varepsilon>0$. Considérons le segment $[0,2T]$. Comme la fonction $f$ est continue sur
+ce segment, d'après le théorème de Heine, elle est uniformément continue sur ce segment. Donc il existe $\eta>0$ tel que
+\[
+\forall(x,y)\in[0,2T]^2,\quad|x-y|\leqslant\eta\Longrightarrow|f(x)-f(y)|\leqslant\varepsilon
+\]
+Posons $\eta'=\min(\eta,T)>0$. Considérons maintenant $(x,y)\in\mathbb{R}^2$ tels que $|x-y|\leqslant\eta'$, avec pour simplifier $x\leqslant y$. Il existe $n\in\mathbb{Z}$ tel que $x-nT\in[0,T]$ et
+$y-nT\in[0,2T]$ (il suffit de poser $n=E(x/T)$). Alors puisque $(x-nT,y-nT)\in[0,2T]^2$ et $|(x-nT)-(y-nT)|=|x-y|\leqslant\eta$, on a $|f(x-nT)-f(y-nT)|\leqslant\varepsilon$. Mais puisque
+$f(x-nT)=f(x)$ et $f(y-nT)=f(y)$, il vient finalement que $|f(x)-f(y)|\leqslant\varepsilon$.
+}
+}

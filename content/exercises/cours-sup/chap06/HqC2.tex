@@ -1,0 +1,91 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 6.13, p. 259
+\uuid{HqC2}
+\titre{Famille de courbes et lieu des points stationnaires}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Courbes planes}
+\sousChapitre{Courbes paramétrées}
+\theme{courbe paramétrée, famille de courbes, point stationnaire, astroïde, symétrie}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{pt.fonctions-vectorielles-courbes.b, pt.fonctions-vectorielles-courbes.c}
+
+\contenu{
+\texte{
+On considère la famille de courbes paramétrées :
+\[
+x(t)=\cos^3t+m\sin t\qquad y(t)=\sin^3t+m\cos t
+\]
+}
+\begin{enumerate}
+\item \question{Faire l'étude de $C_0$.}
+\reponse{
+$C_0$ est l'astroïde $x(t)=\cos^3t$, $y(t)=\sin^3t$. Les fonctions $x$ et $y$ sont $2\pi$-périodiques et les changements de
+paramètre $t\mapsto-t$, $t\mapsto\pi-t$ et $t\mapsto\frac{\pi}{2}-t$ montrent que la courbe est symétrique par rapport à $(Ox)$, à
+$(Oy)$ et à la première bissectrice : on l'étudie sur $\left[0,\frac{\pi}{4}\right]$, où $x'(t)=-3\cos^2t\sin t\leqslant0$ et
+$y'(t)=3\sin^2t\cos t\geqslant0$. L'arc va du point $(1,0)$ au point
+$\left(\frac{\sqrt{2}}{4},\frac{\sqrt{2}}{4}\right)$. Le point $(1,0)$ est stationnaire, avec $x''(0)=-3$ et $y''(0)=0$ : la
+tangente en ce point est horizontale et, par symétrie, c'est un point de rebroussement de première espèce.
+}
+
+\item \question{Pour quelles valeurs de $m$, la courbe $C_m$ admet-elle des points stationnaires ?}
+\reponse{
+\[
+x'(t)=\cos t(m-3\sin t\cos t)\qquad y'(t)=\sin t(3\sin t\cos t-m)
+\]
+Une condition nécessaire et suffisante est que $m\in\left[-\dfrac{3}{2},\dfrac{3}{2}\right]$, avec $m=\dfrac{3}{2}\sin(2t)$.
+}
+
+\item \question{Trouver l'équation paramétrique de l'ensemble des points stationnaires et représenter cet ensemble.}
+\reponse{
+\textbf{Lieu des points stationnaires :} on montre par double inclusion que c'est la courbe paramétrée :
+\[
+x(t)=\cos t\left(1+2\sin^2t\right)\qquad y(t)=\sin t\left(1+2\cos^2t\right)
+\]
+
+\textbf{Étude de cette courbe :} les fonctions $x$ et $y$ sont définies sur $\mathbb{R}$. Elles sont $2\pi$-périodiques donc on
+peut travailler sur $[-\pi,\pi]$. $x$ est paire et $y$ impaire, donc on peut limiter l'étude à $[0,\pi]$ et déduire la partie
+restante de la courbe par la symétrie d'axe $(Ox)$. Pour tout $t$ dans cet intervalle, $x(\pi-t)=-x(t)$ et $y(\pi-t)=y(t)$. On a
+donc aussi une symétrie d'axe $(Oy)$ et on travaille sur $[0,\pi/2]$. Enfin, $x(\pi/2-t)=y(t)$ et $y(\pi/2-t)=x(t)$. On travaille
+finalement sur $\left[0,\frac{\pi}{4}\right]$ et la courbe présente aussi une symétrie par rapport à la première bissectrice. Pour
+tout $t\in\left[0,\frac{\pi}{4}\right]$, on calcule
+\[
+\begin{cases}
+x'(t) & =-3\sin(t)\left[1-2\cos^2t\right]\\
+y'(t) & =3\cos(t)\left[1-2\sin^2t\right]
+\end{cases}
+\]
+et on en déduit le tableau de variations et le tracé :
+\[
+\begin{array}{|c|ccc|}
+\hline
+t & 0 & & \frac{\pi}{4}\\
+\hline
+x'(t) & 0 & + & 0\\
+\hline
+x(t) & 1 & \nearrow & \sqrt{2}\\
+\hline
+y(t) & 0 & \nearrow & \sqrt{2}\\
+\hline
+y'(t) & 3 & + & 0\\
+\hline
+\end{array}
+\]
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=1.3]
+\draw[->] (-2,0) -- (2,0);
+\draw[->] (0,-2) -- (0,2);
+\foreach \k in {-1,1} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-1,1} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick,domain=0:360,samples=200,smooth] plot ({cos(\x)*(1+2*sin(\x)^2)},{sin(\x)*(1+2*cos(\x)^2)});
+\draw[->,blue,very thick] (1.4142,1.4142) -- (0.75,0.75);
+\end{tikzpicture}
+\end{center}
+Remarquons qu'on a un point stationnaire en $t=\frac{\pi}{4}$. En raison des symétries, c'est nécessairement un point de
+rebroussement de première espèce.
+}
+\end{enumerate}
+}

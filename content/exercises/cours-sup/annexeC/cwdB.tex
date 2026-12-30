@@ -1,0 +1,31 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice C3.23, p. 1207
+\uuid{cwdB}
+\titre{Primitive avec deux racines emboîtées}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégrale abélienne}
+\theme{primitive, changement de variable, trigonométrie}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\question{Calculer $F(x)=\displaystyle\int\sqrt{\dfrac{1+\sqrt{1-x^2}}{1-x^2}}\,\mathrm{d}x$ sur l'intervalle $I=]-1,1[$.}
+\reponse{
+La fonction à primitiver ne fait pas partie des classes qu'on a vues. Essayons d'éliminer une racine carrée avec le changement de variable $x=\sin t$ sur l'intervalle $J=\left]-\frac\pi2,\frac\pi2\right[$ :
+\[
+G(t)=\int\frac{\sqrt{1+|\cos t|}}{|\cos t|}\cos t\,\mathrm{d}t=\int\sqrt{1+\cos t}\,\mathrm{d}t
+\]
+En effet, $\cos t>0$ sur $J$. On n'a toujours pas à primitiver une fonction qui entre dans les catégories connues. Avec la trigonométrie, $1+\cos t=2\cos^2(t/2)$, on a
+\[
+G(t)=\sqrt2\int\cos(t/2)\,\mathrm{d}t=2\sqrt2\sin(t/2)
+\]
+d'où finalement
+\[
+F(x)=2\sqrt2\sin\left(\frac{\arcsin(x)}{2}\right)
+\]
+}
+}

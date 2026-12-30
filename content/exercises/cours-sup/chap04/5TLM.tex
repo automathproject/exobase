@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 4.39, p. 196
+\uuid{5TLM}
+\titre{2 arctan(th x) = arctan(sh 2x)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonctions circulaires et hyperboliques inverses}
+\sousChapitre{Fonctions hyperboliques et hyperboliques inverses}
+\theme{arctangente, fonctions hyperboliques, fonction de dérivée nulle}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.b, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.c, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d}
+
+\contenu{
+\question{
+Montrer que $\forall x\in\mathbb{R}$,
+\[
+2\arctan(\operatorname{th} x)=\arctan(\operatorname{sh}2x)
+\]
+}
+\reponse{
+Soit $f:\left\{\begin{array}{ccc}\mathbb{R} & \longrightarrow & \mathbb{R}\\ x & \longmapsto & 2\arctan(\operatorname{th} x)-\arctan(\operatorname{sh}(2x))\end{array}\right.$. On a $D_f=\mathbb{R}$ et
+\[
+\begin{aligned}
+\forall x\in\mathbb{R},\quad f'(x) & =\frac{2}{1+\operatorname{th}^2x}\,\frac{1}{\operatorname{ch}^2x}-\frac{1}{1+\operatorname{sh}^2(2x)}\left(2\operatorname{ch}(2x)\right)\\
+& =\frac{2}{\operatorname{ch}^2x+\operatorname{sh}^2x}-\frac{2}{\operatorname{ch}(2x)}=0
+\end{aligned}
+\]
+Par conséquent $f$ est constante sur $\mathbb{R}$ et puisque $f(0)=0$, on a l'égalité voulue.
+
+En passant par la trigonométrie, soit $x\in\mathbb{R}$, $\exists!\theta\in\left]-\frac{\pi}{4},\frac{\pi}{4}\right[$ tel que
+$\operatorname{th} x=\tan\theta$. Alors $\arctan(\operatorname{sh}(2x))=\arctan(2\operatorname{sh} x\operatorname{ch} x)$. Mais puisque $\operatorname{sh} x\operatorname{ch} x=\dfrac{\operatorname{th} x}{1-\operatorname{th}^2x}$,
+$\operatorname{sh}2x=\dfrac{2\tan\theta}{1-\tan^2(\theta)}=\tan(2\theta)$ et puisque
+$2\theta\in\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$, on obtient l'égalité souhaitée.
+}
+}

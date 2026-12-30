@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.65, p. 457
+\uuid{i0U2}
+\titre{Produit de deux fonctions lipschitziennes sur un segment}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : théorie}
+\theme{fonction lipschitzienne, continuité sur un segment, inégalité triangulaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b}
+
+\contenu{
+\question{Soient deux fonctions $f,g:[a,b]\to\mathbb{R}$ lipschitziennes. Montrer que la fonction $fg$ est lipschitzienne sur $[a,b]$.}
+\reponse{
+Comme les fonctions $f$ et $g$ sont continues sur le segment $[a,b]$, elles sont bornées. Notons $M_f=\displaystyle\sup_{x\in[a,b]}|f(x)|$ et $M_g=\displaystyle\sup_{x\in[a,b]}|g(x)|$. Comme $f$ et
+$g$ sont lipschitziennes sur $[a,b]$, il existe deux constantes $k_f$ et $k_g$ telles que
+\[
+\forall(x,y)\in[a,b]^2,\ |f(x)-f(y)|\leqslant k_f|x-y|\text{ et }|g(x)-g(y)|\leqslant k_g|x-y|
+\]
+Posons alors
+\[
+K=M_gk_f+M_fk_g
+\]
+Vérifions que $fg$ est $K$-lipschitzienne. Soit $(x,y)\in[a,b]^2$. Écrivons
+\[
+\begin{aligned}
+|fg(x)-fg(y)| & =\left|g(x)\left[f(x)-f(y)\right]+f(y)\left[g(x)-g(y)\right]\right|\\
+& \leqslant|g(x)||f(x)-f(y)|+|f(y)||g(x)-g(y)|\\
+& \leqslant M_gk_f|x-y|+M_fk_g|x-y|\\
+& \leqslant K|x-y|
+\end{aligned}
+\]
+}
+}

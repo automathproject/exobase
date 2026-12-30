@@ -1,0 +1,46 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.14, p. 544
+\uuid{r6So}
+\titre{Primitives de 1/(x² + 1) puissance n}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégration par parties}
+\theme{intégration par parties, relation de récurrence, primitive, arctangente}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\begin{enumerate}
+\item \question{Soit $n\in\mathbb{N}^*$. Trouver une relation entre $\displaystyle\int\frac{1}{\left(x^2+1\right)^n}\,\mathrm{d}x$ et $\displaystyle\int\frac{1}{\left(x^2+1\right)^{n+1}}\,\mathrm{d}x$.}
+\reponse{
+On effectue une intégration par parties :
+\[
+\begin{aligned}
+\int\frac{1}{\left(x^2+1\right)^n}\,\mathrm{d}x & =\frac{x}{\left(x^2+1\right)^n}+\int\frac{2nx^2}{\left(x^2+1\right)^{n+1}}\,\mathrm{d}x\\
+& =\frac{x}{\left(x^2+1\right)^n}+2n\int\frac{x^2+1-1}{\left(x^2+1\right)^{n+1}}\,\mathrm{d}x\\
+& =\frac{x}{\left(x^2+1\right)^n}+2n\int\frac{1}{\left(x^2+1\right)^n}\,\mathrm{d}x-2n\int\frac{1}{\left(x^2+1\right)^{n+1}}\,\mathrm{d}x
+\end{aligned}
+\]
+et on en déduit que
+\[
+\boxed{\int\frac{1}{\left(x^2+1\right)^{n+1}}\,\mathrm{d}x=\frac{1}{2n}\left((2n-1)\int\frac{1}{\left(x^2+1\right)^n}\,\mathrm{d}x+\frac{x}{\left(x^2+1\right)^n}\right)}.
+\]
+}
+
+\item \question{En déduire : $\displaystyle\int\frac{1}{\left(x^2+1\right)^2}\,\mathrm{d}x$ et $\displaystyle\int\frac{1}{\left(x^2+1\right)^3}\,\mathrm{d}x$.}
+\reponse{
+Notons $I_n=\displaystyle\int\frac{1}{\left(x^2+1\right)^n}\,\mathrm{d}x$. Comme $I_1=\arctan x+C$, il s'ensuit que
+\[
+\boxed{I_2=\frac{1}{2}\left(\arctan x+\frac{x}{x^2+1}\right)+C}.
+\]
+On en tire finalement, avec $n=2$, que
+\[
+I_3=\frac{1}{4}\left(3I_2+\frac{x}{\left(x^2+1\right)^2}\right)=\boxed{\frac{1}{8}\left(3\arctan x+\frac{3x}{x^2+1}+\frac{2x}{\left(x^2+1\right)^2}\right)+C}.
+\]
+}
+\end{enumerate}
+}

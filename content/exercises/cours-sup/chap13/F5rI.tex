@@ -1,0 +1,123 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.1, p. 529
+\uuid{F5rI}
+\titre{Étude d'une fonction définie par une intégrale à bornes variables}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{intégrale, théorème fondamental de l'analyse, prolongement par continuité, tangente, encadrement}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d}
+
+\contenu{
+\texte{Soit $f$ la fonction donnée par $x\longmapsto\displaystyle\int_x^{2x}\frac{e^{-t}}{t}\,\mathrm{d}t$.}
+\begin{enumerate}
+\item \question{Montrer que $f$ est définie sur $\mathbb{R}^*$.}
+\reponse{
+Notons $h:\left\{\begin{array}{ccc}\mathbb{R}^* & \longrightarrow & \mathbb{R}\\ t & \longmapsto & \dfrac{e^{-t}}{t}\end{array}\right.$. Soit $x\in\mathbb{R}^*$. $h$ est continue sur le segment d'extrémités $x$ et $2x$, qui ne contient pas $0$, et par conséquent admet
+une intégrale sur ce segment. On en déduit que $f$ est bien définie sur $\mathbb{R}^*$.
+}
+
+\item \question{
+Prouver que :
+\[
+\forall x\in\mathbb{R}_+^*,\quad e^{-2x}\ln2\leqslant f(x)\leqslant e^{-x}\ln2
+\]
+Établir une inégalité analogue sur $\mathbb{R}_-^*$.
+}
+\reponse{
+Soit $x\in\mathbb{R}_+^*$. La fonction $t\longmapsto e^{-t}$ est décroissante sur $\mathbb{R}_+^*$. Par conséquent : $\forall t\in[x,2x]$, $e^{-2x}\leqslant e^{-t}\leqslant e^{-x}$ et donc :
+\[
+\int_x^{2x}\frac{e^{-2x}}{t}\,\mathrm{d}t\leqslant\int_x^{2x}\frac{e^{-t}}{t}\,\mathrm{d}t\leqslant\int_x^{2x}\frac{e^{-x}}{t}\,\mathrm{d}t
+\]
+ce qui s'écrit :
+\[
+e^{-2x}\int_x^{2x}\frac{1}{t}\,\mathrm{d}t\leqslant\int_x^{2x}\frac{e^{-t}}{t}\,\mathrm{d}t\leqslant e^{-x}\int_x^{2x}\frac{1}{t}\,\mathrm{d}t
+\]
+ou encore :
+\[
+e^{-2x}\left[\ln t\right]_x^{2x}\leqslant\int_x^{2x}\frac{e^{-t}}{t}\,\mathrm{d}t\leqslant e^{-x}\left[\ln t\right]_x^{2x}
+\]
+d'où il vient :
+\[
+\boxed{e^{-2x}\ln2\leqslant\int_x^{2x}\frac{e^{-t}}{t}\,\mathrm{d}t\leqslant e^{-x}\ln2}
+\]
+On montre de même que si $x\in\mathbb{R}_-^*$, alors :
+\[
+\boxed{e^{-x}\ln2\leqslant\int_x^{2x}\frac{e^{-t}}{t}\,\mathrm{d}t\leqslant e^{-2x}\ln2}
+\]
+}
+
+\item \question{En déduire que l'on peut prolonger $f$ par continuité en $0$ et étudier le comportement de $f$ à l'infini. On appelle encore $f$ la fonction ainsi prolongée.}
+\reponse{
+On a : $\displaystyle\lim_{x\to0}e^{-2x}\ln2=\displaystyle\lim_{x\to0}e^{-x}\ln2=\ln2$. En utilisant les deux inégalités précédentes et en appliquant le théorème des gendarmes, on en déduit que :
+$\boxed{\displaystyle\lim_{x\to0}f(x)=\ln2}$. $f$ est donc prolongeable par continuité en $0$. On a de plus :
+\begin{itemize}
+\item $\displaystyle\lim_{x\to+\infty}e^{-2x}\ln2=\displaystyle\lim_{x\to+\infty}e^{-x}\ln2=0$, donc, toujours d'après le théorème des gendarmes, $\boxed{\displaystyle\lim_{x\to+\infty}f(x)=0}$.
+\item $\displaystyle\lim_{x\to-\infty}e^{-x}\ln2=+\infty$, donc, par comparaison, $\boxed{\displaystyle\lim_{x\to-\infty}f(x)=+\infty}$.
+\end{itemize}
+}
+
+\item \question{Montrer que $f$ est dérivable sur $\mathbb{R}^*$ et calculer sa dérivée.}
+\reponse{
+La fonction $h$ est continue sur $\mathbb{R}_+^*$ et admet donc une primitive $H$ de classe $\mathcal{C}^1$ sur $\mathbb{R}_+^*$. On peut alors écrire, pour tout $x\in\mathbb{R}_+^*$ :
+$f(x)=H(2x)-H(x)$ et on en déduit que $f$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}_+^*$ comme différence et composée de fonctions de classe $\mathcal{C}^1$ sur $\mathbb{R}_+^*$. De plus,
+si $x\in\mathbb{R}_+^*$, on a : $f'(x)=2H'(2x)-H'(x)=2h(2x)-h(x)$ donc :
+\[
+\boxed{f'(x)=\frac{e^{-2x}-e^{-x}}{x}}
+\]
+On prouve de même que $f$ est dérivable sur $\mathbb{R}_-^*$ et que si $x\in\mathbb{R}_-^*$ alors $f'(x)=\dfrac{e^{-2x}-e^{-x}}{x}$. De plus :
+\begin{itemize}
+\item si $x\in\mathbb{R}_+^*$, on a : $x\leqslant2x$ donc $-2x\leqslant-x$ donc $e^{-2x}\leqslant e^{-x}$ donc $\dfrac{e^{-2x}-e^{-x}}{x}\leqslant0$ donc $f'(x)\leqslant0$.
+\item si $x\in\mathbb{R}_-^*$, on a : $2x\leqslant x$ donc $-x\leqslant-2x$ donc $e^{-x}\leqslant e^{-2x}$ donc $e^{-2x}-e^{-x}\geqslant0$ donc $\dfrac{e^{-2x}-e^{-x}}{x}\leqslant0$ donc
+$f'(x)\leqslant0$.
+\end{itemize}
+}
+
+\item \question{Étudier la dérivabilité de $f$ en $0$ et déterminer la position de son graphe par rapport à la tangente en ce point.}
+\reponse{
+Montrons maintenant que $f$ est dérivable en $0$. Soit $t\in\mathbb{R}^*$. On a, par produit et quotient d'équivalents :
+\[
+f'(t)=\frac{e^{-2t}-e^{-t}}{t}=e^{-t}\frac{e^{-t}-1}{t}\underset{t\to0}{\sim}-e^{-t}
+\]
+par conséquent $f'(t)\xrightarrow[t\to0]{}-1$. Comme $f$ est continue sur $\mathbb{R}$, que $f$ est dérivable sur $\mathbb{R}^*$ et que $f'(t)\xrightarrow[t\to0]{}-1$, on peut appliquer le théorème de la limite de la
+dérivée, et affirmer que $f$ est dérivable en $0$. De plus : $f'(0)=-1$. Une équation de la tangente au graphe de $f$ en $0$ est donc : $y=-x+\ln2$. De plus :
+\[
+f(x)-\left(-x+\ln2\right)=\int_x^{2x}\frac{e^{-t}+t-1}{t}\,\mathrm{d}t
+\]
+et une étude rapide montre que $t\longmapsto\dfrac{e^{-t}+t-1}{t}$ est positive si $t>0$ et négative si $t<0$. Par conséquent, si $x>0$, $f(x)-\left(-x+\ln2\right)\geqslant0$ et la tangente
+au graphe de $f$ est en dessous du graphe de $f$. Si $x<0$, comme $2x<x$, on obtient le même résultat.
+}
+
+\item \question{Étudier les variations de $f$ et tracer son graphe.}
+\reponse{
+On en déduit les variations de $f$ sur $\mathbb{R}$ ainsi que son graphe :
+\[
+\begin{array}{|c|ccccc|}
+\hline
+x & -\infty & & 0 & & +\infty\\
+\hline
+f'(x) & & - & -1 & - &\\
+\hline
+f(x) & +\infty & \searrow & \ln2 & \searrow & 0\\
+\hline
+\end{array}
+\]
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=0.9]
+\draw[->] (-1.9,0) -- (4.3,0);
+\draw[->] (0,-1.4) -- (0,4.6);
+\foreach \k in {-1,1,2,3,4} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-1,1,2,3,4} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick] plot[smooth] coordinates {(-1.250,4.493) (-1.161,3.915) (-1.072,3.414) (-0.983,2.978) (-0.893,2.601) (-0.804,2.272) (-0.715,1.987) (-0.626,1.738) (-0.537,1.522) (-0.448,1.333) (-0.358,1.169) (-0.269,1.025) (-0.180,0.900) (-0.091,0.790) (-0.002,0.695) (0.087,0.611) (0.177,0.538) (0.266,0.474) (0.355,0.417) (0.444,0.368) (0.533,0.325) (0.622,0.287) (0.712,0.253) (0.801,0.224) (0.890,0.198) (0.979,0.175) (1.068,0.155) (1.157,0.138) (1.247,0.122) (1.336,0.108) (1.425,0.096) (1.514,0.085) (1.603,0.076) (1.692,0.067) (1.782,0.060) (1.871,0.053) (1.960,0.048) (2.049,0.042) (2.138,0.038) (2.227,0.034) (2.317,0.030) (2.406,0.027) (2.495,0.024) (2.584,0.021) (2.673,0.019) (2.762,0.017) (2.852,0.015) (2.941,0.014) (3.030,0.012) (3.119,0.011) (3.208,0.010) (3.297,0.009) (3.387,0.008) (3.476,0.007) (3.565,0.006) (3.654,0.006) (3.743,0.005) (3.832,0.005) (3.922,0.004) (4.011,0.004) (4.100,0.003)};
+\draw[blue,dashed] (-1.6,2.293) -- (1.9,-1.207);
+\node[blue,right] at (1.7,-0.8) {\footnotesize $y=-x+\ln2$};
+\end{tikzpicture}
+\end{center}
+}
+\end{enumerate}
+}

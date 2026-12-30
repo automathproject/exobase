@@ -1,0 +1,49 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.16, p. 904
+\uuid{PmFi}
+\titre{Différences et sommes cycliques d'une famille libre}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Système de vecteurs}
+\theme{famille libre, famille liée, parité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.espaces-vectoriels.c, pcsi.espaces-vectoriels.c, ptsi.espaces-vectoriels.c}
+
+\contenu{
+\question{Soit $E$ un $\mathbb{K}$-espace vectoriel et $(u_1,\dots,u_n)$ un système libre, avec $n\geqslant2$. Les systèmes
+\[
+S=(u_1-u_2,u_2-u_3,\dots,u_{n-1}-u_n,u_n-u_1)
+\]
+\[
+T=(u_1+u_2,\dots,u_{n-1}+u_n,u_n+u_1)
+\]
+sont-ils libres ?}
+\reponse{
+Le système $S$ est lié car
+\[
+(u_1-u_2)+(u_2-u_3)+\cdots+(u_{n-1}-u_n)+(u_n-u_1)=0_E
+\]
+Pour le système $T$ : Soit $(\lambda_1,\dots,\lambda_n)\in\mathbb{K}^n$ tels que
+\[
+\lambda_1(u_1+u_2)+\cdots+\lambda_n(u_n+u_1)=0_E
+\]
+Comme $(u_1,\dots,u_n)$ est libre, il vient que
+\[
+\lambda_1+\lambda_n=0_\mathbb{K},\quad\lambda_2+\lambda_1=0_\mathbb{K},\ \dots,\ \lambda_{n-1}+\lambda_n=0_\mathbb{K}
+\]
+Par conséquent, pour tout $i\in\llbracket1,n\rrbracket$, $\lambda_i=(-1)^{i-1}\lambda_1$ et
+\[
+\lambda_1=-\lambda_n=(-1)^n\lambda_1
+\]
+Si $n$ est impair, $2\lambda_1=0_\mathbb{K}$ et donc $\lambda_1=0$, puis alors tous les coefficients sont nuls. Si $n$ est impair, $T$ est un système libre.
+
+Si par contre $n$ est pair, on vérifie que
+\[
+\sum_{i=1}^{n-1}(-1)^{i-1}(u_i+u_{i+1})+(-1)^{n-1}(u_n+u_1)=0_E
+\]
+et donc $T$ est lié.
+}
+}

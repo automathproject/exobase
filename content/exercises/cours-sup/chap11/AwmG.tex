@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.63, p. 456
+\uuid{AwmG}
+\titre{Fonction croissante bornée à pente croissante}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : théorie}
+\theme{fonction croissante, taux d'accroissement, raisonnement par l'absurde}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b}
+
+\contenu{
+\question{
+Soit un réel $a>0$ et une fonction $f:\left[a,+\infty\right[\to\mathbb{R}$ croissante. On suppose que la fonction $f$ admet une limite finie $l$ lorsque $x\to+\infty$ et que la fonction
+\[
+g:\left\{\begin{array}{ccc}\left]a,+\infty\right[ & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \dfrac{f(x)-f(a)}{x-a}\end{array}\right.
+\]
+est croissante. Montrer que la fonction $f$ est constante.
+}
+\reponse{
+Montrons que $f$ est constante par l'absurde. S'il existe $b>a$ tel que $f(b)\neq f(a)$, puisque la fonction $f$ est croissante, on aurait $f(b)>f(a)$. Soit $x\geqslant b$. Comme la fonction $g$
+est croissante,
+\[
+\frac{f(x)-f(a)}{x-a}\geqslant\frac{f(b)-f(a)}{b-a}
+\]
+Donc $f(x)\geqslant(x-a)\dfrac{f(b)-f(a)}{b-a}+f(a)$. Posons $\alpha=\dfrac{f(b)-f(a)}{b-a}>0$. On a $\forall x\geqslant b$,
+$f(x)\geqslant\alpha(x-a)+f(a)\xrightarrow[x\to+\infty]{}+\infty$ et donc $f(x)\xrightarrow[x\to+\infty]{}+\infty$, une absurdité.
+}
+}

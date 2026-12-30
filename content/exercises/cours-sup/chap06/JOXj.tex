@@ -1,0 +1,94 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 6.12, p. 258
+\uuid{JOXj}
+\titre{Courbe paramétrée à parabole asymptote et rebroussement}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Courbes planes}
+\sousChapitre{Branches infinies}
+\theme{courbe paramétrée, parabole asymptote, asymptote, développement limité, point de rebroussement}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{pt.fonctions-vectorielles-courbes.b, pt.fonctions-vectorielles-courbes.c}
+
+\contenu{
+\question{
+Construire la courbe
+\[
+\begin{cases}
+x(t)=\dfrac{t^3}{3t+1}\\[1ex]
+y(t)=\dfrac{3t^2}{3t+1}
+\end{cases}
+\]
+(Les développements limités sont utilisés dans la correction de l'exercice.)
+}
+\reponse{
+\begin{enumerate}
+\item \textbf{Domaine de définition :} les fonctions $x$ et $y$ sont définies sur $I=\mathbb{R}\setminus\{-1/3\}$.
+\item \textbf{Symétries :} il n'y a pas de symétrie évidente.
+\item \textbf{Variations :} si $t\in I$ alors :
+\[
+x'(t)=\frac{3t^2(2t+1)}{(3t+1)^2}\qquad y'(t)=\frac{3t(3t+2)}{(3t+1)^2}
+\]
+\[
+\begin{array}{|c|ccccccccccc|}
+\hline
+t & -\infty & & -\frac{2}{3} & & -\frac{1}{2} & & -\frac{1}{3} & & 0 & & +\infty\\
+\hline
+x'(t) & & - & -\frac{4}{9} & - & 0 & + & \| & + & 0 & + &\\
+\hline
+x(t) & +\infty & \searrow & \frac{8}{27} & \searrow & \frac{1}{4} & \nearrow & {+\infty}\;\|\;{-\infty} & \nearrow & 0 & \nearrow & +\infty\\
+\hline
+y(t) & -\infty & \nearrow & -\frac{4}{3} & \searrow & -\frac{3}{2} & \searrow & {-\infty}\;\|\;{+\infty} & \searrow & 0 & \nearrow & +\infty\\
+\hline
+y'(t) & & + & 0 & - & -3 & - & \| & - & 0 & + &\\
+\hline
+\end{array}
+\]
+\item \textbf{Points stationnaires :} on remarque que la courbe admet un point stationnaire en $t=0$. Étudions cette
+singularité :
+\[
+\begin{pmatrix}x(t)\\y(t)\end{pmatrix}=3t^2\begin{pmatrix}0\\1\end{pmatrix}+t^3\begin{pmatrix}1\\-9\end{pmatrix}+\begin{pmatrix}\underset{t\to0}{o}\left(t^3\right)\\\underset{t\to0}{o}\left(t^3\right)\end{pmatrix}
+\]
+Le point stationnaire est donc un point de rebroussement de première espèce.
+\item \textbf{Branches infinies :} on a une branche infinie pour $t\to\pm\infty$ :
+\[
+x(t)=\frac{t^2}{3}-\frac{t}{9}+\frac{1}{27}-\frac{1}{81t}+\underset{t\to\pm\infty}{o}\left(\frac{1}{t}\right)\quad\text{et}\quad y(t)=t-\frac{1}{3}+\frac{1}{9t}-\frac{1}{27t^2}+\underset{t\to\pm\infty}{o}\left(\frac{1}{t^2}\right)
+\]
+Donc :
+\[
+3x(t)-y^2(t)-\frac{1}{3}y(t)+\frac{1}{9}=\frac{2}{27t}+\underset{t\to\pm\infty}{o}\left(\frac{1}{t}\right)
+\]
+Cette branche admet donc une parabole asymptote d'équation : $3x-y^2-\dfrac{y}{3}+\dfrac{1}{9}=0$. On a une autre branche infinie
+pour $t\to-\frac{1}{3}$. Avec $u=t+1/3$ :
+\[
+x(u)=-\frac{1}{81u}+\frac{1}{9}-\frac{u}{3}+\underset{u\to0}{o}(u)\quad\text{et}\quad y(u)=\frac{1}{9u}-\frac{2}{3}+u+\underset{u\to0}{o}(u)
+\]
+d'où :
+\[
+y(u)+9x(u)-\frac{1}{3}=-2u+\underset{u\to0}{o}(u)
+\]
+En conclusion, la droite d'équation $y=-9x+1/3$ est asymptote à cette branche infinie et la courbe est située en dessous de
+l'asymptote si $t>-1/3$ et au-dessus si $t<-1/3$.
+\item \textbf{Tracé :}
+\begin{center}
+\begin{tikzpicture}[>=latex,xscale=2,yscale=0.8]
+\draw[->] (-1.2,0) -- (3.8,0);
+\draw[->] (0,-7.5) -- (0,4);
+\foreach \k in {-1,1,2,3} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-7,-6,-5,-4,-3,-2,-1,1,2,3} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick,domain=-3:-0.35,samples=160,smooth] plot ({\x*\x*\x/(3*\x+1)},{3*\x*\x/(3*\x+1)});
+\draw[red,thick,domain=-0.304:0,samples=120,smooth] plot ({\x*\x*\x/(3*\x+1)},{3*\x*\x/(3*\x+1)});
+\draw[red,thick,domain=0:3.4,samples=120,smooth] plot ({\x*\x*\x/(3*\x+1)},{3*\x*\x/(3*\x+1)});
+\draw[dashed,domain=-3.6:3.2,samples=80,smooth] plot ({(\x*\x+\x/3-1/9)/3},{\x});
+\draw[blue,dashed] (-0.37,3.66) -- (0.85,-7.32);
+\draw[->,blue,very thick] (0,0) -- (0,0.9);
+\draw[<->,blue,thick] (0.05,-1.333) -- (0.55,-1.333);
+\draw[<->,blue,thick] (0.25,-1.9) -- (0.25,-1.1);
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+}
+}

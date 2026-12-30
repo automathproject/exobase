@@ -1,0 +1,68 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 9.16, p. 348
+\uuid{d31P}
+\titre{Sous-groupes additifs de la droite réelle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Propriétés de R}
+\sousChapitre{Intervalle, densité}
+\theme{sous-groupe, borne inférieure, densité, propriété d'Archimède}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.nombres-reels-suites.a, pcsi.raisonnement-vocabulaire-ensembliste.c, ptsi.raisonnement-vocabulaire-ensembliste.c, mpsi-mp2i.nombres-reels-suites.b, pcsi.nombres-reels-suites.a, ptsi.nombres-reels-suites.a}
+
+\contenu{
+\texte{
+Soit $G$ un sous-groupe de $(\mathbb{R},+)$ non réduit à $\{0\}$. L'objet de cet exercice est de montrer que $G$ est soit discret dans $\mathbb{R}$, de la forme
+$a\mathbb{Z}$ où $a\in\mathbb{R}_+^*$, soit dense dans $\mathbb{R}$.
+}
+\begin{enumerate}
+\item \question{Montrer que $G\cap\mathbb{R}_+^*$ est non vide.}
+\reponse{
+Comme $G$ n'est pas réduit à $\{0\}$, il existe $x\in G$ tel que $x\neq0$. Si $x$ est positif, il est clair que $G\cap\mathbb{R}_+^*$ est non vide. Sinon, si
+$x$ est négatif, $G$ étant un groupe, $-x$ est élément de $G$ et est positif. Par suite, $G\cap\mathbb{R}_+^*$ est non vide.
+}
+
+\item \question{En déduire que $G\cap\mathbb{R}_+^*$ admet une borne inférieure $a\geqslant0$.}
+\reponse{
+$G\cap\mathbb{R}_+^*$ est donc une partie non vide de $\mathbb{R}$. Elle est minorée par $0$. En appliquant l'axiome de la borne supérieure, elle admet une borne
+inférieure $a\geqslant0$.
+}
+
+\item \texte{On suppose dans cette partie que $a>0$.}
+\begin{enumerate}
+\item \question{Montrer que $a\in G$.}
+\indication{
+On pourra faire un raisonnement par l'absurde en montrant que si $a$ n'appartient pas à $G$ alors il existe des éléments $t_1$ et $t_2$ de $G$ tels que
+$a<t_2<t_1<2a$ et en déduire une contradiction.
+}
+\reponse{
+Supposons que $a$ n'est pas élément de $G$. En appliquant deux fois la propriété de caractérisation de la borne inférieure, il existe $t_1$, $t_2\in G$ tels que
+$0<a<t_2<t_1<2a$. Mais alors $0<t_1-t_2<a$ car $t_1<2a$ et $t_2>a$. De plus, $t_1-t_2\in G$. Donc $a$ ne peut alors être la borne inférieure de
+$G\cap\mathbb{R}_+^*$ ce qui est en contradiction avec notre hypothèse de départ. $a$ est donc nécessairement élément de $G$.
+}
+
+\item \question{Prouver que $G=a\mathbb{Z}$.}
+\reponse{
+$a$ étant élément de $G$, il est clair que $a\mathbb{Z}\subset G$. Montrons l'inclusion inverse. Soit $x\in G$. Quitte à considérer $-x$ plutôt que $x$, on peut
+supposer que $x$ est positif. D'après la propriété d'Archimède, il existe $n\in\mathbb{N}$ tel que $na>x$. Notons $n_0$ le plus petit entier vérifiant cette
+propriété. On a : $(n_0-1)a\leqslant x<n_0a$ ce qui amène : $0\leqslant x-(n_0-1)a<a$. Mais alors $x-(n_0-1)a$ est un élément positif de $G$ strictement plus
+petit que $a$. Comme $a$ est la borne inférieure de $G\cap\mathbb{R}_+^*$, ceci n'est possible que si $x-(n_0-1)a=0$ c'est-à-dire que si $x=(n_0-1)a$. On prouve
+ainsi que $G\subset a\mathbb{Z}$. Finalement : $G=a\mathbb{Z}$.
+}
+\end{enumerate}
+
+\item \question{On suppose maintenant que $a=0$. Montrer que $G$ est dense dans $\mathbb{R}$.}
+\reponse{
+Soit $x<y\in\mathbb{R}$. Il faut montrer que $[x,y]\cap G\neq\varnothing$. Posons : $\varepsilon=y-x>0$. D'après la propriété de caractérisation de la borne
+inférieure, il existe $g\in G$ tel que $0<g\leqslant\varepsilon$. Il existe un couple $(q,r)\in\mathbb{Z}\times\mathbb{R}_+$ tel que : $y=qg+r$ et
+$0\leqslant r<g$ (prendre pour $q$ la partie entière de $y/g$). Donc
+\[
+x=y-(y-x)=y-\varepsilon\leqslant y-g\leqslant y-r=qg\leqslant y.
+\]
+Donc $qg\in[x,y]$ et comme $qg\in G$, $G$ est dense dans $\mathbb{R}$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,51 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.58, p. 735
+\uuid{ycPi}
+\titre{Endomorphismes de l'anneau des réels}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Anneau}
+\theme{morphisme d'anneaux, densité des rationnels, monotonie}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.structures-algebriques.c}
+
+\contenu{
+\texte{Soit $f:\mathbb{R}\to\mathbb{R}$ un morphisme de l'anneau $\mathbb{R}$ vers lui-même.}
+\begin{enumerate}
+\item \question{Montrer que l'application $f$ est croissante.}
+\reponse{
+Soit $z\geqslant0$. Écrivons $f(z)=f\left(\sqrt{z}\sqrt{z}\right)=f\left(\sqrt{z}\right)^2\geqslant0$. Soit alors $(x,y)\in\mathbb{R}^2$ tels que $x\leqslant y$. Calculons $f(y-x)=f(y)-f(x)\geqslant0$. Donc l'application $f$ est croissante sur $\mathbb{R}$.
+}
+
+\item \question{Calculer $f(r)$ lorsque $r\in\mathbb{Q}$.}
+\reponse{
+En utilisant que $f$ est un morphisme de groupes et que $f(1)=1$, on montre que $f(n)=n$ pour $n\in\mathbb{Z}$, puis, pour $r=\dfrac{p}{q}$ avec $p\in\mathbb{Z}$ et $q\in\mathbb{N}^*$, que $qf(r)=f(qr)=f(p)=p$. Donc $\forall r\in\mathbb{Q}$, $f(r)=r$.
+}
+
+\item \question{Soit un réel $x\in\mathbb{R}$. Montrer qu'il existe une suite de rationnels $\left(r_n\right)$ croissante et une suite de rationnels $\left(q_n\right)$ décroissante qui convergent vers $x$.}
+\reponse{
+Utilisons la densité de $\mathbb{Q}$ dans $\mathbb{R}$ :
+\[
+\forall\varepsilon>0,\ \exists(r,q)\in\mathbb{Q}^2,\quad x-\varepsilon<r<x<q<x+\varepsilon
+\]
+Pour $\varepsilon=1$, il existe $\left(r_1,q_1\right)\in\mathbb{Q}^2$ tels que $x-1\leqslant r_1<x<q_1\leqslant x+1$. Supposons construits les rationnels $r_1,\dots,r_n$ et $q_1,\dots,q_n$. Posons $\varepsilon=\min\left(\dfrac{1}{n+1},x-r_n,q_n-x\right)>0$. Il existe alors $\left(r_{n+1},q_{n+1}\right)\in\mathbb{Q}^2$ tels que $r_n<r_{n+1}<x<q_{n+1}<q_n$ avec en plus $x-\dfrac{1}{n+1}\leqslant r_{n+1}<q_{n+1}\leqslant x+\dfrac{1}{n+1}$. On construit ainsi par récurrence deux suites de rationnels, avec la suite $\left(r_n\right)$ qui est croissante et la suite $\left(q_n\right)$ décroissante. D'après le théorème des gendarmes, puisque $\forall n\geqslant1$,
+\[
+x-\frac{1}{n}\leqslant r_n\leqslant x\leqslant q_n\leqslant x+\frac{1}{n}
+\]
+ces deux suites convergent vers $x$.
+}
+
+\item \question{En déduire tous les morphismes d'anneaux de $\mathbb{R}$ vers lui-même.}
+\reponse{
+Soit $x\in\mathbb{R}$ et $n\in\mathbb{N}^*$. Puisque la fonction $f$ est croissante, on a
+\[
+f\left(r_n\right)\leqslant f(x)\leqslant f\left(q_n\right)
+\]
+or comme $\forall n\geqslant1$, $f\left(r_n\right)=r_n$ et $f\left(q_n\right)=q_n$, et que les deux suites convergent vers $x$, il vient que $f\left(r_n\right)\xrightarrow[n\to+\infty]{}x$ et $f\left(q_n\right)\xrightarrow[n\to+\infty]{}x$, et par passage à la limite dans les inégalités, on trouve que $f(x)=x$. Par conséquent, $f=\operatorname{Id}_{\mathbb{R}}$ et réciproquement, $\operatorname{Id}_{\mathbb{R}}$ est bien un morphisme d'anneaux.
+}
+\end{enumerate}
+}

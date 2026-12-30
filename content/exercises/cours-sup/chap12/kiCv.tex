@@ -1,0 +1,44 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.42, p. 498
+\uuid{kiCv}
+\titre{Égalité des accroissements finis à trois points}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Théorème de Rolle et accroissements finis}
+\theme{théorème de Rolle, dérivée seconde, fonction auxiliaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c}
+
+\contenu{
+\question{
+Soit $I$ un intervalle et $f:I\to\mathbb{R}$ une fonction deux fois dérivable sur $I$. Soit $(a,b,c)\in I^3$ trois points de $I$ avec $a<b<c$. Montrer qu'il existe $d\in I$ tel que
+\[
+\frac{f(a)}{(a-b)(a-c)}+\frac{f(b)}{(b-c)(b-a)}+\frac{f(c)}{(c-a)(c-b)}=\frac{f''(d)}{2}
+\]
+}
+\reponse{
+Considérons la fonction $\varphi:I\to\mathbb{R}$ définie par
+\[
+\varphi(x)=(x-b)f(a)+(a-x)f(b)+(b-a)f(x)-\frac{(a-b)(b-x)(x-a)}{2}K
+\]
+où $K$ est une constante choisie de telle sorte que $\varphi(c)=0$. Comme $\varphi$ est deux fois dérivable sur $I$, $\varphi$ est continue sur $[a,b]$, dérivable sur $\left]a,b\right[$ et
+$\varphi(a)=\varphi(b)=0$. Par conséquent, d'après le théorème de Rolle, il existe $d_1\in\left]a,b\right[$ tel que $\varphi'(d_1)=0$. De même, comme $\varphi(b)=\varphi(c)=0$, il existe
+$d_2\in\left]b,c\right[$ tel que $\varphi'(d_2)=0$. Mais pour tout $x\in I$, on calcule
+\[
+\varphi'(x)=f(a)-f(b)+(b-a)f'(x)+(a-b)Kx-\frac{(a-b)(a+b)}{2}K
+\]
+et comme $\varphi'$ est continue sur $[d_1,d_2]$, dérivable sur $\left]d_1,d_2\right[$ et $\varphi'(d_1)=\varphi'(d_2)=0$, d'après le théorème de Rolle, il existe $d\in\left]d_1,d_2\right[$
+tel que $\varphi''(d)=0$. Mais $\forall x\in I$,
+\[
+\varphi''(x)=(b-a)f''(x)+(a-b)K
+\]
+et par conséquent, $K=f''(d)$. Comme $\varphi(c)=0$, en reportant cette valeur pour $K$, on trouve que
+\[
+(c-b)f(a)+(a-c)f(b)+(b-a)f(c)=\frac{(a-b)(b-c)(c-a)}{2}f''(d)
+\]
+et en divisant cette égalité par $(a-b)(b-c)(c-a)$, on trouve le résultat.
+}
+}

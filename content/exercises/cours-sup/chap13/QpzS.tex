@@ -1,0 +1,62 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.90, p. 575
+\uuid{QpzS}
+\titre{Suite des intégrales des puissances de x(1 − x)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Autre}
+\theme{intégrale, suite monotone, théorème des gendarmes}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\texte{On considère la suite de terme général $I_n=\displaystyle\int_0^1x^n(1-x)^n\,\mathrm{d}x$.}
+\begin{enumerate}
+\item \question{Étudier les variations de $f:x\longmapsto x(1-x)$ sur $[0,1]$.}
+\reponse{
+L'étude des variations de $f$ permet de dresser le tableau suivant :
+\[
+\begin{array}{|c|ccccc|}
+\hline
+x & 0 & & \frac{1}{2} & & 1\\
+\hline
+f'(x) & & + & 0 & - &\\
+\hline
+f(x) & 0 & \nearrow & \frac{1}{4} & \searrow & 0\\
+\hline
+\end{array}
+\]
+}
+
+\item \question{En déduire celles de $(I_n)$.}
+\reponse{
+On déduit de l'étude précédente que : $\forall x\in[0,1]$, $x(1-x)\in[0,1]$. Il vient alors, pour tout $n\in\mathbb{N}$ : $x^{n+1}(1-x)^{n+1}\leqslant x^n(1-x)^n$ et $I_{n+1}\leqslant I_n$. On en
+déduit que $(I_n)$ est décroissante.
+}
+
+\item \question{En déduire que $(I_n)$ est convergente.}
+\reponse{
+La fonction $f$ étant positive sur $[0,1]$, il en est de même de $(I_n)$. Appliquant le théorème de la limite monotone, on en déduit que $(I_n)$ est convergente et que sa limite est positive ou
+nulle.
+}
+
+\item \question{
+Montrer que :
+\[
+\forall n\in\mathbb{N},\quad0\leqslant I_n\leqslant\left(\frac{1}{4}\right)^n.
+\]
+}
+\reponse{
+$f$ est majorée par $\dfrac{1}{4}$ sur $[0,1]$ : $\forall x\in[0,1]$, $f(x)\leqslant\dfrac{1}{4}$. Il en découle que pour tout $n\in\mathbb{N}$ et tout $x\in[0,1]$,
+$x^n(1-x)^n\leqslant\dfrac{1}{4^n}$ et $I_n\leqslant\dfrac{1}{4^n}$. On a par ailleurs montré dans la question précédente que $I_n\geqslant0$.
+}
+
+\item \question{En déduire la limite de $(I_n)$.}
+\reponse{
+La suite $\left(\dfrac{1}{4^n}\right)$ est géométrique de raison $\dfrac{1}{4}$ donc elle converge vers $0$. D'après le théorème des gendarmes, $(I_n)$ converge vers $0$.
+}
+\end{enumerate}
+}

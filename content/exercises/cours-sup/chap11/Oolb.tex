@@ -1,0 +1,26 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.47, p. 452
+\uuid{Oolb}
+\titre{Point fixe d'une fonction continue décroissante}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : théorie}
+\theme{théorème des valeurs intermédiaires, point fixe, fonction décroissante}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c}
+
+\contenu{
+\question{Soit $f:\mathbb{R}\to\mathbb{R}$ continue et décroissante. Montrer que $f$ admet un unique point fixe.}
+\reponse{
+Introduisons la fonction $g$ donnée par $\forall x\in\mathbb{R}$, $g(x)=f(x)-x$. $g$ est strictement décroissante et donc injective et ne s'annule donc qu'une fois au plus. Supposons que $g$ ne
+s'annule pas. Alors, étant continue, $g$ est ou strictement positive ou strictement négative.
+\begin{enumerate}
+\item Si $g>0$ alors $\forall x\in\mathbb{R}$, $f(x)>x$ et donc $f(x)\xrightarrow[x\to+\infty]{}+\infty$ ce qui est absurde car $f$ est décroissante, donc majorée par $f(0)$ sur $\mathbb{R}_+$.
+\item Si $g<0$ alors $\forall x\in\mathbb{R}$, $f(x)<x$ et donc $f(x)\xrightarrow[x\to-\infty]{}-\infty$ ce qui est absurde car $f$ est minorée par $f(0)$ sur $\mathbb{R}_-$.
+\end{enumerate}
+On aboutit dans les deux cas à une contradiction et nécessairement $g$ s'annule une et une seule fois sur $\mathbb{R}$. On en déduit que $f$ admet un et un seul point fixe.
+}
+}

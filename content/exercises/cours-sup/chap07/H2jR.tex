@@ -1,0 +1,65 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 7.20, p. 294
+\uuid{H2jR}
+\titre{Réduction d'une conique : hyperbole par translation et rotation}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Conique}
+\sousChapitre{Hyperbole}
+\theme{conique, hyperbole, changement de repère, rotation, excentricité}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{pt.courbes-implicites-plan.b}
+
+\contenu{
+\question{
+On considère dans le repère canonique la courbe d'équation
+\[
+x^2+6xy+y^2+4\sqrt{2}x=0
+\]
+Déterminer sa nature, puis tracer cette courbe en précisant le centre et l'excentricité.
+}
+\reponse{
+Le discriminant de cette courbe est $\Delta=1-9=-8<0$. La courbe est une hyperbole ou la réunion de deux droites sécantes. On effectue le
+changement de variable $\begin{cases}x & =X+\alpha\\ y & =Y+\beta\end{cases}$ afin de supprimer les termes linéaires, ce qui amène le
+système : $\begin{cases}3\alpha+\beta=0\\ \alpha+3\beta+2\sqrt{2}=0\end{cases}$ qui admet comme solution : $\alpha=\sqrt{2}/4$ et
+$\beta=-3\sqrt{2}/4$. L'équation s'écrit alors dans le repère de centre $\omega\left(\sqrt{2}/4,-3\sqrt{2}/4\right)$ :
+\[
+X^2+6XY+Y^2+1=0.
+\]
+Afin de faire disparaître le terme en $XY$, on effectue une rotation d'angle $\theta$ et de centre $\omega$ :
+$\begin{cases}X=\cos\theta\,u-\sin\theta\,v\\ Y=\sin\theta\,u+\cos\theta\,v\end{cases}$. Le coefficient devant $uv$ est
+\[
+6\left(\cos^2\theta-\sin^2\theta\right)=6\cos(2\theta)
+\]
+qui s'annule par exemple pour $\theta=3\pi/4$. Pour cette valeur de $\theta$, l'équation de la courbe devient
+\[
+2u^2-4v^2=1
+\]
+La courbe est une hyperbole de centre $\omega$, de demi-axes $a=\sqrt{2}/2$ et $b=1/2$, d'excentricité $e=\sqrt{6}/2$. Dans le nouveau
+repère, l'équation des directrices est $u=\pm\dfrac{\sqrt{3}}{3}$ et les foyers ont pour coordonnées :
+$\left(\pm\dfrac{\sqrt{3}}{2},0\right)$.
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=1.5]
+\draw[->] (-2,0) -- (2.6,0);
+\draw[->] (0,-3.6) -- (0,2);
+\foreach \k in {-1,1,2} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-3,-2,-1,1} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\begin{scope}[shift={(0.35355,-1.06066)},rotate=135]
+\draw[red,thick,domain=-1.75:1.75,samples=120,smooth] plot ({0.70711*cosh(\x)},{0.5*sinh(\x)});
+\draw[red,thick,domain=-1.75:1.75,samples=120,smooth] plot ({-0.70711*cosh(\x)},{0.5*sinh(\x)});
+\draw[dashdotted] (-2.2,0) -- (2.2,0);
+\draw[dashdotted] (0,-1.8) -- (0,1.8);
+\draw[blue] (0.57735,-1.6) -- (0.57735,1.6);
+\draw[blue] (-0.57735,-1.6) -- (-0.57735,1.6);
+\fill (0.86603,0) circle (1.5pt);
+\fill (-0.86603,0) circle (1.5pt);
+\draw[dashed] (-2.2,-1.5556) -- (2.2,1.5556);
+\draw[dashed] (-2.2,1.5556) -- (2.2,-1.5556);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+}
+}

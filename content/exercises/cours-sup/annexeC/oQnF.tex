@@ -1,0 +1,110 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice C3.9, p. 1182
+\uuid{oQnF}
+\titre{Dix recherches d'équivalents}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Equivalents}
+\theme{équivalents, développement limité, suites, fonctions}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.analyse-asymptotique.d, pcsi.analyse-asymptotique.d, mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c}
+
+\contenu{
+\texte{Déterminer un équivalent simple de}
+\begin{enumerate}
+\item \question{$f(x)=\ln\left(\dfrac{x^3+1}{x^3+x}\right)$ lorsque $x\to+\infty$.}
+\reponse{
+$\dfrac{x^3+1}{x^3+x}\xrightarrow[x\to+\infty]{}1$. Écrivons donc
+\[
+f(x)=\ln\left(1+\frac{x^3+1}{x^3+x}-1\right)=\ln\left(1+\frac{-x+1}{x^3+x}\right).
+\]
+Puisque $\dfrac{-x+1}{x^3+x}\underset{x\to+\infty}{\sim}-\dfrac{1}{x^2}\xrightarrow[x\to+\infty]{}0$, $f(x)\underset{x\to+\infty}{\sim}-\dfrac{1}{x^2}$.
+}
+\item \question{$f(x)=\sqrt{\operatorname{th} x}-1$ lorsque $x\to+\infty$.}
+\reponse{
+Puisque $\operatorname{th} x\xrightarrow[x\to+\infty]{}1$, écrivons $f(x)=\sqrt{1+(\operatorname{th} x-1)}-1$ et cherchons un équivalent de
+\[
+v(x)=\operatorname{th} x-1=\frac{e^x-e^{-x}}{e^x+e^{-x}}-1=-2\frac{e^{-x}}{e^x+e^{-x}}\underset{x\to+\infty}{\sim}-2e^{-2x}\xrightarrow[x\to+\infty]{}0.
+\]
+Par conséquent, $f(x)\underset{x\to+\infty}{\sim}-e^{-2x}$.
+}
+\item \question{$u_n=\cos\left(\dfrac\pi2\dfrac{n^2+1}{n^2+n+2}\right)$.}
+\reponse{
+La quantité dans le cosinus tend vers $\pi/2$. Utilisons la trigonométrie :
+\[
+u_n=\cos\left(\frac\pi2\left[1+\left(\frac{n^2+1}{n^2+n+2}-1\right)\right]\right)=\sin\left(\frac\pi2\frac{n+1}{n^2+n+2}\right)\underset{n\to+\infty}{\sim}\frac{\pi}{2n}.
+\]
+}
+\item \question{$u_n=\dfrac{\ln(n+1)-\ln n}{\sqrt[3]{1+\tan^2\left(\frac{1}{2^n}\right)}-\cos\left(\frac{1}{2^n}\right)}$.}
+\reponse{
+Pour le numérateur, $\alpha_n=\ln(n+1)-\ln(n)=\ln(1+1/n)\underset{n\to+\infty}{\sim}\dfrac1n$. Pour le dénominateur,
+\[
+\beta_n=\underbrace{\left[\left(1+\tan^2(1/2^n)\right)^{1/3}-1\right]}_{v_n}+\underbrace{\left[1-\cos(1/2^n)\right]}_{w_n}.
+\]
+$v_n\underset{n\to+\infty}{\sim}\dfrac13\dfrac{1}{4^n}$ et $w_n\underset{n\to+\infty}{\sim}\dfrac12\dfrac{1}{4^n}$ d'où $\beta_n=\dfrac56\dfrac{1}{4^n}+o\left(\dfrac{1}{4^n}\right)$ et donc $u_n\underset{n\to+\infty}{\sim}\dfrac{6\times4^n}{5n}$.
+}
+\item \question{$u_n=e^{\sin\sqrt{\frac{\ln n}{n}}}-\cos\dfrac{1}{\sqrt[4]n}$.}
+\reponse{
+Écrivons d'abord, avec $\theta_n=\sin\sqrt{\dfrac{\ln n}{n}}$,
+\[
+u_n=\left(e^{\theta_n}-1\right)+\left(1-\cos n^{-1/4}\right)=a_n+b_n
+\]
+Puisque $\ln n=o(n)$, $\theta_n\underset{n\to+\infty}{\sim}\sqrt{\dfrac{\ln n}{n}}\to0$. Avec l'équivalent classique de l'exponentielle, $a_n\underset{n\to+\infty}{\sim}\sqrt{\dfrac{\ln n}{n}}$. Avec l'équivalent classique du cosinus, $b_n\underset{n\to+\infty}{\sim}\dfrac{1}{2\sqrt n}$ et comme $b_n=o(a_n)$, il vient que $u_n\underset{n\to+\infty}{\sim}a_n\underset{n\to+\infty}{\sim}\sqrt{\dfrac{\ln n}{n}}$.
+}
+\item \question{$u_n=\sqrt{\cos(1/n)}-e^{\sin(1/n^2)}$.}
+\reponse{
+Pour utiliser les équivalents usuels, écrivons
+\[
+u_n=\left[\sqrt{1+(\cos(1/n)-1)}-1\right]-\left[e^{\sin(1/n^2)}-1\right]=a_n-b_n
+\]
+On trouve que $a_n\underset{n\to+\infty}{\sim}-\dfrac{1}{4n^2}$ et $b_n\underset{n\to+\infty}{\sim}\dfrac{1}{n^2}$. Donc avec la définition d'un équivalent, $a_n=-\dfrac{1}{4n^2}+o\left(\dfrac{1}{n^2}\right)$ et $b_n=\dfrac{1}{n^2}+o\left(\dfrac{1}{n^2}\right)$ et donc $u_n=-\dfrac{5}{4n^2}+o\left(\dfrac{1}{n^2}\right)$. Finalement, $u_n\underset{n\to+\infty}{\sim}-\dfrac{5}{4n^2}$.
+}
+\item \question{$u_n=\sqrt{n+\sqrt{n^2+1}}-\sqrt{n+\sqrt{n^2-1}}$.}
+\reponse{
+En utilisant les quantités conjuguées, écrivons :
+\[
+u_n=\frac{2}{\left(\sqrt{n+\sqrt{n^2+1}}+\sqrt{n+\sqrt{n^2-1}}\right)\left(\sqrt{n^2+1}+\sqrt{n^2-1}\right)}=\frac{2}{v_nw_n}
+\]
+Ensuite, on cherche un équivalent de chaque partie du produit. Puisque $\sqrt{n^2+1}\underset{n\to+\infty}{\sim}n$, $n+\sqrt{n^2+1}=2n+o(n)\underset{n\to+\infty}{\sim}2n$. Donc $\sqrt{n+\sqrt{n^2+1}}\underset{n\to+\infty}{\sim}\sqrt{2n}$. De même, $\sqrt{n+\sqrt{n^2-1}}\underset{n\to+\infty}{\sim}\sqrt{2n}$ et ensuite $v_n\underset{n\to+\infty}{\sim}2\sqrt{2n}$. On fait de même pour $w_n$ : $w_n\underset{n\to+\infty}{\sim}2n$ et finalement, $u_n\underset{n\to+\infty}{\sim}\dfrac{1}{2\sqrt2\,n^{3/2}}$.
+}
+\item \question{$f(x)=\ln(\operatorname{ch} x)-\operatorname{ch}(\ln x)$ lorsque $x\to+\infty$.}
+\reponse{
+Utilisons la propriété du logarithme pour écrire
+\[
+\ln(\operatorname{ch} x)=\ln\left(\frac{e^x}{2}(1+e^{-2x})\right)=x-\ln2+\ln(1+e^{-2x})=x+o(x)
+\]
+et ensuite $\operatorname{ch}(\ln x)=\dfrac{e^{\ln x}+e^{-\ln x}}{2}=\dfrac{x+1/x}{2}=\dfrac x2+o(x)$. Alors $f(x)=\dfrac x2+o(x)\underset{x\to+\infty}{\sim}\dfrac x2$.
+}
+\item \question{$u_n=\left(\dfrac{\ln(n+1)}{\ln n}\right)^{n\ln n}$.}
+\reponse{
+Sous forme exponentielle,
+\[
+u_n=e^{n\ln n\ln\left[\frac{\ln(n+1)}{\ln n}\right]}=e^{a_n}
+\]
+et $a_n=n\ln n\ln\left[1+\dfrac{\ln(1+1/n)}{\ln n}\right]\underset{n\to+\infty}{\sim}\dfrac{n\ln n}{n\ln n}=1$ d'où $u_n\xrightarrow[n\to+\infty]{}e$ et donc $u_n\underset{n\to+\infty}{\sim}e$.
+}
+\item \question{$u_n=\left[\tan\left(\dfrac\pi3+\dfrac1n\right)\right]^n$.}
+\reponse{
+Sous forme exponentielle : $u_n=e^{n\ln\left(\tan\left(\frac\pi3+\frac1n\right)\right)}$. Utilisons ensuite la formule de trigonométrie $\tan(a+b)=\dfrac{\tan a+\tan b}{1-\tan a\tan b}$ :
+\[
+\tan\left(\frac\pi3+\frac1n\right)=\frac{\sqrt3+\tan\frac1n}{1-\sqrt3\tan\frac1n}\to\sqrt3
+\]
+On n'a pas le droit de prendre l'exponentielle d'équivalents ! Formons toutefois le quotient :
+\[
+\theta_n=\frac{u_n}{e^{n\ln\sqrt3}}=e^{a_n}\quad\text{avec}\quad a_n=n\ln\left(\frac{1+\frac{1}{\sqrt3}\tan\frac1n}{1-\sqrt3\tan\frac1n}\right)
+\]
+Or
+\[
+a_n=n\ln\left(1+\left(\frac{1}{\sqrt3}+\sqrt3\right)\tan\frac1n+o\left(\frac1n\right)\right)\xrightarrow[n\to+\infty]{}\frac{1}{\sqrt3}+\sqrt3=\frac{4\sqrt3}{3}
+\]
+donc $\theta_n\to e^{\frac{4\sqrt3}{3}}$ et donc
+\[
+u_n\underset{n\to+\infty}{\sim}e^{\frac{4\sqrt3}{3}}\left(\sqrt3\right)^n
+\]
+}
+\end{enumerate}
+}

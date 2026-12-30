@@ -1,0 +1,70 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.47, p. 630
+\uuid{J6va}
+\titre{Équation différentielle avec raccordement en −1, 0 et 1}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Raccordement de solutions}
+\theme{équation différentielle linéaire, raccordement, variation de la constante, développement limité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.b, pcsi.techniques-calcul-primitives.b, ptsi.techniques-calcul-primitives.b, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b}
+
+\contenu{
+\texte{On considère l'équation différentielle $(L)$ : $\quad x\left(x^2-1\right)y'+2y=x^2$.}
+\begin{enumerate}
+\item \question{Résoudre $(L)$ dans chacun des sous-intervalles $I_1=\left]-\infty,-1\right[$, $I_2=\left]-1,0\right[$, $I_3=\left]0,1\right[$ et $I_4=\left]1,+\infty\right[$.}
+\reponse{
+Soit $(N)$ : $y'+\dfrac{2}{x\left(x^2-1\right)}y=\dfrac{x^2}{x\left(x^2-1\right)}$. $(N)$ est définie sur $I=I_1\cup I_2\cup I_3\cup I_4$. Notons $(H)$ l'équation homogène associée à $(N)$ et introduisons la fonction
+\[
+a:\left\{\begin{array}{ccc}I & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \dfrac{2}{x\left(x^2-1\right)}=\dfrac{1}{1+x}-\dfrac{2}{x}+\dfrac{1}{x-1}\end{array}\right.
+\]
+Pour tout $k=1,2,3,4$, une primitive de $a$ sur $I_k$ est donnée par :
+\[
+x\longmapsto\ln\frac{|1+x||x-1|}{x^2}.
+\]
+Par conséquent, pour tout $k=1,2,3,4$, les solutions de $(H)$ sur $I_k$ sont, par application du théorème de résolution des équations linéaires du premier ordre, de la forme :
+\[
+\varphi_{\alpha_k}:\left\{\begin{array}{ccc}I_k & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \alpha_k\dfrac{x^2}{(x+1)(x-1)}\end{array}\right.\quad\text{où }\alpha_k\in\mathbb{R}.
+\]
+Soit $k\in\llbracket1,4\rrbracket$. Déterminons une solution particulière de $(N)$ sur $I_k$ en utilisant la méthode de variation de la constante. On la cherche sous la forme $x\longmapsto\alpha(x)\dfrac{x^2}{(x+1)(x-1)}$ où $\alpha$ est une fonction $\mathcal{C}^1$ sur $I_k$. On a : $\alpha'(x)\dfrac{x^2}{(x+1)(x-1)}=\dfrac{x^2}{x(x+1)(x-1)}$ c'est-à-dire $\alpha'(x)=\dfrac{1}{x}$ et donc on peut prendre $\alpha(x)=\ln|x|$. En résumé, pour tout $k\in\llbracket1,4\rrbracket$, les solutions de $(N)$ et donc de $(L)$ sont, sur $I_k$, de la forme :
+\[
+\boxed{x\longmapsto\left(\ln|x|+\alpha_k\right)\frac{x^2}{x^2-1}}\quad\text{où }\alpha_k\in\mathbb{R}
+\]
+}
+
+\item \question{Existe-t-il des solutions de $(L)$ définies sur $\mathbb{R}$ ?}
+\reponse{
+Cherchons s'il existe des solutions de $(L)$ définies sur $\mathbb{R}$. Si une telle solution $\varphi$ existe alors $\varphi$ doit être continue et dérivable sur $\mathbb{R}$ et
+\[
+\forall k\in\llbracket1,4\rrbracket,\quad\exists\beta_k\in\mathbb{R}:\quad\varphi_{|I_k}=\left(\ln|x|+\beta_k\right)\frac{x^2}{x^2-1}.
+\]
+Mais
+\[
+\lim_{x\to1^-}\varphi(x)=\lim_{x\to1^-}\left(\ln x+\beta_3\right)\frac{x^2}{x^2-1}=\lim_{x\to1^-}\left(\frac{\ln x}{x-1}+\frac{\beta_3}{x-1}\right)\frac{x^2}{x+1}
+\]
+qui n'est finie (et vaut $\dfrac{1}{2}$) que si $\beta_3=0$. On montre de même que $\displaystyle\lim_{x\to1^+}\varphi(x)$ n'est finie que si $\beta_4=0$, $\displaystyle\lim_{x\to-1^+}\varphi(x)$ n'est finie que si $\beta_2=0$ et $\displaystyle\lim_{x\to-1^-}\varphi(x)$ n'est finie que si $\beta_1=0$. De plus $\dfrac{x^2\ln|x|}{x^2-1}\xrightarrow[x\to0]{}0$. La fonction $\varphi$ définie par :
+\[
+\varphi(x)=\begin{cases}\dfrac{x^2\ln|x|}{x^2-1} & \text{si }x\in\mathbb{R}\setminus\{-1,0,1\}\\[2mm]\dfrac{1}{2} & \text{si }x=\pm1\\0 & \text{si }x=0\end{cases}
+\]
+est donc continue sur $\mathbb{R}$. Montrons qu'elle est dérivable sur $\mathbb{R}$.
+\begin{itemize}
+\item En $0$ : $\dfrac{\varphi(x)-\varphi(0)}{x-0}=\dfrac{x^2\ln|x|}{x\left(x^2-1\right)}\xrightarrow[x\to0]{}0$ donc $\varphi$ est dérivable en $0$ et $\varphi'(0)=0$.
+\item En $1$ : en posant $X=x-1$,
+\[
+\frac{\varphi(x)-\varphi(1)}{x-1}=\frac{\dfrac{x^2\ln x}{x^2-1}-\dfrac{1}{2}}{x-1}=\frac{2(X+1)^2\ln(X+1)-(X+2)X}{2X^2(X+2)}
+\]
+et, comme $\ln(1+X)=X-\dfrac{X^2}{2}+\underset{X\to0}{o}\left(X^2\right)$,
+\[
+\frac{2(X+1)^2\ln(X+1)-(X+2)X}{2X^2(X+2)}=\frac{1}{X+2}+\underset{X\to0}{o}\left(1\right)\xrightarrow[X\to0]{}\frac{1}{2}
+\]
+donc $\varphi$ est dérivable en $1$ et $\varphi'(1)=\dfrac{1}{2}$.
+\item En $-1$ : la fonction $\varphi$ est paire, donc elle est dérivable en $-1$ et $\varphi'(-1)=-\dfrac{1}{2}$.
+\end{itemize}
+On vérifie réciproquement que la fonction $\varphi$ ainsi construite est solution de $(L)$ sur $\mathbb{R}$ : c'est la seule.
+}
+\end{enumerate}
+}

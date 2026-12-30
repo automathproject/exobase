@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 26.7, p. 1036
+\uuid{s8gx}
+\titre{Caractérisation de la signature}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Groupe de permutation}
+\theme{signature, morphisme de groupes, transposition, cycle}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.groupe-symetrique.b, mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\question{Soit $n\geqslant2$. Montrer que la signature est le seul morphisme de groupes non trivial de $(\mathfrak{S}_n,\circ)$ vers $(\mathbb{R}^*,\times)$.}
+\reponse{
+Soit $\varphi$ un tel morphisme. On doit avoir
+\[
+\forall(\sigma_1,\sigma_2)\in\mathfrak{S}_n^2,\quad\varphi(\sigma_1\circ\sigma_2)=\varphi(\sigma_1)\times\varphi(\sigma_2)
+\]
+Soit une transposition $\tau$. Comme $\tau^2=\mathrm{id}$, on doit avoir $\varphi(\tau)^2=1$ et donc $\varphi(\tau)=\pm1$. Par conséquent, puisque toute permutation se décompose comme produit de transpositions, on en déduit que $\operatorname{Im}\varphi\subset\{-1,1\}$.
+
+Supposons que $\varphi$ n'est pas triviale. Il existe alors une permutation $\sigma\in\mathfrak{S}_n$ telle que $\varphi(\sigma)=-1$, et comme $\sigma$ se décompose en produit de transpositions de la forme $\tau_{1,i}$, il existe $i\in\llbracket2,n\rrbracket$ tel que $\varphi(\tau_{1,i})=-1$. Soit alors $j\in\llbracket2,n\rrbracket$, $j\neq i$, et supposons que $\varphi(\tau_{1,j})=1$. On a $\tau_{1,j}\circ\tau_{1,i}=(i\ \ j\ \ 1)=c$, mais puisque $c^3=\mathrm{id}$, $1=\varphi(c)^3=\varphi(\tau_{1,i})^3\varphi(\tau_{1,j})^3=-1$, une absurdité. Donc $\varphi(\tau_{1,j})=-1$ pour tout $j\in\llbracket2,n\rrbracket$.
+
+Soit alors une permutation quelconque. Elle se décompose comme un produit de transpositions de la forme $\tau_{1,i}$ :
+\[
+\sigma=\tau_1\circ\cdots\circ\tau_k
+\]
+et alors $\varphi(\sigma)=(-1)^k=\varepsilon(\sigma)$.
+}
+}

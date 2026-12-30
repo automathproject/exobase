@@ -1,0 +1,64 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.38, p. 382
+\uuid{cjxz}
+\titre{Théorème de Cesàro pour une suite croissante}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{moyenne de Cesàro, suite croissante, théorème de la limite monotone, suite extraite}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.nombres-reels-suites.f, pcsi.nombres-reels-suites.e, ptsi.nombres-reels-suites.e}
+
+\contenu{
+\texte{
+Soit $(u_n)$ une suite croissante de limite $l\in\mathbb{R}$. Pour tout $n\geqslant1$, on pose
+\[
+v_n=\frac{u_1+u_2+\ldots+u_n}{n}.
+\]
+La suite $(v_n)$ s'appelle la suite des moyennes de Cesàro de la suite $(u_n)$ ; on se propose de prouver le théorème de Cesàro dans le cas particulier où la suite
+$(u_n)$ est croissante.
+}
+\begin{enumerate}
+\item \question{Montrer que $(v_n)$ est croissante.}
+\reponse{
+Soit $n\in\mathbb{N}^*$.
+\[
+v_{n+1}-v_n=\frac{nu_{n+1}-(u_1+u_2+\ldots+u_n)}{n(n+1)}=\frac{(u_{n+1}-u_n)+(u_{n+1}-u_{n-1})+\ldots+(u_{n+1}-u_2)+(u_{n+1}-u_1)}{n(n+1)}
+\]
+Mais la suite $(u_n)$ est croissante, et donc $u_{n+1}\geqslant u_n\geqslant u_{n-1}\geqslant\ldots\geqslant u_2\geqslant u_1$. Il s'ensuit que :
+$(u_{n+1}-u_n)+(u_{n+1}-u_{n-1})+\ldots+(u_{n+1}-u_2)+(u_{n+1}-u_1)\geqslant0$. Enfin : $v_{n+1}-v_n\geqslant0$ et $(v_n)$ est bien croissante.
+}
+
+\item \question{Montrer que $(v_n)$ est majorée et en déduire que $(v_n)$ est convergente vers un réel $L$.}
+\reponse{
+La suite $(u_n)$ est croissante de limite $l\in\mathbb{R}$. Donc $l$ majore $(u_n)$. Il vient alors, pour tout $n\in\mathbb{N}^*$ :
+\[
+v_n=\frac{u_1+u_2+\ldots+u_n}{n}\leqslant\frac{nl}{n}=l.
+\]
+$(v_n)$ est donc majorée et comme elle est croissante, par application du théorème de la limite monotone, elle converge vers un réel $L\leqslant l$.
+}
+
+\item \question{Établir que $\forall n\geqslant1$, $v_{2n}\geqslant\dfrac{u_n+v_n}{2}$.}
+\reponse{
+Soit $n\geqslant1$.
+\[
+v_{2n}=\frac{u_1+\ldots+u_n+u_{n+1}+\ldots+u_{2n}}{2n}=\frac{u_1+\ldots+u_n}{2n}+\frac{u_{n+1}+\ldots+u_{2n}}{2n}=\frac{v_n}{2}+\frac{u_{n+1}+\ldots+u_{2n}}{2n}
+\]
+Mais comme $(u_n)$ est croissante, pour tout $i\in\llbracket1,n\rrbracket$, $u_{n+i}\geqslant u_n$ et donc :
+\[
+\frac{u_{n+1}+\ldots+u_{2n}}{2n}\geqslant\frac{u_n+\ldots+u_n}{2n}=\frac{nu_n}{2n}=\frac{u_n}{2}.
+\]
+Finalement, on a bien : $\boxed{v_{2n}\geqslant\dfrac{u_n+v_n}{2}}$.
+}
+
+\item \question{En déduire que $l=L$.}
+\reponse{
+Par passage à la limite dans l'inégalité précédente, on obtient : $L\geqslant\dfrac{L+l}{2}$ ce qui amène $L\geqslant l$ et comme on sait que $L\leqslant l$ alors
+$L=l$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.16, p. 808
+\uuid{VkBG}
+\titre{Décompositions avec un pôle d'ordre n}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Fraction rationnelle}
+\theme{décomposition en éléments simples, pôle multiple, développement limité}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b}
+
+\contenu{
+\texte{Soit $n\in\mathbb{N}^*$. Décomposer successivement les fractions suivantes.}
+\begin{enumerate}
+\item \question{$F(X)=\dfrac{1}{X(X-1)^n}$}
+\reponse{
+La partie polaire de $F$ relative au pôle nul est obtenue par multiplication par $X$ : $\dfrac{(-1)^n}{X}$. La partie polaire de $F$ relative au pôle $1$ est obtenue par développement limité à l'ordre $n-1$ de $y^nF(1+y)=\dfrac{1}{1+y}=1-y+\cdots+(-1)^{n-1}y^{n-1}+o(y^{n-1})$. Finalement
+\[
+\frac{1}{X(X-1)^n}=\frac{1}{(X-1)^n}-\frac{1}{(X-1)^{n-1}}+\cdots+\frac{(-1)^{n-1}}{X-1}+\frac{(-1)^n}{X}.
+\]
+}
+
+\item \question{$G(X)=\dfrac{1}{X^2(X-1)^n}$}
+\reponse{
+La partie polaire de $G$ relative au pôle $1$ est obtenue par développement limité à l'ordre $n-1$ de
+\[
+y^nG(1+y)=\frac{1}{(1+y)^2}=-\frac{\mathrm{d}}{\mathrm{d}y}\frac{1}{1+y}=1-2y+\cdots+(-1)^{n-1}ny^{n-1}+o(y^{n-1}).
+\]
+La partie polaire de $G$ relative au pôle nul est $\dfrac{\lambda_1}{X^2}+\dfrac{\lambda_2}{X}$. $\lambda_1$ s'obtient par multiplication par $X^2$ : $\lambda_1=(-1)^n$. $\lambda_2$ s'obtient par développement limité à l'infini de $G(x)$ à l'ordre $1$ qui donne $\lambda_2+(-1)^{n-1}n=0$. D'où $\lambda_2=(-1)^nn$. Finalement,
+\[
+\frac{1}{X^2(X-1)^n}=\frac{1}{(X-1)^n}-\frac{2}{(X-1)^{n-1}}+\cdots+\frac{(-1)^{n-1}n}{X-1}+\frac{(-1)^n}{X^2}+\frac{(-1)^nn}{X}.
+\]
+}
+\end{enumerate}
+}

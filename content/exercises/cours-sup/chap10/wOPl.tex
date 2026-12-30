@@ -1,0 +1,53 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.80, p. 404
+\uuid{wOPl}
+\titre{Suite logistique de paramètre un demi}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suite définie par une relation de récurrence}
+\theme{suite récurrente, suite logistique, point fixe, tableau de variations}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d}
+
+\contenu{
+\question{
+Soit $u_0\in[0,1]$. Étudier la suite définie par la relation de récurrence
+\[
+\forall n\in\mathbb{N},\ u_{n+1}=\frac{1}{2}u_n(1-u_n)
+\]
+}
+\reponse{
+Introduisons la fonction $f:\left\{\begin{array}{ccc}[0,1] & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \dfrac{1}{2}x(1-x)\end{array}\right.$. On montre que pour tout $x\in[0,1]$, $f'(x)=1/2-x$. On en déduit les variations de $f$ sur $[0,1]$.
+
+\[
+\begin{array}{|c|ccccc|}
+\hline
+x & 0 & & 1/2 & & 1\\
+\hline
+f'(x) & & + & 0 & - &\\
+\hline
+f(x) & 0 & \nearrow & 1/8 & \searrow & 0\\
+\hline
+\end{array}
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=4]
+\draw[->] (-0.2,0) -- (1.3,0);
+\draw[->] (0,-0.2) -- (0,0.5);
+\foreach \k in {0.5,1} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {0.25} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick,domain=0:1,samples=120,smooth] plot ({\x},{\x*(1-\x)/2});
+\draw[blue,dashed] (-0.18,-0.18) -- (0.48,0.48);
+\end{tikzpicture}
+\end{center}
+
+L'intervalle $[0,1]$ est stable donc la suite est bien définie et à valeurs dans $[0,1]$. On vérifie facilement que $0$ est le seul point fixe de $f$, que pour tout $x\in[0,1]$,
+$f(x)\leqslant x$ et que $f$ est croissante sur $[0,1/2]$, décroissante sur $[1/2,1]$. Supposons que $u_0\in[0,1/2]$ alors la suite $(u_n)$ est décroissante. Elle est de plus minorée par
+$0$ donc d'après le théorème de la limite monotone, elle converge. Sa limite est un point fixe de $f$ donc $u_n\xrightarrow[n\to+\infty]{}0$. Si $u_0\in\left]1/2,1\right]$ alors $u_1=f(u_0)\in[0,1/2]$ car
+$f\leqslant1/8$ sur $[0,1]$ et on retombe sur le premier cas.
+}
+}

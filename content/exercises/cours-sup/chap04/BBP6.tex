@@ -1,0 +1,80 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 4.20, p. 188
+\uuid{BBP6}
+\titre{Étude de la fonction arcsin(2x√(1−x²))}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonctions circulaires et hyperboliques inverses}
+\sousChapitre{Fonctions circulaires inverses}
+\theme{étude de fonction, arcsinus, dérivation, trigonométrie}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.a, pcsi.techniques-calcul-fonctions.b, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.c, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d}
+
+\contenu{
+\question{
+Étudier la fonction définie par :
+\[
+f(x)=\arcsin\left(2x\sqrt{1-x^2}\right)
+\]
+}
+\reponse{
+\begin{enumerate}
+\item Pour que la racine soit définie, il faut que $x\in[-1,1]$.
+\item $\arcsin$ est définie sur $[-1,1]$. Étudions donc $\varphi(x)=2x\sqrt{1-x^2}$ sur $[-1,1]$. C'est une fonction impaire.
+Il suffit de faire l'étude sur $[0,1]$. $\varphi$ est dérivable sur $\left[0,1\right[$ et $\forall x\in\left[0,1\right[$,
+\[
+\varphi'(x)=\frac{2(1-2x^2)}{\sqrt{1-x^2}}
+\]
+On écrit le tableau de variations de $\varphi$ et on voit que
+\[
+\forall x\in[-1,1],\quad\varphi(x)\in[-1,1]
+\]
+avec $\varphi\left(\frac{1}{\sqrt{2}}\right)=1$. Par conséquent, $D_f=[-1,1]$.
+\item $f$ est impaire. On fait l'étude sur $[0,1]$.
+\item $\varphi$ est dérivable sur $\left]-1,1\right[$. Comme $\arcsin$ est dérivable sur $\left]-1,1\right[$, à valeurs dans
+$[-1,1]$ et $\varphi(\theta)=1$ si et seulement si $\theta=\frac{1}{\sqrt{2}}$, on en déduit que $f$ est dérivable sur
+$I_1=\left[0,\frac{1}{\sqrt{2}}\right[$ et sur $I_2=\left]\frac{1}{\sqrt{2}},1\right[$.
+\item $\forall x\in I_1\cup I_2$, on calcule
+\[
+f'(x)=\frac{2(1-2x^2)}{|2x^2-1|\sqrt{1-x^2}}
+\]
+Par conséquent, $\forall x\in I_1$, $f'(x)=\dfrac{2}{\sqrt{1-x^2}}$ et $\forall x\in I_2$, $f'(x)=-\dfrac{2}{\sqrt{1-x^2}}$.
+\item Donc il existe $C_1\in\mathbb{R}$ tel que
+\[
+\forall x\in I_1,\quad f(x)=2\arcsin x+C_1
+\]
+et $\exists C_2\in\mathbb{R}$ tel que
+\[
+\forall x\in I_2,\quad f(x)=-2\arcsin x+C_2
+\]
+On détermine $C_1=0$ et $C_2=\pi$ en prenant les valeurs particulières $x=0$ et $x=1$.
+\item En conclusion :
+\[
+f(x)=\begin{cases}2\arcsin x & \text{si }x\in\left[0,\frac{1}{\sqrt{2}}\right]\\ -2\arcsin x+\pi & \text{si }x\in\left[\frac{1}{\sqrt{2}},1\right]\end{cases}
+\]
+\end{enumerate}
+Montrons en utilisant la trigonométrie que
+\[
+\forall x\in\left[-\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}}\right],\quad\arcsin\left(2x\sqrt{1-x^2}\right)=2\arcsin x
+\]
+Soit $x\in\left[-\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}}\right]$. Posons
+\[
+y=\arcsin\left(2x\sqrt{1-x^2}\right)
+\]
+$\exists!\theta\in\left[-\frac{\pi}{4},\frac{\pi}{4}\right]$ tel que
+\[
+x=\sin\theta
+\]
+Alors
+\[
+2x\sqrt{1-x^2}=2\sin\theta|\cos\theta|=2\sin\theta\cos\theta=\sin2\theta
+\]
+Or comme $2\theta\in\left[-\frac{\pi}{2},\frac{\pi}{2}\right]$,
+\[
+y=\arcsin(\sin(2\theta))=2\theta=2\arcsin x
+\]
+}
+}

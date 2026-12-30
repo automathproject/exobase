@@ -1,0 +1,45 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.109, p. 933
+\uuid{SmBY}
+\titre{Base canonique dans la base de Bernstein}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Base}
+\theme{polynômes, base, changement de base, isomorphisme, coefficients binomiaux}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.applications-lineaires.b, mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.b, pcsi.applications-lineaires.d, ptsi.applications-lineaires.b, ptsi.applications-lineaires.d, mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a, mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a}
+
+\contenu{
+\question{Soit $n\in\mathbb{N}^*$, $E=\mathbb{R}_n[X]$, et pour $m\in\llbracket0,n\rrbracket$, $E_m(X)=\dbinom{n}{m}X^m(1-X)^{n-m}$. Exprimer la base $(1,X,\dots,X^n)$ dans la base $(E_0,E_1,\dots,E_n)$.}
+\reponse{
+On considère l'application linéaire $\varphi:E\to E$ définie par $\varphi(X^m)=E_m^*$ avec $E_m^*=X^m(1-X)^{n-m}=(1-X)^n\left(\dfrac{X}{1-X}\right)^m$. Donc $\varphi(P)=(1-X)^nP\left(\dfrac{X}{1-X}\right)=Q(X)$.
+
+En posant $Y=\dfrac{X}{1-X}$, on a $X=\dfrac{Y}{1+Y}$ et donc $1-X=\dfrac{1}{1+Y}$. Comme $P\left(\dfrac{X}{1-X}\right)=\dfrac{1}{(1-X)^n}Q(X)$ on a $P(Y)=(1+Y)^nQ\left(\dfrac{Y}{1+Y}\right)$.
+
+Les $(E_m^*)_{0\leqslant m\leqslant n}$ forment une famille de $E$ échelonnée en valuations. C'est donc une base de $E$. $\varphi$ est une bijection, de bijection réciproque $\psi:Q\longmapsto(1+X)^nQ\left(\dfrac{X}{1+X}\right)$.
+
+On peut le vérifier directement :
+\[
+\psi(E_m^*)=(1+X)^n\left(\frac{X}{1+X}\right)^m\left(1-\frac{X}{1+X}\right)^{n-m}=X^m(1+X)^{n-m}\left(\frac{1}{1+X}\right)^{n-m}=X^m.
+\]
+Maintenant
+\[
+\psi(X^k)=(1+X)^n\frac{X^k}{(1+X)^k}=X^k(1+X)^{n-k}=X^k\sum_{m=0}^{n-k}\binom{n-k}{m}X^m=\sum_{p=k}^n\binom{n-k}{p-k}X^p=\sum_{p=k}^n\binom{n-k}{p-k}\psi(E_p^*).
+\]
+Donc puisque $\psi$ est bijective,
+\[
+\boxed{X^k=\sum_{p=k}^n\binom{n-k}{p-k}E_p^*=\sum_{p=k}^n\frac{\dbinom{n-k}{p-k}}{\dbinom{n}{p}}E_p=\sum_{p=k}^n\frac{\dbinom{p}{k}}{\dbinom{n}{k}}E_p}
+\]
+On peut le vérifier directement :
+\[
+\begin{aligned}
+\sum_{p=k}^n\frac{\dbinom{n-k}{p-k}}{\dbinom{n}{p}}E_p&=\sum_{p=k}^n\binom{n-k}{p-k}X^p(1-X)^{n-p}=\sum_{m=0}^{n-k}\binom{n-k}{m}X^{m+k}(1-X)^{n-m-k}\\
+&=X^k\sum_{m=0}^{n-k}\binom{n-k}{m}X^m(1-X)^{n-k-m}=X^k.
+\end{aligned}
+\]
+}
+}

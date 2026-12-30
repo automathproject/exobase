@@ -1,0 +1,55 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.42, p. 785
+\uuid{LATn}
+\titre{Suite des solutions d'équations polynomiales}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{racine double, quotient, suite implicite, limite}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.b, pcsi.polynomes.b, ptsi.polynomes.b, mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c}
+
+\contenu{
+\texte{Soit $n\in\mathbb{N}^*$. On considère $P_n\in\mathbb{R}[X]$ défini par $P_n(X)=(2n-1)X^{n+2}-(2n+1)X^{n+1}+X^2+X$.}
+\begin{enumerate}
+\item \question{Calculer le quotient euclidien $Q_n$ de $P_n$ par $(X-1)^2$.}
+\reponse{
+On a $P_n(1)=2n-1-(2n+1)+1+1=0$. $P_n'=(2n-1)(n+2)X^{n+1}-(n+1)(2n+1)X^n+2X+1$. D'où $P_n'(1)=(2n-1)(n+2)-(n+1)(2n+1)+2+1=0$. Donc $1$ est racine de $P_n$ d'ordre au moins $2$ et donc $(X-1)^2$ divise $P_n$.
+
+On pose la division : le premier terme du quotient est $(2n-1)X^n$ et
+\[
+P_n-(2n-1)X^n(X^2-2X+1)=(2n-3)X^{n+1}-(2n-1)X^n+X^2+X=P_{n-1}
+\]
+en posant s'il le faut $P_0=-X^2-X+X^2+X=0$. En itérant, on en déduit que
+\[
+P_n=(X^2-2X+1)\sum_{k=1}^n(2k-1)X^k\quad\text{donc}\quad Q_n=\sum_{k=1}^n(2k-1)X^k.
+\]
+}
+
+\item \question{Démontrer qu'il existe un unique réel $x_n\geqslant0$ tel que $Q_n(x_n)=1$.}
+\reponse{
+On a $Q_n(x)=x+3x^2+\cdots+(2n-1)x^n$. $Q_n$ est une fonction continue et strictement croissante sur $[0,+\infty[$, avec $Q_n(0)=0$ et $\displaystyle\lim_{x\to+\infty}Q_n(x)=+\infty$. Donc l'équation $Q_n(x)=1$ admet une unique solution positive. Comme $Q_n(1)=n^2$, on a $0\leqslant x_n\leqslant1$.
+}
+
+\item \question{Établir que la suite $(x_n)$ est convergente et préciser sa limite.}
+\reponse{
+On a $Q_{n+1}(x_n)=Q_n(x_n)+(2n+1)x_n^{n+1}=1+(2n+1)x_n^{n+1}>1=Q_{n+1}(x_{n+1})$. Donc, comme $Q_{n+1}$ est croissante, la suite $(x_n)$ est strictement décroissante. Comme elle est minorée par zéro, elle converge. Soit $\ell=\displaystyle\lim_{n\to\infty}x_n$. Pour $x\in[0,1[$, on a $\displaystyle\lim_{n\to\infty}(2n-1)x^{n+2}=0$ et $\displaystyle\lim_{n\to\infty}(2n+1)x^{n+1}=0$. Donc
+\[
+\displaystyle\lim_{n\to\infty}\frac{(2n-1)x^{n+2}-(2n+1)x^{n+1}+x^2+x}{(x-1)^2}=\frac{x^2+x}{(x-1)^2}.
+\]
+On pose $Q(x)=\dfrac{x^2+x}{(x-1)^2}$.
+
+On a $1-Q(\ell)=Q_n(x_n)-Q(x_n)+Q(x_n)-Q(\ell)$. Pour $n\geqslant2$ on a $0\leqslant x_n\leqslant x_2=\dfrac{\sqrt{13}-1}{6}\leqslant\dfrac{1}{2}$. D'après la continuité de la fonction $Q$ sur $[0,1[$ on a $\displaystyle\lim_{n\to\infty}Q(x_n)-Q(\ell)=0$. Par ailleurs
+\[
+Q_n(x_n)-Q(x_n)=\frac{(2n-1)x_n^{n+2}-(2n+1)x_n^{n+1}}{(x_n-1)^2},
+\]
+donc $\left|Q_n(x_n)-Q(x_n)\right|\leqslant\left(\dfrac{1}{2}\right)^{n+1}\dfrac{2n-1+2n+1}{(x_n-1)^2}$ et comme $\dfrac{1}{2}\leqslant1-x_n\leqslant1$, on a $\dfrac{1}{(x_n-1)^2}\leqslant4$ (toujours pour $n\geqslant2$). On en déduit que $\displaystyle\lim_{n\to\infty}Q_n(x_n)-Q(x_n)=0$.
+
+Finalement, $1-Q(\ell)=0$, donc $\ell^2+\ell=\ell^2-2\ell+1$ d'où $\boxed{\ell=\dfrac{1}{3}}$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,79 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.31, p. 493
+\uuid{7Dwj}
+\titre{Étude d'une fonction prolongée par continuité}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Applications}
+\theme{prolongement par continuité, parité, tableau de variations, limite de la dérivée}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.derivabilite.a, mpsi-mp2i.derivabilite.c, pcsi.derivabilite.a, pcsi.derivabilite.c, ptsi.derivabilite.a, ptsi.derivabilite.c}
+
+\contenu{
+\texte{Soit la fonction $f:\mathbb{R}^*\to\mathbb{R}$ définie par $f(x)=\left(x+\sqrt{x^2+1}\right)^{\frac{1}{x}}$.}
+\begin{enumerate}
+\item \question{Montrer que la fonction $f$ se prolonge par continuité sur $\mathbb{R}$ en une fonction $g$.}
+\reponse{
+Remarquons d'abord que pour tout $x\in\mathbb{R}$, $\sqrt{x^2+1}>\sqrt{x^2}=|x|$ et que par conséquent, $x+\sqrt{x^2+1}>x+|x|\geqslant0$. Donc la fonction $f$ est définie sur
+$\mathbb{R}^*$. Pour $x\neq0$, écrivons $f$ sous forme exponentielle :
+\[
+f(x)=e^{\frac{1}{x}\ln\left(x+\sqrt{x^2+1}\right)}
+\]
+Mais alors, lorsque $x\to0$,
+\[
+\ln\left(x+\sqrt{x^2+1}\right)=\ln\left(1+\left(x+\sqrt{1+x^2}-1\right)\right)\underset{x\to0}{\sim}\left(x+\sqrt{1+x^2}-1\right)\underset{x\to0}{\sim}x
+\]
+Donc $f(x)\xrightarrow[x\to0]{}e$. On peut prolonger la fonction $f$ par continuité en $0$ en posant
+\[
+g:\left\{\begin{array}{ccc}\mathbb{R} & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \begin{cases}f(x) & \text{si }x\neq0\\e & \text{si }x=0\end{cases}\end{array}\right.
+\]
+}
+
+\item \question{Étudier la parité de la fonction $g$.}
+\reponse{
+Soit un réel $x>0$. En utilisant les quantités conjuguées,
+\[
+f(-x)=e^{-\frac{1}{x}\ln\left(\sqrt{x^2+1}-x\right)}=e^{-\frac{1}{x}\ln\left(\frac{1}{x+\sqrt{x^2+1}}\right)}=f(x)
+\]
+La fonction $g$ est donc paire et on l'étudiera sur $\left[0,+\infty\right[$.
+}
+
+\item \question{Étudier les variations de la fonction $g$ sur l'intervalle $\left]0,+\infty\right[$ et déterminer la limite $\displaystyle\lim_{x\to+\infty}f(x)$.}
+\reponse{
+On calcule pour $x\neq0$ :
+\[
+f'(x)=\frac{f(x)}{x^2\sqrt{x^2+1}}\left(x-\sqrt{x^2+1}\ln\left(x+\sqrt{x^2+1}\right)\right)
+\]
+Il faut donc étudier le signe de
+\[
+a(x)=x-\sqrt{x^2+1}\ln\left(x+\sqrt{x^2+1}\right)
+\]
+Mais $a'(x)=-\dfrac{x\ln\left(x+\sqrt{x^2+1}\right)}{\sqrt{x^2+1}}$. Comme $x>0$, $\sqrt{x^2+1}+x>1$ et le logarithme est strictement positif. Donc $a'<0$ sur $\left]0,+\infty\right[$ et
+puisque $a(0)=0$, il vient que $a<0$ sur $\left]0,+\infty\right[$. Par conséquent, $g$ est strictement décroissante sur $\left]0,+\infty\right[$. Par ailleurs :
+\[
+g(x)=e^{\frac{1}{x}\ln\left(x+\sqrt{x^2+1}\right)}=e^{\frac{1}{x}\left(\ln x+\ln\left(1+\sqrt{1+\frac{1}{x^2}}\right)\right)}\xrightarrow[x\to+\infty]{}e^0=1
+\]
+car $\ln x/x\xrightarrow[x\to+\infty]{}0$ et $\dfrac{1}{x}\ln\left(1+\sqrt{1+\dfrac{1}{x^2}}\right)\xrightarrow[x\to+\infty]{}0$.
+}
+
+\item \question{On admet que $g'(x)\xrightarrow[x\to0]{}0$. Qu'en déduit-on sur la dérivabilité de $g$ en $0$ ? Tracer la courbe représentative de la fonction $g$.}
+\reponse{
+Si $g'(x)\xrightarrow[x\to0]{}0$ alors d'après le théorème de la limite de la dérivée, $g$ est dérivable en $0$ et $g'(0)=0$. On en déduit le graphe de $g$ :
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=0.9]
+\draw[->] (-6.4,0) -- (6.6,0);
+\draw[->] (0,-0.4) -- (0,3.4);
+\foreach \k in {-6,-5,-4,-3,-2,-1,1,2,3,4,5,6} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {2,3} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick,domain=-6.2:6.2,samples=120,smooth] plot ({\x},{exp(ln(abs(\x)+sqrt(\x*\x+1))/abs(\x))});
+\draw[blue,dashed] (-6.2,1) -- (6.2,1);
+\node[below left] at (0,1) {\footnotesize $1$};
+\node[above right] at (0,2.718) {\footnotesize $e$};
+\end{tikzpicture}
+\end{center}
+}
+\end{enumerate}
+}

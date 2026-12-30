@@ -1,0 +1,29 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.36, p. 686
+\uuid{qX00}
+\titre{Équation aux dérivées partielles du premier ordre (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Equations aux dérivées partielles}
+\theme{équation aux dérivées partielles, changement de variables}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.fonctions-deux-variables.c, pcsi.fonctions-deux-variables.c, ptsi.fonctions-deux-variables.c}
+
+\contenu{
+\texte{En utilisant le changement de variables $\begin{cases}u=x\\v=y-x\end{cases}$, déterminer les fonctions $f:\mathbb{R}^2\to\mathbb{R}$ de classe $\mathcal{C}^1$ solutions de l'équation aux dérivées partielles :}
+\question{
+\[
+\dfrac{\partial f}{\partial x}+\dfrac{\partial f}{\partial y}=f
+\]
+}
+\reponse{
+On écrit $g(u,v)=f(x,y)$, ce qui donne $\dfrac{\partial f}{\partial x}=\dfrac{\partial g}{\partial u}-\dfrac{\partial g}{\partial v}$. De même $\dfrac{\partial f}{\partial y}=\dfrac{\partial g}{\partial v}$. En additionnant ces deux résultats, on obtient $g(u,v)=f(x,y)=\dfrac{\partial f}{\partial x}+\dfrac{\partial f}{\partial y}=\dfrac{\partial g}{\partial u}$.
+
+Pour résoudre l'équation $\dfrac{\partial g}{\partial u}=g$, on travaille à $v$ constant. On obtient alors $g=Ke^u$ où $K$ est une constante… qui dépend de $v$ : c'est donc une fonction de $v$, $g=K(v)e^u$, ce qui, traduit en $(x,y)$, donne $f(x,y)=K(y-x)e^x$, où $K$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}$.
+
+Réciproquement, si $f(x,y)=K(y-x)e^x$, $\dfrac{\partial f}{\partial x}=\left[-K'(y-x)+K(y-x)\right]e^x$ et $\dfrac{\partial f}{\partial y}=K'(y-x)e^x$, donc on a bien $\dfrac{\partial f}{\partial x}+\dfrac{\partial f}{\partial y}=f$.
+}
+}

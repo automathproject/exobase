@@ -1,0 +1,73 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 1.21, p. 48
+\uuid{fRLc}
+\titre{Linéarisation d'expressions trigonométriques}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Trigonométrie}
+\theme{linéarisation, formules d'Euler, formule du binôme}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-complexes.c, pcsi.nombres-complexes.c, ptsi.nombres-complexes.c, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d}
+
+\contenu{
+\texte{
+Pour $x\in\mathbb{R}$, linéariser les expressions suivantes :
+}
+\begin{enumerate}
+\item \question{$\sin^2x$}
+\reponse{Par la trigonométrie : $\sin^2x=\left(1-\cos(2x)\right)/2$}
+
+\item \question{$\cos^4x$}
+\reponse{
+On utilise les formules d'Euler et la formule du binôme :
+\[
+\begin{aligned}
+\cos^4x & =\left(\frac{e^{ix}+e^{-ix}}{2}\right)^4\\
+& =\frac{1}{16}\left(e^{i4x}+4e^{i2x}+6+4e^{-2ix}+e^{-4ix}\right)\\
+& =\boxed{\frac{1}{8}\left(\cos(4x)+4\cos(2x)+3\right)}
+\end{aligned}
+\]
+}
+
+\item \question{$\sin^4x$}
+\reponse{On procède comme avant. On trouve $\boxed{\sin^4x=\frac{1}{8}\left(\cos(4x)-4\cos(2x)+3\right)}$}
+
+\item \question{$\sin^5x$}
+\reponse{De même, on obtient $\boxed{\sin^5x=\frac{1}{16}\left(\sin(5x)-5\sin(3x)+10\sin(x)\right)}$.}
+
+\item \question{$\cos x\sin^2x$}
+\reponse{
+On calcule
+\[
+\begin{aligned}
+\cos x\sin^2x & =-\frac{1}{2^3}\left(e^{ix}+e^{-ix}\right)\left(e^{ix}-e^{-ix}\right)^2\\
+& =-\frac{1}{2^3}\left(e^{i3x}+e^{-i3x}-e^{ix}-e^{-ix}\right)\\
+& =\boxed{-\frac{1}{2^2}\left(\cos(3x)-\cos(x)\right)}
+\end{aligned}
+\]
+}
+
+\item \question{$\cos^2x\sin^2x$}
+\reponse{De même : $\cos^2x\sin^2x=\boxed{\frac{1}{8}\left(-\cos(4x)+1\right)}$}
+
+\item \question{$\cos a\cos b$}
+\reponse{
+Par la trigonométrie ou en utilisant les formules d'Euler :
+\[
+\cos a\cos b=\boxed{\frac{1}{2}\left(\cos(a-b)+\cos(a+b)\right)}.
+\]
+}
+
+\item \question{$\cos a\cos b\cos c$}
+\reponse{
+On utilise les formules d'Euler :
+\[
+\cos a\cos b\cos c=\boxed{\frac{1}{4}\left(\cos(a-b-c)+\cos(a-b+c)+\cos(a+b-c)+\cos(a+b+c)\right)}.
+\]
+}
+\end{enumerate}
+}

@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.19, p. 612
+\uuid{Csk9}
+\titre{Limite en l'infini avec un quotient de logarithmes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\theme{limite, équivalent, développement limité, logarithme}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\texte{Déterminer la limite lorsque $x\to+\infty$ de la fonction définie par :}
+\question{
+\[
+u(x)=\left(\left(\frac{\ln(x+1)}{\ln x}\right)^x-1\right)\ln x
+\]
+}
+\reponse{
+On écrit $u(x)$ sous forme exponentielle :
+\[
+u(x)=\left(\exp\left(x\ln\left(\frac{\ln(1+x)}{\ln x}\right)\right)-1\right)\ln x=\left(\exp\left(x\ln\left(1+\frac{\ln(1+1/x)}{\ln x}\right)\right)-1\right)\ln x
+\]
+et en utilisant les développements limités et les équivalents usuels :
+\[
+\ln\left(1+\frac{\ln(1+1/x)}{\ln x}\right)=\ln\left(1+\frac{1}{x\ln x}+\frac{1}{\ln x}\underset{x\to+\infty}{o}\left(\frac{1}{x}\right)\right)\underset{x\to+\infty}{\sim}\frac{1}{x\ln x}
+\]
+donc $x\ln\left(1+\dfrac{\ln(1+1/x)}{\ln x}\right)\underset{x\to+\infty}{\sim}\dfrac{1}{\ln x}$ et $u(x)\underset{x\to+\infty}{\sim}\dfrac{\ln x}{\ln x}=1$. On en déduit que $\boxed{\lim_{+\infty}u=1}$.
+}
+}

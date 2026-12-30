@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.27, p. 617
+\uuid{1AYn}
+\titre{Prolongement en 0 de (cos x) puissance 1/x}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\theme{développement limité, prolongement par continuité, dérivabilité}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a}
+
+\contenu{
+\texte{On considère la fonction $f$ donnée pour tout $x\in\left]-\dfrac{\pi}{2},\dfrac{\pi}{2}\right[\setminus\{0\}$ par $f(x)=(\cos x)^{\frac{1}{x}}$.}
+\begin{enumerate}
+\item \question{Montrer que $f$ est prolongeable par continuité en $0$.}
+\reponse{
+On a :
+\[
+\begin{aligned}
+(\cos x)^{\frac{1}{x}}&=\exp\left(\frac{\ln(\cos x)}{x}\right)\\
+&=\exp\left(\frac{1}{x}\ln\left(1-\frac{x^2}{2}+\underset{x\to0}{o}\left(x^2\right)\right)\right)\\
+&=\exp\left(\frac{1}{x}\left(-\frac{1}{2}x^2+\underset{x\to0}{o}\left(x^2\right)\right)\right)\\
+&=\exp\left(-\frac{1}{2}x+\underset{x\to0}{o}\left(x\right)\right)\\
+&=\boxed{1-\frac{1}{2}x+\underset{x\to0}{o}\left(x\right)}
+\end{aligned}
+\]
+On déduit de ce calcul que $\displaystyle\lim_{x\to0}f(x)=1$. On peut alors prolonger $f$ par continuité en $0$ en posant $\boxed{f(0)=1}$.
+}
+
+\item \question{Étudier la dérivabilité du prolongement de $f$.}
+\reponse{
+$f$ est dérivable sur $\left]-\dfrac{\pi}{2},\dfrac{\pi}{2}\right[\setminus\{0\}$ par opérations sur les fonctions dérivables. Si $\Delta$ est le taux d'accroissement de $f$ en $0$, on a :
+\[
+\Delta(x)=\frac{(\cos x)^{\frac{1}{x}}-1}{x-0}=\frac{-\dfrac{1}{2}x+\underset{x\to0}{o}\left(x\right)}{x}=-\frac{1}{2}+\underset{x\to0}{o}\left(1\right)\xrightarrow[x\to0]{}\boxed{-\frac{1}{2}}
+\]
+$f$ est donc dérivable en $0$ et $f'(0)=-\dfrac{1}{2}$.
+}
+\end{enumerate}
+}

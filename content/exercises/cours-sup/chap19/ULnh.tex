@@ -1,0 +1,79 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 19.62, p. 758
+\uuid{ULnh}
+\titre{Corps à quatre éléments}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Algèbre, corps}
+\theme{corps fini, table de groupe, distributivité}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.structures-algebriques.c}
+
+\contenu{
+\texte{On se propose de construire un corps $(\mathbb{F}_4,+,\times)$ sur un ensemble à quatre éléments : $\{0,1,x,y\}$.}
+\begin{enumerate}
+\item \question{En calculant $1\times x\times y$ de deux façons différentes, démontrer que $x^3=1$.}
+\reponse{L'application $\tau_x$ de $\mathbb{F}_4^*$ dans lui-même, définie par $\tau_x(t)=x\times t$, est une bijection, de bijection réciproque $\tau_{x^{-1}}$. On a donc
+\[
+1\times x\times y=\tau_x(1)\times\tau_x(x)\times\tau_x(y)=(x\times1)\times(x\times x)\times(x\times y)=x^3\times(1\times x\times y)
+\]
+On en déduit, en simplifiant par $1\times x\times y$, que $x^3=1$.}
+\item \question{Démontrer que nécessairement $x^2=y$ et que $y^2=x$.}
+\reponse{Comme $x\neq0$, on a $x^2\neq0$ puisqu'un corps est intègre. On a aussi $x^2\neq x$. En effet, sinon on aurait $(x-1)\times x=0$, d'où $x=1$ ou $x=0$, absurde. Supposons $x^2=1$. On aurait alors $x^3=x\neq1$, en contradiction avec la question précédente. Donc $x^2=y$. Pour les mêmes raisons, $y^2=x$.}
+\item \question{En déduire la table du groupe $\left(\mathbb{F}_4^*,\times\right)$.}
+\reponse{
+\[
+\begin{array}{|c||c|c|c|}
+\hline
+\times&1&x&y\\
+\hline
+1&1&x&y\\
+\hline
+x&x&y&1\\
+\hline
+y&y&1&x\\
+\hline
+\end{array}
+\]
+Remarque : un argument plus savant aurait été qu'il n'existe qu'une seule loi de groupe possible sur un ensemble à trois éléments dont le neutre est fixé.}
+\item \question{Démontrer que nécessairement $1+1+1+1=0$.}
+\reponse{Cette fois on calcule
+\[
+S=0+1+x+y=(0+1)+(1+1)+(x+1)+(y+1)=1+1+1+1+S
+\]
+d'où $1+1+1+1=0$.}
+\item \question{En déduire que $1+1=x+x=y+y=0$.}
+\reponse{On a $1+1\neq1$. Supposons $1+1=x$ : en élevant au carré, on aurait $1+1+1+1=x^2=y$, soit $y=0$, absurde. De même, $1+1=y$ n'est pas possible. Il ne reste qu'une seule possibilité : $1+1=0$. En multipliant cette égalité par $x$ puis par $y$, on obtient $x+x=0$ et $y+y=0$.}
+\item \question{En déduire la table du groupe $(\mathbb{F}_4,+)$.}
+\reponse{On a $1+0=1$ donc $1+x\neq1$ ; on a $1+1=0$ donc $1+x\neq0$ ; on a $1\neq0$ donc $1+x\neq x$. Il reste une seule possibilité pour $1+x$ : on a nécessairement $1+x=y$ et, en ajoutant $1$ aux deux membres, $x=1+y$. De même, $x+y=x+1+x=1$. On a donc la table du groupe $(\mathbb{F}_4,+)$ :
+\[
+\begin{array}{|c||c|c|c|c|}
+\hline
++&0&1&x&y\\
+\hline
+0&0&1&x&y\\
+\hline
+1&1&0&y&x\\
+\hline
+x&x&y&0&1\\
+\hline
+y&y&x&1&0\\
+\hline
+\end{array}
+\]}
+\item \question{Démontrer que l'on a bien construit un corps à quatre éléments.}
+\reponse{La première table est celle d'un groupe cyclique d'ordre $3$, la seconde celle du groupe $\left((\mathbb{Z}/2\mathbb{Z})^2,+\right)$ (avec $1$, $x$ et $y$ pour les trois éléments non nuls) : ce sont bien des tables de groupes commutatifs. Il reste à vérifier la distributivité, $(a+b)\times c=a\times c+b\times c$, ce qui donne a priori $4^3=64$ vérifications. Les cas où $c=0$ ou $c=1$ sont évidents, même chose si $a=0$ ou $b=0$ ou $a=b$. Il reste donc trois possibilités pour $a$, deux pour $b$, donc six pour $(a,b)$. La commutativité de $+$ divise le nombre de cas par deux. Comme il y a deux choix pour $c$, il y a au total six vérifications à effectuer.
+\begin{itemize}
+\item $(1+x)\times x=y\times x=1$ et $1\times x+x\times x=x+y=1$.
+\item $(1+x)\times y=y\times y=x$ et $1\times y+x\times y=y+1=x$.
+\item $(1+y)\times x=x\times x=y$ et $1\times x+y\times x=x+1=y$.
+\item $(1+y)\times y=x\times y=1$ et $1\times y+y\times y=y+x=1$.
+\item $(x+y)\times x=1\times x=x$ et $x\times x+y\times x=y+1=x$.
+\item $(x+y)\times y=1\times y=y$ et $x\times y+y\times y=1+x=y$.
+\end{itemize}}
+\end{enumerate}
+}

@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.26, p. 444
+\uuid{oxdC}
+\titre{Équivalent en pi d'une somme d'exponentielle et de cosinus}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Fonctions équivalentes, fonctions négligeables}
+\theme{équivalent, changement de variable, négligeabilité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a}
+
+\contenu{
+\question{
+Trouver un équivalent simple lorsque $x\to\pi$ de
+\[
+f(x)=e^{\sin x}+\cos x
+\]
+}
+\reponse{
+Effectuons le changement de variable $h=x-\pi$. On obtient :
+\[
+\widetilde{f}(h)=f(\pi+h)=e^{-\sin h}-\cos h=\left(e^{-\sin h}-1\right)+(1-\cos h)=\alpha(h)+\beta(h)
+\]
+Puisque $\alpha(h)\underset{h\to0}{\sim}-\sin h\underset{h\to0}{\sim}-h$ et que $\beta(h)\underset{h\to0}{\sim}\dfrac{h^2}{2}$, il vient que $\beta(h)=\underset{h\to0}{o}\left(\alpha(h)\right)$ et donc que
+$\widetilde{f}(h)\underset{h\to0}{\sim}\alpha(h)\underset{h\to0}{\sim}-h$. Par conséquent, $\boxed{f(x)\underset{x\to\pi}{\sim}(\pi-x)}$.
+}
+}

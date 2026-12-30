@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.31, p. 380
+\uuid{tA1F}
+\titre{Suite majorée par une famille de majorants}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{partie entière, majoration, choix d'un paramètre, théorème des gendarmes}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c}
+
+\contenu{
+\question{
+On considère une suite $(u_n)$ vérifiant :
+\[
+\forall k\in\mathbb{N}^*,\ \forall n\in\mathbb{N}^*,\quad0\leqslant u_n\leqslant\frac{k}{n}+\frac{1}{k}
+\]
+Montrer que la suite $(u_n)$ est convergente, et déterminer sa limite.
+}
+\reponse{
+Soit $n\in\mathbb{N}^*$. Posons $k=E(\sqrt{n})$. D'après l'énoncé, on obtient l'encadrement
+\[
+0\leqslant u_n\leqslant\frac{E(\sqrt{n})}{n}+\frac{1}{E(\sqrt{n})}
+\]
+Mais puisque $E(\sqrt{n})\leqslant\sqrt{n}<E(\sqrt{n})+1$, on obtient l'encadrement
+\[
+\sqrt{n}-1<E(\sqrt{n})\leqslant\sqrt{n}
+\]
+Donc, on a l'encadrement suivant pour $u_n$ valable pour $n\geqslant2$ :
+\[
+0\leqslant u_n\leqslant\frac{\sqrt{n}}{n}+\frac{1}{\sqrt{n}-1}
+\]
+Si $n\geqslant4$, $\sqrt{n}-1\geqslant\sqrt{n}/2$ et donc,
+\[
+\forall n\geqslant4,\quad0\leqslant u_n\leqslant\frac{3}{\sqrt{n}}
+\]
+Puisque la suite $(3/\sqrt{n})$ converge vers $0$, on en déduit par le théorème des gendarmes que la suite $(u_n)$ converge vers $0$.
+}
+}

@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.31, p. 326
+\uuid{Ynq8}
+\titre{Somme alternée des carrés de coefficients binomiaux}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Binôme de Newton et combinaison}
+\theme{formule du binôme, coefficients binomiaux, identification des coefficients}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a, mpsi-mp2i.denombrement.b, pcsi.denombrement.b, ptsi.denombrement.b}
+
+\contenu{
+\question{
+Soit $x\in\mathbb{R}$ et $n\in\mathbb{N}$. Développer de deux façons
+\[
+(1+x)^{2n}(1-x)^{2n}
+\]
+Calculer le coefficient de $x^{2n}$ et en déduire une propriété des coefficients binomiaux.
+}
+\reponse{
+On écrit $(1+x)^{2n}(1-x)^{2n}=\left(1-x^2\right)^{2n}$. En utilisant la formule du binôme, le coefficient de $x^{2n}$ vaut
+$(-1)^n\dbinom{2n}{n}$. Si on développe $(1+x)^{2n}$ et $(1-x)^{2n}$ avec le binôme, on obtient que :
+\[
+(1+x)^{2n}(1-x)^{2n}=\left(\sum_{k=0}^{2n}\binom{2n}{k}x^k\right)\left(\sum_{p=0}^{2n}\binom{2n}{p}(-1)^px^p\right)
+\]
+Le coefficient de $x^{2n}$ dans ce produit s'obtient en choisissant des produits de coefficients de $x^p$ par les coefficients de $x^k$
+avec $p+k=2n$. Par conséquent, comme $\dbinom{2n}{2n-k}=\dbinom{2n}{k}$ et $(-1)^{2n-k}=(-1)^k$,
+\[
+(-1)^n\binom{2n}{n}=\sum_{k+p=2n}(-1)^p\binom{2n}{p}\binom{2n}{k}=\sum_{k=0}^{2n}(-1)^k\binom{2n}{k}^2
+\]
+}
+}

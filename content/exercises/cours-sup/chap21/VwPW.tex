@@ -1,0 +1,29 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.43, p. 786
+\uuid{VwPW}
+\titre{Polynômes complexes de même module en tout point}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{racines, ordre de multiplicité, module}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.f, pcsi.polynomes.e, ptsi.polynomes.e}
+
+\contenu{
+\question{On considère deux polynômes $(P,Q)\in\mathbb{C}[X]^2$ vérifiant
+\[
+\forall z\in\mathbb{C},\ \left|P(z)\right|=\left|Q(z)\right|
+\]
+Montrer qu'il existe $u\in\mathbb{C}$, $|u|=1$ tel que $P=uQ$.}
+\reponse{
+Si l'un des deux polynômes est nul, l'autre l'est aussi et $u=1$ convient. On les suppose donc non nuls. Pour tout $\alpha\in\mathbb{C}$, on a $P(\alpha)=0\Longleftrightarrow Q(\alpha)=0$. Donc $P$ et $Q$ ont les mêmes racines. Comme tout polynôme de $\mathbb{C}[X]$ est scindé, le résultat est immédiat. Du moins tant que les racines sont simples. Sinon on écrit $P=\lambda\displaystyle\prod_{k=1}^m(X-\alpha_k)^{p_k}$ et $Q=\mu\displaystyle\prod_{k=1}^m(X-\alpha_k)^{q_k}$. Soit $k_0\in\llbracket1,m\rrbracket$. Pour fixer les idées, on peut supposer $p_{k_0}\leqslant q_{k_0}$. En divisant par $\left|z-\alpha_{k_0}\right|^{p_{k_0}}$ on obtient, pour $z\neq\alpha_{k_0}$,
+\[
+\left|\lambda\prod_{\substack{k=1\\k\neq k_0}}^m(z-\alpha_k)^{p_k}\right|=\left|\mu\left(z-\alpha_{k_0}\right)^{q_{k_0}-p_{k_0}}\prod_{\substack{k=1\\k\neq k_0}}^m(z-\alpha_k)^{q_k}\right|.
+\]
+Supposons l'espace d'un instant que $q_{k_0}>p_{k_0}$ ; on obtiendrait, en faisant tendre $z$ vers $\alpha_{k_0}$, $\left|\lambda\displaystyle\prod_{\substack{k=1\\k\neq k_0}}^m\left(\alpha_{k_0}-\alpha_k\right)^{p_k}\right|=0$, contradiction. Donc $q_{k_0}=p_{k_0}$, et ce $\forall k_0\in\llbracket1,m\rrbracket$. Ainsi $P=uQ$ avec $u=\dfrac{\lambda}{\mu}$ et, en évaluant les modules en un point qui n'est pas racine, $|u|=1$. Ce qu'il fallait démontrer. Finalement, c'était bien immédiat.
+}
+}

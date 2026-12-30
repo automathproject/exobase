@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.69, p. 509
+\uuid{lhKy}
+\titre{Équation fonctionnelle f(2x) = 2f(x)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Autre}
+\theme{équation fonctionnelle, fonction linéaire, dérivée, contre-exemple}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a}
+
+\contenu{
+\begin{enumerate}
+\item \question{
+Trouver toutes les fonctions de classe $\mathcal{C}^1$ sur $\mathbb{R}$ vérifiant
+\[
+\forall x\in\mathbb{R},\quad f(2x)=2f(x)
+\]
+}
+\reponse{
+En dérivant, on trouve que
+\[
+\forall x\in\mathbb{R},\quad2f'(2x)=2f'(x)
+\]
+Donc $\forall x\in\mathbb{R}$, $f'(2x)=f'(x)$. Soit $x\neq0$. Il s'ensuit par une récurrence facile que $\forall n\in\mathbb{N}^*$, $f'\left(\dfrac{x}{2^n}\right)=f'(x)$. Mais $f'$ est
+continue en $0$ donc $f'\left(\dfrac{x}{2^n}\right)\xrightarrow[n\to+\infty]{}f'(0)$. La fonction $f'$ est donc constante et $f$ est affine de la forme $f(x)=ax+b$ avec $a,b\in\mathbb{R}$. Mais
+$f(2\times0)=2\times f(0)$ et nécessairement $f(0)=0$ ce qui amène $b=0$. La fonction $f$ est donc linéaire. Réciproquement, toute fonction linéaire convient.
+}
+
+\item \question{Si l'on ne suppose pas $f$ dérivable, construire une fonction différente de celles trouvées vérifiant la propriété.}
+\reponse{
+La fonction donnée par
+\[
+f(x)=\begin{cases}0 & \text{si }x\in\mathbb{R}\setminus\mathbb{Q}\\x & \text{si }x\in\mathbb{Q}\end{cases}
+\]
+vérifie la propriété et n'est pas linéaire.
+}
+\end{enumerate}
+}

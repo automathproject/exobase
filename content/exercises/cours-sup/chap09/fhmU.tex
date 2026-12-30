@@ -1,0 +1,43 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 9.6, p. 344
+\uuid{fhmU}
+\titre{Point fixe d'une application croissante de [0, 1]}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Propriétés de R}
+\sousChapitre{Maximum, minimum, borne supérieure}
+\theme{borne supérieure, point fixe, fonction croissante}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.nombres-reels-suites.b, pcsi.nombres-reels-suites.a, ptsi.nombres-reels-suites.a}
+
+\contenu{
+\texte{
+Soit $f$ une application croissante de $[0,1]$ dans lui-même. On considère l'ensemble
+\[
+E=\left\{x\in[0,1],\ f(x)\geqslant x\right\}
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $E$ possède une borne supérieure $b$.}
+\reponse{
+$E$ est une partie majorée de $\mathbb{R}$. En effet : $\forall x\in E,\quad x\leqslant1$. $E$ est une partie non vide de $\mathbb{R}$ :
+$f(0)\geqslant0$ donc $0\in E$. Par l'axiome de la borne supérieure, on peut affirmer que $E$ admet une borne supérieure $b$, et $b\in[0,1]$.
+}
+
+\item \question{Montrer que $f(b)=b$.}
+\indication{On pourra étudier les deux cas : $f(b)>b$ et $f(b)<b$.}
+\reponse{
+\begin{itemize}
+\item Si $\boxed{f(b)>b}$ alors, comme $f$ est croissante, $f\left(f(b)\right)\geqslant f(b)$ et donc $f(b)\in E$. Mais, comme $f(b)>b$ et que $b$ est
+la borne supérieure de $E$, on aboutit à une contradiction. On ne peut donc avoir : $f(b)>b$.
+\item Supposons maintenant que $\boxed{f(b)<b}$. Posons $\eta=b-f(b)>0$. Comme $b$ est la borne supérieure de $E$, il existe $c\in E$ tel que :
+$b-\eta<c\leqslant b$. Par conséquent : $f(c)\geqslant c>b-\eta=b-b+f(b)=f(b)$, c'est-à-dire $f(c)>f(b)$. Mais $f$ est croissante et $c\leqslant b$ :
+cette inégalité est impossible.
+\end{itemize}
+Par conséquent $f(b)=b$.
+}
+\end{enumerate}
+}

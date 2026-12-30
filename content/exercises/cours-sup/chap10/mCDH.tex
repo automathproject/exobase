@@ -1,0 +1,167 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.77, p. 401
+% Mise à jour : édition du 2 juillet 2013, exercice 10.76, p. 413
+\uuid{mCDH}
+\titre{Formule de Stirling et intégrales de Wallis}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suites équivalentes, suites négligeables}
+\theme{formule de Stirling, intégrales de Wallis, suites adjacentes, factorielle, équivalent}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.integration, pcsi.integration, ptsi.integration}
+
+\contenu{
+\begin{enumerate}
+\item \question{Étudier les variations de la fonction $f(x)=\left(x+\dfrac{1}{2}\right)\ln\left(1+\dfrac{1}{x}\right)$ pour $x>0$.}
+\reponse{
+Pour $x>0$,
+\[
+\begin{aligned}
+f'(x) & =\ln\left(1+\frac{1}{x}\right)+\left(x+\frac{1}{2}\right)\times\left(-\frac{1}{x^2}\right)\times\frac{1}{1+\frac{1}{x}}=\ln\left(1+\frac{1}{x}\right)-\frac{x+\frac{1}{2}}{x(x+1)}\\
+& =\ln\left(1+\frac{1}{x}\right)-\frac{1}{2x}-\frac{1}{2(x+1)}.
+\end{aligned}
+\]
+\[
+\begin{aligned}
+f''(x) & =-\frac{1}{x(x+1)}+\frac{1}{2x^2}+\frac{1}{2(x+1)^2}=\frac{-2x(x+1)+(x+1)^2+x^2}{2x^2(x+1)^2}\\
+& =\frac{(x+1-x)^2}{2x^2(x+1)^2}=\frac{1}{2x^2(x+1)^2}>0.
+\end{aligned}
+\]
+On en déduit que $f'$ est strictement croissante sur $\left]0,+\infty\right[$. Comme $\displaystyle\lim_{x\to+\infty}f'(x)=0$, on en déduit que $\forall x>0$, $f'(x)<0$ et par
+suite que $f$ est strictement décroissante sur $\left]0,+\infty\right[$.
+
+De plus, on a en $+\infty$ $f(x)\sim\left(x+\dfrac{1}{2}\right)\dfrac{1}{x}\sim1$. Donc $\displaystyle\lim_{x\to+\infty}f(x)=1$. En particulier, $\forall x>0$, $f(x)>1$.
+}
+
+\item \question{Étudier la fonction définie par $g(x)=\left(x+\dfrac{1}{2}\right)\ln\left(1+\dfrac{1}{x}\right)-\dfrac{1}{12x(x+1)}$ pour $x\geqslant1$.}
+\indication{On pourra, pour étudier le signe de la dérivée seconde, introduire $t=x(x+1)$.}
+\reponse{
+On a $\forall x>0$, $g'(x)=f'(x)+\dfrac{2x+1}{12x^2(x+1)^2}$. Posons $t=x(x+1)$, de dérivée $2x+1$, avec $(2x+1)^2=4t+1$ :
+\[
+\begin{aligned}
+g''(x) & =f''(x)+\frac{2}{12t^2}-\frac{2(2x+1)^2}{12t^3}=\frac{1}{2t^2}+\frac{1}{6t^2}-\frac{4t+1}{6t^3}\\
+& =\frac{3t+t-4t-1}{6t^3}=-\frac{1}{6x^3(x+1)^3}<0.
+\end{aligned}
+\]
+On en déduit que $g'$ est strictement décroissante sur $\left]0,+\infty\right[$. Comme $\displaystyle\lim_{x\to+\infty}g'(x)=0$, on en déduit que $\forall x>0$, $g'(x)>0$ et par
+suite que $g$ est strictement croissante sur $\left]0,+\infty\right[$. De plus $\displaystyle\lim_{x\to+\infty}g(x)=1$. En particulier, $\forall x>0$, $g(x)<1$.
+}
+
+\item \question{
+Démontrer que les deux suites $u_n=\dfrac{n^{n+1/2}}{e^nn!}$ et $v_n=u_n\exp\left(\dfrac{1}{12n}\right)$ sont adjacentes. On appelle $\ell$ la limite commune.
+}
+\reponse{
+On a, pour $n\geqslant1$,
+$\dfrac{u_{n+1}}{u_n}=\dfrac{(n+1)^{n+3/2}}{e^{n+1}(n+1)!}\,\dfrac{e^nn!}{n^{n+1/2}}=\dfrac{1}{e}\left(1+\dfrac{1}{n}\right)^{n+1/2}$. Donc
+$\ln\left(\dfrac{u_{n+1}}{u_n}\right)=f(n)-1>0$. Donc $\dfrac{u_{n+1}}{u_n}>1$ et donc la suite $(u_n)_{n\geqslant1}$ est croissante.
+
+On a, pour $n\geqslant1$, $\dfrac{v_{n+1}}{v_n}=\dfrac{u_{n+1}}{u_n}\,\dfrac{\exp\left(\frac{1}{12(n+1)}\right)}{\exp\left(\frac{1}{12n}\right)}=\dfrac{1}{e}\left(1+\dfrac{1}{n}\right)^{n+1/2}\exp\left(\dfrac{1}{12(n+1)}-\dfrac{1}{12n}\right)$.
+Donc $\ln\left(\dfrac{v_{n+1}}{v_n}\right)=f(n)-1-\dfrac{1}{12n(n+1)}=g(n)-1<0$. Donc $\dfrac{v_{n+1}}{v_n}<1$ et donc la suite $(v_n)_{n\geqslant1}$ est décroissante.
+
+La suite $(v_n)$, décroissante et minorée par $0$, converge. Soit enfin $\ell=\displaystyle\lim_{n\to+\infty}v_n$ ; puisque $u_n=v_n\exp\left(-\dfrac{1}{12n}\right)$, on en déduit que
+$(u_n)_{n\geqslant1}$ converge vers la même limite.
+}
+
+\item \question{
+On pose $w_n=\displaystyle\int_0^{\pi/2}\cos^nx\,\mathrm{d}x$. Démontrer que la suite $(w_n)_{n\in\mathbb{N}}$ est décroissante. Trouver une relation entre $w_n$ et $w_{n+2}$. Calculer
+$w_n$. Démontrer que $\forall n\in\mathbb{N}^*$,
+\[
+\frac{\left(2\cdot4\cdots2n\right)^2}{\left(3\cdot5\cdots(2n-1)\right)^2(2n+1)}\leqslant\frac{\pi}{2}\leqslant\frac{\left(2\cdot4\cdots(2n-2)\right)^22n}{\left(3\cdot5\cdots(2n-1)\right)^2}
+\]
+En déduire l'existence de $L=\displaystyle\lim_{n\to+\infty}\frac{2^{4n}(n!)^4}{n\left[(2n)!\right]^2}$, et calculer $L$.
+}
+\reponse{
+\textbf{Intégrales de Wallis.} On a $w_{n+1}-w_n=\displaystyle\int_0^{\pi/2}\cos^nx(\cos x-1)\,\mathrm{d}x$. Comme $\cos^nx(\cos x-1)\leqslant0$ on en déduit $w_{n+1}-w_n\leqslant0$ ce
+qu'il fallait vérifier.
+
+$w_n-w_{n+2}=\displaystyle\int_0^{\pi/2}\cos^nx(1-\cos^2x)\,\mathrm{d}x=\int_0^{\pi/2}\cos^nx\sin^2x\,\mathrm{d}x$. On intègre par parties :
+\[
+\begin{cases}
+u'(x)=\sin x\cos^nx & u(x)=-\dfrac{1}{n+1}\cos^{n+1}x\\
+v(x)=\sin x & v'(x)=\cos x
+\end{cases}
+\]
+D'où
+\[
+w_n-w_{n+2}=\left[-\frac{1}{n+1}\cos^{n+1}x\sin x\right]_0^{\pi/2}+\frac{1}{n+1}\int_0^{\pi/2}\cos^{n+2}x\,\mathrm{d}x=0+\frac{1}{n+1}w_{n+2}.
+\]
+D'où $w_n=\left(1+\dfrac{1}{n+1}\right)w_{n+2}$ soit $w_{n+2}=\dfrac{n+1}{n+2}w_n$.
+
+On peut ainsi calculer les $w_n$ de deux en deux, en partant de $w_0=\dfrac{\pi}{2}$ ou $w_1=1$. Donc
+\[
+w_{2n}=\frac{2n-1}{2n}w_{2n-2}=\ldots=\frac{2n-1}{2n}\,\frac{2n-3}{2n-2}\ldots\frac{1}{2}\,\frac{\pi}{2}
+\]
+et
+\[
+w_{2n+1}=\frac{2n}{2n+1}w_{2n-1}=\ldots=\frac{2n}{2n+1}\,\frac{2n-2}{2n-1}\ldots\frac{2}{3}\,1.
+\]
+En écrivant $w_{2n+1}\leqslant w_{2n}\leqslant w_{2n-1}$ on obtient
+\[
+\frac{2n}{2n+1}\,\frac{2n-2}{2n-1}\ldots\frac{2}{3}\leqslant\frac{2n-1}{2n}\,\frac{2n-3}{2n-2}\ldots\frac{1}{2}\,\frac{\pi}{2}\leqslant\frac{2n-2}{2n-1}\ldots\frac{2}{3}
+\]
+Soit en multipliant chaque expression par $\dfrac{2n}{2n-1}\,\dfrac{2n-2}{2n-3}\ldots2$ on trouve bien le résultat annoncé.
+
+Maintenant on multiplie en haut et en bas par les facteurs pairs $2,4,\ldots,2n$ (au carré) pour reconstituer les factorielles de $2n$ au dénominateur. On obtient alors :
+\[
+\forall n\in\mathbb{N}^*,\ \frac{\left(2\cdot4\cdots2n\right)^4}{\left[(2n)!\right]^2(2n+1)}\leqslant\frac{\pi}{2}\leqslant\frac{\left(2\cdot4\cdots2n\right)^4}{\left[(2n)!\right]^22n}
+\]
+On extrait ensuite les facteurs $2$ pour obtenir les factorielles de $n$ au numérateur : $2\cdot4\cdots2n=2^nn!$. On obtient alors :
+\[
+\frac{2^{4n}(n!)^4}{\left[(2n)!\right]^2(2n+1)}\leqslant\frac{\pi}{2}\leqslant\frac{2^{4n}(n!)^4}{\left[(2n)!\right]^2(2n)}
+\]
+En posant $W_n=\dfrac{2^{4n}(n!)^4}{n\left[(2n)!\right]^2}$, la première inégalité s'écrit $W_n\leqslant\dfrac{\pi}{2}\,\dfrac{2n+1}{n}$ et la deuxième
+$2\,\dfrac{\pi}{2}\leqslant W_n$. D'après le principe des gendarmes, $L$ existe et vaut $\pi$.
+}
+
+\item \question{Calculer $\ell$.}
+\reponse{
+Comme $(u_n)$ est croissante, $\ell\geqslant u_1>0$. On sait que $n!\sim\dfrac{1}{\ell}\,\dfrac{n^{n+\frac{1}{2}}}{e^n}$ d'où
+$(2n)!\sim\dfrac{1}{\ell}\,\dfrac{(2n)^{2n+\frac{1}{2}}}{e^{2n}}$, donc, d'après la question précédente,
+\[
+\pi\sim\frac{2^{4n}(n!)^4}{n\left[(2n)!\right]^2}\sim2^{4n}\,\frac{1}{\ell^4}\,\frac{n^{4n+2}}{e^{4n}}\,\frac{1}{n}\,\frac{\ell^2e^{4n}}{(2n)^{4n+1}}\sim\frac{2^{4n}}{2^{4n+1}}\,\frac{n^{4n+2}}{n^{4n+1}n}\,\frac{e^{4n}}{e^{4n}}\,\frac{1}{\ell^2}\sim\frac{1}{2\ell^2}.
+\]
+Puisque $\ell>0$, $\ell=\dfrac{1}{\sqrt{2\pi}}$.
+}
+
+\item \question{En déduire un encadrement de $n!$ pour $n\geqslant1$.}
+\reponse{
+Puisque les suites $(u_n)$ et $(v_n)$ sont adjacentes, on a $u_n\leqslant\ell\leqslant v_n$, soit
+\[
+\frac{n^{n+1/2}}{e^nn!}\leqslant\frac{1}{\sqrt{2\pi}}\leqslant\frac{n^{n+1/2}}{e^nn!}\exp\left(\frac{1}{12n}\right).
+\]
+Soit
+\[
+\sqrt{2\pi n}\left(\frac{n}{e}\right)^n\leqslant n!\leqslant\sqrt{2\pi n}\left(\frac{n}{e}\right)^n\exp\left(\frac{1}{12n}\right).
+\]
+}
+
+\item \question{En déduire un équivalent simple $z_n$ de $n!$. Donner des valeurs approchées pour $1000!$ et pour $z_{1000}$.}
+\reponse{
+On en déduit que $z_n=\sqrt{2\pi n}\left(\dfrac{n}{e}\right)^n$ est un équivalent (simple) de $n!$ (formule de Stirling). On a $\log_{10}(z_{1000})\approx2567{,}60461$ à $10^{-5}$ près. Donc
+$z_{1000}\approx10^{2567}\times10^{0{,}60461}\approx4{,}0235\times10^{2567}$. De même on calcule $\displaystyle\sum_{k=2}^{1000}\log_{10}k\approx2567{,}60464$ à $10^{-5}$ près, puis
+$1000!\approx4{,}0239\times10^{2567}$. Le facteur correctif vaut au plus $\exp\left(\dfrac{1}{12000}\right)=1+\varepsilon$, avec $\varepsilon$ à peu près égal à $\dfrac{1}{12000}$, de
+l'ordre de $10^{-4}$. On est donc (largement) dans les clous.
+}
+
+\item \question{Démontrer que $w_n\sim w_{n+1}$.}
+\reponse{
+On a $w_{n+2}\leqslant w_{n+1}\leqslant w_n$ soit $\dfrac{n+1}{n+2}w_n\leqslant w_{n+1}\leqslant w_n$ ou encore
+$\dfrac{n+1}{n+2}\leqslant\dfrac{w_{n+1}}{w_n}\leqslant1$ donc $\displaystyle\lim_{n\to+\infty}\frac{w_{n+1}}{w_n}=1$ soit encore $w_{n+1}\sim w_n$.
+}
+
+\item \question{Calculer $(n+1)w_nw_{n+1}$ pour $n\in\mathbb{N}$.}
+\reponse{
+Pour $n=0$, $(n+1)w_nw_{n+1}=1\times\dfrac{\pi}{2}\times1=\dfrac{\pi}{2}$. Par ailleurs
+$(n+2)w_{n+1}w_{n+2}=(n+2)w_{n+1}\,\dfrac{n+1}{n+2}w_n=(n+1)w_nw_{n+1}$. Donc $\left((n+1)w_nw_{n+1}\right)$ est une suite constante, égale à $\dfrac{\pi}{2}$.
+}
+
+\item \question{Donner un équivalent de $w_n$.}
+\reponse{
+On a $\dfrac{\pi}{2}=(n+1)w_nw_{n+1}\sim nw_n^2$. Donc $\displaystyle\lim_{n\to+\infty}\sqrt{n}\,w_n=\sqrt{\frac{\pi}{2}}$. On en déduit $w_n\sim\sqrt{\dfrac{\pi}{2n}}$.
+}
+\end{enumerate}
+}

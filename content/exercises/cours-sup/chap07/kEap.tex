@@ -1,0 +1,47 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 7.8, p. 287
+\uuid{kEap}
+\titre{Diamètres conjugués d'une ellipse : théorèmes d'Apollonius}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Conique}
+\sousChapitre{Ellipse}
+\theme{ellipse, diamètres conjugués, aire, tangente}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{pt.courbes-implicites-plan.b}
+
+\contenu{
+\texte{
+On considère un point $P$ d'une ellipse de centre $O$. On lui associe un point $M$ de l'ellipse tel que la tangente en $M$ à l'ellipse
+soit parallèle à la droite $(OP)$.
+}
+\begin{enumerate}
+\item \question{Montrer que l'aire du triangle $OPM$ est constante et la calculer.}
+\reponse{
+On rapporte le plan à un repère orthonormal dans lequel l'ellipse est paramétrée par :
+$\begin{cases}x(t)=a\cos t\\ y(t)=b\sin t\end{cases}$ avec $t\in[0,2\pi]$ et $0<b<a$. On suppose que $P$ est le point de paramètre
+$t_0\in[0,2\pi]$. Un vecteur tangent $\overrightarrow{v}$ à l'ellipse au point $M$ de paramètre $t\in[0,2\pi]$ est donné par :
+$\overrightarrow{v}\left|\begin{matrix}-a\sin t\\b\cos t\end{matrix}\right.$. Les coordonnées du vecteur $\overrightarrow{OP}$ sont $(a\cos t_0,b\sin t_0)$. Le vecteur $\overrightarrow{v}$ est colinéaire au vecteur
+$\overrightarrow{OP}$ si et seulement si : $\det\left(\overrightarrow{OP},\overrightarrow{v}\right)=0$, c'est-à-dire si et seulement si : $\cos t\cos t_0+\sin t\sin t_0=0$, ce qui
+s'écrit encore : $\cos(t-t_0)=0$ et équivaut, modulo $2\pi$, à $t=t_0+\frac{\pi}{2}$ ou $t=t_0-\frac{\pi}{2}$. Les coordonnées du
+point $M$ sont donc : $\boxed{(-a\sin t_0,b\cos t_0)}$ ou $\boxed{(a\sin t_0,-b\cos t_0)}$. Dans le premier cas, l'aire du triangle
+$OPM$ est :
+\[
+\frac{\left|\det\left(\overrightarrow{OP},\overrightarrow{OM}\right)\right|}{2}=\frac{1}{2}\left|\begin{vmatrix}a\cos t_0 & -a\sin t_0\\ b\sin t_0 & b\cos t_0\end{vmatrix}\right|=\boxed{\frac{ab}{2}}
+\]
+Dans le second cas, l'aire est identique. Cette dernière est donc bien constante.
+}
+
+\item \question{Montrer que $\left\|\overrightarrow{OM}\right\|^2+\left\|\overrightarrow{OP}\right\|^2$ est constante.}
+\reponse{
+Appliquant les résultats précédents :
+\[
+\left\|\overrightarrow{OM}\right\|^2+\left\|\overrightarrow{OP}\right\|^2=a^2\sin^2t_0+b^2\cos^2t_0+a^2\cos^2t_0+b^2\sin^2t_0=\boxed{a^2+b^2}
+\]
+Cette somme est bien constante.
+}
+\end{enumerate}
+}

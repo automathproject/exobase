@@ -1,0 +1,39 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice C3.17, p. 1205
+\uuid{FLri}
+\titre{Primitive par les règles de Bioche}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Fraction rationnelle en sin, cos ou en sh, ch}
+\theme{primitive, règles de Bioche, éléments simples, trigonométrie}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f}
+
+\contenu{
+\question{Calculer $F(x)=\displaystyle\int\dfrac{\,\mathrm{d}x}{\sin^3x\cos^5x}$.}
+\reponse{
+Avec Bioche, on a $\omega(-x)=\omega(x)$ et on effectue donc le changement de variable $t=\cos x$ :
+\[
+G(t)=-\int\frac{\,\mathrm{d}t}{(1-t^2)^2t^5}=-\int\frac{1}{(1-t^2)^2t^4}\frac{\,\mathrm{d}t}{t}
+\]
+Avec le changement de variable $y=t^2$, $\dfrac{\,\mathrm{d}y}{y}=2\dfrac{\,\mathrm{d}t}{t}$, on se ramène à calculer
+\[
+H(y)=-\frac12\int\frac{\,\mathrm{d}y}{(1-y)^2y^3}
+\]
+Il faut alors décomposer cette fraction rationnelle :
+\[
+\frac{1}{(y-1)^2y^3}=\frac3y+\frac{2}{y^2}+\frac{1}{y^3}-\frac{3}{y-1}+\frac{1}{(y-1)^2}
+\]
+On a calculé directement les coefficients de $\dfrac{1}{(y-1)^2}$ et de $\dfrac{1}{y^3}$. Pour calculer les autres, on a retranché $1/y^3$ aux deux membres, simplifié et calculé le coefficient de $1/y^2$ en multipliant par $y^2$ et en prenant $y=0$ et ainsi de suite. On obtient alors
+\[
+H(y)=-\frac32\ln|y|+\frac1y+\frac{1}{4y^2}+\frac32\ln|y-1|+\frac{1}{2(y-1)}
+\]
+puis
+\[
+F(x)=3\ln|\tan x|+\frac{1}{\cos^2x}+\frac{1}{4\cos^4x}-\frac{1}{2\sin^2x}
+\]
+}
+}

@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice A1.4, p. 1113
+\uuid{G4U0}
+\titre{Intersection avec une partie fixée}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Injection, surjection, bijection}
+\sousChapitre{Injection, surjection}
+\theme{injection, surjection, ensemble des parties, contraposée}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.c, pcsi.raisonnement-vocabulaire-ensembliste.d, ptsi.raisonnement-vocabulaire-ensembliste.d}
+
+\contenu{
+\texte{Soit $E$ un ensemble non vide et $A\subset E$ une partie de $E$. On définit l'application
+\[
+\varphi_A:\left\{\begin{array}{ccc}\mathcal{P}(E) & \longrightarrow & \mathcal{P}(E)\\ X & \longmapsto & X\cap A\end{array}\right.
+\]
+}
+\begin{enumerate}
+\item \question{Déterminer l'application $\varphi_A$ lorsque $E=\{a,b\}$ et $A=\{a\}$. Dans ce cas, l'application $\varphi_A$ est-elle injective, surjective ?}
+\reponse{On peut ici lister les éléments de $\mathcal{P}(E)=\{\varnothing,\{a\},\{b\},\{a,b\}\}$. Il suffit de calculer l'image de chacun de ces éléments : $\varphi_A(\varnothing)=\varnothing$, $\varphi_A(\{a\})=\{a\}$, $\varphi_A(\{b\})=\varnothing$, $\varphi_A(\{a,b\})=\{a\}$. On voit que l'application n'est pas injective puisque $\varphi_A(\{a,b\})=\varphi_A(\{a\})$ avec $\{a,b\}\neq\{a\}$ et que $\varphi_A$ n'est pas surjective puisque $\{a,b\}$ n'a pas d'antécédent.}
+\item \question{Montrer que $(\varphi_A\text{ injective})\Longrightarrow(A=E)$.}
+\reponse{Montrons le résultat par contraposée. Supposons $A\neq E$, il existe $b\in E\setminus A$. Posons $A'=A\cup\{b\}$. On a $A\neq A'$ et $\varphi_A(A')=A'\cap A=A=\varphi_A(A)$, donc $\varphi_A$ n'est pas injective.}
+\item \question{Montrer que $(\varphi_A\text{ surjective})\Longrightarrow(A=E)$.}
+\reponse{
+Montrons le résultat par contraposée. Supposons $A\neq E$, il existe $b\in E\setminus A$. Posons $B=\{b\}\in\mathcal{P}(E)$. Montrons que $\forall X\in\mathcal{P}(E)$, $\varphi_A(X)\neq B$. Soit $X\in\mathcal{P}(E)$, $\varphi_A(X)=X\cap A\subset A$ et donc $b\notin\varphi_A(X)$. Par conséquent, $\varphi_A(X)\neq B$.
+
+On aurait pu également utiliser une démonstration directe : puisque $\varphi_A$ est surjective, il existe $X\in\mathcal{P}(E)$ tel que $\varphi_A(X)=E$, c'est-à-dire $X\cap A=E$. On en déduit que $E\subset A$ et donc que $A=E$.
+}
+\end{enumerate}
+}

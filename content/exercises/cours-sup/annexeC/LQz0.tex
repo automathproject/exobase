@@ -1,0 +1,72 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice C3.6, p. 1165
+\uuid{LQz0}
+\titre{Vingt calculs de dérivées}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Calculs}
+\theme{dérivée, fonction composée, domaine de dérivabilité, fonctions usuelles}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b}
+
+\contenu{
+\texte{Pour chacune des fonctions suivantes, déterminer les intervalles sur lesquels la fonction est dérivable et calculer sa dérivée. Les résultats seront factorisés et on déterminera le signe de la dérivée.}
+\begin{enumerate}
+\item \question{$f(x)=\ln\left(x+\sqrt{x^2+1}\right)$}
+\reponse{Pour $x\in\mathbb{R}$, $\sqrt{x^2+1}>\sqrt{x^2}=|x|$. Par conséquent, $x+\sqrt{x^2+1}>|x|+x\geqslant0$. La fonction est dérivable sur $\mathbb{R}$ et l'on trouve $f'(x)=\dfrac{1}{\sqrt{x^2+1}}>0$.}
+\item \question{$f(x)=\ln\left(\sqrt{2\sin x+1}+\sqrt{2\sin x-1}\right)$}
+\reponse{
+Il faut que $2\sin x>1$, c'est-à-dire $x\in\displaystyle\bigcup_{k\in\mathbb{Z}}\left]2k\pi+\frac\pi6,2k\pi+\frac{5\pi}{6}\right[$. On trouve ensuite
+\[
+f'(x)=\frac{\cos x}{\sqrt{(2\sin x-1)(2\sin x+1)}}
+\]
+qui est du signe de $\cos x$ : positif sur $\left]2k\pi+\frac\pi6,2k\pi+\frac\pi2\right]$, négatif sur $\left[2k\pi+\frac\pi2,2k\pi+\frac{5\pi}{6}\right[$.
+}
+\item \question{$f(x)=\arctan\dfrac{\ln x}{3}$}
+\reponse{$f$ est dérivable sur $]0,+\infty[$ et $f'(x)=\dfrac{3}{x(9+\ln^2x)}>0$.}
+\item \question{$f(x)=e^x\arctan(e^x)-\ln\left(\sqrt{1+e^{2x}}\right)$}
+\reponse{$f$ est dérivable sur $\mathbb{R}$ et $f'(x)=e^x\arctan e^x>0$.}
+\item \question{Pour $k\in\mathbb{R}$, $f(x)=\dfrac x2\sqrt{x^2+k}+\dfrac k2\ln\left(x+\sqrt{x^2+k}\right)$}
+\reponse{Il faut que $x^2>-k$ et $x+\sqrt{x^2+k}>0$. Donc si $k>0$, $f$ est dérivable sur $\mathbb{R}$ et si $k\leqslant0$, $f$ est dérivable sur $\left]\sqrt{-k},+\infty\right[$. On calcule $f'(x)=\sqrt{x^2+k}>0$.}
+\item \question{$f(x)=\dfrac{\sin x}{\cos^2x}+\ln\left(\dfrac{1+\sin x}{\cos x}\right)$}
+\reponse{Il faut que $\cos x>0$ (on a alors $\sin x>-1$), c'est-à-dire $x\in\displaystyle\bigcup_{k\in\mathbb{Z}}\left]2k\pi-\frac\pi2,2k\pi+\frac\pi2\right[$. On trouve que $f'(x)=\dfrac{2}{\cos^3x}>0$.}
+\item \question{$f(x)=\arcsin\dfrac{2x^2}{1+x^4}$}
+\reponse{
+$\arcsin$ est dérivable sur $]-1,1[$. Puisque $x^2\leqslant\dfrac{1+x^4}{2}$, $\dfrac{2x^2}{1+x^4}\leqslant1$ et la fonction est définie sur $\mathbb{R}$. On a $\dfrac{2x^2}{1+x^4}=1$ si et seulement si $x=\pm1$ et donc $f$ est dérivable sur $I_1=]-\infty,-1[$, $I_2=]-1,1[$ et $I_3=]1,+\infty[$. On calcule
+\[
+f'(x)=\frac{4x(1-x^4)}{|1-x^4|(1+x^4)}=\begin{cases}\dfrac{4x}{1+x^4}&\text{si }x\in I_2\\[3mm]-\dfrac{4x}{1+x^4}&\text{si }x\in I_1\cup I_3\end{cases}
+\]
+Donc $f'$ est positive sur $I_1$ et sur $[0,1[$, négative sur $]-1,0]$ et sur $I_3$.
+}
+\item \question{$f(x)=x^{(x^2)}$}
+\reponse{$f$ est dérivable sur $]0,+\infty[$ et $f'(x)=x^{x^2+1}(1+2\ln x)$, du signe de $x-e^{-1/2}$.}
+\item \question{$f(x)=\ln\left(\tan\dfrac x2\right)-\dfrac{x}{\sin x}$}
+\reponse{$f$ est définie et dérivable sur $\displaystyle\bigcup_{k\in\mathbb{Z}}\left]2k\pi,(2k+1)\pi\right[$. Si $x$ est élément de cet ensemble, $f'(x)=\dfrac{x\cos x}{\sin^2x}$, du signe de $x\cos x$.}
+\item \question{$f(x)=\dfrac{\arctan x}{x}-\ln\dfrac{x}{\sqrt{1+x^2}}$}
+\reponse{$f$ est définie et dérivable sur $]0,+\infty[$. Si $x>0$, $f'(x)=-\dfrac{\arctan x}{x^2}<0$.}
+\item \question{Pour $a\in\mathbb{R}^*$, $f(x)=\dfrac{1}{4a}\ln\dfrac{x-a}{x+a}+\dfrac{1}{2a}\arctan\dfrac xa$}
+\reponse{$f$ est définie et dérivable sur $\left]-\infty,-|a|\right[$ et sur $\left]|a|,+\infty\right[$, et $f'(x)=\dfrac{x^2}{(x-a)(x+a)(x^2+a^2)}>0$.}
+\item \question{$f(x)=\arctan\dfrac{3x-x^3}{1-3x^2}$}
+\reponse{$f$ est définie et dérivable sur $\mathbb{R}\setminus\left\{-\frac{\sqrt3}{3},\frac{\sqrt3}{3}\right\}$ et si $x$ est élément de cet ensemble, $f'(x)=\dfrac{3}{1+x^2}>0$.}
+\item \question{$f(x)=\ln\dfrac{\sqrt{1+x^2}-1}{\sqrt{1+x^2}+1}$}
+\reponse{$f$ est définie et dérivable sur $\mathbb{R}^*$ et si $x\in\mathbb{R}^*$, $f'(x)=\dfrac{2}{x\sqrt{1+x^2}}$, du signe de $x$.}
+\item \question{$f(x)=\ln\dfrac{\sqrt{x^4+1}-x^2}{\sqrt{x^4+1}+x^2}$}
+\reponse{$f$ est dérivable sur $\mathbb{R}$ et $f'(x)=\dfrac{-4x}{\sqrt{x^4+1}}$, du signe de $-x$.}
+\item \question{$f(x)=\sqrt x\arcsin(\sqrt x)+\sqrt{1-x}$}
+\reponse{$f$ est dérivable sur $]0,1[$ et $f'(x)=\dfrac{\arcsin(\sqrt x)}{2\sqrt x}>0$. Elle est aussi dérivable en $0$, avec $f'(0)=\dfrac12$.}
+\item \question{$f(x)=\arcsin\left(\dfrac{\sin x}{\sqrt{1+\sin^2x}}\right)$}
+\reponse{Puisque $|\sin x|<\sqrt{1+\sin^2x}$, la fonction est dérivable sur $\mathbb{R}$ et $f'(x)=\dfrac{\cos x}{1+\sin^2x}$, du signe de $\cos x$.}
+\item \question{$f(x)=\arctan\left(\dfrac{x^x-x^{-x}}{2}\right)$}
+\reponse{La fonction est dérivable sur $]0,+\infty[$ et $f'(x)=\dfrac{2(1+\ln x)}{x^x+x^{-x}}$, du signe de $x-e^{-1}$.}
+\item \question{$f(x)=\dfrac{x^x}{e^x}(x\ln x-x-1)$}
+\reponse{La fonction est dérivable sur $]0,+\infty[$ et $f'(x)=\dfrac{x^{x+1}\ln x(\ln x-1)}{e^x}$, négative sur $[1,e]$ et positive ailleurs.}
+\item \question{$f(x)=\log_{e^2}\left(x^n+\sqrt{x^{2n}+1}\right)$, $n\in\mathbb{N}$, $n\geqslant1$}
+\reponse{$f$ est dérivable sur $\mathbb{R}$ et $f'(x)=\dfrac{nx^{n-1}}{2\sqrt{x^{2n}+1}}$, du signe de $x^{n-1}$.}
+\item \question{$f(x)=\ln(\ln x)\left(\ln\ln\ln x-1\right)$}
+\reponse{$f$ est dérivable sur $]e,+\infty[$ et $f'(x)=\dfrac{\ln\ln\ln x}{x\ln x}$, négative sur $]e,e^e]$ et positive sur $[e^e,+\infty[$.}
+\end{enumerate}
+}

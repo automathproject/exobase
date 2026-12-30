@@ -1,0 +1,68 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.21, p. 549
+\uuid{f0sq}
+\titre{Intégrales par changement de variable}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Changement de variables}
+\theme{changement de variable, intégrale}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\texte{Calculer les intégrales suivantes en utilisant un changement de variable adéquat :}
+\begin{enumerate}
+\item \question{$\displaystyle\int_0^1\frac{1}{1+e^x}\,\mathrm{d}x$}
+\reponse{
+On pose $\begin{cases}u=e^x\\\mathrm{d}u=e^x\,\mathrm{d}x=u\,\mathrm{d}x\end{cases}$, on obtient :
+\[
+\int_0^1\frac{1}{1+e^x}\,\mathrm{d}x=\int_1^e\frac{1}{u(1+u)}\,\mathrm{d}u=\int_1^e\left(\frac{1}{u}-\frac{1}{u+1}\right)\,\mathrm{d}u=\left[\ln u-\ln(1+u)\right]_1^e=\boxed{\ln2-\ln(e+1)+1}
+\]
+}
+
+\item \question{$\displaystyle\int_0^1x^2\sqrt{1-x^2}\,\mathrm{d}x$}
+\reponse{
+On pose $\begin{cases}x=\cos u\\\mathrm{d}x=-\sin u\,\mathrm{d}u\end{cases}$, on obtient :
+\[
+\int_0^1x^2\sqrt{1-x^2}\,\mathrm{d}x=\int_0^{\frac{\pi}{2}}\cos^2u\sin^2u\,\mathrm{d}u=\int_0^{\frac{\pi}{2}}\frac{1-\cos4u}{8}\,\mathrm{d}u=\boxed{\frac{\pi}{16}}
+\]
+}
+
+\item \question{$\displaystyle\int_0^{\frac{1}{2}}\sqrt{\frac{\arcsin x}{1-x^2}}\,\mathrm{d}x$}
+\reponse{
+On pose $\begin{cases}u=\arcsin x\\\mathrm{d}u=\dfrac{\mathrm{d}x}{\sqrt{1-x^2}}\end{cases}$, on obtient :
+\[
+\int_0^{\frac{1}{2}}\sqrt{\frac{\arcsin x}{1-x^2}}\,\mathrm{d}x=\int_0^{\frac{\pi}{6}}\sqrt{\frac{u}{1-\sin^2u}}\sqrt{1-\sin^2u}\,\mathrm{d}u=\int_0^{\frac{\pi}{6}}\sqrt{u}\,\mathrm{d}u=\boxed{\frac{\pi^{\frac{3}{2}}\sqrt{6}}{54}}
+\]
+}
+
+\item \question{$\displaystyle\int_0^{\frac{\pi}{4}}\frac{1}{\cos^2x\sqrt{\tan x}}\,\mathrm{d}x$}
+\reponse{
+La fonction n'est pas définie en $0$ : l'intégrale est à prendre comme la limite, lorsque $\varepsilon\to0^+$, de l'intégrale sur $\left[\varepsilon,\dfrac{\pi}{4}\right]$. On pose
+$\begin{cases}u=\sqrt{\tan x}\\\mathrm{d}u=\dfrac{1}{2\cos^2x\sqrt{\tan x}}\,\mathrm{d}x\end{cases}$, on obtient :
+$\displaystyle\int_\varepsilon^{\frac{\pi}{4}}\frac{1}{\cos^2x\sqrt{\tan x}}\,\mathrm{d}x=\displaystyle\int_{\sqrt{\tan\varepsilon}}^12\,\mathrm{d}u=2-2\sqrt{\tan\varepsilon}\xrightarrow[\varepsilon\to0^+]{}\boxed{2}$.
+}
+
+\item \question{$\displaystyle\int_1^4\frac{1}{x+\sqrt{x}}\,\mathrm{d}x$}
+\reponse{
+On pose $\begin{cases}u=\sqrt{x}\\\mathrm{d}u=\dfrac{\mathrm{d}x}{2\sqrt{x}}\end{cases}$, on obtient :
+$\displaystyle\int_1^4\frac{1}{x+\sqrt{x}}\,\mathrm{d}x=\displaystyle\int_1^2\frac{2}{1+u}\,\mathrm{d}u=\left[2\ln(1+u)\right]_1^2=\boxed{2\ln\left(\dfrac{3}{2}\right)}$.
+}
+
+\item \question{$\displaystyle\int_0^1\frac{1}{1+x+x^2}\,\mathrm{d}x$}
+\reponse{
+On a :
+\[
+\int_0^1\frac{1}{1+x+x^2}\,\mathrm{d}x=\int_0^1\frac{1}{\left(x+\dfrac{1}{2}\right)^2+\dfrac{3}{4}}\,\mathrm{d}x=\int_0^1\frac{4}{3}\frac{1}{\left(\dfrac{2}{\sqrt{3}}\left(x+\dfrac{1}{2}\right)\right)^2+1}\,\mathrm{d}x
+\]
+On pose $\begin{cases}u=\dfrac{2}{\sqrt{3}}\left(x+\dfrac{1}{2}\right)\\\mathrm{d}u=\dfrac{2}{\sqrt{3}}\,\mathrm{d}x\end{cases}$, on obtient :
+\[
+\int_0^1\frac{1}{1+x+x^2}\,\mathrm{d}x=\frac{2\sqrt{3}}{3}\int_{\frac{\sqrt{3}}{3}}^{\sqrt{3}}\frac{1}{1+u^2}\,\mathrm{d}u=\frac{2\sqrt{3}}{3}\left[\arctan u\right]_{\frac{\sqrt{3}}{3}}^{\sqrt{3}}=\boxed{\frac{\pi\sqrt{3}}{9}}
+\]
+}
+\end{enumerate}
+}

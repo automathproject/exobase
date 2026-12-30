@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.64, p. 796
+\uuid{iq4D}
+\titre{Polynôme de degré 4 ayant deux racines opposées}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{relations coefficients-racines, polynôme de degré 4}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.f, pcsi.polynomes.e, ptsi.polynomes.e}
+
+\contenu{
+\question{Trouver les racines dans $\mathbb{C}$ du polynôme $X^4-X^3-7X^2+X+6$ sachant qu'il possède deux racines dont la somme est $0$.}
+\reponse{
+Notons $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ les racines de $P$ et supposons que $\alpha_1+\alpha_2=0$. Écrivons les relations coefficients-racines pour $P$ :
+\[
+\begin{cases}\alpha_1+\alpha_2+\alpha_3+\alpha_4=1\\\alpha_1\alpha_2+\alpha_1\alpha_3+\alpha_1\alpha_4+\alpha_2\alpha_3+\alpha_2\alpha_4+\alpha_3\alpha_4=-7\\\alpha_1\alpha_2\alpha_3+\alpha_1\alpha_2\alpha_4+\alpha_1\alpha_3\alpha_4+\alpha_2\alpha_3\alpha_4=-1\\\alpha_1\alpha_2\alpha_3\alpha_4=6\end{cases}
+\]
+De la première, on tire que $\alpha_3+\alpha_4=1$. La seconde se réécrit $(\alpha_1+\alpha_2)(\alpha_3+\alpha_4)+\alpha_1\alpha_2+\alpha_3\alpha_4=-7$ et il vient que $\alpha_1\alpha_2+\alpha_3\alpha_4=-7$. La troisième équivaut à $\alpha_1\alpha_2(\alpha_3+\alpha_4)+\alpha_3\alpha_4(\alpha_1+\alpha_2)=-1$ et donc on a $\alpha_1\alpha_2=-1$. Comme $\alpha_1,\alpha_2$ satisfont le système
+\[
+\begin{cases}\alpha_1+\alpha_2=0\\\alpha_1\alpha_2=-1\end{cases}
+\]
+ce sont les racines du trinôme $X^2-1$. Donc on a par exemple $\alpha_1=1$ et $\alpha_2=-1$. Il vient alors que $\alpha_3,\alpha_4$ satisfont le système
+\[
+\begin{cases}\alpha_3+\alpha_4=1\\\alpha_3\alpha_4=-6\end{cases}
+\]
+ce sont les racines du trinôme $X^2-X-6=(X-3)(X+2)$. Donc $\alpha_3=3$ et $\alpha_4=-2$. Les racines de $P$ sont alors : $\boxed{-2,-1,1,3}$.
+}
+}

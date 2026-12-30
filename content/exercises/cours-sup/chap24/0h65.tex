@@ -1,0 +1,29 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.77, p. 921
+\uuid{0h65}
+\titre{Endomorphisme de carré nul en dimension 3}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Morphismes particuliers}
+\theme{endomorphisme nilpotent, forme linéaire, théorème du rang}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.applications-lineaires.c, mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.c, pcsi.applications-lineaires.d, ptsi.applications-lineaires.c, ptsi.applications-lineaires.d}
+
+\contenu{
+\question{Soit un $\mathbb{K}$-espace vectoriel $E$ de dimension $3$ et un endomorphisme $u$ de $E$ tel que $u^2=0$. Montrer que
+\[
+\exists a\in E,\quad\exists f\in E^*,\quad\forall x\in E,\quad u(x)=f(x)\cdot a
+\]
+}
+\indication{Traduire en termes d'image et de noyau la relation $u^2=0$. Introduire ensuite une base de $\operatorname{Ker} u$ et la compléter. Définir $f$ à l'aide de cette base.}
+\reponse{
+La relation $u^2=0$ donne que $\operatorname{Im} u\subset\operatorname{Ker} u$ (si $y=u(x)$, alors $u(y)=u^2(x)=0$). D'après le théorème du rang,
+\[
+3=\dim(\operatorname{Ker} u)+\operatorname{rg} u\leqslant2\dim(\operatorname{Ker} u)
+\]
+ce qui implique que $\dim(\operatorname{Ker} u)\geqslant2$. Si $\dim(\operatorname{Ker} u)=3$, alors $u=0$ et le résultat est évident avec $f=0$ et $a$ quelconque. Supposons donc que $\dim(\operatorname{Ker} u)=2$. Alors d'après le théorème du rang, $\dim(\operatorname{Im} u)=1$. C'est une droite vectorielle : $\exists a\in E$, $a\neq0$ tel que $\operatorname{Im} u=\operatorname{Vect}(a)$. Considérons une base $(e_1,e_2)$ de $\operatorname{Ker} u$ et complétons-la en une base $(e_1,e_2,e_3)$ de $E$. Puisque $u\neq0$, $u(e_3)\neq0$ et donc $\exists c\in\mathbb{K}$ tel que $u(e_3)=ca$. Définissons la forme linéaire $f$ en se donnant l'image de la base $e$ par $f$ : $f(e_1)=0$, $f(e_2)=0$ et $f(e_3)=c$. Soit alors $x\in E$. Décomposons $x$ dans la base $e$ : $x=x_1e_1+x_2e_2+x_3e_3$. Alors $u(x)=x_3ca=x_3f(e_3)a=f(x)a$.
+}
+}

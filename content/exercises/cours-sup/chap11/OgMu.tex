@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.51, p. 453
+\uuid{OgMu}
+\titre{Point fixe commun à deux fonctions qui commutent}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : théorie}
+\theme{point fixe, borne inférieure, suite récurrente, continuité}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d}
+
+\contenu{
+\texte{Soient deux fonctions continues $f,g:[0,1]\to[0,1]$. On suppose que $f\circ g=g\circ f$. On note $K$ l'ensemble des points fixes de $f$.}
+\begin{enumerate}
+\item \question{Montrer que $K$ est stable par $g$.}
+\reponse{Soit $x\in K$. Montrons que $g(x)\in K$. Calculons pour cela $f\left(g(x)\right)=g\left(f(x)\right)=g(x)$.}
+
+\item \question{Montrer que $K$ possède un plus petit élément $x_0$.}
+\reponse{
+$K$ est non vide : la fonction $x\longmapsto f(x)-x$, continue, positive en $0$ et négative en $1$, s'annule sur $[0,1]$. $K$ est minoré par $0$ donc $K$ possède une borne inférieure $x_0$.
+Montrons que $x_0\in K$. En appliquant la propriété de caractérisation de la borne inférieure, on construit une suite $(k_n)$ de points de $K$ qui converge vers $x_0$. Comme
+$\forall n\in\mathbb{N}$, $f(k_n)=k_n$, et que $f$ est continue au point $x_0$, il vient en passant à la limite que $f(x_0)=x_0$, donc $x_0\in K$.
+}
+
+\item \question{
+On suppose que $\forall x\in K$, $g(x)\geqslant x$. Montrer que la suite définie par $x_0$ et $\forall n\in\mathbb{N}$, $x_{n+1}=g(x_n)$ converge vers un point fixe commun à $f$ et $g$.
+}
+\reponse{
+D'après la première question, on montre facilement par récurrence que $\forall n\in\mathbb{N}$, $x_n\in K$, c'est-à-dire $f(x_n)=x_n$. Soit $n\in\mathbb{N}$. On a
+$x_{n+1}=g(x_n)\geqslant x_n$ et donc la suite $(x_n)$ est croissante majorée par $1$. Elle converge d'après le théorème de la limite monotone vers $\ell\in[0,1]$. Comme
+$\forall n\in\mathbb{N}$, $f(x_n)=x_n$, et que $f$ est continue au point $\ell$, on trouve que $f(\ell)=\ell$. Comme également $\forall n\in\mathbb{N}$, $x_{n+1}=g(x_n)$, on a aussi
+$g(\ell)=\ell$ et donc $\ell$ est un point fixe commun à $f$ et $g$.
+
+\textbf{Remarque :} on pourrait se poser la question de savoir si dans le cas général il existe toujours un point fixe commun à $f$ et $g$. Cette conjecture a été émise en 1954. La réponse
+(négative) a été apportée en 1969.
+}
+\end{enumerate}
+}

@@ -1,0 +1,50 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.6, p. 541
+\uuid{wPkV}
+\titre{Calculs d'intégrales à l'aide de primitives usuelles}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Primitives diverses}
+\theme{intégrale, primitives usuelles}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\texte{Calculer les intégrales suivantes :}
+\begin{enumerate}
+\item \question{$\displaystyle\int_0^{2\pi}\cos^2x\,\mathrm{d}x$}
+\reponse{$\displaystyle\int_0^{2\pi}\cos^2x\,\mathrm{d}x=\displaystyle\int_0^{2\pi}\frac{1+\cos2x}{2}\,\mathrm{d}x=\left[\dfrac{x}{2}+\dfrac{\sin2x}{4}\right]_0^{2\pi}=\boxed{\pi}$.}
+
+\item \question{$\displaystyle\int_0^1\frac{1}{\sqrt{1-x^2}}\,\mathrm{d}x$}
+\reponse{
+La fonction n'est pas définie en $1$ : l'intégrale est à prendre comme la limite, lorsque $X\to1^-$, de l'intégrale sur $[0,X]$, qui vaut $\left[\arcsin x\right]_0^X=\arcsin X$. Comme
+$\arcsin$ est continue en $1$, on obtient $\displaystyle\int_0^1\frac{1}{\sqrt{1-x^2}}\,\mathrm{d}x=\left[\arcsin x\right]_0^1=\boxed{\dfrac{\pi}{2}}$.
+}
+
+\item \question{$\displaystyle\int_1^{\operatorname{ch}1}\frac{1}{\sqrt{x^2-1}}\,\mathrm{d}x$}
+\reponse{
+De même, la fonction n'est pas définie en $1$, mais $\operatorname{argch}$ est continue en $1$ et on obtient par passage à la limite :
+$\displaystyle\int_1^{\operatorname{ch}1}\frac{1}{\sqrt{x^2-1}}\,\mathrm{d}x=\left[\operatorname{argch} x\right]_1^{\operatorname{ch}1}=\boxed{1}$.
+}
+
+\item \question{$\displaystyle\int_0^1\frac{x}{1+x^4}\,\mathrm{d}x$}
+\reponse{$\displaystyle\int_0^1\frac{x}{1+x^4}\,\mathrm{d}x=\left[\dfrac{\arctan\left(x^2\right)}{2}\right]_0^1=\boxed{\dfrac{\pi}{8}}$.}
+
+\item \question{$\displaystyle\int_e^{e^2}\frac{1}{x\left(\ln x\right)^2}\,\mathrm{d}x$}
+\reponse{$\displaystyle\int_e^{e^2}\frac{1}{x\left(\ln x\right)^2}\,\mathrm{d}x=\left[-\dfrac{1}{\ln x}\right]_e^{e^2}=\boxed{\dfrac{1}{2}}$.}
+
+\item \question{$\displaystyle\int_{1+e}^{1+2e}\frac{x^2}{x-1}\,\mathrm{d}x$}
+\reponse{
+\[
+\begin{aligned}
+\int_{1+e}^{1+2e}\frac{x^2}{x-1}\,\mathrm{d}x & =\int_{1+e}^{1+2e}\frac{x^2-1}{x-1}\,\mathrm{d}x+\int_{1+e}^{1+2e}\frac{1}{x-1}\,\mathrm{d}x\\
+& =\left[\frac{x^2}{2}+x+\ln|x-1|\right]_{1+e}^{1+2e}=\boxed{2e+\frac{3}{2}e^2+\ln2}
+\end{aligned}
+\]
+}
+\end{enumerate}
+}

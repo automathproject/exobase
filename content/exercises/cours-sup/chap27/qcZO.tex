@@ -1,0 +1,49 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.46, p. 1079
+\uuid{qcZO}
+\titre{Composée d'une rotation et d'une réflexion}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Endomorphisme particulier}
+\sousChapitre{Endomorphisme orthogonal}
+\theme{rotation, réflexion, matrice orthogonale, angle}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mp-mpi.endomorphismes-euclidien.e, psi.endomorphismes-euclidien.e, pt.isometries-euclidien.d}
+
+\contenu{
+\question{Soit $A=\dfrac19\begin{pmatrix}-7&-4&4\\4&-8&-1\\-4&-1&-8\end{pmatrix}$. Quel endomorphisme $u$ de $\mathbb{R}^3$ euclidien représente-t-elle dans la base canonique ?
+
+Montrer que $u$ est la composée d'une rotation et d'une réflexion.}
+\reponse{
+On vérifie que $A$ est orthogonale. Puisque le cofacteur $\Delta_{11}=\dfrac79=-a_{11}$, $\det(A)=-1$. Par conséquent $A$ est une matrice orthogonale indirecte. Considérons $B=-A$. Alors $B\in\operatorname{SO}_3(\mathbb{R})$ et donc $B$ est la matrice d'une rotation $r$ d'axe $\operatorname{Vect}(d)$ et d'angle $\theta$. Cherchons un vecteur directeur de l'axe normalisé : $d=(d_1,d_2,d_3)$. En disant que $d$ est invariant par $r=-u$ et en traduisant matriciellement cette condition, on trouve par exemple
+\[
+d=\frac{1}{\sqrt2}(0,1,1)
+\]
+On sait qu'il existe une base orthonormale directe $\varepsilon=(\varepsilon_1,\varepsilon_2,d)$ telle que la matrice de $r$ dans cette base soit
+\[
+C=\operatorname{Mat}_\varepsilon(r)=\begin{pmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{pmatrix}
+\]
+Alors comme $B$ et $C$ sont semblables, $\operatorname{Tr}(B)=\operatorname{Tr}(C)$ d'où l'on tire $1+2\cos\theta=\dfrac{23}{9}$, soit :
+\[
+\cos\theta=\frac79
+\]
+Cherchons alors un vecteur $\varepsilon_1$ unitaire et orthogonal à $d$. Par exemple
+\[
+\varepsilon_1=(1,0,0)
+\]
+Alors si l'on considère la base orthonormale directe $\varepsilon=(\varepsilon_1,\varepsilon_2,d)$, d'après la matrice de $r$ dans cette base,
+\[
+[\varepsilon_1,r(\varepsilon_1),d]=\det_\varepsilon(\varepsilon_1,r(\varepsilon_1),d)=\sin\theta
+\]
+mais également, puisque la base canonique est une base orthonormale directe,
+\[
+[\varepsilon_1,r(\varepsilon_1),d]=\frac{1}{9\sqrt2}\begin{vmatrix}1&7&0\\0&-4&1\\0&4&1\end{vmatrix}=-\frac{4\sqrt2}{9}
+\]
+(on peut vérifier que l'on a bien $\cos^2\theta+\sin^2\theta=1$). Par conséquent, $\theta=-\arcsin\left(\dfrac{4\sqrt2}{9}\right)$.
+
+$-\mathrm{id}$ est la composée du demi-tour d'axe $D=\operatorname{Vect}(d)$ et de la réflexion par rapport à $D^\perp$. Donc $u=-r$ est la composée de la rotation d'axe $D$ (dirigé par $d$) et d'angle $\theta+\pi$ avec la réflexion par rapport au plan $D^\perp$ (faire un dessin).
+}
+}

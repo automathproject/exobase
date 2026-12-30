@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.96, p. 579
+\uuid{5ayz}
+\titre{Limite de n² fois l'intégrale de f(x) x puissance n}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Autre}
+\theme{intégrale, intégration par parties, limite}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\question{
+Soit $f$ une fonction de classe $\mathcal{C}^2$ sur le segment $[0,1]$ vérifiant $f(1)=f'(1)=0$. Étudier la suite de terme général
+\[
+I_n=n^2\int_0^1x^nf(x)\,\mathrm{d}x
+\]
+}
+\reponse{
+Soit $n\in\mathbb{N}$. Par deux intégrations par parties, on trouve que
+\[
+I_n=\frac{n^2}{(n+1)(n+2)}\int_0^1x^{n+2}f''(x)\,\mathrm{d}x
+\]
+Mais $\dfrac{n^2}{(n+1)(n+2)}\underset{n\to+\infty}{\sim}1$ et, en posant $M_2=\sup_{x\in[0,1]}|f''(x)|$ (qui existe puisque $f''$ est continue sur le segment $[0,1]$), on obtient la majoration suivante :
+\[
+\left|\int_0^1x^{n+2}f''(x)\,\mathrm{d}x\right|\leqslant\int_0^1x^{n+2}|f''(x)|\,\mathrm{d}x\leqslant M_2\int_0^1x^{n+2}\,\mathrm{d}x\leqslant\frac{M_2}{n+3}
+\]
+Alors d'après le théorème de majoration, $\displaystyle\int_0^1x^{n+2}f''(x)\,\mathrm{d}x\xrightarrow[n\to+\infty]{}0$ et donc
+\[
+\boxed{I_n\xrightarrow[n\to+\infty]{}0}
+\]
+}
+}

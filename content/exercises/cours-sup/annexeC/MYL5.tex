@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice C3.15, p. 1204
+\uuid{MYL5}
+\titre{Intégrale d'une fraction rationnelle à dénominateur carré}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Fraction rationnelle}
+\theme{intégrale, fraction rationnelle, éléments simples, intégration par parties}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f}
+
+\contenu{
+\question{Calculer $I=\displaystyle\int_0^1\dfrac{x^3+x+1}{(x^2+2)^2}\,\mathrm{d}x$.}
+\reponse{
+On décompose la fraction rationnelle avec l'astuce suivante pour profiter de la parité :
+\[
+F(X)=\frac{X^3+X}{(X^2+2)^2}=\frac{aX+b}{X^2+2}+\frac{cX+d}{(X^2+2)^2}
+\]
+Comme $F(-X)=-F(X)$, $b=d=0$. En multipliant par $x$ et en faisant tendre $x$ vers $+\infty$, on tire $a=1$. En divisant par $X$ et en prenant $x=0$, on tire $c=-1$. On a donc
+\[
+\frac{x^3+x+1}{(x^2+2)^2}=\frac{x}{x^2+2}-\frac{x-1}{(x^2+2)^2}
+\]
+Ensuite,
+\[
+\begin{aligned}
+I&=\frac12\int_0^1\frac{2x}{x^2+2}\,\mathrm{d}x-\frac12\int_0^1\frac{2x-2}{(x^2+2)^2}\,\mathrm{d}x\\
+&=\frac12\ln\frac32+\left[\frac{1}{2(x^2+2)}\right]_0^1+\int_0^1\frac{\,\mathrm{d}x}{(x^2+2)^2}
+\end{aligned}
+\]
+et en intégrant par parties $\displaystyle\int_0^1\dfrac{\,\mathrm{d}x}{x^2+2}$, on tire
+\[
+\int_0^1\frac{\,\mathrm{d}x}{(x^2+2)^2}=\frac{1}{4\sqrt2}\arctan\frac{1}{\sqrt2}+\frac{1}{12}
+\]
+et finalement,
+\[
+I=\frac12\ln\frac32+\frac{1}{4\sqrt2}\arctan\frac{1}{\sqrt2}
+\]
+}
+}

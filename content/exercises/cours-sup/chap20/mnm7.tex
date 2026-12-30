@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 20.27, p. 753
+\uuid{mnm7}
+\titre{Les portes de l'hôtel des mathématiciens}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Arithmétique dans Z}
+\sousChapitre{Divisibilité, division euclidienne}
+\theme{nombre de diviseurs, carrés parfaits, partie entière}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.arithmetique-entiers.a, mpsi-mp2i.arithmetique-entiers.d}
+
+\contenu{
+\texte{Au cours d'un congrès de mathématiques, des mathématiciens (en nombre $n$) sont logés dans les $n$ chambres d'un hôtel. Ils décident (dans des circonstances qui restent à déterminer) de s'attribuer le numéro de leur chambre. Avant que la horde ne se mette à envahir l'hôtel toutes leurs chambres sont fermées. Le mathématicien numéro $k$ doit changer l'état (ouvert/fermé) des chambres qui portent un numéro multiple du sien.}
+\begin{enumerate}
+\item \question{Quel est le nombre de portes qui seront ouvertes après le passage des mathématiciens ?}
+\reponse{
+Plaçons-nous du point de vue d'une porte. Elle sera ouverte après le passage des mathématiciens si son état (ouvert/fermé) a été modifié par un nombre impair de mathématiciens (et fermée sinon). Autrement dit elle sera ouverte in fine si son numéro $m$ admet un nombre impair de diviseurs (positifs). On décompose $m$ en facteurs premiers : $m=\displaystyle\prod_{p\in\mathbb{P}}p^{\nu_p(m)}$. Les diviseurs $d$ de $m$ s'écrivent donc $d=\displaystyle\prod_{p\in\mathbb{P}}p^{\nu_p(d)}$ avec $\forall p\in\mathbb{P}$, $\nu_p(d)\leqslant\nu_p(m)$. Pour chaque nombre premier $p$ divisant $m$ on a $\nu_p(m)+1$ puissances de $p$ qui divisent $m$, à savoir $1,p,p^2,\dots,p^{\nu_p(m)}$ ; il y a donc un total de $\displaystyle\prod_{p\in\mathbb{P}}\left(\nu_p(m)+1\right)$ diviseurs de $m$. Maintenant un produit de facteurs est impair si et seulement si chacun des facteurs est impair, donc dans notre cas on doit avoir tous les $\nu_p(m)+1$ impairs c'est-à-dire tous les $\nu_p(m)$ pairs ce qui signifie que $m$ est un carré parfait.
+
+Une autre façon de voir : si $d$ est un diviseur de $m$ alors $\dfrac{m}{d}$ est aussi un diviseur de $m$. On peut ainsi regrouper les diviseurs de $m$ deux par deux, sauf si, par extraordinaire, $d$ et $\dfrac{m}{d}$ sont égaux, c'est-à-dire lorsque $m=d^2$ donc lorsque $m$ est un carré parfait.
+
+Notre problème devient donc : combien y a-t-il de carrés parfaits entre $1$ et $n$ ? Il y en a $\left\lfloor\sqrt{n}\right\rfloor$.
+}
+
+\item \question{Démontrer que $\displaystyle\sum_{k=1}^n\left\lfloor\frac{n}{k}\right\rfloor-\left\lfloor\sqrt{n}\right\rfloor$ est un entier pair. ($\lfloor x\rfloor$ désigne la partie entière de $x$.)}
+\reponse{
+Plaçons-nous du point de vue du mathématicien numéro $k$. Il change l'état (ouvert/fermé) des portes $k,2k,\dots$ De combien de portes change-t-il l'état ? En $n$ combien de fois $k$ ? Il y va $\left\lfloor\dfrac{n}{k}\right\rfloor$ fois. Il y a donc eu au total $\displaystyle\sum_{k=1}^n\left\lfloor\frac{n}{k}\right\rfloor$ changements d'état. Les $\left\lfloor\sqrt{n}\right\rfloor$ portes exceptionnelles ont changé d'état un nombre impair de fois, toutes les autres un nombre pair de fois. Si on enlève un changement d'état à chacune des portes exceptionnelles, toutes les portes ont changé un nombre pair de fois. C'est bien dire que $\displaystyle\sum_{k=1}^n\left\lfloor\frac{n}{k}\right\rfloor-\left\lfloor\sqrt{n}\right\rfloor$ est un entier pair.
+}
+\end{enumerate}
+}

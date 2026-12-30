@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.88, p. 876
+\uuid{gEEe}
+\titre{Endomorphisme annulé par un polynôme scindé de degré 2}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Morphismes particuliers}
+\theme{endomorphisme, sous-espaces supplémentaires, noyau, homothétie}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b, mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d}
+
+\contenu{
+\texte{Soit un $\mathbb{R}$-espace vectoriel $E$ et un endomorphisme $u\in\mathcal{L}(E)$. Soient deux réels distincts $(a,b)\in\mathbb{R}^2$ tels que :
+\[
+(u-a\,\mathrm{id})\circ(u-b\,\mathrm{id})=0
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $E=\operatorname{Ker}(u-a\,\mathrm{id})\oplus\operatorname{Ker}(u-b\,\mathrm{id})$.}
+\reponse{
+Remarquons tout d'abord que $\operatorname{Ker}(u-a\,\mathrm{id})$ et $\operatorname{Ker}(u-b\,\mathrm{id})$ sont bien des sous-espaces vectoriels de $E$ car ce sont des noyaux d'applications linéaires. Soit $x\in\operatorname{Ker}(u-a\,\mathrm{id})\cap\operatorname{Ker}(u-b\,\mathrm{id})$. Alors $u(x)=ax$ et $u(x)=bx$. Comme $a\neq b$ on a forcément $x=0$ et les deux sous-espaces sont en somme directe. Remarquons que $\dfrac{1}{b-a}(X-a)+\dfrac{1}{a-b}(X-b)=1$ donc $\dfrac{1}{b-a}(u-a\,\mathrm{id}_E)+\dfrac{1}{a-b}(u-b\,\mathrm{id}_E)=\mathrm{id}_E$. De plus, en vertu du fait que $(u-a\,\mathrm{id})\circ(u-b\,\mathrm{id})=(u-b\,\mathrm{id})\circ(u-a\,\mathrm{id})=0$, $\operatorname{Im}\dfrac{1}{b-a}(u-a\,\mathrm{id}_E)\subset\operatorname{Ker}(u-b\,\mathrm{id})$ et $\operatorname{Im}\dfrac{1}{a-b}(u-b\,\mathrm{id}_E)\subset\operatorname{Ker}(u-a\,\mathrm{id})$. De plus, pour tout $x\in E$ on a :
+\[
+x=\underbrace{\frac{1}{b-a}(u(x)-ax)}_{\in\operatorname{Ker}(u-b\,\mathrm{id})}+\underbrace{\frac{1}{a-b}(u(x)-bx)}_{\in\operatorname{Ker}(u-a\,\mathrm{id})}
+\]
+donc $E=\operatorname{Ker}(u-a\,\mathrm{id})+\operatorname{Ker}(u-b\,\mathrm{id})$. En conclusion, on a bien $E=\operatorname{Ker}(u-a\,\mathrm{id})\oplus\operatorname{Ker}(u-b\,\mathrm{id})$.
+}
+\item \question{Déterminer la restriction de $u$ à $\operatorname{Ker}(u-a\,\mathrm{id})$ et à $\operatorname{Ker}(u-b\,\mathrm{id})$.}
+\reponse{
+Déterminons la restriction de $u$ à $\operatorname{Ker}(u-a\,\mathrm{id})$. Si $x\in\operatorname{Ker}(u-a\,\mathrm{id})$ alors $u(x)=ax$ donc $u_{|\operatorname{Ker}(u-a\,\mathrm{id})}$ est une homothétie de rapport $a$. De même $u_{|\operatorname{Ker}(u-b\,\mathrm{id})}$ est une homothétie de rapport $b$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,70 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.84, p. 571
+\uuid{jQoy}
+\titre{Étude de l'intégrale de ch(t)/t² entre x et 2x}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{théorème fondamental de l'analyse, intégrale, fonctions hyperboliques, étude de fonction}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d}
+
+\contenu{
+\texte{On se propose d'étudier la fonction définie par $g(x)=\displaystyle\int_x^{2x}\frac{\operatorname{ch} t}{t^2}\,\mathrm{d}t$.}
+\begin{enumerate}
+\item \question{Montrer que le domaine de définition de $g$ est $\mathbb{R}^*$.}
+\reponse{
+La fonction donnée par $f(t)=\dfrac{\operatorname{ch} t}{t^2}$ est définie et continue sur les intervalles $\mathbb{R}_+^*$ et $\mathbb{R}_-^*$. D'après le théorème fondamental, $f$ admet une primitive sur
+chacun de ces deux intervalles. On note $F$ une fonction définie sur $\mathbb{R}^*$, primitive de $f$ sur $\mathbb{R}_+^*$ et $\mathbb{R}_-^*$. Pour tout $x\in\mathbb{R}^*$, on peut alors écrire
+$g(x)=F(2x)-F(x)$. La fonction $g$ est donc définie sur $\mathbb{R}^*$.
+}
+
+\item \question{Étudier la parité de la fonction $g$.}
+\reponse{
+Par le changement de variables $u=-t$, on montre que pour tout $x\in\mathbb{R}^*$, $g(-x)=\displaystyle\int_{-x}^{-2x}f(t)\,\mathrm{d}t=-\displaystyle\int_x^{2x}f(-t)\,\mathrm{d}t=-g(x)$ car la fonction $f$ est paire. La fonction $g$ est donc
+\emph{impaire}. On ne fera donc son étude que sur $I=\left]0,+\infty\right[$.
+}
+
+\item \question{Calculer la dérivée de la fonction $g$ et dresser son tableau de variations.}
+\reponse{
+Remarquons tout d'abord que comme $F$ est dérivable sur $\mathbb{R}^*$, il en est de même de $g$ par opérations sur les fonctions dérivables. Soit $x\in\left]0,+\infty\right[$. On a :
+\[
+g'(x)=2F'(2x)-F'(x)=2f(2x)-f(x)=2\frac{\operatorname{ch}(2x)}{(2x)^2}-\frac{\operatorname{ch} x}{x^2}=\frac{2\operatorname{ch}^2x-2\operatorname{ch} x-1}{2x^2}
+\]
+Pour trouver les valeurs $x>0$ telles que $g'(x)=0$, on résout une équation du second degré en $\operatorname{ch} x$ et l'on trouve que $\operatorname{ch} x=\dfrac{1+\sqrt{3}}{2}$. On résout ensuite une équation du second
+degré en $e^x$ et l'on trouve $e^x=\dfrac{1+\sqrt{3}+\sqrt{2\sqrt{3}}}{2}$. Finalement $x_0=\ln\left(\dfrac{1+\sqrt{3}+\sqrt{2\sqrt{3}}}{2}\right)$. La fonction $g'$ est négative sur l'intervalle
+$\left]0,x_0\right[$ et positive sur l'intervalle $\left]x_0,+\infty\right[$. Avec les limites calculées à la question suivante :
+\[
+\begin{array}{|c|ccccc|}
+\hline
+x & 0 & & x_0 & & +\infty\\
+\hline
+g'(x) & & - & 0 & + &\\
+\hline
+g(x) & +\infty & \searrow & g(x_0) & \nearrow & +\infty\\
+\hline
+\end{array}
+\]
+}
+
+\item \question{Calculer la limite de la fonction $g$ en $0$ et en $+\infty$.}
+\reponse{
+Soit $x>0$. Puisque $\forall t\in[x,2x]$, $\dfrac{\operatorname{ch} x}{4x^2}\leqslant f(t)\leqslant\dfrac{\operatorname{ch}(2x)}{x^2}$, on en déduit que $\dfrac{\operatorname{ch} x}{4x}\leqslant g(x)\leqslant\dfrac{\operatorname{ch}(2x)}{x}$ et, par
+comparaison, on obtient que $\displaystyle\lim_{x\to0^+}g(x)=+\infty$ et $\displaystyle\lim_{x\to+\infty}g(x)=+\infty$. Par imparité, $\displaystyle\lim_{x\to0^-}g(x)=-\infty$.
+\begin{center}
+\begin{tikzpicture}[>=latex,xscale=1.3,yscale=0.35]
+\draw[->] (-3.4,0) -- (3.4,0);
+\draw[->] (0,-9) -- (0,9);
+\foreach \k in {-3,-2,-1,1,2,3} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-8,-6,-4,-2,2,4,6,8} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick] plot[smooth] coordinates {(0.065,7.725) (0.089,5.634) (0.114,4.446) (0.138,3.683) (0.163,3.152) (0.187,2.764) (0.212,2.468) (0.236,2.236) (0.261,2.050) (0.285,1.898) (0.310,1.773) (0.334,1.667) (0.358,1.578) (0.383,1.503) (0.407,1.438) (0.432,1.382) (0.456,1.333) (0.481,1.291) (0.505,1.255) (0.530,1.224) (0.554,1.196) (0.579,1.173) (0.603,1.153) (0.628,1.135) (0.652,1.121) (0.676,1.109) (0.701,1.099) (0.725,1.091) (0.750,1.085) (0.774,1.081) (0.799,1.078) (0.823,1.077) (0.848,1.077) (0.872,1.078) (0.897,1.081) (0.921,1.085) (0.946,1.091) (0.970,1.097) (0.994,1.104) (1.019,1.113) (1.043,1.123) (1.068,1.133) (1.092,1.145) (1.117,1.157) (1.141,1.171) (1.166,1.186) (1.190,1.201) (1.215,1.218) (1.239,1.235) (1.263,1.254) (1.288,1.273) (1.312,1.294) (1.337,1.315) (1.361,1.338) (1.386,1.361) (1.410,1.386) (1.435,1.411) (1.459,1.438) (1.484,1.466) (1.508,1.495) (1.532,1.525) (1.557,1.556) (1.581,1.589) (1.606,1.622) (1.630,1.657) (1.655,1.694) (1.679,1.731) (1.704,1.771) (1.728,1.811) (1.753,1.853) (1.777,1.896) (1.802,1.941) (1.826,1.988) (1.850,2.036) (1.875,2.086) (1.899,2.138) (1.924,2.191) (1.948,2.246) (1.973,2.304) (1.997,2.363) (2.022,2.424) (2.046,2.488) (2.071,2.553) (2.095,2.621) (2.119,2.691) (2.144,2.764) (2.168,2.839) (2.193,2.917) (2.217,2.997) (2.242,3.080) (2.266,3.166) (2.291,3.255) (2.315,3.347) (2.340,3.443) (2.364,3.541) (2.389,3.643) (2.413,3.749) (2.437,3.858) (2.462,3.971) (2.486,4.088) (2.511,4.209) (2.535,4.334) (2.560,4.464) (2.584,4.598) (2.609,4.737) (2.633,4.880) (2.658,5.029) (2.682,5.183) (2.707,5.342) (2.731,5.507) (2.755,5.678) (2.780,5.855) (2.804,6.038) (2.829,6.227) (2.853,6.424) (2.878,6.627) (2.902,6.838) (2.927,7.056) (2.951,7.282) (2.976,7.516) (3.000,7.758)};
+\draw[red,thick] plot[smooth] coordinates {(-3.000,-7.758) (-2.976,-7.516) (-2.951,-7.282) (-2.927,-7.056) (-2.902,-6.838) (-2.878,-6.627) (-2.853,-6.424) (-2.829,-6.227) (-2.804,-6.038) (-2.780,-5.855) (-2.755,-5.678) (-2.731,-5.507) (-2.707,-5.342) (-2.682,-5.183) (-2.658,-5.029) (-2.633,-4.880) (-2.609,-4.737) (-2.584,-4.598) (-2.560,-4.464) (-2.535,-4.334) (-2.511,-4.209) (-2.486,-4.088) (-2.462,-3.971) (-2.437,-3.858) (-2.413,-3.749) (-2.389,-3.643) (-2.364,-3.541) (-2.340,-3.443) (-2.315,-3.347) (-2.291,-3.255) (-2.266,-3.166) (-2.242,-3.080) (-2.217,-2.997) (-2.193,-2.917) (-2.168,-2.839) (-2.144,-2.764) (-2.119,-2.691) (-2.095,-2.621) (-2.071,-2.553) (-2.046,-2.488) (-2.022,-2.424) (-1.997,-2.363) (-1.973,-2.304) (-1.948,-2.246) (-1.924,-2.191) (-1.899,-2.138) (-1.875,-2.086) (-1.850,-2.036) (-1.826,-1.988) (-1.802,-1.941) (-1.777,-1.896) (-1.753,-1.853) (-1.728,-1.811) (-1.704,-1.771) (-1.679,-1.731) (-1.655,-1.694) (-1.630,-1.657) (-1.606,-1.622) (-1.581,-1.589) (-1.557,-1.556) (-1.532,-1.525) (-1.508,-1.495) (-1.484,-1.466) (-1.459,-1.438) (-1.435,-1.411) (-1.410,-1.386) (-1.386,-1.361) (-1.361,-1.338) (-1.337,-1.315) (-1.312,-1.294) (-1.288,-1.273) (-1.263,-1.254) (-1.239,-1.235) (-1.215,-1.218) (-1.190,-1.201) (-1.166,-1.186) (-1.141,-1.171) (-1.117,-1.157) (-1.092,-1.145) (-1.068,-1.133) (-1.043,-1.123) (-1.019,-1.113) (-0.994,-1.104) (-0.970,-1.097) (-0.946,-1.091) (-0.921,-1.085) (-0.897,-1.081) (-0.872,-1.078) (-0.848,-1.077) (-0.823,-1.077) (-0.799,-1.078) (-0.774,-1.081) (-0.750,-1.085) (-0.725,-1.091) (-0.701,-1.099) (-0.676,-1.109) (-0.652,-1.121) (-0.628,-1.135) (-0.603,-1.153) (-0.579,-1.173) (-0.554,-1.196) (-0.530,-1.224) (-0.505,-1.255) (-0.481,-1.291) (-0.456,-1.333) (-0.432,-1.382) (-0.407,-1.438) (-0.383,-1.503) (-0.358,-1.578) (-0.334,-1.667) (-0.310,-1.773) (-0.285,-1.898) (-0.261,-2.050) (-0.236,-2.236) (-0.212,-2.468) (-0.187,-2.764) (-0.163,-3.152) (-0.138,-3.683) (-0.114,-4.446) (-0.089,-5.634) (-0.065,-7.725)};
+\end{tikzpicture}
+\end{center}
+}
+\end{enumerate}
+}

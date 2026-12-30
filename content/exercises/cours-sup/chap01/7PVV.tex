@@ -1,0 +1,102 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 1.35, p. 55
+\uuid{7PVV}
+\titre{Racines cinquièmes de l'unité et construction du pentagone régulier}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Racine n-ieme}
+\theme{racines de l'unité, pentagone régulier, valeurs exactes, construction à la règle et au compas}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-complexes.e, pcsi.nombres-complexes.e, ptsi.nombres-complexes.e, mpsi-mp2i.nombres-complexes.f, pcsi.nombres-complexes.f, ptsi.nombres-complexes.f, mpsi-mp2i.nombres-complexes.h, pcsi.nombres-complexes.h, ptsi.nombres-complexes.h, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d}
+
+\contenu{
+\begin{enumerate}
+\item
+\begin{enumerate}
+\item \question{Résoudre dans $\mathbb{C}$ l'équation $z^5=1\quad(*)$.}
+\reponse{
+Les solutions dans $\mathbb{C}$ de l'équation $z^5=1$ sont les $5$ racines cinquièmes de l'unité :
+$e^{\frac{2ik\pi}{5}}$, $k\in\llbracket 0,4\rrbracket$.
+}
+\item \question{Posons $\omega=\cos\left(\frac{2\pi}{5}\right)+i\sin\left(\frac{2\pi}{5}\right)$. Montrer que l'ensemble solution de l'équation $(*)$ est : $\left\{1,\omega,\omega^2,\omega^3,\omega^4\right\}$.}
+\reponse{
+Il est clair que $\omega=\cos\left(\frac{2\pi}{5}\right)+i\sin\left(\frac{2\pi}{5}\right)=e^{\frac{2i\pi}{5}}$. Il est
+aussi clair que, pour tout $k\in\llbracket 0,4\rrbracket$, $e^{\frac{2ik\pi}{5}}=\omega^k$.
+}
+\item \question{Représenter $\left\{1,\omega,\omega^2,\omega^3,\omega^4\right\}$ dans le plan complexe.}
+\item \question{Calculer : $1+\omega+\omega^2+\omega^3+\omega^4$.}
+\reponse{
+On reconnaît une somme géométrique de raison $\omega$ donc :
+$1+\omega+\omega^2+\omega^3+\omega^4=\left(1-\omega^5\right)/(1-\omega)$ mais comme $\omega^5=1$, il vient :
+$1+\omega+\omega^2+\omega^3+\omega^4=0$.
+}
+\end{enumerate}
+
+\item \texte{On pose $\alpha=\omega+\omega^4$ et $\beta=\omega^2+\omega^3$.}
+\begin{enumerate}
+\item \question{Déduire de 1.d que $\alpha$ et $\beta$ sont solutions de $Z^2+Z-1=0\quad(**)$.}
+\reponse{
+On a : $\omega=e^{\frac{2i\pi}{5}}$ et $\omega^4=e^{\frac{8i\pi}{5}}=e^{-\frac{2i\pi}{5}}$. Il est alors clair que
+$\overline{\omega}=\omega^4$. De même, $\omega^2=e^{\frac{4i\pi}{5}}$ et
+$\omega^3=e^{\frac{6i\pi}{5}}=e^{\frac{-4i\pi}{5}}=\overline{\omega^2}$.
+
+On a
+\[
+\begin{aligned}
+\alpha^2+\alpha-1 & =\left(\omega+\omega^4\right)^2+\left(\omega+\omega^4\right)-1=\omega^2+2\omega^5+\omega^8+\omega+\omega^4-1\\
+& =\omega^2+2+\omega^3+\omega+\omega^4-1=1+\omega+\omega^2+\omega^3+\omega^4=0.
+\end{aligned}
+\]
+Donc $\alpha$ est solution de $Z^2+Z-1=0$. On fait de même pour $\beta$.
+}
+\item \question{Exprimer alors $\alpha$ en fonction de $\cos\left(\frac{2\pi}{5}\right)$ et $\beta$ en fonction de $\cos\left(\frac{4\pi}{5}\right)$}
+\reponse{
+On a $\alpha=\omega+\omega^4=\omega+\overline{\omega}=2\cos\frac{2\pi}{5}$ et
+$\beta=\omega^2+\omega^3=\omega^2+\overline{\omega^2}=2\cos\left(\frac{4\pi}{5}\right)$
+}
+\end{enumerate}
+
+\item \question{Résoudre l'équation $(**)$ et en déduire une valeur exacte de $\cos\left(\frac{2\pi}{5}\right)$.}
+\reponse{
+Les racines de $Z^2+Z-1$ sont $\left(-1-\sqrt{5}\right)/2$ et $\left(-1+\sqrt{5}\right)/2$. Comme
+$\frac{2\pi}{5}\in\left]0,\pi/2\right[$ et que $\frac{4\pi}{5}\in\left]\pi/2,\pi\right[$, il vient :
+$\cos\frac{2\pi}{5}=\left(-1+\sqrt{5}\right)/4$ et $\cos\frac{4\pi}{5}=\left(-1-\sqrt{5}\right)/4$.
+}
+
+\item \texte{On désigne par $A_0$, $A_1$, $A_2$, $A_3$ et $A_4$ les points d'affixes respectives $1$, $\omega$, $\omega^2$, $\omega^3$ et $\omega^4$.}
+\begin{enumerate}
+\item \question{Par quelle transformation simple passe-t-on de $A_0$ à $A_1$ ? puis de $A_1$ à $A_2$ ? Généraliser ce résultat.}
+\reponse{On passe de $A_0$ à $A_1$, puis de $A_1$ à $A_2$, puis de $A_i$ à $A_{i+1}$ par une rotation de centre $O$ et d'angle $2\pi/5$.}
+\item \question{Quelle est l'abscisse du point $H$ intersection de la droite $(A_1A_4)$ avec l'axe des abscisses ?}
+\reponse{
+L'abscisse du point $H$ intersection de la droite $(A_1A_4)$ est l'abscisse de $A_1$ qui vaut
+$\cos\frac{2\pi}{5}=\left(-1+\sqrt{5}\right)/4$.
+}
+\end{enumerate}
+
+\item \texte{Soit $\mathscr{C}$ le cercle de centre $\Omega$ d'affixe $-\frac{1}{2}$ et passant par le point $B$ d'affixe $i$. On désigne par $M$ et $N$ les points où $\mathscr{C}$ rencontre l'axe des abscisses, $M$ ayant une abscisse positive.}
+\begin{enumerate}
+\item \question{Prouver que $M$ a pour affixe $\alpha$ et que $N$ a pour abscisse $\beta$.}
+\reponse{
+Par application du théorème de Pythagore dans le triangle $\Omega OB$, on obtient que le rayon du cercle est
+$\sqrt{5}/2$. Donc l'affixe de $M$ est $-1/2+\sqrt{5}/2=\alpha$ et l'affixe de $N$ est $-1/2-\sqrt{5}/2=\beta$
+}
+\item \question{Prouver que $H$ est le milieu de $[OM]$.}
+\reponse{
+L'affixe du milieu de $[OM]$ est $(0+\alpha)/2=\left(-1+\sqrt{5}\right)/4$ ce qui correspond à l'affixe de $H$.
+}
+\item \question{Déduire de ce qui précède la construction à la règle et au compas d'un pentagone dont on connaît le centre $O$ et un sommet $A_0$. Effectuer cette construction en se plaçant dans un repère orthonormal direct $\left(O,\overrightarrow{i},\overrightarrow{j}\right)$ avec $\overrightarrow{i}=\overrightarrow{OA_0}$.}
+\reponse{
+Pour construire un pentagone régulier à la règle et au compas, on commence par tracer le cercle unité $\mathscr{C}_0$ de
+centre $O$ et passant par $A_0$. On place ensuite le point $B$ d'affixe $i$ et le point $\Omega$ d'affixe $-1/2$. On
+trace le cercle $\mathscr{C}$ de centre $\Omega$ passant par $B$ ce qui nous permet de construire les points $M$ et $N$. On
+lève les perpendiculaires à l'axe des abscisses passant par les milieux de $[OM]$ et $[ON]$. Ces perpendiculaires intersectent le cercle unité
+en les points $A_1$, $A_2$, $A_3$ et $A_4$.
+}
+\end{enumerate}
+\end{enumerate}
+}

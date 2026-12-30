@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 26.16, p. 1039
+\uuid{A0AR}
+\titre{Déterminant d'une matrice antitriangulaire}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{déterminant, matrice triangulaire, échange de colonnes, signe}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b}
+
+\contenu{
+\question{On considère une matrice $A=(a_{ij})\in\mathcal{M}_n(\mathbb{R})$ telle que
+\[
+\forall(i,j)\in\llbracket1,n\rrbracket^2,\ i+j>n+1\Longrightarrow a_{ij}=0
+\]
+Calculer $\det(A)$. Si on suppose de plus que $a_{ij}>0$ lorsque $i+j\leqslant n+1$, déterminer le signe de $\det(A)$.}
+\reponse{
+Étudions deux cas :
+\begin{enumerate}
+\item $n$ pair : $n=2p$. En effectuant les échanges de colonnes $C_1\leftrightarrow C_n$, …, $C_p\leftrightarrow C_{p+1}$, on trouve une matrice triangulaire supérieure et le déterminant vaut
+\[
+(-1)^pa_{1,n}a_{2,n-1}\dots a_{n,1}
+\]
+\item $n$ impair : $n=2p+1$. En effectuant les échanges de colonnes $C_1\leftrightarrow C_n$, …, $C_p\leftrightarrow C_{p+2}$ on trouve également que $\det(A)=(-1)^pa_{1,n}\dots a_{n,1}$.
+\end{enumerate}
+Le signe de $\det(A)$ dépend de $n$ modulo $4$ (parité de $p$) : $\det(A)>0$ si $n\equiv0$ ou $1\ [4]$, et $\det(A)<0$ si $n\equiv2$ ou $3\ [4]$.
+}
+}

@@ -1,0 +1,48 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.7, p. 483
+\uuid{o4Cm}
+\titre{Continuité, dérivabilité et prolongement (1)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Calculs}
+\theme{dérivabilité, prolongement par continuité, taux d'accroissement}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a}
+
+\contenu{
+\texte{
+Pour chacune des fonctions $f$ suivantes : déterminer son domaine de définition $D_f$, prouver que $f$ est continue sur $D_f$, déterminer sur quel domaine $f$ est dérivable, prolonger
+$f$ par continuité là où c'est possible et vérifier si ce prolongement est dérivable.
+}
+\begin{enumerate}
+\item \question{$f:x\longmapsto x\sin\left(\dfrac{1}{x}\right)$}
+\reponse{
+$f$ est définie et continue sur $\mathbb{R}^*$ comme produit et composée de fonctions continues. En appliquant le théorème des gendarmes, on montre que $f(x)\xrightarrow[x\to0]{}0$. On prolonge alors
+$f$ par continuité en $0$ en posant : $f(0)=0$. Par opérations sur les fonctions dérivables, $f$ est dérivable sur $\mathbb{R}^*$. Reste à étudier la dérivabilité en $0$. Pour tout
+$x\in\mathbb{R}^*$, $\Delta(x)=\dfrac{f(x)-f(0)}{x-0}=\sin\dfrac{1}{x}$ qui diverge quand $x$ tend vers $0$. $f$ n'est donc pas dérivable en $0$.
+}
+
+\item \question{$f:x\longmapsto x^2\sin\left(\dfrac{1}{x}\right)$}
+\reponse{
+On montre comme précédemment que $f$ est définie, continue et dérivable sur $\mathbb{R}^*$. On montre aussi qu'on peut là encore prolonger $f$ par continuité en $0$ en posant $f(0)=0$. Pour
+ce qui concerne la dérivabilité en $0$ on a, pour tout $x\in\mathbb{R}^*$, $\Delta(x)=\dfrac{f(x)-f(0)}{x-0}=x\sin\dfrac{1}{x}\xrightarrow[x\to0]{}0$ donc $f$ est dérivable en $0$ et $f'(0)=0$.
+}
+
+\item \question{$f:x\longmapsto\left(x^2-1\right)\arcsin\left(x^2\right)$}
+\reponse{
+$f$ est définie et continue sur $[-1,1]$. Par opérations sur les fonctions dérivables, $f$ est dérivable sur $\left]-1,1\right[$. En $x=1$,
+$\Delta(x)=\dfrac{f(x)-f(1)}{x-1}=\dfrac{\left(x^2-1\right)\arcsin\left(x^2\right)}{x-1}=(x+1)\arcsin\left(x^2\right)\xrightarrow[x\to1^-]{}\pi$. $f$ est donc dérivable en $x=1$ et $f'(1)=\pi$. On
+fait de même en $-1$ (ou l'on remarque que $f$ est paire) : $f'(-1)=-\pi$.
+}
+
+\item \question{$f:x\longmapsto|x|\operatorname{argth} x$}
+\reponse{
+$f$ est définie et continue sur $\left]-1,1\right[$. $f$ n'est pas prolongeable par continuité en $\pm1$. $f$ est dérivable sur $\left]-1,0\right[\cup\left]0,1\right[$ comme produit de
+fonctions dérivables sur ces intervalles. En $x=0$, $\Delta(x)=\dfrac{f(x)-f(0)}{x-0}=\dfrac{|x|\operatorname{argth} x}{x}\underset{x\to0}{\sim}|x|\xrightarrow[x\to0]{}0$ donc $f$ est dérivable aussi en $0$ et $f'(0)=0$.
+}
+\end{enumerate}
+}

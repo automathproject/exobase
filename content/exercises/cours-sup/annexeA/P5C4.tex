@@ -1,0 +1,52 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice A1.2, p. 1108
+\uuid{P5C4}
+\titre{Différence symétrique}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Ensemble}
+\theme{ensembles, différence symétrique, double inclusion, contre-exemple}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.b, pcsi.raisonnement-vocabulaire-ensembliste.b, ptsi.raisonnement-vocabulaire-ensembliste.b}
+
+\contenu{
+\texte{Soient $A$ et $B$ deux ensembles. On définit leur \emph{différence symétrique} par :
+\[
+A\triangle B=(A\cup B)\setminus(A\cap B)
+\]
+}
+\begin{enumerate}
+\item \question{Comparer les ensembles $A\triangle(B\cup C)$ et $(A\triangle B)\cup(A\triangle C)$.}
+\reponse{
+Montrons que $A\triangle(B\cup C)\subset(A\triangle B)\cup(A\triangle C)$. Soit $x\in A\triangle(B\cup C)$ : par définition de la différence symétrique, $x\in A\cup(B\cup C)$ et $x\notin A\cap(B\cup C)$. Puisque $x\in A\cup B\cup C$, étudions trois cas :
+\begin{itemize}
+\item si $x\in A$ : puisque $x\notin B\cup C$, $x\notin B$, donc $x\in A\triangle B$.
+\item si $x\in B$ : $x\notin A$ d'où $x\in A\triangle B$.
+\item si $x\in C$ : $x\notin A$ d'où $x\in A\triangle C$.
+\end{itemize}
+Dans les trois cas, on obtient que $x\in(A\triangle B)\cup(A\triangle C)$.
+
+Montrons qu'en général, l'inclusion réciproque est fausse. Il suffit pour cela d'exhiber un contre-exemple. Considérons quatre entiers distincts $a,b,c,d$ et posons $A=\{a,b\}$, $B=\{b,c\}$ et $C=\{d\}$. On calcule $A\triangle(B\cup C)=A\triangle\{b,c,d\}=\{a,c,d\}$ alors que $(A\triangle B)\cup(A\triangle C)=\{a,c\}\cup\{a,b,d\}=\{a,b,c,d\}$.
+}
+\item \question{Soient $A,B,C\subset E$ trois parties d'un ensemble $E$. Montrer que
+\[
+\underset{(i)}{(A\triangle B=A\triangle C)}\Longleftrightarrow\underset{(ii)}{(B=C)}
+\]
+}
+\reponse{
+Pour montrer une équivalence, on montre deux implications.
+
+$(ii)\Longrightarrow(i)$ est évidente.
+
+$(i)\Longrightarrow(ii)$ : supposons $(i)$ vraie et montrons que $(ii)$ est vraie (raisonnement direct). Montrons que $B\subset C$. Soit $b\in B$, étudions deux cas complémentaires :
+\begin{itemize}
+\item si $b\in A$, alors $b\notin A\triangle B$ donc d'après $(i)$, $b\notin A\triangle C$ et donc $b\in C$.
+\item si $b\notin A$, alors $b\in A\triangle B=A\triangle C$ d'où $b\in C$.
+\end{itemize}
+Montrons que $C\subset B$ : la preuve est similaire.
+}
+\end{enumerate}
+}

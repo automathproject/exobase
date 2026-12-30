@@ -1,0 +1,46 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 17.23, p. 681
+\uuid{TcRY}
+\titre{Dérivées partielles en coordonnées polaires}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonction de plusieurs variables}
+\sousChapitre{Différentielle de fonctions composées}
+\theme{coordonnées polaires, dérivées partielles, fonction composée}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.fonctions-deux-variables.c, pcsi.fonctions-deux-variables.c, ptsi.fonctions-deux-variables.c}
+
+\contenu{
+\texte{Soient $f:\mathbb{R}^2\to\mathbb{R}$ une fonction de classe $\mathcal{C}^1$ et
+\[
+g:\left\{\begin{array}{ccc}\mathbb{R}^2 & \longrightarrow & \mathbb{R}\\ (\rho,\theta) & \longmapsto & f(\rho\cos\theta,\rho\sin\theta)\end{array}\right.
+\]
+}
+\begin{enumerate}
+\item \question{Prouver que $g$ est de classe $\mathcal{C}^1$.}
+\reponse{
+$g$ est de classe $\mathcal{C}^1$ comme composée de fonctions de classe $\mathcal{C}^1$.
+}
+
+\item \question{Exprimer les dérivées partielles de $g$ en fonction de celles de $f$.}
+\reponse{
+\[
+\begin{cases}\dfrac{\partial g}{\partial \rho}(\rho,\theta)=\cos\theta\,\dfrac{\partial f}{\partial x}(\rho\cos\theta,\rho\sin\theta)+\sin\theta\,\dfrac{\partial f}{\partial y}(\rho\cos\theta,\rho\sin\theta)\\[3mm]\dfrac{\partial g}{\partial \theta}(\rho,\theta)=-\rho\sin\theta\,\dfrac{\partial f}{\partial x}(\rho\cos\theta,\rho\sin\theta)+\rho\cos\theta\,\dfrac{\partial f}{\partial y}(\rho\cos\theta,\rho\sin\theta)\end{cases}
+\]
+}
+
+\item \question{Exprimer, pour $\rho\neq0$, les dérivées partielles de $f$ en fonction de celles de $g$.}
+\reponse{
+Par combinaison : on multiplie la première égalité par $\cos\theta$ et la seconde par $-\dfrac{1}{\rho}\sin\theta$. En additionnant on obtient
+\[
+\dfrac{\partial f}{\partial x}(\rho\cos\theta,\rho\sin\theta)=\cos\theta\,\dfrac{\partial g}{\partial \rho}(\rho,\theta)-\frac{1}{\rho}\sin\theta\,\dfrac{\partial g}{\partial \theta}(\rho,\theta).
+\]
+De même,
+\[
+\dfrac{\partial f}{\partial y}(\rho\cos\theta,\rho\sin\theta)=\sin\theta\,\dfrac{\partial g}{\partial \rho}(\rho,\theta)+\frac{1}{\rho}\cos\theta\,\dfrac{\partial g}{\partial \theta}(\rho,\theta).
+\]
+}
+\end{enumerate}
+}

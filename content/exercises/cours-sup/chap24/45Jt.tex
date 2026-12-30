@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.78, p. 921
+\uuid{45Jt}
+\titre{Endomorphisme de rang 1}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, rang, automorphisme, polynôme annulateur}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.applications-lineaires.c, mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.c, pcsi.applications-lineaires.d, ptsi.applications-lineaires.c, ptsi.applications-lineaires.d, mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b}
+
+\contenu{
+\texte{Soit $E$ un $\mathbb{K}$-espace vectoriel de dimension finie et soit $f\in\mathcal{L}(E)$ un endomorphisme de rang $1$.}
+\begin{enumerate}
+\item \question{Montrer qu'il existe un scalaire $\lambda\in\mathbb{K}$ tel que $f^2=\lambda f$.}
+\reponse{
+Comme $\operatorname{rg} f=1$, il existe un vecteur $e_1\in E$ tel que $\operatorname{Im} f=\operatorname{Vect}(e_1)$. On complète le vecteur $e_1$ en une base de $E$ $(e_1,\dots,e_n)$. Comme $\operatorname{Im} f=\operatorname{Vect}(e_1)$, pour tout $i\in\llbracket1,n\rrbracket$, il existe $\lambda_i\in\mathbb{K}$ tel que $f(e_i)=\lambda_ie_1$. Donc $f^2(e_i)=f(\lambda_ie_1)=\lambda_i\lambda_1e_1=\lambda_1f(e_i)$. Si $x\in E$ alors il existe $\alpha_1,\dots,\alpha_n\in\mathbb{K}$ tels que $x=\displaystyle\sum_{i=1}^n\alpha_ie_i$ et
+\[
+f^2(x)=\sum_{i=1}^n\alpha_if^2(e_i)=\lambda_1\sum_{i=1}^n\alpha_if(e_i)=\lambda_1f(x).
+\]
+Posons alors $\lambda=\lambda_1$. On a bien $f^2(x)=\lambda f(x)$ pour tout $x\in E$.
+}
+\item \question{À quelle condition sur le scalaire $\lambda$, $(\mathrm{id}-f)$ est-il inversible ? Calculer alors $(\mathrm{id}-f)^{-1}$.}
+\reponse{
+Remarquons que $(f-\mathrm{id})\circ(f+(1-\lambda)\,\mathrm{id})=(\lambda-1)\,\mathrm{id}$. Si $\lambda\neq1$, $\mathrm{id}-f$ est donc inversible et
+\[
+\boxed{(\mathrm{id}-f)^{-1}=\frac{1}{1-\lambda}\left(f+(1-\lambda)\,\mathrm{id}\right)}
+\]
+Si $\lambda=1$, alors $(f-\mathrm{id})\circ f=0$ avec $f\neq0$, donc $f-\mathrm{id}$ n'est pas injectif. La condition nécessaire et suffisante pour que $\mathrm{id}-f$ soit inversible est donc $\lambda\neq1$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,75 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 7.17, p. 300
+\uuid{W1yK}
+\titre{Construction de coniques d'équation polaire donnée}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Conique}
+\sousChapitre{Conique}
+\theme{conique, équation polaire, excentricité, foyer, directrice}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{pt.courbes-implicites-plan.b}
+
+\contenu{
+\texte{Construire les coniques d'équation polaire :}
+\begin{enumerate}
+\item \question{$r=\dfrac{5}{1+\frac{3}{2}\cos\theta}$}
+\reponse{
+On identifie avec la formule $r=\dfrac{p}{1+e\cos\theta}$ et on reconnaît une hyperbole d'excentricité $e=\frac{3}{2}$, de foyer $O$, d'axe focal l'axe des abscisses et de directrice d'équation polaire $r=\dfrac{5}{\frac{3}{2}\cos\theta}$. Cette droite est donc perpendiculaire à l'axe des abscisses et se trouve à une distance $\frac{10}{3}$ de $O$.
+
+Les deux sommets de l'hyperbole sont sur l'axe focal et sont donnés par $\theta=0$ et $\theta=\pi$. On obtient $r=\dfrac{5}{1+\frac{3}{2}}=2$ et $r=\dfrac{5}{1-\frac{3}{2}}=-10$. Les coordonnées cartésiennes des deux sommets sont donc $(2,0)$ et $(10,0)$. Le centre de l'hyperbole est le milieu du segment formé par les sommets : c'est le point de coordonnées $(6,0)$.
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=0.55]
+\draw[->] (-1.5,0) -- (12.5,0);
+\draw[->] (0,-4.6) -- (0,4.6);
+\foreach \k in {1,2,4,5,6,7,8,9,10,11} {\draw (\k,0) +(0,3pt) -- +(0,-3pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-4,-3,-2,-1,1,2,3,4} {\draw (0,\k) +(3pt,0) -- +(-3pt,0) node[left] {\footnotesize $\k$};}
+\node[above left] at (0,0) {\footnotesize $O$};
+\draw[blue,thick] (3.333,-4.6) -- (3.333,4.6);
+\draw[red,thick,domain=-4.5:4.5,samples=80,smooth] plot ({6-4*sqrt(1+\x*\x/20)},{\x});
+\draw[red,thick,domain=-4.5:4.5,samples=80,smooth] plot ({6+4*sqrt(1+\x*\x/20)},{\x});
+\end{tikzpicture}
+\end{center}
+}
+\item \question{$r=\dfrac{4}{2\sqrt{2}+\cos\theta+\sin\theta}$}
+\reponse{
+On a
+\[
+2\sqrt{2}+\cos\theta+\sin\theta=\sqrt{2}\left(2+\frac{\sqrt{2}}{2}\cos\theta+\frac{\sqrt{2}}{2}\sin\theta\right)=2\sqrt{2}\left(1+\frac{1}{2}\cos\left(\theta-\frac{\pi}{4}\right)\right)
+\]
+donc l'équation s'écrit aussi $r=\dfrac{\sqrt{2}}{1+\frac{1}{2}\cos\left(\theta-\frac{\pi}{4}\right)}$. On reconnaît une ellipse d'excentricité $e=\frac{1}{2}$, de foyer $O$, de directrice la droite d'équation polaire $r=\dfrac{2\sqrt{2}}{\cos\left(\theta-\frac{\pi}{4}\right)}$. Cette droite est à une distance $2\sqrt{2}$ de $O$. L'axe focal est la droite perpendiculaire à la directrice et qui passe par le foyer : c'est donc la première bissectrice.
+
+Les sommets de l'axe focal sont donnés par $\theta=\frac{\pi}{4}$ ($r=\frac{2\sqrt{2}}{3}$) et $\theta=\frac{5\pi}{4}$ ($r=2\sqrt{2}$) : ce sont les points $\left(\frac{2}{3},\frac{2}{3}\right)$ et $(-2,-2)$. Le centre est $\left(-\frac{2}{3},-\frac{2}{3}\right)$.
+\begin{center}
+\begin{tikzpicture}[>=latex]
+\draw[->] (-3,0) -- (3.2,0);
+\draw[->] (0,-3) -- (0,3.2);
+\foreach \k in {-2,-1,1,2} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-2,-1,1,2} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\node[above left] at (0,0) {\footnotesize $O$};
+\draw (-2.8,-2.8) -- (2.6,2.6);
+\draw[blue,thick] (0.8,3.2) -- (3.2,0.8);
+\draw[red,thick,domain=0:360,samples=120,smooth] plot ({4*cos(\x)/(2.8284+cos(\x)+sin(\x))},{4*sin(\x)/(2.8284+cos(\x)+sin(\x))});
+\end{tikzpicture}
+\end{center}
+}
+\item \question{$r=\dfrac{1}{1+\sin\theta}$}
+\reponse{
+L'équation s'écrit aussi $r=\dfrac{1}{1+\cos\left(\theta-\frac{\pi}{2}\right)}$ et on reconnaît une conique d'excentricité $e=1$, c'est-à-dire une parabole. Son foyer est en $O$, sa directrice admet comme équation polaire $r=\dfrac{1}{\cos\left(\theta-\frac{\pi}{2}\right)}$. Cette droite est parallèle à l'axe des abscisses et passe par le point de coordonnées cartésiennes $(0,1)$. L'axe focal est donc l'axe des ordonnées et le sommet de la parabole a pour coordonnées $\left(0,\frac{1}{2}\right)$.
+\begin{center}
+\begin{tikzpicture}[>=latex]
+\draw[->] (-3,0) -- (3.2,0);
+\draw[->] (0,-3.6) -- (0,1.8);
+\foreach \k in {-2,-1,1,2} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-3,-2,-1} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\node[below left] at (0,0) {\footnotesize $O$};
+\draw[blue,thick] (-3,1) -- (3,1);
+\draw[red,thick,domain=-2.7:2.7,samples=80,smooth] plot ({\x},{(1-\x*\x)/2});
+\end{tikzpicture}
+\end{center}
+}
+\end{enumerate}
+}

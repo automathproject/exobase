@@ -1,0 +1,46 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.55, p. 502
+\uuid{e7Sp}
+\titre{Écart entre la moyenne des valeurs et la valeur au milieu}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Théorème de Rolle et accroissements finis}
+\theme{théorème de Rolle, théorème des accroissements finis, dérivée seconde, fonction auxiliaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c}
+
+\contenu{
+\question{
+Soit une fonction $f$ de classe $\mathcal{C}^2$ sur le segment $[a,b]$ avec $a<b$. Montrer qu'il existe un réel $c\in\left]a,b\right[$ tel que
+\[
+\frac{f(a)+f(b)}{2}=f\left(\frac{a+b}{2}\right)+\frac{(b-a)^2}{8}f''(c).
+\]
+}
+\reponse{
+Définissons la fonction auxiliaire suivante :
+\[
+\varphi:\left\{\begin{array}{ccc}[a,b] & \longrightarrow & \mathbb{R}\\ t & \longmapsto & \frac{f(t)+f(a)}{2}-f\left(\frac{a+t}{2}\right)-\frac{(t-a)^2}{8}K\end{array}\right.
+\]
+où $K$ est une constante choisie telle que $\varphi(b)=0$ (c'est possible car $a<b$). Puisque la fonction $\varphi$ est continue sur $[a,b]$, dérivable sur $\left]a,b\right[$, et que
+$\varphi(a)=\varphi(b)=0$, d'après le théorème de Rolle, il existe $c_1\in\left]a,b\right[$ tel que $\varphi'(c_1)=0$. On a donc
+\[
+\frac{f'(c_1)}{2}-\frac{1}{2}f'\left(\frac{a+c_1}{2}\right)=K\frac{c_1-a}{4}.
+\]
+Appliquons ensuite le théorème des accroissements finis à $f'$ entre les points $\dfrac{a+c_1}{2}$ et $c_1$. Comme la fonction $f'$ est continue sur $\left[(a+c_1)/2,c_1\right]$ et dérivable
+sur $\left](a+c_1)/2,c_1\right[$, il existe un réel $c\in\left](a+c_1)/2,c_1\right[$ tel que
+\[
+f'(c_1)-f'\left(\frac{a+c_1}{2}\right)=\left(c_1-\frac{a+c_1}{2}\right)f''(c).
+\]
+On trouve donc que
+\[
+\frac{c_1-a}{4}f''(c)=\frac{K(c_1-a)}{4}
+\]
+et donc que $K=f''(c)$. Puisque la constante $K$ a été choisie pour que $\varphi(b)=0$, on trouve donc que
+\[
+0=\varphi(b)=\frac{f(b)+f(a)}{2}-f\left(\frac{a+b}{2}\right)-\frac{(b-a)^2}{8}f''(c).
+\]
+}
+}

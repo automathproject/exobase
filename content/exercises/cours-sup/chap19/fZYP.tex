@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 19.44, p. 730
+\uuid{fZYP}
+\titre{Le graphe d'un morphisme est un sous-groupe}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Morphisme, isomorphisme}
+\theme{morphisme de groupes, sous-groupe, groupe produit}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\texte{On considère deux groupes $G$ et $G'$ et une application $\varphi:G\to G'$. On définit l'ensemble
+\[
+H=\left\{\left(x,\varphi(x)\right)\mid x\in G\right\}
+\]
+}
+\question{Montrer que $\varphi$ est un morphisme si et seulement si $H$ est un sous-groupe de $G\times G'$.}
+\reponse{
+\begin{itemize}
+\item Supposons que $\varphi$ est un morphisme. On sait que $\varphi(e)=e'$. Donc $\left(e,e'\right)=\left(e,\varphi(e)\right)\in H$. Soient deux éléments $X$, $Y$ de $H$. Il existe $(x,y)\in G^2$ tels que $X=\left(x,\varphi(x)\right)$ et $Y=\left(y,\varphi(y)\right)$. Alors
+\[
+XY^{-1}=\left(x,\varphi(x)\right)\left(y,\varphi(y)\right)^{-1}=\left(xy^{-1},\varphi(x)\varphi(y)^{-1}\right)=\left(xy^{-1},\varphi\left(xy^{-1}\right)\right)\in H
+\]
+On a utilisé la propriété d'un morphisme, $\varphi\left(y^{-1}\right)=\varphi(y)^{-1}$.
+\item Réciproquement, supposons que $H$ est un sous-groupe de $G\times G'$. Soient $(x,y)\in G^2$, montrons que $\varphi(xy)=\varphi(x)\varphi(y)$. Puisque $\left(x,\varphi(x)\right)\in H$ et que $\left(y,\varphi(y)\right)\in H$, comme $H$ est un sous-groupe de $G\times G'$, $\left(x,\varphi(x)\right)\left(y,\varphi(y)\right)=\left(xy,\varphi(x)\varphi(y)\right)\in H$. Mais alors, par définition de $H$, il existe $z\in G$ tel que $xy=z$ et $\varphi(z)=\varphi(x)\varphi(y)$. Cela donne $\varphi(xy)=\varphi(z)=\varphi(x)\varphi(y)$.
+\end{itemize}
+}
+}

@@ -1,0 +1,58 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.66, p. 395
+\uuid{ARcO}
+\titre{Limites à l'aide d'équivalents (1)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Suites équivalentes, suites négligeables}
+\theme{équivalent, croissances comparées, limite de suite}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c}
+
+\contenu{
+\texte{Utiliser des équivalents ou des croissances comparées pour étudier la convergence des suites suivantes.}
+\begin{enumerate}
+\item \question{$u_n=\dfrac{5^n-n^4}{n!}$}
+\reponse{Comme $5^n=\underset{n\to+\infty}{o}(n!)$ et $n^4=\underset{n\to+\infty}{o}(n!)$, on a : $u_n\xrightarrow[n\to+\infty]{}\boxed{0}$.}
+
+\item \question{$u_n=n\sin\ln\left(1+\dfrac{1}{n}\right)$}
+\reponse{
+$\ln\left(1+\dfrac{1}{n}\right)\underset{n\to+\infty}{\sim}\dfrac{1}{n}$ et donc : $\ln\left(1+\dfrac{1}{n}\right)\xrightarrow[n\to+\infty]{}0$, ce qui permet d'écrire :
+$u_n=n\sin\ln\left(1+\dfrac{1}{n}\right)\underset{n\to+\infty}{\sim}n\ln\left(1+\dfrac{1}{n}\right)\underset{n\to+\infty}{\sim}\dfrac{n}{n}=1$ et $u_n\xrightarrow[n\to+\infty]{}\boxed{1}$.
+}
+
+\item \question{$u_n=\left(e^{1/n}\right)^{n\ln\left(\cos(1/n)\right)}$}
+\reponse{$u_n=\left(e^{1/n}\right)^{n\ln\left(\cos(1/n)\right)}=e^{\ln\left(\cos(1/n)\right)}=\cos(1/n)\xrightarrow[n\to+\infty]{}\boxed{1}$.}
+
+\item \question{$u_n=n^{\frac{1}{\ln n}}$}
+\reponse{$u_n=n^{\frac{1}{\ln n}}=e^{\frac{\ln n}{\ln n}}=e$ : la suite est constante et $u_n\xrightarrow[n\to+\infty]{}\boxed{e}$.}
+
+\item \question{$u_n=n\left(\sqrt{1+\sin(1/n)}-\cos(1/n)\right)$}
+\reponse{
+Écrivons
+\[
+u_n=n(a_n+b_n)
+\]
+avec
+\[
+a_n=\sqrt{1+\sin(1/n)}-1\underset{n\to+\infty}{\sim}\frac{1}{2n}
+\]
+et
+\[
+b_n=1-\cos(1/n)\underset{n\to+\infty}{\sim}\frac{1}{2n^2}
+\]
+Donc $b_n=\underset{n\to+\infty}{o}(a_n)$ et $a_n+b_n\underset{n\to+\infty}{\sim}a_n\underset{n\to+\infty}{\sim}\dfrac{1}{2n}$. Par conséquent $\boxed{u_n\underset{n\to+\infty}{\sim}\dfrac{1}{2}}$ et donc $u_n\xrightarrow[n\to+\infty]{}\dfrac{1}{2}$.
+}
+
+\item \question{$u_n=n^{2\frac{\sin n}{n}}$}
+\reponse{
+$u_n=n^{2\frac{\sin n}{n}}=e^{2\frac{\sin n}{n}\ln n}$ mais pour tout $n>0$, $-\dfrac{\ln n}{n}\leqslant\sin n\,\dfrac{\ln n}{n}\leqslant\dfrac{\ln n}{n}$ (car $\sin$ est à
+image dans $[-1,1]$ et que $\ln n/n\geqslant0$ si $n\geqslant1$) et $\dfrac{\ln n}{n}\xrightarrow[n\to+\infty]{}0$ car $\ln n=\underset{n\to+\infty}{o}(n)$. Donc par application du théorème des gendarmes,
+$\sin n\,\dfrac{\ln n}{n}\xrightarrow[n\to+\infty]{}0$. Par composition, $u_n\xrightarrow[n\to+\infty]{}e^0=\boxed{1}$.
+}
+\end{enumerate}
+}

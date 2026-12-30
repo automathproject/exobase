@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 28.19, p. 1143
+\uuid{cm5m}
+\titre{Groupe des isométries du tétraèdre régulier}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Géométrie affine euclidienne}
+\sousChapitre{Géométrie affine euclidienne de l'espace}
+\theme{tétraèdre régulier, groupe symétrique, isométrie affine, groupe alterné}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+
+\contenu{
+\texte{On considère $T$ un tétraèdre régulier, c'est-à-dire quatre points $(M_i)_{1\leqslant i\leqslant4}$ d'un espace affine euclidien $E$ de dimension $3$, vérifiant, pour $i\neq j$, $M_iM_j=a$, $a$ étant un réel strictement positif fixé. On appelle $\mathcal{T}$ l'ensemble des isomorphismes affines $f$ qui conservent $T$ dans le sens suivant : $f(T)=T$.}
+\begin{enumerate}
+\item \question{Démontrer que $\mathcal{T}$ est un sous-groupe du groupe des isomorphismes affines de $E$.}
+\reponse{Il est clair que $\operatorname{id}_E$ est un isomorphisme affine de $E$ qui conserve $T$. La composée de deux isomorphismes affines de $E$ qui conservent $T$ est un isomorphisme affine de $E$ et il conserve $T$. Soit $f\in\mathcal{T}$. L'isomorphisme affine $f$ est inversible et $f^{-1}(T)=f^{-1}(f(T))=T$.}
+\item \question{Démontrer que pour tout $\sigma\in\mathfrak{S}_4$, il existe un unique $f_\sigma\in\mathcal{T}$ tel que, pour tout $i\in\llbracket1,4\rrbracket$, $f_\sigma(M_i)=M_{\sigma(i)}$. Démontrer que $\Phi:\left\{\begin{array}{ccc}\mathfrak{S}_4&\longrightarrow&\mathcal{T}\\\sigma&\longmapsto&f_\sigma\end{array}\right.$ est un isomorphisme de groupes.}
+\reponse{
+Existence et unicité : $T$ est un repère affine de $E$ et une application affine est entièrement déterminée par ses images des points d'un repère affine. De plus, comme l'image de ce repère est encore un repère affine, l'application obtenue est un isomorphisme affine, et il conserve $T$. De ce fait, $\Phi$ est bien définie.
+
+De plus, $\Phi$ est une surjection. En effet, si $f\in\mathcal{T}$, alors la (double) restriction de $f$ à $T$ est une bijection de $T$ et définit donc une permutation $\sigma$ sur les indices des points de $T$.
+
+Enfin, $\Phi$ est une injection : si $f_\sigma=f_\tau$, alors $M_{\sigma(i)}=M_{\tau(i)}$ pour tout $i$, donc $\sigma=\tau$.
+
+Reste à voir que $\Phi$ est un morphisme. On se donne $\sigma$ et $\tau$ deux éléments de $\mathfrak{S}_4$. Il s'agit de démontrer que $\Phi(\sigma\circ\tau)=\Phi(\sigma)\circ\Phi(\tau)$, c'est-à-dire que $f_{\sigma\circ\tau}=f_\sigma\circ f_\tau$. Or ces deux applications affines coïncident sur le repère affine $T$ puisque $f_\sigma\circ f_\tau(M_i)=f_\sigma\left(M_{\tau(i)}\right)=M_{\sigma\circ\tau(i)}=f_{\sigma\circ\tau}(M_i)$. On a donc l'égalité sur $E$ tout entier.
+}
+\item \question{Démontrer que tous les éléments de $\mathcal{T}$ sont des isométries affines.}
+\reponse{
+Jusqu'ici, on ne s'était pas servi du fait que $T$ est un tétraèdre régulier. On avait simplement utilisé le fait que $T$ est un repère affine.
+
+Si $\sigma$ est la transposition $(i\ j)$, alors $f_\sigma$ est la symétrie orthogonale par rapport au plan médiateur de $[M_iM_j]$ : cette symétrie échange $M_i$ et $M_j$, et les deux autres sommets, équidistants de $M_i$ et $M_j$, sont dans ce plan.
+
+Maintenant, les transpositions engendrent $\mathfrak{S}_4$. Si $\sigma$ est le produit de transpositions $\sigma=\tau_1\circ\dots\circ\tau_k$ alors, d'après la question précédente, $f_\sigma=f_{\tau_1}\circ\dots\circ f_{\tau_k}$ est une isométrie affine comme produit d'isométries affines.
+}
+\item \question{Démontrer que $\mathcal{T}\cap\operatorname{Is}^+(E)$ est isomorphe au groupe $\mathfrak{A}_4$.}
+\reponse{À nouveau, si $\sigma$ est une transposition, alors $f_\sigma$ est une symétrie orthogonale par rapport à un plan, donc un antidéplacement, et l'application linéaire associée a pour déterminant $-1$. Si $\sigma$ est le produit de transpositions $\sigma=\tau_1\circ\dots\circ\tau_k$ alors la signature de $\sigma$ égale $(-1)^k$, et le déterminant de l'application linéaire associée à $f_\sigma$ vaut aussi $(-1)^k$. On a donc $\sigma\in\mathfrak{A}_4\iff f_\sigma\in\operatorname{Is}^+(E)$, et $\Phi$ induit un isomorphisme de $\mathfrak{A}_4$ sur $\mathcal{T}\cap\operatorname{Is}^+(E)$.}
+\end{enumerate}
+}

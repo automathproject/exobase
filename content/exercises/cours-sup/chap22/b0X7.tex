@@ -1,0 +1,72 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.49, p. 826
+\uuid{b0X7}
+\titre{Solutions rationnelles d'une équation de Riccati (1)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Equations différentielles non linéaires}
+\theme{équation de Riccati, fraction rationnelle, équation différentielle, décomposition en éléments simples}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.b, pcsi.polynomes.b, ptsi.polynomes.b, mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d, mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f, mpsi-mp2i.primitives-equations-differentielles.c, pcsi.techniques-calcul-primitives.c, ptsi.techniques-calcul-primitives.c}
+
+\contenu{
+\texte{On considère l'équation différentielle suivante : $u'=u^2+\dfrac{a}{x}-b$ $(*)$ pour $x>0$ ($a$ et $b$ non nuls).
+
+\textbf{Recherche des solutions fonctions rationnelles.} Soit $u(x)=\dfrac{P(x)}{Q(x)}$ une solution de $(*)$ avec $(P,Q)\in\mathbb{R}[X]^2$, $P$ et $Q$ premiers entre eux et $Q$ unitaire.}
+\begin{enumerate}
+\item \question{Démontrer que $\deg P=\deg Q$.}
+\reponse{
+Supposons $\deg u>0$. On aurait alors $u^2-u'=-\dfrac{a}{x}+b$, égalité entre une fraction de degré strictement positif et une de degré nul. Impossible. Supposons $\deg u<0$. On aurait alors $b=u^2-u'+\dfrac{a}{x}$, égalité entre une fraction de degré nul et une de degré strictement négatif. Impossible aussi. Reste une possibilité : $\deg u=0$ soit $\deg P=\deg Q$.
+}
+
+\item \question{Démontrer que les zéros de $Q$ sont simples. (On pourra étudier à part le cas de la racine nulle. Si $z$ est une racine non nulle de $Q$, on pourra démontrer que $Q'(z)P(z)=-P^2(z)$.)}
+\reponse{
+On a $P'Q-PQ'=P^2+\left(\dfrac{a}{X}-b\right)Q^2$. Donc si $z\neq0$ est une racine de $Q$, on a $-Q'(z)P(z)=P^2(z)$. Or $z$ n'est pas racine de $P$ (sinon $X-z$ serait un diviseur commun à $P$ et à $Q$), donc $Q'(z)=-P(z)\neq0$. Donc $z$ est racine simple.
+
+Pour le pôle nul : l'égalité précédente montre que $X$ divise $aQ^2$, donc $Q(0)=0$ et $P(0)\neq0$. On écrit $Q=XQ_1$. Ainsi $XP'Q_1-P(Q_1+XQ_1')=P^2+(a-bX)XQ_1^2$. En $0$, on obtient $-P(0)Q_1(0)=P(0)^2$, donc $Q'(0)=Q_1(0)=-P(0)$ est non nul. $0$ est donc une racine simple de $Q$.
+}
+
+\item \question{Décomposer $u=\dfrac{P}{Q}$ en éléments simples.}
+\reponse{
+Tous les pôles de $u$ sont simples, donc $u(x)=\alpha+\displaystyle\sum_{k=1}^n\frac{\lambda_k}{x-z_k}$ où $(z_k)_{1\leqslant k\leqslant n}$ sont les racines complexes de $Q$ (dont $0$) et $\alpha$ désigne la partie entière de $u$. On a $\lambda_k=\dfrac{P(z_k)}{Q'(z_k)}$. Or, que $z_k$ soit une racine de $Q$ nulle ou non nulle, on a $\dfrac{P(z_k)}{Q'(z_k)}=-1$. Donc $u(x)=\alpha-\displaystyle\sum_{k=1}^n\frac{1}{x-z_k}$.
+}
+
+\item \question{Exprimer $u$ en fonction de $Q$ seulement.}
+\reponse{
+On reconnaît la dérivée logarithmique de $Q$ : $u=\alpha-\dfrac{Q'}{Q}$.
+}
+
+\item \texte{On pose $z=\exp(-\alpha x)Q(x)$ où $\alpha$ désigne la partie entière de $u$.}
+\question{Donner une équation différentielle vérifiée par $z$.}
+\reponse{
+On a $z'=(-\alpha Q+Q')\exp(-\alpha x)=-Q\left(\alpha-\dfrac{Q'}{Q}\right)\exp(-\alpha x)=-zu$. En dérivant, cela donne $z''=-z'u-zu'=zu^2-z\left(u^2+\dfrac{a}{x}-b\right)=-z\left(\dfrac{a}{x}-b\right)$.
+}
+
+\item \question{Donner une équation différentielle vérifiée par $Q$.}
+\reponse{
+On dérive $z'=(-\alpha Q+Q')\exp(-\alpha x)$ : $z''=(Q''-2\alpha Q'+\alpha^2Q)\exp(-\alpha x)$. L'équation $z''=-z\left(\dfrac{a}{x}-b\right)$ s'écrit $Q''-2\alpha Q'+\left(\alpha^2-b+\dfrac{a}{x}\right)Q=0$.
+}
+
+\item \question{Démontrer que $b=\alpha^2$.}
+\reponse{
+On en déduit : $X(\alpha^2-b)Q=-XQ''+2\alpha XQ'-aQ$. À droite, on a un polynôme de degré inférieur ou égal à $\deg Q$. Donc nécessairement $\alpha^2-b=0$.
+}
+
+\item \question{Déterminer $Q$. (On pourra exprimer $\alpha$ en fonction de $a$ et de $\deg(Q)$.)}
+\reponse{
+On pose $n=\deg Q$. On a $XQ''-2\alpha XQ'+aQ=0$. En regardant le coefficient de $X^n$ : on a $-2\alpha n+a=0$, donc $\alpha=\dfrac{a}{2n}$. On écrit $Q(X)=\displaystyle\sum_{k=0}^na_kX^k$ avec $a_n=1$. En regardant le coefficient de $X^k$ : on a $(k+1)ka_{k+1}=(2\alpha k-a)a_k=2\alpha(k-n)a_k$. D'où, pour $k<n$, $a_k=\dfrac{k(k+1)}{2\alpha(k-n)}a_{k+1}$. On retrouve bien $a_0=Q(0)=0$. On trouve de proche en proche $a_{n-1}=-\dfrac{(n-1)n}{2\alpha}$, $a_{n-2}=\dfrac{(n-2)(n-1)(n-1)n}{2\alpha\cdot4\alpha}$, …,
+\[
+a_{n-k}=\frac{(-1)^k\left[(n-1)(n-2)\cdots(n-k+1)\right]^2n(n-k)}{2^k\alpha^kk!}=\frac{(-1)^k}{2^k\alpha^kk!}\frac{(n!)^2}{\left((n-k)!\right)^2}\frac{n-k}{n}.
+\]
+Donc
+\[
+Q(X)=\sum_{k=0}^{n-1}\frac{(-1)^k}{2^k\alpha^kk!}\frac{(n!)^2}{\left((n-k)!\right)^2}\frac{n-k}{n}X^{n-k}.
+\]
+Il n'y a donc de solution rationnelle que si $b=\left(\dfrac{a}{2n}\right)^2$ pour un entier $n\geqslant1$. Réciproquement, dans ce cas, en remontant les calculs précédents, $u=\alpha-\dfrac{Q'}{Q}$ avec $\alpha=\dfrac{a}{2n}$ est solution de $(*)$ sur tout intervalle de $]0,+\infty[$ où $Q$ ne s'annule pas.
+}
+\end{enumerate}
+}

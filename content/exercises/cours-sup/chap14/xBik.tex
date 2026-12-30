@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.39, p. 622
+\uuid{xBik}
+\titre{Courbe asymptote à arctan(x²) ln(2√x + 1)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\theme{développement asymptotique, courbe asymptote, logarithme, arctangente}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.analyse-asymptotique.d, pcsi.analyse-asymptotique.d}
+
+\contenu{
+\texte{On considère la fonction définie par
+\[
+f(x)=\arctan\left(x^2\right)\ln\left(2\sqrt{x}+1\right)
+\]
+}
+\question{Trouver un développement asymptotique de $f$ au voisinage de $+\infty$ à la précision $1/\sqrt{x}$. En déduire une courbe asymptote simple et la position de la courbe par rapport à son asymptote.}
+\reponse{
+Posons $X=1/x$ et utilisons les développements limités usuels en $0^+$ ainsi que la formule $\arctan t+\arctan\dfrac{1}{t}=\dfrac{\pi}{2}$, valable pour tout $t>0$ :
+\[
+\begin{aligned}
+f\left(\frac{1}{X}\right)&=\arctan\left(\frac{1}{X^2}\right)\ln\left(\frac{2}{\sqrt{X}}+1\right)\\
+&=\left(\frac{\pi}{2}-\arctan X^2\right)\left(\ln2+\ln\left(1+\frac{\sqrt{X}}{2}\right)-\ln\sqrt{X}\right)\\
+&=\left(\frac{\pi}{2}-X^2+\underset{X\to0^+}{o}\left(X^2\right)\right)\left(\ln2-\frac{1}{2}\ln X+\frac{1}{2}\sqrt{X}+\underset{X\to0^+}{o}\left(\sqrt{X}\right)\right)\\
+&=-\frac{\pi}{4}\ln X+\frac{\pi\ln2}{2}+\frac{\pi}{4}\sqrt{X}+\underset{X\to0^+}{o}\left(\sqrt{X}\right)
+\end{aligned}
+\]
+donc
+\[
+f(x)=\frac{\pi}{4}\ln x+\frac{\pi\ln2}{2}+\frac{\pi}{4}\cdot\frac{1}{\sqrt{x}}+\underset{x\to+\infty}{o}\left(\frac{1}{\sqrt{x}}\right)
+\]
+La courbe d'équation $y=\dfrac{\pi}{4}\ln x+\dfrac{\pi\ln2}{2}$ est donc asymptote et la courbe $\mathcal{C}_f$ est située localement au-dessus.
+}
+}

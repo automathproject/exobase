@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.6, p. 315
+\uuid{3bUY}
+\titre{Récurrence double sur une suite linéaire}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Récurrence}
+\theme{récurrence double, suite récurrente}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a, pcsi.raisonnement-vocabulaire-ensembliste.a, ptsi.raisonnement-vocabulaire-ensembliste.a}
+
+\contenu{
+\question{
+Soit $(u_n)$ la suite donnée par :
+\[
+\begin{cases}
+u_0=2\\
+u_1=3\\
+\forall n\in\mathbb{N},\quad u_{n+2}=3u_{n+1}-2u_n
+\end{cases}
+\]
+Montrer que $\forall n\in\mathbb{N},\quad u_n=2^n+1$.
+}
+\reponse{
+Effectuons une récurrence double. La propriété est vraie aux rangs $0$ et $1$. Soit $n\in\mathbb{N}$. On suppose qu'elle est vraie au rang $n$
+et au rang $n+1$. On la montre au rang $n+2$ :
+\[
+\begin{aligned}
+u_{n+2} & =3u_{n+1}-2u_n=3\left(2^{n+1}+1\right)-2\left(2^n+1\right)\\
+& =3\times2^{n+1}-2\times2^n+1=6\times2^n-2\times2^n+1=4\times2^n+1=2^{n+2}+1
+\end{aligned}
+\]
+La propriété est ainsi prouvée par application du principe de récurrence.
+}
+}

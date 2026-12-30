@@ -1,0 +1,58 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.8, p. 373
+\uuid{C4t6}
+\titre{Convergence de six suites (3)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{limite de suite, quantité conjuguée, croissances comparées, suites extraites}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c}
+
+\contenu{
+\texte{Étudier la convergence des suites suivantes, données par leur terme général :}
+\begin{enumerate}
+\item \question{$u_n=\dfrac{n^2-n\ln n}{n^2+n(\ln n)^2}$}
+\reponse{
+$u_n=\dfrac{n^2-n\ln n}{n^2+n(\ln n)^2}=\dfrac{n^2}{n^2}\,\dfrac{1-\frac{\ln n}{n}}{1+\frac{(\ln n)^2}{n}}\xrightarrow[n\to+\infty]{}1$ par application des relations de
+comparaison et par opérations sur les limites.
+}
+
+\item \question{$u_n=\sqrt{n^2+3n}-n$}
+\reponse{
+\[
+u_n=\sqrt{n^2+3n}-n=\frac{\left(\sqrt{n^2+3n}-n\right)\left(\sqrt{n^2+3n}+n\right)}{\sqrt{n^2+3n}+n}=\frac{3n}{\sqrt{n^2+3n}+n}=\frac{n}{n}\,\frac{3}{\sqrt{1+\frac{3}{n}}+1}\xrightarrow[n\to+\infty]{}\frac{3}{2}
+\]
+par opérations sur les limites.
+}
+
+\item \question{$u_n=\dfrac{n\sin n}{n^2+1}$}
+\reponse{
+On a, pour tout $n\in\mathbb{N}^*$, $-\dfrac{n}{n^2+1}\leqslant\dfrac{n\sin n}{n^2+1}\leqslant\dfrac{n}{n^2+1}$ et $\dfrac{n}{n^2+1}\xrightarrow[n\to+\infty]{}0$ donc par
+application du théorème des gendarmes, $u_n\xrightarrow[n\to+\infty]{}0$.
+}
+
+\item \question{$u_n=4^n-3^n+1$}
+\reponse{
+$u_n=4^n-3^n+1=4^n\left(1-\left(\dfrac{3}{4}\right)^n+\left(\dfrac{1}{4}\right)^n\right)\xrightarrow[n\to+\infty]{}+\infty$ par opérations sur les limites.
+}
+
+\item \question{$u_n=\left(\dfrac{1}{3}\right)^n-\left(\dfrac{1}{2}\right)^n$}
+\reponse{
+$u_n=\left(\dfrac{1}{3}\right)^n-\left(\dfrac{1}{2}\right)^n\xrightarrow[n\to+\infty]{}0$ par opérations sur les limites et car
+$\left(\left(\dfrac{1}{3}\right)^n\right)$ et $\left(\left(\dfrac{1}{2}\right)^n\right)$ sont des suites géométriques de raison élément de
+$\left]-1,1\right[$.
+}
+
+\item \question{$u_n=a^n-(-a)^n$ où $a\in\mathbb{R}$.}
+\reponse{
+$u_{2n}=0\xrightarrow[n\to+\infty]{}0$ et $u_{2n+1}=2a^{2n+1}$. Si $a\notin\left]-1,1\right[$, $|u_{2n+1}|\geqslant2$ donc $(u_{2n+1})$ ne tend pas vers $0$ : les deux
+suites extraites $(u_{2n})$ et $(u_{2n+1})$ n'ont pas la même limite donc $(u_n)$ diverge. Si $a\in\left]-1,1\right[$, $u_{2n+1}\xrightarrow[n\to+\infty]{}0$. Les suites
+$(u_{2n})$ et $(u_{2n+1})$ convergent toutes deux vers $0$. D'après le cours, $u_n\xrightarrow[n\to+\infty]{}0$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,45 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.44, p. 625
+\uuid{Soh8}
+\titre{Limite d'une somme de racines carrées}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\theme{suite, limite, développement limité, majoration}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c}
+
+\contenu{
+\texte{Étudier la suite de terme général}
+\question{
+\[
+u_n=\sum_{k=1}^n\left[\sqrt{1+\frac{k}{n(n+1)}}-1\right]
+\]
+}
+\reponse{
+Utilisons le développement limité à l'ordre $1$ en $0$ de $\sqrt{1+u}=1+\dfrac{u}{2}+\underset{u\to0}{o}(u)$. Soit $n\in\mathbb{N}^*$. Pour tout $k\in\llbracket1,n\rrbracket$, il vient alors
+\[
+\sqrt{1+\frac{k}{n(n+1)}}-1=\frac{k}{2n(n+1)}+\frac{k}{n(n+1)}\gamma\left(\frac{k}{n(n+1)}\right)\quad\text{et}\quad\lim_0\gamma=0.
+\]
+Donc
+\[
+u_n=\frac{1}{n(n+1)}\sum_{k=1}^n\left(\frac{k}{2}+k\gamma\left(\frac{k}{n(n+1)}\right)\right)=\frac{1}{4}+\sum_{k=1}^n\frac{k}{n(n+1)}\gamma\left(\frac{k}{n(n+1)}\right)
+\]
+et
+\[
+\left|u_n-\frac{1}{4}\right|\leqslant\sum_{k=1}^n\frac{k}{n(n+1)}\left|\gamma\left(\frac{k}{n(n+1)}\right)\right|.
+\]
+Soit $\varepsilon>0$. Comme $\lim_0\gamma=0$, il existe $\eta>0$ tel que si $|x|\leqslant\eta$ alors $|\gamma(x)|\leqslant\varepsilon$. Par ailleurs, comme $k\in\llbracket1,n\rrbracket$ :
+\[
+\frac{k}{n(n+1)}\leqslant\frac{1}{n+1}\xrightarrow[n\to+\infty]{}0.
+\]
+Donc à partir d'un certain rang $N$, si $n\geqslant N$ alors $1/(n+1)\leqslant\eta$ et pour tout $k\in\llbracket1,n\rrbracket$, $\dfrac{k}{n(n+1)}\leqslant\eta$. Il vient alors pour tout $k\in\llbracket1,n\rrbracket$ que $\left|\gamma\left(\dfrac{k}{n(n+1)}\right)\right|\leqslant\varepsilon$ et on peut écrire :
+\[
+\left|u_n-\frac{1}{4}\right|\leqslant\varepsilon\sum_{k=1}^n\frac{k}{n(n+1)}=\frac{\varepsilon}{2}.
+\]
+On a ainsi montré que $\boxed{u_n\xrightarrow[n\to+\infty]{}\dfrac{1}{4}}$.
+}
+}

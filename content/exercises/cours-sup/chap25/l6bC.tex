@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.84, p. 1003
+\uuid{l6bC}
+\titre{Changement de base dans l'espace}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Changement de base, matrice de passage}
+\theme{changement de base, matrice de passage, coordonnées, endomorphisme}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.changements-bases.a, pcsi.matrices-applications-lineaires.c, ptsi.matrices-applications-lineaires.c, mpsi-mp2i.matrices-applications-lineaires.a, pcsi.matrices-applications-lineaires.a, ptsi.matrices-applications-lineaires.a}
+
+\contenu{
+\texte{Soit $e=(e_1,e_2,e_3)$ la base canonique de $\mathbb{R}^3$. On pose :
+\[
+f_1=e_1-e_2+2e_3,\quad f_2=e_2+e_3,\quad f_3=e_1+2e_3
+\]
+}
+\begin{enumerate}
+\item \question{Prouver que $f=(f_1,f_2,f_3)$ forme une base de $\mathbb{R}^3$.}
+\reponse{On a : $\operatorname{Mat}_e(f)=\begin{pmatrix}1&0&1\\-1&1&0\\2&1&2\end{pmatrix}$. Le déterminant de cette matrice est $-1$. On en déduit que la famille $f$ est libre et comme elle est de cardinal égal à la dimension de $\mathbb{R}^3$, que c'est une base de $\mathbb{R}^3$.}
+\item \question{Écrire la matrice de passage de la base $e$ à la base $f$.}
+\reponse{Par définition : $P_{e\to f}=\operatorname{Mat}_e(f)$.}
+\item \question{Déterminer la matrice de passage de la base $f$ à la base $e$.}
+\reponse{De même $P_{f\to e}=(P_{e\to f})^{-1}=\begin{pmatrix}-2&-1&1\\-2&0&1\\3&1&-1\end{pmatrix}$.}
+\item \question{On considère le vecteur $u$ de coordonnées $(-1,0,2)$ dans la base canonique. Quelles sont ses coordonnées dans la base $f$ ?}
+\reponse{D'après la formule de changement de base $\operatorname{Mat}_f(u)=P_{f\to e}\operatorname{Mat}_e(u)=\begin{pmatrix}4\\4\\-5\end{pmatrix}$.}
+\item \question{On considère l'endomorphisme $\theta:\left\{\begin{array}{ccc}\mathbb{R}^3 & \longrightarrow & \mathbb{R}^3\\ (x,y,z) & \longmapsto & (x+y-2z,-x-z,-x+2y)\end{array}\right.$. Déterminer la matrice de $\theta$ dans la base $f$.}
+\reponse{On a : $\operatorname{Mat}_e(\theta)=\begin{pmatrix}1&1&-2\\-1&0&-1\\-1&2&0\end{pmatrix}$. En utilisant la formule de changement de base $\operatorname{Mat}_f(\theta)=P_{f\to e}\operatorname{Mat}_e(\theta)P_{e\to f}$, on trouve $\operatorname{Mat}_f(\theta)=\begin{pmatrix}8&5&8\\5&4&5\\-12&-6&-11\end{pmatrix}$.}
+\end{enumerate}
+}

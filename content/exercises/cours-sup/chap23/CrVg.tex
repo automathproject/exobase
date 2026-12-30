@@ -1,0 +1,51 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.69, p. 870
+\uuid{CrVg}
+\titre{Commutateur avec un endomorphisme nilpotent}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme nilpotent, commutateur, formule du binôme, récurrence}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b}
+
+\contenu{
+\texte{Soit $E$ un $\mathbb{K}$-espace vectoriel et $f\in\mathcal{L}(E)$ un endomorphisme. On définit
+\[
+\varphi_f:\left\{\begin{array}{ccc}\mathcal{L}(E) & \longrightarrow & \mathcal{L}(E)\\ u & \longmapsto & f\circ u-u\circ f\end{array}\right.
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $\varphi_f\in\mathcal{L}(\mathcal{L}(E))$.}
+\reponse{
+Soient $u,v\in\mathcal{L}(E)$ et $\alpha,\beta\in\mathbb{K}$. $\varphi_f(\alpha u+\beta v)=f\circ(\alpha u+\beta v)-(\alpha u+\beta v)\circ f=\alpha(f\circ u-u\circ f)+\beta(f\circ v-v\circ f)=\alpha\varphi_f(u)+\beta\varphi_f(v)$ par linéarité de $f$. Donc $\varphi_f$ est linéaire.
+}
+\item \question{Montrer que si $f$ est nilpotent, alors $\varphi_f$ est aussi nilpotent.}
+\reponse{
+Soit $u\in\mathcal{L}(E)$. On a $\varphi_f^2(u)=\varphi_f(f\circ u-u\circ f)=f^2\circ u-2f\circ u\circ f+u\circ f^2$, puis
+\[
+\begin{aligned}
+\varphi_f^3(u)&=f^3\circ u-2f^2\circ u\circ f+f\circ u\circ f^2-f^2\circ u\circ f+2f\circ u\circ f^2-u\circ f^3\\
+&=f^3\circ u-3f^2\circ u\circ f+3f\circ u\circ f^2-u\circ f^3.
+\end{aligned}
+\]
+Soit $n\in\mathbb{N}^*$. Supposons que $\varphi_f^n(u)=\displaystyle\sum_{k=0}^n\binom{n}{k}(-1)^kf^{n-k}uf^k$. Montrons que la formule est encore valable au rang $n+1$. On a (pour simplifier les calculs, on n'écrit pas les symboles de composition $\circ$) :
+\[
+\begin{aligned}
+\varphi_f^{n+1}(u)&=\varphi_f\left(\sum_{k=0}^n\binom{n}{k}(-1)^kf^{n-k}uf^k\right)\\
+&=\sum_{k=0}^n\binom{n}{k}(-1)^k\left(f^{n-k+1}uf^k-f^{n-k}uf^{k+1}\right)\\
+&=\sum_{k=0}^n\binom{n}{k}(-1)^kf^{n-k+1}uf^k-\sum_{k=0}^n\binom{n}{k}(-1)^kf^{n-k}uf^{k+1}\\
+&=\sum_{k=0}^n\binom{n}{k}(-1)^kf^{n-k+1}uf^k-\sum_{k=1}^{n+1}\binom{n}{k-1}(-1)^{k-1}f^{n-k+1}uf^k\\
+&=f^{n+1}u+\sum_{k=1}^n(-1)^k\left(\binom{n}{k}+\binom{n}{k-1}\right)f^{n+1-k}uf^k+(-1)^{n+1}uf^{n+1}\\
+&=\sum_{k=0}^{n+1}\binom{n+1}{k}(-1)^kf^{n+1-k}uf^k
+\end{aligned}
+\]
+d'après la relation de Pascal. La formule est donc vraie au rang $n+1$. On termine en appliquant le théorème de récurrence.
+
+Si $p$ est l'indice de nilpotence de $f$, alors en posant $n=2p$, et en considérant $k\in\llbracket0,n\rrbracket$, soit $k\geqslant p$ soit $n-k\geqslant p$. Donc dans tous les cas, $f^{n-k}uf^k=0$ et comme $\varphi_f^n(u)=\displaystyle\sum_{k=0}^n\binom{n}{k}(-1)^kf^{n-k}uf^k$, il vient, pour tout $u\in\mathcal{L}(E)$ que $\varphi_f^n(u)=0$ et $\varphi_f$ est bien nilpotent.
+}
+\end{enumerate}
+}

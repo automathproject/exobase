@@ -1,0 +1,40 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.74, p. 460
+\uuid{yNUF}
+\titre{Équation fonctionnelle de l'exponentielle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Autre}
+\theme{équation fonctionnelle, exponentielle, logarithme, densité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b}
+
+\contenu{
+\texte{
+Soit une fonction $f:\mathbb{R}\to\mathbb{R}$ continue vérifiant :
+\[
+\forall(x,y)\in\mathbb{R}^2,\quad f(x+y)=f(x)f(y)
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $\forall x\in\mathbb{R}$, $f(x)\geqslant0$.}
+\reponse{Soit un réel $x\in\mathbb{R}$. Puisque $f(x)=\left(f\left(\dfrac{x}{2}\right)\right)^2\geqslant0$, il vient que la fonction $f$ est positive.}
+
+\item \question{On suppose qu'il existe $x\in\mathbb{R}$ tel que $f(x)=0$. Montrer que $f=0$.}
+\reponse{S'il existe $x\in\mathbb{R}$ tel que $f(x)=0$, alors si $z\in\mathbb{R}$, $f(z)=f(x)f(z-x)=0$, et donc $f$ est la fonction nulle.}
+
+\item \question{On suppose que $f$ n'est pas la fonction nulle. Déterminer la fonction $f$.}
+\reponse{
+Supposons donc que $f\neq0$. D'après les questions précédentes, $f$ est strictement positive. Posons alors $\forall x\in\mathbb{R}$, $g(x)=\ln f(x)$. Alors $g$ est continue et vérifie
+\[
+\forall(x,y)\in\mathbb{R}^2,\quad g(x+y)=g(x)+g(y)
+\]
+Posons $a=g(1)$. On montre successivement que $g(x)=ax$ pour $x\in\mathbb{N}$, pour $x\in\mathbb{Z}$, puis pour $x\in\mathbb{Q}$ ; par densité de $\mathbb{Q}$ dans $\mathbb{R}$ et continuité de $g$,
+on en déduit que $g(x)=ax$ pour tout $x\in\mathbb{R}$. Mais alors $\forall x\in\mathbb{R}$, $\boxed{f(x)=e^{ax}}$. On vérifie réciproquement qu'une telle fonction vérifie les hypothèses de l'énoncé.
+}
+\end{enumerate}
+}

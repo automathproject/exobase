@@ -1,0 +1,52 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.86, p. 572
+\uuid{6uob}
+\titre{Étude de l'intégrale de exp(t)/t entre x et x²}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{théorème fondamental de l'analyse, intégrale, étude de fonction}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d}
+
+\contenu{
+\question{
+Étudier la fonction définie par
+\[
+g(x)=\int_x^{x^2}\frac{e^t}{t}\,\mathrm{d}t
+\]
+}
+\reponse{
+La fonction $f:t\longmapsto e^t/t$ est définie et continue sur $\mathbb{R}^*$ par opérations sur les fonctions continues sur $\mathbb{R}^*$. $f$ diverge en $0$. Si $x\in\mathbb{R}_-$, alors
+$0\in\left[x,x^2\right]$ et donc on ne peut intégrer $f$ sur ce segment. On en déduit que $g$ est définie sur $\left]0,+\infty\right[$. De plus, d'après le théorème fondamental, $f$ admet une
+primitive $F$ sur $\mathbb{R}_+^*$. Donc, pour tout $x\in\mathbb{R}_+^*$, $g(x)=F\left(x^2\right)-F(x)$. On en déduit que $g$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}_+^*$ et que pour tout
+$x\in\mathbb{R}_+^*$ :
+\[
+g'(x)=2x\frac{e^{x^2}}{x^2}-\frac{e^x}{x}=\frac{2e^{x^2}-e^x}{x}.
+\]
+Pour tout $x\in\left]0,1\right[$ et tout $t\in\left[x^2,x\right]$, $e^t/t\geqslant1/t$ donc
+$g(x)=-\displaystyle\int_{x^2}^x\frac{e^t}{t}\,\mathrm{d}t\leqslant-\left(\ln x-\ln\left(x^2\right)\right)=\ln x\xrightarrow[x\to0^+]{}-\infty$ donc, par comparaison, $g(x)\xrightarrow[x\to0^+]{}-\infty$.
+
+De même, pour tout $x\geqslant1$ et tout $t\in\left[x,x^2\right]$, $e^t/t\geqslant1/t$ et $g(x)\geqslant\ln\left(x^2\right)-\ln(x)=\ln(x)\xrightarrow[x\to+\infty]{}+\infty$. Donc $g(x)\xrightarrow[x\to+\infty]{}+\infty$.
+
+Afin d'étudier les variations de $g$, résolvons l'équation : $2e^{x^2}-e^x=0$ sur $\mathbb{R}_+^*$ :
+\[
+2e^{x^2}-e^x=0\Longleftrightarrow e^{x^2+\ln2}=e^x\Longleftrightarrow x^2-x+\ln2=0
+\]
+mais le discriminant de ce trinôme est négatif donc l'équation n'admet pas de solution sur $\mathbb{R}_+^*$. On en déduit que $g'$ est strictement positive sur $\mathbb{R}_+^*$ et que $g$ est
+strictement croissante. Remarquons que l'unique zéro de $g$ est en $x=1$.
+\begin{center}
+\begin{tikzpicture}[>=latex,xscale=3,yscale=0.35]
+\draw[->] (-0.2,0) -- (2.3,0);
+\draw[->] (0,-3.5) -- (0,15.5);
+\foreach \k in {1,2} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {5,10,15} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\draw[red,thick] plot[smooth] coordinates {(0.060,-2.871) (0.084,-2.553) (0.108,-2.321) (0.133,-2.139) (0.157,-1.990) (0.181,-1.865) (0.206,-1.756) (0.230,-1.661) (0.254,-1.576) (0.278,-1.499) (0.302,-1.429) (0.327,-1.364) (0.351,-1.304) (0.375,-1.248) (0.400,-1.195) (0.424,-1.144) (0.448,-1.095) (0.472,-1.049) (0.496,-1.003) (0.521,-0.959) (0.545,-0.916) (0.569,-0.873) (0.593,-0.830) (0.618,-0.788) (0.642,-0.746) (0.666,-0.704) (0.690,-0.661) (0.715,-0.617) (0.739,-0.573) (0.763,-0.528) (0.787,-0.482) (0.812,-0.434) (0.836,-0.385) (0.860,-0.335) (0.884,-0.282) (0.909,-0.228) (0.933,-0.171) (0.957,-0.111) (0.982,-0.049) (1.006,0.016) (1.030,0.084) (1.054,0.156) (1.079,0.232) (1.103,0.312) (1.127,0.396) (1.151,0.486) (1.175,0.580) (1.200,0.681) (1.224,0.787) (1.248,0.901) (1.272,1.021) (1.297,1.150) (1.321,1.287) (1.345,1.433) (1.369,1.589) (1.394,1.756) (1.418,1.934) (1.442,2.126) (1.466,2.331) (1.491,2.551) (1.515,2.787) (1.539,3.042) (1.564,3.315) (1.588,3.609) (1.612,3.926) (1.636,4.268) (1.660,4.637) (1.685,5.036) (1.709,5.467) (1.733,5.933) (1.757,6.438) (1.782,6.986) (1.806,7.580) (1.830,8.225) (1.855,8.927) (1.879,9.690) (1.903,10.521) (1.927,11.427) (1.952,12.416) (1.976,13.496) (2.000,14.677)};
+\end{tikzpicture}
+\end{center}
+}
+}

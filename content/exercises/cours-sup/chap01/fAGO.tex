@@ -1,0 +1,44 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 1.13, p. 45
+\uuid{fAGO}
+\titre{Équations se ramenant aux racines de l'unité}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Racine n-ieme}
+\theme{racines de l'unité, équation algébrique, angle moitié, cotangente}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-complexes.f, pcsi.nombres-complexes.f, ptsi.nombres-complexes.f}
+
+\contenu{
+\texte{
+Résoudre les équations suivantes d'inconnue $z\in\mathbb{C}$ :
+}
+\begin{enumerate}
+\item \question{$1+\dfrac{z+i}{z-i}+\left(\dfrac{z+i}{z-i}\right)^2+\left(\dfrac{z+i}{z-i}\right)^3=0$}
+\reponse{
+Soit $z$ une solution de la première équation. On a nécessairement $z\neq i$ car $i$ n'est pas une solution de
+l'équation. Posons $Z=\dfrac{z+i}{z-i}$. Ce complexe vérifie $1+Z+Z^2+Z^3=0$. Remarquons que $Z\neq1$ car il n'existe
+pas de complexe $z$ tel que $\dfrac{z+i}{z-i}=1$. Donc $1+Z+Z^2+Z^3=\dfrac{1-Z^4}{1-Z}$ et $Z$ vérifie : $1-Z^4=0$. Le
+complexe $Z$ est donc une racine quatrième de l'unité différente de $1$, ce qui amène $Z=i,-1,-i$. On écrit ensuite que
+$z=i\dfrac{Z+1}{Z-1}$ et on trouve les trois solutions $\boxed{z=1,0,-1}$. On vérifie réciproquement que ces trois
+nombres sont solutions de l'équation.
+}
+
+\item \question{$(z+i)^n=(z-i)^n$}
+\reponse{
+Considérons maintenant une solution $z$ de la deuxième équation. Comme précédemment, il est clair que $z\neq i$. Posons
+$U=\dfrac{z+i}{z-i}$. Il vient alors $U^n=1$ et donc $U$ est une racine $n$-ième de l'unité, différente de $1$ :
+$U=e^{\frac{2ik\pi}{n}}$ avec $k\in\llbracket 1,n-1\rrbracket$. On écrit alors que
+\[
+z=i\frac{U+1}{U-1}=i\frac{e^{\frac{2ik\pi}{n}}+1}{e^{\frac{2ik\pi}{n}}-1}
+\]
+Après factorisation par l'angle moitié, on trouve que
+$\boxed{z\in\left\{\operatorname{cotan}\frac{k\pi}{n};k\in\llbracket 1,n-1\rrbracket\right\}}$. On vérifie
+réciproquement que ces nombres sont solutions de l'équation.
+}
+\end{enumerate}
+}

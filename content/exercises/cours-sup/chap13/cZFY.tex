@@ -1,0 +1,47 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.110, p. 585
+\uuid{cZFY}
+\titre{Prolongement par continuité à l'aide de la formule de Taylor-Young}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Formule de Taylor}
+\theme{formule de Taylor-Young, prolongement par continuité}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a}
+
+\contenu{
+\question{
+Soit $f$ une fonction de classe $\mathcal{C}^\infty$ sur $[0,1]$. On pose pour $x\in\left]0,1\right[$,
+\[
+g(x)=\frac{f(x)-f(0)-x\left(f(1)-f(0)\right)}{\sin(\pi x)}
+\]
+Montrer que l'on peut prolonger $g$ par continuité en $0$ et $1$.
+}
+\reponse{
+On écrit la formule de Taylor-Young pour $f$ en $0$ à l'ordre $1$ pour tout $x\in[0,1]$ : $f(x)=f(0)+xf'(0)+\underset{x\to0^+}{o}(x)$ et on remplace dans $g(x)$ :
+\[
+\begin{aligned}
+g(x) & =\frac{xf'(0)+\underset{x\to0^+}{o}(x)-x\left(f(1)-f(0)\right)}{\sin(\pi x)}\\
+& =\frac{\pi x}{\sin(\pi x)}\times\frac{f'(0)-\left(f(1)-f(0)\right)+\underset{x\to0^+}{o}(1)}{\pi}\xrightarrow[x\to0^+]{}\frac{1}{\pi}\left(f'(0)-f(1)+f(0)\right)
+\end{aligned}
+\]
+et on prolonge $g$ par continuité en $0$ en posant $g(0)=\dfrac{1}{\pi}\left(f'(0)-f(1)+f(0)\right)$.
+
+La formule de Taylor-Young appliquée aux fonctions $f$ et $x\longmapsto\sin(\pi x)$ en $1$ à l'ordre $1$ donne pour tout $x\in[0,1]$ :
+\[
+f(x)=f(1)+(x-1)f'(1)+\underset{x\to1^-}{o}(x-1)\quad\text{et}\quad\sin(\pi x)=-\pi(x-1)+\underset{x\to1^-}{o}(x-1)
+\]
+et on procède comme précédemment, en écrivant $x=1+(x-1)$ :
+\[
+\begin{aligned}
+g(x) & =\frac{\left(f'(1)-f(1)+f(0)\right)(x-1)+\underset{x\to1^-}{o}(x-1)}{-\pi(x-1)+\underset{x\to1^-}{o}(x-1)}\\
+& =\frac{f'(1)-f(1)+f(0)+\underset{x\to1^-}{o}(1)}{-\pi+\underset{x\to1^-}{o}(1)}\xrightarrow[x\to1^-]{}\frac{1}{\pi}\left(f(1)-f(0)-f'(1)\right).
+\end{aligned}
+\]
+On prolonge alors $g$ par continuité en $1$ en posant $g(1)=\dfrac{1}{\pi}\left(f(1)-f(0)-f'(1)\right)$.
+}
+}

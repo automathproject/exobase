@@ -1,0 +1,28 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.63, p. 994
+\uuid{saT3}
+\titre{Matrice réduite d'un endomorphisme de carré nul}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Matrice et application linéaire}
+\theme{endomorphisme nilpotent, matrice d'une application linéaire, base adaptée, théorème du rang}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.matrices-applications-lineaires.a, pcsi.matrices-applications-lineaires.a, ptsi.matrices-applications-lineaires.a, mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.d, ptsi.applications-lineaires.d}
+
+\contenu{
+\question{On considère un $\mathbb{C}$-espace vectoriel $E$ de dimension $3$ et $f$ un endomorphisme non nul de $E$. Montrer que $f^2=0$ si et seulement s'il existe une base $e$ de $E$ telle que
+\[
+\operatorname{Mat}_e(f)=\begin{pmatrix}0&1&0\\0&0&0\\0&0&0\end{pmatrix}
+\]
+}
+\reponse{
+Si $f^2=0$, $\operatorname{Im} f\subset\operatorname{Ker} f$. D'après le théorème du rang,
+\[
+\dim\operatorname{Im} f+\dim\operatorname{Ker} f=3
+\]
+Comme $\dim\operatorname{Im} f\leqslant\dim\operatorname{Ker} f$, il vient que $3\leqslant2\dim\operatorname{Ker} f$ et donc que $\dim\operatorname{Ker} f\geqslant2$. Comme $f$ n'est pas l'endomorphisme nul, $\dim\operatorname{Ker} f=2$ et $\dim\operatorname{Im} f=1$. Donc il existe un vecteur $e_1\in E$ non nul tel que $\operatorname{Im} f=\operatorname{Vect}(e_1)$. On complète en une base $(e_1,e_3)$ de $\operatorname{Ker} f$ que l'on complète ensuite en une base $(e_1,e_2,e_3)$ de $E$. Comme $f(e_2)\in\operatorname{Im} f$, il existe $\lambda\in\mathbb{C}$ tel que $f(e_2)=\lambda e_1$. Mais $\lambda$ n'est pas nul (sinon $f=0$) ; on pose alors $\varepsilon_2=\dfrac1\lambda e_2$. La matrice de $f$ dans la base $e=(e_1,\varepsilon_2,e_3)$ est de la forme souhaitée. La réciproque est évidente.
+}
+}

@@ -1,0 +1,45 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.105, p. 583
+\uuid{FusG}
+\titre{Dérivation et intégration comme endomorphismes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, noyau et image, dérivation, théorème fondamental de l'analyse}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d, mpsi-mp2i.applications-lineaires.a, pcsi.applications-lineaires.a, ptsi.applications-lineaires.a}
+
+\contenu{
+\texte{
+Soient le $\mathbb{R}$-espace vectoriel $E=\mathcal{C}^\infty(\mathbb{R},\mathbb{R})$ et les applications :
+\[
+\varphi:\left\{\begin{array}{ccc}E & \longrightarrow & E\\ f & \longmapsto & f'\end{array}\right.\quad\text{et}\quad \psi:\left\{\begin{array}{ccc}E & \longrightarrow & E\\ f & \longmapsto & \left(x\longmapsto\displaystyle\int_0^xf(t)\,\mathrm{d}t\right)\end{array}\right.
+\]
+}
+\begin{enumerate}
+\item \question{Prouver que $\varphi$ et $\psi$ sont des endomorphismes de $E$.}
+\reponse{
+Si $f$ est de classe $\mathcal{C}^\infty$ sur $\mathbb{R}$, il en est de même de $f'$ et de la primitive $\psi(f)$ de $f$ : $\varphi$ et $\psi$ sont à valeurs dans $E$. La linéarité de $\varphi$
+provient de la linéarité de la dérivation et celle de $\psi$ de la linéarité de l'intégration.
+}
+
+\item \question{Calculer $\varphi\circ\psi$ et $\psi\circ\varphi$.}
+\reponse{
+Soit $f\in E$. Comme $f$ est de classe $\mathcal{C}^\infty$ sur $\mathbb{R}$, elle est continue sur $\mathbb{R}$ et, d'après le théorème fondamental, elle admet une primitive $F$ sur $\mathbb{R}$.
+On a : $\forall x\in\mathbb{R}$, $\left(\psi(f)\right)(x)=F(x)-F(0)$. Par conséquent : $\varphi\circ\psi(f)=F'=f$ et donc $\varphi\circ\psi=\mathrm{id}_E$. De même, $f'$ est de classe
+$\mathcal{C}^\infty$ sur $\mathbb{R}$ et une primitive de $f'$ sur $\mathbb{R}$ est bien entendu donnée par $f$. Donc, pour tout $f\in E$, $\psi\circ\varphi(f)=\psi(f')=f-f(0)$.
+}
+
+\item \question{Déterminer les noyaux et images de $\varphi$ et $\psi$.}
+\reponse{
+Comme $\varphi\circ\psi=\mathrm{id}_E$ est bijective, nécessairement $\varphi$ est surjective et $\psi$ est injective. Donc $\operatorname{Im}\varphi=E$ et $\operatorname{Ker}\psi=\{0\}$. Par ailleurs, $\operatorname{Ker}\varphi$ est
+l'ensemble des fonctions constantes sur $\mathbb{R}$ et $\operatorname{Im}\psi=\left\{f\in\mathcal{C}^\infty(\mathbb{R},\mathbb{R})\mid f(0)=0\right\}$. En effet, si $f$ est élément de ce dernier ensemble alors
+$\psi(f')$ est la primitive de $f'$ qui s'annule en $0$. Il en est de même pour $f$ et donc $f=\psi(f')$. Réciproquement, toute fonction de la forme $x\longmapsto\displaystyle\int_0^xf(t)\,\mathrm{d}t$ s'annule en $0$ et est
+$\mathcal{C}^\infty$ si $f$ l'est.
+}
+\end{enumerate}
+}

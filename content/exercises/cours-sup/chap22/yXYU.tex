@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.3, p. 803
+\uuid{yXYU}
+\titre{Décomposition en éléments simples : deux pôles doubles}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Fraction rationnelle}
+\theme{décomposition en éléments simples, pôle double, parité}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f}
+
+\contenu{
+\texte{Décomposer dans $\mathbb{C}(X)$ les fractions rationnelles suivantes.}
+\begin{enumerate}
+\item \question{$F(X)=\dfrac{X+2}{(X-1)^2(X-2)^2}$}
+\reponse{
+On écrit la décomposition a priori : $F(X)=\dfrac{A}{(X-1)^2}+\dfrac{B}{X-1}+\dfrac{C}{(X-2)^2}+\dfrac{D}{X-2}$. On pose $x=1+y$, on a $F(1+y)=\dfrac{3+y}{y^2(y-1)^2}$ et on détermine un développement limité à l'ordre $1$ de $\dfrac{3+y}{(y-1)^2}=(3+y)(1+2y)+o(y)=3+7y+o(y)$. D'où $A=3$ et $B=7$. On détermine $C=4$ en calculant $F(X)(X-2)^2$ en $2$. En écrivant le développement limité à l'infini à l'ordre $1$ de $F(x)$ on obtient $B+D=0$ soit $D=-7$. Finalement,
+\[
+\frac{X+2}{(X-1)^2(X-2)^2}=\frac{3}{(X-1)^2}+\frac{7}{X-1}+\frac{4}{(X-2)^2}-\frac{7}{X-2}.
+\]
+}
+
+\item \question{$G(X)=\dfrac{X}{(X^2-1)^2}$}
+\reponse{
+On écrit la décomposition a priori : $G(X)=\dfrac{A}{(X-1)^2}+\dfrac{B}{X-1}+\dfrac{C}{(X+1)^2}+\dfrac{D}{X+1}$. On pose $x=1+y$, on a $G(1+y)=\dfrac{1+y}{y^2(2+y)^2}$ et on détermine un développement limité à l'ordre $1$ de $\dfrac{1+y}{(2+y)^2}=(1+y)\dfrac{1-y}{4}+o(y)=\dfrac{1}{4}+o(y)$. D'où $A=\dfrac{1}{4}$ et $B=0$. On écrit aussi
+\[
+\begin{aligned}
+G(X)=-G(-X)&=-\frac{A}{(-X-1)^2}-\frac{B}{-X-1}-\frac{C}{(-X+1)^2}-\frac{D}{-X+1}\\
+&=-\frac{A}{(X+1)^2}+\frac{B}{X+1}-\frac{C}{(X-1)^2}+\frac{D}{X-1}.
+\end{aligned}
+\]
+D'après l'unicité de l'écriture de la décomposition en éléments simples, $C=-A=-\dfrac{1}{4}$ et $D=B=0$. Finalement,
+\[
+\frac{X}{(X^2-1)^2}=\frac{1}{4}\left(\frac{1}{(X-1)^2}-\frac{1}{(X+1)^2}\right).
+\]
+}
+\end{enumerate}
+}

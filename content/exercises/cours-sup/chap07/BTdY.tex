@@ -1,0 +1,58 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 7.16, p. 291
+\uuid{BTdY}
+\titre{Tangente à une hyperbole et définition bifocale}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Conique}
+\sousChapitre{Hyperbole}
+\theme{hyperbole, définition bifocale, bissectrice, dérivation de la norme, tangente}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{pt.courbes-implicites-plan.b}
+
+\contenu{
+\texte{
+On considère une hyperbole $\mathscr{H}$ de foyers $F$ et $F'$.
+}
+\begin{enumerate}
+\item \question{Rappeler la définition bifocale de $\mathscr{H}$.}
+\reponse{
+On sait que le point $M$ est élément de l'hyperbole de grand axe $2a$ si et seulement si
+$\left|\left\|\overrightarrow{FM}\right\|-\left\|\overrightarrow{F'M}\right\|\right|=2a$.
+}
+
+\item \question{
+Dans un repère orthonormal, on suppose une branche de l'hyperbole paramétrée par $\overrightarrow{f}:\mathbb{R}\to\mathbb{R}^2$ dérivable. Pour tout
+$t\in\mathbb{R}$, on note $M(t)$ le point de $\mathbb{R}^2$ tel que $\overrightarrow{OM(t)}=\overrightarrow{f}(t)$. Calculer la dérivée de la fonction
+$\theta:\mathbb{R}\to\mathbb{R}$ définie par $\theta(t)=\left\|\overrightarrow{FM(t)}\right\|-\left\|\overrightarrow{F'M(t)}\right\|$.
+}
+\reponse{
+Comme pour tout $t\in\mathbb{R}$, $M(t)$ est distinct de $F$ et $F'$, la fonction $\theta$ est dérivable sur $\mathbb{R}$. On utilise la
+formule de dérivation de la norme, on obtient, pour tout $t\in\mathbb{R}$ :
+\[
+\theta'(t)=\frac{\left\langle\overrightarrow{FM(t)}\mid\overrightarrow{f}'(t)\right\rangle}{\left\|\overrightarrow{FM(t)}\right\|}-\frac{\left\langle\overrightarrow{F'M(t)}\mid\overrightarrow{f}'(t)\right\rangle}{\left\|\overrightarrow{F'M(t)}\right\|}=\left\langle\overrightarrow{u}(t)\mid\overrightarrow{f}'(t)\right\rangle
+\]
+avec $\overrightarrow{u}(t)=\dfrac{\overrightarrow{FM(t)}}{\left\|\overrightarrow{FM(t)}\right\|}-\dfrac{\overrightarrow{F'M(t)}}{\left\|\overrightarrow{F'M(t)}\right\|}$. Comme $|\theta|$ est constante et $\theta$
+continue, on sait aussi que $\theta'=0$ et il vient que $\left\langle\overrightarrow{u}(t)\mid\overrightarrow{f}'(t)\right\rangle=0$.
+}
+
+\item \question{En déduire que si $M$ est un point de l'hyperbole, la normale en $M$ est la bissectrice extérieure des droites $(FM)$ et $(F'M)$.}
+\indication{
+Si $\overrightarrow{v}$ et $\overrightarrow{w}$ sont des vecteurs unitaires dirigeant deux droites sécantes, les vecteurs $\overrightarrow{v}+\overrightarrow{w}$ et $\overrightarrow{v}-\overrightarrow{w}$ dirigent les bissectrices
+de ces droites.
+}
+\reponse{
+Soit $t\in\mathbb{R}$ et soit $M$ le point de l'hyperbole de paramètre $t$. Le vecteur $\overrightarrow{f}'(t)$ dirige la tangente à l'hyperbole en $M$. On
+sait d'après la question précédente que $\overrightarrow{u}(t)$ est orthogonal à $\overrightarrow{f}'(t)$ et donc il dirige la normale en $M$ à l'hyperbole. Comme
+différence de deux vecteurs unitaires dirigeant $(FM)$ et $(F'M)$, il dirige aussi la bissectrice extérieure des droites $(FM)$ et $(F'M)$.
+}
+
+\item \question{Que dire de la tangente à $\mathscr{H}$ en $M$ ?}
+\reponse{
+C'est la bissectrice intérieure des droites $(FM)$ et $(F'M)$.
+}
+\end{enumerate}
+}

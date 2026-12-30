@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 5.32, p. 226
+\uuid{tRnJ}
+\titre{Deux fonctions primitives l'une de l'autre}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Autre}
+\theme{théorème fondamental de l'analyse, équation différentielle linéaire du second ordre, équation intégrale}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.c, pcsi.techniques-calcul-primitives.c, ptsi.techniques-calcul-primitives.c}
+
+\contenu{
+\question{
+Soient deux fonctions $f$ et $g$ continues sur $[0,1]$ telles que $\forall x\in[0,1]$,
+\[
+f(x)=\int_0^xg(t)\,\mathrm{d}t\quad\text{et}\quad g(x)=\int_0^xf(t)\,\mathrm{d}t
+\]
+Montrer que $f$ et $g$ sont nulles.
+}
+\reponse{
+D'après le théorème fondamental, puisque $g$ est continue sur $[0,1]$, la fonction $f$ est de classe $\mathscr{C}^1$ sur
+$[0,1]$, et de même, $g$ est de classe $\mathscr{C}^1$ sur $[0,1]$, avec $\forall x\in[0,1]$, $f'(x)=g(x)$ et $g'(x)=f(x)$. On
+en déduit que $f$ et $g$ sont deux fois dérivables sur $[0,1]$ et que $\forall x\in[0,1]$, $f''(x)=g'(x)=f(x)$, et
+$g''(x)=g(x)$. Par conséquent, il existe quatre constantes $(A,B)\in\mathbb{R}^2$ et $(A',B')\in\mathbb{R}^2$ telles que
+\[
+\forall x\in[0,1],\ f(x)=A\operatorname{sh} x+B\operatorname{ch} x\quad\text{et}\quad g(x)=A'\operatorname{sh} x+B'\operatorname{ch} x
+\]
+En injectant dans $f(x)=\int_0^xg(t)\,\mathrm{d}t$, et dans $g(x)=\int_0^xf(t)\,\mathrm{d}t$, on trouve que $A=B=A'=B'=0$ et par
+conséquent, $f=g=0$.
+}
+}

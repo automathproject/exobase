@@ -1,0 +1,31 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.91, p. 1006
+\uuid{RB53}
+\titre{Composée d'une homothétie et d'une projection}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Changement de base, matrice de passage}
+\theme{homothétie, projection, noyau, image, changement de base}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.changements-bases.a, pcsi.matrices-applications-lineaires.c, ptsi.matrices-applications-lineaires.c, mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b, mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.d, ptsi.applications-lineaires.d}
+
+\contenu{
+\texte{Soit $e=(e_1,e_2,e_3)$ la base canonique de $\mathbb{R}^3$ et soit $A=\begin{pmatrix}2&4&4\\0&4&2\\0&-4&-2\end{pmatrix}$. Notons $f$ l'endomorphisme de $\mathbb{R}^3$ dont la matrice dans la base $e$ est $A$.}
+\begin{enumerate}
+\item \question{Déterminer $\operatorname{Ker} f$ et $\operatorname{Im} f$. Démontrer que ces sous-espaces sont supplémentaires dans $\mathbb{R}^3$.}
+\reponse{Pour tout $(x,y,z)\in\mathbb{R}^3$, on vérifie facilement que $f(x,y,z)=(2x+4y+4z,4y+2z,-4y-2z)$. On en déduit que $\operatorname{Ker} f=\operatorname{Vect}(\varepsilon_3)$ où $\varepsilon_3=(2,1,-2)$ et que $\operatorname{Im} f=\operatorname{Vect}(\varepsilon_1,\varepsilon_2)$ où $\varepsilon_1=(1,0,0)$ et $\varepsilon_2=(0,1,-1)$. On vérifie facilement que la famille $\varepsilon=(\varepsilon_1,\varepsilon_2,\varepsilon_3)$ est une base de $\mathbb{R}^3$. Comme $(\varepsilon_3)$ est une base de $\operatorname{Ker} f$ et que $(\varepsilon_1,\varepsilon_2)$ est une base de $\operatorname{Im} f$, on sait que $\operatorname{Im} f$ et $\operatorname{Ker} f$ sont supplémentaires dans $\mathbb{R}^3$.}
+\item \question{Déterminer une base adaptée à la supplémentarité de $\operatorname{Im} f$ et de $\operatorname{Ker} f$ et écrire la matrice de $f$ dans cette base.}
+\reponse{
+La famille $\varepsilon$ est adaptée à la supplémentarité de $\operatorname{Im} f$ et de $\operatorname{Ker} f$. Utilisant la formule de changement de base : $\operatorname{Mat}_\varepsilon(f)=P_{\varepsilon\to e}\operatorname{Mat}_e(f)P_{e\to\varepsilon}$ où $P_{e\to\varepsilon}=\begin{pmatrix}1&0&2\\0&1&1\\0&-1&-2\end{pmatrix}$ et où $P_{\varepsilon\to e}=(P_{e\to\varepsilon})^{-1}=\begin{pmatrix}1&2&2\\0&2&1\\0&-1&-1\end{pmatrix}$, on obtient
+\[
+\operatorname{Mat}_\varepsilon(f)=\begin{pmatrix}2&0&0\\0&2&0\\0&0&0\end{pmatrix}
+\]
+}
+\item \question{Écrire $f$ comme composée de transformations vectorielles élémentaires.}
+\reponse{$f$ est alors la composée de l'homothétie vectorielle de rapport $2$ et de la projection de $\mathbb{R}^3$ sur le plan $\operatorname{Im} f$ parallèlement à la droite $\operatorname{Ker} f$.}
+\end{enumerate}
+}

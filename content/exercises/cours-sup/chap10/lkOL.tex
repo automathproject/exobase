@@ -1,0 +1,52 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.7, p. 372
+\uuid{lkOL}
+\titre{Convergence de six suites (2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{limite de suite, suites extraites, croissances comparées, suite géométrique}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c}
+
+\contenu{
+\texte{Étudier la convergence des suites suivantes, données par leur terme général :}
+\begin{enumerate}
+\item \question{$u_n=(-3)^n+3^n$}
+\reponse{
+$u_{2n}=3^{2n}+3^{2n}\xrightarrow[n\to+\infty]{}+\infty$ et $u_{2n+1}=-3^{2n+1}+3^{2n+1}=0\xrightarrow[n\to+\infty]{}0$. On a ainsi extrait deux suites de la suite $(u_n)$ qui ne
+tendent pas vers une même limite. Par conséquent, $(u_n)$ diverge.
+}
+
+\item \question{$u_n=\dfrac{2^{2n}+n3^n}{2^{2n}-n3^n}$}
+\reponse{
+$u_n=\dfrac{2^{2n}+n3^n}{2^{2n}-n3^n}=\dfrac{4^n+n3^n}{4^n-n3^n}=\dfrac{4^n}{4^n}\,\dfrac{1+\dfrac{n}{\left(\frac{4}{3}\right)^n}}{1-\dfrac{n}{\left(\frac{4}{3}\right)^n}}$.
+Par croissances comparées $\dfrac{n}{\left(\frac{4}{3}\right)^n}\xrightarrow[n\to+\infty]{}0$. Donc : $u_n\xrightarrow[n\to+\infty]{}1$.
+}
+
+\item \question{$u_n=\dfrac{a^n+b^n}{a^n-b^n}$ où $a,b\in\mathbb{R}$ et $0<a<b$.}
+\reponse{
+$u_n=\dfrac{a^n+b^n}{a^n-b^n}=\dfrac{b^n}{b^n}\,\dfrac{1+\left(\frac{a}{b}\right)^n}{-1+\left(\frac{a}{b}\right)^n}\xrightarrow[n\to+\infty]{}-1$ car
+$\left(\dfrac{a}{b}\right)^n$ est le terme général d'une suite géométrique de raison $\dfrac{a}{b}\in\left]-1,1\right[$.
+}
+
+\item \question{$u_n=\dfrac{3^n-4}{3^n+2}$}
+\reponse{
+$u_n=\dfrac{3^n-4}{3^n+2}=\dfrac{3^n}{3^n}\,\dfrac{1-\frac{4}{3^n}}{1+\frac{2}{3^n}}\xrightarrow[n\to+\infty]{}1$ par opérations sur les limites.
+}
+
+\item \question{$u_n=\dfrac{\cos n}{n}$}
+\reponse{
+Pour tout réel $x$, $-1\leqslant\cos x\leqslant1$, donc pour tout $n\in\mathbb{N}^*$, $-\dfrac{1}{n}\leqslant\dfrac{\cos n}{n}\leqslant\dfrac{1}{n}$. D'après
+le théorème des gendarmes : $u_n\xrightarrow[n\to+\infty]{}0$.
+}
+
+\item \question{$u_n=\dfrac{-n^2+1}{n^2+3}$}
+\reponse{
+$u_n=\dfrac{-n^2+1}{n^2+3}=\dfrac{n^2}{n^2}\,\dfrac{-1+\frac{1}{n^2}}{1+\frac{3}{n^2}}\xrightarrow[n\to+\infty]{}-1$ par opérations sur les limites.
+}
+\end{enumerate}
+}

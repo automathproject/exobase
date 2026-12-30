@@ -1,0 +1,54 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.59, p. 794
+\uuid{IgZ0}
+\titre{Produits et somme de cotangentes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{factorisation, racines de l'unité, produit de cotangentes, relations coefficients-racines}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.f, pcsi.polynomes.e, ptsi.polynomes.e, mpsi-mp2i.nombres-complexes.d, pcsi.nombres-complexes.d, ptsi.nombres-complexes.d}
+
+\contenu{
+\texte{Soit $n\in\mathbb{N}$, $n\geqslant2$.}
+\begin{enumerate}
+\item \question{Factoriser dans $\mathbb{C}[X]$ le polynôme : $P=(X+1)^n-(X-1)^n$.}
+\reponse{
+Remarquons que $\deg P=n-1$, de coefficient dominant $2n$. Il nous faut alors trouver les $n-1$ racines de $P$ dans $\mathbb{C}$. Remarquons que $1$ n'est pas une racine de $P$. Soit $x\in\mathbb{C}\setminus\{1\}$. On a, avec $\omega=e^{2i\pi/n}$, en remarquant que $\dfrac{x+1}{x-1}\neq1$ :
+\[
+\begin{aligned}
+P(x)=0\Longleftrightarrow\quad &\left(\frac{x+1}{x-1}\right)^n=1\\
+\Longleftrightarrow\quad &\exists k\in\llbracket1,n-1\rrbracket,\ \frac{x+1}{x-1}=\omega^k\quad\text{(racines $n$-ièmes de l'unité)}\\
+\Longleftrightarrow\quad &\exists k\in\llbracket1,n-1\rrbracket,\ x=\frac{\omega^k+1}{\omega^k-1}\\
+\Longleftrightarrow\quad &\exists k\in\llbracket1,n-1\rrbracket,\ x=\frac{e^{ik\pi/n}+e^{-ik\pi/n}}{e^{ik\pi/n}-e^{-ik\pi/n}}\quad\text{(angles moitiés)}\\
+\Longleftrightarrow\quad &\exists k\in\llbracket1,n-1\rrbracket,\ x=-i\operatorname{cotan}\frac{k\pi}{n}\quad\text{(formules d'Euler)}
+\end{aligned}
+\]
+Comme le coefficient du terme dominant de $P$ est $2n$, on obtient alors $\boxed{P=2n\displaystyle\prod_{k=1}^{n-1}\left(X+i\operatorname{cotan}\frac{k\pi}{n}\right)}$.
+}
+
+\item \question{En déduire pour tout $m\in\mathbb{N}^*$, $\displaystyle\prod_{k=1}^{2m}\operatorname{cotan}\frac{k\pi}{2m+1}$ et $\displaystyle\prod_{k=1}^m\operatorname{cotan}\frac{k\pi}{2m+1}$.}
+\reponse{
+On suppose ici que $n=2m+1$. On identifie les termes constants entre l'expression développée et l'expression factorisée de $P$. On trouve alors que : $2(2m+1)\displaystyle\prod_{k=1}^{2m}\left(i\operatorname{cotan}\frac{k\pi}{2m+1}\right)=2$ ce qui amène, puisque $i^{2m}=(-1)^m$ : $\boxed{\displaystyle\prod_{k=1}^{2m}\operatorname{cotan}\frac{k\pi}{2m+1}=\frac{(-1)^m}{2m+1}}$.
+
+Remarquons que pour tout $k\in\llbracket1,m\rrbracket$, $\dfrac{(m+k)\pi}{2m+1}=\pi-\dfrac{(m-k+1)\pi}{2m+1}$ donc
+\[
+\begin{aligned}
+\prod_{k=1}^{2m}\operatorname{cotan}\frac{k\pi}{2m+1}&=\prod_{k=1}^m\operatorname{cotan}\frac{k\pi}{2m+1}\prod_{k=1}^m\operatorname{cotan}\left(\pi-\frac{(m-k+1)\pi}{2m+1}\right)\\
+&=\prod_{k=1}^m\operatorname{cotan}\frac{k\pi}{2m+1}\times(-1)^m\times\prod_{k=1}^m\operatorname{cotan}\frac{k\pi}{2m+1}\\
+&=(-1)^m\left(\prod_{k=1}^m\operatorname{cotan}\frac{k\pi}{2m+1}\right)^2
+\end{aligned}
+\]
+car pour tout $x\not\equiv0\ [\pi]$, $\operatorname{cotan}(\pi-x)=-\operatorname{cotan} x$. Les cotangentes du dernier produit sont positives, donc finalement : $\boxed{\displaystyle\prod_{k=1}^m\operatorname{cotan}\frac{k\pi}{2m+1}=\sqrt{\frac{1}{2m+1}}}$.
+}
+
+\item \question{En déduire aussi pour tout $m\in\mathbb{N}^*$, $\displaystyle\sum_{k=1}^{2m}\operatorname{cotan}\frac{k\pi}{2m+1}$.}
+\reponse{
+En développant avec la formule du binôme, on remarque que le coefficient du terme de degré $n-2$ dans $P$ est nul. On en déduit que la somme des racines de $P$ est nulle, ce qui donne $\boxed{\displaystyle\sum_{k=1}^{2m}\operatorname{cotan}\frac{k\pi}{2m+1}=0}$. On retrouve facilement ce résultat en utilisant la relation $\operatorname{cotan}(\pi-x)=-\operatorname{cotan} x$.
+}
+\end{enumerate}
+}

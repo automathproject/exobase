@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.52, p. 333
+\uuid{QRia}
+\titre{Relation de récurrence entre les arrangements}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Cardinal}
+\theme{arrangements, injections, dénombrement, partition}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.denombrement.a, mpsi-mp2i.denombrement.b, pcsi.denombrement.a, pcsi.denombrement.b, ptsi.denombrement.a, ptsi.denombrement.b}
+
+\contenu{
+\question{
+On note $A_n^p$ le nombre de $p$-listes d'éléments distincts d'un ensemble à $n$ éléments. Montrer que pour $1<p<n$,
+\[
+A_n^p=pA_{n-1}^{p-1}+A_{n-1}^p
+\]
+Retrouver ce résultat de façon combinatoire.
+}
+\reponse{
+Par le calcul, en utilisant que $A_n^p=p!\dbinom{n}{p}$ et l'additivité des coefficients binomiaux :
+\[
+pA_{n-1}^{p-1}+A_{n-1}^p=p(p-1)!\binom{n-1}{p-1}+p!\binom{n-1}{p}=p!\binom{n}{p}=A_n^p.
+\]
+De façon combinatoire : $A_n^p$ est le nombre d'injections de $I_p=\llbracket1,p\rrbracket$ vers $I_n=\llbracket1,n\rrbracket$. On note $\mathscr{I}(X,Y)$
+l'ensemble des injections de $X$ vers $Y$ et on partitionne les injections en deux ensembles :
+\[
+A_1=\{f\in\mathscr{I}(I_p,I_n)\mid n\in f(I_p)\}\quad\text{et}\quad A_2=\{f\in\mathscr{I}(I_p,I_n)\mid n\notin f(I_p)\}
+\]
+On montre que $A_2$ est en bijection avec $\mathscr{I}(I_p,I_{n-1})$ et donc que $|A_2|=A_{n-1}^p$. On partitionne ensuite $A_1$ en classes
+$B_k=\{f\in A_1\mid f(k)=n\}$ disjointes où $k\in\llbracket1,p\rrbracket$. On montre que $B_k$ est en bijection avec $\mathscr{I}(I_{p-1},I_{n-1})$ et donc
+que $|B_k|=A_{n-1}^{p-1}$. Comme il y a $p$ classes $B_k$, il vient que $|A_1|=pA_{n-1}^{p-1}$ d'où le résultat.
+}
+}

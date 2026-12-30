@@ -1,0 +1,63 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.25, p. 780
+\uuid{MO5c}
+\titre{Relation de Bézout entre (1 − X) puissance n et X puissance n}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Pgcd}
+\theme{relation de Bézout, théorème de Gauss, division euclidienne, coefficients binomiaux}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.b, pcsi.polynomes.b, ptsi.polynomes.b, mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d, mpsi-mp2i.polynomes-fractions-rationnelles.e}
+
+\contenu{
+\texte{Soit $n\in\mathbb{N}^*$.}
+\begin{enumerate}
+\item \question{Démontrer qu'il existe un unique couple $(P,Q)\in\mathbb{Q}_{n-1}[X]^2$, tel que $(1-X)^nP(X)+X^nQ(X)=1$.}
+\reponse{
+Unicité : soit $\left(P_1,Q_1\right)$ un autre couple. On a $(1-X)^n\left(P-P_1\right)+X^n\left(Q-Q_1\right)=0$. Donc $X^n$ divise $(1-X)^n\left(P-P_1\right)$. Comme $X^n$ et $(1-X)^n$ sont premiers entre eux, d'après le lemme de Gauss, $X^n$ divise $P-P_1$. Comme ce dernier est de degré $<n$, $P-P_1=0$. Par suite, $Q=Q_1$.
+
+Existence : les polynômes $X$ et $1-X$ sont premiers entre eux. Il en est donc de même pour $(1-X)^n$ et $X^n$. D'après la propriété de Bézout, il existe deux polynômes $P_0$ et $Q_0$ tels que $(1-X)^nP_0(X)+X^nQ_0(X)=1$. Reste à régler le problème des degrés. Or pour tout polynôme $A$ de $\mathbb{Q}[X]$, le couple $\left(P_0-AX^n,Q_0+A(1-X)^n\right)$ est aussi solution. À partir de là, on effectue la division euclidienne de $P_0$ par $X^n$ : $P_0=AX^n+P$ avec $\deg P<n$. En posant $Q=Q_0+A(1-X)^n$ on a $X^nQ(X)=1-(1-X)^nP(X)$. En regardant les degrés, on a $n+\deg Q=n+\deg P$ et donc $\deg Q<n$.
+}
+
+\item \question{Démontrer que $P(X)=Q(1-X)$.}
+\reponse{
+En substituant $1-X$ à $X$ on a $X^nP(1-X)+(1-X)^nQ(1-X)=1$. Comme $\deg Q(1-X)=\deg Q<n$ et $\deg P(1-X)<n$, d'après l'unicité précédente, on en déduit que $Q(1-X)$, qui joue le rôle de $P$, est égal à $P$.
+}
+
+\item \question{Démontrer que $\exists a\in\mathbb{Q}$, $(1-X)P'(X)-nP(X)=aX^{n-1}$.}
+\reponse{
+En dérivant $(1-X)^nP(X)+X^nQ(X)=1$, on trouve $-n(1-X)^{n-1}P+nX^{n-1}Q(X)+(1-X)^nP'+X^nQ'(X)=0$, soit
+\[
+(1-X)^{n-1}\left((1-X)P'-nP\right)+X^{n-1}\left(XQ'+nQ\right)=0.
+\]
+On applique à nouveau le lemme de Gauss car $X^{n-1}$ divise $(1-X)^{n-1}\left((1-X)P'-nP\right)$ et est premier avec $(1-X)^{n-1}$ donc $X^{n-1}$ divise $(1-X)P'-nP$. Comme $\deg\left((1-X)P'-nP\right)\leqslant n-1$, on en déduit l'existence d'un $a\in\mathbb{Q}$ (éventuellement nul) tel que $(1-X)P'-nP=aX^{n-1}$.
+}
+
+\item \question{Calculer $P(0)$.}
+\reponse{
+On a $(1-0)^nP(0)+0^nQ(0)=1$ donc $P(0)=1$.
+}
+
+\item \question{Déterminer les coefficients de $P$.}
+\reponse{
+On écrit $P=\displaystyle\sum_{k=0}^{n-1}a_kX^k$ avec $a_0=1$, $P'=\displaystyle\sum_{k=1}^{n-1}ka_kX^{k-1}$, $XP'=\displaystyle\sum_{k=1}^{n-1}ka_kX^k$. D'où
+\[
+(1-X)P'-nP=\sum_{k=0}^{n-2}(k+1)a_{k+1}X^k-\sum_{k=1}^{n-1}ka_kX^k-\sum_{k=0}^{n-1}na_kX^k=aX^{n-1}.
+\]
+On regarde, suivant les valeurs de $k$, le coefficient de $X^k$.
+\begin{itemize}
+\item $k=n-1$ : $-(n-1)a_{n-1}-na_{n-1}=a$, soit $a=-(2n-1)a_{n-1}$.
+\item $k\in\llbracket0,n-2\rrbracket$ : $(k+1)a_{k+1}-ka_k-na_k=0$ soit $(k+1)a_{k+1}=(n+k)a_k$ ou $a_{k+1}=\dfrac{n+k}{k+1}a_k$. En particulier, $a_1=n$.
+\end{itemize}
+On trouve, pour $k\in\llbracket0,n-1\rrbracket$,
+\[
+a_k=\frac{n+k-1}{k}\times\cdots\times\frac{n+1}{2}\times n=\frac{(n+k-1)!}{k!(n-1)!}=\binom{n+k-1}{k}.
+\]
+En particulier, $a_{n-1}=\dfrac{(2n-2)!}{(n-1)!(n-1)!}=\dbinom{2n-2}{n-1}$.
+}
+\end{enumerate}
+}

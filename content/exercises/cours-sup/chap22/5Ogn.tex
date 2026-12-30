@@ -1,0 +1,164 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.34, p. 818
+\uuid{5Ogn}
+\titre{Neuf primitives avec changement de variable}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Changement de variables}
+\theme{primitives, changement de variable, fonctions circulaires, radicaux, fonctions hyperboliques}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f, mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\texte{Calculer les primitives des fonctions suivantes :}
+\begin{enumerate}
+\item \question{$\displaystyle\int\dfrac{\sqrt{x}}{x^2+1}\,\mathrm{d}x$}
+\reponse{
+On pose $u=\sqrt{x}$, d'où $\displaystyle\int\dfrac{\sqrt{x}}{x^2+1}\,\mathrm{d}x=\displaystyle\int\dfrac{2u^2}{u^4+1}\,\mathrm{d}u$. $u^4+1=(u^2+\sqrt{2}u+1)(u^2-\sqrt{2}u+1)$, la décomposition sur $\mathbb{R}$ donne $\dfrac{2u^2}{u^4+1}=\dfrac{-1}{\sqrt{2}}\dfrac{u}{u^2+\sqrt{2}u+1}+\dfrac{1}{\sqrt{2}}\dfrac{u}{u^2-\sqrt{2}u+1}$. Ce qui donne :
+\[
+\begin{aligned}
+&\frac{-1}{2\sqrt{2}}\int\frac{2u+\sqrt{2}-\sqrt{2}}{u^2+\sqrt{2}u+1}\,\mathrm{d}u+\frac{1}{2\sqrt{2}}\int\frac{2u-\sqrt{2}+\sqrt{2}}{u^2-\sqrt{2}u+1}\,\mathrm{d}u\\
+={}&\frac{1}{2\sqrt{2}}\ln\left(\frac{u^2-\sqrt{2}u+1}{u^2+\sqrt{2}u+1}\right)+\frac{1}{2}\int\frac{\mathrm{d}u}{\left(u+\frac{1}{\sqrt{2}}\right)^2+\frac{1}{2}}+\frac{1}{2}\int\frac{\mathrm{d}u}{\left(u-\frac{1}{\sqrt{2}}\right)^2+\frac{1}{2}}.
+\end{aligned}
+\]
+Donc
+\[
+\int\frac{\sqrt{x}}{x^2+1}\,\mathrm{d}x=\frac{1}{2\sqrt{2}}\ln\left(\frac{x-\sqrt{2x}+1}{x+\sqrt{2x}+1}\right)+\frac{\sqrt{2}}{2}\arctan(\sqrt{2x}+1)+\frac{\sqrt{2}}{2}\arctan(\sqrt{2x}-1)+C.
+\]
+}
+
+\item \question{$\displaystyle\int\dfrac{x-1}{x+1}\sqrt{2x-x^2}\,\mathrm{d}x$}
+\reponse{
+Les primitives existent sur $[0,2]$. En posant $u=x-1$, puis $u=\sin\theta$, $\theta\in\left[-\dfrac{\pi}{2},\dfrac{\pi}{2}\right]$,
+\[
+\begin{aligned}
+\int\frac{x-1}{x+1}\sqrt{2x-x^2}\,\mathrm{d}x&=\int\frac{u}{u+2}\sqrt{1-u^2}\,\mathrm{d}u=\int\frac{\sin\theta}{2+\sin\theta}\sqrt{1-\sin^2\theta}\cos\theta\,\mathrm{d}\theta\\
+&=\int\frac{\sin\theta(1-\sin^2\theta)}{2+\sin\theta}\,\mathrm{d}\theta=\int\left(-\sin^2\theta+2\sin\theta-3+\frac{6}{2+\sin\theta}\right)\mathrm{d}\theta\\
+&=-\frac{7\theta}{2}+\frac{\sin2\theta}{4}-2\cos\theta+6\int\frac{\mathrm{d}t}{1+t+t^2}
+\end{aligned}
+\]
+en posant $t=\tan\left(\dfrac{\theta}{2}\right)$. On trouve donc, avec $\theta=\arcsin(x-1)$,
+\[
+\int\frac{x-1}{x+1}\sqrt{2x-x^2}\,\mathrm{d}x=-\frac{7\theta}{2}+\frac{\sin2\theta}{4}-2\cos\theta+4\sqrt{3}\arctan\left(\frac{2\tan\left(\frac{\theta}{2}\right)+1}{\sqrt{3}}\right)+C.
+\]
+}
+
+\item \question{$\displaystyle\int\dfrac{\mathrm{d}x}{\cos x-\cos3x}$}
+\reponse{
+On a $\cos x-\cos3x=2\sin x\sin2x=4\sin^2x\cos x$. D'où $\displaystyle\int\dfrac{\mathrm{d}x}{\cos x-\cos3x}=\dfrac{1}{4}\displaystyle\int\dfrac{\cos x\,\mathrm{d}x}{\sin^2x\cos^2x}$.
+
+On pose $t=\sin x$, $\displaystyle\int\dfrac{\mathrm{d}x}{\cos x-\cos3x}=\dfrac{1}{4}\displaystyle\int\dfrac{\mathrm{d}t}{t^2(1-t^2)}$. Or $\dfrac{1}{t^2(1-t^2)}=\dfrac{1}{t^2}+\dfrac{1}{2}\dfrac{1}{t+1}-\dfrac{1}{2}\dfrac{1}{t-1}$. Donc
+\[
+\int\frac{\mathrm{d}x}{\cos x-\cos3x}=-\frac{1}{4t}+\frac{1}{8}\ln\left|\frac{t+1}{t-1}\right|+C=-\frac{1}{4\sin x}+\frac{1}{8}\ln\left(\frac{\sin x+1}{1-\sin x}\right)+C.
+\]
+}
+
+\item \question{$\displaystyle\int\dfrac{\mathrm{d}x}{\tan x-\tan\alpha}$}
+\reponse{
+On pose $t=\tan x$, et on décompose $\dfrac{1}{(t^2+1)(t-\tan\alpha)}=\dfrac{A}{t-\tan\alpha}+\dfrac{Bt+C}{t^2+1}$. On obtient $A=\dfrac{1}{1+\tan^2\alpha}=\cos^2\alpha$ et $Bi+C=\dfrac{1}{i-\tan\alpha}=\dfrac{-\tan\alpha-i}{1+\tan^2\alpha}=-i\cos^2\alpha-\cos\alpha\sin\alpha$. D'où $C=-\cos\alpha\sin\alpha$ et $B=-\cos^2\alpha$. Donc
+\[
+\begin{aligned}
+\int\frac{\mathrm{d}x}{\tan x-\tan\alpha}&=\cos^2\alpha\ln|t-\tan\alpha|-\frac{1}{2}\cos^2\alpha\ln(t^2+1)-\cos\alpha\sin\alpha\arctan t+C\\
+&=\cos^2\alpha\ln|\tan x-\tan\alpha|+\cos^2\alpha\ln|\cos x|-x\cos\alpha\sin\alpha+C.
+\end{aligned}
+\]
+}
+
+\item \question{$\displaystyle\int x\sqrt{\dfrac{x-1}{x+1}}\,\mathrm{d}x$}
+\reponse{
+On pose $t=\sqrt{\dfrac{x-1}{x+1}}$, $x=\dfrac{1+t^2}{1-t^2}$, $\mathrm{d}x=\dfrac{4t\,\mathrm{d}t}{(1-t^2)^2}$. Donc $\displaystyle\int x\sqrt{\dfrac{x-1}{x+1}}\,\mathrm{d}x=4\displaystyle\int\dfrac{t^2(t^2+1)\,\mathrm{d}t}{(1-t^2)^3}$. On décompose la fraction paire
+\[
+\frac{4t^2(t^2+1)}{(1-t^2)^3}=\frac{A}{(1+t)^3}+\frac{B}{(1+t)^2}+\frac{C}{1+t}+\frac{A}{(1-t)^3}+\frac{B}{(1-t)^2}+\frac{C}{1-t}.
+\]
+En posant $t=-1+h$, $\dfrac{4t^2(t^2+1)}{(1-t^2)^3}=\dfrac{4(2-2h+h^2)(1-2h+h^2)}{h^3(2-h)^3}=\dfrac{4(2-6h+7h^2)}{h^3(8-12h+6h^2)}+o\left(\dfrac{1}{h}\right)$. En posant la division suivant les puissances croissantes de $4-12h+14h^2$ par $4-6h+3h^2$ on trouve
+\[
+\frac{4(2-2h+h^2)(1-2h+h^2)}{(2-h)^3}=1-\frac{3h}{2}+\frac{h^2}{2}+o(h^2).
+\]
+D'où $A=1$, $B=-\dfrac{3}{2}$, $C=\dfrac{1}{2}$. Donc
+\[
+\begin{aligned}
+\int x\sqrt{\frac{x-1}{x+1}}\,\mathrm{d}x&=\frac{1}{2}\left(\frac{1}{(1-t)^2}-\frac{1}{(1+t)^2}\right)-\frac{3}{2}\left(\frac{1}{1-t}-\frac{1}{1+t}\right)+\frac{1}{2}\ln\left|\frac{1+t}{1-t}\right|+C\\
+&=\frac{(x-2)(x+1)}{2}\sqrt{\frac{x-1}{x+1}}+\frac{1}{2}\ln\left|\frac{\sqrt{\frac{x-1}{x+1}}+1}{\sqrt{\frac{x-1}{x+1}}-1}\right|+C.
+\end{aligned}
+\]
+}
+
+\item \question{$\displaystyle\int\arctan\left(\sqrt{\dfrac{x+1}{x+3}}\right)\,\mathrm{d}x$}
+\reponse{
+On se place sur $[-1,+\infty[$. On pose $u=\sqrt{\dfrac{x+1}{x+3}}$, $x=\dfrac{3u^2-1}{1-u^2}=-3+\dfrac{2}{1-u^2}$, $\mathrm{d}x=\dfrac{4u\,\mathrm{d}u}{(1-u^2)^2}$. En intégrant par parties, on obtient
+\[
+\begin{aligned}
+\int\arctan\left(\sqrt{\frac{x+1}{x+3}}\right)\,\mathrm{d}x&=\int\arctan u\,\frac{4u\,\mathrm{d}u}{(1-u^2)^2}=\frac{2\arctan u}{1-u^2}-\int\frac{2\,\mathrm{d}u}{(1-u^2)(1+u^2)}\\
+&=\frac{2\arctan u}{1-u^2}-\int\frac{\mathrm{d}u}{1-u^2}-\int\frac{\mathrm{d}u}{1+u^2}\\
+&=\frac{2\arctan u}{1-u^2}-\arctan u-\frac{1}{2}\ln\left|\frac{1+u}{1-u}\right|+C.
+\end{aligned}
+\]
+On remplace $u$ par $\sqrt{\dfrac{x+1}{x+3}}$ en remarquant que $\dfrac{2}{1-u^2}-1=x+2$ :
+\[
+\int\arctan\left(\sqrt{\frac{x+1}{x+3}}\right)\,\mathrm{d}x=(x+2)\arctan\left(\sqrt{\frac{x+1}{x+3}}\right)-\frac{1}{2}\ln\left|\frac{1+\sqrt{\frac{x+1}{x+3}}}{1-\sqrt{\frac{x+1}{x+3}}}\right|+C.
+\]
+}
+
+\item \question{$\displaystyle\int x\sqrt[3]{\dfrac{x+1}{x-1}}\,\mathrm{d}x$}
+\reponse{
+On pose $u=\sqrt[3]{\dfrac{x+1}{x-1}}$ ; $x=\dfrac{u^3+1}{u^3-1}=1+\dfrac{2}{u^3-1}$ ; $\mathrm{d}x=-\dfrac{6u^2\,\mathrm{d}u}{(u^3-1)^2}$.
+\[
+\int x\sqrt[3]{\frac{x+1}{x-1}}\,\mathrm{d}x=-6\int\frac{(u^6+u^3)\,\mathrm{d}u}{(u^3-1)^3}\quad\text{avec}\quad\frac{u^6+u^3}{(u^3-1)^3}=\frac{1}{u^3-1}+\frac{3}{(u^3-1)^2}+\frac{2}{(u^3-1)^3}.
+\]
+On pose $F_n(u)=\displaystyle\int\dfrac{\mathrm{d}u}{(u^3-1)^n}$. Une intégration par parties donne $F_n(u)=\dfrac{u}{(u^3-1)^n}+3n(F_{n+1}+F_n)$, soit $F_{n+1}=\dfrac{1-3n}{3n}F_n-\dfrac{u}{3n(u^3-1)^n}$. Ce qui donne :
+\[
+F_2=-\frac{2}{3}F_1-\frac{u}{3(u^3-1)}\quad\text{et}\quad F_3=-\frac{5}{6}F_2-\frac{u}{6(u^3-1)^2}.
+\]
+Comme $\dfrac{1}{u^3-1}=\dfrac{1}{3}\dfrac{1}{u-1}-\dfrac{1}{3}\dfrac{u+2}{u^2+u+1}$,
+\[
+F_1(u)=\frac{1}{3}\ln|u-1|-\frac{1}{6}\ln(u^2+u+1)-\frac{\sqrt{3}}{3}\arctan\left(\frac{2u+1}{\sqrt{3}}\right)+C.
+\]
+Donc
+\[
+\begin{aligned}
+F_1+3F_2+2F_3&=F_1+\frac{4}{3}F_2-\frac{u}{3(u^3-1)^2}\\
+&=\frac{1}{9}F_1-\frac{4u}{9(u^3-1)}-\frac{u}{3(u^3-1)^2}.
+\end{aligned}
+\]
+En multipliant par $-6$ :
+\[
+\int x\sqrt[3]{\frac{x+1}{x-1}}\,\mathrm{d}x=-\frac{2}{9}\ln|u-1|+\frac{1}{9}\ln(u^2+u+1)+\frac{2\sqrt{3}}{9}\arctan\left(\frac{2u+1}{\sqrt{3}}\right)+\frac{8u}{3(u^3-1)}+\frac{2u}{(u^3-1)^2}+C.
+\]
+Reste à remplacer $u$ par $\sqrt[3]{\dfrac{x+1}{x-1}}$. Comme $u^3-1=\dfrac{2}{x-1}$, les deux derniers termes ont pour somme $\dfrac{(x-1)(3x+5)}{6}u$.
+}
+
+\item \question{$\displaystyle\int\dfrac{\tan x\,\mathrm{d}x}{1+\sin3x}$}
+\reponse{
+On pose $t=\sin x$. Comme $1+\sin3x=1+3t-4t^3=(1-t)(1+2t)^2$, $\displaystyle\int\dfrac{\sin x\cos x\,\mathrm{d}x}{\cos^2x(1+\sin3x)}=\displaystyle\int\dfrac{t\,\mathrm{d}t}{(1-t^2)(1-t)(1+2t)^2}$.
+\[
+\frac{t}{(1-t^2)(1-t)(1+2t)^2}=\frac{A}{1+t}+\frac{B}{(t-1)^2}+\frac{C}{t-1}+\frac{D}{\left(t+\frac{1}{2}\right)^2}+\frac{E}{t+\frac{1}{2}}.
+\]
+$A=-\dfrac{1}{4}$. En posant $h=t-1$, $\dfrac{1+h}{(2+h)(3+2h)^2}=\dfrac{1}{18}-\dfrac{5h}{108}+o(h)$ en effectuant la division de $1+h$ par $18+33h$. D'où $B=\dfrac{1}{18}$ et $C=-\dfrac{5}{108}$. En posant $h=t+\dfrac{1}{2}$, $\dfrac{h-\frac{1}{2}}{4\left(h-\frac{3}{2}\right)^2\left(h+\frac{1}{2}\right)}=-\dfrac{1}{9}+\dfrac{8h}{27}+o(h)$ en effectuant la division de $-1+2h$ par $9+6h$. D'où $D=-\dfrac{1}{9}$ et $E=\dfrac{8}{27}$. D'où
+\[
+\begin{aligned}
+\int\frac{\tan x\,\mathrm{d}x}{1+\sin3x}&=-\frac{1}{4}\ln|t+1|-\frac{1}{18}\frac{1}{t-1}-\frac{5}{108}\ln|t-1|+\frac{1}{9}\frac{1}{t+\frac{1}{2}}+\frac{8}{27}\ln\left|t+\frac{1}{2}\right|+C\\
+&=-\frac{\ln(1+\sin x)}{4}-\frac{1}{18(\sin x-1)}-\frac{5\ln(1-\sin x)}{108}+\frac{2}{9(2\sin x+1)}+\frac{8}{27}\ln\left|\sin x+\frac{1}{2}\right|+C.
+\end{aligned}
+\]
+}
+
+\item \question{$\displaystyle\int\dfrac{\mathrm{d}x}{2\operatorname{ch} x+\operatorname{sh} x+1}$}
+\reponse{
+En posant $t=\operatorname{th}\dfrac{x}{2}$,
+\[
+\int\frac{\mathrm{d}x}{2\operatorname{ch} x+\operatorname{sh} x+1}=\int\frac{2\,\mathrm{d}t}{t^2+2t+3}=\sqrt{2}\arctan\left(\frac{t+1}{\sqrt{2}}\right)+C=\sqrt{2}\arctan\left(\frac{\operatorname{th}\frac{x}{2}+1}{\sqrt{2}}\right)+C.
+\]
+Ou alors, en posant $u=e^x$,
+\[
+\begin{aligned}
+\int\frac{\mathrm{d}x}{2\operatorname{ch} x+\operatorname{sh} x+1}&=\int\frac{\mathrm{d}x}{e^x+e^{-x}+\frac{e^x-e^{-x}}{2}+1}=\int\frac{2\,\mathrm{d}u}{3u^2+2u+1}\\
+&=\sqrt{2}\arctan\left(\frac{3u+1}{\sqrt{2}}\right)+C=\sqrt{2}\arctan\left(\frac{3e^x+1}{\sqrt{2}}\right)+C.
+\end{aligned}
+\]
+}
+\end{enumerate}
+}

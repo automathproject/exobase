@@ -1,0 +1,85 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 1.12, p. 44
+\uuid{gx7b}
+\titre{Valeurs exactes de tangentes de multiples de pi/5 et pi/10}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Racine n-ieme}
+\theme{racines de l'unité, formule du binôme, tangente, valeurs exactes}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-complexes.f, pcsi.nombres-complexes.f, ptsi.nombres-complexes.f, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d}
+
+\contenu{
+\begin{enumerate}
+\item \question{Résoudre dans $\mathbb{C}$, l'équation
+\[
+(1+iz)^5=(1-iz)^5\quad(\star)
+\]}
+\reponse{
+Soit $z$ une solution de $(\star)$. $z\neq-i$ donc $1-iz\neq0$. Posons $U=\dfrac{1+iz}{1-iz}$. Le nombre complexe $U$
+doit vérifier $U^5=1$. En posant $\omega=e^{i\frac{2\pi}{5}}$, il existe $k\in\llbracket 0,4\rrbracket$ tel que :
+\[
+U=\omega^k
+\]
+Alors :
+\[
+z=-i\frac{\omega^k-1}{\omega^k+1}=\tan\left(\frac{k\pi}{5}\right)
+\]
+On vérifie réciproquement, que $\boxed{z=\tan\dfrac{k\pi}{5}}$ est solution pour $k\in\llbracket 0,4\rrbracket$.
+}
+
+\item \question{En déduire les valeurs de $\tan\dfrac{\pi}{5}$ et $\tan\dfrac{2\pi}{5}$, que l'on exprimera sous la forme :
+\[
+\sqrt{p+q\sqrt{n}},\quad(n,p,q)\in\mathbb{Z}^3
+\]}
+\reponse{
+Résolvons de façon différente l'équation $(\star)$ en développant les deux membres à l'aide de la formule du binôme de
+Newton :
+\[
+\begin{aligned}
+& 1+5(iz)+10(iz)^2+10(iz)^3+5(iz)^4+(iz)^5\\
+& =1-5(iz)+10(iz)^2-10(iz)^3+5(iz)^4-(iz)^5\\
+\Longleftrightarrow\quad & 5iz+10(iz)^3+(iz)^5=0\\
+\Longleftrightarrow\quad & z\left[z^4-10z^2+5\right]=0
+\end{aligned}
+\]
+Et si $z$ est une solution non-nulle, $Z=z^2$ est racine du trinôme
+\[
+Z^2-10Z+5=0
+\]
+qui possède deux racines réelles :
+\[
+Z_1=5-2\sqrt{5}\quad Z_2=5+2\sqrt{5}
+\]
+et donc, les racines de $(\star)$ sont :
+\[
+\boxed{0,\quad\pm\sqrt{5+2\sqrt{5}},\quad\pm\sqrt{5-2\sqrt{5}}}
+\]
+Comme $\tan\dfrac{k\pi}{5}$ est strictement positif pour $k=1,2$, et que $\tan\dfrac{\pi}{5}<\tan\dfrac{2\pi}{5}$, on
+trouve que
+\[
+\boxed{\tan\frac{\pi}{5}=\sqrt{5-2\sqrt{5}}}\quad\text{et}\quad\boxed{\tan\frac{2\pi}{5}=\sqrt{5+2\sqrt{5}}}
+\]
+}
+
+\item \question{En déduire la valeur de $\tan\dfrac{\pi}{10}$.}
+\reponse{
+En utilisant la formule de trigonométrie :
+\[
+\tan2\theta=\frac{2\tan\theta}{1-\tan^2\theta}
+\]
+avec $\theta=\dfrac{\pi}{10}$, et en posant $A=\tan\dfrac{\pi}{10}$, $A$ doit vérifier :
+\[
+\sqrt{5-2\sqrt{5}}\,A^2+2A-\sqrt{5-2\sqrt{5}}=0
+\]
+et $A$ est alors la seule racine positive de ce trinôme :
+\[
+\boxed{A=\frac{\sqrt{2}\sqrt{3-\sqrt{5}}-1}{\sqrt{5-2\sqrt{5}}}=\frac{\sqrt{5}-2}{\sqrt{5-2\sqrt{5}}}}
+\]
+}
+\end{enumerate}
+}

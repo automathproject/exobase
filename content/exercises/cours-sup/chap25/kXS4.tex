@@ -1,0 +1,34 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.78, p. 1000
+\uuid{kXS4}
+\titre{Sous-anneau commutatif de matrices d'ordre 2}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Anneau}
+\theme{anneau, sous-espace vectoriel, matrice inversible, diviseur de zéro}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.espaces-vectoriels.b, pcsi.espaces-vectoriels.b, ptsi.espaces-vectoriels.b, mpsi-mp2i.calcul-matriciel-systemes.a, mpsi-mp2i.calcul-matriciel-systemes.e, pcsi.calcul-matriciel-systemes-lineaires.a, pcsi.calcul-matriciel-systemes-lineaires.d, ptsi.calcul-matriciel-systemes-lineaires.a, ptsi.calcul-matriciel-systemes-lineaires.d, mpsi-mp2i.structures-algebriques.c}
+
+\contenu{
+\texte{Soit $E$ l'ensemble des matrices de $\mathcal{M}_2(\mathbb{K})$ de la forme : $A=\begin{pmatrix}a+b&b\\-b&a-b\end{pmatrix}$ avec $(a,b)\in\mathbb{K}^2$.}
+\begin{enumerate}
+\item \question{Montrer que $E$ est un sous-espace vectoriel de $\mathcal{M}_2(\mathbb{K})$. Donner une base de $E$.}
+\reponse{L'application $\varphi:\left\{\begin{array}{ccc}\mathbb{K}^2 & \longrightarrow & E\\ (a,b) & \longmapsto & \begin{pmatrix}a+b&b\\-b&a-b\end{pmatrix}\end{array}\right.$ est linéaire, clairement surjective. Son noyau est réduit au vecteur nul. $\varphi$ est donc bijective. Une base de $E$ est donc, par exemple, $(\varphi(1,0),\varphi(0,1))$.}
+\item \question{Montrer que $E$ est un sous-anneau commutatif de $\mathcal{M}_2(\mathbb{K})$.}
+\reponse{
+\[
+\varphi(a,b)\varphi(a',b')=\begin{pmatrix}a+b&b\\-b&a-b\end{pmatrix}\begin{pmatrix}a'+b'&b'\\-b'&a'-b'\end{pmatrix}=\begin{pmatrix}aa'+ab'+ba'&ab'+ba'\\-ba'-ab'&aa'-ab'-ba'\end{pmatrix}=\varphi(aa',ab'+ba')
+\]
+$E$ est donc stable par multiplication, et cette formule montre que la multiplication y est commutative. Comme il contient $I_2=\varphi(1,0)$, c'est un sous-anneau de $\mathcal{M}_2(\mathbb{K})$.
+}
+\item \question{Déterminer les éléments inversibles de $E$.}
+\reponse{Les éléments inversibles de $E$ sont ceux pour lesquels $a\neq0$. On a alors $\varphi(a,b)^{-1}=\varphi\left(\dfrac1a,-\dfrac{b}{a^2}\right)$.}
+\item \question{Déterminer les diviseurs de zéro de $E$.}
+\reponse{
+On résout $\varphi(a,b)\varphi(a',b')=0$, c'est-à-dire le système $\begin{cases}aa'=0\\ab'+ba'=0\end{cases}$ avec $\varphi(a,b)$ et $\varphi(a',b')$ non nuls. On obtient par exemple $a=0$, ce qui interdit $b=0$ et implique $a'=0$. Donc les diviseurs de zéro sont les $\varphi(0,b)$ avec $b\neq0$.
+}
+\end{enumerate}
+}

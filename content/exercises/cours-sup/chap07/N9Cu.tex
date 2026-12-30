@@ -1,0 +1,80 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 7.27, p. 299
+\uuid{N9Cu}
+\titre{Demi-axes d'une hyperbole avec un minimum de calculs}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Géométrie}
+\chapitre{Conique}
+\sousChapitre{Hyperbole}
+\theme{conique, hyperbole, invariants, trace et déterminant, changement de repère}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{pt.courbes-implicites-plan.b}
+
+\contenu{
+\question{
+On considère la courbe d'équation
+\[
+3x^2+4xy-12x+16=0
+\]
+dans le repère canonique. Montrer (avec le moins de calculs possible) que cette courbe est une hyperbole dont on précisera les demi-axes ainsi
+que le centre.
+}
+\reponse{
+Le discriminant vaut $\Delta=-4<0$. Cette courbe est soit une hyperbole, soit la réunion de deux droites sécantes. Par un changement
+d'origine de repère défini par les formules
+\[
+\begin{cases}
+x & =X+\alpha\\
+y & =Y+\beta
+\end{cases}
+\]
+pour éliminer les termes linéaires, on choisit $\alpha$ et $\beta$ vérifiant
+\[
+\begin{cases}
+3\alpha+2\beta & =6\\
+\alpha & =0
+\end{cases}
+\]
+c'est-à-dire $\alpha=0$ et $\beta=3$. Le centre du nouveau repère a pour coordonnées $\Omega(0,3)$ et l'équation devient $3X^2+4XY=-16$. Par
+un changement de repère orthonormé (rotation des axes), on sait que l'on peut trouver un angle $\theta$ tel que dans le nouveau repère, la
+courbe ait pour équation
+\[
+Au^2+Cv^2=-16
+\]
+mais puisque
+\[
+\begin{cases}
+AC & =\Delta=-4\\
+A+C & =3
+\end{cases}
+\]
+$A$ et $C$ sont racines du trinôme $T^2-3T-4=0$, c'est-à-dire $\{A,C\}=\{-1,4\}$. Les deux équations possibles de la courbe sont donc
+\[
+\frac{u^2}{4^2}-\frac{v^2}{2^2}=1\quad\text{ou}\quad-\frac{u^2}{2^2}+\frac{v^2}{4^2}=1
+\]
+On reconnaît une hyperbole de demi-axes $\boxed{4}$ et $\boxed{2}$, dont le centre est le point $\boxed{\Omega(0,3)}$.
+\begin{center}
+\begin{tikzpicture}[>=latex,scale=0.5]
+\draw[->] (-6,0) -- (6.5,0);
+\draw[->] (0,-5) -- (0,11);
+\foreach \k in {-6,-4,-2,2,4,6} {\draw (\k,0) +(0,2pt) -- +(0,-2pt) node[below] {\footnotesize $\k$};}
+\foreach \k in {-4,-2,2,4,6,8,10} {\draw (0,\k) +(2pt,0) -- +(-2pt,0) node[left] {\footnotesize $\k$};}
+\begin{scope}[shift={(0,3)},rotate=-63.4349]
+\draw[red,thick,domain=-1.45:1.45,samples=120,smooth] plot ({4*cosh(\x)},{2*sinh(\x)});
+\draw[red,thick,domain=-1.45:1.45,samples=120,smooth] plot ({-4*cosh(\x)},{2*sinh(\x)});
+\draw[dashdotted] (-8.5,0) -- (8.5,0);
+\draw[dashdotted] (0,-6) -- (0,6);
+\draw[blue] (3.57771,-6) -- (3.57771,6);
+\draw[blue] (-3.57771,-6) -- (-3.57771,6);
+\fill (4.47214,0) circle (1.5pt);
+\fill (-4.47214,0) circle (1.5pt);
+\draw[dashed] (-9,-4.5) -- (9,4.5);
+\draw[dashed] (-8,4) -- (8,-4);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+}
+}

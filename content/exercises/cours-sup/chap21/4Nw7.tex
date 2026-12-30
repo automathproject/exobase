@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.50, p. 789
+\uuid{4Nw7}
+\titre{Équation P(X²) = (X² + 1)P(X)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{équation polynomiale, racines, factorisation}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c}
+
+\contenu{
+\question{Trouver tous les polynômes $P\in\mathbb{R}[X]$ vérifiant :
+\[
+P(X^2)=(X^2+1)P(X)
+\]
+}
+\indication{Trouver des racines de $P$, les mettre en facteur…}
+\reponse{
+Soit $P$ un tel polynôme. Alors $P(i^2)=0$, donc $-1$ est racine de $P$ : il existe $Q\in\mathbb{R}[X]$ tel que $P(X)=(X+1)Q(X)$, mais alors $(X^2+1)Q(X^2)=(X^2+1)(X+1)Q(X)$, donc $Q$ vérifie
+\[
+Q(X^2)=(X+1)Q(X)
+\]
+(on peut simplifier par un polynôme non nul). Alors $Q((-1)^2)=0$, et donc $1$ est racine de $Q$ : il existe $R\in\mathbb{R}[X]$ tel que $Q(X)=(X-1)R(X)$. $R$ vérifie alors $(X^2-1)R(X^2)=(X+1)(X-1)R(X)$, c'est-à-dire
+\[
+R(X^2)=R(X)
+\]
+Mais si on introduit le polynôme $S(X)=R(X)-R(2)$, alors on montre par récurrence que $\forall n\in\mathbb{N}$, $S(2^{2^n})=0$, donc $S$ possède une infinité de racines, donc $S=0$ et alors $R$ est constant. Finalement, il existe $\lambda\in\mathbb{R}$ tel que
+\[
+P(X)=\lambda(X+1)(X-1)
+\]
+Réciproquement, tout polynôme de cette forme convient.
+}
+}

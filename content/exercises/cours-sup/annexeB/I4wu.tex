@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice B2.21, p. 1209
+\uuid{I4wu}
+\titre{Trois expressions d'un même déterminant}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{déterminant, comatrice, transposée}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, mpsi-mp2i.determinants.f, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b}
+
+\contenu{
+\question{Soit $m,n,p,q,r,s$ six complexes. Démontrer que
+\[
+\begin{vmatrix}1-ps&pr-q&qs-r\\ns-m&1-nr&mr-s\\mp-n&nq-p&1-mq\end{vmatrix}=\begin{vmatrix}1&m&n\\q&1&p\\r&s&1\end{vmatrix}^2=\begin{vmatrix}1+m^2+n^2&m+q+np&n+r+ms\\m+q+np&1+p^2+q^2&p+s+qr\\n+r+ms&p+s+qr&1+r^2+s^2\end{vmatrix}
+\]}
+\reponse{
+Soit $A=\begin{pmatrix}1&m&n\\q&1&p\\r&s&1\end{pmatrix}$. La deuxième égalité vient de
+\[
+A\,{}^tA=\begin{pmatrix}1&m&n\\q&1&p\\r&s&1\end{pmatrix}\times\begin{pmatrix}1&q&r\\m&1&s\\n&p&1\end{pmatrix}=\begin{pmatrix}1+m^2+n^2&m+q+np&n+r+ms\\m+q+np&1+p^2+q^2&p+s+qr\\n+r+ms&p+s+qr&1+r^2+s^2\end{pmatrix}
+\]
+et de $\det\left(A\,{}^tA\right)=(\det A)^2$.
+
+Pour la première, on commence par calculer les cofacteurs. On obtient
+\[
+(\det A)I_3=A\,{}^tB\quad\text{avec}\quad{}^tB=\begin{pmatrix}1-ps&ns-m&mp-n\\pr-q&1-nr&nq-p\\qs-r&mr-s&1-mq\end{pmatrix}
+\]
+En calculant le déterminant des deux membres :
+\[
+(\det A)^3=\det A\,\begin{vmatrix}1-ps&ns-m&mp-n\\pr-q&1-nr&nq-p\\qs-r&mr-s&1-mq\end{vmatrix}=\det A\,\begin{vmatrix}1-ps&pr-q&qs-r\\ns-m&1-nr&mr-s\\mp-n&nq-p&1-mq\end{vmatrix}
+\]
+puisqu'une matrice a même déterminant que sa transposée. Lorsque $A$ est inversible, on obtient la première égalité en simplifiant par $\det A$. Lorsque $A$ n'est pas inversible, la matrice ${}^tB$ n'est pas inversible non plus : en effet, $A\,{}^tB=0$ et, si ${}^tB$ était inversible, on aurait $A=0$, ce qui est faux. Donc les deux membres de l'égalité sont nuls.
+}
+}

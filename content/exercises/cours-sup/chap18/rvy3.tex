@@ -1,0 +1,27 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 18.27, p. 706
+\uuid{rvy3}
+\titre{Aire de l'intersection de deux ellipses}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Analyse}
+\chapitre{Intégration}
+\sousChapitre{Intégrale multiple}
+\theme{formule de Green-Riemann, aire, ellipse}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+
+\contenu{
+\texte{Soit $a,b>0$.}
+\question{Calculer $\displaystyle\iint_A\,\mathrm{d}x\,\mathrm{d}y$ où $A=\left\{(x,y)\in\mathbb{R}^2,\ \dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}\leqslant1\text{ et }\dfrac{x^2}{b^2}+\dfrac{y^2}{a^2}\leqslant1\right\}$.}
+\reponse{
+On suppose $a\leqslant b$. Par symétries, on ne calcule que l'aire de la figure dans le premier quadrant, sous la première bissectrice. C'est donc un huitième de $A$. Le bord est paramétré par $x(t)=a\cos t$, $y(t)=b\sin t$, $t$ variant de $0$ à $t_0$. Attention, $t$ n'est \emph{pas} l'angle polaire. $t_0$ est défini par $x=y$, c'est-à-dire $a\cos t_0=b\sin t_0$, soit $t_0=\arctan\left(\dfrac{a}{b}\right)$. Pour calculer l'aire, on fait circuler $\dfrac{1}{2}(x\,\mathrm{d}y-y\,\mathrm{d}x)$. La circulation est nulle sur chacun des deux segments. Seul reste
+\[
+\frac{1}{2}\int_0^{t_0}\left(a\cos t\times b\cos t-b\sin t\times(-a\sin t)\right)\,\mathrm{d}t=\frac{abt_0}{2}.
+\]
+Donc l'aire de $A$ égale $8\times\dfrac{abt_0}{2}=4ab\arctan\left(\dfrac{a}{b}\right)$.
+
+Si $a>b$, il suffit d'échanger les rôles de $a$ et $b$ : l'aire de $A$ égale $4ab\arctan\left(\dfrac{b}{a}\right)$.
+}
+}

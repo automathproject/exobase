@@ -1,0 +1,39 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.44, p. 330
+\uuid{a730}
+\titre{Parties de plus grand élément donné}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Cardinal}
+\theme{dénombrement, partition, coefficients binomiaux, somme}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.denombrement.a, mpsi-mp2i.denombrement.b, pcsi.denombrement.a, pcsi.denombrement.b, ptsi.denombrement.a, ptsi.denombrement.b}
+
+\contenu{
+\question{
+Soient $n,p,k\in\mathbb{N}^*$ tels que $p\leqslant k\leqslant n$. Dénombrer les parties à $p+1$ éléments de l'intervalle entier
+$\llbracket1,n+1\rrbracket$ dont le plus grand élément est $k+1$. En déduire la valeur de la somme :
+\[
+\sum_{k=p}^n\binom{k}{p}
+\]
+(On peut aussi démontrer cette formule par récurrence.)
+}
+\reponse{
+Le plus grand élément étant fixé, il suffit de choisir $p$ éléments dans l'intervalle $\llbracket1,k\rrbracket$. Il y a pour cela $\dbinom{k}{p}$
+possibilités. Si l'on considère une partie $X$ quelconque de l'intervalle $\llbracket1,n+1\rrbracket$, à $p+1$ éléments, son plus grand élément est
+compris entre $p+1$ et $n+1$. On peut alors faire un partage des parties à $p+1$ éléments en classes $C_p,\ldots,C_n$ disjointes, où $C_k$ désigne
+l'ensemble des parties à $p+1$ éléments de $\llbracket1,n+1\rrbracket$ dont le plus grand élément vaut $k+1$. Donc le cardinal de l'ensemble des
+parties à $p+1$ éléments vaut :
+\[
+\left|C_p\right|+\cdots+\left|C_n\right|=\sum_{k=p}^n\binom{k}{p}
+\]
+Mais on sait également qu'il y a $\dbinom{n+1}{p+1}$ parties à $p+1$ éléments dans $\llbracket1,n+1\rrbracket$. Par conséquent :
+\[
+\binom{n+1}{p+1}=\sum_{k=p}^n\binom{k}{p}
+\]
+}
+}

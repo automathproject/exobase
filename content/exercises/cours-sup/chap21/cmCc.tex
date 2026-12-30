@@ -1,0 +1,37 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.57, p. 794
+\uuid{cmCc}
+\titre{Factorisation d'un trinôme en X puissance n}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{factorisation, racines n-ièmes, trigonométrie, produit de sinus}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.f, pcsi.polynomes.e, ptsi.polynomes.e, mpsi-mp2i.nombres-complexes.d, pcsi.nombres-complexes.d, ptsi.nombres-complexes.d, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d}
+
+\contenu{
+\question{Soit $\alpha\in\mathbb{R}$ et $n\in\mathbb{N}^*$. Factoriser sur $\mathbb{C}[X]$ et sur $\mathbb{R}[X]$ le polynôme $X^{2n}-2X^n\cos(n\alpha)+1$. Écrire l'égalité obtenue en substituant $1$ à $X$.}
+\reponse{
+\[
+\begin{aligned}
+X^{2n}-2X^n\cos(n\alpha)+1&=\left(X^n-e^{in\alpha}\right)\left(X^n-e^{-in\alpha}\right)\\
+&=\prod_{k=0}^{n-1}\left(X-e^{i\alpha+\frac{2ik\pi}{n}}\right)\left(X-e^{-i\alpha-\frac{2ik\pi}{n}}\right)\\
+&=\prod_{k=0}^{n-1}\left(X^2-2\cos\left(\alpha+\frac{2k\pi}{n}\right)X+1\right).
+\end{aligned}
+\]
+Les facteurs du dernier produit sont irréductibles sur $\mathbb{R}$, sauf ceux pour lesquels $\alpha+\dfrac{2k\pi}{n}\equiv0\pmod\pi$, qui valent $(X-1)^2$ ou $(X+1)^2$.
+
+En substituant $1$ à $X$, on en déduit
+\[
+2\left(1-\cos n\alpha\right)=2^n\prod_{k=0}^{n-1}\left(1-\cos\left(\alpha+\frac{2k\pi}{n}\right)\right)
+\]
+ou, puisque $1-\cos x=2\sin^2\dfrac{x}{2}$,
+\[
+\boxed{\sin^2\left(\frac{n\alpha}{2}\right)=2^{2n-2}\prod_{k=0}^{n-1}\sin^2\left(\frac{\alpha}{2}+\frac{k\pi}{n}\right)}.
+\]
+}
+}

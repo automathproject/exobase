@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.58, p. 794
+\uuid{32GM}
+\titre{Factorisation d'une somme alternée de polynômes de Hilbert}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Racine, décomposition en facteurs irréductibles}
+\theme{factorisation, racines entières, formule du binôme}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.polynomes-fractions-rationnelles.f, pcsi.polynomes.e, ptsi.polynomes.e}
+
+\contenu{
+\question{Factoriser sur $\mathbb{R}$, pour $n\in\mathbb{N}^*$, le polynôme
+\[
+P=1-X+\frac{X(X-1)}{2!}-\frac{X(X-1)(X-2)}{3!}+\cdots+(-1)^n\frac{X(X-1)(X-2)\cdots(X-n+1)}{n!}.
+\]
+}
+\reponse{
+Soit $k\in\llbracket1,n\rrbracket$. Prouvons que $k$ est une racine de $P$ :
+\[
+\begin{aligned}
+P(k)&=1-k+\frac{k(k-1)}{2!}-\frac{k(k-1)(k-2)}{3!}+\cdots+(-1)^k\frac{k(k-1)(k-2)\cdots(k-k+1)}{k!}\\
+&=1-\binom{k}{1}+\binom{k}{2}-\binom{k}{3}+\cdots+(-1)^k\binom{k}{k}\\
+&=(1-1)^k\quad\text{d'après la formule du binôme}\\
+&=0
+\end{aligned}
+\]
+(les termes suivants de la somme sont nuls). Comme $P$ est de degré $n$, il admet au plus $n$ racines et nécessairement :
+\[
+\boxed{P=\frac{(-1)^n}{n!}(X-1)(X-2)\cdots(X-n)}.
+\]
+}
+}

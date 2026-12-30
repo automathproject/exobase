@@ -1,0 +1,29 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 14.42, p. 625
+\uuid{QUXC}
+\titre{Développement asymptotique d'une suite d'intégrales}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Développement limité}
+\sousChapitre{Applications}
+\theme{suite, intégrale, développement asymptotique, primitivation}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c, mpsi-mp2i.analyse-asymptotique.d, pcsi.analyse-asymptotique.d, mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d}
+
+\contenu{
+\texte{On considère la suite de terme général :
+\[
+I_n=\int_0^{\frac{1}{n}}\frac{e^x}{1+x^2}\,\mathrm{d}x
+\]
+}
+\question{Déterminer un développement asymptotique de $I_n$ à la précision $1/n^3$.}
+\reponse{
+Remarquons que, comme $f:x\longmapsto e^x/\left(1+x^2\right)$ est continue sur $\mathbb{R}$, elle admet, d'après le théorème fondamental, une unique primitive $F$ sur $\mathbb{R}$ qui s'annule en $0$. On calcule facilement que $\dfrac{e^x}{1+x^2}=1+x-\dfrac{1}{2}x^2+\underset{x\to0}{o}\left(x^2\right)$ donc par primitivation : $F(x)=x+\dfrac{1}{2}x^2-\dfrac{1}{6}x^3+\underset{x\to0}{o}\left(x^3\right)$. Il vient alors pour tout $n\in\mathbb{N}^*$ :
+\[
+I_n=F\left(\frac{1}{n}\right)=\frac{1}{n}+\frac{1}{2n^2}-\frac{1}{6n^3}+\underset{n\to+\infty}{o}\left(\frac{1}{n^3}\right).
+\]
+}
+}

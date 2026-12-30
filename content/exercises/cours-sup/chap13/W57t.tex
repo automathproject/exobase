@@ -1,0 +1,29 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.66, p. 563
+\uuid{W57t}
+\titre{Limite de l'intégrale de f(x)/(1 + nx)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{intégrale, limite, majoration}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\question{
+Soit une fonction $f:[0,1]\to\mathbb{R}$ continue. Trouver la limite de la suite de terme général
+\[
+I_n=\int_0^1\frac{f(x)}{1+nx}\,\mathrm{d}x
+\]
+}
+\reponse{
+En notant $M=\sup_{x\in[0,1]}|f(x)|$, pour $n\geqslant1$,
+\[
+|I_n|\leqslant M\int_0^1\frac{\mathrm{d}x}{|1+nx|}=M\int_0^1\frac{\mathrm{d}x}{1+nx}=M\left[\frac{\ln(1+nx)}{n}\right]_0^1=M\frac{\ln(n+1)}{n}\xrightarrow[n\to+\infty]{}0
+\]
+car $\ln(n+1)=\underset{n\to+\infty}{o}(n)$.
+}
+}

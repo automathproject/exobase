@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 21.20, p. 779
+\uuid{lg9h}
+\titre{Divisibilité par P − Q et composition}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Division euclidienne}
+\theme{composition de polynômes, divisibilité}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a, mpsi-mp2i.polynomes-fractions-rationnelles.b, pcsi.polynomes.b, ptsi.polynomes.b}
+
+\contenu{
+\question{Soit $P,Q\in\mathbb{R}[X]$. Montrer que
+\[
+(P-Q)\mid P\circ P-Q\circ Q\Longrightarrow(P-Q)\mid(P\circ Q-Q\circ P)
+\]
+}
+\reponse{
+Soit $z\in\mathbb{C}$ une racine de $P-Q$, autrement dit $P(z)=Q(z)$. Si $(P-Q)\mid P\circ P-Q\circ Q$, toute racine complexe de $P-Q$ est aussi une racine de $P\circ P-Q\circ Q$. Donc on a $P(P(z))=Q(Q(z))$. Mais alors on a aussi $P(Q(z))=Q(P(z))$. On démontre ainsi que $P\circ Q-Q\circ P$ a toutes les racines de $P-Q$. C'est insuffisant. Il faut encore démontrer que les ordres de multiplicité pour $P\circ Q-Q\circ P$ sont supérieurs à ceux pour $P-Q$. On pourrait dériver, mais les formules (de Faà di Bruno) deviennent vite compliquées. Il vaut mieux chercher une autre voie.
+
+On pose $P(X)=\displaystyle\sum_{k=0}^pa_kX^k$. On a donc $P\circ Q-P\circ P=\displaystyle\sum_{k=0}^pa_k\left(Q^k-P^k\right)=\sum_{k=1}^pa_k\left(Q^k-P^k\right)$. Or pour $k\geqslant1$, $P-Q$ divise
+\[
+Q^k-P^k=(Q-P)\left(Q^{k-1}+Q^{k-2}P+\cdots+QP^{k-2}+P^{k-1}\right).
+\]
+Donc $P-Q\mid P\circ Q-P\circ P$. De même $P-Q\mid Q\circ Q-Q\circ P$. Donc $P-Q$ divise la somme $P\circ Q-P\circ P+Q\circ Q-Q\circ P$. Comme par hypothèse $P-Q\mid P\circ P-Q\circ Q$, on en déduit que $(P-Q)\mid P\circ Q-Q\circ P$.
+}
+}

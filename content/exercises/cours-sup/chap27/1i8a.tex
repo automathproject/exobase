@@ -1,0 +1,51 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.52, p. 1081
+\uuid{1i8a}
+\titre{Matrice de rotation à quatre paramètres}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Endomorphisme particulier}
+\sousChapitre{Endomorphisme orthogonal}
+\theme{rotation, matrice orthogonale, quaternions, axe, angle}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mp-mpi.endomorphismes-euclidien.e, psi.endomorphismes-euclidien.e, pt.isometries-euclidien.d}
+
+\contenu{
+\question{Étude dans $\mathbb{R}^3$ de l'endomorphisme ayant pour matrice $A$ dans la base canonique, où $(a,b,c,d)\in\mathbb{R}^4\setminus\{(0,0,0,0)\}$ et
+\[
+A=\frac{1}{a^2+b^2+c^2+d^2}\begin{pmatrix}a^2+b^2-c^2-d^2&2(bc+da)&2(bd-ca)\\2(bc-da)&a^2-b^2+c^2-d^2&2(cd+ba)\\2(bd+ca)&2(cd-ba)&a^2-b^2-c^2+d^2\end{pmatrix}
+\]
+}
+\reponse{
+On calcule le carré de la norme du premier vecteur colonne. Or
+\[
+\begin{aligned}
+(a^2+b^2+c^2+d^2)^2&=(a^2+b^2-c^2-d^2)^2+4(c^2+d^2)^2+4(c^2+d^2)(a^2+b^2-c^2-d^2)\\
+&=(a^2+b^2-c^2-d^2)^2+4(c^2+d^2)(a^2+b^2)\\
+&=(a^2+b^2-c^2-d^2)^2+4\left((bc-da)^2+(bd+ca)^2\right)
+\end{aligned}
+\]
+grâce à l'égalité $(c^2+d^2)(a^2+b^2)=(bc-da)^2+(bd+ca)^2$ qui traduit l'égalité $|(ac+bd)+(bc-ad)i|^2=|a+bi|^2|c-di|^2$. On en déduit que la première colonne est normée. Un calcul analogue montre que la deuxième colonne est elle aussi normée.
+
+Le produit scalaire de ces deux premières colonnes égale (à un coefficient $(a^2+b^2+c^2+d^2)^2$ près)
+\[
+\begin{aligned}
+&2(bc+da)(a^2+b^2-c^2-d^2)+2(bc-da)(a^2-b^2+c^2-d^2)+4(bd+ca)(cd-ba)\\
+&=4bc(a^2-d^2)+4ad(b^2-c^2)+4(bcd^2-b^2ad+c^2ad-bca^2)=0.
+\end{aligned}
+\]
+Reste à calculer le produit vectoriel
+\[
+\begin{pmatrix}a^2+b^2-c^2-d^2\\2(bc-da)\\2(bd+ca)\end{pmatrix}\wedge\begin{pmatrix}2(bc+da)\\a^2-b^2+c^2-d^2\\2(cd-ba)\end{pmatrix}=(a^2+b^2+c^2+d^2)\begin{pmatrix}2(bd-ca)\\2(cd+ba)\\a^2-b^2-c^2+d^2\end{pmatrix}
+\]
+après quelques calculs hilarants.
+
+On est donc en présence de la matrice d'une rotation exprimée dans la base canonique. Le vecteur $(b,c,d)$ est fixe par $A$. Il dirige donc l'axe de la rotation (si $(b,c,d)=(0,0,0)$, alors $A=I_3$). On obtient ainsi tous les axes possibles. On a $\operatorname{Tr} A=\dfrac{3a^2-b^2-c^2-d^2}{a^2+b^2+c^2+d^2}$. Donc le cosinus de l'angle de la rotation égale
+\[
+\cos\theta=\frac{\operatorname{Tr} A-1}{2}=\frac{a^2-b^2-c^2-d^2}{a^2+b^2+c^2+d^2}.
+\]
+}
+}

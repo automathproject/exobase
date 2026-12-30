@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.56, p. 989
+\uuid{NiwI}
+\titre{Puissances d'une matrice symétrique d'ordre 2}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Matrice}
+\sousChapitre{Propriétés élémentaires, généralités}
+\theme{puissances d'une matrice, formule du binôme}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.a, mpsi-mp2i.calcul-matriciel-systemes.e, pcsi.calcul-matriciel-systemes-lineaires.a, pcsi.calcul-matriciel-systemes-lineaires.d, ptsi.calcul-matriciel-systemes-lineaires.a, ptsi.calcul-matriciel-systemes-lineaires.d}
+
+\contenu{
+\question{On considère la matrice
+\[
+A=\begin{pmatrix}a&b\\b&a\end{pmatrix}
+\]
+Calculer ses puissances $A^n$ pour $n\in\mathbb{N}$.}
+\reponse{
+On pose $A=aI_2+bJ$ avec $J=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. On vérifie que $J^2=I_2$. Comme $I_2$ et $J$ commutent, on peut appliquer la formule du binôme :
+\[
+A^n=\sum_{k=0}^n\binom{n}{k}b^ka^{n-k}J^k=\sum_{\substack{k=0\\k\text{ pair}}}^n\binom{n}{k}b^ka^{n-k}I_2+\sum_{\substack{k=0\\k\text{ impair}}}^n\binom{n}{k}b^ka^{n-k}J=SI_2+TJ.
+\]
+Maintenant $(a-b)^n=\displaystyle\sum_{\substack{k=0\\k\text{ pair}}}^n\binom{n}{k}b^ka^{n-k}-\sum_{\substack{k=0\\k\text{ impair}}}^n\binom{n}{k}b^ka^{n-k}=S-T$. Comme $(a+b)^n=S+T$, on en déduit $S=\dfrac12\left[(a+b)^n+(a-b)^n\right]$ et $T=\dfrac12\left[(a+b)^n-(a-b)^n\right]$. Donc
+\[
+A^n=\begin{pmatrix}S&T\\T&S\end{pmatrix}=\frac12\begin{pmatrix}(a+b)^n+(a-b)^n&(a+b)^n-(a-b)^n\\(a+b)^n-(a-b)^n&(a+b)^n+(a-b)^n\end{pmatrix}.
+\]
+}
+}

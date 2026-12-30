@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.104, p. 929
+\uuid{HtXQ}
+\titre{Deux expressions de la primitive d'un polynôme}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Base}
+\theme{polynômes, dérivées successives, primitive, coefficients binomiaux}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.dimension-finie.a, mpsi-mp2i.dimension-finie.b, pcsi.dimension-finie.a, pcsi.dimension-finie.b, ptsi.dimension-finie.a, ptsi.dimension-finie.b, mpsi-mp2i.polynomes-fractions-rationnelles.a, pcsi.polynomes.a, ptsi.polynomes.a, mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a}
+
+\contenu{
+\question{Soit $P$ un polynôme de $\mathbb{R}[X]$, de degré inférieur ou égal à $n$. Démontrer que
+\[
+\sum_{k=0}^n\frac{P^{(k)}(0)}{(k+1)!}x^{k+1}=\sum_{k=0}^n(-1)^k\frac{P^{(k)}(x)}{(k+1)!}x^{k+1}.
+\]
+}
+\reponse{
+Les deux membres dépendent linéairement de $P$. Il suffit donc de vérifier l'égalité pour une famille génératrice de $\mathbb{R}_n[X]$ : $P=X^m$, avec $m\in\llbracket0,n\rrbracket$. Comme $P^{(k)}(0)=0$ si $k\neq m$ et $P^{(m)}(0)=m!$, le membre de gauche égale
+\[
+\sum_{k=0}^n\frac{P^{(k)}(0)}{(k+1)!}x^{k+1}=\frac{m!}{(m+1)!}x^{m+1}=\frac{x^{m+1}}{m+1}=\int_0^xP(t)\,\mathrm{d}t
+\]
+D'autre part, comme $P^{(k)}=0$ si $k>m$, le membre de droite égale
+\[
+\begin{aligned}
+\sum_{k=0}^n(-1)^k\frac{P^{(k)}(x)}{(k+1)!}x^{k+1}&=\sum_{k=0}^m(-1)^k\frac{m(m-1)\dots(m-k+1)x^{m-k}}{(k+1)!}x^{k+1}\\
+&=x^{m+1}\sum_{k=0}^m(-1)^k\frac{m!}{(m-k)!(k+1)!}\\
+&=\frac{x^{m+1}}{m+1}\sum_{k=0}^m(-1)^k\frac{(m+1)!}{(m-k)!(k+1)!}\\
+&=\frac{x^{m+1}}{m+1}\sum_{k=0}^m(-1)^k\binom{m+1}{k+1}\\
+&=\frac{x^{m+1}}{m+1}\sum_{k=1}^{m+1}(-1)^{k-1}\binom{m+1}{k}\\
+&=\frac{x^{m+1}}{m+1}\left(1-\underbrace{\sum_{k=0}^{m+1}(-1)^k\binom{m+1}{k}}_{=0}\right)=\frac{x^{m+1}}{m+1}
+\end{aligned}
+\]
+On a bien l'égalité demandée. De plus on a
+\[
+\boxed{\forall P\in\mathbb{R}_n[X],\quad\sum_{k=0}^n\frac{P^{(k)}(0)}{(k+1)!}x^{k+1}=\sum_{k=0}^n(-1)^k\frac{P^{(k)}(x)}{(k+1)!}x^{k+1}=\int_0^xP(t)\,\mathrm{d}t}
+\]
+}
+}

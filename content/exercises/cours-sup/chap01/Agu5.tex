@@ -1,0 +1,93 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 1.41, p. 58
+\uuid{Agu5}
+\titre{Formule de Héron par les nombres complexes}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Géométrie}
+\theme{formule de Héron, cercle inscrit, forme exponentielle, aire d'un triangle}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-complexes.d, pcsi.nombres-complexes.d, ptsi.nombres-complexes.d, mpsi-mp2i.nombres-complexes.h, pcsi.nombres-complexes.h, ptsi.nombres-complexes.h}
+
+\contenu{
+\texte{
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+\coordinate (A) at (0,0);
+\coordinate (B) at (3.47,1.18);
+\coordinate (C) at (2.04,3.63);
+\coordinate (I) at (2.056,1.708);
+\coordinate (H) at (2.363,0.804);
+\coordinate (J) at (2.881,2.190);
+\coordinate (K) at (1.223,2.176);
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\draw[thick] (I) circle (0.955);
+\draw (A) -- (I) -- (B) (I) -- (C);
+\draw (I) -- (H) (I) -- (J) (I) -- (K);
+\foreach \p in {A,B,C,H,I,J,K} \fill (\p) circle (1pt);
+\node[above left] at (A) {$A$};
+\node[above right] at (B) {$B$};
+\node[above right] at (C) {$C$};
+\node[below right] at (H) {$H$};
+\node[above right] at (J) {$J$};
+\node[above left] at (K) {$K$};
+\node at (2.52,1.76) {$I$};
+\path (A) -- (K) node[midway,above left] {$x$};
+\path (A) -- (H) node[midway,below] {$x$};
+\path (B) -- (H) node[midway,below] {$y$};
+\path (B) -- (J) node[midway,right] {$y$};
+\path (C) -- (J) node[midway,right] {$z$};
+\path (C) -- (K) node[midway,left] {$z$};
+\path (A) -- (I) node[midway,below right] {$u$};
+\path (B) -- (I) node[midway,below] {$v$};
+\path (C) -- (I) node[pos=0.32,right] {$w$};
+\path (I) -- (H) node[pos=0.65,left] {$r$};
+\path (I) -- (J) node[pos=0.6,above] {$r$};
+\path (I) -- (K) node[pos=0.65,below] {$r$};
+\node at (1.86,1.70) {\scriptsize$\alpha$};
+\node at (2.02,1.50) {\scriptsize$\alpha$};
+\node at (2.21,1.53) {\scriptsize$\beta$};
+\node at (2.28,1.72) {\scriptsize$\beta$};
+\node at (1.98,1.88) {\scriptsize$\gamma$};
+\node at (2.12,1.88) {\scriptsize$\gamma$};
+\end{tikzpicture}
+\end{center}
+
+Soit $I$ le centre du cercle inscrit au triangle $ABC$. Les longueurs des côtés sont $a=y+z$, $b=z+x$ et $c=x+y$. On
+appelle $s$ le demi-périmètre $x+y+z$. Les angles en $I$ vérifient $\alpha+\beta+\gamma=\pi$.
+}
+\begin{enumerate}
+\item \question{Démontrer que $r+ix=ue^{i\alpha}$.}
+\reponse{
+Dans le triangle $AIH$ rectangle en $H$, $r=u\cos\alpha$ et $x=u\sin\alpha$, d'où
+$r+ix=u(\cos\alpha+i\sin\alpha)=ue^{i\alpha}$.
+}
+
+\item \question{Calculer $(r+ix)(r+iy)(r+iz)$.}
+\reponse{$(r+ix)(r+iy)(r+iz)=ue^{i\alpha}ve^{i\beta}we^{i\gamma}=uvwe^{i(\alpha+\beta+\gamma)}=uvwe^{i\pi}=-uvw$.}
+
+\item \question{En prenant les parties imaginaires, démontrer que $xyz=r^2(x+y+z)$.}
+\reponse{En prenant les parties imaginaires, on a $0=r^2z+r^2y+r^2x-xyz$, d'où le résultat.}
+
+\item \question{En déduire que $r=\sqrt{\dfrac{(s-a)(s-b)(s-c)}{s}}$.}
+\reponse{
+On en déduit $r^2s=xyz$. Or $s=x+(y+z)=x+a$ d'où $x=s-a$. Donc $xyz=(s-a)(s-b)(s-c)$ et donc
+$r^2=\dfrac{(s-a)(s-b)(s-c)}{s}$, d'où le résultat.
+}
+
+\item \question{Démontrer que l'aire du triangle $ABC$ vaut
+\[
+\mathscr{A}=\frac{ra}{2}+\frac{rb}{2}+\frac{rc}{2}=\sqrt{s(s-a)(s-b)(s-c)}\quad\text{(Formule de Héron)}
+\]}
+\reponse{
+L'aire du triangle $ABC$ égale l'aire de $BIC$ + celle de $CIA$ + celle de $AIB$ à savoir
+$\dfrac{ra}{2}+\dfrac{rb}{2}+\dfrac{rc}{2}$. Donc
+\[
+\mathscr{A}=\frac{ra}{2}+\frac{rb}{2}+\frac{rc}{2}=\frac{r}{2}(a+b+c)=rs=s\sqrt{\frac{(s-a)(s-b)(s-c)}{s}}=\sqrt{s(s-a)(s-b)(s-c)}.
+\]
+}
+\end{enumerate}
+}

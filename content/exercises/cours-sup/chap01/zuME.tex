@@ -1,0 +1,43 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 1.36, p. 55
+\uuid{zuME}
+\titre{Propriété de l'angle au centre}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Géométrie}
+\theme{angle au centre, angle inscrit, argument, angle moitié}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-complexes.c, pcsi.nombres-complexes.c, ptsi.nombres-complexes.c, mpsi-mp2i.nombres-complexes.d, pcsi.nombres-complexes.d, ptsi.nombres-complexes.d, mpsi-mp2i.nombres-complexes.h, pcsi.nombres-complexes.h, ptsi.nombres-complexes.h}
+
+\contenu{
+\question{
+Dans le plan muni d'un repère orthonormal direct $\left(O,\overrightarrow{i},\overrightarrow{j}\right)$, on considère un
+cercle $\mathscr{C}$ de centre $\Omega$, de rayon $R>0$ et trois points $A,B,M\in\mathscr{C}$. Prouver la
+\textbf{propriété de l'angle au centre} :
+\[
+\left(\widehat{\overrightarrow{\Omega A},\overrightarrow{\Omega B}}\right)=2\left(\widehat{\overrightarrow{MA},\overrightarrow{MB}}\right)\ [2\pi]
+\]
+}
+\reponse{
+Quitte à effectuer une translation, on peut supposer que $\Omega=O$. En effectuant une homothétie de centre $O$ et de
+rapport $1/R$, on peut supposer que $R=1$ et grâce à une rotation, on peut se ramener au cas où $M$ est le point d'affixe
+$1$. Ces transformations n'affecteront pas le résultat car elles conservent les angles orientés. On note $a,b,m$ les
+affixes respectives des points $A,B,M$. On sait que $|a|=|b|=1$ et que $m=1$. Soit $\alpha,\beta\in\mathbb{R}$ des
+arguments pour $a$ et $b$. On sait que
+\[
+\left(\widehat{\overrightarrow{OA},\overrightarrow{OB}}\right)=\arg\frac{b}{a}=\arg e^{i(\beta-\alpha)}=\beta-\alpha\ [2\pi]
+\]
+et que
+\[
+\left(\widehat{\overrightarrow{MA},\overrightarrow{MB}}\right)=\arg\frac{b-1}{a-1}=\arg\frac{e^{i\beta}-1}{e^{i\alpha}-1}=\arg\frac{\sin\left(\frac{\beta}{2}\right)}{\sin\left(\frac{\alpha}{2}\right)}e^{i\frac{\beta-\alpha}{2}}=\frac{\beta-\alpha}{2}\ [\pi]
+\]
+par factorisation par les angles moitiés. L'argument n'est connu qu'à $\pi$ près car on ne connaît pas le signe de
+$\sin\left(\frac{\beta}{2}\right)/\sin\left(\frac{\alpha}{2}\right)$. On en déduit que
+$2\left(\widehat{\overrightarrow{MA},\overrightarrow{MB}}\right)=\beta-\alpha\ [2\pi]=\left(\widehat{\overrightarrow{OA},\overrightarrow{OB}}\right)$
+et la propriété de l'angle au centre est prouvée.
+}
+}

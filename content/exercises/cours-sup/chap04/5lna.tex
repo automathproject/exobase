@@ -1,0 +1,70 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 4.36, p. 195
+\uuid{5lna}
+\titre{La fonction ln tan(pi/4 + x/2)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonctions circulaires et hyperboliques inverses}
+\sousChapitre{Fonctions hyperboliques et hyperboliques inverses}
+\theme{fonctions hyperboliques, tangente, logarithme, trigonométrie}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d}
+
+\contenu{
+\texte{
+Soit
+\[
+f:\left\{\begin{array}{ccc}\left]-\frac{\pi}{2},\frac{\pi}{2}\right[ & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \ln\left(\tan\left(\frac{\pi}{4}+\frac{x}{2}\right)\right)\end{array}\right.
+\]
+Montrer que $f$ est bien définie et que : $\forall x\in I=\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$ :
+}
+\begin{enumerate}
+\item \question{$\operatorname{th}\dfrac{f(x)}{2}=\tan\dfrac{x}{2}$}
+\reponse{
+Remarquons d'abord que dans l'intervalle de définition, $0<\frac{x}{2}+\frac{\pi}{4}<\frac{\pi}{2}$ et donc que la tangente
+prend ses valeurs dans $\left]0,+\infty\right[$ et par conséquent que $f$ est bien définie.
+
+Puisque
+\[
+\operatorname{th} X=\frac{e^{2X}-1}{e^{2X}+1}
+\]
+En remplaçant,
+\[
+\operatorname{th}\frac{f(x)}{2}=\frac{\tan\left(\frac{x}{2}+\frac{\pi}{4}\right)-1}{\tan\left(\frac{x}{2}+\frac{\pi}{4}\right)+1}
+\]
+et en développant $\sin(a+b)$, $\cos(a+b)$, on trouve le résultat.
+}
+
+\item \question{$\operatorname{th} f(x)=\sin x$}
+\reponse{
+On utilise la même expression de $\operatorname{th} x$ et l'on trouve :
+\[
+\operatorname{th} f(x)=\frac{\tan^2\left(\frac{x}{2}+\frac{\pi}{4}\right)-1}{\tan^2\left(\frac{x}{2}+\frac{\pi}{4}\right)+1}
+=\sin^2\left(\frac{x}{2}+\frac{\pi}{4}\right)-\cos^2\left(\frac{x}{2}+\frac{\pi}{4}\right)=-\cos\left(x+\frac{\pi}{2}\right)=\sin x
+\]
+où l'on a utilisé la formule $\cos2a=\cos^2a-\sin^2a$.
+}
+
+\item \question{$\operatorname{ch} f(x)=\dfrac{1}{\cos x}$}
+\reponse{
+Puisque $\operatorname{ch} x=\dfrac{e^x+e^{-x}}{2}$, on trouve que
+\[
+\operatorname{ch} f(x)=\frac{\tan^2\left(\frac{x}{2}+\frac{\pi}{4}\right)+1}{2\tan\left(\frac{x}{2}+\frac{\pi}{4}\right)}
+=\frac{1}{2\sin\left(\frac{x}{2}+\frac{\pi}{4}\right)\cos\left(\frac{x}{2}+\frac{\pi}{4}\right)}=\frac{1}{\sin\left(x+\frac{\pi}{2}\right)}=\frac{1}{\cos x}
+\]
+}
+
+\item \question{$\operatorname{sh} f(x)=\tan x$.}
+\reponse{
+De la même façon,
+\[
+\operatorname{sh} f(x)=\frac{\tan^2\left(\frac{x}{2}+\frac{\pi}{4}\right)-1}{2\tan\left(\frac{x}{2}+\frac{\pi}{4}\right)}
+=\frac{\sin^2\left(\frac{x}{2}+\frac{\pi}{4}\right)-\cos^2\left(\frac{x}{2}+\frac{\pi}{4}\right)}{2\sin\left(\frac{x}{2}+\frac{\pi}{4}\right)\cos\left(\frac{x}{2}+\frac{\pi}{4}\right)}
+=\frac{-\cos\left(x+\frac{\pi}{2}\right)}{\sin\left(x+\frac{\pi}{2}\right)}=\tan x
+\]
+}
+\end{enumerate}
+}

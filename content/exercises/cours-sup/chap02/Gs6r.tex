@@ -1,0 +1,74 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 2.16, p. 92
+\uuid{Gs6r}
+\titre{Somme des distances aux côtés d'un triangle équilatéral}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie du plan}
+\sousChapitre{Droites}
+\theme{triangle équilatéral, distance d'un point à une droite, aire, déterminant}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{ptsi.geometrie-plan.a, ptsi.geometrie-plan.c, ptsi.geometrie-plan.d}
+
+\contenu{
+\texte{
+On considère dans le plan euclidien un triangle équilatéral $(ABC)$. On choisit un repère orthonormé d'origine le milieu de
+$[AB]$, avec le vecteur $\overrightarrow{i}=\dfrac{\overrightarrow{AB}}{\|\overrightarrow{AB}\|}$ dans lequel $A\left|\begin{matrix}-a\\0\end{matrix}\right.$ et $B\left|\begin{matrix}a\\0\end{matrix}\right.$ avec $a>0$.
+}
+\begin{enumerate}
+\item \question{Déterminer les coordonnées du point $C$.}
+\reponse{
+Si $C\left|\begin{matrix}0\\c\end{matrix}\right.$, on calcule $\|\overrightarrow{AC}\|^2=c^2+a^2$ qui doit valoir $\|\overrightarrow{AB}\|^2=4a^2$ d'où l'on tire $c=\sqrt{3}a$ et donc
+$C\left|\begin{matrix}0\\\sqrt{3}a\end{matrix}\right.$.
+}
+
+\item \question{Écrire les équations cartésiennes des droites $(AC)$ et $(BC)$.}
+\reponse{
+Soit $M\left|\begin{matrix}x\\y\end{matrix}\right.$ un point de la droite $(AC)$. Il doit vérifier $\det(\overrightarrow{AM},\overrightarrow{AC})=0$, d'où l'on tire
+\[
+\boxed{(AC):\sqrt{3}ax-ay+\sqrt{3}a^2=0}
+\]
+et de même
+\[
+\boxed{(BC):\sqrt{3}ax+ay-\sqrt{3}a^2=0}
+\]
+}
+
+\item \question{Montrer que si $M$ est un point intérieur au triangle, la somme des distances de $M$ à chaque côté du triangle est constante.}
+\reponse{
+Soit un point $M\left|\begin{matrix}x\\y\end{matrix}\right.$ intérieur au triangle. La distance de $M$ à la droite $(AB)$ vaut $y$ ($y\geqslant0$). Appliquons la
+formule du cours pour calculer la distance de $M$ à la droite $(AC)$ :
+\[
+d(M,AC)=\frac{|\sqrt{3}ax-ay+\sqrt{3}a^2|}{\sqrt{3a^2+a^2}}=\frac{\sqrt{3}x-y+\sqrt{3}a}{2}
+\]
+On a utilisé que le point $M$ était à droite de la droite $(AC)$ pour enlever la valeur absolue. De même,
+\[
+d(M,BC)=\frac{|\sqrt{3}ax+ay-\sqrt{3}a^2|}{\sqrt{3a^2+a^2}}=\frac{-\sqrt{3}x-y+\sqrt{3}a}{2}
+\]
+La somme des trois distances est constante et vaut $\sqrt{3}a$.
+}
+
+\item \question{Retrouver ce résultat en partitionnant le triangle $ABC$ en trois triangles dont on déterminera les aires grâce au déterminant.}
+\reponse{
+Si $U$, $V$ et $W$ sont trois points du plan, on notera $\mathscr{A}_{UVW}$ l'aire du triangle $UVW$. On a :
+\[
+\begin{aligned}
+& d(M,(AB))+d(M,(BC))+d(M,(CA))\\
+& =\frac{\left|\det\left(\overrightarrow{AM},\overrightarrow{AB}\right)\right|}{\left\|\overrightarrow{AB}\right\|}+\frac{\left|\det\left(\overrightarrow{BM},\overrightarrow{BC}\right)\right|}{\left\|\overrightarrow{BC}\right\|}+\frac{\left|\det\left(\overrightarrow{CM},\overrightarrow{CA}\right)\right|}{\left\|\overrightarrow{CA}\right\|}\\
+& =\frac{\mathscr{A}_1+\mathscr{A}_2+\mathscr{A}_3}{2a}\quad\text{car }AB=BC=CA=2a
+\end{aligned}
+\]
+où $\mathscr{A}_1$ est l'aire du parallélogramme porté par les vecteurs $\overrightarrow{AM}$ et $\overrightarrow{AB}$, $\mathscr{A}_2$ est l'aire du
+parallélogramme porté par les vecteurs $\overrightarrow{BM}$ et $\overrightarrow{BC}$ et $\mathscr{A}_3$ est l'aire du parallélogramme porté par les
+vecteurs $\overrightarrow{CM}$ et $\overrightarrow{CA}$. Mais $\mathscr{A}_1=2\mathscr{A}_{MAB}$, $\mathscr{A}_2=2\mathscr{A}_{MBC}$ et
+$\mathscr{A}_3=2\mathscr{A}_{MCA}$. Donc :
+\[
+d(M,(AB))+d(M,(BC))+d(M,(CA))=\frac{2\left(\mathscr{A}_{MAB}+\mathscr{A}_{MBC}+\mathscr{A}_{MCA}\right)}{2a}=\frac{\mathscr{A}_{ABC}}{a}=\sqrt{3}a
+\]
+ce qui prouve que la somme des trois longueurs est constante, puisque $\mathscr{A}_{ABC}=\frac{1}{2}\times2a\times\sqrt{3}a=\sqrt{3}a^2$.
+}
+\end{enumerate}
+}

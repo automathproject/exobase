@@ -1,0 +1,63 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 12.19, p. 487
+\uuid{GDd3}
+\titre{Sommes de f(1/k) pour k de n à 2n}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Dérivabilité des fonctions réelles}
+\sousChapitre{Calculs}
+\theme{dérivée, développement limité, suite, limite monotone}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a, mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d}
+
+\contenu{
+\texte{
+On considère la suite $(s_n)$ définie pour tout $n\geqslant1$ par
+\[
+s_n=\sum_{k=n}^{2n}\frac{1}{k}
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que la suite $(s_n)$ est convergente.}
+\reponse{
+Soit $n\in\mathbb{N}^*$. Comme $s_{n+1}-s_n=\dfrac{1}{2n+2}+\dfrac{1}{2n+1}-\dfrac{1}{n}=-\dfrac{3n+2}{2n(n+1)(2n+1)}<0$ donc $(s_n)$ est décroissante. Elle est positive donc minorée par
+$0$. D'après le théorème de la limite monotone, $(s_n)$ est donc convergente.
+}
+
+\item \question{
+On considère une fonction $f:[0,1]\to\mathbb{R}$ dérivable au point $0$ et telle que $f(0)=0$. On définit pour tout $n\geqslant1$ la suite $(S_n)$ par
+\[
+S_n=\sum_{k=n}^{2n}f\left(\frac{1}{k}\right)
+\]
+Montrer que la suite $(S_n)$ converge.
+}
+\reponse{
+Posons $\lambda=f'(0)$. Le développement limité de $f$ en $0$ à l'ordre $1$ est donné, pour tout $x\in[0,1]$, par : $f(x)=\lambda x+x\varepsilon(x)$ où $\varepsilon$ est une fonction
+définie sur un voisinage à droite de $0$ telle que $\displaystyle\lim_{0^+}\varepsilon=0$. On a donc pour tout $k\in\mathbb{N}^*$ : $f(1/k)=\lambda/k+\varepsilon_k/k$ où
+$\varepsilon_k=\varepsilon(1/k)$. Remarquons que $\varepsilon_k\xrightarrow[k\to+\infty]{}0$. Il vient alors :
+\[
+S_n=\sum_{k=n}^{2n}f\left(\frac{1}{k}\right)=\lambda s_n+\sum_{k=n}^{2n}\frac{\varepsilon_k}{k}.
+\]
+Soit $\varepsilon>0$. Il existe un rang $N$ tel que si $n\geqslant N$ alors $|\varepsilon_n|\leqslant\varepsilon$. Pour $n\geqslant N$, on a donc :
+\[
+(\lambda-\varepsilon)s_n\leqslant S_n\leqslant(\lambda+\varepsilon)s_n.
+\]
+Si $\lambda\neq0$, on en déduit que $S_n\underset{n\to+\infty}{\sim}\lambda s_n$ et donc que $S_n$ converge vers $\lambda l$ où $l=\lim s_n$. Si $\lambda=0$ alors il vient que
+$S_n=\underset{n\to+\infty}{o}\left(s_n\right)$ et comme $(s_n)$ converge, $(S_n)$ converge vers $0$.
+}
+
+\item \question{
+Étudier les suites de terme général
+\[
+u_n=\sum_{k=n}^{2n}\ln\left(1+\frac{1}{k}\right)\text{ et }v_n=\sum_{k=0}^n\sin\left(\frac{1}{k+n}\right)
+\]
+}
+\reponse{
+Par application du résultat précédent, il est clair que $(u_n)$ est convergente. Par ailleurs, pour tout $n\in\mathbb{N}^*$,
+$v_n=\displaystyle\sum_{k=0}^n\sin\left(\frac{1}{k+n}\right)=\sum_{k=n}^{2n}\sin\left(\frac{1}{k}\right)$ et donc de la même façon, $(v_n)$ est convergente.
+}
+\end{enumerate}
+}

@@ -1,0 +1,45 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.71, p. 565
+\uuid{oKxh}
+\titre{Limite de n fois l'intégrale de f(x) x puissance n}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Théorie}
+\theme{intégrale, limite, continuité}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\texte{Soit une fonction $f:[0,1]\to\mathbb{R}$ continue. Trouver la limite des suites de terme général :}
+\begin{enumerate}
+\item \question{$H_n=\displaystyle\int_0^1x^nf(x)\,\mathrm{d}x$}
+\reponse{
+La fonction $f$ est continue sur $[0,1]$ et $|f|$ est donc majorée sur $[0,1]$ par $M=\sup_{x\in[0,1]}|f(x)|$. On a alors
+$\left|\displaystyle\int_0^1x^nf(x)\,\mathrm{d}x\right|\leqslant M\displaystyle\int_0^1x^n\,\mathrm{d}x=\dfrac{M}{n+1}\xrightarrow[n\to+\infty]{}0$ et donc d'après le théorème des gendarmes, $H_n\xrightarrow[n\to+\infty]{}0$.
+}
+
+\item \question{$I_n=n\displaystyle\int_0^1x^nf(x)\,\mathrm{d}x$}
+\reponse{
+Remarquons que $I_n=n\displaystyle\int_0^1x^n\left[f(x)-f(1)\right]\,\mathrm{d}x+n\displaystyle\int_0^1x^nf(1)\,\mathrm{d}x$. Par ailleurs :
+\begin{enumerate}
+\item $n\displaystyle\int_0^1x^nf(1)\,\mathrm{d}x=f(1)\dfrac{n}{n+1}\xrightarrow[n\to+\infty]{}f(1)$.
+\item Comme $f$ est continue sur le segment $[0,1]$, $f$ est bornée. Notons $M=\sup_{x\in[0,1]}|f(x)|$. Soit $\varepsilon>0$. Comme $f$ est continue au point $1$, il existe
+$c\in\left]0,1\right[$ tel que $\forall x\in[c,1]$, $|f(x)-f(1)|\leqslant\varepsilon$. Alors
+\[
+\begin{aligned}
+\left|n\int_0^1x^n\left(f(x)-f(1)\right)\,\mathrm{d}x\right| & \leqslant n\int_0^1x^n\left|f(x)-f(1)\right|\,\mathrm{d}x\\
+& \leqslant n\int_0^cx^n2M\,\mathrm{d}x+n\int_c^1x^n\varepsilon\,\mathrm{d}x\\
+& \leqslant2M\frac{n}{n+1}c^{n+1}+\frac{n}{n+1}\left(1-c^{n+1}\right)\varepsilon\\
+& \leqslant2Mc^n+\varepsilon
+\end{aligned}
+\]
+Comme $|c|<1$, la suite géométrique $(c^n)$ converge vers $0$. Par conséquent, il existe $N\in\mathbb{N}$ tel que $\forall n\geqslant N$,
+$\left|n\displaystyle\int_0^1x^n\left(f(x)-f(1)\right)\,\mathrm{d}x\right|\leqslant2\varepsilon$. Donc, la première suite tend vers $0$.
+\end{enumerate}
+En conclusion, $\boxed{I_n\xrightarrow[n\to+\infty]{}f(1)}$.
+}
+\end{enumerate}
+}

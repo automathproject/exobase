@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.5, p. 315
+\uuid{pD0x}
+\titre{Cosinus et radicaux emboîtés}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Logique, ensemble, raisonnement}
+\sousChapitre{Récurrence}
+\theme{récurrence, trigonométrie, radicaux emboîtés}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.a, pcsi.raisonnement-vocabulaire-ensembliste.a, ptsi.raisonnement-vocabulaire-ensembliste.a, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d}
+
+\contenu{
+\question{
+Montrer que :
+\[
+\forall n\in\mathbb{N}^*,\quad\cos\left(\frac{\pi}{2^{n+1}}\right)=\frac{1}{2}\underbrace{\sqrt{2+\sqrt{\ldots+\sqrt{2}}}}_{n\text{ radicaux}}.
+\]
+}
+\reponse{
+La propriété est vraie au rang $1$. Soit $n\in\mathbb{N}^*$. Supposons que la propriété est vraie au rang $n$ et prouvons-la au rang $n+1$.
+Remarquons au préalable que pour tout $x\in[0,\pi/2]$, comme $\cos^2x=\left(\cos(2x)+1\right)/2$, on peut écrire
+$\cos(x/2)=\sqrt{\frac{\cos x+1}{2}}$ et
+\[
+\begin{aligned}
+\cos\left(\frac{\pi}{2^{n+2}}\right) & =\cos\left(\frac{1}{2}\left(\frac{\pi}{2^{n+1}}\right)\right)\\
+& =\sqrt{\frac{1}{2}\left(\cos\left(\frac{\pi}{2^{n+1}}\right)+1\right)}\\
+& =\sqrt{\frac{1}{2}\times\left(\frac{1}{2}\underbrace{\sqrt{2+\sqrt{\ldots+\sqrt{2}}}}_{n\text{ radicaux}}+1\right)}\quad\text{d'après l'hypothèse de récurrence}\\
+& =\frac{1}{2}\underbrace{\sqrt{2+\sqrt{\ldots+\sqrt{2}}}}_{n+1\text{ radicaux}}
+\end{aligned}
+\]
+On prouve ainsi la propriété par récurrence.
+}
+}

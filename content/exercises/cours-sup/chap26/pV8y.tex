@@ -1,0 +1,47 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 26.6, p. 1036
+\uuid{pV8y}
+\titre{Conjugaison dans le groupe symétrique}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Groupe, anneau, corps}
+\sousChapitre{Groupe de permutation}
+\theme{conjugaison, automorphisme de groupe, transposition, cycle}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.groupe-symetrique.a, mpsi-mp2i.structures-algebriques.b}
+
+\contenu{
+\texte{Dans un groupe $G$, étant donné un élément $g\in G$, on considère la \emph{conjugaison} :
+\[
+\varphi_g:\left\{\begin{array}{ccc}G & \longrightarrow & G\\ x & \longmapsto & gxg^{-1}\end{array}\right.
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $\forall g\in G$, l'application $\varphi_g$ est un automorphisme de $G$ et que l'application
+\[
+\theta:\left\{\begin{array}{ccc}(G,\cdot) & \longrightarrow & (\operatorname{Aut}(G),\circ)\\ g & \longmapsto & \varphi_g\end{array}\right.
+\]
+est un morphisme de groupes.}
+\reponse{Soient $g,h,x,y\in G$. On a $\varphi_g(xy)=gxyg^{-1}=gxg^{-1}gyg^{-1}=\varphi_g(x)\varphi_g(y)$ et $\varphi_g\circ\varphi_h(x)=ghxh^{-1}g^{-1}=\varphi_{gh}(x)$. En particulier, $\varphi_g\circ\varphi_{g^{-1}}=\varphi_{g^{-1}}\circ\varphi_g=\varphi_e=\mathrm{id}_G$ : $\varphi_g$ est bijective, c'est un automorphisme de $G$, et $\theta$ est un morphisme de groupes.}
+\item \question{Dans le groupe symétrique $\mathfrak{S}_n$, on considère une transposition $\tau=\tau_{i,j}$ et une permutation $\sigma$. Calculer le conjugué $\sigma'=\sigma\circ\tau\circ\sigma^{-1}=\varphi_\sigma(\tau)$.}
+\reponse{Notons $k=\sigma(i)$ et $l=\sigma(j)$. On calcule $\sigma'(k)=\sigma(j)=l$ et $\sigma'(l)=\sigma(i)=k$. Si $p\notin\{k,l\}$, $\sigma'(p)=\sigma(\sigma^{-1}(p))=p$. Par conséquent, $\sigma'=\tau_{\sigma(i),\sigma(j)}$.}
+\item \question{Calculer le conjugué d'un cycle $c=(i_1\ \dots\ i_k)$ par une permutation $\sigma$ : $\sigma'=\sigma\circ c\circ\sigma^{-1}$.}
+\reponse{
+Décomposons le cycle en produit de transpositions :
+\[
+c=\tau_{i_1,i_2}\circ\tau_{i_2,i_3}\circ\cdots\circ\tau_{i_{k-1},i_k}
+\]
+Puisque $\varphi_\sigma$ est un morphisme, on a
+\[
+\begin{aligned}
+\varphi_\sigma(c)&=\varphi_\sigma(\tau_{i_1,i_2})\circ\cdots\circ\varphi_\sigma(\tau_{i_{k-1},i_k})\\
+&=\tau_{\sigma(i_1),\sigma(i_2)}\circ\cdots\circ\tau_{\sigma(i_{k-1}),\sigma(i_k)}=(\sigma(i_1)\ \dots\ \sigma(i_k)).
+\end{aligned}
+\]
+Le conjugué d'un cycle par une permutation est encore un cycle.
+}
+\end{enumerate}
+}

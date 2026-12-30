@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 25.105, p. 1012
+\uuid{QorL}
+\titre{Résolution de huit systèmes linéaires}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Système linéaire, rang}
+\theme{système linéaire, pivot de Gauss, système de Cramer, compatibilité}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.calcul-matriciel-systemes.c, mpsi-mp2i.matrices-applications-lineaires.c, pcsi.calcul-matriciel-systemes-lineaires.c, ptsi.calcul-matriciel-systemes-lineaires.c, pcsi.matrices-applications-lineaires.d, ptsi.matrices-applications-lineaires.d}
+
+\contenu{
+\texte{Résoudre dans $\mathbb{R}^3$ les systèmes :}
+\begin{enumerate}
+\item \question{$\begin{cases}x-y+z=1\\3y-z=2\\2z=8\end{cases}$}
+\reponse{En remontant, on trouve successivement : $z=4$ ; $y=2$ ; $x=-1$.}
+\item \question{$\begin{cases}x-y+2z=1\\2x-3y+z=4\\x-3y-4z=5\end{cases}$}
+\reponse{
+\[
+\begin{cases}x-y+2z=1\\2x-3y+z=4\\x-3y-4z=5\end{cases}\underset{\substack{L_2\leftarrow L_2-2L_1\\L_3\leftarrow L_3-L_1}}{\Longleftrightarrow}\begin{cases}x-y+2z=1\\-y-3z=2\\-2y-6z=4\end{cases}
+\]
+Les deux dernières équations sont équivalentes. Le système est de rang $2$ et compatible. En prenant $z$ comme paramètre, l'ensemble des solutions est $\left\{(-5z-1,-3z-2,z)\mid z\in\mathbb{R}\right\}$.
+}
+\item \question{$\begin{cases}x+2y+3z=1\\-x-3y+5z=2\\x+y+z=-1\end{cases}$}
+\reponse{Système de Cramer : $\left\{\left(-\frac52,1,\frac12\right)\right\}$.}
+\item \question{$\begin{cases}y+3z=0\\x+2y+6z=2\\7x+3y+9z=14\end{cases}$}
+\reponse{Système de rang $2$ et compatible. $\left\{(2,-3z,z)\mid z\in\mathbb{R}\right\}$.}
+\item \question{$\begin{cases}x+2y+z=2\\2x+y+z=-1\\x-3y+2z=-1\end{cases}$}
+\reponse{Système de Cramer : $\{(-2,1,2)\}$.}
+\item \question{$\begin{cases}2x-y+3z=1\\x+y-z=2\\x-2y+4z=1\end{cases}$}
+\reponse{Système de rang $2$ mais pas compatible. Pas de solution.}
+\item \question{$\begin{cases}2x-y+3z=0\\x+y+2z=0\end{cases}$}
+\reponse{$\begin{cases}2x-y+3z=0\\x+y+2z=0\end{cases}$ soit $\begin{cases}2x-y+3z=0\\3x+5z=0\end{cases}$. Le système est de rang $2$, donc compatible. En prenant $z$ comme paramètre, l'ensemble des solutions est $\left\{\left(-\frac53z,-\frac13z,z\right)\mid z\in\mathbb{R}\right\}$.}
+\item \question{$\begin{cases}x+y-z=1\\2x+2y-2z=2\\-x-y+z=-1\end{cases}$}
+\reponse{Le système est clairement de rang $1$ et compatible (on a trois fois la même équation). L'ensemble des solutions est le plan d'équation $x+y-z=1$.}
+\end{enumerate}
+}

@@ -1,0 +1,43 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice A1.7, p. 1118
+\uuid{wM17}
+\titre{Image et image réciproque par l'application somme et produit}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Injection, surjection, bijection}
+\sousChapitre{Application}
+\theme{image directe, image réciproque, injection, surjection, trinôme}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.c, pcsi.raisonnement-vocabulaire-ensembliste.d, ptsi.raisonnement-vocabulaire-ensembliste.d}
+
+\contenu{
+\texte{Soit $f:\left\{\begin{array}{ccc}\mathbb{R}^2 & \longrightarrow & \mathbb{R}^2\\ (x,y) & \longmapsto & (x+y,xy)\end{array}\right.$.}
+\begin{enumerate}
+\item \question{On considère un élément $(a,b)\in\mathbb{R}^2$. Déterminer l'ensemble $f^{-1}(\{(a,b)\})$ (les notations sont-elles correctes ?).}
+\reponse{
+La notation est correcte : il s'agit de l'image réciproque de la \emph{partie} $\{(a,b)\}$, définie même si $f$ n'est pas bijective. Soit $(x,y)\in\mathbb{R}^2$, on traduit avec la définition de l'image réciproque :
+\[
+(x,y)\in f^{-1}(\{(a,b)\})\Longleftrightarrow\begin{cases}x+y=a\\xy=b\end{cases}
+\]
+Par conséquent, $(x,y)\in f^{-1}(\{(a,b)\})$ si et seulement si $x$ et $y$ sont les racines du trinôme $P=X^2-aX+b$.
+\begin{itemize}
+\item Si $\Delta=a^2-4b<0$, le trinôme $P$ ne possède pas de racines réelles, donc $f^{-1}(\{(a,b)\})=\varnothing$.
+\item Si $\Delta=a^2-4b=0$, le trinôme possède une racine double $a/2$ d'où $f^{-1}(\{(a,b)\})=\{(a/2,a/2)\}$.
+\item Si $\Delta=a^2-4b>0$, le trinôme possède deux racines réelles distinctes $x_1\neq x_2$ et alors $f^{-1}(\{(a,b)\})=\{(x_1,x_2),(x_2,x_1)\}$.
+\end{itemize}
+}
+\item \question{Déterminer $f(\mathbb{R}^2)$.}
+\reponse{
+On a $(x,y)\in f(\mathbb{R}^2)$ si et seulement s'il existe $(x',y')\in\mathbb{R}^2$ vérifiant $f(x',y')=(x,y)$. D'après la question 1, c'est le cas si et seulement si $x^2-4y\geqslant0$. Par conséquent,
+\[
+f(\mathbb{R}^2)=\{(x,y)\in\mathbb{R}^2\mid x^2-4y\geqslant0\}
+\]
+(représenter graphiquement cet ensemble dans $\mathbb{R}^2$).
+}
+\item \question{L'application $f$ est-elle injective ? Surjective ?}
+\reponse{Puisque $f(\mathbb{R}^2)\neq\mathbb{R}^2$, l'application $f$ n'est pas surjective et puisque $f(1,2)=f(2,1)$, elle n'est pas injective.}
+\end{enumerate}
+}

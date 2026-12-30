@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice B2.11, p. 1202
+\uuid{TuSL}
+\titre{Déterminant d'ordre 4 par la méthode du pivot}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{déterminant, pivot de Gauss, opérations élémentaires}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b}
+
+\contenu{
+\question{Calculer
+\[
+D=\begin{vmatrix}-8&0&3&2\\-1&8&-10&-7\\-2&-7&4&-9\\-5&-4&-2&1\end{vmatrix}
+\]}
+\reponse{
+On est en présence d'une matrice à coefficients entiers. On utilise la méthode du pivot de Gauss, avec de petits pivots (en valeur absolue) pour éviter les quotients. Les opérations $L_1\leftarrow L_1-2L_4$, $L_2\leftarrow L_2+7L_4$ et $L_3\leftarrow L_3+9L_4$ donnent
+\[
+D=\begin{vmatrix}2&8&7&0\\-36&-20&-24&0\\-47&-43&-14&0\\-5&-4&-2&1\end{vmatrix}=\begin{vmatrix}2&8&7\\-36&-20&-24\\-47&-43&-14\end{vmatrix}
+\]
+On fait apparaître un pivot égal à $1$ par $C_2\leftarrow C_2-C_3$, puis on effectue $L_2\leftarrow L_2-4L_1$ et $L_3\leftarrow L_3+29L_1$ :
+\[
+D=\begin{vmatrix}2&1&7\\-36&4&-24\\-47&-29&-14\end{vmatrix}=\begin{vmatrix}2&1&7\\-44&0&-52\\11&0&189\end{vmatrix}
+\]
+D'où $D=-\left(-44\times189-(-52)\times11\right)=7744$.
+}
+}

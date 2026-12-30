@@ -1,0 +1,33 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.101, p. 880
+\uuid{zcTx}
+\titre{Endomorphisme de carré égal à l'opposé de l'identité}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Morphismes particuliers}
+\theme{endomorphisme, espace vectoriel complexe, sous-espaces supplémentaires, projecteur}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b, mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d}
+
+\contenu{
+\question{Soit un $\mathbb{C}$-espace vectoriel $E$ et un endomorphisme $f\in\mathcal{L}(E)$ vérifiant $f^2=-\mathrm{id}_E$. On note
+\[
+F=\left\{x\in E\mid f(x)=ix\right\}\quad\text{et}\quad G=\left\{x\in E\mid f(x)=-ix\right\}
+\]
+Montrer que $E=F\oplus G$ et exprimer le projecteur sur $F$ parallèlement à $G$.}
+\reponse{
+Pour tout $x\in E$, on a $x=-\dfrac{i}{2}(f(x)+ix)+\dfrac{i}{2}(f(x)-ix)$ et on vérifie que $f(x)+ix\in F$, $f(x)-ix\in G$. En effet :
+\[
+\begin{aligned}
+f(f(x)+ix)&=f^2(x)+if(x)=-x+if(x)=i(f(x)+ix)\\
+f(f(x)-ix)&=f^2(x)-if(x)=-x-if(x)=-i(f(x)-ix)
+\end{aligned}
+\]
+Donc $E=F+G$. Si $x\in F\cap G$ alors on a en même temps $f(x)=ix$ et $f(x)=-ix$ ce qui n'est possible que si $x=0$. Donc $F$ et $G$ sont en somme directe. En conclusion, $E=F\oplus G$.
+
+Montrons que $p=-\dfrac{i}{2}(f+i\,\mathrm{id})$ est le projecteur sur $F$ parallèlement à $G$. Soit $x=x_1+x_2$ avec $(x_1,x_2)\in F\times G$. Alors $p(x)=-\dfrac{i}{2}\left(f(x_1)+f(x_2)+i(x_1+x_2)\right)=-\dfrac{i}{2}(ix_1-ix_2+ix_1+ix_2)=x_1$, ce qu'il fallait montrer.
+}
+}

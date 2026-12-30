@@ -1,0 +1,54 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.15, p. 1072
+\uuid{lqFy}
+\titre{Matrice d'un produit scalaire}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace euclidien, espace normé}
+\sousChapitre{Problèmes matriciels}
+\theme{produit scalaire, matrice symétrique définie positive, déterminant, trace}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.espaces-prehilbertiens.a, mpsi-mp2i.espaces-prehilbertiens.d, pcsi.espaces-prehilbertiens.a, pcsi.espaces-prehilbertiens.d}
+
+\contenu{
+\texte{Soit $(\cdot\mid\cdot)$ un produit scalaire sur $\mathbb{R}^n$, $e$ la base canonique de $\mathbb{R}^n$ et $A=\left((e_i\mid e_j)\right)_{1\leqslant i,j\leqslant n}$ la matrice de ce produit scalaire dans la base canonique.}
+\begin{enumerate}
+\item \question{Lorsque $n=2$, montrer que $\operatorname{Tr}(A)>0$ et $\det(A)>0$.}
+\reponse{
+$A=\begin{pmatrix}(e_1\mid e_1)&(e_1\mid e_2)\\(e_2\mid e_1)&(e_2\mid e_2)\end{pmatrix}$. Par conséquent
+\[
+\operatorname{Tr}(A)=\left\|e_1\right\|^2+\left\|e_2\right\|^2>0\qquad\det(A)=\left\|e_1\right\|^2\left\|e_2\right\|^2-(e_1\mid e_2)^2>0
+\]
+En effet, par Cauchy-Schwarz on obtient $\det(A)\geqslant0$ et si $\det(A)=0$, les vecteurs $e_1,e_2$ seraient liés ce qui est faux.
+}
+\item \question{Lorsque $n\geqslant3$, montrer que $\operatorname{Tr}(A)>0$ et $\det(A)>0$.}
+\reponse{
+Utilisons le théorème de Schmidt : il existe une base $\varepsilon$ orthonormale. Alors la matrice du produit scalaire dans cette base vaut $I_n$. D'après les formules de changement de bases pour les matrices de produits scalaires, en notant la matrice de passage $P=P_{\varepsilon\to e}$, on a
+\[
+A={}^t\!PI_nP={}^t\!PP
+\]
+et alors $\det(A)=\det(P)^2>0$ (car $P$ est inversible). D'autre part,
+\[
+\operatorname{Tr}(A)=\sum_{i=1}^n\left\|e_i\right\|^2>0
+\]
+}
+\item \question{Montrer que $\forall p\geqslant2$, $A^p$ est une matrice symétrique définie positive (et donc qu'elle définit également un produit scalaire sur $\mathbb{R}^n$). On distinguera les cas $p$ pair et impair.}
+\reponse{
+La matrice $A^p$ est symétrique, et $A$ est inversible : si $X\in\mathcal{M}_{n,1}(\mathbb{R})$ vérifie $AX=0$, alors ${}^t\!XAX=0$ et donc $X=0$ puisque $A$ est définie. Donc pour tout $k\in\mathbb{N}$, $\det(A^k)=\det(A)^k\neq0$ et donc $A^k$ est aussi inversible.
+\begin{enumerate}
+\item $p=2k$ : soit $X\in\mathcal{M}_{n,1}(\mathbb{R})$.
+\[
+\alpha={}^t\!XA^{2k}X={}^t\!(A^kX)I_n(A^kX)
+\]
+et donc puisque $A^kX\in\mathcal{M}_{n,1}(\mathbb{R})$ et que $I_n$ est définie positive, $\alpha\geqslant0$. De plus, si ${}^t\!XA^{2k}X=0$, il vient alors que $A^kX=0$ et puisqu'on a vu que $A^k$ était inversible, $X=0$. Donc $A^{2k}$ est définie positive.
+\item $p=2k+1$ : soit $X\in\mathcal{M}_{n,1}(\mathbb{R})$.
+\[
+\alpha={}^t\!XA^{2k+1}X={}^t\!(A^kX)A(A^kX)
+\]
+et par le même raisonnement, puisque $A$ est définie positive, on trouve que $\alpha\geqslant0$ donc que $A^{2k+1}$ est positive et que si ${}^t\!XA^{2k+1}X=0$, alors $A^kX=0$ et $X=0$ (car $A^k$ est inversible). Donc $A^{2k+1}$ est également définie positive.
+\end{enumerate}
+}
+\end{enumerate}
+}

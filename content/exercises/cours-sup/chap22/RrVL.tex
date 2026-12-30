@@ -1,0 +1,106 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.21, p. 810
+\uuid{RrVL}
+\titre{Six décompositions en éléments simples sur C}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Fraction rationnelle}
+\theme{décomposition en éléments simples, pôle multiple, racines de l'unité, coefficients binomiaux}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f, mpsi-mp2i.nombres-complexes.d, pcsi.nombres-complexes.d, ptsi.nombres-complexes.d}
+
+\contenu{
+\texte{Décomposer en éléments simples sur $\mathbb{C}$ :}
+\begin{enumerate}
+\item \question{$\dfrac{X^4+1}{X(X^2-1)}$}
+\reponse{
+$\dfrac{X^4+1}{X(X^2-1)}=X-\dfrac{1}{X}+\dfrac{1}{X-1}+\dfrac{1}{X+1}$.
+}
+
+\item \question{$\dfrac{X^6}{(X-1)^4(X^2+1)}$}
+\reponse{
+$\dfrac{X^6}{(X-1)^4(X^2+1)}=1+\dfrac{A}{(X-1)^4}+\dfrac{B}{(X-1)^3}+\dfrac{C}{(X-1)^2}+\dfrac{D}{X-1}+\dfrac{E}{X-i}+\dfrac{F}{X+i}$.
+
+On trouve $A,B,C$ et $D$ en posant $X-1=Y$ et en effectuant la division suivant les puissances croissantes de $1+6Y+15Y^2+20Y^3$ par $2+2Y+Y^2$. On trouve $\dfrac{1}{2}+\dfrac{5}{2}Y+\dfrac{19}{4}Y^2+4Y^3$ d'où $A=\dfrac{1}{2}$, $B=\dfrac{5}{2}$, $C=\dfrac{19}{4}$, $D=4$. $E=\dfrac{i^6}{(i-1)^42i}=\dfrac{-1}{-4\times2i}=\dfrac{-i}{8}$. Donc $F=\overline{E}=\dfrac{i}{8}$. Donc
+\[
+\frac{X^6}{(X-1)^4(X^2+1)}=1+\frac{1/2}{(X-1)^4}+\frac{5/2}{(X-1)^3}+\frac{19/4}{(X-1)^2}+\frac{4}{X-1}-\frac{i/8}{X-i}+\frac{i/8}{X+i}.
+\]
+}
+
+\item \question{$\dfrac{1}{(X-1)(X^n-1)}$, $n\geqslant2$}
+\reponse{
+On pose $\zeta=\exp\left(\dfrac{2i\pi}{n}\right)$, $\dfrac{1}{(X-1)(X^n-1)}=\dfrac{A}{(X-1)^2}+\dfrac{B}{X-1}+\displaystyle\sum_{k=1}^{n-1}\frac{\lambda_k}{X-\zeta^k}$. En posant $P(X)=(X-1)(X^n-1)$, $P'(X)=(X^n-1)+n(X-1)X^{n-1}$, $P'(\zeta^k)=n\dfrac{\zeta^k-1}{\zeta^k}$ d'où $\lambda_k=\dfrac{\zeta^k}{n(\zeta^k-1)}$. Pour le calcul de $A$ et $B$, on pose $x-1=h$ et on multiplie $\dfrac{1}{(x-1)(x^n-1)}$ par $h^2=(x-1)^2$ pour obtenir
+\[
+\frac{x-1}{x^n-1}=\frac{h}{(h+1)^n-1}=\frac{1}{n+\frac{n(n-1)}{2}h}+o(h)=\frac{1}{n}\left(1-\frac{n-1}{2}h\right)+o(h).
+\]
+D'où $A=\dfrac{1}{n}$ et $B=-\dfrac{n-1}{2n}$. Donc
+\[
+\frac{1}{(X-1)(X^n-1)}=\frac{1}{n(X-1)^2}-\frac{n-1}{2n(X-1)}+\sum_{k=1}^{n-1}\frac{\zeta^k}{n(\zeta^k-1)(X-\zeta^k)}.
+\]
+
+On peut aussi multiplier par $\dfrac{1}{X-1}$ la fraction $\dfrac{1}{X^n-1}=\displaystyle\sum_{k=0}^{n-1}\frac{\zeta^k}{n(X-\zeta^k)}$. Or $\dfrac{1}{(X-1)(X-\zeta^k)}=\dfrac{1}{(1-\zeta^k)(X-1)}-\dfrac{1}{(1-\zeta^k)(X-\zeta^k)}$. Donc
+\[
+\frac{1}{(X-1)(X^n-1)}=\frac{1}{n(X-1)^2}+\sum_{k=1}^{n-1}\frac{\zeta^k}{n(1-\zeta^k)(X-1)}+\sum_{k=1}^{n-1}\frac{\zeta^k}{n(\zeta^k-1)(X-\zeta^k)},
+\]
+ce qui donne le même résultat si l'on sait que $\displaystyle\sum_{k=1}^{n-1}\frac{\zeta^k}{n(1-\zeta^k)}=-\frac{n-1}{2n}$. En effet, on a
+\[
+\sum_{k=1}^{n-1}\frac{\zeta^k}{n(X-\zeta^k)}=\frac{1}{X^n-1}-\frac{1}{n(X-1)}=\frac{1}{X-1}\left[\frac{1}{1+X+\cdots+X^{n-1}}-\frac{1}{n}\right].
+\]
+On pose $f(x)=\dfrac{1}{1+x+\cdots+x^{n-1}}$, $f'(x)=-\dfrac{1+2x+\cdots+(n-1)x^{n-2}}{(1+x+\cdots+x^{n-1})^2}$ donc $f'(1)=-\dfrac{1+\cdots+(n-1)}{n^2}=-\dfrac{n-1}{2n}$. Donc, en faisant tendre $x$ vers $1$, $\displaystyle\sum_{k=1}^{n-1}\frac{\zeta^k}{n(1-\zeta^k)}=-\frac{n-1}{2n}$, ce qu'il fallait démontrer.
+
+Ceci dit on peut démontrer plus simplement ce résultat sans fractions :
+\[
+S=\sum_{k=1}^{n-1}\frac{\zeta^k}{n(1-\zeta^k)}=\sum_{k=1}^{n-1}\frac{1}{n(\zeta^{-k}-1)}=\sum_{k=1}^{n-1}\frac{1}{n(\zeta^k-1)}
+\]
+en sommant de $n-1$ à $1$. Donc $S$ égale la demi-somme de ces deux sommes :
+\[
+S=\frac{1}{2}\sum_{k=1}^{n-1}\left(\frac{\zeta^k}{n(1-\zeta^k)}+\frac{1}{n(\zeta^k-1)}\right)=-\frac{n-1}{2n}.
+\]
+}
+
+\item \question{$\dfrac{1}{(X-1)^3(X^3+1)}$}
+\reponse{
+$\dfrac{1}{(X-1)^3(X^3+1)}=\dfrac{A}{(X-1)^3}+\dfrac{B}{(X-1)^2}+\dfrac{C}{X-1}+\dfrac{D}{X+1}+\dfrac{E}{X+j}+\dfrac{F}{X+j^2}$.
+
+Soit $x=1+h$,
+\[
+\frac{1}{x^3+1}=\frac{1}{2+3h+3h^2+h^3}=\frac{1}{2}\,\frac{1}{1+\frac{3}{2}h+\frac{3}{2}h^2}+o(h^2)=\frac{1}{2}\left(1-\frac{3}{2}h+\frac{3}{4}h^2\right)+o(h^2),
+\]
+d'où $A=\dfrac{1}{2}$, $B=-\dfrac{3}{4}$, $C=\dfrac{3}{8}$. Les trois autres pôles sont simples et la dérivée de $X^3+1$ est $3X^2$, donc $D=\dfrac{1}{(-2)^3\times3}=-\dfrac{1}{24}$ et $E=\dfrac{1}{(-j-1)^3\times3j^2}=\dfrac{1}{3j^2}=\dfrac{j}{3}$ car $(-j-1)^3=(j^2)^3=1$. Donc $F=\overline{E}=\dfrac{j^2}{3}$. On vérifie que $C+D+E+F=\dfrac{3}{8}-\dfrac{1}{24}-\dfrac{1}{3}=0$. Finalement
+\[
+\frac{1}{(X-1)^3(X^3+1)}=\frac{1/2}{(X-1)^3}-\frac{3/4}{(X-1)^2}+\frac{3/8}{X-1}-\frac{1/24}{X+1}+\frac{j/3}{X+j}+\frac{j^2/3}{X+j^2}.
+\]
+}
+
+\item \question{$\dfrac{(X^2-X+1)^2}{X^2(X-1)^2}$}
+\reponse{
+$\dfrac{X^2-X+1}{X(X-1)}=1-\dfrac{1}{X}+\dfrac{1}{X-1}$. En élevant au carré :
+\[
+\begin{aligned}
+\frac{(X^2-X+1)^2}{X^2(X-1)^2}&=1+\frac{1}{X^2}+\frac{1}{(X-1)^2}-\frac{2}{X}+\frac{2}{X-1}-\frac{2}{X(X-1)}\\
+&=1+\frac{1}{X^2}+\frac{1}{(X-1)^2}-\frac{2}{X}+\frac{2}{X-1}-\frac{2}{X-1}+\frac{2}{X}\\
+&=1+\frac{1}{X^2}+\frac{1}{(X-1)^2}.
+\end{aligned}
+\]
+}
+
+\item \question{$\dfrac{(X-1)(X-2)\cdots(X-n+1)}{(X+1)\cdots(X+n)}$}
+\reponse{
+Tous les pôles sont simples : $\dfrac{(X-1)(X-2)\cdots(X-n+1)}{(X+1)\cdots(X+n)}=\displaystyle\sum_{k=1}^n\frac{\lambda_k}{X+k}$ avec
+\[
+\begin{aligned}
+\lambda_k&=\frac{(-k-1)(-k-2)\cdots(-k-n+1)}{(-k+1)\cdots(-1)\cdot1\cdots(-k+n)}\\
+&=\frac{(-1)^{n-1}(n+k-1)!}{k!\,(k-1)!\,(-1)^{k-1}(n-k)!}=(-1)^{n-k}\binom{n+k-1}{n}\binom{n}{k}.
+\end{aligned}
+\]
+Donc
+\[
+\frac{(X-1)(X-2)\cdots(X-n+1)}{(X+1)\cdots(X+n)}=\sum_{k=1}^n\frac{(-1)^{n-k}\binom{n+k-1}{n}\binom{n}{k}}{X+k}.
+\]
+}
+\end{enumerate}
+}

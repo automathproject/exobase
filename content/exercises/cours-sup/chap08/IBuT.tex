@@ -1,0 +1,38 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.55, p. 334
+\uuid{IBuT}
+\titre{Trajets sur un quadrillage avec réflexion sur un axe}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Cardinal}
+\theme{dénombrement, chemins sur un quadrillage, combinaisons}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.denombrement.b, pcsi.denombrement.b, ptsi.denombrement.b}
+
+\contenu{
+\question{
+Soient $n,p,k\in\mathbb{N}$. On considère un quadrillage à coordonnées entières et $A=(0,n)$, $B=(p,k)$ deux points de ce quadrillage. Déterminer le nombre
+de trajets de $A$ vers $B$ avec réflexion sur l'axe $(Ox)$, c'est-à-dire que :
+\begin{enumerate}
+\item Pour aller de $A$ vers l'axe $(Ox)$, on peut avancer d'un cran vers la droite ou d'un cran vers le bas.
+\item Pour aller de l'axe $(Ox)$ vers $B$, on peut avancer d'un cran vers le haut ou d'un cran vers la droite.
+\end{enumerate}
+}
+\reponse{
+Un trajet de $A$ vers $B$ comporte $n$ segments vers le bas, puis $k$ segments vers le haut, et $p$ segments vers la droite, donc au total $n+k+p$ segments.
+Les segments verticaux sont parcourus dans un ordre imposé : les $n$ descentes, puis les $k$ montées. Un trajet est donc entièrement déterminé dès qu'on a
+choisi la place des $p$ segments horizontaux parmi les $n+k+p$ segments. Il y a donc
+\[
+\boxed{\binom{n+k+p}{p}}
+\]
+trajets possibles.
+
+\textbf{Remarque :} si $n\geqslant1$, on peut aussi classer les trajets selon l'abscisse $i$ du point où ils atteignent l'axe pour la première fois. Le dernier
+segment avant l'axe est alors une descente, il y a $\dbinom{n-1+i}{i}$ façons d'aller de $A$ à $(i,0)$, puis $\dbinom{p-i+k}{k}$ façons d'aller de $(i,0)$ à $B$,
+d'où l'égalité $\displaystyle\sum_{i=0}^p\binom{n-1+i}{i}\binom{p-i+k}{k}=\binom{n+k+p}{p}$.
+}
+}

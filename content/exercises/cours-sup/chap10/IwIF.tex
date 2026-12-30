@@ -1,0 +1,43 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.50, p. 388
+\uuid{IwIF}
+\titre{Somme alternée d'inverses de factorielles paires}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{suites adjacentes, suites extraites, somme alternée}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-reels-suites.e, pcsi.nombres-reels-suites.d, ptsi.nombres-reels-suites.d, mpsi-mp2i.nombres-reels-suites.f, pcsi.nombres-reels-suites.e, ptsi.nombres-reels-suites.e}
+
+\contenu{
+\question{
+On considère la suite de terme général
+\[
+u_n=1-\frac{1}{2!}+\frac{1}{4!}-\cdots+\frac{(-1)^n}{(2n)!}
+\]
+Montrer que les deux suites $(u_{2n})$ et $(u_{2n+1})$ sont adjacentes. En déduire que la suite $(u_n)$ converge.
+}
+\reponse{
+Soit $n\in\mathbb{N}$. On a :
+\[
+u_n=\sum_{k=0}^n\frac{(-1)^k}{(2k)!}.
+\]
+Donc
+\[
+u_{2(n+1)}-u_{2n}=u_{2n+2}-u_{2n}=\frac{(-1)^{2n+2}}{\left(2(2n+2)\right)!}+\frac{(-1)^{2n+1}}{\left(2(2n+1)\right)!}=\frac{1}{(4n+4)!}-\frac{1}{(4n+2)!}\leqslant0
+\]
+et $(u_{2n})$ est alors décroissante. De même :
+\[
+u_{2(n+1)+1}-u_{2n+1}=u_{2n+3}-u_{2n+1}=\frac{(-1)^{2n+3}}{\left(2(2n+3)\right)!}+\frac{(-1)^{2n+2}}{\left(2(2n+2)\right)!}=\frac{1}{(4n+4)!}-\frac{1}{(4n+6)!}\geqslant0
+\]
+et $(u_{2n+1})$ est croissante. De plus :
+\[
+u_{2n+1}-u_{2n}=\frac{(-1)^{2n+1}}{\left(2(2n+1)\right)!}\xrightarrow[n\to+\infty]{}0.
+\]
+Les deux suites $(u_{2n})$ et $(u_{2n+1})$ sont donc bien adjacentes et elles convergent donc vers une même limite. D'après le cours, on en déduit que $(u_n)$ converge aussi
+vers cette limite.
+}
+}

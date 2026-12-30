@@ -1,0 +1,54 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.40, p. 450
+\uuid{zlX8}
+\titre{Continuité de la borne supérieure glissante}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : théorie}
+\theme{continuité, borne supérieure, fonction croissante}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.nombres-reels-suites.b, pcsi.nombres-reels-suites.a, ptsi.nombres-reels-suites.a}
+
+\contenu{
+\texte{
+Soit $f:[0,1]\to\mathbb{R}$ une fonction bornée et continue sur $[0,1]$. On considère la fonction
+\[
+\varphi:\left\{\begin{array}{ccc}[0,1] & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \sup_{t\in[0,x]}f(t)\end{array}\right.
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $\varphi$ est croissante.}
+\reponse{
+Soit $0\leqslant x\leqslant y\leqslant1$. Soit $t\in[0,x]$. Puisque $t\in[0,y]$, $f(t)\leqslant\displaystyle\sup_{t\in[0,y]}f(t)$. Par passage à la borne supérieure, on en déduit que
+$\varphi(x)=\displaystyle\sup_{t\in[0,x]}f(t)\leqslant\sup_{t\in[0,y]}f(t)=\varphi(y)$ (le nombre $\varphi(y)$ est un majorant de $\{f(t)\ ;\ t\in[0,x]\}$).
+}
+
+\item \question{Soit $x_0\in[0,1]$. Montrer que $\varphi$ est continue en $x_0$.}
+\indication{
+Considérer $\varepsilon>0$ et utiliser la continuité de $f$ en $x_0$. Il existe $\alpha>0$ tel que si $|t-x_0|\leqslant\alpha$ alors $|f(t)-f(x_0)|\leqslant\varepsilon$. Supposer que
+$x_0\leqslant x\leqslant x_0+\alpha$ et montrer que $\displaystyle\sup_{t\in[0,x]}f(t)\leqslant\sup_{t\in[0,x_0]}f(t)+\varepsilon$.
+}
+\reponse{
+Soit $\varepsilon>0$. Comme $f$ est continue en $x_0$, il existe $\alpha>0$ tel que $\forall t\in[0,1]$, $|t-x_0|\leqslant\alpha\Longrightarrow|f(t)-f(x_0)|\leqslant\varepsilon$.
+
+Soit alors $x\in[0,1]$ tel que $|x-x_0|\leqslant\alpha$. Supposons dans un premier temps que $x_0\leqslant x$. On sait déjà que $\varphi(x_0)\leqslant\varphi(x)$. Soit $t\in[0,x]$ : si
+$t\in[x_0,x]$, alors $f(t)\leqslant f(x_0)+\varepsilon\leqslant\varphi(x_0)+\varepsilon$. Et si $t\in[0,x_0]$, alors
+$f(t)\leqslant\varphi(x_0)\leqslant\varphi(x_0)+\varepsilon$. On a donc montré que $\forall t\in[0,x]$, $f(t)\leqslant\varphi(x_0)+\varepsilon$. Par passage à la borne supérieure, on en
+déduit que $\varphi(x)\leqslant\varphi(x_0)+\varepsilon$. Donc, on obtient que
+\[
+\varphi(x_0)\leqslant\varphi(x)\leqslant\varphi(x_0)+\varepsilon\Longrightarrow|\varphi(x)-\varphi(x_0)|\leqslant\varepsilon
+\]
+Dans le deuxième cas, si $x\leqslant x_0$, on sait déjà que $\varphi(x)\leqslant\varphi(x_0)$. Minorons alors $\varphi(x)$. Soit $t\in[0,x_0]$ : si $t\in[0,x]$, alors
+$f(t)\leqslant\varphi(x)$. Et si $t\in[x,x_0]$, alors $f(t)\leqslant f(x_0)+\varepsilon\leqslant f(x)+2\varepsilon\leqslant\varphi(x)+2\varepsilon$. Par passage à la borne supérieure, on
+obtient que $\varphi(x_0)\leqslant\varphi(x)+2\varepsilon$. Donc
+\[
+\varphi(x_0)-2\varepsilon\leqslant\varphi(x)\leqslant\varphi(x_0)\Longrightarrow|\varphi(x)-\varphi(x_0)|\leqslant2\varepsilon
+\]
+En conclusion $\varphi$ est continue en $x_0$.
+}
+\end{enumerate}
+}

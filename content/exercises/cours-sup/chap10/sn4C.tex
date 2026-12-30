@@ -1,0 +1,30 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 10.45, p. 386
+\uuid{sn4C}
+\titre{Somme géométrique et nombre e}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Suite}
+\sousChapitre{Convergence}
+\theme{somme géométrique, exponentielle, limite de suite}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a, mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g}
+
+\contenu{
+\question{
+Étudier la convergence de la suite de terme général
+\[
+u_n=\frac{1}{n}\left(1+1+\frac{1}{n}+\left(1+\frac{1}{n}\right)^2+\ldots+\left(1+\frac{1}{n}\right)^{n-1}\right).
+\]
+}
+\reponse{
+Soit $n\in\mathbb{N}^*$. On reconnaît une somme géométrique de raison $1+\frac{1}{n}\neq1$ :
+\[
+u_n=\frac{1}{n}\left(1+1+\frac{1}{n}+\left(1+\frac{1}{n}\right)^2+\ldots+\left(1+\frac{1}{n}\right)^{n-1}\right)=\frac{1}{n}\,\frac{1-\left(1+\dfrac{1}{n}\right)^n}{1-\left(1+\dfrac{1}{n}\right)}=\left(1+\frac{1}{n}\right)^n-1
+\]
+mais $\left(1+\dfrac{1}{n}\right)^n=e^{n\ln\left(1+\frac{1}{n}\right)}\xrightarrow[n\to+\infty]{}e$ et donc $\boxed{u_n\xrightarrow[n\to+\infty]{}e-1}$.
+}
+}

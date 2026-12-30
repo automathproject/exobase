@@ -1,0 +1,75 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 3.28, p. 147
+\uuid{rIQy}
+\titre{Points d'une sphère le plus proche et le plus éloigné d'un plan}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie de l'espace}
+\sousChapitre{Distance}
+\theme{sphère, distance d'un point à un plan, droite perpendiculaire à un plan, représentation paramétrique}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{ptsi.geometrie-espace.e, ptsi.geometrie-espace.f}
+
+\contenu{
+\texte{
+On munit l'espace d'un repère orthonormal $\mathscr{R}\left(O,\overrightarrow{i},\overrightarrow{j},\overrightarrow{k}\right)$. On considère la sphère $\mathscr{S}$
+d'équation :
+\[
+x^2+y^2+z^2-2x+4y+6z-11=0
+\]
+ainsi que le plan $\mathscr{P}$ d'équation :
+\[
+3x-4z+19=0.
+\]
+}
+\begin{enumerate}
+\item \question{Donner le centre $\Omega$ et le rayon $R$ de $\mathscr{S}$.}
+\reponse{
+On a :
+\[
+x^2+y^2+z^2-2x+4y+6z-11=0\Longleftrightarrow(x-1)^2+(y+2)^2+(z+3)^2=25
+\]
+Par conséquent $\mathscr{S}$ est la sphère de centre $\boxed{\Omega(1,-2,-3)}$ et de rayon $\boxed{R=5}$.
+}
+
+\item \question{Déterminer l'intersection de $\mathscr{P}$ et de $\mathscr{S}$.}
+\reponse{
+Appliquant le cours :
+\[
+d(\Omega,\mathscr{P})=\frac{|3\times1+4\times3+19|}{\sqrt{3^2+4^2}}=\frac{34}{5}>5
+\]
+L'intersection de $\mathscr{P}$ et de $\mathscr{S}$ est donc vide.
+}
+
+\item \question{Donner une représentation paramétrique de la droite $\Delta$ perpendiculaire à $\mathscr{P}$ qui passe par $\Omega$.}
+\reponse{
+Un vecteur directeur à $\Delta$ est un vecteur normal à $\mathscr{P}$. Par conséquent le vecteur $\overrightarrow{n}\left|\begin{matrix}3\\0\\-4\end{matrix}\right.$ dirige
+$\Delta$. Une équation paramétrique de $\Delta$ est donc :
+\[
+\boxed{\begin{cases}x=1+3t\\ y=-2\\ z=-3-4t\end{cases}}
+\]
+}
+
+\item \question{Trouver les coordonnées des points $M$ et $N$ de $\mathscr{S}$ respectivement le plus proche et le plus éloigné de $\mathscr{P}$ en précisant les distances correspondantes (ces points sont sur $\Delta$).}
+\reponse{
+Les points de $\mathscr{S}$ à distance maximale et minimale de $\mathscr{P}$ sont les solutions du système :
+\[
+\begin{cases}
+(x-1)^2+(y+2)^2+(z+3)^2=25\\
+x=1+3t\\
+y=-2\\
+z=-3-4t
+\end{cases}
+\]
+et sont donc : $\boxed{M\left|\begin{matrix}-2\\-2\\1\end{matrix}\right.}$ et $\boxed{N\left|\begin{matrix}4\\-2\\-7\end{matrix}\right.}$. Par suite :
+\[
+d(M,\mathscr{P})=\frac{|3\times(-2)-4\times1+19|}{5}=\boxed{\frac{9}{5}}\quad\text{et}\quad
+d(N,\mathscr{P})=\frac{|3\times4-4\times(-7)+19|}{5}=\boxed{\frac{59}{5}}
+\]
+Le point le plus près de $\mathscr{P}$ est donc $M$ et le plus loin est $N$.
+}
+\end{enumerate}
+}

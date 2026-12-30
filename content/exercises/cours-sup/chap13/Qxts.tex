@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.45, p. 557
+\uuid{Qxts}
+\titre{Intégrale de 1/(x + racine de x − 1)}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégrale abélienne}
+\theme{changement de variable, intégrale, arctangente}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\question{
+Calculer
+\[
+I=\int_2^3\frac{\mathrm{d}x}{x+\sqrt{x-1}}
+\]
+}
+\reponse{
+Par le changement de variables $y=\sqrt{x-1}$, $x=y^2+1$, $\mathrm{d}x=2y\,\mathrm{d}y$,
+\[
+\begin{aligned}
+I & =\int_1^{\sqrt{2}}\frac{2y}{y^2+y+1}\,\mathrm{d}y=\int_1^{\sqrt{2}}\frac{2y+1}{y^2+y+1}\,\mathrm{d}y-\int_1^{\sqrt{2}}\frac{\mathrm{d}y}{y^2+y+1}\\
+& =\left[\ln\left(y^2+y+1\right)-\frac{2}{\sqrt{3}}\arctan\frac{2y+1}{\sqrt{3}}\right]_1^{\sqrt{2}}
+\end{aligned}
+\]
+et, comme $\tan\left(\arctan\dfrac{2\sqrt{2}+1}{\sqrt{3}}-\arctan\sqrt{3}\right)=\dfrac{3-2\sqrt{2}}{\sqrt{3}}$,
+\[
+\boxed{I=\ln\frac{3+\sqrt{2}}{3}-\frac{2}{\sqrt{3}}\arctan\frac{3-2\sqrt{2}}{\sqrt{3}}}
+\]
+}
+}

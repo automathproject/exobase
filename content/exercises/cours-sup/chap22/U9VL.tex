@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 22.1, p. 802
+\uuid{U9VL}
+\titre{Décomposition en éléments simples : pôles simples}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Polynôme, fraction rationnelle}
+\sousChapitre{Fraction rationnelle}
+\theme{décomposition en éléments simples, pôles simples, racines de l'unité}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.polynomes-fractions-rationnelles.h, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f, mpsi-mp2i.nombres-complexes.d, pcsi.nombres-complexes.d, ptsi.nombres-complexes.d}
+
+\contenu{
+\texte{Décomposer dans $\mathbb{C}(X)$ les fractions rationnelles suivantes.}
+\begin{enumerate}
+\item \question{$F(X)=\dfrac{X-4}{(X-1)(X+1)X}$}
+\reponse{
+Tous les pôles sont simples. En multipliant par $X-a$ où $a$ vaut successivement $1$, $-1$ et $0$, on trouve :
+\[
+\frac{X-4}{(X-1)(X+1)X}=\frac{-3/2}{X-1}+\frac{-5/2}{X+1}+\frac{4}{X}.
+\]
+En effectuant un développement limité à l'infini à l'ordre $1$ de $f(x)=\dfrac{x-4}{(x-1)(x+1)x}$ de deux façons différentes on trouve d'une part : $f(x)=o\left(\dfrac{1}{x}\right)$ et d'autre part : $f(x)=\dfrac{-3/2}{x}+\dfrac{-5/2}{x}+\dfrac{4}{x}+o\left(\dfrac{1}{x}\right)$. Ce qui est bien cohérent. Cette vérification simple et rapide est à retenir.
+}
+
+\item \question{$G(X)=\dfrac{1}{X^n-1}$, $n\in\mathbb{N}^*$}
+\reponse{
+Tous les pôles sont simples. Pour $G(X)=\dfrac{P(X)}{Q(X)}$ on utilise $\lambda_a=\dfrac{P(a)}{Q'(a)}$. Les pôles sont les $\omega_k=\exp\left(\dfrac{2ik\pi}{n}\right)$, $0\leqslant k\leqslant n-1$. $Q(X)=X^n-1$, $Q'(X)=nX^{n-1}$, $Q'\left(\omega_k\right)=n\omega_k^{n-1}=\dfrac{n}{\omega_k}$. On en déduit
+\[
+\frac{1}{X^n-1}=\sum_{k=0}^{n-1}\frac{\exp\left(\frac{2ik\pi}{n}\right)}{n\left(X-\exp\left(\frac{2ik\pi}{n}\right)\right)}.
+\]
+}
+\end{enumerate}
+}

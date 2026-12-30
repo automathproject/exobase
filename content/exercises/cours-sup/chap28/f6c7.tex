@@ -1,0 +1,44 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (2 juillet 2013), exercice 28.6, p. 1137
+\uuid{f6c7}
+\titre{Parallèles successives aux côtés d'un triangle}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Géométrie}
+\chapitre{Géométrie affine dans le plan et dans l'espace}
+\sousChapitre{Applications affines}
+\theme{triangle, projection affine, aire, repère affine}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.sous-espaces-affines}
+
+\contenu{
+\question{Soit $ABC$ un triangle. On choisit un point $M_0$ appartenant à $[AB]$.
+\begin{itemize}
+\item La parallèle à $(AC)$ passant par $M_0$ coupe $(BC)$ en $M_1$.
+\item La parallèle à $(AB)$ passant par $M_1$ coupe $(AC)$ en $M_2$.
+\item La parallèle à $(BC)$ passant par $M_2$ coupe $(AB)$ en $M_3$.
+\item La parallèle à $(AC)$ passant par $M_3$ coupe $(BC)$ en $M_4$.
+\item La parallèle à $(AB)$ passant par $M_4$ coupe $(AC)$ en $M_5$.
+\item La parallèle à $(BC)$ passant par $M_5$ coupe $(AB)$ en $M_6$.
+\end{itemize}
+Démontrer que $M_0=M_6$. Démontrer que les triangles $M_1M_3M_5$ et $M_2M_4M_6$ ont la même aire.}
+\reponse{
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\coordinate (A) at (0,0);\coordinate (B) at (2,3.3);\coordinate (C) at (5.4,-0.6);
+\coordinate (M0) at (1.4,2.31);\coordinate (M1) at (3.02,2.13);\coordinate (M2) at (1.62,-0.18);
+\coordinate (M3) at (0.6,0.99);\coordinate (M4) at (4.38,0.57);\coordinate (M5) at (3.78,-0.42);
+\draw[thick] (A) -- (B) -- (C) -- cycle;
+\draw[red] (M0) -- (M1) (M3) -- (M4);
+\draw[blue] (M1) -- (M2) (M4) -- (M5);
+\draw[green!60!black] (M2) -- (M3) (M5) -- (M0);
+\foreach \p/\n/\s in {A/A/left,B/B/above,C/C/right,M0/M_0/left,M1/M_1/above right,M2/M_2/below,M3/M_3/left,M4/M_4/above right,M5/M_5/below} {\fill (\p) circle (1.5pt) node[\s] {\footnotesize $\n$};}
+\end{tikzpicture}
+\end{center}
+On peut démontrer que $M_0=M_6$ en utilisant la propriété de Thalès. Il est plus confortable de remarquer que l'on passe de $M_i$ à $M_{i+1}$ par une projection oblique, donc affine : par composition, l'application $M_0\mapsto M_6$ est une transformation affine de la droite $(AB)$. On vérifie facilement que les points $A$ et $B$ sont invariants, donc $M_0\mapsto M_6$ est l'identité.
+
+Il est simple de démontrer que les triangles $M_1M_3M_5$ et $M_2M_4M_6$ ont la même aire dans le cas d'un triangle $A_0B_0C_0$ rectangle isocèle en $A_0$. Il suffit de regarder la symétrie orthogonale par rapport à la médiatrice de $[B_0C_0]$ : elle échange $B_0$ et $C_0$, donc les droites $(A_0B_0)$ et $(A_0C_0)$, et envoie $M_1$ sur $M_4$, $M_3$ sur $M_2$ et $M_5$ sur $M_6=M_0$. Maintenant, il existe une (unique) transformation affine qui transforme le repère affine $(A_0,B_0,C_0)$ en $(A,B,C)$. Elle conserve le parallélisme, donc la construction, et elle multiplie les aires par un facteur constant : la valeur absolue du déterminant de l'application linéaire associée. Donc, en fin de compte, les aires sont égales.
+}
+}

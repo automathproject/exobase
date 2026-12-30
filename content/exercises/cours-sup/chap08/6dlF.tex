@@ -1,0 +1,35 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.50, p. 332
+\uuid{6dlF}
+\titre{Autant de parties de cardinal pair que de cardinal impair}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Cardinal}
+\theme{dénombrement, parties d'un ensemble, involution, bijection}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.denombrement.a, mpsi-mp2i.denombrement.b, pcsi.denombrement.a, pcsi.denombrement.b, ptsi.denombrement.a, ptsi.denombrement.b}
+
+\contenu{
+\question{
+Soit $E$ un ensemble fini de cardinal $n\in\mathbb{N}^*$. Montrer qu'il y a autant de parties $X\in\mathscr{P}(E)$ de cardinal pair que de parties de
+$E$ de cardinal impair.
+}
+\reponse{
+On démontre ce résultat par le calcul en remarquant que, d'après la formule du binôme, $\displaystyle\sum_{p=0}^n\binom{n}{p}=(1+1)^n=2^n$ et
+$\displaystyle\sum_{p=0}^n(-1)^p\binom{n}{p}=(1-1)^n=0$, donc
+\[
+\sum_{\substack{p=0\\p\text{ pair}}}^n\binom{n}{p}=2^{n-1}\quad\text{et}\quad\sum_{\substack{p=0\\p\text{ impair}}}^n\binom{n}{p}=2^{n-1}
+\]
+Montrons ce résultat de façon combinatoire. Considérons un élément $a\in E$ et introduisons l'application
+\[
+f:\left\{\begin{array}{ccc}\mathscr{P}(E) & \longrightarrow & \mathscr{P}(E)\\ X & \longmapsto & \begin{cases}X\cup\{a\} & \text{si }a\notin X\\ X\setminus\{a\} & \text{si }a\in X\end{cases}\end{array}\right.
+\]
+On vérifie facilement que $f$ est involutive, c'est-à-dire que $f\circ f=\mathrm{id}$. Donc $f$ est bijective. Il est de plus clair que $f$ envoie une
+partie de cardinal pair de $E$ sur une partie de $E$ de cardinal impair, et inversement. Il y a donc autant de parties de $E$ de cardinal pair que de
+parties de $E$ de cardinal impair.
+}
+}

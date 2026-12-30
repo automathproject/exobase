@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 8.42, p. 330
+\uuid{cJWd}
+\titre{Parties contenant un élément au moins d'une partie donnée}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Dénombrement}
+\sousChapitre{Cardinal}
+\theme{dénombrement, combinaisons, complémentaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.denombrement.b, pcsi.denombrement.b, ptsi.denombrement.b}
+
+\contenu{
+\texte{
+Soient $E$ un ensemble fini de cardinal $n$ et $A$ une partie de $E$ qui contient $p$ éléments ($p\leqslant n$). Soit $k\in\mathbb{N}^*$.
+}
+\begin{enumerate}
+\item \question{Quel est le nombre de parties à $k$ éléments de $E$ contenant un et un seul élément de $A$ ?}
+\reponse{
+Soit $P$ une telle partie. Il y a $p$ choix pour l'élément de $A$ et $\dbinom{n-p}{k-1}$ choix pour les $k-1$ autres éléments de $P$, donc le
+nombre recherché est $p\times\dbinom{n-p}{k-1}$.
+}
+
+\item \question{Quel est le nombre de parties à $k$ éléments de $E$ contenant au moins un élément de $A$ ?}
+\reponse{
+En s'inspirant de la question précédente, le nombre de parties à $k$ éléments de $E$ contenant au moins un élément de $A$ est égal au nombre de
+parties de $E$ contenant exactement un élément de $A$, auquel on ajoute le nombre de parties de $E$ contenant exactement $2$ éléments de $A$, etc.
+On trouve au final :
+\[
+p\times\binom{n-p}{k-1}+\binom{p}{2}\times\binom{n-p}{k-2}+\binom{p}{3}\times\binom{n-p}{k-3}+\ldots+\binom{p}{k}\times1.
+\]
+On peut aussi remarquer qu'il y a exactement $\dbinom{n-p}{k}$ parties de $E$ à $k$ éléments ne contenant aucun élément de $A$ et le nombre
+cherché est $\dbinom{n}{k}-\dbinom{n-p}{k}$. On a prouvé au passage la formule :
+\[
+\sum_{r=1}^k\binom{p}{r}\binom{n-p}{k-r}=\binom{n}{k}-\binom{n-p}{k}.
+\]
+}
+\end{enumerate}
+}

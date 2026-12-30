@@ -1,0 +1,41 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 5.34, p. 227
+\uuid{0tRq}
+\titre{Équation non linéaire ramenée à une équation linéaire}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Equation différentielle}
+\sousChapitre{Equations différentielles non linéaires}
+\theme{changement de fonction inconnue, équation différentielle linéaire du second ordre}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.c, pcsi.techniques-calcul-primitives.c, ptsi.techniques-calcul-primitives.c}
+
+\contenu{
+\question{
+On considère l'équation différentielle
+\[
+(E):3y^2(y''+y')+6yy'^2+y^3=e^{-x}
+\]
+On considère une solution $y$ de $(E)$. Déterminer un entier $n\in\mathbb{N}$ tel que la fonction $y^n$ soit solution d'une
+équation différentielle linéaire à coefficients constants. Trouver alors une solution de $(E)$.
+}
+\reponse{
+Pour $n=3$,
+\[
+z=y^3,\quad z'=3y^2y',\quad z''=6yy'^2+3y^2y''
+\]
+et par conséquent, $z$ vérifie l'équation différentielle
+\[
+z''+z'+z=e^{-x}
+\]
+En résolvant, il existe $(A,B)\in\mathbb{R}^2$ tels que
+\[
+z(x)=e^{-x}+e^{-\frac{x}{2}}\left(A\cos\left(\frac{\sqrt{3}}{2}x\right)+B\sin\left(\frac{\sqrt{3}}{2}x\right)\right)
+\]
+En prenant $A=B=0$, on obtient $z(x)=e^{-x}$ et la fonction $y:x\mapsto e^{-\frac{x}{3}}$ est une solution de $(E)$ sur
+$\mathbb{R}$.
+}
+}

@@ -1,0 +1,42 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 9.10, p. 345
+\uuid{sBf8}
+\titre{Borne supérieure d'une réunion}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Propriétés de R}
+\sousChapitre{Maximum, minimum, borne supérieure}
+\theme{borne supérieure, réunion, caractérisation de la borne supérieure}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-reels-suites.b, pcsi.nombres-reels-suites.a, ptsi.nombres-reels-suites.a}
+
+\contenu{
+\question{
+Soient deux parties de $\mathbb{R}$, $A\subset\mathbb{R}$ et $B\subset\mathbb{R}$ non vides et majorées. Montrer que $\sup(A\cup B)$ existe et l'exprimer en
+fonction de $\sup A$ et $\sup B$.
+}
+\reponse{
+$A\cup B$ est une partie de $\mathbb{R}$ non vide. Montrons qu'elle est majorée. Puisque $A$ est majorée, il existe $M_A\in\mathbb{R}$ tel que
+$\forall a\in A$, $a\leqslant M_A$. De même, il existe $M_B\in\mathbb{R}$ un majorant de $B$. Posons alors $M=\max(M_A,M_B)$. Alors si $x\in A\cup B$,
+$x\leqslant M$. En effet, si $x\in A$, $x\leqslant M_A\leqslant M$ et si $x\in B$, $x\leqslant M_B\leqslant M$.
+
+Montrons que $\sup(A\cup B)=\max(\sup A,\sup B)$.
+
+On suppose que $\sup A\leqslant\sup B$. Montrons alors que $\sup(A\cup B)=\sup B$. Utilisons pour cela la propriété de caractérisation de la borne
+supérieure :
+\begin{enumerate}
+\item $\sup B$ est un majorant de $A\cup B$ : soit $x\in A\cup B$. Si $x\in B$, alors $x\leqslant\sup B$. Si $x\in A$, $x\leqslant\sup A\leqslant\sup B$.
+\item Soit $\varepsilon>0$. En utilisant la caractérisation de $\sup B$, il existe $x_\varepsilon\in B$ tel que
+\[
+\sup B-\varepsilon\leqslant x_\varepsilon\leqslant\sup B
+\]
+Et $x_\varepsilon\in A\cup B$. On montre ainsi que $\sup B$ est la borne supérieure de $A\cup B$.
+\end{enumerate}
+Si $\sup B\leqslant\sup A$, on montre de la même façon que $\sup(A\cup B)=\sup A$. En résumé, on a :
+\[
+\boxed{\sup(A\cup B)=\max(\sup A,\sup B)}.
+\]
+}
+}

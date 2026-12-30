@@ -1,0 +1,31 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.79, p. 921
+\uuid{0sYz}
+\titre{Rangs de deux endomorphismes pseudo-inverses}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, rang, sous-espaces supplémentaires, théorème du rang}
+\organisation{Les-Mathematiques.net}
+\difficulte{3}
+\cpge{mpsi-mp2i.applications-lineaires.d, pcsi.applications-lineaires.d, ptsi.applications-lineaires.d, mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d}
+
+\contenu{
+\texte{Soit un $\mathbb{K}$-espace vectoriel $E$ de dimension finie $n$ et deux endomorphismes $(f,g)$ de $E$ vérifiant :
+\[
+f\circ g\circ f=f\text{ et }g\circ f\circ g=g
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $E=\operatorname{Ker} f\oplus\operatorname{Im} g$.}
+\reponse{
+Soit $y\in\operatorname{Im} g\cap\operatorname{Ker} f$. Il existe $x\in E$ tel que $y=g(x)=g\circ f\circ g(x)=g\circ f(y)=0$ car $y\in\operatorname{Ker} f$. Donc $\operatorname{Ker} f$ et $\operatorname{Im} g$ sont en somme directe. Soit $x\in E$, on écrit $x=[x-g\circ f(x)]+g\circ f(x)$. On a $f(x-g\circ f(x))=f(x)-f\circ g\circ f(x)=f(x)-f(x)=0$ donc $x-g\circ f(x)\in\operatorname{Ker} f$. Il est clair que $g\circ f(x)\in\operatorname{Im} g$. Donc $E=\operatorname{Ker} f+\operatorname{Im} g$. En conclusion, on a bien $E=\operatorname{Ker} f\oplus\operatorname{Im} g$.
+}
+\item \question{Montrer que $\operatorname{rg}(f)=\operatorname{rg}(g)=\operatorname{rg}(g\circ f)=\operatorname{rg}(f\circ g)$.}
+\reponse{
+D'après le théorème du rang, $\dim E=\dim\operatorname{Ker} f+\operatorname{rg} f$ et d'après la question précédente, $\dim E=\dim\operatorname{Ker} f+\operatorname{rg} g$ d'où $\operatorname{rg} f=\operatorname{rg} g$. Comme $g\circ f\circ g=g$, on a que $\operatorname{Im} g\subset\operatorname{Im}(g\circ f)$ ce qui implique que $\operatorname{rg} g\leqslant\operatorname{rg} g\circ f$. De même, comme $\operatorname{Im} g\circ f\subset\operatorname{Im} g$ alors $\operatorname{rg} g\circ f\leqslant\operatorname{rg} g$ et on obtient que $\operatorname{rg} g=\operatorname{rg} g\circ f$. On fait de même pour la seconde égalité.
+}
+\end{enumerate}
+}

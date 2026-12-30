@@ -1,0 +1,32 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 13.31, p. 553
+\uuid{dY0M}
+\titre{Primitive d'une fraction rationnelle fois arctan x}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Calcul d'intégrales}
+\sousChapitre{Intégration par parties}
+\theme{intégration par parties, arctangente, primitive}
+\organisation{Les-Mathematiques.net}
+\difficulte{}
+\cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a}
+
+\contenu{
+\question{Calculer $\displaystyle\int\frac{x^4}{x^2+1}\arctan x\,\mathrm{d}x$.}
+\reponse{
+Pour faire disparaître l'arctangente, on intègre par parties. Pour cela, il nous faut une primitive de $\dfrac{x^4}{x^2+1}$.
+\[
+\int\frac{x^4}{x^2+1}\,\mathrm{d}x=\frac{x^3}{3}-x+\arctan x+C
+\]
+Donc
+\[
+\begin{aligned}
+\int\frac{x^4}{x^2+1}\arctan x\,\mathrm{d}x & =\left(\frac{x^3}{3}-x+\arctan x\right)\arctan x-\int\left(\frac{x^3}{3}-x+\arctan x\right)\frac{\mathrm{d}x}{x^2+1}\\
+& =\left(\frac{x^3}{3}-x+\arctan x\right)\arctan x-\frac{1}{3}\int\frac{\left(x^3+x\right)\,\mathrm{d}x}{x^2+1}+\frac{1}{3}\int\frac{4x\,\mathrm{d}x}{x^2+1}-\int\frac{\arctan x\,\mathrm{d}x}{x^2+1}\\
+& =\frac{1}{2}\left(\arctan x\right)^2+\left(\frac{x^3}{3}-x\right)\arctan x-\frac{x^2}{6}+\frac{2}{3}\ln\left(x^2+1\right)+C
+\end{aligned}
+\]
+}
+}

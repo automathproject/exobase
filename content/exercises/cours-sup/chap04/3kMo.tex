@@ -1,0 +1,44 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 4.12, p. 184
+\uuid{3kMo}
+\titre{Inégalité (sin x/x)² + tan x/x > 2}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Etude de fonctions}
+\theme{inégalité, étude de fonction, dérivée seconde, sinus, tangente}
+\organisation{Les-Mathematiques.net}
+\difficulte{1}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.a, pcsi.techniques-calcul-fonctions.b, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.c}
+
+\contenu{
+\question{
+Démontrer que $\forall x\in\left]0,\frac{\pi}{2}\right[$, $\left(\dfrac{\sin x}{x}\right)^2+\dfrac{\tan x}{x}>2$.
+}
+\reponse{
+Soit $\Phi(x)=\cos x\sin^2x+x\sin x-2x^2\cos x$, on a
+\[
+\begin{aligned}
+\Phi'(x) & =-\sin^3x+2\cos^2x\sin x+\sin x+x\cos x-4x\cos x+2x^2\sin x\\
+& =2\cos^2x\sin x-\sin^3x+\sin x-3x\cos x+2x^2\sin x.\\
+\Phi''(x) & =2\cos^3x-4\sin^2x\cos x-3\sin^2x\cos x+\cos x-3\cos x+3x\sin x+4x\sin x+2x^2\cos x\\
+& =2\cos^3x-7\sin^2x\cos x-2\cos x+7x\sin x+2x^2\cos x\\
+& =2\cos x(\cos^2x-1)+2x^2\cos x+7\sin x(x-\sin x\cos x)\\
+& =2\cos x\left(\cos^2x-(1-x^2)\right)+7x\sin x\left(1-\frac{\sin2x}{2x}\right)
+\end{aligned}
+\]
+Or sur $\left]0,\frac{\pi}{2}\right[$, $1-\dfrac{x^2}{2}\leqslant\cos x\leqslant1$. Si $x\leqslant\sqrt{2}$, on en tire
+$\left(1-\dfrac{x^2}{2}\right)^2\leqslant\cos^2x$, soit $1-x^2+\dfrac{x^4}{4}\leqslant\cos^2x$, soit
+$0\leqslant\dfrac{x^4}{4}\leqslant\cos^2x-(1-x^2)$. Si $x>\sqrt{2}$, $1-x^2<0\leqslant\cos^2x$ et on a encore
+$\cos^2x-(1-x^2)\geqslant0$.
+
+On a donc $\Phi''(x)>0$. $\Phi'$ est strictement croissante sur $\left[0,\frac{\pi}{2}\right[$, comme $\Phi'(0)=0$, $\Phi'$
+est à valeurs positives, donc $\Phi$ est strictement croissante sur $\left[0,\frac{\pi}{2}\right[$, comme $\Phi(0)=0$, $\Phi$
+est à valeurs positives.
+
+Donc $\forall x\in\left]0,\frac{\pi}{2}\right[$, $\cos x\sin^2x+x\sin x>2x^2\cos x$, d'où le résultat en divisant par
+$x^2\cos x$.
+}
+}

@@ -1,0 +1,72 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 4.28, p. 192
+\uuid{XbHS}
+\titre{Voir une statue sous un angle maximal}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Fonctions circulaires et hyperboliques inverses}
+\sousChapitre{Fonctions circulaires inverses}
+\theme{optimisation, arctangente, étude de fonction, angle}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.a, pcsi.techniques-calcul-fonctions.b, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.c}
+
+\contenu{
+\question{
+Une statue de hauteur $p$ est placée sur un piédestal de hauteur $s$. Un observateur se trouve à une distance $d$ de la
+statue (sa taille est négligeable). Trouver la distance $d$ pour que l'observateur voie la statue sous un angle $\alpha$
+maximal.
+
+\begin{tikzpicture}[>=latex]
+\draw (0,0) -- (5,0) -- (5,4) -- cycle;
+\draw (0,0) -- (5,1);
+\draw[fill=lightgray] (5,1) rectangle (6,4);
+\draw (5,0) rectangle (7,1);
+\foreach \k in {0,0.25,...,0.75} {\draw (5,{1-\k}) -- ({6-\k},0);}
+\foreach \k in {0,0.25,...,0.75} {\draw ({5+\k},1) -- ({6+\k},0);}
+\draw (6,1) -- (7,0);
+\draw (6.33,1) -- (7,0.33);
+\draw (6.66,1) -- (7,0.66);
+\draw[->,thick] (11.3:2) arc (11.3:38.66:2);
+\node at (25:2.35) {$\alpha$};
+\node[below] at (0,0) {$O$};
+\node[below] at (5,0) {$A$};
+\node[left] at (5,1.15) {$S$};
+\node[above] at (5,4) {$H$};
+\node[below] at (3,0) {$d$};
+\node[left] at (5,2.3) {$p$};
+\node[left] at (5,0.5) {$s$};
+\end{tikzpicture}
+}
+\reponse{
+Notons $\theta$ l'angle $\widehat{AOH}$ et $\varphi$ l'angle $\widehat{AOS}$. Alors
+\[
+\alpha=\theta-\varphi
+\]
+Or $\tan\theta=\dfrac{p+s}{d}$ et $\tan\varphi=\dfrac{s}{d}$ par conséquent, puisque
+$\alpha,\theta,\varphi\in\left]0,\dfrac{\pi}{2}\right[$,
+\[
+\alpha=\arctan\frac{p+s}{d}-\arctan\frac{s}{d}
+\]
+En posant $A=p+s$ et $B=s$, étudions la fonction
+\[
+f:\left\{\begin{array}{ccc}\left]0,+\infty\right[ & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \arctan\dfrac{A}{x}-\arctan\dfrac{B}{x}\end{array}\right.
+\]
+Elle est dérivable sur $\left]0,+\infty\right[$ et
+\[
+\forall x\in\left]0,+\infty\right[,\quad f'(x)=\frac{(B-A)(x^2-AB)}{(x^2+B^2)(x^2+A^2)}
+\]
+et donc $f'$ s'annule en $x_0=\sqrt{AB}$ (car $A>B$, puisque $p>0$). On voit sur le tableau de variations de $f$ que $x_0$
+correspond à un maximum de $f$ et donc la distance $d$ pour laquelle on voit la statue sous un angle maximal est :
+\[
+d_0=\sqrt{(p+s)s}
+\]
+Cet angle vaut alors
+\[
+\alpha_0=f(d_0)=2\arctan\left(\sqrt{\frac{p+s}{s}}\right)-\frac{\pi}{2}
+\]
+(on a utilisé la formule $\arctan x+\arctan\dfrac{1}{x}=\dfrac{\pi}{2}$ lorsque $x>0$).
+}
+}

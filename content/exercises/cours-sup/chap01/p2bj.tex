@@ -1,0 +1,64 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 1.34, p. 54
+\uuid{p2bj}
+\titre{Alignement des points d'affixes z, z² et z puissance 4}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Nombres complexes}
+\sousChapitre{Géométrie}
+\theme{alignement, lieu géométrique, équation du second degré à paramètre}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.nombres-complexes.e, pcsi.nombres-complexes.e, ptsi.nombres-complexes.e, mpsi-mp2i.nombres-complexes.h, pcsi.nombres-complexes.h, ptsi.nombres-complexes.h}
+
+\contenu{
+\question{
+Trouver tous les nombres complexes $z$ tels que les points $M$, $N$, $P$ d'affixes respectives $z$, $z^2$ et $z^4$ sont
+alignés.
+}
+\reponse{
+Il est clair que $z=0$ et $z=1$ sont solutions du problème. On suppose dans la suite que $z\neq0$ et $z\neq1$. On utilise
+la condition d'alignement de trois points dans le plan complexe et on trouve que $M$, $N$, $P$ sont alignés si et
+seulement si $\left(z^4-z^2\right)/\left(z-z^2\right)\in\mathbb{R}$ (Remarquons que $z-z^2\neq0$ car $z$ est différent de
+$0$ et $1$), c'est-à-dire si et seulement si il existe $\alpha\in\mathbb{R}$ tel que $-z(z+1)=\alpha$. Résolvons
+l'équation $z^2+z+\alpha=0$ pour $\alpha\in\mathbb{R}$. Son discriminant est $\Delta=1-4\alpha$. Si $\Delta\geqslant0$,
+c'est-à-dire si $\alpha\leqslant1/4$, alors $z=-1/2\pm\sqrt{1/4-\alpha}$. Si $\Delta<0$, c'est-à-dire si $\alpha>1/4$,
+alors $z=-1/2\pm i\sqrt{-1/4+\alpha}$.
+\begin{center}
+\begin{tikzpicture}[>=latex]
+\draw[->] (-4,0) -- (1,0);
+\draw[->] (0,-3) -- (0,2);
+\draw[blue,thick,domain=0:2,samples=50] plot ({0.25-\x*\x},{-0.5+\x});
+\draw[red,thick,domain=0:2,samples=50] plot ({0.25-\x*\x},{-0.5-\x});
+\draw (0.25,-0.07) -- (0.25,0.07) node[above right] {$1/4$};
+\end{tikzpicture}
+\hspace{1cm}
+\begin{tikzpicture}[>=latex]
+\draw[->] (-0.5,0) -- (4.6,0);
+\draw[->] (0,-2.5) -- (0,2.5);
+\draw[blue,thick,domain=0:2,samples=50] plot ({0.25+\x*\x},{\x});
+\draw[red,thick,domain=0:2,samples=50] plot ({0.25+\x*\x},{-\x});
+\node[below right] at (0.35,0) {$1/4$};
+\end{tikzpicture}
+\end{center}
+
+Figure de gauche :
+\begin{itemize}
+\item En bleu $f_1:\begin{cases}\left]-\infty,1/4\right] & \longrightarrow\ \mathbb{R}\\ \alpha & \longmapsto\ -1/2+\sqrt{1/4-\alpha}\end{cases}$
+\item En rouge $f_2:\begin{cases}\left]-\infty,1/4\right] & \longrightarrow\ \mathbb{R}\\ \alpha & \longmapsto\ -1/2-\sqrt{1/4-\alpha}\end{cases}$
+\end{itemize}
+
+Figure de droite :
+\begin{itemize}
+\item En bleu $g_1:\begin{cases}\left[1/4,+\infty\right[ & \longrightarrow\ \mathbb{R}\\ \alpha & \longmapsto\ \sqrt{-1/4+\alpha}\end{cases}$
+\item En rouge $g_2:\begin{cases}\left[1/4,+\infty\right[ & \longrightarrow\ \mathbb{R}\\ \alpha & \longmapsto\ -\sqrt{-1/4+\alpha}\end{cases}$
+\end{itemize}
+
+Donc, en faisant varier $\alpha$, si $\alpha\leqslant1/4$, on voit que tous les réels sont solutions de l'équation. Si
+$\alpha>1/4$, alors tous les complexes de la forme $-1/2+ai$ avec $a\in\mathbb{R}^*$ sont solutions de l'équation. On en
+déduit le lieu recherché : $M$, $N$, $P$ sont alignés si et seulement si $M$ est sur la droite réelle ou alors sur la
+droite passant par $(-1/2,0)$ et parallèle à l'axe imaginaire.
+}
+}

@@ -1,0 +1,29 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 26.22, p. 1041
+\uuid{93uO}
+\titre{Déterminant tridiagonal et suite récurrente linéaire}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Déterminant, système linéaire}
+\sousChapitre{Calcul de déterminants}
+\theme{déterminant tridiagonal, suite récurrente linéaire, développement}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.determinants.d, mpsi-mp2i.determinants.e, pcsi.determinants.c, pcsi.determinants.d, ptsi.determinants.a, ptsi.determinants.b}
+
+\contenu{
+\question{Calculer le déterminant tridiagonal d'ordre $n$ avec $\alpha+\beta$ sur la diagonale principale, $1$ en dessous et $\alpha\beta$ au-dessus.}
+\reponse{
+Appelons $D_n$ le déterminant de taille $n$. On a $D_0=1$ (par convention) et $D_1=\alpha+\beta$. En développant par rapport à la première colonne :
+\[
+D_n=(\alpha+\beta)D_{n-1}-\begin{vmatrix}\alpha\beta&0&\dots&\dots&\dots&0\\1&\alpha+\beta&\alpha\beta&0&\dots&0\\0&1&\alpha+\beta&\alpha\beta&\ddots&\vdots\\\vdots&\ddots&\ddots&\ddots&\ddots&0\\\vdots&&\ddots&\ddots&\ddots&\alpha\beta\\0&\dots&\dots&0&1&\alpha+\beta\end{vmatrix}.
+\]
+En développant ce dernier déterminant par rapport à la première ligne, on obtient alors $D_n=(\alpha+\beta)D_{n-1}-\alpha\beta D_{n-2}$. La suite $(D_n)$ est solution d'une récurrence linéaire, dont l'équation caractéristique a pour racines $\alpha$ et $\beta$. Si $\alpha\neq\beta$, $D_n=\lambda\alpha^n+\mu\beta^n$ et les conditions initiales donnent
+\[
+D_n=\frac{\alpha}{\alpha-\beta}\alpha^n+\frac{\beta}{\beta-\alpha}\beta^n=\frac{\alpha^{n+1}-\beta^{n+1}}{\alpha-\beta}.
+\]
+Si $\alpha=\beta$, $D_n=(\lambda+\mu n)\alpha^n$ et on trouve $D_n=(n+1)\alpha^n$.
+}
+}

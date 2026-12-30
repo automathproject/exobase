@@ -1,0 +1,26 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 27.48, p. 1080
+\uuid{rn6u}
+\titre{Base dans laquelle une matrice donnée est celle d'une rotation}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L2}
+\module{Algèbre}
+\chapitre{Endomorphisme particulier}
+\sousChapitre{Endomorphisme du plan}
+\theme{rotation, matrice d'un endomorphisme, norme, angle}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mp-mpi.endomorphismes-euclidien.d, pc.endomorphismes-euclidiens.c, psi.endomorphismes-euclidien.d, pt.isometries-euclidien.c}
+
+\contenu{
+\question{Dans $\mathbb{R}^2$ euclidien orienté usuel, trouver une base $(i,j)$ telle que la transformation $r:xi+yj\longmapsto(2x-y)i+(3x-y)j$ soit une rotation.}
+\reponse{
+Supposons le problème résolu. Nous sommes en présence d'une matrice $M=\begin{pmatrix}2&-1\\3&-1\end{pmatrix}$. Quel est son déterminant ? $1$ : bon, ça, ça va. Quelle est sa trace ? $1$. Donc le cosinus égale $\dfrac12$ ce qui donne un angle $\theta=\pm\dfrac\pi3$. On aurait pu remarquer que $M^6=I_2$…
+
+Posons $I=\left\|i\right\|^2$, $J=\left\|j\right\|^2$ et $S=(i\mid j)$. En écrivant le carré de la norme de $r(i)=2i+3j$, celui de $r(j)=-i-j$ et le produit scalaire des deux on obtient
+\[
+\begin{cases}I=4I+9J+12S\\J=I+J+2S\\S=-2I-3J-5S\end{cases}
+\]
+Ce qui donne $I=-2S=3J$. Maintenant construisons la solution. Soit $(e_1,e_2)$ la base naturelle de $\mathbb{R}^2$. On prend $i=e_1$ et donc $I=1$. Grâce à $S=-\dfrac12$, on a $j=-\dfrac12e_1+ae_2$. Comme $J=\dfrac13=\dfrac14+a^2$ on en déduit $a=\pm\dfrac{1}{2\sqrt3}$. En prenant $a=-\dfrac{1}{2\sqrt3}$, $j=-\dfrac12e_1-\dfrac{1}{2\sqrt3}e_2$, on a $r(i)=\dfrac12e_1-\dfrac{\sqrt3}{2}e_2$, et $r(j)=-i-j=-\dfrac12e_1+\dfrac{1}{2\sqrt3}e_2$. On a $\left\|i\right\|=\left\|r(i)\right\|=1$ et $\left\|j\right\|=\left\|r(j)\right\|=\dfrac{1}{\sqrt3}$. On calcule, $e_3$ complétant $(e_1,e_2)$ en une base orthonormée directe de l'espace, $i\wedge r(i)=-\dfrac{\sqrt3}{2}e_3=\left\|i\right\|\,\left\|r(i)\right\|\sin\left(-\dfrac\pi3\right)e_3$ et $j\wedge r(j)=-\dfrac{\sqrt3}{6}e_3=\left\|j\right\|\,\left\|r(j)\right\|\sin\left(-\dfrac\pi3\right)e_3$. C'est bien dire que $r$ est la rotation d'angle $-\dfrac\pi3$.
+}
+}

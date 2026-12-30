@@ -1,0 +1,36 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 11.62, p. 456
+\uuid{G6F8}
+\titre{Une fonction localement lipschitzienne à pas fixe}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Analyse}
+\chapitre{Continuité, limite et étude de fonctions réelles}
+\sousChapitre{Continuité : théorie}
+\theme{fonction lipschitzienne, inégalité triangulaire}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b}
+
+\contenu{
+\question{
+On considère une fonction $f:\mathbb{R}\to\mathbb{R}$ et une constante $K>0$ telle que
+\[
+\forall(x,y)\in\mathbb{R}^2,\ |x-y|\leqslant1\Longrightarrow|f(x)-f(y)|\leqslant K|x-y|
+\]
+Montrer que $f$ est $K$-lipschitzienne sur $\mathbb{R}$.
+}
+\reponse{
+Soient $(x,y)\in\mathbb{R}^2$. Supposons que $x<y$. On peut considérer $x_0=x$, $x_1=x+1$, …, $x_k=x+k$, …, $x_{n-1}=x+n-1$, $x_n=y$ avec $0\leqslant y-x_{n-1}\leqslant1$. Alors
+\[
+\begin{aligned}
+|f(y)-f(x)| & =\left|f(y)-f(x_{n-1})+f(x_{n-1})-f(x_{n-2})+\cdots+f(x_1)-f(x)\right|\\
+& \leqslant|f(y)-f(x_{n-1})|+|f(x_{n-1})-f(x_{n-2})|+\cdots+|f(x_1)-f(x)|
+\end{aligned}
+\]
+et donc
+\[
+|f(y)-f(x)|\leqslant K\left[(x_1-x)+(x_2-x_1)+\cdots+(y-x_{n-1})\right]=K(y-x)
+\]
+}
+}

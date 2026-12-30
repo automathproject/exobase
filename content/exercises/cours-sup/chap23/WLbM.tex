@@ -1,0 +1,56 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 23.67, p. 870
+\uuid{WLbM}
+\titre{Endomorphismes qui commutent}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Image et noyau, théorème du rang}
+\theme{endomorphisme, commutation, sous-espace stable, noyau, image}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.applications-lineaires.b, pcsi.applications-lineaires.b, ptsi.applications-lineaires.b, mpsi-mp2i.espaces-vectoriels.d, pcsi.espaces-vectoriels.d, ptsi.espaces-vectoriels.d}
+
+\contenu{
+\texte{Soit un $\mathbb{K}$-espace vectoriel $E$ et deux endomorphismes $(u,v)\in\mathcal{L}(E)^2$ qui commutent :
+\[
+u\circ v=v\circ u
+\]
+}
+\begin{enumerate}
+\item \question{Montrer que $\operatorname{Im} u$ et $\operatorname{Ker} u$ sont stables par $v$, c'est-à-dire
+\[
+v(\operatorname{Ker} u)\subset\operatorname{Ker} u\quad\text{et}\quad v(\operatorname{Im} u)\subset\operatorname{Im} u
+\]
+}
+\reponse{
+Montrons que $\operatorname{Ker} u$ est stable par $v$. Soit $x\in\operatorname{Ker} u$, montrons que $v(x)\in\operatorname{Ker} u$. Pour cela, on calcule
+\[
+u(v(x))=u\circ v(x)=v\circ u(x)=v(u(x))=v(0_E)=0_E
+\]
+Donc on a bien $v(x)\in\operatorname{Ker} u$.
+
+Montrons que $\operatorname{Im} u$ est stable par $v$. Soit $y\in\operatorname{Im} u$. Montrons que $v(y)\in\operatorname{Im} u$. Comme $y\in\operatorname{Im} u$, $\exists x\in E$ tel que $y=u(x)$. Alors
+\[
+v(y)=v\circ u(x)=u\circ v(x)=u(v(x))\in\operatorname{Im} u
+\]
+}
+\item \question{Si l'on suppose de plus que $E=\operatorname{Ker} u\oplus\operatorname{Ker} v$, montrer que
+\[
+\operatorname{Im} u\subset\operatorname{Ker} v\quad\text{et}\quad\operatorname{Im} v\subset\operatorname{Ker} u
+\]
+}
+\reponse{
+Montrons que $\operatorname{Im} u\subset\operatorname{Ker} v$ : Soit $y\in\operatorname{Im} u$ ; $\exists x\in E$ tel que $y=u(x)$. Comme $E=\operatorname{Ker} u+\operatorname{Ker} v$, $\exists(x_u,x_v)\in\operatorname{Ker} u\times\operatorname{Ker} v$ tels que
+\[
+x=x_u+x_v
+\]
+Mais alors
+\[
+v(y)=v(u(x_u+x_v))=v(u(x_v))=v\circ u(x_v)=u\circ v(x_v)=u(0_E)=0_E
+\]
+et donc $y\in\operatorname{Ker} v$. L'autre inclusion se prouve de la même façon.
+}
+\end{enumerate}
+}

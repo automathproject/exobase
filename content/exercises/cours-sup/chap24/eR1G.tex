@@ -1,0 +1,44 @@
+% Source : A. Soyeur, F. Capaces, E. Vieillard-Baron, Cours de Mathématiques Sup (16 septembre 2010), exercice 24.17, p. 905
+\uuid{eR1G}
+\titre{Liberté d'une famille de sinus par une intégrale}
+\auteur{Alain Soyeur ; François Capaces ; Emmanuel Vieillard-Baron}
+\datecreate{2026-12-29}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Système de vecteurs}
+\theme{famille libre, trigonométrie, intégrale, orthogonalité}
+\organisation{Les-Mathematiques.net}
+\difficulte{2}
+\cpge{mpsi-mp2i.espaces-vectoriels.c, pcsi.espaces-vectoriels.c, ptsi.espaces-vectoriels.c, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
+
+\contenu{
+\question{Dans l'espace $E=\mathcal{F}(\mathbb{R},\mathbb{R})$, on considère les fonctions définies par $\forall k\in\mathbb{N}^*$,
+\[
+f_k:\left\{\begin{array}{ccc}\mathbb{R} & \longrightarrow & \mathbb{R}\\ x & \longmapsto & \sin(kx)\end{array}\right.
+\]
+Montrer que $\forall n\in\mathbb{N}^*$, la famille $S=(f_1,\dots,f_n)$ est libre. On calculera d'abord pour $(p,q)\in(\mathbb{N}^*)^2$, l'intégrale :
+\[
+\frac{1}{\pi}\int_0^{2\pi}\sin(px)\sin(qx)\,\mathrm{d}x=\delta_{pq}
+\]
+où $\delta_{pq}=1$ si $p=q$ et est nul sinon.}
+\reponse{
+Soit $(p,q)\in(\mathbb{N}^*)^2$. On utilise la trigonométrie. Pour tout $x\in\mathbb{R}$ :
+\[
+\sin(px)\sin(qx)=\frac{1}{2}\left(\cos((p-q)x)-\cos((p+q)x)\right)
+\]
+donc si $p\neq q$,
+\[
+\frac{1}{\pi}\int_0^{2\pi}\sin(px)\sin(qx)\,\mathrm{d}x=\frac{1}{2\pi}\left[\frac{1}{p-q}\sin((p-q)x)-\frac{1}{p+q}\sin((p+q)x)\right]_0^{2\pi}=0
+\]
+et si $p=q$ alors
+\[
+\frac{1}{\pi}\int_0^{2\pi}\sin(px)\sin(qx)\,\mathrm{d}x=\frac{1}{2\pi}\int_0^{2\pi}\left(1-\cos((p+q)x)\right)\,\mathrm{d}x=\frac{1}{2\pi}\left[x-\frac{1}{p+q}\sin((p+q)x)\right]_0^{2\pi}=1.
+\]
+Montrons que $S$ est libre. Soient $\alpha_1,\dots,\alpha_n\in\mathbb{R}$ tels que $\displaystyle\sum_{i=1}^n\alpha_if_i=0$. Soit $k\in\llbracket1,n\rrbracket$. Par linéarité de l'intégrale, on a :
+\[
+\sum_{i=1}^n\frac{\alpha_i}{\pi}\int_0^{2\pi}f_k(x)f_i(x)\,\mathrm{d}x=0
+\]
+ce qui amène grâce au calcul précédent $\alpha_k=0$. Ce résultat étant vrai pour tout $k\in\llbracket1,n\rrbracket$, on en déduit que $S$ est libre.
+}
+}
