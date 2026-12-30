@@ -2,10 +2,11 @@
 \exo7id{2323}
 \titre{exo7 2323}
 \auteur{matexo1}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2002-02-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Changement de variables}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.integration-segment.d}
@@ -20,5 +21,13 @@ en utilisant un changement de variables, que l'on a
 $$ \int_0^\pi x f(\sin x) ~dx = {{\pi \over 2}} \int_0^\pi f(\sin x) ~dx.$$
 En d\'eduire la valeur de
 $$ \int_0^\pi {x \sin x \over {1+\cos^2 x}} ~dx. $$
+}
+\reponse{
+ Avec $x=\pi-u$, comme $\sin(\pi-u)=\sin u$,
+ $$K=\int_0^\pi xf(\sin x)\,dx=\int_0^\pi(\pi-u)f(\sin u)\,du=\pi\int_0^\pi f(\sin u)\,du-K,$$
+ d'où $K=\frac\pi2\int_0^\pi f(\sin x)\,dx$.
+
+ \textbf{Application.} $\frac{\sin x}{1+\cos^2x}=\frac{\sin x}{2-\sin^2x}$ est une fonction continue de $\sin x$. Donc
+ $$\int_0^\pi\frac{x\sin x}{1+\cos^2x}\,dx=\frac\pi2\int_0^\pi\frac{\sin x}{1+\cos^2x}\,dx=\frac\pi2\left[-\Arctan(\cos x)\right]_0^\pi=\frac{\pi^2}{4}.$$
 }
 }

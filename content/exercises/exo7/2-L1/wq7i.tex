@@ -2,10 +2,11 @@
 \exo7id{4270}
 \titre{exo7 4270}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, bcpst1.derivees-primitives-integrales.d, bcpst2.integrales-generalisees}
@@ -22,5 +23,16 @@
   $\int_0^{\pi/2} \frac{ d t}{3\tan{t}+2} = \frac{ {\pi+3\ln(3/2)}}{13} $\par
   $\int_0^\pi \frac{ d t}{(a\sin^2t+b\cos^2t)^2} = \frac{ \pi(a+b)}{2\sqrt{ab}^3} $\par
   $\int_0^{\pi/4} \cos t\ln(\tan t)\,d t = -\ln(1+\sqrt2\,)$\par
+}
+\reponse{
+ \begin{enumerate}
+ \item Par périodicité, on intègre sur $\left]-\pi,\pi\right[$. Avec $u=\tan\frac t2$, on obtient $\int_{-\infty}^{+\infty}\frac{du}{u^2+u+1}=\frac{2\pi}{\sqrt3}$.
+ \item De même, on obtient $\int_{-\infty}^{+\infty}\frac{4\,du}{u^2+2u+3}=\frac{4\pi}{\sqrt2}=2\pi\sqrt2$.
+ \item Avec $u=\sqrt{\tan t}$, $dt=\frac{2u\,du}{1+u^4}$, d'où $\int_0^{+\infty}\frac{2u^2}{1+u^4}\,du$. Le changement $u\to\frac1u$ montre qu'elle est égale à $\int_0^{+\infty}\frac{2\,du}{1+u^4}$. Leur demi-somme, avec $v=u-\frac1u$, vaut $\int_{-\infty}^{+\infty}\frac{dv}{v^2+2}=\frac{\pi}{\sqrt2}$.
+ \item Avec $u=\tan t$, $\frac{1}{(3u+2)(1+u^2)}=\frac{1}{13}\left(\frac{9}{3u+2}+\frac{2-3u}{1+u^2}\right)$, donc on obtient
+ $$\frac{1}{13}\left[3\ln\frac{3u+2}{\sqrt{1+u^2}}+2\Arctan u\right]_0^{+\infty}=\frac{\pi+3\ln\frac32}{13}.$$
+ \item On suppose $a>0$ et $b>0$. Avec $u=\tan t$, on obtient $\int_{-\infty}^{+\infty}\frac{1+u^2}{(au^2+b)^2}\,du$. Avec $u=\sqrt{\frac ba}\tan\theta$, $\int_{-\infty}^{+\infty}\frac{du}{(au^2+b)^2}=\frac{\pi}{2b\sqrt{ab}}$ et $\int_{-\infty}^{+\infty}\frac{u^2\,du}{(au^2+b)^2}=\frac{\pi}{2a\sqrt{ab}}$. La somme est $\frac{\pi(a+b)}{2\sqrt{ab}^3}$.
+ \item Par parties, $\left[\sin t\ln(\tan t)\right]_0^{\pi/4}-\int_0^{\pi/4}\frac{dt}{\cos t}=-\ln(1+\sqrt2)$.
+ \end{enumerate}
 }
 }

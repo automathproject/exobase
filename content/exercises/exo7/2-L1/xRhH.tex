@@ -2,10 +2,11 @@
 \exo7id{1294}
 \titre{exo7 1294}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.integration.d, pcsi.integration.c, ptsi.integration.c, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, bcpst1.integration-segment.a, bcpst1.suites-reelles, bcpst2.integrales-generalisees}
@@ -18,5 +19,10 @@
 Soit $f:]0;1] \rightarrow {\Rr } $ continue et monotone, telle que $\int_{0}^{1}f$
 existe. Calculer
 $$\lim\limits_{n\rightarrow \infty }\frac{1}{n}\sum_{k=1}^{n}f\left( \frac{k}{n}\right).$$
+}
+\reponse{
+ Quitte à considérer $-f$, supposons $f$ décroissante. Pour $1\leq k\leq n$, $\frac1nf\left(\frac kn\right)\leq\int_{(k-1)/n}^{k/n}f$. Pour $1\leq k\leq n-1$, $\frac1nf\left(\frac kn\right)\geq\int_{k/n}^{(k+1)/n}f$. En sommant,
+ $$\int_{1/n}^1f(t)\,dt+\frac{f(1)}{n}\leq\frac1n\sum_{k=1}^{n}f\left(\frac kn\right)\leq\int_0^1f(t)\,dt .$$
+ Le membre de gauche tend vers $\int_0^1f$, car cette intégrale converge. La limite est $\displaystyle\int_0^1f(t)\,dt$.
 }
 }

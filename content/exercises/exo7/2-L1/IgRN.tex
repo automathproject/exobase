@@ -2,10 +2,11 @@
 \exo7id{813}
 \titre{exo7 813}
 \auteur{bodin}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Changement de variables}
 \cpge{mpsi-mp2i.raisonnement-vocabulaire-ensembliste.c, pcsi.raisonnement-vocabulaire-ensembliste.d, ptsi.raisonnement-vocabulaire-ensembliste.d, mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, bcpst1.vocabulaire-applications, bcpst1.limites-continuite.d, bcpst1.integration-segment.d}
@@ -22,9 +23,36 @@ $I_2=\int_{f(a)}^{f(b)} f^{-1}(t)\, dt$.
 }
 \begin{enumerate}
     \item \question{Rappeler pourquoi $f$ admet une fonction r\'eciproque $f^{-1}$.}
+    \reponse{
+     $f$ est continue et strictement croissante sur $[a,b]$, donc c'est une bijection de $[a,b]$ sur $[f(a),f(b)]$. Elle a une fonction réciproque, continue et strictement croissante sur $[f(a),f(b)]$.
+    }
     \item \question{Faire le changement de variable $t=f (u)$ dans l'int\'egrale $I_2$.}
+    \reponse{
+     Avec $t=f(u)$, $dt=f'(u)\,du$, et $u$ varie de $a$ à $b$. Donc $I_2=\int_a^bf^{-1}(f(u))f'(u)\,du=\int_a^buf'(u)\,du$.
+    }
     \item \question{Calculer $I_2$ en fonction de $I_1$.}
+    \reponse{
+     Par parties, $I_2=\left[uf(u)\right]_a^b-\int_a^bf(u)\,du=bf(b)-af(a)-I_1$.
+    }
     \item \question{Faire un dessin faisant appara\^{\i}tre $f$ et $f^{-1}$,
 et interpr\'eter ce r\'esultat g\'eom\'etriquement.}
+    \reponse{
+     \begin{center}
+     \begin{tikzpicture}[scale=1.3]
+     \fill[blue!15] (1,0) -- plot[domain=1:3,samples=40] (\x,{0.5+0.25*\x*\x}) -- (3,0) -- cycle;
+     \fill[red!15] (0,0.75) -- plot[domain=1:3,samples=40] (\x,{0.5+0.25*\x*\x}) -- (0,2.75) -- cycle;
+     \draw[->] (-0.2,0) -- (3.6,0) node[below] {$x$};
+     \draw[->] (0,-0.2) -- (0,3.5) node[left] {$y$};
+     \draw[dashed,gray] (0,0) -- (3.3,3.3) node[right] {$y=x$};
+     \draw[blue,thick,domain=1:3,samples=40] plot (\x,{0.5+0.25*\x*\x}) node[right] {$f$};
+     \draw[red,thick,domain=1:3,samples=40] plot ({0.5+0.25*\x*\x},\x) node[above] {$f^{-1}$};
+     \draw[dotted] (1,0) node[below] {$a$} -- (1,0.75) -- (0,0.75) node[left] {$f(a)$};
+     \draw[dotted] (3,0) node[below] {$b$} -- (3,2.75) -- (0,2.75) node[left] {$f(b)$};
+     \node at (2.2,0.6) {$I_1$};
+     \node at (0.7,1.6) {$I_2$};
+     \end{tikzpicture}
+     \end{center}
+     Les courbes de $f$ et de $f^{-1}$ sont symétriques par rapport à la droite d'équation $y=x$. Supposons $0<a$ et $0<f(a)$. $I_1$ est l'aire sous la courbe de $f$ (en bleu). Par symétrie, $I_2$ est l'aire comprise entre la courbe de $f$ et l'axe des ordonnées (en rouge). Ces deux domaines, réunis au rectangle d'aire $af(a)$, forment le rectangle d'aire $bf(b)$. On retrouve $I_1+I_2=bf(b)-af(a)$.
+    }
 \end{enumerate}
 }

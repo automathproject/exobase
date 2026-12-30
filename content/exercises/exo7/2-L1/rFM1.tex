@@ -2,10 +2,11 @@
 \exo7id{4267}
 \titre{exo7 4267}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Primitives diverses}
 \cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.derivees-primitives-integrales.d, bcpst1.integration-segment.d}
@@ -42,5 +43,30 @@ $ \int_{t=0}      ^1       \frac{\ln(1-a^2t^2)}{t^2}       \,d t = a\ln\left|\fr
 $ \int_{t=0}      ^1       \frac{d t}{2+\sqrt{1-t^2}}            = \frac\pi6 (3 - \frac4{\sqrt3})$\par
 $ \int_{t=-1}     ^1       \frac{d t}{t+\sqrt{t^2+1}}            = \ln(1+\sqrt2) + \sqrt2$\par
 $ \int_{t=-1}     ^1       \sqrt{1+t^2}                     \,d t = \ln(1+\sqrt2) + \sqrt2$\par
+}
+\reponse{
+ \begin{enumerate}
+ \item $\cos^4t=\frac38+\frac{\cos2t}{2}+\frac{\cos4t}{8}$ ; les deux derniers termes ont une intégrale nulle.
+ \item Avec $s=\sin t$, $\int_{-1}^1s^2(1-s^2)\,ds=2\left(\frac13-\frac15\right)=\frac{4}{15}$.
+ \item Une primitive est $t^2\sin t+2t\cos t-2\sin t$.
+ \item La fonction est impaire et l'intervalle est symétrique.
+ \item $\left[-\Arctan(\cos t)\right]_0^{\pi/2}=\frac\pi4$.
+ \item Une primitive est $\tan\left(\frac t2-\frac\pi4\right)$.
+ \item Le changement $t\to\frac\pi2-t$ montre que l'intégrale est égale à celle de $\frac{\cos^2t}{\sin t+\cos t}$. Elle vaut donc
+ $$\frac12\int_0^{\pi/2}\frac{dt}{\sin t+\cos t}=\frac{1}{2\sqrt2}\int_{-\pi/4}^{\pi/4}\frac{du}{\cos u}=\frac{\ln(1+\sqrt2)}{\sqrt2},$$
+ et $\ln(1+\sqrt2)=-\ln(\sqrt2-1)$.
+ \item Pour $a\leq1$ et $a\neq0$, avec $w=\sqrt{1-a\sin t}$, on obtient $\frac{4}{a^2}\int_{\sqrt{1-a}}^1(1-w^2)\,dw=\frac{4}{3a^2}\left(2-(a+2)\sqrt{1-a}\right)$.
+ \item $\left[\frac{t^2}{2}\ln t-\frac{t^2}{4}\right]_0^1=-\frac14$.
+ \item $\left[t\Arcsin t+\sqrt{1-t^2}\right]_0^1=\frac\pi2-1$.
+ \item Avec $u=t^2$, $\int_0^9\frac{du}{(1+u)(3+u)}=\left[\frac12\ln\frac{1+u}{3+u}\right]_0^9=\frac12\ln\frac52$.
+ \item $\frac{t^2\Arctan t}{1+t^2}=\Arctan t-\frac{\Arctan t}{1+t^2}$, donc on obtient $\left(\frac\pi4-\frac{\ln2}{2}\right)-\frac{\pi^2}{32}$.
+ \item Avec $u=\sqrt{e^t-1}$, $\int_0^1\frac{2u^2}{1+u^2}\,du=2-\frac\pi2$.
+ \item Avec $u=\sqrt t$, $\int_2^3\frac{2u}{u-1}\,du=\left[2u+2\ln(u-1)\right]_2^3=2+2\ln2$.
+ \item Par parties, l'intégrale vaut $2\sqrt{e+1}-2\int_0^1\sqrt{e^t+1}\,dt$. Avec $w=\sqrt{e^t+1}$, une primitive de $\sqrt{e^t+1}$ est $2w+\ln\frac{w-1}{w+1}=2w+t-2\ln(w+1)$. D'où le résultat.
+ \item On suppose $|a|<1$. Par parties, $\left[-\frac{\ln(1-a^2t^2)}{t}\right]_0^1-\int_0^1\frac{2a^2}{1-a^2t^2}\,dt=-\ln(1-a^2)-a\ln\frac{1+a}{1-a}$.
+ \item Avec $t=\sin\theta$, $\int_0^{\pi/2}\frac{\cos\theta}{2+\cos\theta}\,d\theta=\frac\pi2-2\int_0^{\pi/2}\frac{d\theta}{2+\cos\theta}$. Avec $u=\tan\frac\theta2$, la dernière intégrale vaut $\int_0^1\frac{2\,du}{3+u^2}=\frac{2}{\sqrt3}\times\frac\pi6$. On obtient $\frac\pi2-\frac{2\pi}{3\sqrt3}$.
+ \item $\frac{1}{t+\sqrt{t^2+1}}=\sqrt{t^2+1}-t$, et $t$ est impaire : on est ramené à la dernière intégrale.
+ \item Une primitive est $\frac12\left(t\sqrt{1+t^2}+\ln\left(t+\sqrt{1+t^2}\right)\right)$, qui est impaire et vaut $\frac12\left(\sqrt2+\ln(1+\sqrt2)\right)$ en $1$.
+ \end{enumerate}
 }
 }

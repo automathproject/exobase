@@ -2,10 +2,11 @@
 \exo7id{2324}
 \titre{exo7 2324}
 \auteur{matexo1}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2002-02-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Théorie}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.fonctions-reelles-usuelles.a, bcpst1.integration-segment.a, bcpst1.integration-segment.b}
@@ -24,8 +25,18 @@ $$ h(x) = {1 \over T} \int_0^T f(t) g(x-t) ~dt. $$
 \begin{enumerate}
     \item \question{Montrer que $h$ est une fonction p\'eriodique de 
 p\'eriode $T$.}
+    \reponse{
+     $h(x+T)=\frac1T\int_0^Tf(t)g(x+T-t)\,dt=\frac1T\int_0^Tf(t)g(x-t)\,dt=h(x)$, car $g$ est périodique de période $T$.
+    }
     \item \question{Montrer
 $$h(x)={1 \over T} \int_a^{a+T} f(t) g(x-t) ~dt, \qquad \forall a \in \Rr.$$}
+    \reponse{
+     Pour $x$ fixé, $\varphi:t\mapsto f(t)g(x-t)$ est continue et périodique de période $T$. La fonction $a\mapsto\int_a^{a+T}\varphi(t)\,dt$ a pour dérivée $\varphi(a+T)-\varphi(a)=0$, donc elle est constante, égale à sa valeur en $a=0$.
+    }
     \item \question{En d\'eduire que $f \star g = g \star f$.}
+    \reponse{
+     Avec $u=x-t$, puis la question 2 appliquée à l'intervalle $[x-T,x]$ (en échangeant les rôles de $f$ et de $g$),
+     $$(f\star g)(x)=\frac1T\int_{x-T}^xg(u)f(x-u)\,du=\frac1T\int_0^Tg(u)f(x-u)\,du=(g\star f)(x).$$
+    }
 \end{enumerate}
 }

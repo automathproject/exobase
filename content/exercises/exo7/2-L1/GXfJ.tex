@@ -2,10 +2,11 @@
 \exo7id{4230}
 \titre{exo7 4230}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Somme de Riemann}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.suites-reelles, bcpst1.limites-continuite.c, bcpst1.integration-segment.a}
@@ -22,5 +23,12 @@ Montrer que $\Bigl(1+\frac1nf\bigl(\frac1n\bigr)\Bigr)
      \to \exp \int_{t=0}^1 f(t)\,d t$ lorsque $n\to\infty$.
 
 (On pourra utiliser : $\forall\ x\ge -\frac12,\ x-x^2 \le \ln x \le x$)
+}
+\reponse{
+ (Il faut lire $\ln(1+x)$ dans l'indication.) Soit $M$ un majorant de $|f|$ et $P_n$ le produit. Pour $n\geq2M$, $\left|\frac1nf\left(\frac kn\right)\right|\leq\frac12$, donc les facteurs sont strictement positifs et
+ $$\frac1n\sum_{k=1}^{n}f\left(\frac kn\right)-\frac{1}{n^2}\sum_{k=1}^{n}f^2\left(\frac kn\right)\leq\ln P_n\leq\frac1n\sum_{k=1}^{n}f\left(\frac kn\right).$$
+ La somme de Riemann tend vers $\int_0^1f$, et $0\leq\frac{1}{n^2}\sum f^2\left(\frac kn\right)\leq\frac{M^2}{n}\to0$. Donc $\ln P_n\to\int_0^1f(t)\,dt$ et, par continuité de l'exponentielle, $P_n\to\exp\int_0^1f(t)\,dt$.
+
+ (L'inégalité $x-x^2\leq\ln(1+x)$ pour $x\geq-\frac12$ s'obtient en étudiant la différence, dont la dérivée est $\frac{1}{1+x}-1+2x=\frac{x(1+2x)}{1+x}$, du signe de $x$.)
 }
 }

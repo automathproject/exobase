@@ -2,10 +2,11 @@
 \exo7id{4257}
 \titre{exo7 4257}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.integration.b, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.integration-segment.a, bcpst1.integration-segment.b, mp-mpi.fonctions-vectorielles.c}
@@ -20,7 +21,20 @@ Soit $f : {[a,b]} \to {\R}$ continue. Montrer que $ \int_{t=a}^b f(t)\cos(nt)\,d
 }
 \begin{enumerate}
     \item \question{si $f$ est de classe $\mathcal{C}^1$.}
+    \reponse{
+     Pour $n\geq1$, par parties,
+     $$\int_a^bf(t)\cos(nt)\,dt=\left[\frac{f(t)\sin(nt)}{n}\right]_a^b-\frac1n\int_a^bf'(t)\sin(nt)\,dt,$$
+     et la valeur absolue est majorée par $\frac1n\left(|f(a)|+|f(b)|+\int_a^b|f'|\right)\to0$.
+    }
     \item \question{si $f$ est en escalier.}
+    \reponse{
+     Si $f$ vaut $\lambda_i$ sur $\left]a_i,a_{i+1}\right[$, l'intégrale vaut $\sum_i\lambda_i\frac{\sin(na_{i+1})-\sin(na_i)}{n}$, dont la valeur absolue est majorée par $\frac2n\sum_i|\lambda_i|\to0$.
+    }
     \item \question{si $f$ est continue.}
+    \reponse{
+     Soit $\varepsilon>0$. Comme $f$ est continue sur un segment, elle est uniformément continue, et il existe $g$ en escalier telle que $|f-g|\leq\varepsilon$ sur $[a,b]$. Alors
+     $$\left|\int_a^bf(t)\cos(nt)\,dt\right|\leq\varepsilon(b-a)+\left|\int_a^bg(t)\cos(nt)\,dt\right|,$$
+     et le dernier terme est inférieur à $\varepsilon$ pour $n$ assez grand, d'après la question 2. Donc la limite est $0$.
+    }
 \end{enumerate}
 }

@@ -2,10 +2,11 @@
 \exo7id{778}
 \titre{exo7 778}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Théorie}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.calcul-algebrique-trigonometrie.c, pcsi.calcul-algebrique-trigonometrie.c, ptsi.calcul-algebrique-trigonometrie.c, bcpst1.integration-segment.b, bcpst1.limites-continuite.c, bcpst1.nombres-reels}
@@ -17,5 +18,10 @@
 \question{
 D\'eterminer les fonctions $f$ de $[a, b]$ dans $\Rr$ telles que
 $\int_{a}^{b}{f (t)dt} = (b-a) \sup\limits_{[a, b]}\left|f\right|$.
+}
+\reponse{
+ On cherche les fonctions \textbf{continues}. Soit $S=\sup|f|$. L'hypothèse s'écrit $\int_a^b(S-f(t))\,dt=0$. Or $S-f$ est continue et positive, car $f\leq|f|\leq S$. Elle est donc nulle, et $f$ est constante, égale à $S\geq0$. Réciproquement, toute constante positive ou nulle convient.
+
+ (Si on suppose seulement $f$ intégrable, on peut par exemple modifier la valeur d'une telle constante $S>0$ en un point, en la remplaçant par un réel de $[-S,S]$ : l'égalité reste vraie.)
 }
 }

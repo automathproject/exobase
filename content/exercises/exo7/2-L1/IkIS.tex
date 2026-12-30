@@ -2,6 +2,7 @@
 \exo7id{2096}
 \titre{exo7 2096}
 \auteur{bodin}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2008-02-04}
 \video{Rp5pIHte82w}
@@ -20,11 +21,7 @@ Soit $\displaystyle I_n=\int_0^{\frac \pi 2}(\sin x)^n \, d x$ \ \ pour $n\in \N
 }
 \begin{enumerate}
     \item \question{Montrer que $I_{n+2}=\frac{n+1}{n+2}I_n$. Expliciter $I_n$. En déduire $\int_{-1}^1\left( 1-x^2\right) ^n d x$.}
-    \item \question{Montrer que $\left( I_n\right) _n$ est positive décroissante. Montrer que $I_n\sim I_{n+1}$}
-    \item \question{Simplifier $I_n \cdot I_{n+1}$. Montrer que $I_n\sim \sqrt{%
-\frac \pi {2n}}$. En déduire 
-$\frac{1 \cdot 3 \cdots \left( 2n+1\right) }{2 \cdot 4 \cdots \left( 2n\right) }\sim 2\sqrt{\frac n \pi }$.}
-\reponse{
+    \reponse{
 $$ I_{n+2}  = \int_0^{\frac \pi 2} \sin^{n+1} x \cdot \sin x \,  dx.$$
 En posant $u(x) = \sin^{n+1} x$ et $v'(x) = \sin x$ et en intégrant par parties nous obtenons
 \begin{align*}
@@ -33,10 +30,10 @@ I_{n+2} &= \bigg[ -\cos x \sin^{n+1}x \bigg]_0^{\frac \pi 2} \ \  + \ \ (n+1)\in
  &= (n+1)I_n-(n+1)I_{n+2}.  \\
 \end{align*}
 Donc $(n+2)I_{n+2}=(n+1)I_n$.
-Conclusion 
+Conclusion
 $$I_{n+2} = \frac{n+1}{n+2} I_n.$$
 Nous avons donc une formule de récurrence pour $I_n$ qui s'exprime en fonction de $I_{n-2}$
-qui a son tour s'exprime en fonction de $I_{n-4}$, etc. On se ramène ainsi à l'intégrale de $I_0$ (si $n$ est pair) 
+qui a son tour s'exprime en fonction de $I_{n-4}$, etc. On se ramène ainsi à l'intégrale de $I_0$ (si $n$ est pair)
 ou bien de $I_1$ (si $n$ est impair). Un petit calcul donne $I_0=\frac \pi 2$ et $I_1=1$.
 Par récurrence nous avons donc pour $n$ pair :
 $$I_n = \frac{1\cdot3 \cdots (n-1) }{2 \cdot 4 \cdots n} \frac \pi 2,$$
@@ -45,13 +42,32 @@ $$I_n = \frac{2 \cdot 4 \cdots (n-1)}{1 \cdot 3 \cdots n}.$$
 Pour calculer $\int_{-1}^1\left( 1-x^2\right) ^n d x$ nous allons nous ramener à une intégrale de Wallis.
 Avec le changement de variable $x=\cos u$, on montre assez facilement que :
 \begin{align*}
- \int_{-1}^1\left( 1-x^2\right) ^n d x 
+ \int_{-1}^1\left( 1-x^2\right) ^n d x
    &=  2\int_0^1\left( 1-x^2\right) ^n d x\\
    &=  2\int_{\frac \pi 2}^{0}  \left( 1-\cos ^2 u\right) ^n (- \sin u \, du)  \quad \text{ avec } x=\cos u \\
    &=  2\int_0^{\frac \pi 2}  \sin^{2n+1} u \, du  \\
    &= 2I_{2n+1}\\
 \end{align*}
-}
+    }
+    \item \question{Montrer que $\left( I_n\right) _n$ est positive décroissante. Montrer que $I_n\sim I_{n+1}$}
+    \reponse{
+Sur $\left[0,\frac\pi2\right]$, $0\leq(\sin x)^{n+1}\leq(\sin x)^n$. En intégrant, $0\leq I_{n+1}\leq I_n$ : la suite est positive et décroissante. De plus $I_n>0$, car $(\sin x)^n$ est continue, positive et non nulle.
+
+De $I_{n+2}\leq I_{n+1}\leq I_n$ et de la question 1, on tire
+$$\frac{n+1}{n+2}=\frac{I_{n+2}}{I_n}\leq\frac{I_{n+1}}{I_n}\leq1 .$$
+Par encadrement, $\frac{I_{n+1}}{I_n}\to1$, donc $I_n\sim I_{n+1}$.
+    }
+    \item \question{Simplifier $I_n \cdot I_{n+1}$. Montrer que $I_n\sim \sqrt{%
+\frac \pi {2n}}$. En déduire 
+$\frac{1 \cdot 3 \cdots \left( 2n+1\right) }{2 \cdot 4 \cdots \left( 2n\right) }\sim 2\sqrt{\frac n \pi }$.}
+    \reponse{
+D'après la question 1, $(n+2)I_{n+2}I_{n+1}=(n+1)I_nI_{n+1}$. La suite $\left((n+1)I_nI_{n+1}\right)$ est donc constante, égale à $I_0I_1=\frac\pi2$, et $I_n\cdot I_{n+1}=\dfrac{\pi}{2(n+1)}$.
+
+Comme $I_{n+1}\sim I_n$, $I_n^2\sim\frac{\pi}{2(n+1)}\sim\frac{\pi}{2n}$ et, puisque $I_n>0$, $I_n\sim\sqrt{\frac{\pi}{2n}}$.
+
+Enfin, $\frac{1\cdot3\cdots(2n-1)}{2\cdot4\cdots(2n)}=\frac2\pi I_{2n}\sim\frac2\pi\sqrt{\frac{\pi}{4n}}=\frac{1}{\sqrt{\pi n}}$. En multipliant par $2n+1\sim2n$,
+$$\frac{1\cdot3\cdots(2n+1)}{2\cdot4\cdots(2n)}\sim\frac{2n}{\sqrt{\pi n}}=2\sqrt{\frac n\pi}.$$
+    }
 \indication{\begin{enumerate}
   \item Faire une intégration par parties afin d'exprimer $I_{n+2}$ en fonction de $I_n$. 
 Pour le calcul explicite on distinguera le cas des $n$ pairs et impairs.

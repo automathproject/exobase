@@ -2,10 +2,11 @@
 \exo7id{2336}
 \titre{exo7 2336}
 \auteur{matexo1}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2002-02-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégration par parties}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.derivees-primitives-integrales.d}
@@ -20,5 +21,15 @@ $$J_{n,p} =\int_0^{\pi /2} \sin^n t \cos^p t \,dt.$$
 Trouver des relations de r\'ecurrence liant
 $J_{n,p}$ et $J_{n,p-2}$, ainsi que $J_{n,p}$ et $J_{n-2,p}$. En
 d\'eduire la valeur de $J_{n,p}$.
+}
+\reponse{
+ \textbf{Première relation.} Pour $p\geq2$, on intègre $\sin^nt\cos t$ :
+ $$J_{n,p}=\left[\frac{\sin^{n+1}t}{n+1}\cos^{p-1}t\right]_0^{\pi/2}+\frac{p-1}{n+1}\int_0^{\pi/2}\sin^{n+2}t\cos^{p-2}t\,dt=\frac{p-1}{n+1}\left(J_{n,p-2}-J_{n,p}\right),$$
+ car $\sin^{n+2}t=\sin^nt(1-\cos^2t)$. Donc $J_{n,p}=\frac{p-1}{n+p}J_{n,p-2}$.
+
+ \textbf{Seconde relation.} Le changement $t\to\frac\pi2-t$ donne $J_{n,p}=J_{p,n}$. Donc, pour $n\geq2$, $J_{n,p}=\frac{n-1}{n+p}J_{n-2,p}$.
+
+ \textbf{Valeur.} Notons $m!!$ le produit des entiers de $1$ à $m$ de même parité que $m$, avec $0!!=(-1)!!=1$. On se ramène à $J_{0,0}=\frac\pi2$, $J_{1,0}=J_{0,1}=1$ et $J_{1,1}=\frac12$. On obtient
+ $$J_{n,p}=\frac{(n-1)!!\,(p-1)!!}{(n+p)!!}\times\begin{cases}\dfrac\pi2&\text{si $n$ et $p$ sont pairs,}\\1&\text{sinon.}\end{cases}$$
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{4229}
 \titre{exo7 4229}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Somme de Riemann}
 \cpge{mpsi-mp2i.integration.d, pcsi.integration.c, ptsi.integration.c, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.procedes-sommatoires-discrets.a, pcsi.series-numeriques.a, ptsi.series-numeriques.a, bcpst1.methodes-calcul, bcpst1.integration-segment.a, mp-mpi.suites-series-fonctions.a, pc.suites-series-fonctions.a, psi.suites-series-fonctions.a}
@@ -18,5 +19,10 @@
 Soit $f : {[0,1]} \to \R$ continue.
 Chercher $\lim_{n \to \infty} \frac 1{n^2}
           \sum_{1 \le i < j \le n} f\Bigl(\frac in\Bigr)f\Bigl(\frac jn\Bigr)$.
+}
+\reponse{
+ Posons $S_n=\sum_{i=1}^{n}f\left(\frac in\right)$ et $T_n=\sum_{i=1}^{n}f^2\left(\frac in\right)$. En développant $S_n^2$, $\sum_{i<j}f\left(\frac in\right)f\left(\frac jn\right)=\frac{S_n^2-T_n}{2}$. Donc l'expression vaut
+ $$\frac12\left(\frac{S_n}{n}\right)^2-\frac{1}{2n}\times\frac{T_n}{n}.$$
+ Or $\frac{S_n}{n}\to\int_0^1f$ et $\frac{T_n}{n}\to\int_0^1f^2$ (sommes de Riemann). La limite est $\dfrac12\left(\displaystyle\int_0^1f(t)\,dt\right)^2$.
 }
 }

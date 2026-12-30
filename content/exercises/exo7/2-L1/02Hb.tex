@@ -2,10 +2,11 @@
 \exo7id{795}
 \titre{exo7 795}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Théorie}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.analyse-asymptotique.b, pcsi.analyse-asymptotique.b, ptsi.analyse-asymptotique.b, bcpst1.integration-segment.a, bcpst1.developpements-limites.a, mp-mpi.integration-intervalle.f, bcpst2.integrales-generalisees}
@@ -18,5 +19,15 @@
 Calculer :
 $$\lim\limits_{n\rightarrow \infty }\int_{0}^{1}\frac{e^{t}}{1+t^{n}}dt. $$
 \'Eventuellemment, en donner un DL en $\frac{1}{n}$.
+}
+\reponse{
+ \textbf{Limite.} On a
+ $$\int_0^1e^t\,dt-\int_0^1\frac{e^t}{1+t^n}\,dt=\int_0^1\frac{t^ne^t}{1+t^n}\,dt\in\left[0,\frac{e}{n+1}\right],$$
+ donc la limite est $\int_0^1e^t\,dt=e-1$.
+
+ \textbf{Développement.} On intègre par parties, en écrivant $\frac{t^ne^t}{1+t^n}=\frac{t^{n-1}}{1+t^n}\times te^t$ :
+ $$\int_0^1\frac{t^ne^t}{1+t^n}\,dt=\left[\frac{\ln(1+t^n)}{n}te^t\right]_0^1-\frac1n\int_0^1\ln(1+t^n)(t+1)e^t\,dt .$$
+ Comme $0\leq\ln(1+t^n)\leq t^n$, la dernière intégrale est comprise entre $0$ et $\frac{2e}{n+1}$. Donc
+ $$\int_0^1\frac{e^t}{1+t^n}\,dt=e-1-\frac{e\ln2}{n}+O\left(\frac{1}{n^2}\right).$$
 }
 }

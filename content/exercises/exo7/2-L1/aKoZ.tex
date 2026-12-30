@@ -2,10 +2,11 @@
 \exo7id{4268}
 \titre{exo7 4268}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.derivees-primitives-integrales.d, mp-mpi.integration-intervalle.b, mp-mpi.integration-intervalle.e, bcpst2.integrales-generalisees}
@@ -32,5 +33,28 @@
   $\int_0^1 \frac{ |\ln{t}|^\beta}{(1-t)^\alpha} \,d t$  (cv ssi $\alpha < \beta+1$)\par
   $\int_0^{+\infty} t^\alpha\bigl(1-e^{-1}{\sqrt t}\bigr)\,d t$ (cv ssi $-1<\alpha<-\frac 12$)\par
   $\int_0^1 \sin\bigl(\frac1t\bigr)e^{-1}{t}t^{-k}\,d t$ (cv)\par
+}
+\reponse{
+ On justifie chaque réponse. (Dans les deux dernières intégrales, il faut lire $e^{-1/\sqrt t}$ et $e^{-1/t}$.)
+ \begin{enumerate}
+ \item En $+\infty$, l'intégrande est équivalent à $e^{-t}$ ; en $-\infty$, à $\frac{e^t}{t^2}$. Les deux sont intégrables.
+ \item $\frac{e^{\sin t}}{t}\geq\frac{1}{et}$ : divergence.
+ \item En $1$, la fonction a pour limite $\alpha$. En $0$ : si $\alpha\geq0$, elle est bornée ; si $-1<\alpha<0$, elle est négligeable devant $t^\alpha$, intégrable ; si $\alpha=-1$, elle est équivalente à $\frac{1}{t\ln t}$, de primitive $\ln|\ln t|$, non intégrable ; si $\alpha<-1$, sa valeur absolue est supérieure à celle du cas $\alpha=-1$ près de $0$.
+ \item Une primitive est $\ln(\ln\ln t)$, qui tend vers $+\infty$.
+ \item En $+\infty$, l'intégrande est équivalent à $-\ln t$ : divergence.
+ \item Avec $u=t+3$, l'intégrande vaut $2+u\ln\frac{1-\frac1u}{1+\frac1u}=2-2u\left(\frac1u+\frac{1}{3u^3}+o\left(\frac{1}{u^3}\right)\right)\sim-\frac{2}{3u^2}$, intégrable en $+\infty$.
+ \item La fonction se prolonge par continuité en $0$. En $+\infty$, elle est équivalente à $\frac{\ln t}{t^{2\alpha-1}}$, intégrable si et seulement si $2\alpha-1>1$.
+ \item En $1$, $1-\sqrt t\sim\frac{1-t}{2}$ : divergence.
+ \item Si $\alpha=0$, la fonction est nulle. Sinon, en $+\infty$, elle est équivalente à $\alpha t^{\alpha-1-\beta}$, intégrable si et seulement si $\beta>\alpha$. En $0$, elle est équivalente à $t^{-\beta}$ si $\alpha>0$, et à $-t^{\alpha-\beta}$ si $\alpha<0$.
+
+ \textbf{Remarque.} La condition de l'énoncé n'est donc exacte que pour $\alpha<0$ (où l'on trouve $0<\beta-\alpha<1$). Pour $\alpha>0$, l'intégrale converge si et seulement si $\alpha<\beta<1$.
+ \item Avec $u=t^2$, on se ramène à $\int_0^{+\infty}\frac{\sin u}{2\sqrt u}\,du$, qui converge en $0$, et en $+\infty$ par parties.
+ \item En $1$, $\arccos t\sim\sqrt{2(1-t)}$ : convergence.
+ \item En $0$, la fonction est équivalente à $\frac{\ln t}{t^\alpha}$, intégrable si et seulement si $\alpha<1$. En $+\infty$, elle est équivalente à $\frac{\ln\frac\pi2}{t^\alpha}$, intégrable si et seulement si $\alpha>1$. Il y a toujours divergence.
+ \item En $1$, elle est équivalente à $\frac{\ln2}{2^\alpha(t-1)^\alpha}$ : il faut $\alpha<1$. En $+\infty$, à $\frac{1}{t^{1+2\alpha}}$ : il faut $\alpha>0$.
+ \item En $0$, $|\ln t|^\beta$ est intégrable pour tout $\beta$. En $1$, la fonction est équivalente à $(1-t)^{\beta-\alpha}$ : il faut $\beta-\alpha>-1$.
+ \item En $0$, la fonction est équivalente à $t^\alpha$ : il faut $\alpha>-1$. En $+\infty$, à $t^{\alpha-\frac12}$ : il faut $\alpha<-\frac12$.
+ \item En $0$, $\left|\sin\frac1t\right|e^{-1/t}t^{-k}\leq e^{-1/t}t^{-k}\to0$ : la fonction se prolonge par continuité, et l'intégrale converge.
+ \end{enumerate}
 }
 }

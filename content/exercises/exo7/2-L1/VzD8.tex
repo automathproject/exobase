@@ -2,10 +2,11 @@
 \exo7id{4287}
 \titre{exo7 4287}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.suites-reelles, bcpst1.integration-segment.a, mp-mpi.integration-intervalle.b, bcpst2.integrales-generalisees}
@@ -20,6 +21,14 @@ On pose $S_n = \frac{b-a}n \sum_{k=0}^{n-1} f\Bigl(a+k\frac{b-a}n \Bigr)$.
 }
 \begin{enumerate}
     \item \question{Si $ \int_{t=a}^b f(t)\,d t$ converge, montrer que $S_n \to  \int_{t=a}^b f(t)d t$ lorsque $n\to\infty$.}
+    \reponse{
+     Posons $h=\frac{b-a}{n}$ et $a_k=a+kh$. Comme $f$ est croissante, $hf(a_k)\leq\int_{a_k}^{a_{k+1}}f$ pour $0\leq k\leq n-1$, et $hf(a_k)\geq\int_{a_{k-1}}^{a_k}f$ pour $1\leq k\leq n-1$. De plus $f\geq0$. En sommant,
+     $$\int_a^{b-h}f(t)\,dt\leq S_n\leq\int_a^bf(t)\,dt .$$
+     Quand $n\to\infty$, $h\to0$ et le membre de gauche tend vers $\int_a^bf$. Donc $S_n\to\int_a^bf(t)\,dt$.
+    }
     \item \question{Si $ \int_{t=a}^b f(t)\,d t$ diverge, montrer que  $S_n \to +\infty$ lorsque $n\to\infty$.}
+    \reponse{
+     La minoration $S_n\geq\int_a^{b-h}f(t)\,dt$ est encore vraie. Comme $f\geq0$ et que l'intégrale diverge, le membre de droite tend vers $+\infty$ quand $h\to0$. Donc $S_n\to+\infty$.
+    }
 \end{enumerate}
 }

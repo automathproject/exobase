@@ -2,10 +2,11 @@
 \exo7id{4273}
 \titre{exo7 4273}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.derivees-primitives-integrales.d, bcpst1.integration-segment.d, pc.integration.a, psi.integration.a, bcpst2.integrales-generalisees}
@@ -27,5 +28,22 @@
   $\int_0^1 \frac{ d t}{\sqrt{1+t}+\sqrt{1-t}} = \sqrt2 + \ln(\sqrt2 - 1) $\par
   $\int_0^{+\infty} \ln\Bigl(1+\frac{ a^2}{t^2} \Bigr)\,d t = a\pi$\par
   $\int_0^{+\infty}\ln\left|\frac{1+t}{1-t} \right|\frac{ t\,d t}{(a^2+t^2)^2} = \frac{\pi}{2|a|(a^2+1)} $\par
+}
+\reponse{
+ \begin{enumerate}
+ \item Avec $u=\sqrt t$, $2\int_0^{+\infty}u^3e^{-u}\,du=2\times3!=12$.
+ \item $\left[t\Arcsin t+\sqrt{1-t^2}\right]_0^1=\frac\pi2-1$.
+ \item Une primitive est $-\left(1+\frac1t\right)\ln(1+t)+\left(1-\frac1t\right)\ln(1-t)$, qui tend vers $0$ en $0$ et vers $-2\ln2$ en $1$.
+ \item Avec $u=t^4$, on obtient $\frac{1}{16}K$, où $K=\int_0^{+\infty}\frac{\ln u}{(1+u)^3}\,du$. Le changement $u\to\frac1u$ donne $K=-\int_0^{+\infty}\frac{u\ln u}{(1+u)^3}\,du$. Donc, comme $\left(\frac{u}{(1+u)^2}\right)'=\frac{1-u}{(1+u)^3}$,
+ $$2K=\int_0^{+\infty}\frac{(1-u)\ln u}{(1+u)^3}\,du=\left[\frac{u\ln u}{(1+u)^2}\right]_0^{+\infty}-\int_0^{+\infty}\frac{du}{(1+u)^2}=-1 .$$
+ \item Notons $S$ l'intégrale. Avec $t\to\frac\pi2-t$, $S=\int_0^{\pi/2}\ln\cos t\,dt$. Donc $2S=\int_0^{\pi/2}\ln\frac{\sin2t}{2}\,dt=\int_0^{\pi/2}\ln\sin2t\,dt-\frac{\pi\ln2}{2}$. Avec $u=2t$ et par symétrie, $\int_0^{\pi/2}\ln\sin2t\,dt=\frac12\int_0^\pi\ln\sin u\,du=S$. Donc $S=-\frac{\pi\ln2}{2}$.
+ \item Avec $u=\sqrt{1-t}$, $2\int_0^1\ln(1-u^2)\,du=2\left(\int_0^1\ln(1-u)\,du+\int_0^1\ln(1+u)\,du\right)=2(-1+2\ln2-1)$.
+ \item L'intégrale converge et $u=\frac1t$ la change en son opposée.
+ \item Avec $u=\sqrt{\frac{1-t}{1+t}}$, $t=\frac{1-u^2}{1+u^2}$ et $\frac{dt}{(1+t)\sqrt{1-t^2}}=-du$. On obtient $\int_0^1\ln\frac{1-u^2}{1+u^2}\,du=(2\ln2-2)-\left(\ln2-2+\frac\pi2\right)$.
+ \item Avec $t=\sin2\theta$, $\sqrt{1\pm t}=\cos\theta\pm\sin\theta$ pour $0\leq\theta\leq\frac\pi4$. On obtient
+ $$\int_0^{\pi/4}\frac{2\cos2\theta}{2\cos\theta}\,d\theta=\int_0^{\pi/4}\left(2\cos\theta-\frac{1}{\cos\theta}\right)d\theta=\sqrt2-\ln(\sqrt2+1).$$
+ \item On suppose $a\geq0$. Par parties, $\left[t\ln\left(1+\frac{a^2}{t^2}\right)\right]_0^{+\infty}+\int_0^{+\infty}\frac{2a^2}{t^2+a^2}\,dt=a\pi$.
+ \item Une primitive de $\frac{t}{(a^2+t^2)^2}$ est $\frac{t^2-1}{2(a^2+1)(a^2+t^2)}$, qui s'annule en $1$, et la dérivée de $\ln\left|\frac{1+t}{1-t}\right|$ est $\frac{2}{1-t^2}$. Par parties sur $\left[0,1\right[$ et sur $\left]1,+\infty\right[$, les crochets sont nuls et il reste $\frac{1}{a^2+1}\int_0^{+\infty}\frac{dt}{a^2+t^2}=\frac{\pi}{2|a|(a^2+1)}$.
+ \end{enumerate}
 }
 }

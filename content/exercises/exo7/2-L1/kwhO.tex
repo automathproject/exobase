@@ -2,10 +2,11 @@
 \exo7id{829}
 \titre{exo7 829}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Fraction rationnelle en sin, cos ou en sh, ch}
 \cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d, bcpst1.derivees-primitives-integrales.c, bcpst1.derivees-primitives-integrales.d, bcpst1.trigonometrie}
@@ -19,5 +20,12 @@ D\'eterminer les intervalles d'\'etude et calculer les primitives des fonctions 
 $$\frac{\cos^3 x}{\sin x}$$
 $$ \frac 1{1 + \tan x}$$
 $$\frac 1 {\text{th}^2 x}$$
+}
+\reponse{
+ \begin{itemize}
+ \item Sur $\left]k\pi,(k+1)\pi\right[$, avec $u=\sin x$, on intègre $\frac{1-u^2}{u}$ : $\displaystyle\ln|\sin x|-\frac{\sin^2x}{2}$.
+ \item Il faut $x\neq\frac\pi2+k\pi$ et $x\neq-\frac\pi4+k\pi$. Alors $\frac{1}{1+\tan x}=\frac{\cos x}{\cos x+\sin x}=\frac12\left(1+\frac{\cos x-\sin x}{\cos x+\sin x}\right)$, donc une primitive est $\displaystyle\frac x2+\frac12\ln|\cos x+\sin x|$.
+ \item Sur $\left]-\infty,0\right[$ ou $\left]0,+\infty\right[$, $\frac{1}{\mathrm{th}^2x}=1+\frac{1}{\sh^2x}$, donc une primitive est $\displaystyle x-\frac{\ch x}{\sh x}$.
+ \end{itemize}
 }
 }

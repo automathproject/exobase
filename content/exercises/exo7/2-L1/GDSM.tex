@@ -2,10 +2,11 @@
 \exo7id{4225}
 \titre{exo7 4225}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Théorie}
 \cpge{mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, bcpst1.limites-continuite.a, bcpst1.integration-segment.a, bcpst1.developpements-limites.b}
@@ -17,5 +18,10 @@
 \question{
 Chercher
 $\lim_{x \to 0^+}  \int_{t=x}^{2x} \frac{\cos t\,\ln(1+t^2)}{\sin^2t\,\sh t}\,d t$.
+}
+\reponse{
+ Notons $h(t)$ l'intégrande. En $0$, $h(t)\sim\frac{1\times t^2}{t^2\times t}=\frac1t$, donc $th(t)\to1$. Soit $\varepsilon>0$ : pour $x$ assez petit et $t\in[x,2x]$, $\frac{1-\varepsilon}{t}\leq h(t)\leq\frac{1+\varepsilon}{t}$. En intégrant,
+ $$(1-\varepsilon)\ln2\leq\int_x^{2x}h(t)\,dt\leq(1+\varepsilon)\ln2 .$$
+ La limite est donc $\ln2$.
 }
 }

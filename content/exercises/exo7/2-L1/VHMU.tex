@@ -2,10 +2,11 @@
 \exo7id{837}
 \titre{exo7 837}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Primitives diverses}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.analyse-asymptotique.c, pcsi.analyse-asymptotique.c, ptsi.analyse-asymptotique.c, mpsi-mp2i.analyse-asymptotique.d, pcsi.analyse-asymptotique.d, bcpst1.suites-reelles, bcpst1.developpements-limites.b}
@@ -16,5 +17,10 @@
 \contenu{
 \question{
 Calculer $\lim \limits_{n \rightarrow  + \infty} ( \frac{ (2n) ! }{n ! n^n})^{\frac 1n}$.
+}
+\reponse{
+ $\frac{(2n)!}{n!\,n^n}=\prod_{k=1}^{n}\frac{n+k}{n}=\prod_{k=1}^{n}\left(1+\frac kn\right)$. Le logarithme de la suite est une somme de Riemann :
+ $$\frac1n\sum_{k=1}^{n}\ln\left(1+\frac kn\right)\to\int_0^1\ln(1+x)\,dx=\left[(1+x)\ln(1+x)-x\right]_0^1=2\ln2-1 .$$
+ La limite est $e^{2\ln2-1}=\dfrac4e$.
 }
 }

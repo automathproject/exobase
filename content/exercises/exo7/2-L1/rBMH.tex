@@ -2,10 +2,11 @@
 \exo7id{1274}
 \titre{exo7 1274}
 \auteur{legall}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.limites-continuite.c, bcpst1.integration-segment.a}
@@ -19,5 +20,10 @@ Soit $  f :[0,1]\rightarrow { \Rr}  $ une fonction continue telle que
 $  f(0)=0  .$
 Montrer que $$  \displaystyle{\lim _{n\rightarrow \infty } \int _0 ^1 f(t^n)dt=0 }  .$$
 G\'en\'eraliser au cas o\`u $  f(0)  $ est quelconque.
+}
+\reponse{
+ Montrons directement que, pour $f(0)$ quelconque, la limite est $f(0)$. Soit $\varepsilon>0$, $\varepsilon<1$, $\eta>0$ tel que $|f(u)-f(0)|\leq\varepsilon$ pour $0\leq u\leq\eta$, et $M$ un majorant de $|f|$. Pour $t\in[0,1-\varepsilon]$, $t^n\leq(1-\varepsilon)^n\leq\eta$ dès que $n$ est assez grand. Alors
+ $$\left|\int_0^1f(t^n)\,dt-f(0)\right|\leq\int_0^{1-\varepsilon}|f(t^n)-f(0)|\,dt+\int_{1-\varepsilon}^1|f(t^n)-f(0)|\,dt\leq\varepsilon+2M\varepsilon .$$
+ Donc $\displaystyle\lim_{n\to\infty}\int_0^1f(t^n)\,dt=f(0)$, et en particulier $0$ si $f(0)=0$.
 }
 }

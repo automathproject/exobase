@@ -2,10 +2,11 @@
 \exo7id{1276}
 \titre{exo7 1276}
 \auteur{legall}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.derivees-primitives-integrales.d, bcpst1.integration-segment.a, bcpst1.integration-segment.d}
@@ -20,5 +21,11 @@ Montrer que
 $$  \displaystyle{\lim _{n\rightarrow \infty }
 \int _0 ^1 nt^nf(t^n)dt = \int _0 ^1 f(t)dt }  .$$
 (On pourra faire le changement de variable $  u=t^n  $).
+}
+\reponse{
+ Avec $u=t^n$, $du=nt^{n-1}dt$, donc $nt^n\,dt=t\,du=u^{1/n}\,du$ et
+ $$\int_0^1nt^nf(t^n)\,dt=\int_0^1u^{1/n}f(u)\,du .$$
+ Soit $M$ un majorant de $|f|$ sur $[0,1]$. Alors
+ $$\left|\int_0^1f(u)\,du-\int_0^1u^{1/n}f(u)\,du\right|\leq M\int_0^1\left(1-u^{1/n}\right)du=M\left(1-\frac{n}{n+1}\right)=\frac{M}{n+1}\to0 .$$
 }
 }

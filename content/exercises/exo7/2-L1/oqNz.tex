@@ -2,10 +2,11 @@
 \exo7id{4258}
 \titre{exo7 4258}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.convexite.a, mpsi-mp2i.nombres-reels-suites.b, pcsi.nombres-reels-suites.a, ptsi.nombres-reels-suites.a, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.fonctions-reelles-usuelles.a, bcpst1.integration-segment.a}
@@ -19,10 +20,28 @@
 
 On suppose que : $\forall\ x \in I,\ f(x) = \sup(f_i(x))$ existe.
 Montrer que $f$ est convexe.}
+    \reponse{
+     Soient $x,y\in I$ et $\lambda\in[0,1]$. Pour tout $i$,
+     $$f_i(\lambda x+(1-\lambda)y)\leq\lambda f_i(x)+(1-\lambda)f_i(y)\leq\lambda f(x)+(1-\lambda)f(y).$$
+     En prenant la borne supérieure sur $i$, $f(\lambda x+(1-\lambda)y)\leq\lambda f(x)+(1-\lambda)f(y)$.
+    }
     \item \question{Soit $f : I \to {\R}$ minorée. Montrer qu'il existe une plus grande fonction
 convexe minorant $f$. On la note $\tilde f$.}
+    \reponse{
+     Soit $E$ l'ensemble des fonctions convexes $g:I\to\R$ telles que $g\leq f$. Si $m$ est un minorant de $f$, la fonction constante $m$ est dans $E$, donc $E$ n'est pas vide. Pour tout $x$, $\{g(x)\ :\ g\in E\}$ est majoré par $f(x)$. On peut donc poser $\tilde f(x)=\sup_{g\in E}g(x)$. D'après la question 1, $\tilde f$ est convexe. De plus $\tilde f\leq f$, et $\tilde f$ est supérieure à tous les éléments de $E$ : c'est le plus grand élément de $E$.
+    }
     \item \question{Soit $f : {[0,1]} \to {\R^+}$ croissante.
 Montrer que $ \int_{t=0}^1 \tilde f(t)d t \ge \frac 12 \int_{t=0}^1 f(t)d t$
 (commencer par le cas où $f$ est en escalier).}
+    \reponse{
+     $\tilde f$ est convexe et comprise entre $0$ et $f(1)$, donc elle est continue sur $\left]0,1\right[$ et bornée : elle est intégrable.
+
+     \textbf{Cas où $f$ est en escalier.} $f$ est croissante et positive, donc c'est une somme finie $f=\sum_ic_i\chi_i$, avec $c_i\geq0$, où $\chi_i$ vaut $0$ avant $s_i\in[0,1]$ et $1$ après. La valeur de $\chi_i$ en $s_i$ est $0$ ou $1$. Si $s_i<1$, posons $g_i(x)=\max\left(0,\frac{x-s_i}{1-s_i}\right)$. Cette fonction est convexe, inférieure ou égale à $\chi_i$, et
+     $$\int_0^1g_i(x)\,dx=\frac{1-s_i}{2}=\frac12\int_0^1\chi_i(x)\,dx .$$
+     Si $s_i=1$, on prend $g_i=0$. La fonction $g=\sum_ic_ig_i$ est convexe et $g\leq f$, donc $g\leq\tilde f$ et
+     $$\int_0^1\tilde f\geq\int_0^1g=\frac12\sum_ic_i\int_0^1\chi_i=\frac12\int_0^1f .$$
+
+     \textbf{Cas général.} Pour $n\geq1$, soit $\varphi_n$ la fonction en escalier égale à $f\left(\frac kn\right)$ sur $\left[\frac kn,\frac{k+1}{n}\right[$, et $\varphi_n(1)=f\left(\frac{n-1}{n}\right)$. Elle est positive, croissante, et $\varphi_n\leq f$. Donc $\tilde\varphi_n\leq\tilde f$ et $\int_0^1\tilde f\geq\int_0^1\tilde\varphi_n\geq\frac12\int_0^1\varphi_n$. Or $\int_0^1\varphi_n$ est une somme de Riemann de $f$, donc tend vers $\int_0^1f$. On passe à la limite.
+    }
 \end{enumerate}
 }

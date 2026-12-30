@@ -2,10 +2,11 @@
 \exo7id{4233}
 \titre{exo7 4233}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Somme de Riemann}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mp-mpi.fonctions-vectorielles.c}
@@ -17,5 +18,13 @@
 \question{
 Pour $x \in \R,\ x \ne \pm1$, on pose $I =  \int_{t=0}^{2\pi} \ln|x-e^{it}|\,d t$.
 En utilisant les sommes de Riemann, calculer $I$.
+}
+\reponse{
+ La fonction $t\mapsto\ln|x-e^{it}|$ est continue sur $[0,2\pi]$, car $|x|\neq1$. Ses sommes de Riemann sont
+ $$S_n=\frac{2\pi}{n}\sum_{k=0}^{n-1}\ln\left|x-e^{2ik\pi/n}\right|=\frac{2\pi}{n}\ln\left|\prod_{k=0}^{n-1}\left(x-e^{2ik\pi/n}\right)\right|=\frac{2\pi}{n}\ln|x^n-1| .$$
+ \begin{itemize}
+ \item Si $|x|<1$, $\ln|x^n-1|\to0$, donc $I=0$.
+ \item Si $|x|>1$, $\ln|x^n-1|=n\ln|x|+\ln\left|1-x^{-n}\right|$, donc $I=2\pi\ln|x|$.
+ \end{itemize}
 }
 }

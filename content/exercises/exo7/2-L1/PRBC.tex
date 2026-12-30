@@ -2,10 +2,11 @@
 \exo7id{785}
 \titre{exo7 785}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Théorie}
 \cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.limites-continuite.c, bcpst1.integration-segment.a, bcpst1.integration-segment.b}
@@ -20,5 +21,13 @@ qu'un nombre fini de z\'{e}ros sur $[0,1]$, et telle que $f(0)=0, f(1)=1.$
 Montrer que :
 $$\lim\limits_{n\rightarrow \infty }\left| \int_{0}^{1}e^{nt}f(t)dt\right|
 =+\infty . $$
+}
+\reponse{
+ Soit $c$ le plus grand zéro de $f$ (il existe, car $f(0)=0$ et les zéros sont en nombre fini). On a $c<1$, et $f>0$ sur $\left]c,1\right]$ par continuité, car $f(1)=1$. Soit $d=\frac{c+1}{2}$, $m>0$ le minimum de $f$ sur $[d,1]$ et $M$ le maximum de $|f|$. Alors
+ \begin{align*}
+ \int_0^1e^{nt}f(t)\,dt&\geq\int_d^1me^{nt}\,dt-\int_0^cMe^{nt}\,dt\geq\frac mn\left(e^n-e^{nd}\right)-\frac Mne^{nc}\\
+ &=\frac{e^n}{n}\left(m-me^{-n(1-d)}-Me^{-n(1-c)}\right).
+ \end{align*}
+ La parenthèse tend vers $m>0$ et $\frac{e^n}{n}\to+\infty$. Donc l'intégrale tend vers $+\infty$.
 }
 }

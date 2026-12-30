@@ -2,10 +2,11 @@
 \exo7id{2337}
 \titre{exo7 2337}
 \auteur{matexo1}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2002-02-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.limites-continuite.a, bcpst1.integration-segment.a, mp-mpi.integration-intervalle.b, mp-mpi.integration-intervalle.e, bcpst2.integrales-generalisees}
@@ -22,5 +23,12 @@ Montrer que $\varphi (x)$ a
 une limite quand $x$ tend vers $1$ et la calculer. 
 (Indication\,: comparer \`a 
 $\displaystyle \int_x^{x^2} {1/ (t\ln t)}~dt$).
+}
+\reponse{
+ Soit $x\in\left]0,1\right[$. On a $\int_x^{x^2}\frac{dt}{t\ln t}=\left[\ln|\ln t|\right]_x^{x^2}=\ln\frac{2|\ln x|}{|\ln x|}=\ln2$.
+
+ Comme $\frac{1}{\ln t}=t\times\frac{1}{t\ln t}$, avec $x^2\leq t\leq x$ et $\frac{1}{t\ln t}$ de signe constant sur $[x^2,x]$, on obtient
+ $$x^2\ln2\leq\varphi(x)\leq x\ln2 .$$
+ Donc $\varphi(x)\to\ln2$ quand $x\to1$.
 }
 }

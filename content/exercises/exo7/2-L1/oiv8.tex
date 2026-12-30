@@ -2,10 +2,11 @@
 \exo7id{791}
 \titre{exo7 791}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Théorie}
 \cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a, bcpst1.limites-continuite.c, bcpst1.integration-segment.a, bcpst1.integration-segment.b}
@@ -19,5 +20,14 @@ Soit $(a,b)\in {\Rr}^{2}$ ($a<b$), et $f$ continue positive de $[a,b]$
 dans ${\Rr}$. Montrer que
 $$\lim\limits_{n\rightarrow \infty }\left( \int_{a}^{b}f^{n}(t)dt\right) ^{%
 \frac{1}{n}}=\sup\limits_{t\in [a,b]}\left| f(t)\right| . $$
+}
+\reponse{
+ Soit $M=\sup f$ et $u_n=\left(\int_a^bf^n\right)^{1/n}$. Si $M=0$, tout est nul. Supposons $M>0$.
+
+ \textbf{Majoration.} $u_n\leq\left(M^n(b-a)\right)^{1/n}=M(b-a)^{1/n}\to M$.
+
+ \textbf{Minoration.} Soit $\varepsilon\in\left]0,M\right[$. $f$ est continue et atteint $M$, donc il existe un segment $J\subset[a,b]$ de longueur $\delta>0$ sur lequel $f\geq M-\varepsilon$. Alors $u_n\geq\left(\delta(M-\varepsilon)^n\right)^{1/n}=\delta^{1/n}(M-\varepsilon)\to M-\varepsilon$.
+
+ Pour $n$ assez grand, $M-2\varepsilon\leq u_n\leq M+\varepsilon$. Donc $u_n\to M$.
 }
 }

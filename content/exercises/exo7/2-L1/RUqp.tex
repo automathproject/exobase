@@ -2,10 +2,11 @@
 \exo7id{787}
 \titre{exo7 787}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Théorie}
 \cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.limites-continuite.c, bcpst1.integration-segment.a, bcpst1.integration-segment.b}
@@ -18,5 +19,16 @@
 Soit $f$ continue sur $[0,\pi ]$ telle que $\int_{0}^{\pi }f(u)\cos
 (u)du=\int_{0}^{\pi }f(u)\sin (u)du=0,$ montrer que $f$ s'annulle au moins
 deux fois sur $]0,\pi [.$
+}
+\reponse{
+ Si $f=0$, c'est évident. Supposons $f\neq0$.
+
+ \textbf{$f$ change de signe au moins une fois sur} $\left]0,\pi\right[$. Sinon $f(u)\sin u$ serait continue, de signe constant et d'intégrale nulle, donc nulle, et $f$ aussi.
+
+ \textbf{Elle change de signe au moins deux fois.} Sinon, soit $c\in\left]0,\pi\right[$ le seul point où $f$ change de signe. Sur $[0,\pi]$, $u-c\in\left]-\pi,\pi\right[$, donc $\sin(u-c)$ change de signe seulement en $c$. Alors $f(u)\sin(u-c)$ garde un signe constant. Or
+ $$\int_0^\pi f(u)\sin(u-c)\,du=\cos c\int_0^\pi f(u)\sin u\,du-\sin c\int_0^\pi f(u)\cos u\,du=0,$$
+ donc cette fonction est nulle, et $f=0$ : c'est absurde.
+
+ Par continuité, $f$ s'annule en chacun de ces deux points.
 }
 }

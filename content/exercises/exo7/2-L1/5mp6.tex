@@ -2,10 +2,11 @@
 \exo7id{815}
 \titre{exo7 815}
 \auteur{bodin}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégration par parties}
 \cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, bcpst1.derivees-primitives-integrales.d}
@@ -22,5 +23,14 @@ $$
 \int x \text{Arctan}\,x dx \quad ; \quad
 \int (x^2+x+1)e^x dx.
 $$
+}
+\reponse{
+ À une constante additive près :
+ \begin{itemize}
+ \item $\displaystyle\int e^x\cos x\,dx=\mathrm{Re}\left(\frac{e^{(1+i)x}}{1+i}\right)=\frac{e^x(\cos x+\sin x)}{2}$ (ou deux intégrations par parties).
+ \item Pour $n\neq1$, en intégrant $x^{-n}$, $\displaystyle\int\frac{\ln x}{x^n}\,dx=\frac{x^{1-n}\ln x}{1-n}-\frac{x^{1-n}}{(1-n)^2}$. Pour $n=1$, $\displaystyle\int\frac{\ln x}{x}\,dx=\frac{(\ln x)^2}{2}$.
+ \item En prenant $\frac{x^2+1}{2}$ pour primitive de $x$, $\displaystyle\int x\Arctan x\,dx=\frac{(x^2+1)\Arctan x-x}{2}$.
+ \item $\displaystyle\int(x^2+x+1)e^x\,dx=(x^2-x+2)e^x$, par deux intégrations par parties (ou en cherchant une primitive de la forme $P(x)e^x$, avec $P+P'=x^2+x+1$).
+ \end{itemize}
 }
 }

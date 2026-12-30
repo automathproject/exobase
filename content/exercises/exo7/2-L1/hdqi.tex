@@ -2,10 +2,11 @@
 \exo7id{4274}
 \titre{exo7 4274}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mp-mpi.integration-intervalle.e, bcpst2.integrales-generalisees}
@@ -18,5 +19,13 @@
 Soit $(a_k)$ une suite de réels telle que $\sum_{k=0}^n a_k = 0$.
 \'Etudier la convergence de
 $ \int_{t=0}^{+\infty} \sum_{k=0}^n a_k\cos(a_kt)\frac{d t}t$.
+}
+\reponse{
+ \textbf{En} $0$. Comme $\sum_ka_k=0$,
+ $$\sum_ka_k\cos(a_kt)=\sum_ka_k\left(\cos(a_kt)-1\right)=O(t^2).$$ L'intégrande tend vers $0$ : il n'y a pas de problème de convergence.
+
+ \textbf{En} $+\infty$. Les termes où $a_k=0$ sont nuls. Pour $a_k\neq0$, par parties,
+ $$\int_1^x\frac{a_k\cos(a_kt)}{t}\,dt=\left[\frac{\sin(a_kt)}{t}\right]_1^x+\int_1^x\frac{\sin(a_kt)}{t^2}\,dt,$$
+ qui a une limite finie quand $x\to+\infty$. La somme est finie, donc l'intégrale \textbf{converge}.
 }
 }

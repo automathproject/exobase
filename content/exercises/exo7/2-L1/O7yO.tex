@@ -2,10 +2,11 @@
 \exo7id{834}
 \titre{exo7 834}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Primitives diverses}
 \cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, mpsi-mp2i.polynomes-fractions-rationnelles.h, bcpst1.derivees-primitives-integrales.c, bcpst1.derivees-primitives-integrales.d, bcpst1.fonctions-reelles-usuelles.a}
@@ -22,5 +23,22 @@ $$ (x^2 + 2x + 2) \cos (2x)$$
 $$ x^2 \cos x \text{ et } x^2 \sin x \text{ en utilisant les complexes}$$
 $$\frac 1 { (x^2-1)^3} \text{ et } \frac 1{ (x^2-1)^2}$$
 $$ \frac {\sqrt{1 + x}} {x \sqrt{1-x}}$$
+}
+\reponse{
+ \begin{enumerate}
+ \item Sur $\R$. Deux intégrations par parties donnent $\displaystyle\int\ch x\sin2x\,dx=\frac{\sh x\sin2x-2\ch x\cos2x}{5}$.
+ \item Sur $\left]-\frac\pi2+k\pi,\frac\pi2+k\pi\right[$, $\cos x$ est du signe de $(-1)^k$ et la fonction vaut $\frac{|\cos x|}{\sqrt{2-\sin^2x}}$. Une primitive est $\displaystyle(-1)^k\Arcsin\frac{\sin x}{\sqrt2}$.
+ \item Sur $\R$. Par deux intégrations par parties, $\displaystyle\int(x^2+2x+2)\cos2x\,dx=\frac{2x^2+4x+3}{4}\sin2x+\frac{x+1}{2}\cos2x$.
+ \item Sur $\R$. Une primitive de $x^2e^{ix}$ est $(-ix^2+2x+2i)e^{ix}$. En prenant les parties réelle et imaginaire,
+ $$\int x^2\cos x\,dx=(x^2-2)\sin x+2x\cos x,\qquad\int x^2\sin x\,dx=(2-x^2)\cos x+2x\sin x .$$
+ \item Sur $\left]-\infty,-1\right[$, $\left]-1,1\right[$ ou $\left]1,+\infty\right[$. On dérive $\frac{x}{x^2-1}$, puis $\frac{x}{(x^2-1)^2}$ :
+ $$\left(\frac{x}{x^2-1}\right)'=-\frac{1}{x^2-1}-\frac{2}{(x^2-1)^2},\qquad\left(\frac{x}{(x^2-1)^2}\right)'=-\frac{3}{(x^2-1)^2}-\frac{4}{(x^2-1)^3}.$$
+ On en déduit
+ \begin{align*}
+ \int\frac{dx}{(x^2-1)^2}&=-\frac{x}{2(x^2-1)}-\frac14\ln\left|\frac{x-1}{x+1}\right|,\\
+ \int\frac{dx}{(x^2-1)^3}&=-\frac{x}{4(x^2-1)^2}+\frac{3x}{8(x^2-1)}+\frac{3}{16}\ln\left|\frac{x-1}{x+1}\right|.
+ \end{align*}
+ \item Sur $\left]-1,0\right[$ ou $\left]0,1\right[$, $\frac{\sqrt{1+x}}{x\sqrt{1-x}}=\frac{1+x}{x\sqrt{1-x^2}}=\frac{1}{\sqrt{1-x^2}}+\frac{1}{x\sqrt{1-x^2}}$. Une primitive est $\displaystyle\Arcsin x-\ln\frac{1+\sqrt{1-x^2}}{|x|}$.
+ \end{enumerate}
 }
 }

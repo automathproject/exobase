@@ -2,10 +2,11 @@
 \exo7id{2333}
 \titre{exo7 2333}
 \auteur{matexo1}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2002-02-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.derivees-primitives-integrales.d, bcpst1.integration-segment.a, bcpst2.integrales-generalisees}
@@ -19,5 +20,13 @@ Soit $n \ge 0$ un entier. Montrer que l'int\'egrale
 $$I_n = \int_0^\infty t^n \exp(-t^2) dt$$
 est convergente. La calculer en fonction de $n$, sachant que $I_0
 = \sqrt{\pi}/2$.
+}
+\reponse{
+ \textbf{Convergence.} L'intégrande est continu sur $\left[0,+\infty\right[$ et négligeable devant $\frac{1}{t^2}$ en $+\infty$.
+
+ \textbf{Récurrence.} Pour $n\geq2$, par parties, avec $t^ne^{-t^2}=\frac{t^{n-1}}{2}\times2te^{-t^2}$,
+ $$I_n=\left[-\frac{t^{n-1}}{2}e^{-t^2}\right]_0^{+\infty}+\frac{n-1}{2}\int_0^{+\infty}t^{n-2}e^{-t^2}\,dt=\frac{n-1}{2}I_{n-2}.$$
+ Avec $I_0=\frac{\sqrt\pi}{2}$ et $I_1=\frac12$, on obtient
+ $$I_{2p}=\frac{1\cdot3\cdots(2p-1)}{2^p}\,\frac{\sqrt\pi}{2}=\frac{(2p)!}{4^p\,p!}\,\frac{\sqrt\pi}{2},\qquad I_{2p+1}=\frac{p!}{2}.$$
 }
 }

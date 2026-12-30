@@ -2,10 +2,11 @@
 \exo7id{799}
 \titre{exo7 799}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Théorie}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d, bcpst1.limites-continuite.c, bcpst1.integration-segment.c, mp-mpi.fonctions-vectorielles.c}
@@ -23,8 +24,26 @@ assertions suivantes\footnote%
 }
 \begin{enumerate}
     \item \question{$\varphi$ a une primitive sur $[a,b]$.}
+    \reponse{
+     L'assertion 1 n'implique aucune des trois autres.
+
+     \textbf{Contre-exemple pour 3 et 4.} Soit $F(x)=x^2\sin\frac1x$ et $F(0)=0$. $F$ est dérivable sur $\Rr$, et sa dérivée $\varphi(x)=2x\sin\frac1x-\cos\frac1x$, $\varphi(0)=0$, est bornée sur tout segment. Elle a donc une primitive, mais elle n'est pas continue en $0$, donc pas dérivable non plus.
+
+     \textbf{Pour 2}, c'est l'implication difficile que l'énoncé demande d'admettre : il existe des dérivées bornées qui ne sont pas intégrables au sens de Riemann (exemple de Volterra).
+    }
     \item \question{$\varphi$ est intégrable sur $[a,b]$.}
+    \reponse{
+     L'assertion 2 n'implique aucune des trois autres. Soit $\varphi$ une fonction en escalier qui vaut $0$ sur $\left[a,c\right[$ et $1$ sur $\left[c,b\right]$, avec $a<c<b$. Elle est intégrable, mais ni continue ni dérivable. Elle n'a pas de primitive : une dérivée vérifie la propriété des valeurs intermédiaires (théorème de Darboux), alors que $\varphi$ ne prend que les valeurs $0$ et $1$.
+    }
     \item \question{$\varphi$ est continue sur $[a,b]$.}
+    \reponse{
+     L'assertion 3 implique 1 et 2 : une fonction continue sur $[a,b]$ est intégrable, et $x\mapsto\int_a^x\varphi(t)\,dt$ en est une primitive. Elle n'implique pas 4 : $x\mapsto|x-c|$, avec $a<c<b$, est continue mais pas dérivable en $c$.
+    }
     \item \question{$\varphi$ est dérivable sur $[a,b]$.}
+    \reponse{
+     L'assertion 4 implique 3, car une fonction dérivable est continue, donc aussi 1 et 2.
+
+     \textbf{Bilan} : $4\Rightarrow3$, $3\Rightarrow1$ et $3\Rightarrow2$. Aucune autre implication n'est vraie, à part celles qu'on en déduit.
+    }
 \end{enumerate}
 }

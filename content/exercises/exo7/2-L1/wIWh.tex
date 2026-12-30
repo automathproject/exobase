@@ -2,10 +2,11 @@
 \exo7id{842}
 \titre{exo7 842}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Somme de Riemann}
 \cpge{mpsi-mp2i.integration.d, pcsi.integration.c, ptsi.integration.c, mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, bcpst1.integration-segment.a, bcpst1.limites-continuite.a, bcpst1.limites-continuite.c}
@@ -20,5 +21,8 @@ Calculer :
 $$\lim\limits_{n\rightarrow \infty }\frac{1}{n}\sum\limits_{k=0}^{n-1}f\left(\frac{k}
 {n}\right)
 g\left(\frac{k+1}{n}\right). $$
+}
+\reponse{
+ On compare à la somme de Riemann $R_n=\frac1n\sum_{k=0}^{n-1}f\left(\frac kn\right)g\left(\frac kn\right)$, qui tend vers $\int_0^1fg$. Soit $M$ un majorant de $|f|$ et $\varepsilon>0$. $g$ est uniformément continue sur $[0,1]$, donc, pour $n$ assez grand, $\left|g\left(\frac{k+1}{n}\right)-g\left(\frac kn\right)\right|\leq\varepsilon$ pour tout $k$. L'écart entre la somme de l'énoncé et $R_n$ est alors majoré par $M\varepsilon$. La limite est $\displaystyle\int_0^1f(t)g(t)\,dt$.
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{1282}
 \titre{exo7 1282}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.developpements-limites.b, mp-mpi.integration-intervalle.b, bcpst2.integrales-generalisees}
@@ -19,5 +20,16 @@
 $$f:{\Rr}\rightarrow {\Rr} $$
 $$x\mapsto \int_{1}^{x}\frac{e^{t}}{t}dt. $$
 Donner un \'{e}quivalent de $f$ en 0 et en $+\infty $.
+}
+\reponse{
+ \textbf{Domaine.} $\frac{e^t}{t}$ n'est pas intégrable en $0$, donc $f$ est définie sur $\left]0,+\infty\right[$ seulement.
+
+ \textbf{Variations.} $f'(x)=\frac{e^x}{x}>0$ : $f$ est strictement croissante, et $f(1)=0$. $f''(x)=\frac{e^x(x-1)}{x^2}$ : $f$ est concave sur $\left]0,1\right]$ et convexe sur $\left[1,+\infty\right[$, avec un point d'inflexion en $1$ où la tangente a pour pente $e$.
+
+ \textbf{En} $0$. $f(x)=\ln x+\int_1^x\frac{e^t-1}{t}\,dt$. La fonction $\frac{e^t-1}{t}$ se prolonge par continuité en $0$, donc la dernière intégrale a une limite finie. Ainsi $f(x)\sim\ln x$ et $f(x)\to-\infty$.
+
+ \textbf{En} $+\infty$. Par parties, $f(x)=\frac{e^x}{x}-e+\int_1^x\frac{e^t}{t^2}\,dt$. En coupant en $\frac x2$, pour $x\geq2$,
+ $$0\leq\int_1^x\frac{e^t}{t^2}\,dt\leq e^{x/2}+\frac{4}{x^2}e^x=o\left(\frac{e^x}{x}\right).$$
+ Donc $f(x)\sim\dfrac{e^x}{x}$ et $f(x)\to+\infty$ : la courbe a une branche parabolique de direction $(Oy)$.
 }
 }

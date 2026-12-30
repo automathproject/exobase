@@ -2,10 +2,11 @@
 \exo7id{844}
 \titre{exo7 844}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Somme de Riemann}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.procedes-sommatoires-discrets.a, pcsi.series-numeriques.a, ptsi.series-numeriques.a, bcpst1.suites-reelles, bcpst1.integration-segment.a}
@@ -20,8 +21,21 @@ Calculer les limites suivantes~:
 \begin{enumerate}
     \item \question{$\displaystyle\lim_{n\to\infty}
     \frac{1+\sqrt2+\sqrt3+\cdots+\sqrt n}{n\sqrt n}$.}
+    \reponse{
+     C'est une somme de Riemann de la fonction continue $x\mapsto\sqrt x$ sur $[0,1]$ :
+     $$\frac{1}{n\sqrt n}\sum_{k=1}^{n}\sqrt k=\frac1n\sum_{k=1}^{n}\sqrt{\frac kn}\to\int_0^1\sqrt x\,dx=\frac23 .$$
+    }
     \item \question{$\displaystyle\lim_{n\to\infty}\sum_{p=1}^n\frac{n}{n^2+p^2}$.}
+    \reponse{
+     $$\sum_{p=1}^{n}\frac{n}{n^2+p^2}=\frac1n\sum_{p=1}^{n}\frac{1}{1+\left(\frac pn\right)^2}\to\int_0^1\frac{dx}{1+x^2}=\frac\pi4 .$$
+    }
     \item \question{$\displaystyle\lim_{n\to\infty}\frac{1}{n}\sum_{p=1}^n
 \ln\frac{(3n+6p-4)(n+2p)^2}{3n^3}$.}
+    \reponse{
+     On divise chaque facteur par $n$ (et le premier par $3$) : le terme général est
+     $$\ln\left(1+\frac{2p}{n}-\frac{4}{3n}\right)+2\ln\left(1+\frac{2p}{n}\right).$$
+     Pour $p\geq1$, $1+\frac{2p}{n}-\frac{4}{3n}\geq1$, donc, d'après l'inégalité des accroissements finis, remplacer le premier logarithme par $\ln\left(1+\frac{2p}{n}\right)$ entraîne une erreur inférieure à $\frac{4}{3n}$. La moyenne de ces erreurs tend vers $0$. La limite est donc
+     $$3\int_0^1\ln(1+2x)\,dx=3\left[\frac{(1+2x)\ln(1+2x)}{2}-x\right]_0^1=\frac92\ln3-3 .$$
+    }
 \end{enumerate}
 }

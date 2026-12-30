@@ -2,10 +2,11 @@
 \exo7id{1296}
 \titre{exo7 1296}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst2.integrales-generalisees}
@@ -19,5 +20,18 @@ Nature de :
 $$\int_{0}^{\infty }\sin t\sin \frac{1}{t}dt,\ \int_{0}^{\infty }\frac{e^{\sin t}}{t}dt,\
 \int_{2}^{\infty }\frac{\sin t}{\sqrt{t}+\sin t}dt,\ \int_{0}^{1}\cos \ln t dt,\int_{0}^{\infty }
 \cos \exp t dt. $$
+}
+\reponse{
+ \textbf{Première intégrale.} L'intégrande est borné sur $\left]0,1\right]$. En $+\infty$, $\sin\frac1t=\frac1t+O\left(\frac{1}{t^3}\right)$, donc $\sin t\sin\frac1t=\frac{\sin t}{t}+O\left(\frac{1}{t^3}\right)$. Les deux termes ont une intégrale convergente sur $\left[1,+\infty\right[$ (par parties pour le premier). L'intégrale \textbf{converge}.
+
+ \textbf{Deuxième intégrale.} $\frac{e^{\sin t}}{t}\geq\frac{1}{et}$ : elle \textbf{diverge} (en $0$ et en $+\infty$).
+
+ \textbf{Troisième intégrale.} En $+\infty$,
+ $$\frac{\sin t}{\sqrt t+\sin t}=\frac{\sin t}{\sqrt t}\left(1-\frac{\sin t}{\sqrt t}+O\left(\frac1t\right)\right)=\frac{\sin t}{\sqrt t}-\frac{1}{2t}+\frac{\cos2t}{2t}+O\left(\frac{1}{t^{3/2}}\right).$$
+ Les intégrales de $\frac{\sin t}{\sqrt t}$, de $\frac{\cos2t}{2t}$ et du reste convergent, mais celle de $\frac{1}{2t}$ diverge. L'intégrale \textbf{diverge}. (On a pourtant $\frac{\sin t}{\sqrt t+\sin t}\sim\frac{\sin t}{\sqrt t}$ : le critère des équivalents ne s'applique pas aux fonctions de signe variable.)
+
+ \textbf{Quatrième intégrale.} L'intégrande est continu et borné sur $\left]0,1\right]$ : elle \textbf{converge}.
+
+ \textbf{Cinquième intégrale.} Avec $u=e^t$, on obtient $\int_1^{+\infty}\frac{\cos u}{u}\,du$, qui \textbf{converge} (par parties).
 }
 }

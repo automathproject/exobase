@@ -2,10 +2,11 @@
 \exo7id{4250}
 \titre{exo7 4250}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d, bcpst1.integration-segment.a, mp-mpi.fonctions-vectorielles.e}
@@ -23,7 +24,19 @@ $g(0) = \frac {f^{(n)}(0)}{n!}$.
 }
 \begin{enumerate}
     \item \question{\'Ecrire $g(x)$ sous forme d'une intégrale.}
+    \reponse{
+     On suppose $n\geq1$. La formule de Taylor avec reste intégral à l'ordre $n-1$ en $0$ donne, puisque les premières dérivées sont nulles, $f(x)=\int_0^x\frac{(x-t)^{n-1}}{(n-1)!}f^{(n)}(t)\,dt$. Avec $t=ux$,
+     $$g(x)=\frac{f(x)}{x^n}=\frac{1}{(n-1)!}\int_0^1(1-u)^{n-1}f^{(n)}(ux)\,du .$$
+     Pour $x=0$, le second membre vaut $\frac{f^{(n)}(0)}{(n-1)!}\times\frac1n=\frac{f^{(n)}(0)}{n!}=g(0)$. La formule est donc vraie pour tout $x\in\R$.
+    }
     \item \question{En déduire que $g$ est de classe $\mathcal{C}^p$ et
     $|g^{(p)}(x)| \le \frac {p!}{(p+n)!}{\sup\{|f^{(n+p)}(tx)| \text{ tel que } 0 \le t \le 1 \}}$.}
+    \reponse{
+     La fonction $(x,u)\mapsto(1-u)^{n-1}f^{(n)}(ux)$ a des dérivées partielles par rapport à $x$ continues jusqu'à l'ordre $p$, et on intègre sur un segment. On peut donc dériver $p$ fois sous le signe intégral : $g$ est de classe $\mathcal{C}^p$ et
+     $$g^{(p)}(x)=\frac{1}{(n-1)!}\int_0^1(1-u)^{n-1}u^pf^{(n+p)}(ux)\,du .$$
+     En notant $S$ la borne supérieure de l'énoncé,
+     $$|g^{(p)}(x)|\leq\frac{S}{(n-1)!}\int_0^1(1-u)^{n-1}u^p\,du .$$
+     Par $p$ intégrations par parties, $\int_0^1(1-u)^{n-1}u^p\,du=\frac{(n-1)!\,p!}{(n+p)!}$, d'où $|g^{(p)}(x)|\leq\frac{p!}{(p+n)!}S$.
+    }
 \end{enumerate}
 }

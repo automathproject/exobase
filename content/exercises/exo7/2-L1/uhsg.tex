@@ -2,10 +2,11 @@
 \exo7id{1292}
 \titre{exo7 1292}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.integration-segment.b, mp-mpi.integration-intervalle.b, bcpst2.integrales-generalisees}
@@ -19,5 +20,10 @@ Soit $f:[1,\infty [\rightarrow {\Rr}^{+} $ continue telle que
 $$\int_{1}^{\infty }f(t)dt $$ converge.
 Montrer que
 $$\lim\limits_{x\rightarrow \infty }\frac{1}{x}\int_{1}^{x}tf(t)dt=0. $$
+}
+\reponse{
+ Soit $\varepsilon>0$ et $A\geq1$ tel que $\int_A^{+\infty}f\leq\varepsilon$. Pour $x\geq A$, comme $f\geq0$,
+ $$0\leq\frac1x\int_1^xtf(t)\,dt\leq\frac Ax\int_1^Af(t)\,dt+\int_A^x\frac txf(t)\,dt\leq\frac Ax\int_1^Af(t)\,dt+\varepsilon .$$
+ Le premier terme tend vers $0$ quand $x\to+\infty$, donc le majorant est inférieur à $2\varepsilon$ pour $x$ assez grand. La limite est $0$.
 }
 }

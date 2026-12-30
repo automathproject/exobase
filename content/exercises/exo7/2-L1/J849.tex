@@ -2,10 +2,11 @@
 \exo7id{2328}
 \titre{exo7 2328}
 \auteur{matexo1}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2002-02-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.derivees-primitives-integrales.d, bcpst1.limites-continuite.a, bcpst1.integration-segment.a}
@@ -20,9 +21,25 @@ Soient $a \neq 0$ un r\'eel, et $y>x>0$.
 \begin{enumerate}
     \item \question{Calculer la valeur de 
 $$ I(x,y) = \int_x^y{ \ln \left( 1+ {a^2 \over x^2} \right) dt}. $$}
+    \reponse{
+     \textbf{Remarque.} Il faut lire $\ln\left(1+\frac{a^2}{t^2}\right)$ dans l'intégrale : avec $x$ au dénominateur, l'intégrande serait constant, et la limite de la question 2 serait infinie.
+
+     Par parties, la dérivée de $\ln\left(1+\frac{a^2}{t^2}\right)$ étant $\frac{-2a^2}{t(t^2+a^2)}$,
+     \begin{align*}
+     I(x,y)&=\left[t\ln\left(1+\frac{a^2}{t^2}\right)\right]_x^y+\int_x^y\frac{2a^2}{t^2+a^2}\,dt\\
+     &=y\ln\left(1+\frac{a^2}{y^2}\right)-x\ln\left(1+\frac{a^2}{x^2}\right)+2a\left(\Arctan\frac ya-\Arctan\frac xa\right).
+     \end{align*}
+    }
     \item \question{Montrer que $I(x,y)$ a une limite $I_0(y)$ quand $x$ tend
 vers z\'ero et la calculer.}
+    \reponse{
+     Quand $x\to0^+$, $x\ln\left(1+\frac{a^2}{x^2}\right)=x\ln(x^2+a^2)-2x\ln x\to0$ et $\Arctan\frac xa\to0$. Donc
+     $$I_0(y)=y\ln\left(1+\frac{a^2}{y^2}\right)+2a\Arctan\frac ya .$$
+    }
     \item \question{Montrer que $I_0(y)$ a une limite quand $y$ tend vers
 $+\infty$ et la calculer.}
+    \reponse{
+     Quand $y\to+\infty$, $0\leq y\ln\left(1+\frac{a^2}{y^2}\right)\leq\frac{a^2}{y}\to0$ et $a\Arctan\frac ya\to\frac{\pi|a|}{2}$. Donc $I_0(y)\to\pi|a|$.
+    }
 \end{enumerate}
 }

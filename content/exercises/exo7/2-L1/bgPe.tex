@@ -2,10 +2,11 @@
 \exo7id{4243}
 \titre{exo7 4243}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Longueur, aire, volume}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.integration.f, pcsi.integration.f, ptsi.integration.f, bcpst1.derivees-primitives-integrales.d, bcpst1.integration-segment.a, bcpst1.integration-segment.d, mp-mpi.fonctions-vectorielles.e}
@@ -20,9 +21,21 @@ Soit $f : {[a,b]} \to \R$ de classe $\mathcal{C}^2$.
 \begin{enumerate}
     \item \question{Montrer que $ \int_{t=a}^b f(t)\,d t = (b-a)\frac {f(a)+f(b)}2
                     +  \int_{t=a}^b \frac {(t-a)(t-b)}2f''(t)\,d t$.}
+    \reponse{
+     Soit $p(t)=\frac{(t-a)(t-b)}{2}$, donc $p(a)=p(b)=0$, $p'(t)=t-\frac{a+b}{2}$ et $p''=1$. Deux intégrations par parties donnent
+     \begin{align*}
+     \int_a^bp(t)f''(t)\,dt&=-\int_a^bp'(t)f'(t)\,dt=-\left[p'(t)f(t)\right]_a^b+\int_a^bf(t)\,dt\\
+     &=-(b-a)\frac{f(a)+f(b)}{2}+\int_a^bf(t)\,dt .
+     \end{align*}
+    }
     \item \question{Application : Soit $f : {[a,b]} \to \R$, $I =  \int_{t=a}^b f(t)\,d t$,
     et $I_n$ la valeur approchée de $I$ obtenue par la méthode des trapèzes
     avec $n$ intervalles.
     Démontrer que $|I-I_n| \le \frac {\sup|f''| (b-a)^3}{12n^2}$.}
+    \reponse{
+     Soit $h=\frac{b-a}{n}$ et $a_k=a+kh$. D'après la question 1, l'erreur commise sur $[a_k,a_{k+1}]$ est $\int_{a_k}^{a_{k+1}}\frac{(t-a_k)(t-a_{k+1})}{2}f''(t)\,dt$, dont la valeur absolue est majorée par
+     $$\sup|f''|\int_{a_k}^{a_{k+1}}\frac{(t-a_k)(a_{k+1}-t)}{2}\,dt=\sup|f''|\,\frac{h^3}{12}.$$
+     En sommant sur les $n$ intervalles, $|I-I_n|\leq\frac{nh^3}{12}\sup|f''|=\frac{\sup|f''|(b-a)^3}{12n^2}$.
+    }
 \end{enumerate}
 }

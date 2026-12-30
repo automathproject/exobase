@@ -2,10 +2,11 @@
 \exo7id{841}
 \titre{exo7 841}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Somme de Riemann}
 \cpge{mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.procedes-sommatoires-discrets.a, pcsi.series-numeriques.a, ptsi.series-numeriques.a, mpsi-mp2i.procedes-sommatoires-discrets.b, pcsi.series-numeriques.b, ptsi.series-numeriques.b, bcpst1.methodes-calcul, bcpst1.suites-reelles, bcpst1.integration-segment.a, mp-mpi.series-numeriques-vectorielles.a, pt.series-numeriques.b, bcpst2.series-reelles}
@@ -31,5 +32,24 @@ $$\forall n\in \Nn^{*},\text{ }u_{n}=\sum\limits_{k=1}^{n}\frac{n}{n{{}^{2}}
 Calculer :
 $$\ell=\lim\limits_{n\rightarrow \infty }u_{n} $$
 et donner un \'{e}quivalent de $u_{n}-\ell.$
+}
+\reponse{
+ \textbf{Produit.} Son logarithme est une somme de Riemann :
+ $$\frac1n\sum_{k=1}^{n}\ln\left(1+\frac{k^2}{n^2}\right)\to\int_0^1\ln(1+x^2)\,dx=\left[x\ln(1+x^2)-2x+2\Arctan x\right]_0^1=\ln2-2+\frac\pi2 .$$
+ La limite est $2e^{\frac\pi2-2}$.
+
+ \textbf{Deuxième limite.} Le terme est $\frac1n\sum_{k=1}^{n}g\left(\frac kn\right)$ avec $g(x)=\frac{e^{-1/x}}{x^2}$, prolongée par $g(0)=0$, continue sur $[0,1]$. La limite est $\int_0^1g=\left[e^{-1/x}\right]_0^1=\frac1e$.
+
+ \textbf{Troisième limite.} $\sum_{k=1}^{n}(n+k)=n^2+\frac{n(n+1)}{2}$, et $n^2\leq n^2+k\leq n^2+n$. La somme est donc comprise entre $\frac{n^2+\frac{n(n+1)}{2}}{n^2+n}$ et $\frac{n^2+\frac{n(n+1)}{2}}{n^2}$. La limite est $\frac32$.
+
+ \textbf{Quatrième limite.} Avec $g(x)=\frac{1}{\sqrt{1-x^2}}$, croissante sur $\left[0,1\right[$, on compare à des intégrales :
+ $$\int_0^{1-\frac1n}g(x)\,dx\leq\frac1n\sum_{k=1}^{n-1}g\left(\frac kn\right)\leq\int_{\frac1n}^1g(x)\,dx .$$
+ Les deux membres extrêmes tendent vers $\int_0^1g=\frac\pi2$, qui est la limite.
+
+ \textbf{Suite} $(u_n)$. Avec $f(x)=\frac{1}{1+x^2}$, $u_n=\frac1n\sum_{k=1}^{n}f\left(\frac kn\right)\to\ell=\frac\pi4$. De plus
+ $$u_n-\ell=\sum_{k=1}^{n}\int_{\frac{k-1}{n}}^{\frac kn}\left(f\left(\frac kn\right)-f(t)\right)dt .$$
+ D'après l'inégalité de Taylor-Lagrange, $f\left(\frac kn\right)-f(t)=\left(\frac kn-t\right)f'\left(\frac kn\right)+O\left(\frac{1}{n^2}\right)$, uniformément. Donc
+ $$u_n-\ell=\frac{1}{2n^2}\sum_{k=1}^{n}f'\left(\frac kn\right)+O\left(\frac{1}{n^2}\right)=\frac{1}{2n}\left(\int_0^1f'(x)\,dx+o(1)\right).$$
+ Comme $\int_0^1f'=f(1)-f(0)=-\frac12$, $u_n-\ell\sim-\dfrac{1}{4n}$.
 }
 }

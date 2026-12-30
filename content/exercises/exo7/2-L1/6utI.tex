@@ -2,6 +2,7 @@
 \exo7id{4222}
 \titre{exo7 4222}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
@@ -20,7 +21,13 @@ Soient ${f,g} : {[a,b]} \to \R$ continues, $f$ positive.
 \begin{enumerate}
     \item \question{Démontrer qu'il existe $c \in {[a,b]}$ tel que
     $ \int_{t=a}^b f(t)g(t)\,d t = g(c) \int_{t=a}^b f(t)\,d t$.}
+    \reponse{
+     Posons $I=\int_a^bf$. Si $I=0$, comme $f$ est continue et positive, $f=0$ et tout $c$ convient. Sinon $I>0$. Soient $m$ et $M$ le minimum et le maximum de $g$. De $mf\leq fg\leq Mf$ on tire $m\leq\frac1I\int_a^bf(t)g(t)\,dt\leq M$. D'après le théorème des valeurs intermédiaires, il existe $c\in[a,b]$ tel que $g(c)=\frac1I\int_a^bfg$.
+    }
     \item \question{Si $f$ ne s'annule pas, montrer que $c \in {]a,b[}$.}
+    \reponse{
+     Ici $f>0$. Posons $\mu=\frac{\int_a^bfg}{\int_a^bf}$, de sorte que $\int_a^bf(t)\left(g(t)-\mu\right)dt=0$. Si $g-\mu$ ne s'annulait pas sur $\left]a,b\right[$, elle y garderait un signe constant strict, par continuité, et $f(g-\mu)$ aussi. L'intégrale serait non nulle : c'est absurde. Il existe donc $c\in\left]a,b\right[$ tel que $g(c)=\mu$.
+    }
     \item \question{Application : Soit $f$ continue au voisinage de $0$. Déterminer
     $\lim_{x\to 0}\frac1{x^2} \int_{t=0}^x tf(t)\,d t$.}
 \reponse{

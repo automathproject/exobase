@@ -2,10 +2,11 @@
 \exo7id{4282}
 \titre{exo7 4282}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d, bcpst1.integration-segment.a, bcpst1.integration-segment.b, mp-mpi.integration-intervalle.b, mp-mpi.integration-intervalle.e, bcpst2.integrales-generalisees}
@@ -19,5 +20,12 @@ Soit $f:\R \to \R$ continue, périodique de période $T > 0$.
 On note $m = \frac1T \int_{t=0}^T f(t)\,d t$. Montrer que
 $ \int_{t=T}^{+\infty} \frac{f(t)}t\,d t$ converge si et seulement
 si $m=0$.
+}
+\reponse{
+ Posons $g=f-m$ et $G(x)=\int_T^xg(t)\,dt$. Comme $\int_0^Tg=0$ et que $g$ est périodique de période $T$, $G(x+T)-G(x)=\int_x^{x+T}g=0$ : $G$ est continue et périodique, donc bornée. En intégrant par parties,
+ $$\int_T^x\frac{g(t)}{t}\,dt=\frac{G(x)}{x}+\int_T^x\frac{G(t)}{t^2}\,dt,$$
+ qui a une limite finie quand $x\to+\infty$. Donc $\int_T^{+\infty}\frac{g(t)}{t}\,dt$ converge toujours.
+
+ Comme $\frac{f(t)}{t}=\frac{g(t)}{t}+\frac mt$, $\int_T^{+\infty}\frac{f(t)}{t}\,dt$ converge si et seulement si $\int_T^{+\infty}\frac mt\,dt$ converge, c'est-à-dire si $m=0$.
 }
 }

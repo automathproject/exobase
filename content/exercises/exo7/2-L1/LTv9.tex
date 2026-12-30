@@ -2,6 +2,7 @@
 \exo7id{4301}
 \titre{exo7 4301}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
@@ -19,12 +20,21 @@ On pose $f(x) =  \int_{t=x}^{+\infty} \frac{e^{-t}}t \,d t$.
 }
 \begin{enumerate}
     \item \question{Chercher $\lim_{x\to{+\infty}} f(x)$.}
+    \reponse{
+Pour $t\geq x>0$, $0\leq\frac{e^{-t}}{t}\leq\frac{e^{-t}}{x}$, donc l'intégrale converge et $0\leq f(x)\leq\frac{e^{-x}}{x}$. La limite est $0$.
+    }
     \item \question{A l'aide d'une intégration par parties, donner un équivalent de $f(x)$
       pour $x\to{+\infty}$.}
+    \reponse{
+Par parties, $f(x)=\left[-\frac{e^{-t}}{t}\right]_x^{+\infty}-\int_x^{+\infty}\frac{e^{-t}}{t^2}\,dt=\frac{e^{-x}}{x}-\int_x^{+\infty}\frac{e^{-t}}{t^2}\,dt$. Or
+$$0\leq\int_x^{+\infty}\frac{e^{-t}}{t^2}\,dt\leq\frac{e^{-x}}{x^2}=o\left(\frac{e^{-x}}{x}\right).$$
+Donc $f(x)\sim\dfrac{e^{-x}}{x}$ en $+\infty$.
+    }
     \item \question{Donner un équivalent de $f(x)$ pour $x\to0^+$.}
-\reponse{
-$e^{-x}/x$.
-$-\ln x$.
-}
+    \reponse{
+Pour $0<x<1$,
+$$f(x)=\int_1^{+\infty}\frac{e^{-t}}{t}\,dt+\int_x^1\frac{dt}{t}-\int_x^1\frac{1-e^{-t}}{t}\,dt .$$
+La première intégrale est une constante. La fonction $\frac{1-e^{-t}}{t}$ se prolonge par continuité en $0$, donc la dernière intégrale a une limite finie. Ainsi $f(x)=-\ln x+O(1)$ et $f(x)\sim-\ln x$ quand $x\to0^+$.
+    }
 \end{enumerate}
 }

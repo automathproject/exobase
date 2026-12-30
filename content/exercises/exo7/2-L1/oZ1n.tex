@@ -2,10 +2,11 @@
 \exo7id{2316}
 \titre{exo7 2316}
 \auteur{matexo1}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2002-02-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Théorie}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.espaces-prehilbertiens.b, pcsi.espaces-prehilbertiens.b, ptsi.geometrie-espace.b, bcpst1.integration-segment.a, bcpst1.integration-segment.b, mp-mpi.fonctions-vectorielles.c}
@@ -22,5 +23,10 @@ $$ \int_a^b f(t)\,d t \times \int_a^b \frac 1{f(t)}\,d t
 \geq  (b-a)^2.$$
 Dans quels cas y a-t-il \'egalit\'e ? (On pourra utiliser
 l'in\'egalit\'e de Cauchy-Schwarz.)
+}
+\reponse{
+ On applique l'inégalité de Cauchy-Schwarz aux fonctions continues $\sqrt f$ et $\frac{1}{\sqrt f}$ :
+ $$(b-a)^2=\left(\int_a^b\sqrt{f(t)}\times\frac{1}{\sqrt{f(t)}}\,dt\right)^2\leq\int_a^bf(t)\,dt\times\int_a^b\frac{dt}{f(t)}.$$
+ Il y a égalité si et seulement si les deux fonctions sont proportionnelles : $\sqrt f=\frac{k}{\sqrt f}$, c'est-à-dire $f$ constante.
 }
 }

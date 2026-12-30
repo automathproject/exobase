@@ -2,10 +2,11 @@
 \exo7id{2315}
 \titre{exo7 2315}
 \auteur{matexo1}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2002-02-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Théorie}
 \cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, pcsi.integration.f, ptsi.integration.f, bcpst1.limites-continuite.c, bcpst1.integration-segment.a, bcpst1.integration-segment.b, mp-mpi.topologie-espaces-normes.e, pc.espaces-vectoriels-normes.e, psi.espaces-vectoriels-normes.e, pt.fonctions-deux-trois-variables.b}
@@ -19,6 +20,9 @@
 born\'e $[a,b] \subset \Rr$, telle que 
 $$\int_a^b f(t)\,d t = (b-a) \min_{x\in [a,b]} f(x).$$
 Montrer que $f$ est constante.}
+    \reponse{
+     Soit $m=\min f$. La fonction $f-m$ est continue et positive, et $\int_a^b(f(t)-m)\,dt=0$. Elle est donc nulle : $f$ est constante, égale à $m$.
+    }
     \item \question{Soient $u$, $v$, deux fonctions continues sur $[a,b]$, \`a
 valeurs dans $\Cc$. Montrer l'in\'egalit\'e de Cauchy-Schwarz
 $$\int_a^b |u(t) v(t)| \,d t \le 
@@ -27,11 +31,32 @@ $$\int_a^b |u(t) v(t)| \,d t \le
 Indication\,: poser, pour $\lambda \in \Cc$ arbitraire, 
 $f_\lambda (t) = |\lambda u(t) +v(t)|^2$ 
 et appliquer la question pr\'ec\'edente.}
+    \reponse{
+     Pour $\lambda$ réel, posons $T(\lambda)=\int_a^b\left(\lambda|u(t)|+|v(t)|\right)^2dt\geq0$, soit
+     $$T(\lambda)=\lambda^2\int_a^b|u|^2+2\lambda\int_a^b|uv|+\int_a^b|v|^2 .$$
+     \textbf{Si} $\int_a^b|u|^2=0$, $u=0$ et l'inégalité est évidente. \textbf{Sinon}, $T$ est un trinôme du second degré positif sur $\Rr$, donc son discriminant est négatif ou nul :
+     $$\left(\int_a^b|uv|\right)^2\leq\int_a^b|u|^2\int_a^b|v|^2 .$$
+     On prend les racines carrées.
+    }
     \item \question{Dans quels cas cette in\'egalit\'e est-elle une \'egalit\'e\,?}
+    \reponse{
+     Si $u=0$, il y a égalité. Sinon, il y a égalité si et seulement si le discriminant de $T$ est nul, c'est-à-dire s'il existe $\lambda_0$ réel tel que $T(\lambda_0)=0$. La fonction intégrée est continue et positive, donc $|v|=-\lambda_0|u|$ (question 1, avec un minimum positif et une intégrale nulle).
+
+     Il y a donc égalité si et seulement si $|u|$ et $|v|$ sont proportionnelles : $u=0$, ou $|v|=k|u|$ avec $k\geq0$.
+    }
     \item \question{Soit $C([a,b])$ l'espace des fonctions continues sur
 $[a,b]$, \`a valeurs r\'eelles. Montrer que
 $$ u \in C([a,b]) \mapsto 
 \left(\int_a^b u(t)^2\,d t \right)^{1/2}$$
 est une norme sur $C([a,b])$.}
+    \reponse{
+     Notons $N(u)=\left(\int_a^bu^2\right)^{1/2}$.
+     \begin{itemize}
+     \item $N(u)\geq0$, et si $N(u)=0$, $u^2$ est continue, positive et d'intégrale nulle, donc $u=0$.
+     \item $N(\lambda u)=|\lambda|N(u)$.
+     \item D'après l'inégalité de Cauchy-Schwarz, $N(u+v)^2=N(u)^2+2\int_a^buv+N(v)^2\leq\left(N(u)+N(v)\right)^2$, donc $N(u+v)\leq N(u)+N(v)$.
+     \end{itemize}
+     C'est bien une norme.
+    }
 \end{enumerate}
 }

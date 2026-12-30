@@ -2,10 +2,11 @@
 \exo7id{786}
 \titre{exo7 786}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Théorie}
 \cpge{mpsi-mp2i.polynomes-fractions-rationnelles.d, pcsi.polynomes.d, ptsi.polynomes.d, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, bcpst1.polynomes-reels.a, bcpst1.derivees-primitives-integrales.d, bcpst1.suites-reelles}
@@ -18,9 +19,26 @@
     \item \question{Soit $(a,b)\in (\Nn^{*})^{2}$, $n\in \Nn^{*},$ montrer que le
 polyn\^{o}me $P_{n}=\frac{X^{n}(bX-a)^{n}}{n!}$ et ses d\'{e}riv\'{e}es
 successives prennent, en $0$ et $\frac{a}{b}$, des valeurs enti\`{e}res.}
+    \reponse{
+     En développant, $P_n=\frac{1}{n!}\sum_{j=n}^{2n}c_jX^j$, où les $c_j$ sont entiers. Donc $P_n^{(k)}(0)=0$ si $k<n$ ou $k>2n$, et $P_n^{(k)}(0)=\frac{k!}{n!}c_k$, qui est entier, si $n\leq k\leq2n$.
+
+     D'autre part, $P_n(X)=\frac{(-1)^nb^n}{n!}X^n\left(\frac ab-X\right)^n$, donc $P_n\left(\frac ab-X\right)=P_n(X)$. En dérivant $k$ fois, $P_n^{(k)}\left(\frac ab\right)=(-1)^kP_n^{(k)}(0)$, qui est aussi un entier.
+    }
     \item \question{Montrer que :
 $$I_{n}=\int_{0}^{\pi }P_{n}(t)\sin (t)dt\rightarrow 0\text{ quand }
 n\rightarrow \infty . $$}
+    \reponse{
+     Pour $t\in[0,\pi]$, $|t(bt-a)|\leq\pi(b\pi+a)=K$. Donc $|I_n|\leq\pi\frac{K^n}{n!}\to0$.
+    }
     \item \question{Montrer par l'absurde que $\pi \in {\Rr}\setminus\Qq.$}
+    \reponse{
+     Supposons $\pi=\frac ab$ avec $a,b\in\Nn^*$. Deux intégrations par parties donnent, pour tout polynôme $P$,
+     $$\int_0^\pi P(t)\sin t\,dt=P(\pi)+P(0)-\int_0^\pi P''(t)\sin t\,dt .$$
+     En répétant, comme $P_n^{(2n+2)}=0$,
+     $$I_n=\sum_{k=0}^{n}(-1)^k\left(P_n^{(2k)}(\pi)+P_n^{(2k)}(0)\right).$$
+     D'après la question 1, $I_n$ est un entier. Comme il tend vers $0$, $I_n=0$ à partir d'un certain rang.
+
+     Or, sur $\left]0,\pi\right[$, $t>0$, $bt-a<0$ et $\sin t>0$ : $P_n(t)\sin t$ est du signe strict de $(-1)^n$, donc $I_n\neq0$. C'est une contradiction : $\pi$ est irrationnel.
+    }
 \end{enumerate}
 }

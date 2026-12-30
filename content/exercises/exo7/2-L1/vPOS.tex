@@ -2,10 +2,11 @@
 \exo7id{793}
 \titre{exo7 793}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Théorie}
 \cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.limites-continuite.c, bcpst1.integration-segment.a, bcpst1.integration-segment.b}
@@ -18,5 +19,14 @@
 Soit $f$ continue de $[0,1]$ dans ${\Rr}$ telle que $\int_{0}^{1}f^{n}(u)du$
 ne prenne qu'un nombre fini de valeurs quand $n$ d\'{e}crit $\Nn.$
 Montrer que $f=-1$ ou $f=0$ ou $f=1.$
+}
+\reponse{
+ Posons $I_n=\int_0^1f^n(u)\,du$.
+
+ \textbf{$|f|\leq1$.} Supposons $|f(c)|>1$. Par continuité, il existe $q>1$ et un segment de longueur $\delta>0$ sur lequel $|f|\geq q$. Alors $I_{2n}\geq\delta q^{2n}\to+\infty$ : la suite $(I_{2n})$ prend une infinité de valeurs, ce qui est exclu.
+
+ \textbf{Conclusion.} Comme $0\leq f^2\leq1$, la suite $(I_{2n})$ est décroissante. Elle ne prend qu'un nombre fini de valeurs, donc elle est constante à partir d'un certain rang. Il existe $n\geq1$ tel que
+ $$I_{2n}-I_{2n+2}=\int_0^1f^{2n}(u)\left(1-f^2(u)\right)du=0 .$$
+ La fonction intégrée est continue et positive, donc nulle. Pour tout $u$, $f(u)\in\{-1,0,1\}$. Comme $f$ est continue sur l'intervalle $[0,1]$, elle est constante, d'après le théorème des valeurs intermédiaires. Donc $f=-1$, $f=0$ ou $f=1$.
 }
 }

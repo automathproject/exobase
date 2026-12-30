@@ -2,10 +2,11 @@
 \exo7id{4256}
 \titre{exo7 4256}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.limites-continuite.b, pcsi.limites-continuite.b, ptsi.limites-continuite.b, mpsi-mp2i.nombres-reels-suites.d, pcsi.nombres-reels-suites.c, ptsi.nombres-reels-suites.c, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.limites-continuite.c, bcpst1.suites-reelles, bcpst1.limites-continuite.a}
@@ -22,9 +23,18 @@ Soit $M = \max\{ f(x)\text{ tel que } a \le x \le b \}$ et $c \in {[a,b]}$ tel q
 }
 \begin{enumerate}
     \item \question{Comparer $M$ et $u_n$.}
+    \reponse{
+     $0\leq f^n\leq M^n$, donc $I_n\leq(b-a)M^n$ et $u_n\leq M\sqrt[n]{b-a}$.
+    }
     \item \question{En utilisant la continuité de $f$ en $c$, démontrer que :
       $\forall\ \varepsilon \in{]0,M[}$ il existe $\delta > 0$ tel que
       $I_n \ge \delta(M-\varepsilon)^n$.}
+    \reponse{
+     Comme $f$ n'est pas nulle, $M>0$. Soit $\varepsilon\in\left]0,M\right[$. Par continuité en $c$, il existe un segment $J\subset[a,b]$ contenant $c$, de longueur $\delta>0$, sur lequel $f\geq M-\varepsilon$. Comme $f\geq0$, $I_n\geq\int_Jf^n\geq\delta(M-\varepsilon)^n$.
+    }
     \item \question{En déduire $\lim_{n\to\infty} u_n$.}
+    \reponse{
+     D'après les questions 1 et 2, $\sqrt[n]\delta(M-\varepsilon)\leq u_n\leq M\sqrt[n]{b-a}$. Quand $n\to\infty$, les deux membres extrêmes tendent vers $M-\varepsilon$ et $M$. Donc, pour $n$ assez grand, $M-2\varepsilon\leq u_n\leq M+\varepsilon$. C'est vrai pour tout $\varepsilon\in\left]0,M\right[$, donc $u_n\to M$.
+    }
 \end{enumerate}
 }

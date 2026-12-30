@@ -2,10 +2,11 @@
 \exo7id{2339}
 \titre{exo7 2339}
 \auteur{matexo1}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2002-02-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.derivees-primitives-integrales.d, mp-mpi.integration-intervalle.b, bcpst2.integrales-generalisees}
@@ -25,5 +26,21 @@ $$
 \int_a^\infty  {dt\over t^2\sqrt{t^2+a^2}},\ (a>0), \quad
 \int_1^{+\infty } {t^3-t^2-1 \over t^6+2t^4+t^2}\,dt.
 $$
+}
+\reponse{
+ \begin{enumerate}
+ \item On peut supposer $\alpha\in[0,\pi]$. Si $\alpha=\pi$, l'intégrande est équivalent à $\frac{2}{t^2}$ en $0$ : l'intégrale diverge. Sinon, avec $u=\tan\frac t2$, $1+\cos\alpha=2\cos^2\frac\alpha2$ et $1-\cos\alpha=2\sin^2\frac\alpha2$,
+ $$\int_0^1\frac{du}{\cos^2\frac\alpha2+u^2\sin^2\frac\alpha2}=\frac{1}{\sin\frac\alpha2\cos\frac\alpha2}\Arctan\left(\tan\frac\alpha2\right)=\frac{\alpha}{\sin\alpha}$$
+ pour $0<\alpha<\pi$, et $1$ pour $\alpha=0$.
+ \item En $0$, l'intégrande est équivalent à $t^{-1/3}$ : convergence. Avec $t=u^6$,
+ $$\int_0^1\frac{6u^3}{u+1}\,du=\left[2u^3-3u^2+6u-6\ln(1+u)\right]_0^1=5-6\ln2 .$$
+ \item On suppose $a<b$. Aux deux bornes, l'intégrande se comporte comme $\frac{C}{\sqrt{t-a}}$ ou $\frac{C}{\sqrt{b-t}}$ : convergence. Avec $t=\frac{a+b}{2}+\frac{b-a}{2}\sin\theta$, on obtient $\int_{-\pi/2}^{\pi/2}d\theta=\pi$.
+ \item \textbf{Remarque.} Cette intégrale \textbf{diverge} : quand $t\to-\infty$, $e^{2t}+e^t-6\to-6$, donc l'intégrande tend vers $-\frac16$. L'énoncé contient sans doute une erreur. Une primitive de la fonction, avec $u=e^t$ et $\frac{1}{u(u+3)(u-2)}=-\frac{1}{6u}+\frac{1}{15(u+3)}+\frac{1}{10(u-2)}$, est
+ $$-\frac t6+\frac{\ln(e^t+3)}{15}+\frac{\ln|e^t-2|}{10}.$$
+ \item En $+\infty$, l'intégrande est équivalent à $\frac{1}{t^3}$ : convergence. Une primitive est $-\frac{\sqrt{t^2+a^2}}{a^2t}$, donc l'intégrale vaut $-\frac{1}{a^2}+\frac{\sqrt2}{a^2}=\dfrac{\sqrt2-1}{a^2}$.
+ \item En $+\infty$, l'intégrande est équivalent à $\frac{1}{t^3}$ : convergence. Le dénominateur est $t^2(t^2+1)^2$ et
+ $$\frac{t^3-t^2-1}{t^2(t^2+1)^2}=-\frac{1}{t^2}+\frac{1}{t^2+1}+\frac{t}{(t^2+1)^2}.$$
+ L'intégrale vaut $-1+\frac\pi4+\frac14=\dfrac{\pi-3}{4}$.
+ \end{enumerate}
 }
 }

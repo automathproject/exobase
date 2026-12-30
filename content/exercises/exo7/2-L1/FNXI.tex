@@ -2,10 +2,11 @@
 \exo7id{4253}
 \titre{exo7 4253}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.integration-segment.b, bcpst1.integration-segment.c}
@@ -20,5 +21,10 @@ $0 \le g \le 1$.
 On note $G(x) = a +  \int_{t=a}^x g(t)\,d t$.
 
 Démontrer que $ \int_{t=a}^b fg(t)\,d t \le  \int_{t=a}^{G(b)} f(t)\,d t$.
+}
+\reponse{
+ Posons, pour $x\in[a,b]$, $H(x)=\int_a^{G(x)}f(t)\,dt-\int_a^xf(t)g(t)\,dt$. Comme $0\leq g\leq1$, $a\leq G(x)\leq a+(x-a)=x$, donc $H$ est bien définie. Elle est dérivable et, comme $G'=g$,
+ $$H'(x)=g(x)f(G(x))-f(x)g(x)=g(x)\left(f(G(x))-f(x)\right)\geq0,$$
+ car $g\geq0$, $G(x)\leq x$ et $f$ est décroissante. Donc $H$ est croissante, et $H(b)\geq H(a)=0$ : c'est l'inégalité demandée.
 }
 }

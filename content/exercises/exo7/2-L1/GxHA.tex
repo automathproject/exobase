@@ -2,10 +2,11 @@
 \exo7id{1285}
 \titre{exo7 1285}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, bcpst1.derivation.a, bcpst1.limites-continuite.c, bcpst1.fonctions-reelles-usuelles.b, mp-mpi.calcul-differentiel-optimisation.b, pc.fonctions-plusieurs-variables.c, psi.fonctions-plusieurs-variables.c, bcpst2.integrales-generalisees}
@@ -21,5 +22,20 @@ Domaine de d\'{e}finition, continuit\'{e} et d\'{e}rivabilit\'{e},
 variations, limites aux bornes de ce domaine, et $\lim\limits_{x\rightarrow
 \infty }\frac{h(x)}{x},\lim\limits_{x\rightarrow 0}\frac{h(x)}{x}, $
 \'{e}ventuellement convexit\'{e}.
+}
+\reponse{
+ \textbf{Domaine.} $\frac{1}{\ln t}$ est définie et continue sur $\left]0,1\right[$ et sur $\left]1,+\infty\right[$. Pour $x>0$ et $x\neq1$, $x$ et $x^2$ sont du même côté de $1$, donc $h$ est définie sur $D=\left]0,1\right[\cup\left]1,+\infty\right[$. (Pour $x<0$, le segment d'extrémités $x$ et $x^2$ contient des réels négatifs. En $0$, on peut poser $h(0)=0$.)
+
+ \textbf{Dérivée.} Si $L$ est une primitive de $\frac{1}{\ln t}$, $h(x)=L(x^2)-L(x)$, donc $h$ est de classe $C^1$ sur $D$ et
+ $$h'(x)=\frac{2x}{\ln(x^2)}-\frac{1}{\ln x}=\frac{x-1}{\ln x}>0 .$$
+ $h$ est strictement croissante sur chacun des deux intervalles.
+
+ \textbf{En} $0$. Pour $t\in[x^2,x]$, $\left|\frac{1}{\ln t}\right|\leq\frac{1}{|\ln x|}$, donc $0\leq h(x)\leq\frac{x}{|\ln x|}$. Ainsi $h(x)\to0$ et $\frac{h(x)}{x}\to0$.
+
+ \textbf{En} $1$. $\int_x^{x^2}\frac{dt}{t\ln t}=\left[\ln|\ln t|\right]_x^{x^2}=\ln2$. Comme $h(x)=\int_x^{x^2}\frac{t}{t\ln t}\,dt$, avec $t$ compris entre $x$ et $x^2$ et $\frac{1}{t\ln t}$ de signe constant, $h(x)$ est compris entre $x\ln2$ et $x^2\ln2$. Donc $h(x)\to\ln2$. On prolonge $h$ par $h(1)=\ln2$. Comme $h'(x)\to1$, le prolongement est de classe $C^1$, avec $h'(1)=1$.
+
+ \textbf{En} $+\infty$. $h(x)\geq\frac{x^2-x}{2\ln x}$, donc $h(x)\to+\infty$ et $\frac{h(x)}{x}\to+\infty$.
+
+ \textbf{Convexité.} $h''(x)=\frac{\ln x-1+\frac1x}{(\ln x)^2}$. Or $\ln x\geq1-\frac1x$, avec égalité seulement en $1$. Donc $h''>0$ sur $D$ : $h'$ est croissante, et $h$ prolongée est convexe sur $\left[0,+\infty\right[$.
 }
 }

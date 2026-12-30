@@ -2,6 +2,7 @@
 \exo7id{5921}
 \titre{exo7 5921}
 \auteur{tumpach}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-11-11}
 \isIndication{false}
@@ -27,6 +28,11 @@ A \subset \bigcup_{n\in\mathbb{N}}I_{n}\quad \text{et}\quad
 \begin{enumerate}
     \item \question{Montrer qu'une r\'eunion d\'enombrable d'ensembles
 n\'egligeables est un ensemble n\'egligeable.}
+    \reponse{
+     Soit $(A_k)_{k\in\mathbb{N}}$ une suite d'ensembles négligeables et $A=\bigcup_kA_k$. Soit $\varepsilon>0$. Pour chaque $k$, il existe une suite d'intervalles ouverts $(I_{k,n})_{n\in\mathbb{N}}$ qui recouvre $A_k$ et dont la somme des longueurs est inférieure ou égale à $\frac{\varepsilon}{2^{k+1}}$.
+
+     La famille $(I_{k,n})_{(k,n)\in\mathbb{N}^2}$ est dénombrable, car $\mathbb{N}^2$ est en bijection avec $\mathbb{N}$ : on peut la ranger en une suite. Elle recouvre $A$. Toute somme finie de ses longueurs est majorée par $\sum_{k=0}^{+\infty}\frac{\varepsilon}{2^{k+1}}=\varepsilon$, donc la somme totale aussi. Ainsi $A$ est négligeable. (Une réunion finie s'obtient en complétant par des ensembles vides.)
+    }
     \item \question{Montrer qu'une
 fonction born\'ee $f~:[a,b]\rightarrow\mathbb{R}$ est int\'egrable
 au sens de Riemann sur $[a,b]$ si et seulement si l'ensemble des

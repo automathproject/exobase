@@ -2,6 +2,7 @@
 \exo7id{4259}
 \titre{exo7 4259}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
@@ -23,6 +24,10 @@ Soit $f : {[a,b]} \to {\R^{+*}}$ continue.
 
     $\forall\ k \in [[0,n-1]],\  \int_{t=x_k}^{x_{k+1}}f(t)\,d t =
         \frac1n  \int_{t=a}^{b}f(t)\,d t$.}
+    \reponse{
+     Soit $F(x)=\int_a^xf(t)\,dt$ et $I=F(b)$. Comme $f$ est continue et strictement positive, $F$ est continue et strictement croissante : c'est une bijection de $[a,b]$ sur $[0,I]$. Pour $0\leq k\leq n$, posons $x_k=F^{-1}\left(\frac{kI}{n}\right)$. On a $x_0=a$, $x_n=b$, les $x_k$ sont strictement croissants et
+     $$\int_{x_k}^{x_{k+1}}f(t)\,dt=F(x_{k+1})-F(x_k)=\frac In .$$
+    }
     \item \question{Étudier $\lim_{n\to\infty} \frac1n \sum_{k=0}^{n-1}f(x_k)$.}
 \reponse{
 Soit $F(x) =  \int_{t=a}^{x}f(t)\,d t$ et $G = F^{-1}$.

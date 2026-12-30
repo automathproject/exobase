@@ -2,10 +2,11 @@
 \exo7id{2321}
 \titre{exo7 2321}
 \auteur{matexo1}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2002-02-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégration par parties}
 \cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.derivees-primitives-integrales.d, bcpst1.integration-segment.d}
@@ -22,5 +23,13 @@ Calculer les int\'egrales suivantes\,:
 &&\int_0^\pi t^2 \sin t ~dt, \\
 &&\int_{1-  {\pi^2 \over 4}}^1 \cos \sqrt{1-t}~ dt.
 \end{eqnarray*}
+}
+\reponse{
+ \begin{itemize}
+ \item $\displaystyle\int_0^1\frac{t}{\sqrt{1-t^2}}\,dt=\left[-\sqrt{1-t^2}\right]_0^1=1$.
+ \item On suppose $a>0$. Avec $t=a\sin\theta$, $\displaystyle\int_0^a\sqrt{a^2-t^2}\,dt=a^2\int_0^{\pi/2}\cos^2\theta\,d\theta=\frac{\pi a^2}{4}$ (l'aire d'un quart de disque).
+ \item Deux intégrations par parties : $\displaystyle\int_0^\pi t^2\sin t\,dt=\left[-t^2\cos t+2t\sin t+2\cos t\right]_0^\pi=\pi^2-4$.
+ \item Avec $u=\sqrt{1-t}$, $\displaystyle\int_{1-\frac{\pi^2}{4}}^1\cos\sqrt{1-t}\,dt=\int_0^{\pi/2}2u\cos u\,du=2\left[u\sin u+\cos u\right]_0^{\pi/2}=\pi-2$.
+ \end{itemize}
 }
 }

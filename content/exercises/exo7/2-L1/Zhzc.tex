@@ -2,10 +2,11 @@
 \exo7id{4221}
 \titre{exo7 4221}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Théorie}
 \cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.limites-continuite.c, bcpst1.integration-segment.a, bcpst1.integration-segment.b}
@@ -20,5 +21,12 @@ $\forall\ k \in \{ 0, 1, \dots, n-1 \},\  \int_{t=a}^b t^kf(t)\,d t = 0$.
 
 Démontrer, par récurrence, que $f$ change au moins $n$ fois de signe
 sur $]a,b[$ (raisonner par l'absurde).
+}
+\reponse{
+ Montrons par récurrence sur $p$ que, pour $0\leq p\leq n$, $f$ change au moins $p$ fois de signe sur $\left]a,b\right[$. C'est vrai pour $p=0$.
+
+ Supposons que $f$ change au moins $p$ fois de signe, avec $p<n$, et qu'elle ne change pas $p+1$ fois : elle change exactement $p$ fois de signe, en $x_1<\dots<x_p$. Soit $P(t)=\prod_{i=1}^{p}(t-x_i)$, de degré $p\leq n-1$. Il change de signe exactement aux mêmes points, donc $fP$ est de signe constant sur $[a,b]$. D'après l'hypothèse et par linéarité, $\int_a^bf(t)P(t)\,dt=0$. Comme $fP$ est continue, $fP=0$, donc $f$ est nulle sauf peut-être aux points $x_i$, et par continuité $f=0$ : c'est absurde.
+
+ Donc $f$ change au moins $p+1$ fois de signe. Pour $p=n$, on a le résultat.
 }
 }

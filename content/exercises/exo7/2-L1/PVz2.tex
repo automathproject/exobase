@@ -2,10 +2,11 @@
 \exo7id{4291}
 \titre{exo7 4291}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.analyse-asymptotique.a, pcsi.analyse-asymptotique.a, ptsi.analyse-asymptotique.a, mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d, bcpst1.limites-continuite.b, bcpst1.integration-segment.c, mp-mpi.integration-intervalle.b, mp-mpi.integration-intervalle.e, bcpst2.integrales-generalisees}
@@ -21,6 +22,16 @@ On pose $F(x) =  \int_{t=x}^{+\infty} f(t)\,d t$.
 }
 \begin{enumerate}
     \item \question{Justifier l'existence de $F(x)$, et montrer que $F(x) = o \Bigl({\frac1x }\Bigr)$ pour $x\to+\infty$.}
+    \reponse{
+     Pour $t\geq1$, $0\leq f(t)\leq tf(t)$, donc $\int_0^{+\infty}f$ converge et $F(x)$ existe. De plus, pour $x>0$,
+     $$0\leq xF(x)=\int_x^{+\infty}xf(t)\,dt\leq\int_x^{+\infty}tf(t)\,dt\to0,$$
+     car c'est le reste d'une intégrale convergente. Donc $F(x)=o\left(\frac1x\right)$.
+    }
     \item \question{Montrer que $ \int_{t=0}^{+\infty} F(t) \,d t =  \int_{t=0}^{+\infty} tf(t) d t$.}
+    \reponse{
+     $F$ est dérivable et $F'=-f$. Par parties, pour $X>0$,
+     $$\int_0^XF(t)\,dt=\left[tF(t)\right]_0^X+\int_0^Xtf(t)\,dt=XF(X)+\int_0^Xtf(t)\,dt .$$
+     D'après la question 1, $XF(X)\to0$. On fait tendre $X$ vers $+\infty$.
+    }
 \end{enumerate}
 }

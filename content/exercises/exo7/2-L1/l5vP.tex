@@ -2,10 +2,11 @@
 \exo7id{4220}
 \titre{exo7 4220}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Théorie}
 \cpge{mpsi-mp2i.integration.b, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.integration-segment.a, bcpst1.integration-segment.b, mp-mpi.suites-series-fonctions.f}
@@ -18,5 +19,10 @@
 Soit $f : {[a,b]} \to \R$ continue telle que pour toute fonction
 $g : {[a,b]} \to \R$ en escalier, $ \int_{t=a}^b f(t)g(t)\,d t = 0$.
 Démontrer que $f = 0$.
+}
+\reponse{
+ Supposons $f(c)\neq0$ pour un $c\in[a,b]$, par exemple $f(c)>0$. Par continuité, il existe un segment $J\subset[a,b]$ contenant $c$, de longueur $\ell>0$, sur lequel $f\geq\frac{f(c)}{2}$. Pour $g$ égale à $1$ sur $J$ et à $0$ ailleurs, qui est en escalier,
+ $$\int_a^bf(t)g(t)\,dt=\int_Jf(t)\,dt\geq\frac{\ell f(c)}{2}>0 .$$
+ C'est absurde. Le cas $f(c)<0$ se traite avec $-f$. Donc $f=0$.
 }
 }

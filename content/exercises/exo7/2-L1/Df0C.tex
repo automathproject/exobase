@@ -2,10 +2,11 @@
 \exo7id{1275}
 \titre{exo7 1275}
 \auteur{legall}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.derivabilite.a, pcsi.derivabilite.a, ptsi.derivabilite.a, bcpst1.integration-segment.a, bcpst1.limites-continuite.c, mp-mpi.fonctions-vectorielles.d}
@@ -20,11 +21,24 @@ Soit $  f :[a,b]\rightarrow { \Rr}  $ une fonction int\'egrable.
 \begin{enumerate}
     \item \question{Montrer que $  f  $ est born\'ee. On pose $  \displaystyle{ M=\sup _{x\in [a,b]}\vert
 f(x)\vert }  .$}
+    \reponse{
+     Par définition, $f$ intégrable au sens de Riemann est encadrée par des fonctions en escalier : il existe $\varphi$ et $\psi$ en escalier telles que $\varphi\leq f\leq\psi$. Une fonction en escalier ne prend qu'un nombre fini de valeurs, donc elle est bornée. Ainsi $f$ est bornée.
+    }
     \item \question{Soient $  x  $ et $  y\in [a,b]  $
 Montrer que $  \displaystyle{ \vert \int _x ^y f(t)dt\vert \leq M\vert x-y\vert }  .$
 En d\'eduire que l'application $  \displaystyle{F:x\mapsto \int _a ^x f(t)dt }  $ est continue sur
 $  [a, b]  .$}
+    \reponse{
+     Supposons $x\leq y$ (le cas contraire s'en déduit en échangeant les bornes). Comme $-M\leq f\leq M$, $-M(y-x)\leq\int_x^yf(t)\,dt\leq M(y-x)$, d'où l'inégalité.
+
+     Par conséquent, $|F(y)-F(x)|=\left|\int_x^yf\right|\leq M|x-y|$ : $F$ est lipschitzienne, donc continue.
+    }
     \item \question{Soit $  x_0\in [a,b]  .$ Montrer que si $  f  $ est continue en $  x_0  $ alors $  F  $
 est d\'erivable en $  x_0  .$}
+    \reponse{
+     Soit $\varepsilon>0$ et $\eta>0$ tel que $|f(t)-f(x_0)|\leq\varepsilon$ pour $t\in[a,b]$ avec $|t-x_0|\leq\eta$. Pour $0<|h|\leq\eta$ (et $x_0+h\in[a,b]$),
+     $$\left|\frac{F(x_0+h)-F(x_0)}{h}-f(x_0)\right|=\left|\frac1h\int_{x_0}^{x_0+h}\left(f(t)-f(x_0)\right)dt\right|\leq\varepsilon .$$
+     Donc $F$ est dérivable en $x_0$, et $F'(x_0)=f(x_0)$.
+    }
 \end{enumerate}
 }

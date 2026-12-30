@@ -2,10 +2,11 @@
 \exo7id{1298}
 \titre{exo7 1298}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, bcpst1.derivees-primitives-integrales.d, mp-mpi.integration-intervalle.b, bcpst2.integrales-generalisees}
@@ -20,5 +21,14 @@ $$
 \int_{0}^{\infty }\frac{dx}{1+\cosh ^{2}x}, \
 \int_{1}^{\infty }\frac{dx}{\sinh x}, \
 \int_{-\infty }^{\infty }\frac{dt}{\cosh t}.$$
+}
+\reponse{
+ À l'infini, les trois intégrandes sont négligeables devant $\frac{1}{x^2}$, et ils sont continus sur l'intervalle d'intégration : les trois intégrales convergent.
+ \begin{itemize}
+ \item Avec $u=\tanh x$, $dx=\frac{du}{1-u^2}$ et $\cosh^2x=\frac{1}{1-u^2}$ :
+ $$\int_0^{+\infty}\frac{dx}{1+\cosh^2x}=\int_0^1\frac{du}{2-u^2}=\frac{1}{2\sqrt2}\ln\frac{\sqrt2+1}{\sqrt2-1}=\frac{\ln(1+\sqrt2)}{\sqrt2}.$$
+ \item Une primitive de $\frac{1}{\sinh x}$ est $\ln\left(\tanh\frac x2\right)$, donc $\displaystyle\int_1^{+\infty}\frac{dx}{\sinh x}=-\ln\left(\tanh\frac12\right)=\ln\frac{e+1}{e-1}$.
+ \item $\frac{1}{\cosh t}=\frac{2e^t}{1+e^{2t}}$, donc $\displaystyle\int_{-\infty}^{+\infty}\frac{dt}{\cosh t}=\left[2\Arctan(e^t)\right]_{-\infty}^{+\infty}=\pi$.
+ \end{itemize}
 }
 }

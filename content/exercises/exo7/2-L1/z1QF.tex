@@ -2,10 +2,11 @@
 \exo7id{2326}
 \titre{exo7 2326}
 \auteur{matexo1}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2002-02-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégration par parties}
 \cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.derivees-primitives-integrales.d, bcpst1.integration-segment.d}
@@ -25,5 +26,19 @@ Calculer les int\'egrales suivantes\,:
 && \int_{-\pi}^\pi \sqrt{1+\cos t}\,dt, \\
 && \int_0^1 t^7 \arctan t\,dt.
 \end{eqnarray*}
+}
+\reponse{
+ \begin{enumerate}
+ \item Posons $m=n+1\neq0$ et $K_j=\int_1^et^n\ln^jt\,dt$. $K_0=\frac{e^m-1}{m}$ et, par parties, $K_j=\frac{e^m}{m}-\frac jmK_{j-1}$. Donc
+ $$K_4=e^m\left(\frac1m-\frac{4}{m^2}+\frac{12}{m^3}-\frac{24}{m^4}+\frac{24}{m^5}\right)-\frac{24}{m^5}.$$
+ \item La variable est $x$. Avec $x=u^6$,
+ $$\int_0^1\frac{6u^2}{(1+u^2)^2}\,du=\left[-\frac{3u}{1+u^2}+3\Arctan u\right]_0^1=\frac{3\pi}{4}-\frac32 .$$
+ \item \textbf{Remarque.} Sur $\left]a,b\right[$, $(t-a)(t-b)<0$ : il faut lire $\sqrt{(t-a)(b-t)}$. Avec $t=\frac{a+b}{2}+\frac{b-a}{2}\sin\theta$, on obtient $\frac{(b-a)^2}{4}\int_{-\pi/2}^{\pi/2}\cos^2\theta\,d\theta=\frac{\pi(b-a)^2}{8}$, l'aire d'un demi-disque de diamètre $b-a$.
+ \item $2\times3^2\times5^3=2250$, donc $\int_0^12250^t\,dt=\frac{2249}{\ln2250}$.
+ \item $x^2+2x+5=(x+1)^2+4$, donc
+ $$\left[\Argsh\frac{x+1}{2}\right]_0^1=\ln(1+\sqrt2)-\ln\frac{1+\sqrt5}{2}=\ln\frac{2(1+\sqrt2)}{1+\sqrt5}.$$
+ \item $1+\cos t=2\cos^2\frac t2$ et $\cos\frac t2\geq0$ sur $[-\pi,\pi]$, donc $\sqrt2\left[2\sin\frac t2\right]_{-\pi}^\pi=4\sqrt2$.
+ \item Par parties, $\left[\frac{t^8}{8}\Arctan t\right]_0^1-\frac18\int_0^1\frac{t^8}{1+t^2}\,dt$. Or $\frac{t^8}{1+t^2}=t^6-t^4+t^2-1+\frac{1}{1+t^2}$, dont l'intégrale est $\frac17-\frac15+\frac13-1+\frac\pi4=-\frac{76}{105}+\frac\pi4$. Le résultat est $\frac{\pi}{32}+\frac{19}{210}-\frac{\pi}{32}=\dfrac{19}{210}$.
+ \end{enumerate}
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{2329}
 \titre{exo7 2329}
 \auteur{matexo1}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2002-02-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégration par parties}
 \cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.derivees-primitives-integrales.d, bcpst1.integration-segment.d}
@@ -19,5 +20,16 @@ Soit $x>0$ un r\'eel. Calculer les valeurs de
 $$I(x) = \int_0^x{\arctan t \over 1+t^2} dt \qquad \mbox{\rm et}
 \qquad J(x) = \int_0^x{\arctan t \over (1+t)^2} dt. $$
 Quelles sont leurs limites quand $x \to  +\infty$\,?
+}
+\reponse{
+ $I(x)=\left[\frac{(\Arctan t)^2}{2}\right]_0^x=\dfrac{(\Arctan x)^2}{2}\to\dfrac{\pi^2}{8}$.
+
+ Pour $J$, on intègre par parties, puis on décompose $\frac{1}{(1+t)(1+t^2)}=\frac12\left(\frac{1}{1+t}+\frac{1-t}{1+t^2}\right)$ :
+ \begin{align*}
+ J(x)&=-\frac{\Arctan x}{1+x}+\int_0^x\frac{dt}{(1+t)(1+t^2)}\\
+ &=-\frac{\Arctan x}{1+x}+\frac12\ln(1+x)-\frac14\ln(1+x^2)+\frac12\Arctan x\\
+ &=\frac{x-1}{2(x+1)}\Arctan x+\frac12\ln\frac{1+x}{\sqrt{1+x^2}}.
+ \end{align*}
+ Le logarithme tend vers $0$, donc $J(x)\to\dfrac\pi4$.
 }
 }

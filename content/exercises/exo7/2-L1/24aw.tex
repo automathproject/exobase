@@ -2,10 +2,11 @@
 \exo7id{1288}
 \titre{exo7 1288}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.limites-continuite.a, bcpst1.integration-segment.a, mp-mpi.integration-intervalle.b, bcpst2.integrales-generalisees}
@@ -22,5 +23,12 @@ existe ; montrer que $\ell=0.$
 Soit $f$ une application uniform\'{e}ment continue de ${\Rr}^{+}$ dans ${\Rr}$
  telle que $\int_{0}^{\infty }f$ existe.\ Montrer que :
 $$\lim\limits_{x\rightarrow \infty }f(x)=0. $$
+}
+\reponse{
+ \textbf{Première partie.} Supposons $\ell>0$ (pour $\ell<0$, on considère $-f$). Il existe $A$ tel que $f(t)\geq\frac\ell2$ pour $t\geq A$ (on prend $f(t)\geq1$ si $\ell=+\infty$). Alors $\int_A^xf\geq\frac\ell2(x-A)\to+\infty$ : l'intégrale diverge. C'est absurde, donc $\ell=0$.
+
+ \textbf{Seconde partie.} Supposons que $f$ ne tende pas vers $0$. Il existe $\varepsilon>0$ et une suite $x_n\to+\infty$ telle que $|f(x_n)|\geq\varepsilon$. Par continuité uniforme, il existe $\delta>0$ tel que $|f(t)-f(x)|\leq\frac\varepsilon2$ dès que $|t-x|\leq\delta$. Sur $[x_n,x_n+\delta]$, $f$ garde donc le signe de $f(x_n)$ et $|f|\geq\frac\varepsilon2$, d'où
+ $$\left|\int_{x_n}^{x_n+\delta}f(t)\,dt\right|\geq\frac{\delta\varepsilon}{2}.$$
+ Or, comme $\int_0^{+\infty}f$ converge, cette intégrale tend vers $0$ : c'est absurde. Donc $f(x)\to0$.
 }
 }

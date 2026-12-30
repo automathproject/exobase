@@ -2,10 +2,11 @@
 \exo7id{2334}
 \titre{exo7 2334}
 \auteur{matexo1}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2002-02-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.nombres-reels-suites.i, pcsi.nombres-reels-suites.g, ptsi.nombres-reels-suites.g, mpsi-mp2i.procedes-sommatoires-discrets.b, pcsi.series-numeriques.b, ptsi.series-numeriques.b, bcpst1.integration-segment.a, bcpst1.suites-reelles, bcpst2.integrales-generalisees, bcpst2.series-reelles}
@@ -23,15 +24,37 @@ $$u_n = F((n+1)\pi) - F(n\pi) = \int_{n\pi}^{(n+1)\pi}
 }
 \begin{enumerate}
     \item \question{Montrer que $F(x)$ est bien d\'efinie pour tout $x \in \Rr$.}
+    \reponse{
+     La fonction $t\mapsto\frac{\sin t}{t}$ se prolonge par continuité en $0$ par la valeur $1$. Elle est donc continue sur $\Rr$, et $F(x)$ est l'intégrale d'une fonction continue sur un segment.
+    }
     \item \question{Montrer que si $k \ge 1$, alors
 $${2\over(2k+1)\pi} < u_{2k} < {1\over k\pi}.$$
 Trouver une in\'egalit\'e similaire pour $u_{2k+1}$, puis pour
 $u_{2k}+u_{2k+1}$.}
+    \reponse{
+     Sur $\left[2k\pi,(2k+1)\pi\right]$, $\sin t\geq0$, $\int\sin t\,dt=2$ et $\frac{1}{(2k+1)\pi}\leq\frac1t\leq\frac{1}{2k\pi}$. En multipliant par $\sin t$ et en intégrant (les inégalités sont strictes, car elles le sont à l'intérieur de l'intervalle),
+     $$\frac{2}{(2k+1)\pi}<u_{2k}<\frac{1}{k\pi}.$$
+     Sur $\left[(2k+1)\pi,(2k+2)\pi\right]$, $\sin t\leq0$ et $\int\sin t\,dt=-2$, donc
+     $$-\frac{2}{(2k+1)\pi}<u_{2k+1}<-\frac{1}{(k+1)\pi}.$$
+     En ajoutant,
+     $$0<u_{2k}+u_{2k+1}<\frac{1}{k\pi}-\frac{1}{(k+1)\pi}=\frac{1}{\pi k(k+1)}<\frac{1}{\pi k^2}.$$
+    }
     \item \question{Montrer que la suite de terme g\'en\'eral
 $\displaystyle{v_n = \sum_{i=1}^n {1\over i^2}}$
 admet une limite finie. En d\'eduire que 
 $$ I = \int_0^\infty
 {\sin t\over t}\ dt$$
 est convergente.}
+    \reponse{
+     \textbf{Suite} $(v_n)$. Elle est croissante, et majorée par $2$, car
+     $$v_n\leq1+\sum_{i=2}^{n}\frac{1}{i(i-1)}=1+\sum_{i=2}^{n}\left(\frac{1}{i-1}-\frac1i\right)=2-\frac1n .$$
+     Elle converge.
+
+     \textbf{Intégrale.} Pour $n\geq1$, $F(2(n+1)\pi)=F(2\pi)+\sum_{k=1}^{n}(u_{2k}+u_{2k+1})$. Les termes de la somme sont positifs et majorés par $\frac{1}{\pi k^2}$, donc cette suite est croissante et majorée : elle converge vers un réel $I$.
+
+     Soit $x\geq2\pi$ et $n$ l'entier tel que $2n\pi\leq x<2(n+1)\pi$. Alors
+     $$|F(x)-F(2n\pi)|\leq\int_{2n\pi}^{x}\frac{dt}{t}\leq\frac{2\pi}{2n\pi}=\frac1n .$$
+     Quand $x\to+\infty$, $n\to+\infty$ et $F(x)\to I$. L'intégrale converge.
+    }
 \end{enumerate}
 }

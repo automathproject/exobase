@@ -2,10 +2,11 @@
 \exo7id{794}
 \titre{exo7 794}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Somme de Riemann}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.espaces-prehilbertiens.b, pcsi.espaces-prehilbertiens.b, ptsi.geometrie-espace.b, bcpst1.integration-segment.a, bcpst1.integration-segment.b}
@@ -25,5 +26,14 @@ $$\left( \frac{1}{n}\sum\limits_{i=1}^{n}a_{i}\right) \left( \frac{1}{n}
 \sum\limits_{i=1}^{n}b_{i}\right) \leq \frac{1}{n}\sum \limits_{i=1}^{n}a_{i}b_{i}. $$
 Remarquer que :
 $$\sum\limits_{1\leq i\leq j\leq n}(a_{i-}a_{j})(b_{i-}b_{j})\geq 0. $$
+}
+\reponse{
+ \textbf{Inégalité sur les sommes.} Si $(a_i)$ et $(b_i)$ sont croissantes, $(a_i-a_j)(b_i-b_j)\geq0$ pour tous $i,j$. En sommant sur tous les couples $(i,j)$,
+ $$0\leq\sum_{i=1}^{n}\sum_{j=1}^{n}(a_i-a_j)(b_i-b_j)=2n\sum_{i=1}^{n}a_ib_i-2\left(\sum_{i=1}^{n}a_i\right)\left(\sum_{i=1}^{n}b_i\right).$$
+ En divisant par $2n^2$, on obtient l'inégalité de l'indication.
+
+ \textbf{Passage aux intégrales.} Soit $x>0$ (pour $x=0$, tout est nul). $f$ et $g$ sont croissantes, donc intégrables sur $[0,x]$, et $fg$ aussi. On applique l'inégalité à $a_i=f\left(\frac{ix}{n}\right)$ et $b_i=g\left(\frac{ix}{n}\right)$. Les trois moyennes sont des sommes de Riemann. Quand $n\to\infty$, on obtient
+ $$\left(\frac1x\int_0^xf\right)\left(\frac1x\int_0^xg\right)\leq\frac1x\int_0^xfg,$$
+ et on multiplie par $x^2$.
 }
 }

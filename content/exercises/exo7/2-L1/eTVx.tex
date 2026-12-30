@@ -2,10 +2,11 @@
 \exo7id{4272}
 \titre{exo7 4272}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst2.integrales-generalisees}
@@ -19,5 +20,14 @@
   $\int_2^{+\infty} \frac{ e^t\,d t}{(e^{2t}-5e^t+6)(e^t-1)}
    = \ln\biggl( \frac{ e^2-2}{\sqrt{e^4-4e^2+3}} \biggr) $\par
   $\int_0^{+\infty} \frac{ d t}{\ch^4t+\sh^4t} = \frac{ \ln(\sqrt2+1)}{\sqrt2} $\par
+}
+\reponse{
+ \textbf{Première intégrale.} Avec $u=e^t$, elle devient
+ $$\int_{e^2}^{+\infty}\frac{du}{(u-1)(u-2)(u-3)}=\int_{e^2}^{+\infty}\left(\frac{1}{2(u-1)}-\frac{1}{u-2}+\frac{1}{2(u-3)}\right)du=\left[\ln\frac{\sqrt{(u-1)(u-3)}}{u-2}\right]_{e^2}^{+\infty}.$$
+ La limite en $+\infty$ est $0$, et $(e^2-1)(e^2-3)=e^4-4e^2+3$ : on obtient le résultat annoncé.
+
+ \textbf{Seconde intégrale.} Avec $u=\mathrm{th}\,t$, $dt=\frac{du}{1-u^2}$, $\ch^4t=\frac{1}{(1-u^2)^2}$ et $\sh^4t=\frac{u^4}{(1-u^2)^2}$. L'intégrale devient $\int_0^1\frac{1-u^2}{1+u^4}\,du$. Avec $w=u+\frac1u$, $\frac{1-u^2}{1+u^4}\,du=\frac{\frac{1}{u^2}-1}{u^2+\frac{1}{u^2}}\,du=\frac{-dw}{w^2-2}$, donc
+ $$\int_2^{+\infty}\frac{dw}{w^2-2}=\left[\frac{1}{2\sqrt2}\ln\frac{w-\sqrt2}{w+\sqrt2}\right]_2^{+\infty}=\frac{1}{2\sqrt2}\ln\frac{2+\sqrt2}{2-\sqrt2}=\frac{\ln(\sqrt2+1)}{\sqrt2},$$
+ car $\frac{2+\sqrt2}{2-\sqrt2}=(\sqrt2+1)^2$.
 }
 }

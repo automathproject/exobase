@@ -2,10 +2,11 @@
 \exo7id{4284}
 \titre{exo7 4284}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.applications-lineaires.a, pcsi.applications-lineaires.a, ptsi.applications-lineaires.a, mpsi-mp2i.applications-lineaires.c, bcpst1.applications-lineaires-matrices, bcpst2.applications-lineaires-matrices.a}
@@ -20,6 +21,16 @@ avec $a_k =  \int_{t=0}^{+\infty} e^{-t}t^kP(t)\,d t$.
 }
 \begin{enumerate}
     \item \question{Justifier l'existence de $\varphi$.}
+    \reponse{
+     Pour tout $k$, $t\mapsto e^{-t}t^kP(t)$ est continue sur $\left[0,+\infty\right[$ et négligeable devant $\frac{1}{t^2}$ en $+\infty$. Donc chaque $a_k$ est l'intégrale d'une fonction intégrable : $\varphi$ est bien définie.
+    }
     \item \question{Montrer que $\varphi$ est un isomorphisme d'espace vectoriel.}
+    \reponse{
+     $\varphi$ est linéaire, par linéarité de l'intégrale. Montrons qu'elle est injective. Si $\varphi(P)=0$ avec $P=\sum_{k=0}^{n}p_kX^k$, alors
+     $$\int_0^{+\infty}e^{-t}P^2(t)\,dt=\sum_{k=0}^{n}p_ka_k=0 .$$
+     La fonction $t\mapsto e^{-t}P^2(t)$ est continue, positive et d'intégrale nulle, donc nulle. Ainsi $P$ s'annule sur $\R^+$, et $P=0$.
+
+     Comme $\dim\R_n[X]=n+1=\dim\R^{n+1}$, $\varphi$ est un isomorphisme.
+    }
 \end{enumerate}
 }

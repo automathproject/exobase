@@ -2,10 +2,11 @@
 \exo7id{796}
 \titre{exo7 796}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Théorie}
 \cpge{mpsi-mp2i.limites-continuite.c, pcsi.limites-continuite.c, ptsi.limites-continuite.c, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.limites-continuite.c, bcpst1.integration-segment.a, bcpst1.derivees-primitives-integrales.d}
@@ -19,5 +20,12 @@ Calculer :
 $$\lim\limits_{n\rightarrow \infty }\int_{0}^{1}\frac{e^{-nx}}{1+x}dx. $$
 Soit $f:[0,1]\rightarrow {\Rr}$ une application continue ; calculer :
 $$\lim\limits_{n\rightarrow \infty }\int_{0}^{1}nx^{n}f(x)dx. $$
+}
+\reponse{
+ \textbf{Première limite.} $0\leq\int_0^1\frac{e^{-nx}}{1+x}\,dx\leq\int_0^1e^{-nx}\,dx\leq\frac1n$, donc la limite est $0$.
+
+ \textbf{Seconde limite.} Montrons qu'elle vaut $f(1)$. Comme $\int_0^1nx^n\,dx=\frac{n}{n+1}\to1$, il suffit de montrer que $\int_0^1nx^n\left(f(x)-f(1)\right)dx\to0$. Soit $\varepsilon>0$ et $\delta\in\left]0,1\right[$ tel que $|f(x)-f(1)|\leq\varepsilon$ sur $[1-\delta,1]$. Soit $M$ un majorant de $|f|$. Alors
+ $$\left|\int_0^1nx^n\left(f(x)-f(1)\right)dx\right|\leq2M\int_0^{1-\delta}nx^n\,dx+\varepsilon\int_{1-\delta}^1nx^n\,dx\leq2M(1-\delta)^{n+1}+\varepsilon .$$
+ Le second membre est inférieur à $2\varepsilon$ pour $n$ assez grand. La limite est $f(1)$.
 }
 }

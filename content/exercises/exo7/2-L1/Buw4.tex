@@ -2,10 +2,11 @@
 \exo7id{1301}
 \titre{exo7 1301}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, bcpst1.integration-segment.a, bcpst1.limites-continuite.a, bcpst2.integrales-generalisees}
@@ -19,5 +20,11 @@ Calculer :
 $$
 \lim\limits_{a\rightarrow 0^{+}}\int_{a}^{3a}\frac{\tan t}{t^{2}}dt \ ,\
 \lim\limits_{n\rightarrow \infty }\int_{0}^{1}\frac{x^{n}-x^{2n}}{1-x}dx.$$
+}
+\reponse{
+ \textbf{Première limite.} En $0$, $\frac{\tan t}{t^2}-\frac1t=\frac{\tan t-t}{t^2}\sim\frac t3\to0$. Cette fonction est donc bornée près de $0$, et son intégrale sur $[a,3a]$ tend vers $0$. La limite cherchée est celle de $\int_a^{3a}\frac{dt}{t}$, soit $\ln3$.
+
+ \textbf{Seconde limite.} Pour $x\neq1$, $\frac{x^n-x^{2n}}{1-x}=x^n\frac{1-x^n}{1-x}=\sum_{k=n}^{2n-1}x^k$. Donc
+ $$\int_0^1\frac{x^n-x^{2n}}{1-x}\,dx=\sum_{k=n+1}^{2n}\frac1k=\frac1n\sum_{j=1}^{n}\frac{1}{1+\frac jn}\to\int_0^1\frac{dx}{1+x}=\ln2 .$$
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{820}
 \titre{exo7 820}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégration par parties}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, bcpst1.derivees-primitives-integrales.d, bcpst1.logique-ensembles-raisonnement.c}
@@ -17,5 +18,12 @@
 \question{
 Calculer par r\'{e}currence :
 $$I_{n}=\int_{0}^{\frac{\pi }{4}}\frac{du}{\cos ^{n}u}. $$
+}
+\reponse{
+ $I_0=\frac\pi4$ et $I_1=\left[\ln\left|\tan\left(\frac u2+\frac\pi4\right)\right|\right]_0^{\pi/4}=\ln(1+\sqrt2)$. Pour $n\geq2$, on intègre par parties $\frac{1}{\cos^{n-2}u}\times\frac{1}{\cos^2u}$ :
+ $$I_n=\left[\frac{\tan u}{\cos^{n-2}u}\right]_0^{\pi/4}-(n-2)\int_0^{\pi/4}\frac{\sin^2u}{\cos^nu}\,du=\left(\sqrt2\right)^{n-2}-(n-2)(I_n-I_{n-2}).$$
+ Donc
+ $$I_n=\frac{\left(\sqrt2\right)^{n-2}}{n-1}+\frac{n-2}{n-1}I_{n-2}.$$
+ Par exemple, $I_2=1$, $I_3=\frac{\sqrt2+\ln(1+\sqrt2)}{2}$ et $I_4=\frac43$.
 }
 }

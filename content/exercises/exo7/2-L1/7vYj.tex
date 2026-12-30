@@ -2,10 +2,11 @@
 \exo7id{831}
 \titre{exo7 831}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale abélienne}
 \cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, mpsi-mp2i.polynomes-fractions-rationnelles.h, bcpst1.derivees-primitives-integrales.d, bcpst1.derivees-primitives-integrales.a}
@@ -19,5 +20,17 @@ D\'eterminer les intervalles d'\'etude et calculer les primitives des fonctions 
 $$ \frac{8x-3}{\sqrt{12x-4x^2-5}}$$
 $$ \sqrt{x^2-1}$$
 $$ \frac{x \sqrt x}{x^2-5x + 4}$$
+}
+\reponse{
+ \textbf{Première fonction.} $12x-4x^2-5=4-(2x-3)^2$ est strictement positif sur $\left]\frac12,\frac52\right[$. Comme $8x-3=-(12-8x)+9$,
+ $$\int\frac{8x-3}{\sqrt{12x-4x^2-5}}\,dx=-2\sqrt{12x-4x^2-5}+\frac92\Arcsin\frac{2x-3}{2}.$$
+
+ \textbf{Deuxième fonction.} Elle est définie sur $\left]-\infty,-1\right]$ et sur $\left[1,+\infty\right[$. Sur chacun de ces intervalles, par parties ou avec $x=\pm\ch u$,
+ $$\int\sqrt{x^2-1}\,dx=\frac12\left(x\sqrt{x^2-1}-\ln\left|x+\sqrt{x^2-1}\right|\right).$$
+
+ \textbf{Troisième fonction.} $x^2-5x+4=(x-1)(x-4)$ : on se place sur $\left[0,1\right[$, $\left]1,4\right[$ ou $\left]4,+\infty\right[$. Avec $u=\sqrt x$, on intègre
+ $$\frac{2u^4}{(u^2-1)(u^2-4)}=2-\frac{2}{3(u^2-1)}+\frac{32}{3(u^2-4)},$$
+ donc une primitive est
+ $$2\sqrt x-\frac13\ln\left|\frac{\sqrt x-1}{\sqrt x+1}\right|+\frac83\ln\left|\frac{\sqrt x-2}{\sqrt x+2}\right|.$$
 }
 }

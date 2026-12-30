@@ -2,10 +2,11 @@
 \exo7id{4248}
 \titre{exo7 4248}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.convexite.a, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.integration-segment.a, bcpst1.integration-segment.b}
@@ -17,5 +18,10 @@
 \question{
 Soit $f:\R \to \R$ convexe et $g(x) =  \int_{t=x-1}^{x+1} f(t)\,d t$.
 Montrer que $g$ est convexe.
+}
+\reponse{
+ Avec $t=x+u$, $g(x)=\int_{-1}^1f(x+u)\,du$ (une fonction convexe sur $\R$ est continue, donc $g$ est bien définie). Soient $x,y\in\R$ et $\lambda\in[0,1]$. Pour tout $u$, $\lambda x+(1-\lambda)y+u=\lambda(x+u)+(1-\lambda)(y+u)$, donc
+ $$f(\lambda x+(1-\lambda)y+u)\leq\lambda f(x+u)+(1-\lambda)f(y+u).$$
+ En intégrant sur $[-1,1]$, $g(\lambda x+(1-\lambda)y)\leq\lambda g(x)+(1-\lambda)g(y)$ : $g$ est convexe.
 }
 }

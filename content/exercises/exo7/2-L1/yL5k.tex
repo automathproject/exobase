@@ -2,10 +2,11 @@
 \exo7id{4271}
 \titre{exo7 4271}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.derivees-primitives-integrales.d, bcpst1.integration-segment.d, mp-mpi.integration-intervalle.e, bcpst2.integrales-generalisees}
@@ -27,5 +28,22 @@
   $\int_0^1 \Arctan\sqrt {1-t^2} \,d t = \frac{ \pi(\sqrt2-1)}{2} $\par
   $\int_1^{+\infty} \frac{ d t}{t\sqrt{t^{10}+t^5+1}} = \frac{1}{5} \ln\biggl(1+\frac{2}{\sqrt3} \biggr)$\par
   $\int_0^{+\infty} \frac{ d t}{(1+t^2)\sqrt{t}} = \frac{\pi}{\sqrt2} $\par
+}
+\reponse{
+ \begin{enumerate}
+ \item Avec $t=\sin^2\theta$, on obtient $\int_0^{\pi/2}2\sin^2\theta\,d\theta=\frac\pi2$.
+ \item L'intégrale converge en $2$, et une primitive sur chaque intervalle est $\frac32\sqrt[3]{(t-2)^2}$. On obtient $\frac32(0-1)+\frac32(4-0)=\frac92$.
+ \item Avec $t=\frac{a+b}{2}+\frac{b-a}{2}\sin\theta$, on obtient $\int_{-\pi/2}^{\pi/2}d\theta=\pi$.
+ \item Avec $t=\sin\theta$, on obtient $\int_0^{\pi/2}\sin^5\theta\,d\theta=\frac45\times\frac23=\frac{8}{15}$.
+ \item Avec $t=\sin\theta$, puis $u=\tan\theta$, $\int_{-\pi/2}^{\pi/2}\frac{d\theta}{1+\sin^2\theta}=\int_{-\infty}^{+\infty}\frac{du}{1+2u^2}=\frac{\pi}{\sqrt2}$.
+ \item De même, $\int_0^{\pi/2}\frac{d\theta}{4-\sin^2\theta}=\int_0^{+\infty}\frac{du}{4+3u^2}=\frac{\pi}{4\sqrt3}$.
+ \item $(1-t)(1+3t)=\frac43-3\left(t-\frac13\right)^2$. Avec $t=\frac13+\frac23\sin\theta$, $\frac{dt}{\sqrt{(1-t)(1+3t)}}=\frac{d\theta}{\sqrt3}$ et on obtient
+ $$\frac{1}{\sqrt3}\int_{-\pi/6}^{\pi/2}\left(\frac13+\frac23\sin\theta\right)d\theta=\frac{1}{\sqrt3}\left(\frac{2\pi}{9}+\frac23\times\frac{\sqrt3}{2}\right)=\frac{2\pi}{9\sqrt3}+\frac13 .$$
+ \item Avec $v=\sqrt[3]{\frac1t-1}$, $t=\frac{1}{1+v^3}$ et $\sqrt[3]{t^2-t^3}=tv$. On obtient $\int_0^{+\infty}\frac{3v}{2+v^3}\,dv$, soit, avec $v=s\sqrt[3]2$, $\frac{3\sqrt[3]4}{2}\int_0^{+\infty}\frac{s\,ds}{1+s^3}$. Le changement $s\to\frac1s$ donne $\int_0^{+\infty}\frac{s\,ds}{1+s^3}=\int_0^{+\infty}\frac{ds}{1+s^3}$. Leur somme est $\int_0^{+\infty}\frac{ds}{s^2-s+1}=\frac{4\pi}{3\sqrt3}$, donc chacune vaut $\frac{2\pi}{3\sqrt3}$. On trouve $\frac{\pi\sqrt[3]4}{\sqrt3}$.
+ \item Par parties, le crochet est nul et il reste $\int_0^1\frac{t^2\,dt}{(2-t^2)\sqrt{1-t^2}}$. Avec $t=\sin\theta$,
+ $$\int_0^{\pi/2}\left(-1+\frac{2}{2-\sin^2\theta}\right)d\theta=-\frac\pi2+2\int_0^{+\infty}\frac{du}{2+u^2}=\frac{\pi(\sqrt2-1)}{2}.$$
+ \item Avec $u=\frac{1}{t^5}$, on obtient $\frac15\int_0^1\frac{du}{\sqrt{u^2+u+1}}=\frac15\left[\ln\left(2u+1+2\sqrt{u^2+u+1}\right)\right]_0^1=\frac15\ln\frac{3+2\sqrt3}{3}$.
+ \item Avec $u=\sqrt t$, on obtient $\int_0^{+\infty}\frac{2\,du}{1+u^4}=2\times\frac{\pi}{2\sqrt2}=\frac{\pi}{\sqrt2}$.
+ \end{enumerate}
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{1286}
 \titre{exo7 1286}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.integration-segment.a, mp-mpi.integration-intervalle.b, bcpst2.integrales-generalisees}
@@ -24,5 +25,14 @@ $$\int_{0}^{\infty }f(u)du $$
 existe mais telle que :
 $$\int_{0}^{\infty }f^{2}(u)du $$
 n'existe pas.
+}
+\reponse{
+ \textbf{Premier exemple.} Pour $n\geq2$, soit $f$ la fonction nulle sauf sur les intervalles $\left[n-\frac{1}{n^2},n+\frac{1}{n^2}\right]$, où sa courbe est formée des deux côtés d'un triangle de sommet $(n,1)$ :
+ $$f(x)=1-n^2|x-n| .$$
+ Ces intervalles sont disjoints, $f$ est continue et positive. L'aire du triangle de rang $n$ est $\frac{1}{n^2}$, donc $\int_0^xf\leq\sum_{n\geq2}\frac{1}{n^2}$ : l'intégrale converge. Mais $f(n)=1$ pour tout $n\geq2$, donc $f$ ne tend pas vers $0$.
+
+ \textbf{Second exemple.} On prend des triangles de hauteur $n$ et de base $\frac{2}{n^3}$ : $f(x)=n\left(1-n^3|x-n|\right)$ sur $\left[n-\frac{1}{n^3},n+\frac{1}{n^3}\right]$. L'aire du triangle de rang $n$ est encore $\frac{1}{n^2}$, donc $\int_0^{+\infty}f$ converge. Mais
+ $$\int_{n-\frac{1}{n^3}}^{n+\frac{1}{n^3}}f^2(x)\,dx=2n^2\int_0^{\frac{1}{n^3}}(1-n^3s)^2\,ds=\frac{2}{3n},$$
+ et $\sum\frac{2}{3n}$ diverge, donc $\int_0^{+\infty}f^2$ diverge.
 }
 }

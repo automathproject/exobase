@@ -2,10 +2,11 @@
 \exo7id{797}
 \titre{exo7 797}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Théorie}
 \cpge{mpsi-mp2i.integration.b, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.integration-segment.a, mp-mpi.suites-series-fonctions.f}
@@ -19,5 +20,12 @@ Soit $f:[0,1]\rightarrow {\Rr}$ une application continue par morceaux,
 continue en $0,$ trouver une suite $(g_{n})_{n\in \Nn}$ de fonctions en
 escaliers telle que :
 $$\lim_{n\rightarrow \infty }\int_{0}^{1}f(t)g_{n}(t)dt=f(0). $$
+}
+\reponse{
+ Pour $n\geq1$, soit $g_n(t)=n$ si $t\in\left[0,\frac1n\right]$ et $g_n(t)=0$ sinon ($g_0$ est quelconque). C'est une fonction en escalier, et $\int_0^1f(t)g_n(t)\,dt=n\int_0^{1/n}f(t)\,dt$.
+
+ Soit $\varepsilon>0$ et $\eta>0$ tel que $|f(t)-f(0)|\leq\varepsilon$ sur $[0,\eta]$. Pour $n\geq\frac1\eta$,
+ $$\left|n\int_0^{1/n}f(t)\,dt-f(0)\right|\leq n\int_0^{1/n}|f(t)-f(0)|\,dt\leq\varepsilon .$$
+ Donc la limite est $f(0)$.
 }
 }

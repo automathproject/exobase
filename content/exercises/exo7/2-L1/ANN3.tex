@@ -2,10 +2,11 @@
 \exo7id{789}
 \titre{exo7 789}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Théorie}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.derivation.a, bcpst1.integration-segment.a, bcpst1.integration-segment.b}
@@ -19,5 +20,10 @@ Soit $f$ une fonction $C^{1}$ sur $[a,b]$ \`{a} valeurs dans ${\Rr}$.
 On suppose $f(a)=0.$
 Montrer que :
 $$\int_{a}^{b}f^{2}(u)du\leq \frac{(b-a)^{2}}{2}\int_{a}^{b}f^{\prime 2}(u)du. $$
+}
+\reponse{
+ Comme $f(a)=0$, $f(u)=\int_a^uf'(t)\,dt$. D'après l'inégalité de Cauchy-Schwarz,
+ $$f^2(u)\leq\left(\int_a^u1\,dt\right)\left(\int_a^uf'^2(t)\,dt\right)\leq(u-a)\int_a^bf'^2(t)\,dt .$$
+ On intègre sur $[a,b]$ : comme $\int_a^b(u-a)\,du=\frac{(b-a)^2}{2}$, on obtient l'inégalité demandée.
 }
 }

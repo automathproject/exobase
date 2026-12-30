@@ -2,10 +2,11 @@
 \exo7id{1283}
 \titre{exo7 1283}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, bcpst1.derivation.a}
@@ -18,5 +19,10 @@
 Soit $f$ une application $C^{2}$ de ${\Rr}$ dans ${\Rr}$ telle que
 $f+f^{^{\prime \prime }}\geq 0.$ Montrer que :
 $$\forall x\in {\Rr},f(x)+f(x+\pi )\geq 0. $$
+}
+\reponse{
+ Sur $[x,x+\pi]$, $\sin(t-x)\geq0$, donc $\int_x^{x+\pi}\left(f(t)+f''(t)\right)\sin(t-x)\,dt\geq0$. Deux intégrations par parties donnent
+ $$\int_x^{x+\pi}f''(t)\sin(t-x)\,dt=-\int_x^{x+\pi}f'(t)\cos(t-x)\,dt=f(x+\pi)+f(x)-\int_x^{x+\pi}f(t)\sin(t-x)\,dt .$$
+ En ajoutant $\int_x^{x+\pi}f(t)\sin(t-x)\,dt$, on obtient $f(x)+f(x+\pi)\geq0$.
 }
 }

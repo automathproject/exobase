@@ -2,10 +2,11 @@
 \exo7id{4269}
 \titre{exo7 4269}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.polynomes-fractions-rationnelles.h, bcpst1.derivees-primitives-integrales.d, pc.integration.a, psi.integration.a, bcpst2.integrales-generalisees}
@@ -25,5 +26,22 @@
   $\int_0^{+\infty} \frac{ d t}{1+t^4} = \frac{\pi}{2\sqrt2} $\par
   $\int_0^{+\infty} \frac{ t^2\,d t}{1+t^4} = \frac{\pi}{2\sqrt2} $\par
   $\int_1^{+\infty} \frac{ d t}{t^6(1+t^{10})} = \frac{ 4-\pi}{20} $\par
+}
+\reponse{
+ Toutes ces intégrales convergent, par comparaison avec $\frac{1}{t^2}$ à l'infini.
+ \begin{enumerate}
+ \item Avec $t=\tan\theta$, on obtient $\int_0^{\pi/2}\cos^2\theta\,d\theta=\frac\pi4$.
+ \item $t^2+2t+2=(t+1)^2+1$, donc $\left[\Arctan(t+1)\right]_{-\infty}^{+\infty}=\pi$.
+ \item Avec $t=\tan\theta$, on obtient $\int_0^{\pi/2}\cos^6\theta\,d\theta=\frac56\times\frac34\times\frac12\times\frac\pi2=\frac{5\pi}{32}$.
+ \item On suppose $\sin\alpha\neq0$. Notons $I$ l'intégrale et $Q=t^2-2t\cos\alpha+1$. Le changement $t=\frac1u$ sur chacune des demi-droites donne $I=\int_{-\infty}^{+\infty}\frac{u^2\,du}{(u^2+1)Q(u)}$. En ajoutant les deux expressions,
+ $$2I=\int_{-\infty}^{+\infty}\frac{dt}{Q(t)}=\int_{-\infty}^{+\infty}\frac{dt}{(t-\cos\alpha)^2+\sin^2\alpha}=\frac{\pi}{|\sin\alpha|}.$$
+ \item $\frac{2t^2+1}{(t^2+1)^2}=\frac{2}{t^2+1}-\frac{1}{(t^2+1)^2}$, donc on obtient $\pi-\frac\pi4=\frac{3\pi}{4}$.
+ \item Si $|a|\neq1$ et $a\neq0$, $\frac{t^2}{(t^2+1)(t^2+a^2)}=\frac{1}{a^2-1}\left(\frac{a^2}{t^2+a^2}-\frac{1}{t^2+1}\right)$, donc on obtient $\frac{\pi(|a|-1)}{a^2-1}=\frac{\pi}{1+|a|}$. Un calcul direct montre que la formule reste vraie pour $a=0$ (l'intégrale vaut $\pi$) et $|a|=1$ (elle vaut $\pi-\frac\pi2$).
+ \item Notons $A=\int_0^{+\infty}\frac{dt}{1+t^4}$ et $B=\int_0^{+\infty}\frac{t^2\,dt}{1+t^4}$. Le changement $t=\frac1u$ donne $A=B$. Avec $v=t-\frac1t$,
+ $$A+B=\int_0^{+\infty}\frac{1+\frac{1}{t^2}}{t^2+\frac{1}{t^2}}\,dt=\int_{-\infty}^{+\infty}\frac{dv}{v^2+2}=\frac{\pi}{\sqrt2}.$$
+ Donc $A=\frac{\pi}{2\sqrt2}$.
+ \item On vient de voir que $B=A=\frac{\pi}{2\sqrt2}$.
+ \item Avec $u=\frac{1}{t^5}$, $\frac{dt}{t^6}=-\frac{du}{5}$ et on obtient $\frac15\int_0^1\frac{u^2}{1+u^2}\,du=\frac15\left(1-\frac\pi4\right)=\frac{4-\pi}{20}$.
+ \end{enumerate}
 }
 }

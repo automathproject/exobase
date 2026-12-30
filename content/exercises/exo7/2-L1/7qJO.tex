@@ -2,10 +2,11 @@
 \exo7id{4283}
 \titre{exo7 4283}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2010-03-12}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.integration-segment.a, bcpst1.integration-segment.b, mp-mpi.integration-intervalle.b, bcpst2.integrales-generalisees}
@@ -19,5 +20,10 @@ Soit $f$ une application continue de $[1,+\infty[$ dans $\R$.
 Montrer que si l'intégrale $ \int_{t=1}^{+\infty} f(t)\,d t$ converge, il en est de même
 de l'intégrale $ \int_{t=1}^{+\infty} \frac{f(t)}t\,d t$.
 On pourra introduire la fonction $F(x) =  \int_{t=1}^x f(t)\,d t$.
+}
+\reponse{
+ $F$ est de classe $\mathcal{C}^1$, $F'=f$ et $F(1)=0$. Pour $x\geq1$, on intègre par parties :
+ $$\int_1^x\frac{f(t)}{t}\,dt=\frac{F(x)}{x}+\int_1^x\frac{F(t)}{t^2}\,dt .$$
+ Par hypothèse, $F$ a une limite finie en $+\infty$. Continue, elle est donc bornée par un réel $M$. Ainsi $\frac{F(x)}{x}\to0$ et $\left|\frac{F(t)}{t^2}\right|\leq\frac{M}{t^2}$, donc $\int_1^{+\infty}\frac{F(t)}{t^2}\,dt$ converge absolument. L'intégrale $\int_1^{+\infty}\frac{f(t)}{t}\,dt$ converge.
 }
 }

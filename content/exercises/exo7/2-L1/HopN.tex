@@ -2,10 +2,11 @@
 \exo7id{803}
 \titre{exo7 803}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Théorie}
 \cpge{mpsi-mp2i.limites-continuite.a, pcsi.limites-continuite.a, ptsi.limites-continuite.a, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.limites-continuite.a, bcpst1.integration-segment.a, bcpst1.integration-segment.b}
@@ -26,5 +27,14 @@ pour $x>A$~; estimer l'erreur\dots{} et faire un dessin~!).
 
 Pour $x\geq 0$, on pose $F(x)=\int_0^x\sqrt{1+\frac{\sin^2 t}{1+t^2}}\,dt$.
 Étudier la branche infinie du graphe de $F$ quand $x\to+\infty$.
+}
+\reponse{
+ \textbf{Moyenne.} Soit $\epsilon>0$ et $A>0$ tel que $l-\epsilon\leq f(t)\leq l+\epsilon$ pour $t\geq A$. Pour $x>A$,
+ $$\left|\frac1x\int_0^xf(t)\,dt-l\right|\leq\frac1x\int_0^A|f(t)-l|\,dt+\frac1x\int_A^x|f(t)-l|\,dt\leq\frac{C}{x}+\epsilon,$$
+ où $C=\int_0^A|f(t)-l|\,dt$ ne dépend pas de $x$. Pour $x\geq\frac C\epsilon$, le majorant est inférieur à $2\epsilon$. Donc la limite est $l$.
+
+ \textbf{Branche infinie de} $F$. L'intégrande tend vers $1$, donc $\frac{F(x)}{x}\to1$. Étudions $F(x)-x$ :
+ $$F(x)-x=\int_0^x\left(\sqrt{1+\frac{\sin^2t}{1+t^2}}-1\right)dt .$$
+ Comme $0\leq\sqrt{1+u}-1\leq\frac u2$ pour $u\geq0$, l'intégrande est compris entre $0$ et $\frac{1}{2(1+t^2)}$. Donc $F(x)-x$ est croissante et majorée par $\frac\pi4$ : elle converge vers un réel $c\in\left]0,\frac\pi4\right]$. La droite d'équation $y=x+c$ est asymptote à la courbe en $+\infty$, et la courbe est en dessous.
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{2325}
 \titre{exo7 2325}
 \auteur{matexo1}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2002-02-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Primitives diverses}
 \cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, bcpst1.derivees-primitives-integrales.c}
@@ -29,5 +30,26 @@ t &\mapsto & {\sqrt[3]{1+\sqrt[4]t} \over {\sqrt{t}}}, \\
 t &\mapsto & \sqrt{t \sqrt{t \sqrt{t}}}, \\
 t &\mapsto & { {1 \over {t^2}} \sqrt[4]{t+1 \over {t-1}}}.
 \end{eqnarray*}
+}
+\reponse{
+ Sur tout intervalle où la fonction est définie, et à une constante près :
+ \begin{enumerate}
+ \item $\displaystyle\int\tan t\,dt=-\ln|\cos t|$.
+ \item Par parties, $\displaystyle\int\Argsh t\,dt=t\Argsh t-\sqrt{1+t^2}$.
+ \item Avec $u=\tan t$, $\frac{1}{\cos^6t}dt=(1+u^2)^2du$, donc on obtient $\displaystyle\frac{\tan^4t}{4}+\frac{\tan^6t}{3}+\frac{\tan^8t}{8}$.
+ \item Avec $t=u^6$, on intègre $\frac{6u^3}{u+1}=6\left(u^2-u+1-\frac{1}{u+1}\right)$ : on obtient $\displaystyle2\sqrt t-3\sqrt[3]t+6\sqrt[6]t-6\ln\left(1+\sqrt[6]t\right)$.
+ \item Pour $t\neq\frac23$, $\frac{1}{2\sqrt t+\sqrt{t+2}}=\frac{2\sqrt t-\sqrt{t+2}}{3t-2}$. On intègre les deux termes avec $u=\sqrt t$ et $v=\sqrt{t+2}$. Après simplification, on trouve
+ $$\frac43\sqrt t-\frac23\sqrt{t+2}+\frac{4\sqrt6}{9}\ln\frac{\sqrt{3t+6}+2\sqrt2}{\sqrt{3t}+\sqrt2},$$
+ qui convient aussi en $\frac23$ par continuité.
+ \item On écrit $t=(1+t)-1$ : $\displaystyle\frac{n}{2n+1}(1+t)^{2+\frac1n}-\frac{n}{n+1}(1+t)^{1+\frac1n}$.
+ \item $\ch^3t=(1+\sh^2t)\ch t$, donc on obtient $\displaystyle\sh t+\frac{\sh^3t}{3}$.
+ \item Avec $u=a^2-t^2$, on intègre $-\frac{a^2-u}{2u^{3/2}}$ : $\displaystyle\frac{a^2}{\sqrt u}+\sqrt u=\frac{2a^2-t^2}{\sqrt{a^2-t^2}}$.
+ \item Avec $t=u^4$, on intègre $4u\sqrt[3]{1+u}$, avec $u=(1+u)-1$ : $\displaystyle\frac{12}{7}\left(1+\sqrt[4]t\right)^{7/3}-3\left(1+\sqrt[4]t\right)^{4/3}$.
+ \item $\sqrt{t\sqrt{t\sqrt t}}=t^{7/8}$, donc on obtient $\displaystyle\frac{8}{15}t^{15/8}$.
+ \item Posons $u=\sqrt[4]{\frac{t+1}{t-1}}$. Alors $\frac1t=\frac{u^4-1}{u^4+1}$, donc $\frac{dt}{t^2}=-\frac{8u^3}{(u^4+1)^2}du$. Une intégration par parties donne
+ $$\int\frac{-8u^4}{(u^4+1)^2}\,du=\frac{2u}{u^4+1}-2\int\frac{du}{1+u^4},\qquad\frac{2u}{u^4+1}=\frac{(t-1)u}{t}.$$
+ On obtient
+ $$\frac{(t-1)u}{t}-\frac{1}{2\sqrt2}\ln\frac{u^2+u\sqrt2+1}{u^2-u\sqrt2+1}-\frac{1}{\sqrt2}\left(\Arctan(u\sqrt2+1)+\Arctan(u\sqrt2-1)\right).$$
+ \end{enumerate}
 }
 }

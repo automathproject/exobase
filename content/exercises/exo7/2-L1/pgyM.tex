@@ -2,10 +2,11 @@
 \exo7id{1290}
 \titre{exo7 1290}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégrale impropre}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.integration-segment.a, mp-mpi.integration-intervalle.b, mp-mpi.integration-intervalle.e, bcpst2.integrales-generalisees}
@@ -18,5 +19,14 @@
 \'Etudier la nature de
 $$\int_{0}^{\infty }\frac{\sin t}{t^{\alpha }}dt $$
 selon $\alpha \in {\Rr}.$
+}
+\reponse{
+ \textbf{En} $0$, $\frac{\sin t}{t^\alpha}\sim\frac{1}{t^{\alpha-1}}$, de signe constant : il y a convergence si et seulement si $\alpha<2$.
+
+ \textbf{En} $+\infty$, si $\alpha>0$, par parties,
+ $$\int_1^x\frac{\sin t}{t^\alpha}\,dt=\left[-\frac{\cos t}{t^\alpha}\right]_1^x-\alpha\int_1^x\frac{\cos t}{t^{\alpha+1}}\,dt,$$
+ qui a une limite finie : il y a convergence. Si $\alpha\leq0$, $t^{-\alpha}\geq1$ pour $t\geq1$, donc $\int_{2n\pi}^{(2n+1)\pi}\frac{\sin t}{t^\alpha}\,dt\geq\int_{2n\pi}^{(2n+1)\pi}\sin t\,dt=2$ pour $n\geq1$ : il y a divergence.
+
+ \textbf{Conclusion.} L'intégrale converge si et seulement si $0<\alpha<2$. (Elle converge absolument si et seulement si $1<\alpha<2$.)
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{817}
 \titre{exo7 817}
 \auteur{ridde}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{1999-11-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Intégration par parties}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, bcpst1.derivees-primitives-integrales.d, bcpst1.derivation.a}
@@ -20,7 +21,19 @@ Soit $f \in C^{2} ([a, b], \Rr)$.
 \begin{enumerate}
     \item \question{Montrer que $\int_{a}^{b}f (t)dt = \frac{b-a}2 (f (a) + f (b)) +
   \frac 12 \int_a^b f'' (x) (a-x) (b-x)dx$.}
+    \reponse{
+     Soit $p(x)=(a-x)(b-x)$, donc $p(a)=p(b)=0$, $p'(x)=2x-a-b$, $p'(b)=b-a=-p'(a)$ et $p''=2$. Deux intégrations par parties donnent
+     \begin{align*}
+     \int_a^bf''(x)p(x)\,dx&=-\int_a^bf'(x)p'(x)\,dx=-\left[f(x)p'(x)\right]_a^b+2\int_a^bf(x)\,dx\\
+     &=-(b-a)(f(a)+f(b))+2\int_a^bf(x)\,dx .
+     \end{align*}
+     On divise par $2$.
+    }
     \item \question{En d\'eduire un encadrement de  $\int_{a}^{b}f (t)dt $ si $\forall x\in [a, b]
  \,\,  m \leq f'' (x) \leq M$.}
+    \reponse{
+     Sur $[a,b]$, $p(x)\leq0$ et $\int_a^bp(x)\,dx=-\frac{(b-a)^3}{6}$. De $m\leq f''\leq M$, on tire $Mp\leq f''p\leq mp$. En intégrant et en utilisant la question 1,
+     $$\frac{b-a}{2}(f(a)+f(b))-\frac{M(b-a)^3}{12}\leq\int_a^bf(t)\,dt\leq\frac{b-a}{2}(f(a)+f(b))-\frac{m(b-a)^3}{12}.$$
+    }
 \end{enumerate}
 }

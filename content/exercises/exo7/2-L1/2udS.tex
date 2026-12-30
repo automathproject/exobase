@@ -2,10 +2,11 @@
 \exo7id{1273}
 \titre{exo7 1273}
 \auteur{legall}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Autre}
 \cpge{mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, bcpst1.derivees-primitives-integrales.d, bcpst1.integration-segment.b}
@@ -17,5 +18,11 @@
 \question{
 Soit $  f :[0,1]\rightarrow { \Rr}  $ une fonction de classe $  C ^1  .$
 Montrer que $  \displaystyle{\lim _{n\rightarrow \infty } \int _0 ^1 \hbox{cos}(nt)f(t)dt=0 }  .$
+}
+\reponse{
+ On intègre par parties, pour $n\geq1$ :
+ $$\int_0^1\cos(nt)f(t)\,dt=\frac{\sin(n)f(1)}{n}-\frac1n\int_0^1\sin(nt)f'(t)\,dt .$$
+ Comme $f'$ est continue sur $[0,1]$,
+ $$\left|\int_0^1\cos(nt)f(t)\,dt\right|\leq\frac1n\left(|f(1)|+\int_0^1|f'(t)|\,dt\right)\to0 .$$
 }
 }

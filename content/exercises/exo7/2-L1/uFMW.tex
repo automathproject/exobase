@@ -2,10 +2,11 @@
 \exo7id{804}
 \titre{exo7 804}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Théorie}
 \cpge{mpsi-mp2i.derivabilite.c, pcsi.derivabilite.c, ptsi.derivabilite.c, mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, bcpst1.derivation.b, bcpst1.integration-segment.c}
@@ -25,6 +26,11 @@ Montrer qu'il existe $c_1,c_2\in[a,b]$ tels que $c_1<c_2$ et
 $\varphi'(c_1)=\varphi'(c_2)=0$, puis qu'il existe $c\in[a,b]$ tel que
 $\varphi''(c)=0$. En déduire une majoration de $\vert A\vert$ pour 
 $x\in[a,b]$. On convient de poser $A(a)=A(b)=0$.}
+    \reponse{
+     On a $\varphi(a)=\varphi(b)=0$ et, par le choix de $A$, $\varphi(x)=0$. D'après le théorème de Rolle sur $[a,x]$ et $[x,b]$, il existe $c_1\in\left]a,x\right[$ et $c_2\in\left]x,b\right[$ tels que $\varphi'(c_1)=\varphi'(c_2)=0$. En l'appliquant à $\varphi'$ sur $[c_1,c_2]$, il existe $c\in\left]c_1,c_2\right[$ tel que $\varphi''(c)=0$.
+
+     La dérivée seconde de $(b-t)(t-a)$ est $-2$, donc $\varphi''(t)=f''(t)+2A$. Ainsi $A=-\frac{f''(c)}{2}$ et $|A(x)|\leq\dfrac M2$, ce qui est vrai aussi pour $x=a$ et $x=b$.
+    }
     \item \question{On note $E$ l'erreur commise en remplaçant $\int_a^bf(x)\,dx$ par
 l'aire du trapèze défini par l'axe des $x$, les droites $x=a$ et
 $x=b$ et la corde du graphe joignant les points $(a,f(a))$ et $(b,f(b))$
@@ -32,16 +38,35 @@ $x=b$ et la corde du graphe joignant les points $(a,f(a))$ et $(b,f(b))$
 Montrer que $E=\int_a^bA(x)(b-x)(x-a)\,dx$, et vérifier que
 l'intégrale a un sens. En déduire que
 $\vert E\vert\leq\frac{M(b-a)^3}{12}$ (utiliser 1)).}
+    \reponse{
+     Notons $\ell(x)=f(a)+(x-a)\frac{f(b)-f(a)}{b-a}$ la fonction affine qui correspond à la corde. L'aire (algébrique) du trapèze est $\int_a^b\ell(x)\,dx$. Comme $\varphi(x)=0$, $f(x)-\ell(x)=A(x)(b-x)(x-a)$ pour tout $x\in[a,b]$ (c'est évident aux bornes). Cette fonction est continue, car $f-\ell$ l'est : l'intégrale a un sens, et
+     $$E=\int_a^b\left(f(x)-\ell(x)\right)dx=\int_a^bA(x)(b-x)(x-a)\,dx .$$
+     D'après la question 1,
+     $$|E|\leq\frac M2\int_a^b(b-x)(x-a)\,dx=\frac M2\times\frac{(b-a)^3}{6}=\frac{M(b-a)^3}{12}.$$
+    }
     \item \question{Pour $n\geq1$ on pose $I_n=\frac{b-a}{n}\Bigl[\frac{f(a)}{2}+f(x_1)+
 f(x_2)+\cdots+f(x_{n-1})+\frac{f(b)}{2}\Bigr]$ où $x_p=a+p\frac{b-a}{n}$ pour
 $p=1,2,\ldots,n-1$. Montrer que $I_n$ est la somme des aires des trapèzes
 construits sur les points d'abscisses $a,x_1,x_2,\ldots,x_{n-1},b$ et
 les cordes correspondantes du graphe de $f$ (dessiner~!). Montrer que
 $$\biggl\vert\int_a^b f(x)\,dx-In\biggr\vert\leq\frac{M(b-a)^3}{12n^2}$$}
+    \reponse{
+     Posons $x_0=a$, $x_n=b$ et $h=\frac{b-a}{n}$. L'aire du trapèze construit sur $[x_p,x_{p+1}]$ est $h\frac{f(x_p)+f(x_{p+1})}{2}$. Dans la somme, $f(a)$ et $f(b)$ apparaissent une fois, avec le coefficient $\frac12$, et les autres $f(x_p)$ deux fois : on obtient $I_n$.
+
+     D'après la question 2, l'erreur commise sur chaque intervalle est majorée par $\frac{Mh^3}{12}$. Au total,
+     $$\left|\int_a^bf(x)\,dx-I_n\right|\leq n\frac{Mh^3}{12}=\frac{M(b-a)^3}{12n^2}.$$
+    }
     \item \question{On prend $[a,b]=[0,1]$ et $f(x)=e^{-x^2}$. Calculer
 $M=\sup_{[0,1]}\vert f''\vert$.
 Déterminer $n$ pour que la méthode des trapèzes avec $n$ intervalles
 donne un nombre qui approche $\int_0^1e^{-x^2}\,dx$ à moins de $10^{-2}$
 près. En déduire un encadrement de cette intégrale.}
+    \reponse{
+     $f''(x)=(4x^2-2)e^{-x^2}$ et $f'''(x)=4x(3-2x^2)e^{-x^2}\geq0$ sur $[0,1]$. Donc $f''$ croît de $-2$ à $\frac2e$, et $M=2$.
+
+     L'erreur est majorée par $\frac{2}{12n^2}=\frac{1}{6n^2}$. Il suffit que $6n^2\geq100$ : $n=5$ convient, avec une erreur majorée par $\frac{1}{150}<0{,}0067$. On calcule
+     $$I_5=\frac15\left(\frac12+e^{-0{,}04}+e^{-0{,}16}+e^{-0{,}36}+e^{-0{,}64}+\frac{e^{-1}}{2}\right)\approx0{,}7444 .$$
+     Donc $0{,}737<\displaystyle\int_0^1e^{-x^2}\,dx<0{,}752$. (La valeur exacte est proche de $0{,}7468$.)
+    }
 \end{enumerate}
 }

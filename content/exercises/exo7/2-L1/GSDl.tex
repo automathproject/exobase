@@ -2,10 +2,11 @@
 \exo7id{833}
 \titre{exo7 833}
 \auteur{bodin}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Calcul d'intégrales}
 \sousChapitre{Primitives diverses}
 \cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, bcpst1.derivees-primitives-integrales.c}
@@ -26,5 +27,16 @@ $$
 \int \frac {\sin ax + \cos bx}{e^x}dx \quad ; \quad
 \int \frac {x(2+\cos x)}{\sin^2x}dx.
 $$
+}
+\reponse{
+ \begin{itemize}
+ \item $\ch2x=\ch^2x+\sh^2x=\ch^2x(1+\mathrm{th}^2x)$. Avec $u=\mathrm{th}\,x$, $du=\frac{dx}{\ch^2x}$ et on intègre $\frac{du}{\sqrt{1+u^2}}$ : $\displaystyle\Argsh(\mathrm{th}\,x)$.
+ \item Par parties, $\displaystyle\int\frac{x}{\cos^2x}\,dx=x\tan x+\ln|\cos x|$.
+ \item $1-\tan^2x=\frac{\cos2x}{\cos^2x}$, donc l'intégrande vaut $\frac{2\cos^4x}{\cos2x}=\frac{(1+\cos2x)^2}{2\cos2x}=\frac{1}{2\cos2x}+1+\frac{\cos2x}{2}$. Une primitive est $\displaystyle x+\frac{\sin2x}{4}+\frac14\ln\left|\tan\left(x+\frac\pi4\right)\right|$.
+ \item En passant par $e^{(-1+ia)x}$ et $e^{(-1+ib)x}$, on trouve
+ $$-\frac{e^{-x}(\sin ax+a\cos ax)}{1+a^2}+\frac{e^{-x}(b\sin bx-\cos bx)}{1+b^2}.$$
+ \item Une primitive de $\frac{2+\cos x}{\sin^2x}$ est $-\frac{1+2\cos x}{\sin x}$. Par parties, on obtient
+ $$-\frac{x(1+2\cos x)}{\sin x}+2\ln|\sin x|+\ln\left|\tan\frac x2\right|.$$
+ \end{itemize}
 }
 }

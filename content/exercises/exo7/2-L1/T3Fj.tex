@@ -2,6 +2,7 @@
 \exo7id{805}
 \titre{exo7 805}
 \auteur{cousquer}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-30}
 \organisation{exo7}
 \datecreate{2003-10-01}
 \isIndication{false}
@@ -25,9 +26,36 @@ paramètre appartenant à $[0,1\mathclose[$. \\Calculer l'aire $S$ limitée par 
 de deux façons~:}
 \begin{enumerate}
     \item \question{En se ramenant au calcul de $\int_0^{2\pi}\frac{dt}{(1+\lambda\cos t)^2}$.}
+    \reponse{
+Posons $D(t)=1+\lambda\cos t>0$. On calcule $x'=-\frac{\sin t}{D^2}$ et $y'=\frac{\cos t+\lambda}{D^2}$, donc
+$$xy'-yx'=\frac{\cos^2t+\lambda\cos t+\sin^2t}{D^3}=\frac{1}{D^2}.$$
+La courbe est fermée, parcourue une fois dans le sens direct quand $t$ varie de $0$ à $2\pi$ (son angle polaire est $t$). L'aire est
+$$S=\frac12\int_0^{2\pi}(xy'-yx')\,dt=\frac12\int_0^{2\pi}\frac{dt}{(1+\lambda\cos t)^2}.$$
+
+\textbf{Calcul de l'intégrale.} La fonction $\frac{\sin t}{D}$ est périodique et a pour dérivée $\frac{\cos t+\lambda}{D^2}$, dont l'intégrale sur $[0,2\pi]$ est nulle. Pour $\lambda\neq0$, $\cos t+\lambda=\frac{D-(1-\lambda^2)}{\lambda}$, donc
+$$\int_0^{2\pi}\frac{dt}{D^2}=\frac{1}{1-\lambda^2}\int_0^{2\pi}\frac{dt}{D}.$$
+Avec $u=\tan\frac t2$, $\int_{-\pi}^\pi\frac{dt}{D}=\int_{-\infty}^{+\infty}\frac{2\,du}{(1+\lambda)+(1-\lambda)u^2}=\frac{2\pi}{\sqrt{1-\lambda^2}}$. On obtient
+$$S=\frac{\pi}{(1-\lambda^2)^{3/2}},$$
+ce qui est vrai aussi pour $\lambda=0$ (un disque de rayon $1$).
+    }
     \item \question{En reconnaissant la nature géométrique de $C$.}
+    \reponse{
+En coordonnées polaires, $C$ a pour équation $r=\frac{1}{1+\lambda\cos\theta}$ : c'est une ellipse de foyer $O$ et d'excentricité $\lambda$ (un cercle si $\lambda=0$). En effet, $r=1-\lambda x$, donc $x^2+y^2=(1-\lambda x)^2$, ce qui s'écrit
+$$\frac{\left(x+\frac{\lambda}{1-\lambda^2}\right)^2}{a^2}+\frac{y^2}{b^2}=1\qquad\text{avec}\qquad a=\frac{1}{1-\lambda^2},\quad b=\frac{1}{\sqrt{1-\lambda^2}}.$$
+Son aire est $S=\pi ab=\dfrac{\pi}{(1-\lambda^2)^{3/2}}$.
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\draw[->] (-2.4,0) -- (1.3,0) node[below] {$x$};
+\draw[->] (0,-1.5) -- (0,1.5) node[left] {$y$};
+\draw[blue,thick,domain=0:360,samples=120,smooth] plot ({cos(\x)/(1+0.5*cos(\x))},{sin(\x)/(1+0.5*cos(\x))});
+\fill (0,0) circle (0.03) node[below right] {$O$};
+\draw (-2,0.04) -- (-2,-0.04) node[below left] {$-2$};
+\draw (0.667,0.04) -- (0.667,-0.04) node[below right] {$\frac23$};
+\fill (-0.667,0) circle (0.02) node[below] {$-\frac23$};
+\end{tikzpicture}
+
+La courbe $C$ pour $\lambda=\frac12$
+\end{center}
+    }
 \end{enumerate}
-\reponse{
-$\displaystyle S=\frac{\pi}{(1-\lambda^2)^{3/2}}$.
-}
 }
