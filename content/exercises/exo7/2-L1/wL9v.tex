@@ -2,10 +2,11 @@
 \exo7id{3926}
 \titre{exo7 3926}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Fonctions circulaires et hyperboliques inverses}
 \sousChapitre{Fonctions circulaires inverses}
 \cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, bcpst1.trigonometrie}
@@ -16,6 +17,18 @@
 \contenu{
 \begin{enumerate}
     \item \question{Montrer que : $4\arctan\frac 15 - \arctan \frac 1{239} = \frac \pi4$.}
+    \reponse{
+     Posons $\theta=\arctan\frac15$ et $\varphi=\arctan\frac{1}{239}$. On a
+     $$\tan2\theta=\frac{\frac25}{1-\frac{1}{25}}=\frac{5}{12},\qquad\tan4\theta=\frac{\frac56}{1-\frac{25}{144}}=\frac{120}{119},$$
+     $$\tan(4\theta-\varphi)=\frac{\frac{120}{119}-\frac{1}{239}}{1+\frac{120}{119\times239}}=\frac{28561}{28561}=1 .$$
+     De plus $\tan2\theta=\frac{5}{12}<1$ et $2\theta\in\left]0,\frac\pi2\right[$, donc $0<2\theta<\frac\pi4$ et $0<4\theta<\frac\pi2$. Comme $0<\varphi<\frac\pi2$, $4\theta-\varphi\in\left]-\frac\pi2,\frac\pi2\right[$. Le seul réel de cet intervalle dont la tangente vaut $1$ est $\frac\pi4$, donc $4\arctan\frac15-\arctan\frac{1}{239}=\frac\pi4$.
+    }
     \item \question{Montrer que : $\arcsin\frac 45 + \arcsin \frac 5{13} + \arcsin \frac {16}{65} = \frac \pi2$.}
+    \reponse{
+     Posons $a=\arcsin\frac45$ et $b=\arcsin\frac{5}{13}$, tous deux dans $\left]0,\frac\pi2\right[$. Alors $\cos a=\sqrt{1-\frac{16}{25}}=\frac35$ et $\cos b=\sqrt{1-\frac{25}{169}}=\frac{12}{13}$, donc
+     $$\cos(a+b)=\frac35\times\frac{12}{13}-\frac45\times\frac{5}{13}=\frac{36-20}{65}=\frac{16}{65}.$$
+     Comme $a+b\in\left]0,\pi\right[$, $a+b=\arccos\frac{16}{65}$. Or $\arccos u+\arcsin u=\frac\pi2$ pour tout $u\in[-1,1]$, donc
+     $$\arcsin\frac45+\arcsin\frac{5}{13}+\arcsin\frac{16}{65}=\frac\pi2 .$$
+    }
 \end{enumerate}
 }

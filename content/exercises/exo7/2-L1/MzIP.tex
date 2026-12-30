@@ -2,10 +2,11 @@
 \exo7id{751}
 \titre{exo7 751}
 \auteur{bodin}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Fonctions circulaires et hyperboliques inverses}
 \sousChapitre{Fonctions circulaires inverses}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d, bcpst1.trigonometrie, bcpst1.limites-continuite.d}
@@ -23,5 +24,20 @@ $$
 $$
 \Arctan \frac{\sqrt{1-x^2}}{x}.
 $$
+}
+\reponse{
+ \textbf{Première expression} (définie pour $x\neq\frac\pi2$). Si $-\frac\pi2<x<\frac\pi2$, $\Arctan(\tan x)=x$. Si $\frac\pi2<x<\frac{3\pi}{2}$, alors $x-\pi\in\left]-\frac\pi2,\frac\pi2\right[$ et $\tan(x-\pi)=\tan x$, donc $\Arctan(\tan x)=x-\pi$.
+
+ \textbf{Deuxième expression} (définie pour $x\neq\pi$). On a $1-\cos x=2\sin^2\frac x2$ et $1+\cos x=2\cos^2\frac x2$, donc l'expression vaut $\Arctan\left|\tan\frac x2\right|$, avec $\frac x2\in\left]0,\pi\right[$.
+ \begin{itemize}
+ \item Si $0<x<\pi$, $\tan\frac x2>0$ et l'expression vaut $\frac x2$.
+ \item Si $\pi<x<2\pi$, $\left|\tan\frac x2\right|=-\tan\frac x2=\tan\left(\pi-\frac x2\right)$ avec $\pi-\frac x2\in\left]0,\frac\pi2\right[$, et l'expression vaut $\pi-\frac x2$.
+ \end{itemize}
+
+ \textbf{Troisième expression} (définie pour $x\in[-1,1]$, $x\neq0$). Posons $\theta=\arccos x\in[0,\pi]$. Alors $\sqrt{1-x^2}=\sin\theta$, donc l'expression vaut $\Arctan(\tan\theta)$.
+ \begin{itemize}
+ \item Si $0<x\leq1$, $\theta\in\left[0,\frac\pi2\right[$ et l'expression vaut $\arccos x$.
+ \item Si $-1\leq x<0$, $\theta\in\left]\frac\pi2,\pi\right]$ et l'expression vaut $\arccos x-\pi$.
+ \end{itemize}
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{762}
 \titre{exo7 762}
 \auteur{bodin}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Fonctions circulaires et hyperboliques inverses}
 \sousChapitre{Fonctions hyperboliques et hyperboliques inverses}
 \cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.b, pcsi.calcul-algebrique-trigonometrie.b, ptsi.calcul-algebrique-trigonometrie.b, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c}
@@ -21,5 +22,19 @@ $\left\lbrace
  \mathrm{ch}x+\mathrm{sh}y=a  \\
  \mathrm{sh}x+\mathrm{ch}y=b
 \end{array}\right.$.
+}
+\reponse{
+ En ajoutant puis en soustrayant les deux équations, le système équivaut à
+ $$e^x+e^y=a+b,\qquad e^{-x}-e^{-y}=a-b .$$
+ Posons $s=a+b$, $d=a-b$, $X=e^x$ et $Y=e^y$. On cherche $X>0$ et $Y>0$.
+
+ \textbf{Si $a+b\leq0$}, il n'y a pas de solution, car $X+Y>0$.
+
+ \textbf{Si $a+b>0$}, posons $u=Y-X$. Alors $X=\frac{s-u}{2}$ et $Y=\frac{s+u}{2}$, et la condition $X,Y>0$ s'écrit $|u|<s$. La seconde équation devient $Y-X=d\,XY$, soit $u=\frac d4\left(s^2-u^2\right)$, ou encore
+ $$P(u)=d\,u^2+4u-d\,s^2=0 .$$
+ On a $P(s)=4s>0$ et $P(-s)=-4s<0$, donc $P$, de degré au plus $2$, a exactement une racine dans $\left]-s,s\right[$. Si $d\neq0$, le produit des racines est $-s^2$ et la racine cherchée est celle de plus petite valeur absolue :
+ $$u=\frac{-2+\sqrt{4+d^2s^2}}{d}=\frac{d\,s^2}{2+\sqrt{4+d^2s^2}},$$
+ et la dernière expression convient encore si $d=0$. Le système a donc une unique solution :
+ $$x=\ln\frac{a+b-u}{2},\quad y=\ln\frac{a+b+u}{2},\qquad\text{avec}\quad u=\frac{(a-b)(a+b)^2}{2+\sqrt{4+(a^2-b^2)^2}} .$$
 }
 }

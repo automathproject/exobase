@@ -2,10 +2,11 @@
 \exo7id{3929}
 \titre{exo7 3929}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Fonctions circulaires et hyperboliques inverses}
 \sousChapitre{Fonctions circulaires inverses}
 \cpge{mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, bcpst1.polynomes-reels.a}
@@ -18,5 +19,14 @@
 Pour $n \in \N$, on pose $f_n(x) = \cos(n\arccos x )$ et
 $g_n(x) = \frac {\sin( n\arccos x )}{\sqrt{1-x^2}}$.
 Montrer que $f_n$ et $g_n$ sont des fonctions polynomiales.
+}
+\reponse{
+ Soit $x\in[-1,1]$ et $\theta=\arccos x$. Alors $\theta\in[0,\pi]$, $\cos\theta=x$ et $\sin\theta=\sqrt{1-x^2}$. D'après les formules de Moivre et du binôme,
+ $$\cos(n\theta)+i\sin(n\theta)=\left(\cos\theta+i\sin\theta\right)^n=\sum_{j=0}^{n}C_n^j\,i^j\cos^{n-j}\theta\,\sin^j\theta .$$
+ Les termes d'indice pair $j=2k$ donnent la partie réelle, ceux d'indice impair $j=2k+1$ la partie imaginaire. Avec $\sin^2\theta=1-x^2$,
+ $$f_n(x)=\cos(n\theta)=\sum_{0\leq2k\leq n}(-1)^kC_n^{2k}\,x^{n-2k}\left(1-x^2\right)^k ,$$
+ et, pour $x\in\left]-1,1\right[$, après division par $\sin\theta=\sqrt{1-x^2}$,
+ $$g_n(x)=\frac{\sin(n\theta)}{\sin\theta}=\sum_{1\leq2k+1\leq n}(-1)^kC_n^{2k+1}\,x^{n-2k-1}\left(1-x^2\right)^k .$$
+ Ces deux expressions sont polynomiales en $x$. (Pour $n=0$, $f_0=1$ et $g_0=0$.)
 }
 }

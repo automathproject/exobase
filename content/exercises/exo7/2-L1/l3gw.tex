@@ -2,10 +2,11 @@
 \exo7id{3931}
 \titre{exo7 3931}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Fonctions circulaires et hyperboliques inverses}
 \sousChapitre{Fonctions circulaires inverses}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.b, pcsi.techniques-calcul-fonctions.b, ptsi.techniques-calcul-fonctions.b, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c}
@@ -17,5 +18,10 @@
 \question{
 Montrer que~:
 $\forall\ x\in{]-1,1[},\ |\arcsin(x)| \le \frac{|x|}{\sqrt{1-x^2}}$.
+}
+\reponse{
+ Soit $x\in\left]-1,1\right[$ et $\theta=\arcsin x\in\left]-\frac\pi2,\frac\pi2\right[$. Alors $\cos\theta=\sqrt{1-x^2}$ et $\frac{|x|}{\sqrt{1-x^2}}=|\tan\theta|$. Il s'agit donc de montrer que $|\theta|\leq|\tan\theta|$ sur $\left]-\frac\pi2,\frac\pi2\right[$, et par parité il suffit de le faire pour $\theta\geq0$.
+
+ La fonction $h:\theta\mapsto\tan\theta-\theta$ est dérivable sur $\left[0,\frac\pi2\right[$, avec $h'(\theta)=\tan^2\theta\geq0$. Elle est croissante et $h(0)=0$, donc $h\geq0$ : $\tan\theta\geq\theta\geq0$. D'où le résultat.
 }
 }

@@ -2,10 +2,11 @@
 \exo7id{769}
 \titre{exo7 769}
 \auteur{bodin}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Fonctions circulaires et hyperboliques inverses}
 \sousChapitre{Fonctions hyperboliques et hyperboliques inverses}
 \module{Analyse}
@@ -19,5 +20,14 @@ $$
 2\Argth \tan x = \Argth \sin 2x,\qquad 
 \Argsh (3x+4x^3) = 3 \Argsh x.
 $$
+}
+\reponse{
+ \textbf{Première égalité.} Le membre de gauche est défini si et seulement si $|\tan x|<1$, c'est-à-dire $x\in\left]-\frac\pi4+k\pi,\frac\pi4+k\pi\right[$ avec $k\in\Z$ ; alors $|\sin2x|<1$ et le membre de droite est aussi défini. Posons $u=\Argth(\tan x)$. Alors
+ $$\tanh2u=\frac{2\tanh u}{1+\tanh^2u}=\frac{2\tan x}{1+\tan^2x}=2\sin x\cos x=\sin2x,$$
+ donc $2u=\Argth(\sin2x)$.
+
+ \textbf{Seconde égalité.} Soit $x\in\R$ et $u=\Argsh x$. La formule $\sh3u=3\sh u+4\sh^3u$ donne $\sh3u=3x+4x^3$, donc $3u=\Argsh(3x+4x^3)$.
+
+ Cette formule se démontre ainsi : $\sh3u=\sh2u\,\ch u+\ch2u\,\sh u=2\sh u\,\ch^2u+(1+2\sh^2u)\sh u=3\sh u+4\sh^3u$.
 }
 }

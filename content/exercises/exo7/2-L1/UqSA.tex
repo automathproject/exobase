@@ -2,6 +2,7 @@
 \exo7id{6978}
 \titre{exo7 6978}
 \auteur{blanc-centi}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2014-05-06}
 \video{UkRPGUQfPP8}
@@ -19,13 +20,23 @@ Simplifier les expressions suivantes:
 }
 \begin{enumerate}
     \item \question{$\ch(\Argsh x),\quad \tanh(\Argsh x),\quad \sh(2\Argsh x)$.}
-    \item \question{$ \sh(\Argch x),\quad \tanh(\Argch x),\quad \ch(3\Argch x)$.}
-\reponse{
-On sait que $\ch^2 u=1+\sh^2u$. Comme de plus la fonction $\ch$ est à valeurs positives, 
+    \reponse{
+On sait que $\ch^2 u=1+\sh^2u$. Comme de plus la fonction $\ch$ est à valeurs positives,
 $\ch u=\sqrt{1+\sh^2u}$ et donc $\ch(\Argsh x)=\sqrt{1+\sh^2(\Argsh x)} = \sqrt{1+x^2}$.
 Alors
 $$\tanh(\Argsh x)=\frac{\sh(\Argsh x)}{\ch(\Argsh x)}=\frac{x}{\sqrt{1+x^2}}.$$
 Et $\sh(2\Argsh x)=2\ch(\Argsh x)\sh(\Argsh x)=2x\sqrt{1+x^2}$.
-}
+    }
+    \item \question{$ \sh(\Argch x),\quad \tanh(\Argch x),\quad \ch(3\Argch x)$.}
+    \reponse{
+Ici $x\geq1$. Posons $u=\Argch x\geq0$, donc $\ch u=x$ et $\sh u\geq0$. De $\sh^2u=\ch^2u-1$ on tire
+$$\sh(\Argch x)=\sqrt{x^2-1},\qquad\tanh(\Argch x)=\frac{\sh u}{\ch u}=\frac{\sqrt{x^2-1}}{x}.$$
+Enfin
+\begin{align*}
+\ch3u&=\ch2u\,\ch u+\sh2u\,\sh u=(2\ch^2u-1)\ch u+2\ch u\,\sh^2u\\
+&=(2\ch^2u-1)\ch u+2\ch u(\ch^2u-1)=4\ch^3u-3\ch u,
+\end{align*}
+donc $\ch(3\Argch x)=4x^3-3x$.
+    }
 \end{enumerate}
 }

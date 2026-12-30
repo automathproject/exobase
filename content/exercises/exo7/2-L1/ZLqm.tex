@@ -2,10 +2,11 @@
 \exo7id{3927}
 \titre{exo7 3927}
 \auteur{quercia}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2010-03-11}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Fonctions circulaires et hyperboliques inverses}
 \sousChapitre{Fonctions circulaires inverses}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d, bcpst1.limites-continuite.d, bcpst1.trigonometrie}
@@ -16,6 +17,18 @@
 \contenu{
 \begin{enumerate}
     \item \question{Montrer que : $\forall\ x \in \R,\ \arctan x + 2\arctan\bigl(\sqrt{1+x^2} - x\bigr) = \frac \pi2$.}
+    \reponse{
+     Posons $\theta=\arctan x\in\left]-\frac\pi2,\frac\pi2\right[$. Alors $x=\tan\theta$ et $\sqrt{1+x^2}=\frac{1}{\cos\theta}$, car $\cos\theta>0$. Posons $\varphi=\frac\pi2-\theta\in\left]0,\pi\right[$ :
+     $$\sqrt{1+x^2}-x=\frac{1-\sin\theta}{\cos\theta}=\frac{1-\cos\varphi}{\sin\varphi}=\frac{2\sin^2\frac\varphi2}{2\sin\frac\varphi2\cos\frac\varphi2}=\tan\frac\varphi2 .$$
+     Comme $\frac\varphi2\in\left]0,\frac\pi2\right[$, on a $\arctan\left(\sqrt{1+x^2}-x\right)=\frac\varphi2$, donc
+     $$\arctan x+2\arctan\left(\sqrt{1+x^2}-x\right)=\theta+\varphi=\frac\pi2 .$$
+    }
     \item \question{Montrer que : $\forall\ x \in {]0,1]},\ 2\arctan\sqrt{\frac {1-x}x} + \arcsin(2x-1) = \frac \pi2$.}
+    \reponse{
+     Soit $x\in\left]0,1\right]$. Posons $t=\arccos\sqrt x\in\left[0,\frac\pi2\right[$, de sorte que $x=\cos^2t$. Alors $\sqrt{\frac{1-x}{x}}=\frac{\sin t}{\cos t}=\tan t$, donc $2\arctan\sqrt{\frac{1-x}{x}}=2t$.
+
+     D'autre part, $2x-1=2\cos^2t-1=\cos2t=\sin\left(\frac\pi2-2t\right)$. Comme $2t\in\left[0,\pi\right[$, $\frac\pi2-2t\in\left]-\frac\pi2,\frac\pi2\right]$, donc $\arcsin(2x-1)=\frac\pi2-2t$. En ajoutant,
+     $$2\arctan\sqrt{\frac{1-x}{x}}+\arcsin(2x-1)=\frac\pi2 .$$
+    }
 \end{enumerate}
 }

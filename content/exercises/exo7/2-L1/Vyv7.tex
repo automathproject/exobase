@@ -2,10 +2,11 @@
 \exo7id{744}
 \titre{exo7 744}
 \auteur{bodin}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Fonctions circulaires et hyperboliques inverses}
 \sousChapitre{Fonctions circulaires inverses}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, mpsi-mp2i.fonctions-valeurs-reelles-complexes.a, pcsi.techniques-calcul-fonctions.a, ptsi.techniques-calcul-fonctions.a, mpsi-mp2i.calcul-algebrique-trigonometrie.d, pcsi.calcul-algebrique-trigonometrie.d, ptsi.calcul-algebrique-trigonometrie.d, bcpst1.trigonometrie, bcpst1.limites-continuite.d}
@@ -20,6 +21,32 @@ $g:x\mapsto\arctan\sqrt{\frac{1-\cos x}{1+\cos x}}.$
 }
 \begin{enumerate}
     \item \question{Simplifier les expressions de $f(x)$ et $g(x)$.}
+    \reponse{
+     \textbf{Fonction} $f$. Elle est définie sur $\R$ et $2\pi$-périodique. Si $x\in\left[-\frac\pi2,\frac\pi2\right]$, $f(x)=x$. Si $x\in\left[\frac\pi2,\frac{3\pi}{2}\right]$, alors $\pi-x\in\left[-\frac\pi2,\frac\pi2\right]$ a le même sinus que $x$, donc $f(x)=\pi-x$. Plus généralement, pour $k\in\Z$,
+     $$f(x)=\begin{cases}x-2k\pi&\text{si }x\in\left[-\frac\pi2+2k\pi,\frac\pi2+2k\pi\right],\\\pi-x+2k\pi&\text{si }x\in\left[\frac\pi2+2k\pi,\frac{3\pi}{2}+2k\pi\right].\end{cases}$$
+
+     \textbf{Fonction} $g$. Elle est définie si $\cos x\neq-1$, c'est-à-dire $x\notin\pi+2\pi\Z$. Comme $1-\cos x=2\sin^2\frac x2$ et $1+\cos x=2\cos^2\frac x2$, $g(x)=\arctan\left|\tan\frac x2\right|$. Cette fonction est paire et $2\pi$-périodique. Sur $\left[0,\pi\right[$, $\frac x2\in\left[0,\frac\pi2\right[$, donc $g(x)=\frac x2$. Par parité et périodicité, pour $k\in\Z$,
+     $$g(x)=\frac{|x-2k\pi|}{2}\quad\text{si }x\in\left]-\pi+2k\pi,\pi+2k\pi\right[ .$$
+    }
     \item \question{Construire les graphes de $f$ et $g$.}
+    \reponse{
+     On trace les courbes sur une période, puis on complète par translations de vecteur $(2\pi,0)$. Celle de $f$ est en bleu. Celle de $g$ est en rouge ; elle est privée des points d'abscisse $\pi+2k\pi$, où $g$ n'est pas définie mais admet pour limite $\frac\pi2$.
+     \begin{center}
+     \begin{tikzpicture}[scale=0.75]
+     \draw[->] (-6.8,0) -- (8.6,0) node[below] {$x$};
+     \draw[->] (0,-2.1) -- (0,2.4) node[left] {$y$};
+     \draw[thick,blue] (-6.283,0) -- (-4.712,1.571) -- (-1.571,-1.571) -- (1.571,1.571) -- (4.712,-1.571) -- (7.854,1.571);
+     \draw[thick,red] (-6.283,0) -- (-3.142,1.571) -- (0,0) -- (3.142,1.571) -- (6.283,0) -- (7.854,0.785);
+     \draw[red,fill=white] (-3.142,1.571) circle (2.5pt) (3.142,1.571) circle (2.5pt);
+     \draw[dashed] (3.142,0) node[below left] {$\pi$} -- (3.142,1.45);
+     \draw[dashed] (-3.142,0) node[below left] {$-\pi$} -- (-3.142,1.45);
+     \draw[dashed] (1.571,0) node[below] {$\frac\pi2$} -- (1.571,1.571);
+     \draw[dashed] (0,1.571) node[left] {$\frac\pi2$} -- (3.05,1.571);
+     \node[below right] at (6.283,0) {$2\pi$};
+     \node[blue] at (5.5,-1.4) {$f$};
+     \node[red] at (4.6,1.25) {$g$};
+     \end{tikzpicture}
+     \end{center}
+    }
 \end{enumerate}
 }

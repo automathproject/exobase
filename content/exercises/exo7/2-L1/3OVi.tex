@@ -2,10 +2,11 @@
 \exo7id{765}
 \titre{exo7 765}
 \auteur{bodin}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{1998-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Fonctions circulaires et hyperboliques inverses}
 \sousChapitre{Fonctions hyperboliques et hyperboliques inverses}
 \cpge{mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c, mpsi-mp2i.polynomes-fractions-rationnelles.c, pcsi.polynomes.c, ptsi.polynomes.c}
@@ -19,5 +20,17 @@ Montrer que $\ch nx$ et $\sh nx$ peuvent s'exprimer
 comme polynômes en $\ch x$ et $\sh x$.
 Calculer $\ch 3x$ et $\sh 3x$ en fonctions de $\ch x$ et $\sh x$.
 En d\'eduire $\tanh 3x$ en fonction de $\tanh x$.
+}
+\reponse{
+ On a $e^x=\ch x+\sh x$ et $e^{-x}=\ch x-\sh x$, donc
+ $$\ch nx+\sh nx=\left(\ch x+\sh x\right)^n,\qquad\ch nx-\sh nx=\left(\ch x-\sh x\right)^n .$$
+ En développant par la formule du binôme, puis en faisant la demi-somme et la demi-différence,
+ $$\ch nx=\sum_{0\leq2k\leq n}C_n^{2k}\,\ch^{n-2k}x\,\sh^{2k}x,\qquad\sh nx=\sum_{1\leq2k+1\leq n}C_n^{2k+1}\,\ch^{n-2k-1}x\,\sh^{2k+1}x ,$$
+ qui sont bien des polynômes en $\ch x$ et $\sh x$.
+
+ Pour $n=3$, avec $\ch^2x-\sh^2x=1$ :
+ $$\ch3x=\ch^3x+3\ch x\,\sh^2x=4\ch^3x-3\ch x,\qquad\sh3x=3\ch^2x\,\sh x+\sh^3x=4\sh^3x+3\sh x .$$
+ En divisant le numérateur et le dénominateur par $\ch^3x$,
+ $$\tanh3x=\frac{3\ch^2x\,\sh x+\sh^3x}{\ch^3x+3\ch x\,\sh^2x}=\frac{3\tanh x+\tanh^3x}{1+3\tanh^2x}.$$
 }
 }

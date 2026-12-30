@@ -2,10 +2,11 @@
 \exo7id{761}
 \titre{exo7 761}
 \auteur{gourio}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{exo7}
 \datecreate{2001-09-01}
 \isIndication{false}
-\isCorrection{false}
+\isCorrection{true}
 \chapitre{Fonctions circulaires et hyperboliques inverses}
 \sousChapitre{Fonctions hyperboliques et hyperboliques inverses}
 \cpge{mpsi-mp2i.calcul-algebrique-trigonometrie.a, pcsi.calcul-algebrique-trigonometrie.a, ptsi.calcul-algebrique-trigonometrie.a, mpsi-mp2i.fonctions-valeurs-reelles-complexes.c, pcsi.techniques-calcul-fonctions.c, ptsi.techniques-calcul-fonctions.c}
@@ -17,5 +18,15 @@
 \question{
 Calculer pour $(n,a,b)\in \Nn^{*}\times \Rr^{2}$ :
 $$\sum\limits_{k=0}^{n-1}\ch (a+bk),\quad \sum\limits_{k=0}^{n-1}\sh (a+bk).$$
+}
+\reponse{
+ Notons $C$ et $S$ les deux sommes.
+
+ \textbf{Si $b=0$}, tous les termes sont égaux : $C=n\ch a$ et $S=n\sh a$.
+
+ \textbf{Si $b\neq0$}, on a $C+S=\sum_{k=0}^{n-1}e^{a+bk}$ et $C-S=\sum_{k=0}^{n-1}e^{-(a+bk)}$. La première somme est géométrique, de raison $e^b\neq1$ :
+ $$C+S=e^a\,\frac{e^{nb}-1}{e^b-1}=e^a\,\frac{e^{nb/2}}{e^{b/2}}\times\frac{e^{nb/2}-e^{-nb/2}}{e^{b/2}-e^{-b/2}}=e^{a+\frac{(n-1)b}{2}}\,\frac{\sh\frac{nb}{2}}{\sh\frac b2}.$$
+ En changeant $(a,b)$ en $(-a,-b)$, $C-S=e^{-a-\frac{(n-1)b}{2}}\,\dfrac{\sh\frac{nb}{2}}{\sh\frac b2}$. Par demi-somme et demi-différence,
+ $$\sum_{k=0}^{n-1}\ch(a+bk)=\frac{\sh\frac{nb}{2}}{\sh\frac b2}\,\ch\left(a+\frac{(n-1)b}{2}\right),\qquad\sum_{k=0}^{n-1}\sh(a+bk)=\frac{\sh\frac{nb}{2}}{\sh\frac b2}\,\sh\left(a+\frac{(n-1)b}{2}\right).$$
 }
 }
