@@ -29,6 +29,7 @@ Chaque fichier commence par une série de commandes de métadonnées avant `\con
 | `\theme{...}` | Mots-clés thématiques libres |
 | `\duree{...}` | Durée estimée en minutes |
 | `\ia{...}` | Contribution d'une IA, répétable : `\ia{modèle et version ; rôle ; date}`, par exemple `\ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-05}`. Une IA n'est pas un auteur : elle ne figure ni dans `\auteur{}` ni dans `authors.json` et ne change pas la licence (exobase#4). |
+| `\licence{...}` | Licence propre à l'exercice, à indiquer quand elle ne se déduit pas de `authors.json` : auteurs aux licences différentes, adaptation d'une œuvre à partage identique. Exemple : `\licence{CC BY-NC-SA 4.0}` |
 
 ### Champs spécifiques à exo7
 

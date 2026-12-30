@@ -34,6 +34,13 @@ versionné : le placer dans `sources/raw/cours-sup/livre-2010-09-16.pdf`
   `sources/raw/cours-sup/livre-2013-07-02.pdf` (non versionné). Voir « Édition de 2013 ».
   Elle ne contient pas non plus de mention de licence. Aucune source LaTeX trouvée.
 
+## Énoncés adaptés par Maxime Nguyen
+
+Treize exercices dont l'énoncé a changé de sens portent aussi Maxime Nguyen comme auteur, à la
+suite des trois auteurs du livre : 1.45, 8.34, 10.53, 16.6, 25.100, 26.35, C3.5, C3.6 et,
+dans l'édition de 2013, 19.58, 28.4, 28.5, 28.19 et 28.21. Ils déclarent `\licence{CC BY-NC-SA 4.0}` :
+c'est celle du livre, et elle ne se déduit plus des auteurs, dont les licences diffèrent.
+
 ## Fichiers
 
 | Fichier | Rôle |

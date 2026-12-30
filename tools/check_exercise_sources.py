@@ -29,6 +29,7 @@ TOP_LEVEL_COMMANDS = {
     "theme",
     "auteur",
     "ia",
+    "licence",
     "organisation",
     "video",
     "datecreate",
