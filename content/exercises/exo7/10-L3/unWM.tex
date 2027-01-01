@@ -35,15 +35,19 @@ de l'anneau $A$ et $I$ est un id\'eal de ce sous-anneau.}
 l'anneau quotient $(B+I)/I$. ({\it Indication :} Consid\'erer  le compos\'e de l'inclusion
 $B\to B+I$ avec la projection canonique  $B+I \to (B+I)/I$.)}
 \reponse{On a le diagramme (de morphismes d'anneaux) suivant~:
-    $$
-    \xymatrix{%
-      B\ar[r]^{i} 
-       \ar[d]^{{\pi_{0}}}
-       \ar@(ur,ul)[rr]^{\phi}
-      & B+I \ar[r]^{\pi} & (B+I)/I\\ 
-      B/\ker\phi\ar[urr]_{\sim}
-    }%
-    $$
+\begin{center}
+\begin{tikzpicture}[>=latex]
+\node (A) at (0,2) {$B$};
+\node (B) at (3,2) {$B+I$};
+\node (C) at (6,2) {$(B+I)/I$};
+\node (D) at (0,0) {$B/\ker\phi$};
+\draw[->] (A) -- node[above] {$i$} (B);
+\draw[->] (B) -- node[above] {$\pi$} (C);
+\draw[->] (A) to[bend left=35] node[above] {$\phi$} (C);
+\draw[->] (A) -- node[left] {$\pi_0$} (D);
+\draw[->] (D) -- node[below right] {$\sim$} (C);
+\end{tikzpicture}
+\end{center}
     Or, pour $x\in B$, on a~: $x\in\ker\phi \Leftrightarrow x=i(x)\in
     \ker\pi=I$. Donc $\ker\phi=B\cap I$, et par suite~:
     $$

@@ -65,13 +65,19 @@ Soit $\mathcal{J}$ un idéal de $A/I$. Soit $\pi$ la projection
 Les idéaux maximaux sont ceux pour lesquels le quotient est un corps,
     (donc aussi ceux pour lesquels le quotient est intègre puisque
     $\Zz/n\Zz$ est fini). On a le diagramme suivant ($I=(\bar{d})$)~:
-    $$    
-    \xymatrix{%
-       \Zz      \ar[r]^{\pi_{1}}\ar[d]^{\pi}\ar@(ur,ul)[rr]^{\pi_{2}\circ\pi_{1}} & 
-       \Zz/n\Zz \ar[r]^{\pi_{2}}&(\Zz/n\Zz)/I \\ 
-       \Zz/d\Zz \ar[urr]_{\sim}
-     }%
-     $$
+\begin{center}
+\begin{tikzpicture}[>=latex]
+\node (A) at (0,2) {$\mathbb{Z}$};
+\node (B) at (3,2) {$\mathbb{Z}/n\mathbb{Z}$};
+\node (C) at (6,2) {$(\mathbb{Z}/n\mathbb{Z})/I$};
+\node (D) at (0,0) {$\mathbb{Z}/d\mathbb{Z}$};
+\draw[->] (A) -- node[above] {$\pi_1$} (B);
+\draw[->] (B) -- node[above] {$\pi_2$} (C);
+\draw[->] (A) to[bend left=35] node[above] {$\pi_2\circ\pi_1$} (C);
+\draw[->] (A) -- node[left] {$\pi$} (D);
+\draw[->] (D) -- node[below right] {$\sim$} (C);
+\end{tikzpicture}
+\end{center}
      En effet, $\pi_{1}$ et $\pi_{2}$ sont des morphismes d'anneaux, et
      $\ker(\pi_{2}\circ\pi_{1})=d\Zz$. Donc $(\Zz/n\Zz)/I$ est un corps
      ssi $d$ est premier. 

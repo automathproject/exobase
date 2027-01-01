@@ -34,13 +34,19 @@ et l'image $\bar J=\pi_I(J)$ de l'id\'eal $J$.
 ({\it Indication :.} Consid\'erer le morphisme $a+I\mapsto a+(I+J)$
 de l'anneau $A/I$ vers l'anneau $A/(I+J)$.)}
 \reponse{Comme dans l'exercice \ref{ex:bar49}, on a le diagramme suivant~:
-     $$    
-     \xymatrix{%
-       A        \ar[r]^{\pi_{1}}\ar[d]^{\pi}\ar@(ur,ul)[rr]^{\pi_{2}\circ\pi_{1}} & 
-       A/I      \ar[r]^{\pi_{2}}&(A/I)/\bar{J} \\ 
-       A/(I+J) \ar[urr]_{\sim}
-      }%
-      $$
+\begin{center}
+\begin{tikzpicture}[>=latex]
+\node (A) at (0,2) {$A$};
+\node (B) at (3,2) {$A/I$};
+\node (C) at (6,2) {$(A/I)/\bar{J}$};
+\node (D) at (0,0) {$A/(I+J)$};
+\draw[->] (A) -- node[above] {$\pi_1$} (B);
+\draw[->] (B) -- node[above] {$\pi_2$} (C);
+\draw[->] (A) to[bend left=35] node[above] {$\pi_2\circ\pi_1$} (C);
+\draw[->] (A) -- node[left] {$\pi$} (D);
+\draw[->] (D) -- node[below right] {$\sim$} (C);
+\end{tikzpicture}
+\end{center}
       En effet, si $x\in\ker(\pi_{2}\circ\pi_{1})$, alors
       $\pi_{1}(x)\in\ker\pi_{2}=\bar{J}$, donc $\exists y\in A,
       \pi_{1}(x)=\pi_{1}(y)$. Alors $x-y\in\ker\pi_{1}=I$, donc $\exists
