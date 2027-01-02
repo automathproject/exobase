@@ -1,0 +1,30 @@
+% Le laboratoire des lois (jeu de probabilités), question « Toutes les moyennes d’un coup ».
+% Fichier produit par tools/exporter-qcm.js à partir des ateliers : modifier le jeu, puis relancer l'export.
+\uuid{Un8n}
+\titre{Calculer des moyennes successives en Python}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Lois des grands nombres, théorème central limite}
+\theme{simulation, Python, loi des grands nombres, moyenne empirique}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-31}
+\datecreate{2026-12-31}
+\organisation{AMSCC}
+\difficulte{1}
+\contenu{
+\texte{On suppose que \texttt{from pylab import *} a été exécuté. \texttt{rand()} donne un nombre de loi uniforme sur $[0,1[$, et \texttt{rand(N)} un tableau de $N$ tirages indépendants.}
+\begin{question}
+\qtype{onlyone}
+\texttt{X} contient $n$ tirages. On veut tracer les moyennes successives $M_1,\dots,M_n$, où $M_k$ est la moyenne des $k$ premiers tirages. \texttt{cumsum(X)} contient les sommes successives. Quelle ligne convient ?
+\begin{answers}
+  \bad{\texttt{M = cumsum(X)/arange(n)} \feedback{\texttt{arange(n)} va de $0$ à $n-1$. Par quoi la première somme est-elle divisée ?}}
+  \bad{\texttt{M = cumsum(X)/n} \feedback{Toutes les sommes sont divisées par $n$, même la première. Que doit valoir $M_1$ ?}}
+  \bad{\texttt{M = mean(X)} \feedback{Cette ligne donne un seul nombre, $M_n$. On veut les $n$ moyennes.}}
+  \good{\texttt{M = cumsum(X)/arange(1, n + 1)}}
+\end{answers}
+\begin{explanations}
+\texttt{arange(1, n + 1)} contient $1,2,\dots,n$ : la division se fait terme à terme, et la $k$-ième somme est divisée par $k$. En Python, la borne de fin n'est pas comprise, d'où le \texttt{n + 1}.
+\end{explanations}
+\end{question}
+}

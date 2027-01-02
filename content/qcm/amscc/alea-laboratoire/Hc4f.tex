@@ -1,0 +1,29 @@
+% Le laboratoire des lois (jeu de probabilités), question « Un véhicule sur cinq ».
+% Fichier produit par tools/exporter-qcm.js à partir des ateliers : modifier le jeu, puis relancer l'export.
+\uuid{Hc4f}
+\titre{Trois tests pour une probabilité de 0,2}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Densité de probabilité}
+\theme{simulation de lois, loi uniforme, loi de Bernoulli}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-31}
+\datecreate{2026-12-31}
+\organisation{AMSCC}
+\difficulte{1}
+\contenu{
+\begin{question}
+\qtype{onlyone}
+On simule un poste de contrôle où chaque véhicule doit être contrôlé avec la probabilité $0{,}2$. Pour chaque véhicule, on tire un nombre $U$ de loi uniforme sur $]0,1[$. L'équipe A contrôle si $U<0{,}2$, l'équipe B si $U>0{,}8$, l'équipe C si $0{,}4<U<0{,}6$. Quelles équipes simulent la bonne loi ?
+\begin{answers}
+  \bad{L'équipe A seulement : pour un événement de probabilité $p$, le test est toujours $U<p$. \feedback{Le test $U<p$ convient, mais est-ce le seul ? Calculez la probabilité que $U$ dépasse $0{,}8$.}}
+  \bad{Les équipes A et B : leur intervalle touche une extrémité de $[0,1]$, pas celui de l'équipe C. \feedback{Calculez $\mathrm{P}(0{,}4<U<0{,}6)$ avec la densité de $U$. La position de l'intervalle intervient-elle ?}}
+  \good{Les trois : la probabilité que $U$ tombe dans un intervalle contenu dans $[0,1]$ est la longueur de cet intervalle.}
+  \bad{Aucune : même avec $10\,000$ véhicules, les proportions observées ne valent pas exactement $0{,}2$. \feedback{Une proportion observée varie d'une simulation à l'autre : même un programme juste ne donne presque jamais $0{,}2$ exactement. Calculez la probabilité de chaque test.}}
+\end{answers}
+\begin{explanations}
+$\mathrm{P}(U<0{,}2)=\mathrm{P}(U>0{,}8)=\mathrm{P}(0{,}4<U<0{,}6)=0{,}2$ : seule la longueur compte. Pour un même $U$, les équipes ne contrôlent pas les mêmes véhicules, mais chacune simule la loi de Bernoulli de paramètre $0{,}2$. Le plus simple est d'écrire $U<p$.
+\end{explanations}
+\end{question}
+}

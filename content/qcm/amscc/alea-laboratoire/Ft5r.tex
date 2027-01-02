@@ -1,0 +1,29 @@
+% Le laboratoire des lois (jeu de probabilités), question « Un intervalle trompeur ».
+% Fichier produit par tools/exporter-qcm.js à partir des ateliers : modifier le jeu, puis relancer l'export.
+\uuid{Ft5r}
+\titre{Un intervalle de confiance trompeur}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Lois des grands nombres, théorème central limite}
+\theme{méthode de Monte-Carlo, intervalle de confiance, variance infinie, théorème central limite}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-31}
+\datecreate{2026-12-31}
+\organisation{AMSCC}
+\difficulte{3}
+\contenu{
+\begin{question}
+\qtype{onlyone}
+On contrôle la méthode de Monte-Carlo sur une intégrale connue : $L=\displaystyle\int_0^1\frac{\mathrm dx}{x^{2/3}}=3$. Si $U$ suit la loi uniforme sur $]0,1[$, la variable $W=\dfrac1{U^{2/3}}$ a bien pour espérance $L$. Pour $n$ tirages, on construit l'intervalle de confiance à $95$~\% de la façon habituelle, avec la moyenne et l'écart type observés. Sur un grand nombre de séries, il contient $L$ bien moins de $95$ fois sur $100$, même avec $10\,000$ tirages. Pourquoi ?
+\begin{answers}
+  \bad{$W$ n'a pas d'espérance, comme une loi de Cauchy : ses moyennes ne convergent pas. \feedback{Calculez $\displaystyle\int_0^1 u^{-2/3}\,\mathrm du$ : l'espérance existe. Les moyennes se rapprochent bien de $3$, lentement et avec des sauts.}}
+  \bad{Il faut plus de tirages : avec $n$ assez grand, l'intervalle contiendra $L$ environ $95$ fois sur $100$. \feedback{Le défaut ne vient pas du nombre de tirages : $10\,000$ suffiraient largement dans un cas ordinaire. Quelle hypothèse justifie cet intervalle ?}}
+  \bad{$W$ n'est pas définie en $U=0$ : les tirages nuls faussent la moyenne. \feedback{$U$ vaut exactement $0$ avec une probabilité nulle. Regardez plutôt les valeurs de $U$ proches de $0$ : elles sont rares, mais que donnent-elles pour $W$, et pour $W^2$ ?}}
+  \good{$W$ a une espérance, mais sa variance est infinie : le théorème central limite ne s'applique pas.}
+\end{answers}
+\begin{explanations}
+$\mathrm E(W)=\displaystyle\int_0^1 u^{-2/3}\,\mathrm du=3$ : d'après la loi des grands nombres, les moyennes convergent vers $L$. Mais $\mathrm E(W^2)=\displaystyle\int_0^1 u^{-4/3}\,\mathrm du=+\infty$ : la variance est infinie, et le théorème central limite ne justifie plus l'intervalle. Tant qu'aucun tirage n'est très proche de $0$, la moyenne est trop petite et l'écart type observé aussi : l'intervalle est étroit et manque $L$. Avant d'annoncer une précision, il faut donc vérifier que $\mathrm E(W^2)$ est finie.
+\end{explanations}
+\end{question}
+}

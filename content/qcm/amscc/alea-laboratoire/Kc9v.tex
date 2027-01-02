@@ -1,0 +1,29 @@
+% Le laboratoire des lois (jeu de probabilités), question « Deux formules ».
+% Fichier produit par tools/exporter-qcm.js à partir des ateliers : modifier le jeu, puis relancer l'export.
+\uuid{Kc9v}
+\titre{Deux formules pour une même loi exponentielle}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Densité de probabilité}
+\theme{simulation de lois, loi exponentielle, loi uniforme, égalité en loi}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-31}
+\datecreate{2026-12-31}
+\organisation{AMSCC}
+\difficulte{1}
+\contenu{
+\begin{question}
+\qtype{onlyone}
+Pour simuler une attente $T$, en minutes, de loi exponentielle de paramètre $2$, on dispose d'un nombre $U$ de loi uniforme sur $]0,1[$. Une équipe utilise $-\frac12\ln(1-U)$, une autre $-\frac12\ln(U)$. Pour un même $U$, elles n'obtiennent pas la même attente. Pourtant, les deux simulateurs sont corrects. Pourquoi ?
+\begin{answers}
+  \bad{Les deux formules ont la même moyenne, $0{,}5$ min : elles ont donc la même loi. \feedback{La formule $T=U$ a aussi pour moyenne $0{,}5$, et ce n'est pas une loi exponentielle. La moyenne ne suffit pas à reconnaître une loi.}}
+  \bad{Les deux histogrammes suivent la densité sur $10\,000$ tirages : cela le démontre. \feedback{Un histogramme peut rendre une loi plausible, pas la démontrer : une loi très proche donnerait presque le même dessin. Quelle est la loi de $1-U$ ?}}
+  \bad{La loi exponentielle est sans mémoire : remplacer $U$ par $1-U$ ne change rien. \feedback{L'absence de mémoire concerne l'attente $T$, pas le tirage $U$. Quelle est la loi de $1-U$ ?}}
+  \good{$1-U$ est uniforme sur $]0,1[$, comme $U$ : les deux formules ont donc la même loi.}
+\end{answers}
+\begin{explanations}
+Si $U$ est uniforme sur $]0,1[$, $1-U$ l'est aussi. La même fonction, appliquée à deux variables de même loi, donne deux variables de même loi. Les valeurs diffèrent à chaque tirage, mais la loi est la même.
+\end{explanations}
+\end{question}
+}

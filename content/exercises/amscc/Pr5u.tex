@@ -1,0 +1,24 @@
+\uuid{Pr5u}
+\titre{Premières lois simulées}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Densité de probabilité}
+\theme{simulation de lois, loi uniforme, loi de Bernoulli, loi binomiale}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction de l'exercice et du corrigé ; 2026-12-31}
+\datecreate{2026-12-31}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\texte{On programme un simulateur d'entraînement pour un poste de contrôle routier. L'ordinateur ne sait produire qu'une chose : un nombre $U$, de loi uniforme sur $]0,1[$.}
+\question{Un convoi arrive à une heure de loi uniforme entre 8 h 15 et 8 h 40. On note $X$ cette heure, en minutes après 8 h : $X$ suit la loi uniforme sur $[15,40]$. Déterminer une fonction de $U$ qui a la même loi que $X$.}
+\indication{Quelle est la longueur de l'intervalle ? Où commence-t-il ?}
+\reponse{La variable $15+25U$ convient. En effet, pour $x\in[15,40]$, $\mathrm{P}(15+25U\leq x)=\mathrm{P}\left(U\leq\frac{x-15}{25}\right)=\frac{x-15}{25}$, qui est la fonction de répartition de la loi uniforme sur $[15,40]$. De même, $a+(b-a)U$ suit la loi uniforme sur $[a,b]$.}
+\question{Chaque véhicule est contrôlé avec la probabilité $0{,}2$ : le simulateur tire pour lui un nouveau nombre $U$ et décide de le contrôler si $U<0{,}2$. Parmi $n$ véhicules simulés, $K$ sont contrôlés. Donner la loi de $K$, puis calculer l'écart type de la proportion $K/n$. Pour $n=10\,000$, une proportion observée de $0{,}206$ est-elle surprenante ?}
+\indication{$K$ est une somme de $n$ variables de Bernoulli indépendantes.}
+\reponse{$K$ est la somme de $n$ variables indépendantes de loi de Bernoulli de paramètre $0{,}2$ : elle suit la loi binomiale $\mathcal B(n\,;0{,}2)$, d'espérance $0{,}2\,n$ et de variance $n\times 0{,}2\times 0{,}8=0{,}16\,n$. Donc $\mathrm{E}(K/n)=0{,}2$, $\mathrm{Var}(K/n)=\frac{0{,}16}{n}$ et l'écart type de $K/n$ vaut $\displaystyle\frac{0{,}4}{\sqrt n}$. Pour $n=10\,000$, il vaut $0{,}004$ : l'écart observé, $0{,}006$, représente $1{,}5$ écart type. Il n'est pas surprenant.}
+\question{Deux convois arrivent indépendamment l'un de l'autre, chacun à une heure de loi uniforme sur $[15,40]$. On note $X$ l'heure d'arrivée du dernier des deux. Calculer la fonction de répartition de $X$, puis donner une fonction d'un seul tirage $U$ qui a la même loi que $X$.}
+\indication{Le dernier convoi est arrivé avant $x$ quand les deux convois le sont.}
+\reponse{Par indépendance, pour $x\in[15,40]$, $\mathrm{P}(X\leq x)=\left(\frac{x-15}{25}\right)^2$. L'équation $\left(\frac{x-15}{25}\right)^2=U$ a pour solution dans $[15,40]$ : $x=15+25\sqrt U$. On vérifie que $\mathrm{P}(15+25\sqrt U\leq x)=\mathrm{P}\left(U\leq\left(\frac{x-15}{25}\right)^2\right)=\left(\frac{x-15}{25}\right)^2$.}
+}

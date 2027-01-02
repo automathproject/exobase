@@ -1,0 +1,34 @@
+% Le laboratoire des lois (jeu de probabilités), question « Une proportion en une ligne ».
+% Fichier produit par tools/exporter-qcm.js à partir des ateliers : modifier le jeu, puis relancer l'export.
+\uuid{Td2w}
+\titre{Estimer une probabilité en une ligne de Python}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Lois des grands nombres, théorème central limite}
+\theme{simulation, Python, méthode de Monte-Carlo, fonction indicatrice}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-31}
+\datecreate{2026-12-31}
+\organisation{AMSCC}
+\difficulte{1}
+\contenu{
+\texte{On suppose que \texttt{from pylab import *} a été exécuté. \texttt{rand()} donne un nombre de loi uniforme sur $[0,1[$, et \texttt{rand(N)} un tableau de $N$ tirages indépendants.}
+\begin{question}
+\qtype{onlyone}
+Que contient \texttt{p} ?
+
+\begin{verbatim}
+p = mean(rand(10000) < 0.2)
+\end{verbatim}
+\begin{answers}
+  \good{La proportion des tirages inférieurs à $0{,}2$ : un nombre proche de $0{,}2$.}
+  \bad{La moyenne des tirages inférieurs à $0{,}2$ : un nombre proche de $0{,}1$. \feedback{La comparaison ne garde pas les tirages : elle les remplace par \texttt{True} ou \texttt{False}. Combien valent-ils dans un calcul ?}}
+  \bad{Le nombre de tirages inférieurs à $0{,}2$ : un nombre proche de $2000$. \feedback{C'est ce que donnerait \texttt{sum}. Que fait \texttt{mean} en plus ?}}
+  \bad{\texttt{True} ou \texttt{False}, selon le résultat de la comparaison. \feedback{\texttt{rand(10000)} est un tableau : la comparaison donne $10\,000$ résultats, un par tirage. Que fait ensuite \texttt{mean} ?}}
+\end{answers}
+\begin{explanations}
+\texttt{rand(10000) < 0.2} est un tableau de \texttt{True} et de \texttt{False}. Dans un calcul, \texttt{True} vaut $1$ et \texttt{False} vaut $0$ : la moyenne est donc la proportion de \texttt{True}. C'est l'égalité $\mathrm P(A)=\mathrm E(\mathbf 1_A)$, écrite en Python.
+\end{explanations}
+\end{question}
+}

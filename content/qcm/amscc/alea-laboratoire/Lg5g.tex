@@ -1,0 +1,29 @@
+% Le laboratoire des lois (jeu de probabilités), question « Calcul simple ou rejet ? ».
+% Fichier produit par tools/exporter-qcm.js à partir des ateliers : modifier le jeu, puis relancer l'export.
+\uuid{Lg5g}
+\titre{Calcul simple ou méthode du rejet}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Lois des grands nombres, théorème central limite}
+\theme{méthode de Monte-Carlo, méthode du rejet, variance d'un estimateur}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-31}
+\datecreate{2026-12-31}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\begin{question}
+\qtype{onlyone}
+On estime $I=\displaystyle\int_1^3 h(x)\,\mathrm{d}x$, avec $h(x)=\sqrt{1+x^3}$, de deux façons. Calcul simple : on tire $n$ nombres $X$ uniformes sur $[1,3]$ et on prend la moyenne des valeurs de $2h(X)$. Méthode du rejet : on tire $n$ points uniformes dans le rectangle $[1,3]\times[0,\sqrt{28}]$ et on prend l'aire du rectangle multipliée par la proportion de points sous la courbe de $h$. Pour un même $n$, l'écart type du rejet est plus de deux fois plus grand que celui du calcul simple. Pourquoi ?
+\begin{answers}
+  \bad{Le rejet se trompe en moyenne : il ignore la hauteur des points situés au-dessus de la courbe. \feedback{Calculez l'espérance des deux estimations : elle vaut $I$ dans les deux cas. C'est la dispersion qui diffère.}}
+  \bad{L'erreur du rejet diminue moins vite quand $n$ grandit. \feedback{Les deux écarts types sont proportionnels à $\frac1{\sqrt n}$ : les deux erreurs diminuent au même rythme.}}
+  \good{Pour un même $x$, le rejet remplace la valeur $h(x)$ par un tirage, qui ne dit que si le point est sous la courbe : il ajoute du hasard sans changer la moyenne.}
+  \bad{Le rejet utilise deux nombres au hasard par point : avec deux fois plus de points, il ferait aussi bien. \feedback{Avec deux fois plus de points, l'écart type du rejet n'est divisé que par $\sqrt 2\approx 1{,}4$. Or il est plus de deux fois trop grand.}}
+\end{answers}
+\begin{explanations}
+Un point rapporte $R=2\sqrt{28}$ s'il est sous la courbe, et $0$ sinon. Pour $x$ fixé, $R$ vaut en moyenne $2h(x)$ : c'est la valeur que le calcul simple utilise directement. Les deux méthodes ont donc la même moyenne, mais pas la même variance : environ $\frac{27{,}1}n$ pour le rejet et $\frac{5{,}2}n$ pour le calcul simple. Pour la même précision, le rejet demande environ $5{,}2$ fois plus de points.
+\end{explanations}
+\end{question}
+}

@@ -1,0 +1,27 @@
+\uuid{Bx3m}
+\titre{Simulation d'un point de largage}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Loi conjointe}
+\theme{couple à densité, coordonnées polaires, loi normale, méthode de Box-Müller, loi d'un couple et lois marginales}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction de l'exercice et du corrigé ; 2026-12-31}
+\datecreate{2026-12-31}
+\organisation{AMSCC}
+\difficulte{3}
+\contenu{
+\texte{Un colis est largué au-dessus d'un but, pris pour origine. Son point d'impact a pour coordonnées $X$ (écart vers l'est) et $Y$ (écart vers le nord), en mètres. On suppose que $X$ et $Y$ sont indépendantes, de même loi normale d'espérance $0$ et d'écart type $\sigma=40$. On note $D=\sqrt{X^2+Y^2}$ la distance entre l'impact et le but.}
+\question{Pour $r\geq 0$, calculer $G(r)=\mathrm{P}(D\leq r)$.}
+\indication{Écrire la densité du couple $(X,Y)$, puis passer en coordonnées polaires.}
+\reponse{Par indépendance, le couple $(X,Y)$ a pour densité $\displaystyle\frac{1}{2\pi\sigma^2}e^{-\frac{x^2+y^2}{2\sigma^2}}$. On intègre sur le disque de rayon $r$, en coordonnées polaires : $G(r)=\displaystyle\int_0^{2\pi}\int_0^r\frac{1}{2\pi\sigma^2}e^{-\frac{s^2}{2\sigma^2}}\,s\,\mathrm{d}s\,\mathrm{d}\theta=\left[-e^{-\frac{s^2}{2\sigma^2}}\right]_0^r=1-e^{-\frac{r^2}{2\sigma^2}}$. Avec $\sigma=40$, $G(r)=1-e^{-r^2/3200}$.}
+\question{Soient $U$ et $V$ deux variables indépendantes, de loi uniforme sur $]0,1[$. Déterminer une fonction de $U$ qui a la même loi que $D$. En déduire deux fonctions de $U$ et $V$ qui ont la même loi que le couple $(X,Y)$.}
+\indication{Résoudre l'équation $G(r)=1-U$. La direction de l'impact, vue du but, est uniforme sur un tour complet et indépendante de $D$.}
+\reponse{La fonction $G$ est continue et strictement croissante de $[0,+\infty[$ sur $[0,1[$. L'équation $G(r)=1-U$ s'écrit $e^{-r^2/3200}=U$, donc $r=40\sqrt{-2\ln U}$. Comme $1-U$ suit la loi uniforme sur $]0,1[$, $R=40\sqrt{-2\ln U}$ a la même loi que $D$. En coordonnées polaires, la densité du couple devient $\displaystyle\frac{1}{2\pi}\times\frac{r}{\sigma^2}e^{-\frac{r^2}{2\sigma^2}}$ : c'est un produit, donc la direction est uniforme sur $[0,2\pi[$ et indépendante de la distance. On prend l'angle $\Theta=2\pi V$, indépendant de $R$. Le couple $\left(R\cos\Theta,R\sin\Theta\right)$ a donc la même loi que $(X,Y)$ : $X=40\sqrt{-2\ln U}\,\cos(2\pi V)$ et $Y=40\sqrt{-2\ln U}\,\sin(2\pi V)$. C'est la méthode de Box-Müller.}
+\question{Une équipe calcule par erreur les deux écarts avec le cosinus : elle prend $X=40\sqrt{-2\ln U}\,\cos(2\pi V)$ et $Y=X$. Quelles sont les lois de $X$ et de $Y$ ? Calculer la probabilité $\mathrm{P}(D\leq 60)$ que donne ce programme et la comparer à la valeur correcte.}
+\indication{Exprimer $D$ en fonction de $X$ seule.}
+\reponse{D'après la question précédente, $X$ et $Y$ suivent bien chacune la loi normale d'espérance $0$ et d'écart type $40$. Mais $Y=X$, donc $D=\sqrt2\,|X|$ et $\mathrm{P}(D\leq 60)=\mathrm{P}\left(\frac{|X|}{40}\leq\frac{60}{40\sqrt2}\right)=2\Phi\left(\frac{1{,}5}{\sqrt2}\right)-1\approx 0{,}711$. La valeur correcte est $G(60)=1-e^{-1{,}125}\approx 0{,}675$. Les lois de $X$ et de $Y$ ne déterminent pas la loi du couple $(X,Y)$, dont dépend cette probabilité. L'espérance de $D^2$ vaut pourtant $2\times 40^2=3200$ dans les deux cas : elle ne révèle pas l'erreur.}
+\question{On largue trois colis, indépendamment les uns des autres. La mission réussit si au moins deux d'entre eux tombent à moins de $r$ mètres du but. Exprimer la probabilité de réussite en fonction de $G=G(r)$. Dans quel cas est-elle supérieure à $G$ ?}
+\indication{Quelle est la loi du nombre de colis tombés à moins de $r$ mètres du but ?}
+\reponse{Ce nombre suit la loi binomiale $\mathcal B(3\,;G)$. La probabilité de réussite est donc $3G^2(1-G)+G^3=3G^2-2G^3$. De plus, $3G^2-2G^3-G=G(1-G)(2G-1)$ : pour $0<G<1$, la mission a plus de chances de réussir qu'un largage unique si et seulement si $G>\frac12$. Pour $r=60$, $G\approx 0{,}675$ et la probabilité de réussite vaut environ $0{,}75$.}
+}

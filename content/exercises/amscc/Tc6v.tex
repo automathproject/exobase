@@ -1,0 +1,24 @@
+\uuid{Tc6v}
+\titre{Choisir la loi des tirages dans la méthode de Monte-Carlo}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Lois des grands nombres, théorème central limite}
+\theme{méthode de Monte-Carlo, théorème de transfert, intégrale double, échantillonnage préférentiel}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction de l'exercice et du corrigé ; 2027-01-01}
+\datecreate{2027-01-01}
+\organisation{AMSCC}
+\difficulte{3}
+\contenu{
+\texte{On dispose de variables $U$ et $V$, indépendantes et de loi uniforme sur $[0,1]$. Pour estimer une intégrale, on cherche une variable $W$, fonction de ces tirages, dont elle est l'espérance, puis on calcule la moyenne de nombreux tirages indépendants de $W$. Les questions sont indépendantes.}
+\question{Une radio est éteinte, mais sa batterie se vide encore : après $t$ heures, le courant vaut $\sqrt{1+t}\,e^{-2t}$ ampères. La charge perdue au total, en ampères-heures, est $J=\displaystyle\int_0^{+\infty}\sqrt{1+t}\,e^{-2t}\,\mathrm{d}t\approx 0{,}605$. Déterminer une variable $W$, fonction de $U$, dont l'espérance est $J$.}
+\indication{Faire apparaître dans l'intégrale la densité d'une loi exponentielle, puis simuler cette loi par inversion.}
+\reponse{La loi exponentielle de paramètre $2$ a pour densité $2e^{-2t}$ sur $[0,+\infty[$. On écrit $J=\displaystyle\int_0^{+\infty}\frac{\sqrt{1+t}}2\,2e^{-2t}\,\mathrm{d}t$. Soit $T$ une variable de loi exponentielle de paramètre $2$. La fonction à intégrer est positive et l'intégrale converge : d'après le théorème de transfert, $J=\mathrm{E}\left(\frac{\sqrt{1+T}}2\right)$. Par inversion de la fonction de répartition, $T=-\frac12\ln(1-U)$ convient. On prend donc $W=\frac12\sqrt{1-\frac12\ln(1-U)}$. De plus $\mathrm{E}(W^2)=\frac14\mathrm{E}(1+T)=\frac38$ est finie : le théorème central limite s'applique aussi.}
+\question{On doit aplanir un terrain rectangulaire de $1$ hm sur $2$ hm. Au point $(x,y)$, avec $0\leq x\leq 1$ et $0\leq y\leq 2$, l'épaisseur de terre à enlever est $\sqrt{1+x+y}$ décimètres. Le volume total, en milliers de mètres cubes, est $K=\displaystyle\int_0^1\!\!\int_0^2\sqrt{1+x+y}\,\mathrm{d}y\,\mathrm{d}x\approx 3{,}13$. Déterminer une variable $W$, fonction de $U$ et $V$, dont l'espérance est $K$.}
+\indication{Construire un point de loi uniforme sur le rectangle. Quelle est sa densité ?}
+\reponse{Le point $(U,2V)$ suit la loi uniforme sur le rectangle $[0,1]\times[0,2]$, d'aire $2$ : sa densité vaut $\frac12$ sur ce rectangle. D'après le théorème de transfert, $\mathrm{E}\left(\sqrt{1+U+2V}\right)=\displaystyle\int_0^1\!\!\int_0^2\sqrt{1+x+y}\,\frac12\,\mathrm{d}y\,\mathrm{d}x=\frac K2$. On prend donc $W=2\sqrt{1+U+2V}$ : le facteur est l'aire du domaine. La même méthode s'étend à un nombre quelconque de variables, avec un tirage par variable.}
+\question{On revient à une intégrale sur un segment : $I=\displaystyle\int_1^3h(x)\,\mathrm{d}x$ avec $h(x)=\sqrt{1+x^3}$. Soit $X$ une variable de densité $\frac x4$ sur $[1,3]$. Exprimer $X$ en fonction de $U$, puis déterminer une variable $W$, calculée à partir de $X$, dont l'espérance est $I$. Quel est l'intérêt de cette densité ?}
+\indication{Si $X$ a pour densité $f$, calculer l'espérance de $\displaystyle\frac{h(X)}{f(X)}$.}
+\reponse{La fonction $x\mapsto\frac x4$ est positive sur $[1,3]$, d'intégrale $\frac{9-1}8=1$ : c'est bien une densité. Pour $x\in[1,3]$, $F(x)=\displaystyle\int_1^x\frac s4\,\mathrm{d}s=\frac{x^2-1}8$. L'équation $F(x)=U$ donne $X=\sqrt{1+8U}$. On pose $W=\displaystyle\frac{4\,h(X)}X=\frac{4\sqrt{1+(1+8U)^{3/2}}}{\sqrt{1+8U}}$, et $\mathrm{E}(W)=\displaystyle\int_1^3\frac{4\,h(x)}x\,\frac x4\,\mathrm{d}x=I$. La fonction $x\mapsto\frac{4h(x)}x$ varie beaucoup moins que $h$ sur $[1,3]$ : l'écart type de $W$ vaut environ $0{,}50$, contre $2{,}28$ avec des points uniformes. À précision égale, il faut environ $21$ fois moins de tirages. C'est l'échantillonnage préférentiel : on tire plus souvent là où la fonction est grande.}
+}

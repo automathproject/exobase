@@ -1,0 +1,30 @@
+% Le laboratoire des lois (jeu de probabilités), question « Un tirage nul ».
+% Fichier produit par tools/exporter-qcm.js à partir des ateliers : modifier le jeu, puis relancer l'export.
+\uuid{Nq6c}
+\titre{Simuler une loi exponentielle sans erreur de calcul}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Densité de probabilité}
+\theme{simulation de lois, Python, loi exponentielle}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-31}
+\datecreate{2026-12-31}
+\organisation{AMSCC}
+\difficulte{1}
+\contenu{
+\texte{On suppose que \texttt{from pylab import *} a été exécuté. \texttt{rand()} donne un nombre de loi uniforme sur $[0,1[$, et \texttt{rand(N)} un tableau de $N$ tirages indépendants.}
+\begin{question}
+\qtype{onlyone}
+On simule une attente $T$, en minutes, de loi exponentielle de paramètre $2$. \texttt{rand()} peut renvoyer $0$, jamais $1$. Quelle ligne donne la bonne loi et toujours un nombre fini ?
+\begin{answers}
+  \bad{\texttt{T = -log(rand())/2} \feedback{La loi est la bonne, mais que se passe-t-il si \texttt{rand()} renvoie $0$ ?}}
+  \bad{\texttt{T = -log(rand() + 0.001)/2} \feedback{Le résultat est toujours fini, mais ce décalage change la loi : aucune attente ne peut plus dépasser $3{,}46$ min.}}
+  \good{\texttt{T = -log(1 - rand())/2}}
+  \bad{\texttt{T = log(1 - rand())/2} \feedback{Quel est le signe de ce nombre ?}}
+\end{answers}
+\begin{explanations}
+\texttt{1 - rand()} est dans $]0,1]$ : son logarithme est toujours défini. Cette variable a la même loi que \texttt{rand()}, donc l'attente a la bonne loi. Un tirage nul est très rare, mais il donnerait une attente infinie, et la moyenne de tous les tirages serait infinie elle aussi.
+\end{explanations}
+\end{question}
+}

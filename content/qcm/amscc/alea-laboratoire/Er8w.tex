@@ -1,0 +1,38 @@
+% Le laboratoire des lois (jeu de probabilités), question « Attendre encore ».
+% Fichier produit par tools/exporter-qcm.js à partir des ateliers : modifier le jeu, puis relancer l'export.
+\uuid{Er8w}
+\titre{Loi simulée par une boucle conditionnelle}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Densité de probabilité}
+\theme{simulation de lois, Python, loi exponentielle, absence de mémoire}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-31}
+\datecreate{2026-12-31}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\texte{On suppose que \texttt{from pylab import *} a été exécuté. \texttt{rand()} donne un nombre de loi uniforme sur $[0,1[$, et \texttt{rand(N)} un tableau de $N$ tirages indépendants.}
+\begin{question}
+\qtype{onlyone}
+Quelle est la loi du nombre renvoyé par cette fonction ?
+
+\begin{verbatim}
+def mystere():
+    T = 0
+    while T < 1:
+        T = -log(1 - rand())/2
+    return T - 1
+\end{verbatim}
+\begin{answers}
+  \bad{La loi exponentielle de paramètre $2$ décalée : toutes les valeurs dépassent $1$. \feedback{À la sortie de la boucle, \texttt{T} vaut bien $1$ ou plus. Mais que renvoie la fonction ?}}
+  \good{La loi exponentielle de paramètre $2$.}
+  \bad{Une loi plus concentrée près de $0$ que celle de \texttt{T}, car les longues attentes sont rares. \feedback{Elles sont rares, mais la boucle ne garde qu'elles. Calculez $\mathrm P(T>1+t\mid T\ge 1)$.}}
+  \bad{Une loi plus étalée que celle de \texttt{T}, car la boucle ne garde que les longues attentes. \feedback{Elle ne garde qu'elles, mais on retranche ensuite $1$. Calculez $\mathrm P(T>1+t\mid T\ge 1)$.}}
+\end{answers}
+\begin{explanations}
+La boucle simule $T$ sachant que $T\ge 1$. Pour $t\ge 0$, $\mathrm P(T-1>t\mid T\ge 1)=\dfrac{e^{-2(1+t)}}{e^{-2}}=e^{-2t}$ : le résultat suit la loi exponentielle de paramètre $2$. C'est l'absence de mémoire : après une minute d'attente, le temps qui reste a la même loi qu'au début.
+\end{explanations}
+\end{question}
+}

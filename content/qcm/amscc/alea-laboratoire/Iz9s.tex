@@ -1,0 +1,29 @@
+% Le laboratoire des lois (jeu de probabilités), question « Deux bons histogrammes ne suffisent pas ».
+% Fichier produit par tools/exporter-qcm.js à partir des ateliers : modifier le jeu, puis relancer l'export.
+\uuid{Iz9s}
+\titre{Lois marginales correctes, loi du couple fausse}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Loi conjointe}
+\theme{couple de variables aléatoires, loi conjointe, lois marginales, méthode de Box-Müller}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-31}
+\datecreate{2026-12-31}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\begin{question}
+\qtype{onlyone}
+Un colis est largué au-dessus d'un but. Les écarts $X$ et $Y$ entre l'impact et le but, vers l'est et vers le nord, sont indépendants, de même loi normale d'espérance $0$ et d'écart type $40$ m. Pour les simuler, on tire $U$ et $V$, indépendants et de loi uniforme sur $]0,1[$. L'équipe A calcule $X=40\sqrt{-2\ln U}\,\cos(2\pi V)$ et $Y=40\sqrt{-2\ln U}\,\sin(2\pi V)$. L'équipe B a écrit par erreur un cosinus dans les deux formules. Ses écarts $X$ et $Y$ suivent pourtant chacun la bonne loi normale. Pourquoi sa probabilité de tomber à moins de $60$ m du but est-elle fausse ?
+\begin{answers}
+  \good{Cette probabilité dépend de la loi du couple $(X,Y)$, que les lois de $X$ et de $Y$ prises séparément ne déterminent pas.}
+  \bad{Elle n'a pas fait assez de tirages : avec $n$ plus grand, elle trouverait la même valeur que l'équipe A. \feedback{Quand $n$ grandit, l'estimation de l'équipe B devient plus précise, mais autour d'une autre valeur. Plus de tirages ne corrigent pas une erreur de modèle.}}
+  \bad{Ses impacts sont en moyenne plus loin du but : l'espérance de $X^2+Y^2$ est trop grande. \feedback{Calculez : $\mathrm{E}(X^2+Y^2)=\mathrm{E}(X^2)+\mathrm{E}(Y^2)=2\times 40^2$ pour les deux équipes. L'erreur est ailleurs.}}
+  \bad{Elle utilise le même $U$ pour $X$ et pour $Y$ : il faudrait un nouveau tirage pour chaque écart. \feedback{L'équipe A utilise aussi le même $U$ pour ses deux écarts, et sa probabilité est juste. Où se placent les points $(X,Y)$ de l'équipe B ?}}
+\end{answers}
+\begin{explanations}
+Pour l'équipe B, $Y=X$ : les impacts sont alignés, et la probabilité de tomber à moins de $60$ m vaut environ $0{,}711$ au lieu de $0{,}675$. Pour l'équipe A, $X$ et $Y$ sont indépendants, bien que calculés avec les mêmes $U$ et $V$ : la densité du couple est le produit des deux densités. Un histogramme par variable ne contrôle pas ce lien ; un nuage de points le montre.
+\end{explanations}
+\end{question}
+}

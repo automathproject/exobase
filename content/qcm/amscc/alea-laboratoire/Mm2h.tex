@@ -1,0 +1,38 @@
+% Le laboratoire des lois (jeu de probabilités), question « Compléter une fonction ».
+% Fichier produit par tools/exporter-qcm.js à partir des ateliers : modifier le jeu, puis relancer l'export.
+\uuid{Mm2h}
+\titre{Compléter une fonction Monte-Carlo}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Lois des grands nombres, théorème central limite}
+\theme{méthode de Monte-Carlo, Python, intervalle de confiance}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-31}
+\datecreate{2026-12-31}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\texte{On suppose que \texttt{from pylab import *} a été exécuté. \texttt{rand()} donne un nombre de loi uniforme sur $[0,1[$, et \texttt{rand(N)} un tableau de $N$ tirages indépendants.}
+\begin{question}
+\qtype{onlyone}
+Cette fonction doit donner une estimation de $\displaystyle\int_a^b g(x)\,\mathrm dx$ et la demi-largeur de son intervalle de confiance à $95$~\%. Quelle est la ligne manquante ?
+
+\begin{verbatim}
+def MonteCarlo(g, a, b, N):
+    X = a + (b - a)*rand(N)
+    # ligne manquante
+    e = 1.96*std(Y, ddof=1)/sqrt(N)
+    return mean(Y), e
+\end{verbatim}
+\begin{answers}
+  \bad{\texttt{Y = g(X)} \feedback{\texttt{mean(Y)} estime alors la hauteur moyenne de $g$. Essayez avec $g=1$ : que doit renvoyer la fonction ?}}
+  \bad{\texttt{Y = g(X)/(b - a)} \feedback{Essayez avec $g=1$ : que vaut l'intégrale, et que renvoie la fonction ?}}
+  \good{\texttt{Y = (b - a)*g(X)}}
+  \bad{\texttt{Y = (b - a)*g(rand(N))} \feedback{\texttt{X} ne sert plus à rien : entre quelles valeurs $g$ est-elle calculée ?}}
+\end{answers}
+\begin{explanations}
+\texttt{X} est uniforme sur $[a,b]$, de densité $\frac{1}{b-a}$, donc $\mathrm E\big((b-a)\,g(X)\big)=\displaystyle\int_a^b g(x)\,\mathrm dx$. Le facteur $b-a$ doit être dans \texttt{Y}, et pas seulement dans la moyenne : la demi-largeur en dépend aussi. Le test $g=1$, qui doit donner exactement $b-a$, est un bon réflexe.
+\end{explanations}
+\end{question}
+}

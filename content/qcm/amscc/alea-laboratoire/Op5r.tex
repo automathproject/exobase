@@ -1,0 +1,43 @@
+% Le laboratoire des lois (jeu de probabilités), question « Deux tirages ou quatre ? ».
+% Fichier produit par tools/exporter-qcm.js à partir des ateliers : modifier le jeu, puis relancer l'export.
+\uuid{Op5r}
+\titre{Simuler un couple de lois normales : quels tirages partager}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Loi conjointe}
+\theme{simulation de lois, Python, méthode de Box-Müller, indépendance}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-31}
+\datecreate{2026-12-31}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\texte{On suppose que \texttt{from pylab import *} a été exécuté. \texttt{rand()} donne un nombre de loi uniforme sur $[0,1[$, et \texttt{rand(N)} un tableau de $N$ tirages indépendants.}
+\begin{question}
+\qtype{onlyone}
+Une équipe simule par la méthode de Box-Müller les écarts $X$ et $Y$ entre un point d'impact et le but visé, en mètres. Elle appelle \texttt{rand(N)} quatre fois, au lieu d'utiliser les mêmes tirages dans les deux formules. Le couple $(X,Y)$ a-t-il la bonne loi : deux lois normales d'écart type $40$, indépendantes ?
+
+\begin{verbatim}
+X = 40*sqrt(-2*log(1-rand(N)))*cos(2*pi*rand(N))
+Y = 40*sqrt(-2*log(1-rand(N)))*sin(2*pi*rand(N))
+\end{verbatim}
+\begin{answers}
+  \good{Oui : \texttt{X} et \texttt{Y} ont chacun la bonne loi, et ils sont indépendants car leurs tirages le sont.}
+  \bad{Non : \texttt{X} et \texttt{Y} doivent partager leurs tirages pour décrire le même impact. \feedback{Un impact est ici un couple d'écarts indépendants. Quelle est la loi de \texttt{X} ? Celle de \texttt{Y} ? Ont-ils des tirages en commun ?}}
+  \bad{Non : avec quatre tirages au lieu de deux, les écarts sont plus dispersés. \feedback{Chaque écart n'utilise toujours que deux tirages, comme dans la méthode de Box-Müller. Quel est son écart type ?}}
+  \bad{Oui, car \texttt{rand(N)} renvoie les mêmes nombres à chaque appel. \feedback{La réponse est oui, mais pas pour cette raison : \texttt{rand(N)} donne de nouveaux tirages à chaque appel.}}
+\end{answers}
+\begin{explanations}
+Chaque ligne donne une loi normale d'écart type $40$, et les deux lignes n'ont aucun tirage en commun : \texttt{X} et \texttt{Y} sont indépendants. Le programme est donc juste, mais il fait deux fois trop de tirages. La méthode de Box-Müller obtient les deux écarts avec les mêmes $U$ et $V$, et ils sont quand même indépendants.
+
+\begin{verbatim}
+U = 1 - rand(N)
+V = rand(N)
+D = 40*sqrt(-2*log(U))
+X = D*cos(2*pi*V)
+Y = D*sin(2*pi*V)
+\end{verbatim}
+\end{explanations}
+\end{question}
+}

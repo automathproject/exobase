@@ -1,0 +1,29 @@
+% Le laboratoire des lois (jeu de probabilités), question « Lire la courbe ».
+% Fichier produit par tools/exporter-qcm.js à partir des ateliers : modifier le jeu, puis relancer l'export.
+\uuid{Uq9n}
+\titre{Pourquoi la méthode de l'inversion fonctionne}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Densité de probabilité}
+\theme{simulation de lois, méthode d'inversion, fonction de répartition, loi exponentielle}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-31}
+\datecreate{2026-12-31}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\begin{question}
+\qtype{onlyone}
+Une attente $T$, en minutes, suit la loi exponentielle de paramètre $2$ : sa fonction de répartition est $F(t)=1-e^{-2t}$ pour $t\ge 0$. À chaque nombre $U$ de $]0,1[$, on associe l'instant $t$ où $F(t)=U$. Des valeurs de $U$ régulièrement espacées donnent des instants serrés près de $0$, puis de plus en plus écartés. Quand $U$ est tiré au hasard, selon la loi uniforme sur $]0,1[$, pourquoi l'instant obtenu a-t-il la même loi que $T$ ?
+\begin{answers}
+  \bad{Les valeurs de $U$ proches de $0$ sont les plus fréquentes, et elles donnent les attentes courtes. \feedback{$U$ est uniforme : aucune valeur n'est favorisée. Si les instants se resserrent, cela vient de $F$ : où croît-elle le plus vite ?}}
+  \good{L'instant tombe entre $a$ et $b$ quand $U$ tombe entre $F(a)$ et $F(b)$, donc avec la probabilité $F(b)-F(a)$.}
+  \bad{$F$ est croissante : plus $U$ est grand, plus l'attente est longue. \feedback{C'est vrai, mais cela ne suffit pas : la formule $T=U$ est croissante elle aussi, et ne donne pas la bonne loi. Quelle est la probabilité que l'instant tombe entre $0$ et $0{,}5$ min ?}}
+  \bad{$F(t)$ varie entre $0$ et $1$, exactement comme $U$. \feedback{Toutes les fonctions de répartition varient entre $0$ et $1$. Ce fait permet de résoudre $F(t)=U$, mais il ne dit pas quelle loi on obtient. Avec quelle probabilité l'instant tombe-t-il entre $a$ et $b$ ?}}
+\end{answers}
+\begin{explanations}
+$F$ est continue et strictement croissante sur $[0,+\infty[$ : l'instant est entre $a$ et $b$ exactement quand $U$ est entre $F(a)$ et $F(b)$. Comme $U$ est uniforme, cela arrive avec la probabilité $F(b)-F(a)=\mathrm{P}(a<T\le b)$. Là où $F$ croît vite, une même durée reçoit donc plus de tirages. Le raisonnement vaut pour toute fonction de répartition continue et strictement croissante : c'est la méthode de l'inversion.
+\end{explanations}
+\end{question}
+}

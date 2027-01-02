@@ -1,0 +1,29 @@
+% Le laboratoire des lois (jeu de probabilités), question « Une loi qui résiste ».
+% Fichier produit par tools/exporter-qcm.js à partir des ateliers : modifier le jeu, puis relancer l'export.
+\uuid{It3t}
+\titre{Théorème central limite et loi de Cauchy}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Théorème central limite}
+\theme{théorème central limite, hypothèses, loi de Cauchy, espérance}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-31}
+\datecreate{2026-12-31}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\begin{question}
+\qtype{onlyone}
+On note $M$ la moyenne de $n$ tirages indépendants de la loi de Cauchy, de densité $f(x)=\dfrac{1}{\pi(1+x^2)}$ sur $\mathbb{R}$. Que dit le théorème central limite sur $M$ quand $n$ tend vers $+\infty$ ?
+\begin{answers}
+  \bad{Il s'applique, car l'espérance vaut $0$ par symétrie : il faut seulement prendre $n$ plus grand. \feedback{Par simulation, les moyennes de $1\,000$ tirages sont aussi dispersées que les tirages eux-mêmes. Pour parler d'espérance, il faut d'abord que $\displaystyle\int |x|f(x)\,\mathrm{d}x$ converge : est-ce le cas ?}}
+  \good{Rien : $\displaystyle\int |x|f(x)\,\mathrm{d}x$ diverge, donc cette loi n'a pas d'espérance.}
+  \bad{Rien : la densité de départ ressemble trop peu à celle d'une loi normale. \feedback{Celle de la loi exponentielle lui ressemble encore moins, et le théorème s'y applique. Il ne demande rien sur la forme de la densité : relisez ses hypothèses.}}
+  \bad{Rien : les tirages ne sont pas indépendants, car une valeur énorme influence les suivantes. \feedback{Les tirages sont indépendants : une valeur énorme pèse sur la moyenne, pas sur les tirages suivants. Quelle autre hypothèse du théorème faut-il vérifier ?}}
+\end{answers}
+\begin{explanations}
+Pour $A>0$, $\displaystyle\int_0^A xf(x)\,\mathrm{d}x=\frac{\ln(1+A^2)}{2\pi}$ tend vers $+\infty$ : la loi de Cauchy n'a ni espérance ni variance, et le théorème ne dit rien. On peut même démontrer que $M$ suit la même loi de Cauchy pour tout $n$ : prendre plus de tirages n'apporte aucune précision.
+\end{explanations}
+\end{question}
+}

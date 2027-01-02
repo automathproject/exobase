@@ -1,0 +1,27 @@
+\uuid{Ig7m}
+\titre{Estimation d'une intégrale par la méthode de Monte-Carlo}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Lois des grands nombres, théorème central limite}
+\theme{méthode de Monte-Carlo, théorème de transfert, loi des grands nombres, intervalle de confiance, méthode du rejet}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction de l'exercice et du corrigé ; 2026-12-31}
+\datecreate{2026-12-31}
+\organisation{AMSCC}
+\difficulte{3}
+\contenu{
+\texte{À un poste de contrôle, le débit de véhicules $x$ heures après l'ouverture est $h(x)=\sqrt{1+x^3}$, en dizaines de véhicules par heure. Le nombre de véhicules attendus entre la première et la troisième heure est, en dizaines, $I=\displaystyle\int_1^3\sqrt{1+x^3}\,\mathrm{d}x$. Aucune primitive de $h$ ne s'écrit avec les fonctions usuelles : on estime $I$ par simulation, à partir de variables indépendantes de loi uniforme sur $[0,1]$.}
+\question{Soit $U$ une variable de loi uniforme sur $[0,1]$. Déterminer une variable $W$, fonction de $U$, dont l'espérance est $I$. En déduire une méthode pour estimer $I$.}
+\indication{Construire d'abord, à partir de $U$, une variable $X$ de loi uniforme sur $[1,3]$, puis calculer $\mathrm{E}(h(X))$.}
+\reponse{La variable $X=1+2U$ suit la loi uniforme sur $[1,3]$, de densité $\frac12$ sur cet intervalle. D'après le théorème de transfert, $\mathrm{E}(h(X))=\displaystyle\int_1^3 h(x)\,\frac12\,\mathrm{d}x=\frac I2$. On pose donc $W=2\,h(1+2U)=2\sqrt{1+(1+2U)^3}$, et $\mathrm{E}(W)=I$. Soit $M$ la moyenne de $n$ valeurs indépendantes de $W$. La variable $W$ est bornée, donc intégrable : d'après la loi forte des grands nombres, $M$ converge presque sûrement vers $I$. On trouve $I\approx 6{,}23$, soit environ $62$ véhicules.}
+\question{On note $M$ la moyenne et $S$ l'écart type observés sur $n$ valeurs indépendantes de $W$. Pour $n$ grand, déterminer la demi-largeur $e$, fonction de $S$ et de $n$, telle que l'intervalle $[M-e,M+e]$ contienne $I$ avec une probabilité proche de $0{,}95$.}
+\indication{Appliquer le théorème central limite à $M$, puis remplacer l'écart type inconnu de $W$ par $S$.}
+\reponse{Notons $\sigma$ l'écart type de $W$. L'écart type de $M$ est $\frac{\sigma}{\sqrt n}$. La variable $W$ est bornée et non constante : d'après le théorème central limite, $\displaystyle\frac{M-I}{\sigma/\sqrt n}$ converge en loi vers $\mathcal N(0,1)$. Comme $S$ converge vers $\sigma$, on peut remplacer $\sigma$ par $S$ (lemme de Slutsky). Or $\Phi(1{,}96)\approx 0{,}975$, donc $\mathrm{P}\left(|M-I|\leq 1{,}96\,\frac{S}{\sqrt n}\right)\approx 0{,}95$. On prend $e=1{,}96\,\displaystyle\frac{S}{\sqrt n}$.}
+\question{Méthode du rejet : on tire $n$ points indépendants, uniformes dans le rectangle $[1,3]\times[0,m]$ avec $m=\sqrt{28}$, et on estime $I$ par l'aire du rectangle multipliée par la proportion de points situés sous la courbe de $h$. Comparer la variance de cette estimation à celle de $M$.}
+\indication{Un point $(X,Y)$ rapporte $R=2m$ s'il est sous la courbe, et $R=0$ sinon. Calculer $\mathrm{E}(R)$, $\mathrm{E}(R^2)$ et $\mathrm{E}(W^2)$.}
+\reponse{On a bien $h\leq m$ sur $[1,3]$, car $h$ est croissante et $h(3)=\sqrt{28}$. L'estimation est la moyenne de $n$ variables indépendantes de même loi que $R$. Sachant $X=x$, le point est sous la courbe avec la probabilité $\frac{h(x)}{m}$, donc $R$ a pour moyenne $2h(x)$ : c'est la valeur que donne le calcul simple. On en déduit $\mathrm{E}(R)=\mathrm{E}(W)=I$. De plus, $\mathrm{E}(R^2)=2m\,\mathrm{E}(R)=2mI\approx 65{,}9$, alors que $\mathrm{E}(W^2)=\displaystyle\int_1^3 4h(x)^2\,\frac12\,\mathrm{d}x=2\int_1^3(1+x^3)\,\mathrm{d}x=44$. Avec $I^2\approx 38{,}8$, on obtient $\mathrm{V}(R)\approx 27{,}1$ et $\mathrm{V}(W)\approx 5{,}2$. Les deux estimations ont pour variance $\frac{\mathrm{V}(R)}n$ et $\frac{\mathrm{V}(W)}n$. Pour un même $n$, l'écart type du rejet est donc environ $2{,}3$ fois plus grand : il faut environ $5{,}2$ fois plus de points pour la même précision.}
+\question{Variables antithétiques : à l'aide de $U$ et de $1-U$, construire une variable $A$ d'espérance $I$ dont l'écart type est bien plus petit que celui de $W$. Expliquer pourquoi les erreurs se compensent.}
+\indication{Remplacer $U$ par $1-U$ dans $W$ : quelle est l'espérance de la variable obtenue ?}
+\reponse{La variable $1-U$ est uniforme sur $[0,1]$, donc $W'=2\,h(1+2(1-U))=2\,h(3-2U)$ a la même loi que $W$, d'espérance $I$. On prend $A=\frac{W+W'}{2}=h(1+2U)+h(3-2U)$, d'espérance $I$. Comme $h$ est croissante, $W$ est une fonction croissante de $U$ et $W'$ une fonction décroissante : leur covariance est négative et $\mathrm{Var}(A)=\frac12\big(\mathrm{Var}(W)+\mathrm{Cov}(W,W')\big)<\frac12\mathrm{Var}(W)$. Numériquement, l'écart type passe de $2{,}28$ à $0{,}21$. Un tirage de $A$ demande deux calculs de $h$ : à nombre de calculs égal, la variance de l'estimation est divisée par $60$ environ.}
+}

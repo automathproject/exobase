@@ -1,0 +1,27 @@
+\uuid{Mc2n}
+\titre{Moyennes d'attentes et théorème central limite}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Théorème central limite}
+\theme{théorème central limite, convergence en loi, loi exponentielle, loi de Cauchy, fonction caractéristique}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction de l'exercice et du corrigé ; 2026-12-31}
+\datecreate{2026-12-31}
+\organisation{AMSCC}
+\difficulte{3}
+\contenu{
+\texte{À un poste de contrôle, une relève note $n$ attentes $T_1,\dots,T_n$, en minutes, où $n\geq 1$ est fixé. Ce sont des variables aléatoires indépendantes, de même loi exponentielle de paramètre $\lambda=2$. On note $M=\displaystyle\frac{T_1+\dots+T_n}{n}$ leur moyenne : c'est une variable aléatoire, dont la valeur change d'une relève à l'autre.}
+\question{Déterminer la variable centrée réduite $Z$ construite à partir de $M$, en fonction de $M$ et de $n$. Montrer qu'elle converge en loi vers la loi $\mathcal N(0,1)$ quand $n$ tend vers $+\infty$.}
+\indication{Calculer l'espérance et l'écart type d'une attente, puis ceux de $M$.}
+\reponse{Une attente a pour espérance $\mu=\frac1\lambda=0{,}5$ et pour variance $\sigma^2=\frac1{\lambda^2}=0{,}25$, donc pour écart type $\sigma=0{,}5$. Par indépendance, $\mathrm{E}(M)=0{,}5$ et $\mathrm{V}(M)=\frac{0{,}25}{n}$ : l'écart type de $M$ est $\frac{0{,}5}{\sqrt n}$. Les attentes sont indépendantes, de même loi et de variance finie non nulle. D'après le théorème central limite, $Z=\displaystyle\frac{M-0{,}5}{0{,}5/\sqrt n}=2\sqrt n\,(M-0{,}5)$ converge en loi vers $\mathcal N(0,1)$. Avec $S_n=nM$, on retrouve $Z=\displaystyle\frac{S_n-n\mu}{\sigma\sqrt n}$.}
+\question{On pose $Z=2\sqrt n\,(M-0{,}5)$. Déterminer le plus grand réel $b(n)$ tel que $Z>b(n)$ soit toujours vrai. Quelle probabilité la loi $\mathcal N(0,1)$ donne-t-elle à $]-\infty,b(n)]$ pour $n=1$, puis pour $n=10$ ?}
+\indication{Une moyenne d'attentes est strictement positive.}
+\reponse{Comme $M>0$, $Z>2\sqrt n\,(0-0{,}5)=-\sqrt n$. Aucune borne plus grande ne convient : si $b>-\sqrt n$, alors $\mathrm{P}(Z\leq b)=\mathrm{P}\left(M\leq 0{,}5+\frac{b}{2\sqrt n}\right)>0$, car $0{,}5+\frac{b}{2\sqrt n}>0$ et $M$ a une densité strictement positive sur $]0,+\infty[$. Donc $b(n)=-\sqrt n$. La loi normale donne à $]-\infty,-\sqrt n]$ la probabilité $\Phi(-1)\approx 0{,}159$ pour $n=1$, et $\Phi(-\sqrt{10})\approx 0{,}0008$ pour $n=10$, alors que $Z$ n'y prend jamais de valeur. L'approximation est donc mauvaise pour $n=1$, et ce défaut disparaît quand $n$ augmente.}
+\question{On remplace les attentes par des variables indépendantes de loi de Cauchy, de densité $f(x)=\displaystyle\frac{1}{\pi(1+x^2)}$. Cette loi n'a pas d'espérance : le théorème central limite ne s'applique pas. On admet que sa fonction caractéristique est $\varphi(t)=e^{-|t|}$. Déterminer la loi de $M$. La moyenne devient-elle plus précise quand on augmente $n$ ?}
+\indication{Calculer la fonction caractéristique de $M$ à partir de $\varphi$.}
+\reponse{Par indépendance, la fonction caractéristique de $M$ est $t\mapsto\varphi\left(\frac tn\right)^n=\left(e^{-|t|/n}\right)^n=e^{-|t|}$. C'est celle d'une seule variable : $M$ suit la même loi de Cauchy pour tout $n$. Non : prendre la moyenne de nombreux tirages n'apporte aucune précision.}
+\question{On revient aux attentes de loi exponentielle de paramètre $2$, et on note $L_n$ la plus longue des $n$ attentes $T_1,\dots,T_n$. Montrer que $2L_n-\ln n$ converge en loi quand $n$ tend vers $+\infty$, et donner la fonction de répartition de la loi limite.}
+\indication{Calculer $\mathrm{P}(L_n\leq s)$, puis poser $s=\frac{x+\ln n}{2}$.}
+\reponse{Par indépendance, $\mathrm{P}(L_n\leq s)=(1-e^{-2s})^n$ pour $s\geq 0$. Soit $x\in\mathbb{R}$. Pour $n\geq e^{-x}$, le réel $s=\frac{x+\ln n}{2}$ est positif et $\mathrm{P}(2L_n-\ln n\leq x)=\left(1-\frac{e^{-x}}{n}\right)^n$, qui tend vers $H(x)=e^{-e^{-x}}$. La fonction $H$ est continue, croissante, de limites $0$ en $-\infty$ et $1$ en $+\infty$ : c'est une fonction de répartition, celle de la loi de Gumbel. Donc $2L_n-\ln n$ converge en loi vers cette loi, qui n'est pas normale : le théorème central limite porte sur les sommes, pas sur les maximums.}
+}

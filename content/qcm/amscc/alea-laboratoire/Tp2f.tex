@@ -1,0 +1,49 @@
+% Le laboratoire des lois (jeu de probabilités), question « Compter les succès ».
+% Fichier produit par tools/exporter-qcm.js à partir des ateliers : modifier le jeu, puis relancer l'export.
+\uuid{Tp2f}
+\titre{Simuler une loi binomiale : trouver l'erreur}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Densité de probabilité}
+\theme{simulation de lois, Python, loi binomiale, indépendance}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-31}
+\datecreate{2026-12-31}
+\organisation{AMSCC}
+\difficulte{1}
+\contenu{
+\texte{On suppose que \texttt{from pylab import *} a été exécuté. \texttt{rand()} donne un nombre de loi uniforme sur $[0,1[$, et \texttt{rand(N)} un tableau de $N$ tirages indépendants.}
+\begin{question}
+\qtype{onlyone}
+Cette fonction doit simuler le nombre de succès parmi $n$ épreuves indépendantes, chacune de probabilité $p$. Dix appels de \texttt{Binomiale(50, 0.2)} ont donné huit fois $0$ et deux fois $50$. Quelle est l'erreur ?
+
+\begin{verbatim}
+def Binomiale(n, p):
+    U = rand()
+    K = 0
+    for i in range(n):
+        if U < p:
+            K = K + 1
+    return K
+\end{verbatim}
+\begin{answers}
+  \bad{Le test est à l'envers : il fallait écrire \texttt{U > p}. \feedback{Avec \texttt{U > p}, on obtiendrait encore seulement $0$ ou $50$. Combien de tirages différents ce programme utilise-t-il ?}}
+  \bad{\texttt{range(n)} s'arrête à \texttt{n - 1} : il manque une épreuve. \feedback{\texttt{range(n)} va de $0$ à $n-1$ : cela fait bien $n$ tours. Regardez ce qui change d'un tour à l'autre.}}
+  \bad{Il n'y a pas d'erreur : c'est la dispersion normale d'une loi binomiale. \feedback{La loi $\mathcal B(50\,;0{,}2)$ a pour espérance $10$ et pour écart type $2{,}8$. Obtenir $50$ est pratiquement impossible.}}
+  \good{\texttt{rand()} n'est appelé qu'une fois : les $50$ épreuves partagent le même tirage.}
+\end{answers}
+\begin{explanations}
+Le tirage est fait avant la boucle : le test donne donc le même résultat aux $50$ tours. La moyenne de nombreux appels vaut pourtant $10$, comme attendu : elle ne révèle pas l'erreur, contrairement à l'histogramme. Il faut un nouveau tirage à chaque tour.
+
+\begin{verbatim}
+def Binomiale(n, p):
+    K = 0
+    for i in range(n):
+        if rand() < p:
+            K = K + 1
+    return K
+\end{verbatim}
+\end{explanations}
+\end{question}
+}

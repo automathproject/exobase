@@ -1,0 +1,45 @@
+% Le laboratoire des lois (jeu de probabilités), question « Des barres trop hautes ».
+% Fichier produit par tools/exporter-qcm.js à partir des ateliers : modifier le jeu, puis relancer l'export.
+\uuid{Wk3x}
+\titre{Comparer un histogramme à une densité}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Densité de probabilité}
+\theme{simulation de lois, Python, histogramme, loi de Cauchy}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-31}
+\datecreate{2026-12-31}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\texte{On suppose que \texttt{from pylab import *} a été exécuté. \texttt{rand()} donne un nombre de loi uniforme sur $[0,1[$, et \texttt{rand(N)} un tableau de $N$ tirages indépendants.}
+\begin{question}
+\qtype{onlyone}
+On compare des tirages de la loi de Cauchy à leur densité. Avec \texttt{density=True}, l'aire totale des barres affichées vaut $1$. Les barres dépassent un peu la courbe, même avec beaucoup plus de tirages. Pourquoi ?
+
+\begin{verbatim}
+X = tan(pi*(rand(100000) - 1/2))
+hist(X, bins=80, range=(-20, 20), density=True)
+x = linspace(-20, 20, 1000)
+plot(x, 1/(pi*(1 + x**2)))
+\end{verbatim}
+\begin{answers}
+  \bad{La formule de \texttt{X} est fausse : elle donne trop de valeurs proches de $0$. \feedback{La formule est la bonne : c'est la solution de $F(x)=U$. Comparez l'aire des barres à l'aire sous la courbe entre $-20$ et $20$.}}
+  \good{Les tirages hors de $[-20,20]$ sont ignorés : les barres affichées se partagent une aire de $1$, plus grande que l'aire sous la courbe.}
+  \bad{Les classes sont trop larges : au sommet, une barre large dépasse toujours la courbe. \feedback{C'est l'inverse : une barre a la hauteur moyenne de la densité sur sa classe, donc moins que le sommet. Comparez plutôt les aires.}}
+  \bad{C'est le hasard : les écarts disparaîtraient avec un autre tirage. \feedback{Des écarts dus au hasard iraient dans les deux sens et diminueraient avec le nombre de tirages. Comparez plutôt les aires.}}
+\end{answers}
+\begin{explanations}
+Entre $-20$ et $20$, l'aire sous la courbe vaut $0{,}968$, pas $1$ : les barres sont donc trop hautes d'environ $3$~\%. On règle le problème en donnant à chaque tirage le poids $\frac{1}{N\times\text{largeur}}$, où $N$ compte tous les tirages, même ceux que l'on n'affiche pas.
+
+\begin{verbatim}
+N = len(X)
+largeur = 40/80
+poids = ones(N)/(N*largeur)
+hist(X, bins=80, range=(-20, 20),
+     weights=poids)
+\end{verbatim}
+\end{explanations}
+\end{question}
+}

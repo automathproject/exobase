@@ -1,0 +1,24 @@
+\uuid{Lb2x}
+\titre{Simuler une loi par inversion}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Densité de probabilité}
+\theme{simulation de lois, méthode d'inversion, loi exponentielle, loi de Cauchy, fonction de répartition}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction de l'exercice et du corrigé ; 2026-12-30}
+\datecreate{2026-12-30}
+\organisation{AMSCC}
+\difficulte{2}
+\contenu{
+\texte{À un poste de contrôle, l'attente $T$ avant le prochain véhicule, en minutes, suit la loi exponentielle de paramètre $\lambda=2$, de fonction de répartition $F(t)=1-e^{-2t}$ pour $t\geq 0$ et $F(t)=0$ pour $t<0$. On dispose d'une variable $U$ de loi uniforme sur $]0,1[$, et l'on veut simuler $T$.}
+\question{Déterminer une fonction de $U$ qui a la même loi que $T$.}
+\indication{Résoudre l'équation $F(t)=U$, d'inconnue $t$.}
+\reponse{Pour $u\in\,]0,1[$, $1-e^{-2t}=u$ équivaut à $e^{-2t}=1-u$, donc à $t=-\frac12\ln(1-u)$. On pose $G(U)=-\frac12\ln(1-U)$. Pour $t\geq 0$, $G(U)\leq t$ équivaut à $U\leq 1-e^{-2t}$, donc $\mathrm{P}(G(U)\leq t)=1-e^{-2t}=F(t)$. Pour $t<0$, cette probabilité est nulle, car $G(U)>0$. Donc $G(U)$ a la même loi que $T$.}
+\question{On veut aussi simuler des mesures parfois énormes, de loi de Cauchy : leur densité est $f(x)=\displaystyle\frac{1}{\pi(1+x^2)}$ pour $x\in\mathbb{R}$. Déterminer, par la même méthode, une fonction de $U$ qui a cette loi. Quelle proportion des valeurs sort de $[-20,20]$ ?}
+\indication{Calculer d'abord la fonction de répartition.}
+\reponse{$F(x)=\displaystyle\int_{-\infty}^x\frac{\mathrm{d}s}{\pi(1+s^2)}=\frac1\pi\arctan(x)+\frac12$. La fonction $F$ est continue et strictement croissante de $\mathbb{R}$ sur $]0,1[$. L'équation $F(x)=U$ donne $\arctan(x)=\pi\left(U-\frac12\right)$, donc $x=\tan\left(\pi\left(U-\frac12\right)\right)$. Cette variable a pour fonction de répartition $F$, car $\mathrm{P}(F^{-1}(U)\leq x)=\mathrm{P}(U\leq F(x))=F(x)$. Enfin, $\mathrm{P}(|X|>20)=1-\frac2\pi\arctan(20)\approx 0{,}032$ : environ $3{,}2$ \% des valeurs sortent de $[-20,20]$.}
+\question{On ne s'intéresse qu'aux attentes d'une minute au plus. Donner une fonction de $U$ qui suit la loi de $T$ sachant que $T\leq 1$, sans rejeter de tirage.}
+\indication{Écrire $\mathrm{P}(T\leq t\mid T\leq 1)$ comme un quotient de deux probabilités.}
+\reponse{Pour $t\in[0,1]$, $\mathrm{P}(T\leq t\mid T\leq 1)=\displaystyle\frac{F(t)}{F(1)}=\frac{1-e^{-2t}}{1-e^{-2}}$. Cette fonction est continue et strictement croissante de $[0,1]$ sur $[0,1]$. L'équation $1-e^{-2t}=(1-e^{-2})\,U$ donne $t=-\frac12\ln\left(1-(1-e^{-2})\,U\right)$. Refaire le tirage tant que l'attente dépasse $1$ donne la même loi, mais demande en moyenne $\frac{1}{1-e^{-2}}\approx 1{,}16$ tirage par attente.}
+}

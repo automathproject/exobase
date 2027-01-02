@@ -1,0 +1,38 @@
+% Le laboratoire des lois (jeu de probabilités), question « Fixer la graine ».
+% Fichier produit par tools/exporter-qcm.js à partir des ateliers : modifier le jeu, puis relancer l'export.
+\uuid{Sr4z}
+\titre{Graine d'un générateur aléatoire}
+\niveau{L3}
+\module{Probabilité}
+\chapitre{Probabilité continue}
+\sousChapitre{Densité de probabilité}
+\theme{simulation, Python, générateur pseudo-aléatoire}
+\auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; rédaction du qcm et du corrigé ; 2026-12-31}
+\datecreate{2026-12-31}
+\organisation{AMSCC}
+\difficulte{1}
+\contenu{
+\texte{On suppose que \texttt{from pylab import *} a été exécuté. \texttt{rand()} donne un nombre de loi uniforme sur $[0,1[$, et \texttt{rand(N)} un tableau de $N$ tirages indépendants.}
+\begin{question}
+\qtype{onlyone}
+Que peut-on affirmer avant même d'exécuter ce programme ?
+
+\begin{verbatim}
+seed(1)
+a = rand()
+b = rand()
+seed(1)
+c = rand()
+\end{verbatim}
+\begin{answers}
+  \bad{\texttt{a}, \texttt{b} et \texttt{c} sont égaux : la graine fixe la valeur de \texttt{rand()}. \feedback{La graine fixe le début d'une suite de nombres, pas une valeur unique. Combien de fois \texttt{rand()} est-il appelé entre les deux \texttt{seed(1)} ?}}
+  \good{\texttt{a} et \texttt{c} sont égaux, et \texttt{b} est un autre tirage.}
+  \bad{Les trois sont différents : \texttt{rand()} donne un nouveau nombre à chaque appel. \feedback{C'est vrai tant que l'on avance dans la suite. Que fait le second \texttt{seed(1)} ?}}
+  \bad{\texttt{b} et \texttt{c} sont égaux : \texttt{seed(1)} reprend la suite là où elle en était. \feedback{\texttt{seed(1)} ne poursuit pas la suite en cours. À quel endroit la replace-t-il ?}}
+\end{answers}
+\begin{explanations}
+\texttt{rand()} parcourt une suite de nombres calculés, et \texttt{seed(1)} la remet au début : le premier nombre tiré ensuite est toujours le même. On fixe la graine pour retrouver exactement les mêmes résultats, par exemple en cherchant une erreur. On la fixe une seule fois, au début : dans une boucle, tous les tirages seraient identiques.
+\end{explanations}
+\end{question}
+}
